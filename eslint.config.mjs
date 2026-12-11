@@ -11,6 +11,9 @@ const eslintConfig = defineConfig([
     ".next/**",
     "out/**",
     "build/**",
+    ".open-next/**",
+    ".pages-output/**",
+    ".wrangler/**",
     "next-env.d.ts",
     // Raw copies of the original 4KHDHub site: minified vendor JS we do not own.
     "public/**",

@@ -8,7 +8,7 @@
     "start": "next start",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
-    "pages:build": "next build && opennextjs-cloudflare build && wrangler deploy --dry-run --outdir .wrangler/dry-run && node scripts/build-pages.mjs",
+    "pages:build": "next build && opennextjs-cloudflare build && wrangler deploy --dry-run --outdir .wrangler/dry-run -c wrangler.jsonc && node scripts/build-pages.mjs",
     "cf-typegen": "wrangler types",
     "lint": "eslint"
   },
