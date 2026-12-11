@@ -1,29 +1,36 @@
-import { NextResponse } from 'next/server';
+import { NextResponse } from "next/server";
 
+// Server-side proxy so the browser never talks to OMDb directly and the
+// API key stays out of client bundles / git history.
 export async function GET(request: Request) {
-  const { searchParams } = new URL(request.url);
-  const title = searchParams.get('title');
-  const apiKey = 'c5b7be57'; // Hardcoded default key as requested
+  const title = new URL(request.url).searchParams.get("title");
+  const apiKey = process.env.OMDB_API_KEY;
 
   if (!title) {
-    return NextResponse.json({ error: 'Missing Movie Title' }, { status: 400 });
+    return NextResponse.json({ error: "Missing movie title" }, { status: 400 });
+  }
+  if (!apiKey) {
+    return NextResponse.json(
+      { error: "OMDb is not configured. Set OMDB_API_KEY." },
+      { status: 503 },
+    );
   }
 
   try {
-    const res = await fetch(`https://www.omdbapi.com/?t=${encodeURIComponent(title)}&apikey=${apiKey}`);
-    
-    if (!res.ok) {
-      throw new Error("OMDB api failed to respond");
-    }
-    
+    const res = await fetch(
+      `https://www.omdbapi.com/?t=${encodeURIComponent(title)}&apikey=${encodeURIComponent(apiKey)}`,
+      { cache: "no-store" },
+    );
+    if (!res.ok) throw new Error("OMDb API failed to respond");
+
     const data = await res.json();
     if (data.Response === "False") {
-      return NextResponse.json({ error: data.Error }, { status: 404 });
+      return NextResponse.json({ error: data.Error || "Movie not found" }, { status: 404 });
     }
 
     return NextResponse.json(data);
-  } catch (error: any) {
-    console.error("OMDB Proxy Error:", error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+  } catch (error) {
+    console.error("OMDb proxy error:", error);
+    return NextResponse.json({ error: "Failed to fetch movie details" }, { status: 502 });
   }
 }

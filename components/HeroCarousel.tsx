@@ -73,6 +73,14 @@ export default function HeroCarousel() {
   const [touchEnd, setTouchEnd] = useState<number | null>(null);
   const minSwipeDistance = 50;
 
+  const handleNext = () => {
+    setCurrentIndex((prev) => (prev + 1) % carouselItems.length);
+  };
+
+  const handlePrev = () => {
+    setCurrentIndex((prev) => (prev - 1 + carouselItems.length) % carouselItems.length);
+  };
+
   const onTouchStart = (e: React.TouchEvent) => {
     setTouchEnd(null);
     setTouchStart(e.targetTouches[0].clientX);
@@ -105,24 +113,17 @@ export default function HeroCarousel() {
     return () => clearInterval(timer);
   }, [currentIndex, isMuted]);
 
-  const handleNext = () => {
-    setCurrentIndex((prev) => (prev + 1) % carouselItems.length);
-  };
-
-  const handlePrev = () => {
-    setCurrentIndex((prev) => (prev - 1 + carouselItems.length) % carouselItems.length);
-  };
-
   // Play current video and pause others
   useEffect(() => {
     videoRefs.current.forEach((video, index) => {
       const ambientVideo = ambientVideoRefs.current[index];
       if (video) {
         if (index === currentIndex) {
-          video.currentTime = 0;
+          // Seeking before metadata is loaded throws InvalidStateError.
+          try { video.currentTime = 0; } catch { /* not ready yet */ }
           video.play().catch(e => console.log('Autoplay blocked:', e));
           if (ambientVideo) {
-            ambientVideo.currentTime = 0;
+            try { ambientVideo.currentTime = 0; } catch { /* not ready yet */ }
             ambientVideo.play().catch(e => console.log('Ambient autoplay blocked:', e));
           }
         } else {

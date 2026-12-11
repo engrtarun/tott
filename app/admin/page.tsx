@@ -1,7 +1,22 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { Lock, Plus, Trash2, Image as ImageIcon, Link as LinkIcon, Video, Play, Upload } from "lucide-react";
+import { Lock, Plus, Trash2, Image as ImageIcon, Video, Play, Upload } from "lucide-react";
+
+type AdminMovie = {
+  _id: string;
+  title?: string;
+  year?: string | number;
+  thumbnailUrl?: string;
+  qualityBadges?: string[];
+};
+
+type PublishedMovie = {
+  title: string;
+  year: string;
+  thumbnailUrl: string;
+  qualityBadges: string[];
+};
 
 const BRAND_COLOR = "#ff9800";
 const AVAILABLE_BADGES = [
@@ -33,12 +48,12 @@ export default function AdminPage() {
   const [isFetchingOmdb, setIsFetchingOmdb] = useState(false);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [movies, setMovies] = useState<any[]>([]);
+  const [movies, setMovies] = useState<AdminMovie[]>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Success Modal State
   const [showSuccessModal, setShowSuccessModal] = useState(false);
-  const [lastPublishedMovie, setLastPublishedMovie] = useState<any>(null);
+  const [lastPublishedMovie, setLastPublishedMovie] = useState<PublishedMovie | null>(null);
 
   const fetchMovies = async () => {
     try {
@@ -69,6 +84,8 @@ export default function AdminPage() {
 
   useEffect(() => {
     if (isAuthenticated) {
+      // Load the protected list only after the session check completes.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       fetchMovies();
     }
   }, [isAuthenticated]);
@@ -115,8 +132,8 @@ export default function AdminPage() {
 
     setIsFetchingOmdb(true);
     try {
-      // Netlify server se fetch hoga
-      const res = await fetch(`/api/omdb?title=${omdbTitle}`);
+      // Server-side proxy se fetch hoga (Cloudflare par bhi kaam karega)
+      const res = await fetch(`/api/omdb?title=${encodeURIComponent(omdbTitle)}`);
       const data = await res.json();
       
       if (!res.ok) throw new Error(data.error || "Movie not found");
@@ -193,7 +210,7 @@ export default function AdminPage() {
       } else {
         alert("Database Error: \nDetail: " + data.error);
       }
-    } catch (err: any) {
+    } catch (err) {
       console.error(err);
       alert("Failed to publish movie. Check console.");
     } finally {

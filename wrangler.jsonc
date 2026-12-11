@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tott",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  // mongodb driver needs Node APIs (net/tls); nodejs_compat enables them.
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

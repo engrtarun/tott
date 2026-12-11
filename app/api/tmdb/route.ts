@@ -1,26 +1,35 @@
-import { NextResponse } from 'next/server';
+import { NextResponse } from "next/server";
 
+// Server-side TMDB proxy. The API key is never accepted from the request:
+// doing that turned this route into an open, unauthenticated proxy.
 export async function GET(request: Request) {
-  const { searchParams } = new URL(request.url);
-  const id = searchParams.get('id');
-  const apiKey = searchParams.get('apiKey') || process.env.NEXT_PUBLIC_TMDB_API_KEY;
+  const id = new URL(request.url).searchParams.get("id");
+  const accessToken = process.env.TMDB_READ_ACCESS_TOKEN;
+  const apiKey = process.env.TMDB_API_KEY || process.env.NEXT_PUBLIC_TMDB_API_KEY;
 
-  if (!id || !apiKey) {
-    return NextResponse.json({ error: 'Missing TMDB ID or API Key' }, { status: 400 });
+  if (!id || !/^\d+$/.test(id)) {
+    return NextResponse.json({ error: "Valid TMDB ID is required" }, { status: 400 });
+  }
+  if (!accessToken && !apiKey) {
+    return NextResponse.json(
+      { error: "TMDB is not configured. Set TMDB_READ_ACCESS_TOKEN or TMDB_API_KEY." },
+      { status: 503 },
+    );
   }
 
+  const base = `https://api.themoviedb.org/3/movie/${id}?append_to_response=videos&language=en-US`;
+  const url = accessToken ? base : `${base}&api_key=${encodeURIComponent(apiKey!)}`;
+
   try {
-    // Ye request Netlify ke server se jayegi, isliye India ka Jio/Airtel ISP isko block nahi kar payega!
-    const res = await fetch(`https://api.themoviedb.org/3/movie/${id}?api_key=${apiKey}&append_to_response=videos&language=en-US`);
-    
-    if (!res.ok) {
-      throw new Error("TMDB api failed to respond");
-    }
-    
-    const data = await res.json();
-    return NextResponse.json(data);
-  } catch (error: any) {
-    console.error("TMDB Proxy Error:", error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    const res = await fetch(url, {
+      headers: accessToken ? { Authorization: `Bearer ${accessToken}` } : undefined,
+      cache: "no-store",
+    });
+    if (!res.ok) throw new Error(`TMDB responded with ${res.status}`);
+
+    return NextResponse.json(await res.json());
+  } catch (error) {
+    console.error("TMDB proxy error:", error);
+    return NextResponse.json({ error: "Failed to fetch TMDB data" }, { status: 502 });
   }
 }

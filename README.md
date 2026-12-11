@@ -1,39 +1,90 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TOTT — Watch Movies & Web Series
 
-### Live Demo
-[https://tott.netlify.app/](https://tott.netlify.app/)
+TOTT is a cinematic catalog for movies and web series: a hero carousel, curated
+franchise rails (Maddock Horror Comedy Universe, YRF Spy Universe), a latest
+releases grid, search, movie detail pages with a YouTube player, and an admin
+studio for publishing new titles.
 
-## Getting Started
+## Live
 
-First, run the development server:
+**https://tott.t9dev.workers.dev** — deployed on Cloudflare Workers with the
+[OpenNext adapter](https://opennext.js.org/cloudflare).
+
+> Previously: https://tott.netlify.app/
+
+## Stack
+
+- **Framework:** Next.js 16 (App Router), React 19, TypeScript (strict)
+- **Styling:** Tailwind CSS 4, custom dark/light theme tokens, Framer Motion, Lucide
+- **Data:** MongoDB Atlas for admin-published movies + `data/youtube-movies.json` for the bundled catalog
+- **Hosting:** Cloudflare Workers + Workers Static Assets (`@opennextjs/cloudflare`, Wrangler)
+
+## What works without any environment variables
+
+The bundled catalog still renders: homepage rails, search, movie detail pages
+and the YouTube player. The admin studio and the latest-releases API return a
+clear `503 — database not configured` until `MONGODB_URI` is set.
+
+## Local development
 
 ```bash
+npm install
+cp .env.example .env.local   # optional: fill only what you need
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. Admin panel: http://localhost:3000/admin
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Used for |
+| --- | --- |
+| `MONGODB_URI` | MongoDB connection for `/api/movies` and admin-published titles |
+| `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET` | Admin login and signed 8-hour session cookie |
+| `OMDB_API_KEY` | Admin auto-fill via `/api/omdb` |
+| `TMDB_READ_ACCESS_TOKEN` (or `TMDB_API_KEY`) | Server-side TMDB proxy at `/api/tmdb` |
 
-## Learn More
+Never commit real values. Set them on Cloudflare with
+`npx wrangler secret put <NAME>` (see `.env.example`).
 
-To learn more about Next.js, take a look at the following resources:
+### Known limitation on Cloudflare
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The six hero trailer MP4s in `public/trailers/` are up to 75 MB each. Workers
+static assets allow 25 MB per file, so `public/.assetsignore` excludes them from
+the deployed bundle. Everything else (catalog, posters, static HTML pages,
+admin) is deployed normally. To restore the autoplaying trailers, compress them
+under 25 MB or host them on Cloudflare Stream/R2.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## API routes
 
-## Deploy on Vercel
+- `GET|POST|DELETE /api/movies` — list / publish / delete movies (writes require admin session)
+- `GET|POST|DELETE /api/admin-auth` — session status / login / logout
+- `GET /api/omdb?title=...` — server-side OMDb proxy
+- `GET /api/tmdb?id=...` — server-side TMDB proxy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Static pages copied from the original 4KHDHub design (`about`, `contact`,
+`dmca`, `privacy-policy`, `category/...`) are served directly from `public/`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deploy to Cloudflare
+
+The build produces a Worker plus static assets. Both `main` deploys and local
+deploys use the same command:
+
+```bash
+npm run deploy
+# = opennextjs-cloudflare build && opennextjs-cloudflare deploy
+```
+
+Worker config lives in `wrangler.jsonc` (`name: tott`, `.open-next/worker.js`,
+assets in `.open-next/assets`, `nodejs_compat` for MongoDB).
+
+Useful scripts: `npm run dev`, `npm run build`, `npm run lint`,
+`npm run preview` (local Worker), `npm run cf-typegen`.
+
+## Repository notes
+
+- `DEVELOPMENT_PLAN.md` is the original chunk-by-chunk roadmap; the top section
+  records what is actually shipped today.
+- `4kHDHUB_NEW_LOGIC.txt` explains how the static 4KHDHub design was ported to
+  React/Next.js.
+- `AGENTS.md` is generated by `next dev` — leave it as-is.

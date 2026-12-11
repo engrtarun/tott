@@ -10,6 +10,8 @@ export default function Header() {
 
   useEffect(() => {
     const savedTheme = localStorage.getItem('theme') || 'dark';
+    // Persisted theme can only be read after mount; the server always renders dark.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setTheme(savedTheme);
     document.documentElement.setAttribute('data-theme', savedTheme);
   }, []);

@@ -39,6 +39,10 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# cloudflare / open-next build output
+.open-next/
+.wrangler/
+
 # large media files
 *.mp4
 /Trailers/

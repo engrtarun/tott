@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Raw copies of the original 4KHDHub site: minified vendor JS we do not own.
+    "public/**",
+    "clone 4khdhub/**",
+    "IdeaOfDesing/**",
   ]),
 ]);
 

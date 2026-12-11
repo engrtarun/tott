@@ -1,6 +1,6 @@
 import React from 'react';
 import jsonMovies from '@/data/youtube-movies.json';
-import clientPromise from '@/lib/mongodb';
+import { getMongoClient } from '@/lib/mongodb';
 import Image from 'next/image';
 import Link from 'next/link';
 import Header from '@/components/Header';
@@ -35,7 +35,8 @@ export default async function YouTubeGoldmine({
   // Fetch from MongoDB
   let dbMovies: HomepageMovie[] = [];
   try {
-    const client = await clientPromise;
+    if (!process.env.MONGODB_URI) throw new Error("MONGODB_URI is not configured");
+    const client = await getMongoClient();
     const db = client.db('tott_movies');
     const rawMovies = await db.collection('movies').find({}).sort({ createdAt: -1 }).toArray();
     
@@ -99,7 +100,7 @@ export default async function YouTubeGoldmine({
             <Link key={movie.id} href={`/movie/${movie.id}`} className="flex-none w-[150px] md:w-[180px] lg:w-[200px] group relative bg-transparent flex flex-col gap-2 cursor-pointer transition-transform duration-300 hover:-translate-y-1 snap-start">
               <div className="relative aspect-[2/3] w-full rounded shadow-sm overflow-hidden border border-[var(--border-color)]">
                 <Image 
-                  src={movie.poster!}
+                  src={movie.poster || `https://img.youtube.com/vi/${movie.id.split('_')[0]}/maxresdefault.jpg`}
                   alt={movie.title}
                   fill
                   className="object-cover transition-opacity duration-300 group-hover:opacity-80"

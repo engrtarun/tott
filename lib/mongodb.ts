@@ -1,33 +1,32 @@
 import { MongoClient, MongoClientOptions } from "mongodb";
 
-if (!process.env.MONGODB_URI) {
-  throw new Error('Invalid/Missing environment variable: "MONGODB_URI"');
-}
-
-const uri = process.env.MONGODB_URI;
 const options: MongoClientOptions = {};
 
-let client;
-let clientPromise: Promise<MongoClient>;
+// Cache the connection on globalThis so hot reloads (dev) and warm Worker
+// isolates (production) reuse the same client instead of opening a new
+// connection on every request.
+const globalForMongo = globalThis as typeof globalThis & {
+  _tottMongoClientPromise?: Promise<MongoClient>;
+};
 
-if (process.env.NODE_ENV === "development") {
-  // In development mode, use a global variable so that the value
-  // is preserved across module reloads caused by HMR (Hot Module Replacement).
-  let globalWithMongo = global as typeof globalThis & {
-    _mongoClientPromise?: Promise<MongoClient>;
-  };
-
-  if (!globalWithMongo._mongoClientPromise) {
-    client = new MongoClient(uri, options);
-    globalWithMongo._mongoClientPromise = client.connect();
+/**
+ * Lazily connect to MongoDB.
+ *
+ * The old module threw at import time when MONGODB_URI was missing, which
+ * broke `next build` and made every page that imported this file crash before
+ * its own try/catch could run. Connecting on first use keeps the site up (the
+ * static catalog still works) and gives a clear error only when a DB feature
+ * is actually used.
+ */
+export async function getMongoClient(): Promise<MongoClient> {
+  const uri = process.env.MONGODB_URI;
+  if (!uri) {
+    throw new Error('Invalid/Missing environment variable: "MONGODB_URI"');
   }
-  clientPromise = globalWithMongo._mongoClientPromise;
-} else {
-  // In production mode, it's best to not use a global variable.
-  client = new MongoClient(uri, options);
-  clientPromise = client.connect();
-}
 
-// Export a module-scoped MongoClient promise. By doing this in a
-// separate module, the client can be shared across functions.
-export default clientPromise;
+  if (!globalForMongo._tottMongoClientPromise) {
+    globalForMongo._tottMongoClientPromise = new MongoClient(uri, options).connect();
+  }
+
+  return globalForMongo._tottMongoClientPromise;
+}

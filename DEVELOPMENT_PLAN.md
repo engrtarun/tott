@@ -5,8 +5,25 @@
 
 ---
 
+## ✅ Current Shipping State (Dec 2026)
+
+Neeche wala roadmap original plan hai. Aaj **jo live hai**:
+
+- **Live:** https://tott.t9dev.workers.dev (Cloudflare Workers, OpenNext adapter)
+- **Shipped:** Next.js 16 App Router homepage (carousel, MHCU + YRF rails, latest
+  releases, search), movie detail pages with YouTube player for both the static
+  catalog and MongoDB-published titles, `/admin` studio with OMDb auto-fill,
+  MongoDB-backed `/api/movies`, static HTML pages copied into `public/`.
+- **Not implemented from the plan:** swipe rooms, cringe radar, reels, social
+  tools, OTT calculator, PWA. Treat those chunks below as a backlog, not as
+  shipped features.
+- **Deploy notes:** `npm run deploy` (OpenNext build + Wrangler). Secrets are set
+  as Worker secrets — see `.env.example` and the README.
+
+---
+
 ## 🏗️ Architecture & Tech Stack Summary
-- **Framework**: Next.js 15 (App Router, Server Actions)
+- **Framework**: Next.js 16 (App Router; Server Actions used where applicable)
 - **Language**: TypeScript 5+ (Strict mode)
 - **Styling**: Tailwind CSS (Dark Cinematic Theme + Glassmorphism tokens)
 - **Icons**: Lucide React
@@ -230,7 +247,7 @@
 * **Kaha (Where)**:
   * `public/manifest.json`, `app/sitemap.ts`, `app/robots.ts`
   * Production build optimization (`next build`)
-  * GitHub repo push and Vercel / Netlify deployment
+  * GitHub repo push and Cloudflare Workers deployment (OpenNext + Wrangler)
 * **Kaise (How)**:
   * PWA configuration (installable on iOS/Android home screens).
   * OpenGraph meta tags, Twitter card tags, rich snippets.

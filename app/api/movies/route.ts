@@ -1,106 +1,125 @@
-import { NextResponse } from 'next/server';
-import clientPromise from '@/lib/mongodb';
-import { isAdminRequest } from '@/lib/admin-auth';
-import { ObjectId } from 'mongodb';
+import { NextResponse } from "next/server";
+import { getMongoClient } from "@/lib/mongodb";
+import { isAdminRequest } from "@/lib/admin-auth";
+import { ObjectId } from "mongodb";
 
-export const dynamic = 'force-dynamic';
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-// Jab admin form submit karega (POST request)
+async function getDb() {
+  if (!process.env.MONGODB_URI) return null;
+  const client = await getMongoClient();
+  return client.db("tott_movies");
+}
+
+function databaseNotConfigured() {
+  return NextResponse.json(
+    { error: "Database is not configured. Set MONGODB_URI." },
+    { status: 503 },
+  );
+}
+
+// Admin form submit (POST request)
 export async function POST(request: Request) {
   if (!isAdminRequest(request)) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  const db = await getDb();
+  if (!db) return databaseNotConfigured();
+
+  let body: Record<string, unknown>;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
+  }
+
+  const { title } = body;
+  if (typeof title !== "string" || !title.trim()) {
+    return NextResponse.json({ error: "Title is required" }, { status: 400 });
   }
 
   try {
-    const body = await request.json();
-    const { title, description, tags, thumbnailType, thumbnailUrl, githubImagePath, year, qualityBadges, trailerUrl, watchUrl } = body;
+    const tags = Array.isArray(body.tags)
+      ? body.tags.filter((tag): tag is string => typeof tag === "string")
+      : typeof body.tags === "string"
+        ? body.tags.split(",").map((tag) => tag.trim()).filter(Boolean)
+        : [];
+    const qualityBadges = Array.isArray(body.qualityBadges)
+      ? body.qualityBadges.filter((badge): badge is string => typeof badge === "string")
+      : [];
 
-    if (!title) {
-      return NextResponse.json({ error: 'Title is required' }, { status: 400 });
-    }
-
-    // Connect to database
-    const client = await clientPromise;
-    const db = client.db('tott_movies'); // Database ka naam
-
-    // Format the movie data
     const movieData = {
-      title,
-      year: year || '',
-      description: description || '',
-      tags: tags ? (typeof tags === 'string' ? tags.split(',').map((t: string) => t.trim()) : tags) : [],
-      qualityBadges: qualityBadges || [],
-      trailerUrl: trailerUrl || '',
-      watchUrl: watchUrl || '',
-      thumbnailType, // 'upload' or 'link'
-      thumbnailUrl: thumbnailUrl || '',
-      githubImagePath: githubImagePath || '',
+      title: title.trim(),
+      year: typeof body.year === "string" ? body.year : "",
+      description: typeof body.description === "string" ? body.description : "",
+      tags,
+      qualityBadges,
+      trailerUrl: typeof body.trailerUrl === "string" ? body.trailerUrl : "",
+      watchUrl: typeof body.watchUrl === "string" ? body.watchUrl : "",
+      thumbnailType: body.thumbnailType === "upload" ? "upload" : "link",
+      thumbnailUrl: typeof body.thumbnailUrl === "string" ? body.thumbnailUrl : "",
       createdAt: new Date(),
     };
 
-    // Save to MongoDB collection named 'movies'
-    const result = await db.collection('movies').insertOne(movieData);
-
+    const result = await db.collection("movies").insertOne(movieData);
     return NextResponse.json(
-      { message: 'Movie added successfully!', movieId: result.insertedId },
-      { status: 201 }
+      { message: "Movie added successfully!", movieId: result.insertedId },
+      { status: 201 },
     );
-  } catch (error: any) {
-    console.error('API Error:', error);
-    return NextResponse.json(
-      { error: 'Failed to add movie', details: error.message },
-      { status: 500 }
-    );
+  } catch (error) {
+    console.error("Movies POST error:", error);
+    return NextResponse.json({ error: "Failed to add movie" }, { status: 500 });
   }
 }
 
-// Ye GET route homepage par movies dikhane ke liye kaam aayega aage
+// Latest movies for the homepage
 export async function GET() {
-  try {
-    const client = await clientPromise;
-    const db = client.db('tott_movies');
+  const db = await getDb();
+  if (!db) return databaseNotConfigured();
 
+  try {
     const movies = await db
-      .collection('movies')
+      .collection("movies")
       .find({})
       .sort({ createdAt: -1 })
-      .limit(10) // Latest 10 movies
+      .limit(10)
       .toArray();
 
-    return NextResponse.json(movies, { status: 200 });
+    return NextResponse.json(movies, {
+      status: 200,
+      headers: { "Cache-Control": "no-store" },
+    });
   } catch (error) {
-    return NextResponse.json({ error: 'Failed to fetch movies' }, { status: 500 });
+    console.error("Movies GET error:", error);
+    return NextResponse.json({ error: "Failed to fetch movies" }, { status: 500 });
   }
 }
 
-// Ye DELETE route movie ko database se hatane ke liye hai
+// Remove a movie from the database
 export async function DELETE(request: Request) {
   if (!isAdminRequest(request)) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  const db = await getDb();
+  if (!db) return databaseNotConfigured();
+
+  const id = new URL(request.url).searchParams.get("id");
+  if (!id || !ObjectId.isValid(id)) {
+    return NextResponse.json({ error: "Valid movie ID is required" }, { status: 400 });
   }
 
   try {
-    const { searchParams } = new URL(request.url);
-    const id = searchParams.get('id');
-
-    if (!id) {
-      return NextResponse.json({ error: 'Movie ID is required' }, { status: 400 });
-    }
-
-    const client = await clientPromise;
-    const db = client.db('tott_movies');
-
-    const result = await db.collection('movies').deleteOne({ _id: new ObjectId(id) });
-
+    const result = await db.collection("movies").deleteOne({ _id: new ObjectId(id) });
     if (result.deletedCount === 1) {
-      return NextResponse.json({ message: 'Movie deleted successfully' }, { status: 200 });
-    } else {
-      return NextResponse.json({ error: 'Movie not found' }, { status: 404 });
+      return NextResponse.json({ message: "Movie deleted successfully" }, { status: 200 });
     }
-  } catch (error: any) {
-    console.error('API Error:', error);
-    return NextResponse.json({ error: 'Failed to delete movie', details: error.message }, { status: 500 });
+    return NextResponse.json({ error: "Movie not found" }, { status: 404 });
+  } catch (error) {
+    console.error("Movies DELETE error:", error);
+    return NextResponse.json({ error: "Failed to delete movie" }, { status: 500 });
   }
 }
-
