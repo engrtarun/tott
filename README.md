@@ -7,8 +7,11 @@ studio for publishing new titles.
 
 ## Live
 
-**https://tott.t9dev.workers.dev** — deployed on Cloudflare Workers with the
-[OpenNext adapter](https://opennext.js.org/cloudflare).
+**https://tott-90q.pages.dev** — deployed on Cloudflare Pages (advanced mode)
+with the [OpenNext adapter](https://opennext.js.org/cloudflare). The exact
+`tott.pages.dev` subdomain was already registered by another account, so
+Cloudflare assigned `tott-90q.pages.dev`. The same build also runs as a Worker
+at https://tott.t9dev.workers.dev.
 
 > Previously: https://tott.netlify.app/
 
@@ -47,13 +50,15 @@ Open http://localhost:3000. Admin panel: http://localhost:3000/admin
 Never commit real values. Set them on Cloudflare with
 `npx wrangler secret put <NAME>` (see `.env.example`).
 
-### Known limitation on Cloudflare
+### How the hero trailers work
 
-The six hero trailer MP4s in `public/trailers/` are up to 75 MB each. Workers
-static assets allow 25 MB per file, so `public/.assetsignore` excludes them from
-the deployed bundle. Everything else (catalog, posters, static HTML pages,
-admin) is deployed normally. To restore the autoplaying trailers, compress them
-under 25 MB or host them on Cloudflare Stream/R2.
+The six MP4s in `public/trailers/` are up to 75 MB each — too big for Cloudflare's
+25 MB per-file limit. They stay in GitHub and are **not** uploaded to Cloudflare.
+`lib/trailer-store.ts` downloads the active trailer from
+`raw.githubusercontent.com`, saves the Blob in **IndexedDB**, and hands the
+`<video>` element a local `blob:` URL. The first play needs a download; every
+later visit plays from the browser cache. If IndexedDB is unavailable, the raw
+GitHub URL is used directly.
 
 ## API routes
 
@@ -78,8 +83,14 @@ npm run deploy
 Worker config lives in `wrangler.jsonc` (`name: tott`, `.open-next/worker.js`,
 assets in `.open-next/assets`, `nodejs_compat` for MongoDB).
 
+For Cloudflare **Pages** (https://tott-90q.pages.dev), the project is connected to
+GitHub and its build command is `npm run pages:build` with output directory
+`.pages-output`. That command builds the app, bundles the OpenNext Worker with
+`wrangler deploy --dry-run`, and assembles `_worker.js` + static assets into the
+Pages output. `scripts/build-pages.mjs` excludes the trailer MP4s.
+
 Useful scripts: `npm run dev`, `npm run build`, `npm run lint`,
-`npm run preview` (local Worker), `npm run cf-typegen`.
+`npm run preview` (local Worker), `npm run pages:build`, `npm run cf-typegen`.
 
 ## Repository notes
 

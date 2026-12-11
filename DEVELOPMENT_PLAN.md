@@ -9,7 +9,7 @@
 
 Neeche wala roadmap original plan hai. Aaj **jo live hai**:
 
-- **Live:** https://tott.t9dev.workers.dev (Cloudflare Workers, OpenNext adapter)
+- **Live:** https://tott-90q.pages.dev (Cloudflare Pages advanced mode, OpenNext adapter; Worker mirror at https://tott.t9dev.workers.dev). `tott.pages.dev` was already taken globally.
 - **Shipped:** Next.js 16 App Router homepage (carousel, MHCU + YRF rails, latest
   releases, search), movie detail pages with YouTube player for both the static
   catalog and MongoDB-published titles, `/admin` studio with OMDb auto-fill,

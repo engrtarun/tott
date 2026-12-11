@@ -1,0 +1,31 @@
+import { copyFileSync, cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+// Cloudflare Pages advanced mode: a single _worker.js handles dynamic routes
+// and calls env.ASSETS.fetch() for static files. The OpenNext Worker already
+// does exactly that, so we place its bundled output next to the static assets.
+const root = process.cwd();
+const out = join(root, ".pages-output");
+
+rmSync(out, { recursive: true, force: true });
+mkdirSync(out, { recursive: true });
+
+const assets = join(root, ".open-next", "assets");
+cpSync(assets, out, {
+  recursive: true,
+  // Trailers are served from GitHub + IndexedDB (see lib/trailer-store.ts):
+  // they exceed Cloudflare's 25 MB per-file asset limit.
+  filter: (src) => !src.endsWith(".mp4") && !src.endsWith(".assetsignore"),
+});
+
+const worker = join(root, ".wrangler", "dry-run", "worker.js");
+if (!existsSync(worker)) {
+  throw new Error("Missing bundled worker — run wrangler deploy --dry-run first");
+}
+copyFileSync(worker, join(out, "_worker.js"));
+writeFileSync(
+  join(out, "_routes.json"),
+  JSON.stringify({ version: 1, include: ["/*"], exclude: [] }),
+);
+
+console.log("Pages output ready at .pages-output");

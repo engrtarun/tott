@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Play, Volume2, VolumeX, ChevronLeft, ChevronRight, Plus } from 'lucide-react';
 import Link from 'next/link';
+import { ensureTrailerSrc } from '@/lib/trailer-store';
 
 const carouselItems = [
   {
@@ -11,7 +12,7 @@ const carouselItems = [
     badge: 'CLASSIC MOVIE',
     genre: 'Hindi | Action, Thriller',
     description: 'A TOTT STUDIOS PRODUCTION',
-    videoSrc: '/trailers/maalik.mp4',
+    videoFile: 'maalik.mp4',
     certification: 'U/A 18+',
   },
   {
@@ -20,7 +21,7 @@ const carouselItems = [
     badge: 'ROMANCE',
     genre: 'Hindi | Romance, Drama',
     description: 'A TOTT EXCLUSIVE PRESENTATION',
-    videoSrc: '/trailers/loveaajkal.mp4',
+    videoFile: 'loveaajkal.mp4',
     certification: 'U/A 13+',
   },
   {
@@ -29,7 +30,7 @@ const carouselItems = [
     badge: 'BLOCKBUSTER',
     genre: 'Hindi | Action, Drama',
     description: 'A TOTT EXCLUSIVE PRESENTATION',
-    videoSrc: '/trailers/animal.mp4',
+    videoFile: 'animal.mp4',
     certification: 'ADULT',
   },
   {
@@ -38,7 +39,7 @@ const carouselItems = [
     badge: 'ACTION COMEDY',
     genre: 'Hindi | Action, Comedy, Thriller',
     description: 'A TOTT ORIGINAL PRODUCTION',
-    videoSrc: '/trailers/actionhero.mp4',
+    videoFile: 'actionhero.mp4',
     certification: 'U/A 13+',
   },
   {
@@ -47,7 +48,7 @@ const carouselItems = [
     badge: 'NEW MOVIE',
     genre: 'Hindi | Action, Crime, Thriller',
     description: 'A TOTT ORIGINAL PRODUCTION',
-    videoSrc: '/trailers/mirzapur.mp4',
+    videoFile: 'mirzapur.mp4',
     logoSrc: '', 
     certification: 'A',
   },
@@ -57,7 +58,7 @@ const carouselItems = [
     badge: 'EPIC SAGA',
     genre: 'Hindi | Mythological, Action',
     description: 'A TOTT GRAND PRESENTATION',
-    videoSrc: '/trailers/ramayana.mp4',
+    videoFile: 'ramayana.mp4',
     certification: 'U',
   },
 ];
@@ -67,6 +68,33 @@ export default function HeroCarousel() {
   const [isMuted, setIsMuted] = useState(true);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const ambientVideoRefs = useRef<(HTMLVideoElement | null)[]>([]);
+  const [trailerSrc, setTrailerSrc] = useState("");
+  const trailerUrlRef = useRef("");
+
+  // Download the active trailer once from GitHub, then reuse the IndexedDB copy.
+  useEffect(() => {
+    let cancelled = false;
+    ensureTrailerSrc(carouselItems[currentIndex].videoFile)
+      .then((url) => {
+        if (cancelled) {
+          URL.revokeObjectURL(url);
+          return;
+        }
+        if (trailerUrlRef.current && trailerUrlRef.current !== url) {
+          URL.revokeObjectURL(trailerUrlRef.current);
+        }
+        trailerUrlRef.current = url;
+        setTrailerSrc(url);
+      })
+      .catch((error) => console.error("Trailer unavailable:", error));
+    return () => {
+      cancelled = true;
+    };
+  }, [currentIndex]);
+
+  useEffect(() => () => {
+    if (trailerUrlRef.current) URL.revokeObjectURL(trailerUrlRef.current);
+  }, []);
 
   // Swipe logic states
   const [touchStart, setTouchStart] = useState<number | null>(null);
@@ -113,8 +141,9 @@ export default function HeroCarousel() {
     return () => clearInterval(timer);
   }, [currentIndex, isMuted]);
 
-  // Play current video and pause others
+  // Play current video and pause others (wait until the source is ready)
   useEffect(() => {
+    if (!trailerSrc) return;
     videoRefs.current.forEach((video, index) => {
       const ambientVideo = ambientVideoRefs.current[index];
       if (video) {
@@ -134,7 +163,7 @@ export default function HeroCarousel() {
         }
       }
     });
-  }, [currentIndex]);
+  }, [currentIndex, trailerSrc]);
 
   const currentItem = carouselItems[currentIndex];
 
@@ -147,7 +176,7 @@ export default function HeroCarousel() {
     >
       
       {/* Video Container (16:9 on mobile, absolute full-screen on desktop) */}
-      <div className="relative w-full aspect-video md:absolute md:inset-0 md:h-full md:aspect-auto z-10 bg-black">
+      <div className="relative w-full aspect-video md:absolute md:inset-0 md:h-full md:aspect-auto z-10 bg-black" style={{ backgroundImage: 'radial-gradient(circle at 30% 40%, #2a1a10 0%, #08070b 60%)' }}>
         {carouselItems.map((item, index) => (
           <div
             key={item.id}
@@ -160,7 +189,7 @@ export default function HeroCarousel() {
               ref={(el) => {
                 ambientVideoRefs.current[index] = el;
               }}
-              src={item.videoSrc}
+              src={index === currentIndex ? trailerSrc : undefined}
               className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[140%] h-[160%] object-cover blur-[60px] opacity-80 saturate-[1.5] pointer-events-none"
               muted={true}
               loop
@@ -172,7 +201,7 @@ export default function HeroCarousel() {
               ref={(el) => {
                 videoRefs.current[index] = el;
               }}
-              src={item.videoSrc}
+              src={index === currentIndex ? trailerSrc : undefined}
               className="w-full h-full object-cover relative z-10"
               muted={isMuted}
               loop
