@@ -80,12 +80,13 @@ npm run deploy
 # = opennextjs-cloudflare build && opennextjs-cloudflare deploy
 ```
 
-Worker config lives in `wrangler.jsonc` (`name: tott`, `.open-next/worker.js`,
+Worker config lives in `wrangler.worker.jsonc` (`name: tott`, `.open-next/worker.js`,
 assets in `.open-next/assets`, `nodejs_compat` for MongoDB).
 
 For Cloudflare **Pages** (https://tott-90q.pages.dev), the project is connected to
 GitHub and its build command is `npm run pages:build` with output directory
-`.pages-output`. That command builds the app, bundles the OpenNext Worker with
+`.pages-output`. Pages reads `wrangler.toml` for compatibility flags;
+`wrangler.worker.jsonc` is the Worker deploy config. That command builds the app, bundles the OpenNext Worker with
 `wrangler deploy --dry-run`, and assembles `_worker.js` + static assets into the
 Pages output. `scripts/build-pages.mjs` excludes the trailer MP4s.
 
