@@ -23,9 +23,23 @@ if (!existsSync(worker)) {
   throw new Error("Missing bundled worker — run wrangler deploy --dry-run first");
 }
 copyFileSync(worker, join(out, "_worker.js"));
+// Let Pages serve static files itself; the Worker only handles app routes.
+// Without these exclusions every poster/HTML request reaches the Worker,
+// which answers with its own 404 page.
 writeFileSync(
   join(out, "_routes.json"),
-  JSON.stringify({ version: 1, include: ["/*"], exclude: [] }),
+  JSON.stringify({
+    version: 1,
+    include: ["/*"],
+    exclude: [
+      "/_next/*",
+      "/about/*", "/contact/*", "/dmca/*", "/privacy-policy/*",
+      "/category/*", "/posters/*", "/images/*", "/js/*", "/css/*",
+      "/trailers/*",
+      "/*.png", "/*.jpg", "/*.jpeg", "/*.webp", "/*.svg", "/*.ico",
+      "/*.gif", "/*.webmanifest", "/*.txt", "/*.html",
+    ],
+  }),
 );
 
 console.log("Pages output ready at .pages-output");
