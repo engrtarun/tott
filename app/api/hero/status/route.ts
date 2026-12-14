@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { isAdminRequest } from "@/lib/admin-auth";
 import { getHeroState, getRuns, storageKind } from "@/lib/hero-store";
 import { getSettingsView } from "@/lib/settings-store";
+import { usesYouTubeApi } from "@/lib/youtube-meta";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -23,6 +24,10 @@ export async function GET(request: Request) {
   return NextResponse.json(
     {
       storage: storageKind(),
+      // Whether the deployment can see YOUTUBE_API_KEY: without it the
+      // refresh falls back to watch-page scraping and burns the Workers
+      // subrequest budget on Cloudflare IPs.
+      ytApi: usesYouTubeApi(),
       hero: {
         source: hero.source,
         updatedAt: hero.updatedAt,
