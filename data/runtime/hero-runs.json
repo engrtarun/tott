@@ -1,0 +1,274 @@
+[
+  {
+    "id": "088a0a80-d87e-40b1-ac68-985c78f436b9",
+    "startedAt": "2026-12-14T11:32:27.053Z",
+    "finishedAt": "2026-12-14T11:34:07.546Z",
+    "trigger": "manual",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "status": "ok",
+    "summary": {
+      "total": 18,
+      "kept": 15,
+      "replaced": 0,
+      "pinned": 3,
+      "errors": 0
+    },
+    "items": [
+      {
+        "id": "love-and-war-movie",
+        "title": "LOVE & WAR",
+        "action": "kept",
+        "from": "Tu2Akm0mWTM",
+        "currentScore": 115,
+        "reason": "Current trailer is still valid. Re-verified; no better candidate found.",
+        "rejected": []
+      },
+      {
+        "id": "avengers-doomsday-movie",
+        "title": "AVENGERS: DOOMSDAY",
+        "action": "kept",
+        "from": "WwXD5OTlyHg",
+        "currentScore": 120,
+        "reason": "Current trailer is still valid. Re-verified; no better candidate found.",
+        "rejected": []
+      },
+      {
+        "id": "dune-part-three-movie",
+        "title": "DUNE: PART THREE",
+        "action": "kept",
+        "from": "WTBnlP4IRRo",
+        "currentScore": 120,
+        "candidateScore": 118,
+        "reason": "Current trailer is still valid. Best candidate scored 118, not enough to replace 120.",
+        "rejected": [
+          {
+            "videoId": "MK6YskZ9jUI",
+            "title": "ड्यून पार्ट थ्री (Dune: Part Three) | Official Hindi Teaser Trailer",
+            "channel": "Warner Bros. India",
+            "reason": "title contains blocked word \"teaser\"; teaser, not a trailer"
+          }
+        ]
+      },
+      {
+        "id": "chor-nikal-ke-bhaga-2-movie",
+        "title": "CHOR NIKAL KE BHAGA 2",
+        "action": "kept",
+        "from": "GdQmEBFxuJg",
+        "currentScore": 115,
+        "reason": "Current trailer is still valid. Re-verified; no better candidate found.",
+        "rejected": []
+      },
+      {
+        "id": "jumanji-open-world-movie",
+        "title": "JUMANJI: OPEN WORLD",
+        "action": "kept",
+        "from": "70HigVtQ3cU",
+        "currentScore": 120,
+        "reason": "Current trailer is still valid",
+        "rejected": [
+          {
+            "videoId": "6O8MxphAFIQ",
+            "title": "Jumanji: Open World | Official Trailer | Exclusively In Cinemas on December 25th, 2026",
+            "channel": "Sony Pictures Entertainment India",
+            "reason": "channel \"Sony Pictures Entertainment India\" is not an approved official channel"
+          },
+          {
+            "videoId": "sa9J0BeZOkU",
+            "title": "Jumanji: Open World | Trailer - Hindi | Coming Soon",
+            "channel": "Sony Pictures Entertainment - Hindi",
+            "reason": "video does not allow embedding"
+          },
+          {
+            "videoId": "nIw1O3zvOfE",
+            "title": "JUMANJI: OPEN WORLD - New Trailer (4K)",
+            "channel": "Sony Pictures Entertainment",
+            "reason": "Hindi audio/title not detected"
+          }
+        ]
+      },
+      {
+        "id": "call-me-bae-2-series",
+        "title": "CALL ME BAE S2",
+        "action": "kept",
+        "from": "7NvpvLDMDss",
+        "currentScore": 115,
+        "reason": "Current trailer is still valid. Re-verified; no better candidate found.",
+        "rejected": []
+      },
+      {
+        "id": "maatrubhumi-movie",
+        "title": "MAATRUBHUMI",
+        "action": "kept",
+        "from": "fA8-gXDoAk8",
+        "currentScore": 110,
+        "reason": "Current trailer is still valid. Re-verified; no better candidate found.",
+        "rejected": []
+      },
+      {
+        "id": "eetha-movie",
+        "title": "EETHA",
+        "action": "kept",
+        "from": "nCa4BGy3MJ8",
+        "currentScore": 115,
+        "reason": "Current trailer is still valid. Re-verified; no better candidate found.",
+        "rejected": []
+      },
+      {
+        "id": "yeh-prem-mol-liya-movie",
+        "title": "YEH PREM MOL LIYA",
+        "action": "kept",
+        "from": "vdhNar4uxm4",
+        "currentScore": 115,
+        "reason": "Current trailer is still valid. Re-verified; no better candidate found.",
+        "rejected": []
+      },
+      {
+        "id": "maalik-movie",
+        "title": "MAALIK",
+        "action": "pinned",
+        "from": "4tUkrRrXl2Q",
+        "reason": "Pinned slide — never replaced automatically",
+        "rejected": []
+      },
+      {
+        "id": "love-aaj-kal-2-movie",
+        "title": "LOVE AAJ KAL 2",
+        "action": "pinned",
+        "from": "4QvqHwH_je8",
+        "reason": "Pinned slide — never replaced automatically",
+        "rejected": []
+      },
+      {
+        "id": "an-action-hero-movie",
+        "title": "AN ACTION HERO",
+        "action": "pinned",
+        "from": "vCTt_PnWHPg",
+        "reason": "Pinned slide — never replaced automatically",
+        "rejected": []
+      },
+      {
+        "id": "lovely-runner-series",
+        "title": "LOVELY RUNNER",
+        "action": "kept",
+        "from": "lKjQUFK8cWA",
+        "currentScore": 115,
+        "reason": "Current trailer is still valid",
+        "rejected": [
+          {
+            "videoId": "-RnD-C1e_80",
+            "title": "Lovely Runner - Official Trailer |KoreanDrama In Hindi Dubbed | WeTV Hindi",
+            "channel": "WeTV Hindi",
+            "reason": "channel \"WeTV Hindi\" is not an approved official channel"
+          },
+          {
+            "videoId": "gLc1StIpN0g",
+            "title": "Runner | Official Hindi Trailer",
+            "channel": "MVP Entertainment India",
+            "reason": "channel \"MVP Entertainment India\" is not an approved official channel; title is missing required phrase \"Lovely Runner\""
+          }
+        ]
+      },
+      {
+        "id": "hope-movie",
+        "title": "HOPE",
+        "action": "kept",
+        "from": "5zlfPKPmAjM",
+        "currentScore": 125,
+        "reason": "Current trailer is still valid",
+        "rejected": [
+          {
+            "videoId": "JK6ME0Uxr-o",
+            "title": "HOPE (Korean Movie) | Full Movie | Sci-Fi Action Thriller | Alien Invasion | HD VAJRA STAR ",
+            "channel": "VAJRA STAR ",
+            "reason": "channel \"VAJRA STAR \" is not an approved official channel; title contains blocked word \"full movie\"; title does not identify a trailer; duration is too long to be a trailer; Hindi audio/title not detected"
+          },
+          {
+            "videoId": "pFnjP-8gHVw",
+            "title": "Hope Korean Movie REVIEW | Deeksha Sharma",
+            "channel": "Filmi Indian",
+            "reason": "channel \"Filmi Indian\" is not an approved official channel; title contains blocked word \"review\"; title does not identify a trailer"
+          }
+        ]
+      },
+      {
+        "id": "tokyo-revengers-s4-series",
+        "title": "TOKYO REVENGERS S4",
+        "action": "kept",
+        "from": "J1oK9fvbOKc",
+        "currentScore": 110,
+        "reason": "Current trailer is still valid",
+        "rejected": [
+          {
+            "videoId": "y7n8DuYu4dU",
+            "title": "Tokyo Revengers Season 4 Hindi Trailer 🔥 | Official Trailer | Tokyo Revengers S4 Hindi",
+            "channel": "XDL PRODUCTION ",
+            "reason": "channel \"XDL PRODUCTION \" is not an approved official channel"
+          },
+          {
+            "videoId": "hYr6R7RZho4",
+            "title": "Tokyo Revengers Season 4 Hindi Trailer | Bonten Arc Hindi Dubbed",
+            "channel": "Hindi Ani Clips ",
+            "reason": "channel \"Hindi Ani Clips \" is not an approved official channel"
+          }
+        ]
+      },
+      {
+        "id": "sunshine-through-the-rain-series",
+        "title": "SUNSHINE THROUGH THE RAIN",
+        "action": "kept",
+        "from": "oFXNZmaq984",
+        "currentScore": 125,
+        "reason": "Current trailer is still valid",
+        "rejected": [
+          {
+            "videoId": "4g5NTMh348s",
+            "title": "Sunshine Through the Rain || official trailer ",
+            "channel": "THE STORY UNTOLD ",
+            "reason": "channel \"THE STORY UNTOLD \" is not an approved official channel; Hindi audio/title not detected"
+          },
+          {
+            "videoId": "u8KXjy0H3uQ",
+            "title": "[Trailer] Sunshine Through The Rain🌦️A Campus Romance Full Of Love, And Sweet Chaos! | New C-Drama",
+            "channel": "柠萌·中国时间 Linmon C-drama",
+            "reason": "channel \"柠萌·中国时间 Linmon C-drama\" is not an approved official channel; Hindi audio/title not detected"
+          }
+        ]
+      },
+      {
+        "id": "tumm-se-tumm-tak-series",
+        "title": "TUMM SE TUMM TAK",
+        "action": "kept",
+        "from": "eI7JIWD5-ho",
+        "currentScore": 120,
+        "candidateScore": 113,
+        "reason": "Current trailer is still valid. Best candidate scored 113, not enough to replace 120.",
+        "rejected": [
+          {
+            "videoId": "Gh4QYHG12kg",
+            "title": "Tumm Se Tumm Tak - तुम से तुम तक - New Show - Coming Soon - Zee TV",
+            "channel": "Zee TV",
+            "reason": "title does not identify a trailer"
+          }
+        ]
+      },
+      {
+        "id": "bigg-boss-show",
+        "title": "BIGG BOSS",
+        "action": "kept",
+        "from": "nw5vTPczlr4",
+        "currentScore": 105,
+        "candidateScore": 108,
+        "reason": "Current trailer is still valid. Best candidate scored 108, not enough to replace 105.",
+        "rejected": [
+          {
+            "videoId": "ERY6z3LLG2w",
+            "title": "Swagat Nahi Karoge? | Bigg Boss | 6th September | JioHotstar ",
+            "channel": "JioHotstar",
+            "reason": "title does not identify a trailer"
+          }
+        ]
+      }
+    ]
+  }
+]
