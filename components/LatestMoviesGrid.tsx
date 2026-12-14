@@ -89,7 +89,7 @@ export default function LatestMoviesGrid({
   }, []);
 
   const visibleDatabaseMovies = databaseMovies.filter((movie) => {
-    if (movie.tags?.includes("MHCU") || movie.tags?.includes("YRF Spy Universe") || movie.tags?.includes("Korean")) return false;
+    if (movie.tags?.includes("MHCU") || movie.tags?.includes("YRF Spy Universe") || movie.tags?.includes("Korean") || movie.tags?.includes("Hollywood")) return false;
     if (!searchQuery) return true;
 
     return movie.title.toLowerCase().includes(searchQuery)

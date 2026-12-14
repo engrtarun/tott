@@ -2,7 +2,7 @@
 
 TOTT is a cinematic catalog for movies and web series: a hero carousel, curated
 franchise rails (Maddock Horror Comedy Universe, YRF Spy Universe, Popular
-Korean Movies with Hindi dubs), a latest
+Korean Movies and Popcorn Ready? Hollywood with Hindi dubs), a latest
 releases grid, search, movie detail pages with a YouTube player, and an admin
 studio for publishing new titles.
 
