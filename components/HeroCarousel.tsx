@@ -21,7 +21,10 @@ function embedUrl(videoId: string) {
     enablejsapi: '1',
     color: 'white',
   });
-  return `https://www.youtube.com/embed/${videoId}?${params.toString()}`;
+  // youtube-nocookie.com serves the player without the tracking-cookie dance,
+  // which is what trips YouTube's "Sign in to confirm you're not a bot" gate
+  // on privacy-hardened browsers (Brave Shields, strict cookie blocking).
+  return `https://www.youtube-nocookie.com/embed/${videoId}?${params.toString()}`;
 }
 
 export default function HeroCarousel({ items }: { items: HeroItem[] }) {
@@ -158,7 +161,7 @@ export default function HeroCarousel({ items }: { items: HeroItem[] }) {
                 aria-hidden="true"
                 tabIndex={-1}
                 allow="autoplay; encrypted-media; picture-in-picture"
-                referrerPolicy="strict-origin-when-cross-origin"
+                referrerPolicy="origin"
                 onLoad={() => setFrameLoaded(true)}
                 className={`yt-hero-frame transition-opacity duration-700 ${
                   frameLoaded ? 'opacity-100' : 'opacity-0'
