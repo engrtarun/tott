@@ -126,6 +126,7 @@ export default function MoviePlayer({
   const [muted, setMuted] = useState(false);
   const [rate, setRate] = useState(1);
   const [fullscreen, setFullscreen] = useState(false);
+  const [pseudoFullscreen, setPseudoFullscreen] = useState(false);
   const [showControls, setShowControls] = useState(true);
   const [scrubbing, setScrubbing] = useState(false);
   const [resumeDismissed, setResumeDismissed] = useState(false);
@@ -174,6 +175,7 @@ export default function MoviePlayer({
     setIsPlaying(false);
     setCurrentTime(0);
     setDuration(0);
+    setPseudoFullscreen(false);
   }, []);
 
   const persistProgress = useCallback(() => {
@@ -222,6 +224,8 @@ export default function MoviePlayer({
             origin: window.location.origin,
             controls: 0,
             disablekb: 1,
+            fs: 0,
+            cc_load_policy: 0,
           },
           events: {
             onReady: (event) => {
@@ -310,11 +314,16 @@ export default function MoviePlayer({
     };
   }, [playing, ready, persistProgress]);
 
-  // Fullscreen change tracking.
+  // Fullscreen change tracking (with the WebKit-prefixed events Safari fires).
   useEffect(() => {
-    const onChange = () => setFullscreen(Boolean(document.fullscreenElement));
+    const doc = document as Document & { webkitFullscreenElement?: Element | null };
+    const onChange = () => setFullscreen(Boolean(doc.fullscreenElement ?? doc.webkitFullscreenElement));
     document.addEventListener('fullscreenchange', onChange);
-    return () => document.removeEventListener('fullscreenchange', onChange);
+    document.addEventListener('webkitfullscreenchange', onChange);
+    return () => {
+      document.removeEventListener('fullscreenchange', onChange);
+      document.removeEventListener('webkitfullscreenchange', onChange);
+    };
   }, []);
 
   const kickControls = useCallback(() => {
@@ -426,16 +435,56 @@ export default function MoviePlayer({
   }, [kickControls]);
 
   const toggleFullscreen = useCallback(() => {
-    const shell = shellRef.current;
+    type LegacyShell = HTMLDivElement & { webkitRequestFullscreen?: () => Promise<void> | void };
+    const shell = shellRef.current as LegacyShell | null;
+    const doc = document as Document & {
+      webkitFullscreenElement?: Element | null;
+      webkitExitFullscreen?: () => Promise<void> | void;
+      webkitFullscreenEnabled?: boolean;
+    };
     if (!shell) return;
-    try {
-      if (document.fullscreenElement) void document.exitFullscreen();
-      else void shell.requestFullscreen();
-    } catch {
-      // no-op
-    }
     kickControls();
-  }, [kickControls]);
+
+    const active = doc.fullscreenElement ?? doc.webkitFullscreenElement ?? null;
+    if (active) {
+      try {
+        if (typeof doc.exitFullscreen === 'function') void doc.exitFullscreen();
+        else if (typeof doc.webkitExitFullscreen === 'function') void doc.webkitExitFullscreen();
+      } catch {
+        // no-op
+      }
+      return;
+    }
+
+    if (pseudoFullscreen) {
+      setPseudoFullscreen(false);
+      return;
+    }
+
+    const request: (() => Promise<void> | void) | null =
+      typeof shell.requestFullscreen === 'function'
+        ? shell.requestFullscreen.bind(shell)
+        : typeof shell.webkitRequestFullscreen === 'function'
+          ? shell.webkitRequestFullscreen.bind(shell)
+          : null;
+
+    // Firefox < 64 and iOS Safari have no Element Fullscreen API at all, so the
+    // shell is pinned over the viewport with CSS instead of silently doing
+    // nothing when the user taps the button.
+    if (!request) {
+      setPseudoFullscreen(true);
+      return;
+    }
+
+    try {
+      const result = request();
+      if (result && typeof (result as Promise<void>).catch === 'function') {
+        (result as Promise<void>).catch(() => setPseudoFullscreen(true));
+      }
+    } catch {
+      setPseudoFullscreen(true);
+    }
+  }, [kickControls, pseudoFullscreen]);
 
   // Keyboard freedom while the player is open.
   useEffect(() => {
@@ -480,7 +529,8 @@ export default function MoviePlayer({
           seekBy(10);
           break;
         case 'Escape':
-          if (!document.fullscreenElement) closePlayer();
+          if (pseudoFullscreen) setPseudoFullscreen(false);
+          else if (!document.fullscreenElement) closePlayer();
           break;
         default:
           break;
@@ -489,7 +539,7 @@ export default function MoviePlayer({
 
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [playing, togglePlay, seekBy, changeVolume, toggleMute, toggleFullscreen, closePlayer]);
+  }, [playing, togglePlay, seekBy, changeVolume, toggleMute, toggleFullscreen, closePlayer, pseudoFullscreen]);
 
   // Scrubbing handlers for the custom seek bar.
   const barRef = useRef<HTMLDivElement | null>(null);
@@ -559,7 +609,7 @@ export default function MoviePlayer({
           {/* Custom player shell: everything lives here so fullscreen keeps the controls. */}
           <div
             ref={shellRef}
-            className="group relative w-full max-w-6xl aspect-video rounded-xl overflow-hidden shadow-2xl border border-white/10 bg-black"
+            className={`${pseudoFullscreen ? 'player-pseudo-fullscreen ' : ''}player-shell group relative w-full max-w-6xl aspect-video rounded-xl overflow-hidden shadow-2xl border border-white/10 bg-black`}
             onMouseLeave={() => setShowControls(false)}
           >
             {apiFailed ? (
@@ -574,7 +624,22 @@ export default function MoviePlayer({
                 allowFullScreen
               />
             ) : (
-              <div ref={containerRef} className="w-full h-full [&_iframe]:w-full [&_iframe]:h-full" />
+              <div
+                ref={containerRef}
+                className="w-full h-full [&_iframe]:w-full [&_iframe]:h-full [&_iframe]:pointer-events-none"
+              />
+            )}
+
+            {/* Click shield: keeps taps inside our player so nobody can jump to
+                YouTube (title, logo, cards) and toggles play/pause like a
+                normal video surface. Sits under the controls (z-30). */}
+            {!apiFailed && (
+              <button
+                type="button"
+                aria-label={isPlaying ? 'Pause video' : 'Play video'}
+                onClick={togglePlay}
+                className="absolute inset-0 z-[5] cursor-pointer focus:outline-none"
+              />
             )}
 
             {/* Resume prompt */}
@@ -715,7 +780,7 @@ export default function MoviePlayer({
                 </button>
 
                 <button onClick={toggleFullscreen} aria-label="Toggle fullscreen" className="p-1.5 hover:text-[#ff9800] transition-colors">
-                  {fullscreen ? <Minimize className="w-5 h-5" /> : <Maximize className="w-5 h-5" />}
+                  {fullscreen || pseudoFullscreen ? <Minimize className="w-5 h-5" /> : <Maximize className="w-5 h-5" />}
                 </button>
               </div>
             </div>

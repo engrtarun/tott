@@ -117,3 +117,26 @@ body {
     height: max(56.25vw, 85vh);
   }
 }
+
+/* Custom movie player: when the shell goes fullscreen it must fill the
+   viewport instead of keeping the 16:9 card size (Tailwind's aspect-video +
+   max-w-6xl otherwise leave large black bands on phones). */
+.player-shell:fullscreen,
+.player-shell:-webkit-full-screen,
+.player-pseudo-fullscreen {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  aspect-ratio: auto;
+  border-radius: 0;
+  border-width: 0;
+}
+
+/* CSS-only fallback for browsers without the Element Fullscreen API
+   (iOS Safari, older Firefox): pin the shell over the whole viewport. */
+.player-pseudo-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+}
