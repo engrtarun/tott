@@ -47,7 +47,9 @@ function itemForPrompt(item: HeroItem) {
     id: item.id,
     title: item.title,
     year: item.year,
-    language: item.trailer.requireHindi ? "English film, Hindi trailer required" : "Hindi",
+    language: item.trailer.requireHindi
+      ? `${item.trailer.origin ?? "Non-Hindi"} origin, Hindi trailer/dub required`
+      : item.trailer.origin ?? "Hindi",
     currentTrailerId: item.trailer.youtubeId,
     officialChannels: item.trailer.channels ?? [],
     notes: item.trailer.match?.length ? `title must contain: ${item.trailer.match.join(", ")}` : undefined,
@@ -63,7 +65,7 @@ export function buildTrailerPrompt(items: HeroItem[]): string {
     "Hard rules:",
     "1. Only return videos uploaded by one of the listed official channels. Never use a fan channel, news channel, reaction channel, or re-upload.",
     "2. Only an actual trailer. No teaser, clip, scene, review, reaction, breakdown, interview, making-of, fan-made, AI-generated, mashup, or full movie.",
-    "3. For English-origin titles the trailer must be Hindi (Hindi audio or an official Hindi-language trailer).",
+    "3. For any non-Hindi-origin title (English, Korean, anime, Chinese, etc.) the trailer must be Hindi (Hindi audio or an official Hindi-dubbed trailer).",
     "4. The video id must be a real 11-character YouTube id that you found. Never guess or construct an id.",
     "5. If you are not confident, return an empty candidates array. A wrong id is worse than no id.",
     "6. Put the best candidate first.",
@@ -380,7 +382,9 @@ async function groqRequest(
       // parsing on the way out keeps this compatible with every Groq model.
       ...(useSearch ? { tools: [{ type: "browser_search" }], tool_choice: "required" } : {}),
     }),
-    signal: AbortSignal.timeout(90_000),
+    // Browser search on top of the model can legitimately take over a
+    // minute; the first production run died at90s with a timeout error.
+    signal: AbortSignal.timeout(150_000),
   });
 
   const raw = await response.text();

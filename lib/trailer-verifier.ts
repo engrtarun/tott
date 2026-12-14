@@ -68,7 +68,7 @@ export const DEFAULT_EXCLUDE = [
   "episode",
 ];
 
-const TRAILER_WORDS = ["trailer", "ट्रेलर", "official trailer"];
+const TRAILER_WORDS = ["trailer", "ट्रेलर", "official trailer", "promo", "प्रोमो"];
 const TEASER_WORDS = ["teaser", "टीज़र", "टीजर"];
 
 export function normalizeText(value: string): string {

@@ -16,7 +16,7 @@ import {
   type Verification,
   type VideoMeta,
 } from "./trailer-verifier";
-import { checkEmbeddable, fetchVideoMeta } from "./youtube-meta";
+import { checkEmbeddable, fetchVideoMeta, fetchVideoMetas, usesYouTubeApi } from "./youtube-meta";
 import { searchQueryFor, searchYouTube } from "./youtube-search";
 
 const CURRENT_TRUST_MS = 3 * 24 * 60 * 60 * 1000;
@@ -165,6 +165,47 @@ export async function runHeroRefresh(options: RefreshOptions = {}): Promise<Hero
     }
     if (failures.length > 0) providerError = failures.join(" | ");
 
+    // With YOUTUBE_API_KEY every lookup goes through the official API, so the
+    // run prefatches all current trailers and AI candidates in one batched
+    // videos.list call. That keeps the whole refresh well under the Workers
+    //50-subrequest limit and off the watch-page scraper that Cloudflare IPs
+    // get429'd on. Without a key nothing is prefetched and the old per-id
+    // budgeted path runs unchanged (local dev).
+    const apiMode = usesYouTubeApi();
+    const metaCache = new Map<string, VideoMeta>();
+    const fillCache = async (ids: string[]) => {
+      if (!apiMode) return;
+      const missing = ids.filter(
+        (id) => /^[\w-]{11}$/.test(id) && !metaCache.has(id),
+      );
+      if (missing.length === 0) return;
+      try {
+        const metas = await fetchVideoMetas(missing);
+        for (const [id, meta] of metas) metaCache.set(id, meta);
+      } catch {
+        // A failed batch must not break the run: lazy per-id fetches below
+        // still apply, and any error keeps the current trailer safe.
+      }
+    };
+
+    if (apiMode) {
+      const prefetchIds: string[] = [];
+      for (const item of items) {
+        if (item.pin) continue;
+        const verifiedAt = item.trailer.verifiedAt ? Date.parse(item.trailer.verifiedAt) : NaN;
+        const currentFresh =
+          item.trailer.verified === true &&
+          Number.isFinite(verifiedAt) &&
+          Date.now() - verifiedAt < CURRENT_TRUST_MS &&
+          typeof item.trailer.score === "number";
+        if (!currentFresh) prefetchIds.push(item.trailer.youtubeId);
+      }
+      for (const candidates of proposal.values()) {
+        for (const candidate of candidates) prefetchIds.push(candidate.videoId);
+      }
+      await fillCache(prefetchIds);
+    }
+
     const itemResults: HeroRunItem[] = [];
     const summary = emptySummary(items.length);
     let metadataBudget = METADATA_BUDGET;
@@ -207,10 +248,15 @@ export async function runHeroRefresh(options: RefreshOptions = {}): Promise<Hero
       if (currentFresh) {
         currentValid = true;
         currentScore = item.trailer.score ?? SCORE_THRESHOLD;
-      } else if (metadataBudget > 0) {
-        metadataBudget -= 1;
+      } else if (metadataBudget > 0 || metaCache.has(item.trailer.youtubeId)) {
         try {
-          currentMeta = await fetchVideoMeta(item.trailer.youtubeId);
+          const cached = metaCache.get(item.trailer.youtubeId);
+          if (cached) {
+            currentMeta = cached;
+          } else {
+            metadataBudget -= 1;
+            currentMeta = await fetchVideoMeta(item.trailer.youtubeId);
+          }
           currentWasChecked = true;
           const verification = verifyCandidate(item, currentMeta, {
             now: new Date(),
@@ -254,6 +300,7 @@ export async function runHeroRefresh(options: RefreshOptions = {}): Promise<Hero
             reason: `YouTube search: ${video.channel || "unknown channel"}`,
             source: "search",
           }));
+          await fillCache(candidates.map((candidate) => candidate.videoId));
         } catch (error) {
           rejected.push({
             videoId: "",
@@ -272,6 +319,9 @@ export async function runHeroRefresh(options: RefreshOptions = {}): Promise<Hero
       const checked: CheckedCandidate[] = [];
       const seen = new Set<string>();
 
+      // API mode: verify this slide's candidates in one batched call.
+      await fillCache(candidates.map((candidate) => candidate.videoId));
+
       const examine = async (candidate: Candidate) => {
         if (seen.has(candidate.videoId)) return;
         seen.add(candidate.videoId);
@@ -288,16 +338,17 @@ export async function runHeroRefresh(options: RefreshOptions = {}): Promise<Hero
           }
           return;
         }
-        if (metadataBudget <= 0) {
+        const cached = metaCache.get(candidate.videoId);
+        if (!cached && metadataBudget <= 0) {
           rejected.push({
             videoId: candidate.videoId,
             reason: "Skipped: run budget exhausted",
           });
           return;
         }
-        metadataBudget -= 1;
+        if (!cached) metadataBudget -= 1;
         try {
-          const meta = await fetchVideoMeta(candidate.videoId);
+          const meta = cached ?? (await fetchVideoMeta(candidate.videoId));
           const verification = verifyCandidate(item, meta, {
             now: new Date(),
             confidence: candidate.confidence,
@@ -335,13 +386,15 @@ export async function runHeroRefresh(options: RefreshOptions = {}): Promise<Hero
         searchBudget -= 1;
         try {
           const found = await searchYouTube(searchQueryFor(item), 12);
-          for (const video of pickSearchCandidates(item, found)) {
-            await examine({
-              videoId: video.videoId,
-              confidence: 0.3,
-              reason: `YouTube search fallback: ${video.channel || "unknown channel"}`,
-              source: "search",
-            });
+          const fallbackPicks = pickSearchCandidates(item, found).map((video) => ({
+            videoId: video.videoId,
+            confidence: 0.3,
+            reason: `YouTube search fallback: ${video.channel || "unknown channel"}`,
+            source: "search" as const,
+          }));
+          await fillCache(fallbackPicks.map((candidate) => candidate.videoId));
+          for (const candidate of fallbackPicks) {
+            await examine(candidate);
           }
         } catch (error) {
           rejected.push({
@@ -362,7 +415,10 @@ export async function runHeroRefresh(options: RefreshOptions = {}): Promise<Hero
 
       const best = checked[0];
 
-      if (best && best.meta.videoId !== item.trailer.youtubeId) {
+      // API mode already knows the real embeddable flag from videos.list, and
+      // the guard rejects embeddable:false candidates, so the oEmbed
+      // confirmation request is only needed on the scrape path.
+      if (best && best.meta.videoId !== item.trailer.youtubeId && !apiMode) {
         if (embedBudget > 0) {
           embedBudget -= 1;
           const embeddable = await checkEmbeddable(best.meta.videoId);

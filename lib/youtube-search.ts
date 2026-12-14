@@ -1,4 +1,5 @@
 import type { HeroItem } from "./hero-types";
+import { YOUTUBE_API_BASE, youtubeApiKey } from "./youtube-meta";
 
 const USER_AGENT =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 " +
@@ -76,6 +77,38 @@ function collectVideoRenderers(node: unknown, out: VideoRenderer[] = []): VideoR
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export async function searchYouTube(query: string, limit = 8): Promise<SearchVideo[]> {
+  const apiKey = youtubeApiKey();
+  if (apiKey) {
+    const url = new URL(`${YOUTUBE_API_BASE}/search`);
+    url.searchParams.set("part", "snippet");
+    url.searchParams.set("type", "video");
+    url.searchParams.set("maxResults", String(Math.min(Math.max(limit, 1), 50)));
+    url.searchParams.set("q", query);
+    url.searchParams.set("key", apiKey);
+    const response = await fetch(url, {
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(30_000),
+    });
+    if (!response.ok) throw new Error(`YouTube search API returned ${response.status}`);
+    const body = (await response.json()) as {
+      items?: Array<{
+        id?: { videoId?: string };
+        snippet?: { title?: string; channelTitle?: string; publishedAt?: string };
+      }>;
+    };
+    const videos = (body.items ?? [])
+      .map((entry) => ({
+        videoId: entry.id?.videoId ?? "",
+        title: entry.snippet?.title ?? "",
+        channel: entry.snippet?.channelTitle ?? "",
+        published: entry.snippet?.publishedAt ?? "",
+        length: "",
+      }))
+      .filter((video) => /^[\w-]{11}$/.test(video.videoId));
+    if (videos.length === 0) throw new Error("YouTube search returned no videos");
+    return videos.slice(0, limit);
+  }
+
   const url = new URL("https://www.youtube.com/results");
   url.searchParams.set("search_query", query);
   url.searchParams.set("hl", "en");

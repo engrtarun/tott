@@ -1,7 +1,8 @@
 # TOTT — Watch Movies & Web Series
 
 TOTT is a cinematic catalog for movies and web series: a hero carousel, curated
-franchise rails (Maddock Horror Comedy Universe, YRF Spy Universe), a latest
+franchise rails (Maddock Horror Comedy Universe, YRF Spy Universe, Popular
+Korean Movies with Hindi dubs), a latest
 releases grid, search, movie detail pages with a YouTube player, and an admin
 studio for publishing new titles.
 
@@ -44,6 +45,7 @@ Open http://localhost:3000. Admin panel: http://localhost:3000/admin
 | --- | --- |
 | `MONGODB_URI` | MongoDB connection for `/api/movies` and admin-published titles (optional — trailer automation does not need it when GitHub storage is configured) |
 | `GITHUB_TOKEN`, `GITHUB_REPO` | GitHub repo used as cloud storage for the hero lineup, run history, refresh lock and saved API keys when MongoDB is absent. `GITHUB_REPO` is `owner/name`; optional `GITHUB_BRANCH` (default: the repo default branch) and `GITHUB_STATE_PATH` (default: `data/runtime`). The token needs **Contents: Read and write** on that repo. State commits are prefixed `[Skip CI]` so Cloudflare Pages never rebuilds on them. |
+| `YOUTUBE_API_KEY` | Official YouTube Data API v3 key. strongly recommended in production: verification and search then run through the API (one `videos.list` per 50 ids), avoiding YouTube 429s on Cloudflare IPs and the Workers 50-subrequest limit. Falls back to scraping without it. |
 | `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET` | Admin login and signed 8-hour session cookie; the session secret also encrypts saved API keys when `SETTINGS_SECRET` is absent |
 | `SETTINGS_SECRET` | Encrypts Gemini/Grok/Groq keys saved in the admin panel (falls back to `ADMIN_SESSION_SECRET`) |
 | `GEMINI_API_KEY`, `XAI_API_KEY`, `GROQ_API_KEY` | Optional fallback AI keys when none is saved in the admin panel |

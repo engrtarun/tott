@@ -66,6 +66,132 @@ function extractJson(html: string, marker: string): unknown {
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
+export const YOUTUBE_API_BASE = "https://www.googleapis.com/youtube/v3";
+
+/**
+ * Official YouTube Data API v3 key. When present, all metadata and search
+ * traffic goes through the API: one videos.list call can verify up to 50
+ * ids (1 quota unit), which avoids both Cloudflare-IP rate limiting (429)
+ * and the Workers50-subrequest-per-invocation limit that broke the first
+ * production refresh. Without a key the app falls back to scraping.
+ */
+export function youtubeApiKey(): string | undefined {
+  const key = process.env.YOUTUBE_API_KEY?.trim();
+  return key ? key : undefined;
+}
+
+export function usesYouTubeApi(): boolean {
+  return Boolean(youtubeApiKey());
+}
+
+function iso8601DurationSeconds(iso: string): number {
+  const match = /^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(iso.trim());
+  if (!match) return 0;
+  return Number(match[1] ?? 0) * 3600 + Number(match[2] ?? 0) * 60 + Number(match[3] ?? 0);
+}
+
+type ApiVideo = {
+  id?: string;
+  snippet?: {
+    title?: string;
+    channelTitle?: string;
+    publishedAt?: string;
+    description?: string;
+    liveBroadcastContent?: string;
+  };
+  contentDetails?: { duration?: string };
+  status?: {
+    uploadStatus?: string;
+    privacyStatus?: string;
+    embeddable?: boolean;
+  };
+  liveStreamingDetails?: { liveBroadcastContent?: string };
+};
+
+function unavailableMeta(videoId: string): VideoMeta {
+  return {
+    videoId,
+    title: "",
+    channel: "",
+    durationSeconds: 0,
+    publishedAt: "",
+    playable: false,
+    embeddable: false,
+    error: "video is unavailable (YouTube API returned no data for this id)",
+  };
+}
+
+function metaFromApi(video: ApiVideo): VideoMeta {
+  const snippet = video.snippet ?? {};
+  const status = video.status ?? {};
+  const liveContent =
+    video.liveStreamingDetails?.liveBroadcastContent ?? snippet.liveBroadcastContent;
+  const uploadStatus = status.uploadStatus;
+  const privacy = status.privacyStatus;
+  const playable =
+    privacy === "public" &&
+    uploadStatus !== "failed" &&
+    uploadStatus !== "rejected" &&
+    uploadStatus !== "deleted";
+
+  return {
+    videoId: typeof video.id === "string" ? video.id : "",
+    title: snippet.title ?? "",
+    channel: snippet.channelTitle ?? "",
+    durationSeconds: iso8601DurationSeconds(video.contentDetails?.duration ?? ""),
+    publishedAt: snippet.publishedAt ?? "",
+    description: snippet.description,
+    playable,
+    live: liveContent === "live" || liveContent === "upcoming",
+    embeddable: typeof status.embeddable === "boolean" ? status.embeddable : undefined,
+    error: playable
+      ? undefined
+      : `video is not available (privacy: ${privacy || "unknown"}, upload: ${uploadStatus || "unknown"})`,
+  };
+}
+
+/**
+ * Batch metadata lookup. With YOUTUBE_API_KEY this is one videos.list per
+ *50 ids; without it, sequential watch-page scrapes (dev/local only —
+ * Cloudflare IPs get429). A platform/network failure throws so callers can
+ * treat it as "could not re-check" and keep the current trailer; a video the
+ * API simply does not know about becomes an error meta that the guard
+ * rejects.
+ */
+export async function fetchVideoMetas(videoIds: string[]): Promise<Map<string, VideoMeta>> {
+  const ids = [...new Set(videoIds)].filter((id) => /^[\w-]{11}$/.test(id));
+  const result = new Map<string, VideoMeta>();
+  if (ids.length === 0) return result;
+
+  const key = youtubeApiKey();
+  if (key) {
+    for (let index = 0; index < ids.length; index += 50) {
+      const chunk = ids.slice(index, index + 50);
+      const url = new URL(`${YOUTUBE_API_BASE}/videos`);
+      url.searchParams.set("part", "snippet,contentDetails,status,liveStreamingDetails");
+      url.searchParams.set("id", chunk.join(","));
+      url.searchParams.set("key", key);
+      const response = await fetch(url, {
+        headers: { Accept: "application/json" },
+        signal: AbortSignal.timeout(30_000),
+      });
+      if (!response.ok) throw new Error(`YouTube API returned ${response.status}`);
+      const body = (await response.json()) as { items?: ApiVideo[] };
+      const found = new Map<string, VideoMeta>();
+      for (const video of body.items ?? []) {
+        if (typeof video.id === "string") found.set(video.id, metaFromApi(video));
+      }
+      for (const id of chunk) result.set(id, found.get(id) ?? unavailableMeta(id));
+    }
+    return result;
+  }
+
+  for (const id of ids) {
+    result.set(id, await fetchVideoMeta(id));
+  }
+  return result;
+}
+
 async function fetchWatchPage(videoId: string): Promise<string> {
   const url = new URL("https://www.youtube.com/watch");
   url.searchParams.set("v", videoId);
@@ -102,6 +228,12 @@ async function fetchWatchPage(videoId: string): Promise<string> {
  * distinguish "video is bad" from "we could not check right now".
  */
 export async function fetchVideoMeta(videoId: string): Promise<VideoMeta> {
+  if (usesYouTubeApi()) {
+    const metas = await fetchVideoMetas([videoId]);
+    const meta = metas.get(videoId);
+    if (!meta) throw new Error("YouTube API returned no data for this video");
+    return meta;
+  }
   const html = await fetchWatchPage(videoId);
   const player = extractJson(html, "ytInitialPlayerResponse") as PlayerResponse | null;
   if (!player?.videoDetails) {

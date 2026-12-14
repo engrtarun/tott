@@ -533,6 +533,225 @@
         "Comedy",
         "Thriller"
       ]
+    },
+    {
+      "id": "lovely-runner-series",
+      "title": "LOVELY RUNNER",
+      "badge": "K-DRAMA PICK",
+      "genre": "Korean | Hindi Dubbed | Romance, Fantasy",
+      "description": "HINDI DUBBED K-DRAMA",
+      "certification": "U/A 13+",
+      "year": 2025,
+      "synopsis": "A fan travels back in time to save her idol, rewriting fate one moment at a time.",
+      "tags": [
+        "K-Drama",
+        "Romance",
+        "Fantasy",
+        "Hindi Dubbed"
+      ],
+      "trailer": {
+        "youtubeId": "lKjQUFK8cWA",
+        "title": "Lovely Runner - Official Trailer | Korean Drama In Hindi Dubbed",
+        "channel": "MX Player by Prime Video",
+        "durationSeconds": 72,
+        "query": "Lovely Runner official trailer hindi dubbed",
+        "match": [
+          "Lovely Runner"
+        ],
+        "channels": [
+          "MX Player by Prime Video"
+        ],
+        "requireHindi": true,
+        "origin": "Korean",
+        "exclude": [
+          "song",
+          "reaction",
+          "review",
+          "teaser"
+        ]
+      }
+    },
+    {
+      "id": "hope-movie",
+      "title": "HOPE",
+      "badge": "K-MOVIE PICK",
+      "genre": "Korean | Hindi Dubbed | Sci-Fi, Thriller",
+      "description": "HINDI DUBBED KOREAN BLOCKBUSTER",
+      "certification": "U/A 16+",
+      "year": 2026,
+      "synopsis": "A gripping Korean sci-fi thriller where a fragile hope stands between humanity and catastrophe.",
+      "tags": [
+        "K-Movie",
+        "Sci-Fi",
+        "Thriller",
+        "Hindi Dubbed"
+      ],
+      "trailer": {
+        "youtubeId": "5zlfPKPmAjM",
+        "title": "HOPE Official Hindi Trailer (2026) | Na Hongjin | Hwang Jungmin, Zo Insung | Korean Sci-Fi Thriller",
+        "channel": "Star Entertainment Hindi",
+        "durationSeconds": 102,
+        "query": "HOPE Korean movie official hindi trailer2026",
+        "match": [
+          "HOPE"
+        ],
+        "channels": [
+          "Star Entertainment Hindi"
+        ],
+        "requireHindi": true,
+        "origin": "Korean",
+        "exclude": [
+          "song",
+          "reaction",
+          "review",
+          "teaser"
+        ]
+      }
+    },
+    {
+      "id": "tokyo-revengers-s4-series",
+      "title": "TOKYO REVENGERS S4",
+      "badge": "ANIME PICK",
+      "genre": "Japanese Anime | Hindi Dubbed | Action, Drama",
+      "description": "HINDI DUBBED ANIME",
+      "certification": "U/A 16+",
+      "year": 2026,
+      "synopsis": "The gang wars escalate as the timeline's future hangs on one last fight.",
+      "tags": [
+        "Anime",
+        "Action",
+        "Drama",
+        "Hindi Dubbed"
+      ],
+      "trailer": {
+        "youtubeId": "J1oK9fvbOKc",
+        "title": "Tokyo Revengers Season 4 \"War of the Three Titans Arc\" —Trailer In Hindi Dub",
+        "channel": "HitDub Studio",
+        "durationSeconds": 99,
+        "query": "Tokyo Revengers season4 official trailer hindi dub",
+        "match": [
+          "Tokyo Revengers"
+        ],
+        "channels": [
+          "HitDub Studio"
+        ],
+        "requireHindi": true,
+        "origin": "Japanese anime",
+        "exclude": [
+          "song",
+          "reaction",
+          "review",
+          "teaser"
+        ]
+      }
+    },
+    {
+      "id": "sunshine-through-the-rain-series",
+      "title": "SUNSHINE THROUGH THE RAIN",
+      "badge": "C-DRAMA PICK",
+      "genre": "Chinese | Hindi Dubbed | Drama, Romance",
+      "description": "HINDI DUBBED CHINESE DRAMA",
+      "certification": "U/A 13+",
+      "year": 2026,
+      "synopsis": "Two souls caught between duty and desire find each other after the storm.",
+      "tags": [
+        "C-Drama",
+        "Drama",
+        "Romance",
+        "Hindi Dubbed"
+      ],
+      "trailer": {
+        "youtubeId": "oFXNZmaq984",
+        "title": "Sunshine Through The Rain - Official Hindi Trailer | Chinese Drama In Hindi | Amazon MX Player",
+        "channel": "KWave Insider",
+        "durationSeconds": 111,
+        "query": "Sunshine Through The Rain official trailer hindi chinese drama",
+        "match": [
+          "Sunshine Through The Rain"
+        ],
+        "channels": [
+          "KWave Insider"
+        ],
+        "requireHindi": true,
+        "origin": "Chinese",
+        "exclude": [
+          "song",
+          "reaction",
+          "review",
+          "teaser"
+        ]
+      }
+    },
+    {
+      "id": "tumm-se-tumm-tak-series",
+      "title": "TUMM SE TUMM TAK",
+      "badge": "TV SERIAL PICK",
+      "genre": "Hindi | Drama, Romance",
+      "description": "NEW EPISODES MON-FRI",
+      "certification": "U/A 13+",
+      "year": 2026,
+      "synopsis": "Two stubborn hearts keep colliding in a story where every silence says more than words.",
+      "tags": [
+        "TV Serial",
+        "Drama",
+        "Romance"
+      ],
+      "trailer": {
+        "youtubeId": "eI7JIWD5-ho",
+        "title": "Tumm Se Tumm Tak - तुम से तुम तक - 14th December At 8:30 PM - Promo - @zeetv",
+        "channel": "Zee TV",
+        "durationSeconds": 55,
+        "query": "Tumm Se Tumm Tak serial official promo",
+        "match": [
+          "Tumm Se Tumm Tak"
+        ],
+        "channels": [
+          "Zee TV"
+        ],
+        "requireHindi": true,
+        "origin": "Hindi",
+        "exclude": [
+          "episode",
+          "reaction",
+          "review"
+        ]
+      }
+    },
+    {
+      "id": "bigg-boss-show",
+      "title": "BIGG BOSS",
+      "badge": "REALITY PICK",
+      "genre": "Hindi | Reality, Drama",
+      "description": "STREAMING ON JIOHOTSTAR",
+      "certification": "U/A 16+",
+      "year": 2026,
+      "synopsis": "India's biggest reality house returns with new contestants, new alliances and weekly twists.",
+      "tags": [
+        "Reality",
+        "Drama",
+        "Hindi"
+      ],
+      "trailer": {
+        "youtubeId": "nw5vTPczlr4",
+        "title": "Bigg Boss | Official Trailer | Streaming 6th September | JioHotstar",
+        "channel": "JioHotstar",
+        "durationSeconds": 70,
+        "query": "Bigg Boss official trailer hindi",
+        "match": [
+          "Bigg Boss"
+        ],
+        "channels": [
+          "JioHotstar",
+          "Colors",
+          "Voot"
+        ],
+        "origin": "Hindi",
+        "exclude": [
+          "reaction",
+          "review",
+          "song"
+        ]
+      }
     }
   ]
 }

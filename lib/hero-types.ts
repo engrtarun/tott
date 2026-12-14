@@ -21,6 +21,8 @@ export type TrailerConfig = {
   exclude?: string[];
   /** English-origin titles must have a Hindi trailer. */
   requireHindi?: boolean;
+  /** Content origin, e.g. "Korean", "Japanese anime", "Chinese". Used in the AI prompt. */
+  origin?: string;
   /** Teasers are rejected unless this is explicitly true. */
   allowTeaser?: boolean;
   /** Reject anything published before this ISO date. */
