@@ -44,6 +44,9 @@ next-env.d.ts
 .wrangler/
 .pages-output/
 
+# local runtime state (settings, hero state) used when MongoDB is absent
+/.data/
+
 # large media files
 *.mp4
 /Trailers/

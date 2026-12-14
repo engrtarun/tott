@@ -49,6 +49,14 @@ export default function LatestMoviesGrid({
     const loadMovies = async () => {
       try {
         const response = await fetch("/api/movies", { cache: "no-store" });
+        if (response.status === 503) {
+          // Local dev without MongoDB: the static catalog is still valid.
+          if (isActive) {
+            setDatabaseMovies([]);
+            setLoadFailed(false);
+          }
+          return;
+        }
         if (!response.ok) throw new Error("Movie list request failed");
 
         const data: ApiMovie[] = await response.json();

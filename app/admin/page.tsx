@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { Lock, Plus, Trash2, Image as ImageIcon, Video, Play, Upload } from "lucide-react";
+import Link from "next/link";
+import { Lock, Plus, Trash2, Image as ImageIcon, Video, Play, Upload, Sparkles } from "lucide-react";
 
 type AdminMovie = {
   _id: string;
@@ -278,9 +279,18 @@ export default function AdminPage() {
             <h1 className="text-3xl font-bold" style={{ color: BRAND_COLOR }}>TOTT Admin Studio</h1>
             <p className="text-zinc-400 mt-1">Publish and manage movies</p>
           </div>
-          <button onClick={handleLogout} className="text-sm text-zinc-400 hover:text-white">
-            Logout
-          </button>
+          <div className="flex items-center gap-4">
+            <Link
+              href="/admin/automation"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#ff9800]/40 bg-[#ff9800]/10 px-4 py-2 text-sm font-bold text-[#ff9800] hover:bg-[#ff9800]/20 transition-colors"
+            >
+              <Sparkles className="w-4 h-4" />
+              Trailer Automation
+            </Link>
+            <button onClick={handleLogout} className="text-sm text-zinc-400 hover:text-white">
+              Logout
+            </button>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">

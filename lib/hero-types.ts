@@ -1,0 +1,106 @@
+export type TrailerConfig = {
+  youtubeId: string;
+  title?: string;
+  channel?: string;
+  /** Human label such as "2w ago"; kept for backwards compatibility. */
+  published?: string;
+  /** ISO timestamp from YouTube, used for the old-trailer guard. */
+  publishedAt?: string;
+  durationSeconds?: number;
+  verified?: boolean;
+  verifiedAt?: string;
+  score?: number;
+  source?: "seed" | "ai" | "search";
+  /** Search query used when the AI has no candidate. */
+  query?: string;
+  /** Every phrase must appear in the candidate title. */
+  match?: string[];
+  /** Official YouTube channels allowed for this title. */
+  channels?: string[];
+  prefer?: string[];
+  exclude?: string[];
+  /** English-origin titles must have a Hindi trailer. */
+  requireHindi?: boolean;
+  /** Teasers are rejected unless this is explicitly true. */
+  allowTeaser?: boolean;
+  /** Reject anything published before this ISO date. */
+  minPublishedAt?: string;
+};
+
+export type HeroItem = {
+  id: string;
+  title: string;
+  badge: string;
+  genre: string;
+  description: string;
+  certification: string;
+  year?: number | string;
+  director?: string;
+  stars?: string;
+  synopsis?: string;
+  tags?: string[];
+  /** Pinned slides are never replaced automatically. */
+  pin?: boolean;
+  trailer: TrailerConfig;
+};
+
+export type HeroDocument = {
+  updatedAt: string;
+  source?: string;
+  items: HeroItem[];
+};
+
+export type RunAction = "kept" | "replaced" | "pinned" | "skipped" | "error";
+
+export type RejectedCandidate = {
+  videoId: string;
+  title?: string;
+  channel?: string;
+  reason: string;
+};
+
+export type HeroRunItem = {
+  id: string;
+  title: string;
+  action: RunAction;
+  from?: string;
+  to?: string;
+  currentScore?: number;
+  candidateScore?: number;
+  reason: string;
+  rejected: RejectedCandidate[];
+};
+
+export type HeroRun = {
+  id: string;
+  startedAt: string;
+  finishedAt: string;
+  trigger: string;
+  provider: string;
+  model?: string;
+  status: "ok" | "partial" | "error" | "locked";
+  summary: {
+    total: number;
+    kept: number;
+    replaced: number;
+    pinned: number;
+    errors: number;
+  };
+  providerError?: string;
+  items: HeroRunItem[];
+};
+
+export function normalizeHeroItem(value: unknown): HeroItem | null {
+  if (!value || typeof value !== "object") return null;
+  const item = value as Partial<HeroItem>;
+  if (!item.id || !item.title || !item.trailer?.youtubeId) return null;
+  if (!/^[\w-]{11}$/.test(item.trailer.youtubeId)) return null;
+  return item as HeroItem;
+}
+
+export function normalizeHeroItems(values: unknown): HeroItem[] {
+  if (!Array.isArray(values)) return [];
+  return values
+    .map((value) => normalizeHeroItem(value))
+    .filter((value): value is HeroItem => value !== null);
+}

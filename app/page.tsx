@@ -7,6 +7,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import HeroCarousel from '@/components/HeroCarousel';
 import LatestMoviesGrid from '@/components/LatestMoviesGrid';
+import { getHeroItems } from '@/lib/hero-store';
 
 type HomepageMovie = {
   id: string;
@@ -32,26 +33,27 @@ export default async function YouTubeGoldmine({
   const resolvedParams = await searchParams;
   const searchQuery = resolvedParams?.search?.toLowerCase() || '';
 
-  // Fetch from MongoDB
+  // Fetch from MongoDB when configured; the static catalog works without it.
   let dbMovies: HomepageMovie[] = [];
-  try {
-    if (!process.env.MONGODB_URI) throw new Error("MONGODB_URI is not configured");
-    const client = await getMongoClient();
-    const db = client.db('tott_movies');
-    const rawMovies = await db.collection('movies').find({}).sort({ createdAt: -1 }).toArray();
-    
-    dbMovies = rawMovies.map((m) => ({
-      id: m._id.toString(),
-      title: m.title || "Untitled",
-      year: m.year || "",
-      poster: m.thumbnailUrl || "",
-      tags: m.tags || [],
-      qualityBadges: m.qualityBadges || [],
-      quality: (m.qualityBadges && m.qualityBadges.length > 0) ? m.qualityBadges[0] : 'HD',
-      genre: "TOTT", 
-    }));
-  } catch (error) {
-    console.error("Failed to fetch movies from DB:", error);
+  if (process.env.MONGODB_URI) {
+    try {
+      const client = await getMongoClient();
+      const db = client.db('tott_movies');
+      const rawMovies = await db.collection('movies').find({}).sort({ createdAt: -1 }).toArray();
+
+      dbMovies = rawMovies.map((m) => ({
+        id: m._id.toString(),
+        title: m.title || "Untitled",
+        year: m.year || "",
+        poster: m.thumbnailUrl || "",
+        tags: m.tags || [],
+        qualityBadges: m.qualityBadges || [],
+        quality: (m.qualityBadges && m.qualityBadges.length > 0) ? m.qualityBadges[0] : 'HD',
+        genre: "TOTT",
+      }));
+    } catch (error) {
+      console.error("Failed to fetch movies from DB:", error);
+    }
   }
 
   // Combine DB movies (newest first) with old hardcoded movies
@@ -73,11 +75,15 @@ export default async function YouTubeGoldmine({
   const latestDatabaseMovies = latestMovies.filter((movie) => databaseMovieIds.has(movie.id));
   const latestStaticMovies = latestMovies.filter((movie) => !databaseMovieIds.has(movie.id));
 
+  // Runtime hero data: MongoDB in production, local dev file while developing,
+  // and data/hero-trailers.json as the seed/fallback.
+  const heroItems = await getHeroItems();
+
   return (
     <main className="min-h-screen pb-20 bg-[var(--background)]">
       <Header />
 
-      {!searchQuery && <HeroCarousel />}
+      {!searchQuery && <HeroCarousel items={heroItems} />}
 
       {searchQuery && (
         <section className="px-4 md:px-8 mt-10 max-w-[1400px] mx-auto">

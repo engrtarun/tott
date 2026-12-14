@@ -7,6 +7,7 @@ import MoviePlayer from "./MoviePlayer";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { getMongoClient } from "@/lib/mongodb";
+import { getHeroItems } from "@/lib/hero-store";
 
 export const dynamic = "force-dynamic";
 
@@ -50,7 +51,15 @@ export default async function MovieDetails({ params }: { params: Promise<{ id: s
     }
   }
 
-  if (!staticMovie && !dbMovie) notFound();
+  // Hero slides are curated at runtime and may feature titles that are not in
+  // the static catalog yet. Resolve those here so the hero's Play / More Info
+  // buttons open a real page instead of a 404.
+  const heroItem =
+    !staticMovie && !dbMovie
+      ? (await getHeroItems()).find((item) => item.id === id)
+      : undefined;
+
+  if (!staticMovie && !dbMovie && !heroItem) notFound();
 
   const movie = staticMovie
     ? {
@@ -64,24 +73,40 @@ export default async function MovieDetails({ params }: { params: Promise<{ id: s
         stars: staticMovie.stars || "",
         quality: staticMovie.quality || "HD",
       }
-    : {
-        title: dbMovie!.title || "Untitled",
-        year: dbMovie!.year || "",
-        poster: dbMovie!.thumbnailUrl || "",
-        tagline: "",
-        tags: dbMovie!.tags ?? [],
-        description: dbMovie!.description || "",
-        director: dbMovie!.director || "",
-        stars: dbMovie!.stars || "",
-        quality: dbMovie!.qualityBadges?.[0] || "HD",
-      };
+    : dbMovie
+      ? {
+          title: dbMovie.title || "Untitled",
+          year: dbMovie.year || "",
+          poster: dbMovie.thumbnailUrl || "",
+          tagline: "",
+          tags: dbMovie.tags ?? [],
+          description: dbMovie.description || "",
+          director: dbMovie.director || "",
+          stars: dbMovie.stars || "",
+          quality: dbMovie.qualityBadges?.[0] || "HD",
+        }
+      : {
+          title: heroItem!.title,
+          year: heroItem!.year ?? "",
+          poster: `https://i.ytimg.com/vi/${heroItem!.trailer.youtubeId}/maxresdefault.jpg`,
+          tagline: heroItem!.synopsis ?? "",
+          tags: heroItem!.tags ?? [],
+          description: heroItem!.synopsis ?? "",
+          director: heroItem!.director ?? "",
+          stars: heroItem!.stars ?? "",
+          quality: "4K",
+        };
 
   const youtubeId = staticMovie
     ? staticMovie.id.split("_")[0]
-    : youtubeIdFromUrl(dbMovie!.watchUrl);
+    : dbMovie
+      ? youtubeIdFromUrl(dbMovie.watchUrl)
+      : "";
   const trailerId = staticMovie
     ? staticMovie.trailerId || ""
-    : youtubeIdFromUrl(dbMovie!.trailerUrl);
+    : dbMovie
+      ? youtubeIdFromUrl(dbMovie.trailerUrl)
+      : heroItem!.trailer.youtubeId;
 
   return (
     <main className="min-h-screen bg-[var(--background)] text-[var(--foreground)] pb-20">

@@ -281,6 +281,15 @@ function pad(value, width) {
   return String(value).padEnd(width, " ");
 }
 
+// YouTube search returns lengths like "3:33" or "1:04:12".
+function durationSeconds(label) {
+  const parts = String(label || "")
+    .split(":")
+    .map((part) => Number(part));
+  if (parts.length === 0 || parts.some((part) => !Number.isFinite(part))) return 0;
+  return parts.reduce((total, part) => total * 60 + part, 0);
+}
+
 async function isEmbeddable(videoId) {
   const url =
     "https://www.youtube.com/oembed?url=" +
@@ -401,11 +410,16 @@ async function main() {
         title: picked.title,
         channel: picked.channel,
         published: picked.published,
+        durationSeconds: durationSeconds(picked.length) || previous.durationSeconds,
         verified: true,
       };
-      const changedFields = ["youtubeId", "title", "channel", "published"].filter(
-        (key) => next[key] !== previous[key],
-      );
+      const changedFields = [
+        "youtubeId",
+        "title",
+        "channel",
+        "published",
+        "durationSeconds",
+      ].filter((key) => next[key] !== previous[key]);
 
       if (changedFields.length === 0) {
         log(`  already current: ${picked.videoId}`);

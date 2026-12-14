@@ -1,9 +1,412 @@
 {
-  "updatedAt": "2026-12-14T03:24:14.602Z",
+  "updatedAt": "2026-12-14T04:33:05.165Z",
   "items": [
+    {
+      "id": "love-and-war-movie",
+      "title": "LOVE & WAR",
+      "badge": "MOST AWAITED",
+      "genre": "Hindi | Romance, War, Drama",
+      "description": "A TOTT GRAND PRESENTATION",
+      "certification": "U/A 13+",
+      "year": 2027,
+      "director": "Sanjay Leela Bhansali",
+      "stars": "Ranbir Kapoor, Alia Bhatt, Vicky Kaushal",
+      "synopsis": "Two air force pilots and the woman they both love, set against the backdrop of war.",
+      "tags": [
+        "Romance",
+        "War",
+        "Drama",
+        "Upcoming"
+      ],
+      "trailer": {
+        "youtubeId": "Tu2Akm0mWTM",
+        "title": "Love & War | Official Trailer | Sanjay Leela Bhansali | Ranbir Kapoor | Alia Bhatt | Vicky Kaushal",
+        "channel": "Bhansali Music and Saregama Music",
+        "published": "3d ago",
+        "durationSeconds": 213,
+        "verified": true,
+        "query": "Love & War Official Trailer Sanjay Leela Bhansali Ranbir Kapoor",
+        "match": [
+          "love & war"
+        ],
+        "channels": [
+          "Bhansali Music",
+          "Saregama Music",
+          "Bhansali Productions"
+        ],
+        "prefer": [
+          "hindi"
+        ],
+        "exclude": [
+          "teaser",
+          "telugu",
+          "tamil",
+          "malayalam",
+          "kannada",
+          "reaction",
+          "review",
+          "lyrical",
+          "song"
+        ]
+      }
+    },
+    {
+      "id": "avengers-doomsday-movie",
+      "title": "AVENGERS: DOOMSDAY",
+      "badge": "MARVEL EVENT",
+      "genre": "English | Hindi | Action, Sci-Fi, Superhero",
+      "description": "A TOTT BLOCKBUSTER PRESENTATION",
+      "certification": "U/A 13+",
+      "year": 2026,
+      "director": "Anthony Russo, Joe Russo",
+      "stars": "Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal",
+      "synopsis": "Earth's mightiest heroes unite against Doctor Doom as the multiverse collapses.",
+      "tags": [
+        "Action",
+        "Sci-Fi",
+        "Superhero",
+        "Upcoming"
+      ],
+      "trailer": {
+        "youtubeId": "WwXD5OTlyHg",
+        "title": "Avengers: Doomsday | Final Trailer Hindi | In Cinemas December 17",
+        "channel": "IndiaMarvel",
+        "published": "2w ago",
+        "durationSeconds": 196,
+        "verified": true,
+        "requireHindi": true,
+        "query": "Avengers Doomsday Final Trailer Hindi IndiaMarvel",
+        "match": [
+          "avengers",
+          "doomsday"
+        ],
+        "channels": [
+          "IndiaMarvel",
+          "Marvel Entertainment",
+          "Marvel India"
+        ],
+        "prefer": [
+          "hindi"
+        ],
+        "exclude": [
+          "teaser",
+          "clip",
+          "scene"
+        ]
+      }
+    },
+    {
+      "id": "dune-part-three-movie",
+      "title": "DUNE: PART THREE",
+      "badge": "EPIC FINALE",
+      "genre": "English | Hindi | Sci-Fi, Adventure, Drama",
+      "description": "A TOTT GRAND PRESENTATION",
+      "certification": "U/A 16+",
+      "year": 2026,
+      "director": "Denis Villeneuve",
+      "stars": "Timothée Chalamet, Zendaya, Jason Momoa, Florence Pugh",
+      "synopsis": "Paul Atreides faces the ultimate price of power as the desert saga reaches its end.",
+      "tags": [
+        "Sci-Fi",
+        "Adventure",
+        "Drama",
+        "Upcoming"
+      ],
+      "trailer": {
+        "youtubeId": "WTBnlP4IRRo",
+        "title": "ड्यून पार्ट थ्री (Dune: Part Three) | Final Hindi Trailer",
+        "channel": "Warner Bros. India",
+        "published": "1mo ago",
+        "durationSeconds": 168,
+        "verified": true,
+        "requireHindi": true,
+        "query": "Dune Part Three Final Hindi Trailer Warner Bros India",
+        "match": [
+          "dune",
+          "part three"
+        ],
+        "channels": [
+          "Warner Bros. India",
+          "Warner Bros. Pictures"
+        ],
+        "prefer": [
+          "hindi"
+        ],
+        "exclude": [
+          "teaser",
+          "clip",
+          "scene"
+        ]
+      }
+    },
+    {
+      "id": "chor-nikal-ke-bhaga-2-movie",
+      "title": "CHOR NIKAL KE BHAGA 2",
+      "badge": "UPCOMING",
+      "genre": "Hindi | Crime, Thriller, Heist",
+      "description": "A TOTT EXCLUSIVE PRESENTATION",
+      "certification": "U/A 16+",
+      "year": 2026,
+      "director": "Ajay Singh",
+      "stars": "Yami Gautam Dhar, Sunny Kaushal, Sharad Kelkar",
+      "synopsis": "A con couple's plan goes off the rails on a cruise ship, where nothing is what it seems.",
+      "tags": [
+        "Crime",
+        "Thriller",
+        "Heist",
+        "Upcoming"
+      ],
+      "trailer": {
+        "youtubeId": "GdQmEBFxuJg",
+        "title": "Chor Nikal Ke Bhaga 2 | Official Trailer | Yami Gautam Dhar, Sunny Kaushal | Netflix India",
+        "channel": "Netflix India and Maddock Films",
+        "published": "9d ago",
+        "durationSeconds": 104,
+        "verified": true,
+        "query": "Chor Nikal Ke Bhaga 2 Official Trailer Netflix Yami Gautam",
+        "match": [
+          "chor nikal ke bhaga 2"
+        ],
+        "channels": [
+          "Netflix India",
+          "Maddock Films"
+        ],
+        "prefer": [
+          "hindi"
+        ],
+        "exclude": [
+          "reaction",
+          "review",
+          "explained",
+          "song",
+          "teaser",
+          "recap"
+        ]
+      }
+    },
+    {
+      "id": "jumanji-open-world-movie",
+      "title": "JUMANJI: OPEN WORLD",
+      "badge": "CHRISTMAS EVENT",
+      "genre": "English | Hindi | Adventure, Fantasy, Comedy",
+      "description": "A TOTT HOLIDAY PRESENTATION",
+      "certification": "U/A 13+",
+      "year": 2026,
+      "director": "Jake Kasdan",
+      "stars": "Dwayne Johnson, Kevin Hart, Jack Black, Karen Gillan",
+      "synopsis": "The game returns with new rules, and the gang faces one final round.",
+      "tags": [
+        "Adventure",
+        "Fantasy",
+        "Comedy",
+        "Upcoming"
+      ],
+      "trailer": {
+        "youtubeId": "70HigVtQ3cU",
+        "title": "Jumanji: Open World - New Trailer - Hindi | Exclusively In Cinemas This Christmas",
+        "channel": "Sony Pictures India",
+        "published": "1mo ago",
+        "durationSeconds": 150,
+        "verified": true,
+        "requireHindi": true,
+        "query": "Jumanji Open World New Trailer Hindi Sony Pictures India",
+        "match": [
+          "jumanji",
+          "open world"
+        ],
+        "channels": [
+          "Sony Pictures India",
+          "Sony Pictures Entertainment",
+          "Sony Pictures Entertainment - Hindi"
+        ],
+        "prefer": [
+          "hindi"
+        ],
+        "exclude": [
+          "teaser",
+          "clip",
+          "scene"
+        ]
+      }
+    },
+    {
+      "id": "call-me-bae-2-series",
+      "title": "CALL ME BAE S2",
+      "badge": "PRIME SERIES",
+      "genre": "Hindi | Comedy, Drama, Romance",
+      "description": "A TOTT ORIGINAL SERIES PRESENTATION",
+      "certification": "U/A 16+",
+      "year": 2026,
+      "director": "Collin D'Cunha",
+      "stars": "Ananya Panday, Vir Das, Shruti Haasan, Gurfateh Pirzada",
+      "synopsis": "Bae is back with a bigger career, a messier love life and a scoop that could ruin it all.",
+      "tags": [
+        "Comedy",
+        "Drama",
+        "Romance",
+        "Upcoming"
+      ],
+      "trailer": {
+        "youtubeId": "7NvpvLDMDss",
+        "title": "Call Me Bae Season 2 - Official Trailer | Ananya Panday | Prime Video India",
+        "channel": "Prime Video India",
+        "published": "6d ago",
+        "durationSeconds": 177,
+        "verified": true,
+        "query": "Call Me Bae Season 2 Official Trailer Prime Video India",
+        "match": [
+          "call me bae",
+          "season 2"
+        ],
+        "channels": [
+          "Prime Video India"
+        ],
+        "prefer": [
+          "hindi"
+        ],
+        "exclude": [
+          "reaction",
+          "first look",
+          "teaser",
+          "launch"
+        ]
+      }
+    },
+    {
+      "id": "maatrubhumi-movie",
+      "title": "MAATRUBHUMI",
+      "badge": "BLOCKBUSTER",
+      "genre": "Hindi | War, Action, Drama",
+      "description": "A TOTT STUDIOS PRODUCTION",
+      "certification": "U/A 16+",
+      "year": 2026,
+      "director": "Apoorva Lakhia",
+      "stars": "Salman Khan, Chitrangda Singh",
+      "synopsis": "A story of courage, sacrifice and the hope for a world where peace prevails.",
+      "tags": [
+        "War",
+        "Action",
+        "Drama"
+      ],
+      "trailer": {
+        "youtubeId": "fA8-gXDoAk8",
+        "title": "Maatrubhumi - Trailer | Salman Khan, Chitrangda Singh | Apoorva Lakhia | 4th December 2026",
+        "channel": "Salman Khan Films",
+        "published": "1mo ago",
+        "durationSeconds": 275,
+        "verified": true,
+        "query": "Maatrubhumi Official Trailer Salman Khan Apoorva Lakhia",
+        "match": [
+          "maatrubhumi"
+        ],
+        "channels": [
+          "Salman Khan Films"
+        ],
+        "prefer": [
+          "hindi"
+        ],
+        "exclude": [
+          "teaser",
+          "song",
+          "lyrical",
+          "reaction",
+          "review",
+          "promo"
+        ]
+      }
+    },
+    {
+      "id": "eetha-movie",
+      "title": "EETHA",
+      "badge": "NEW RELEASE",
+      "genre": "Hindi | Musical, Biography, Drama",
+      "description": "A TOTT EXCLUSIVE PRESENTATION",
+      "certification": "U/A 13+",
+      "year": 2026,
+      "director": "Laxman Utekar",
+      "stars": "Shraddha Kapoor, Randeep Hooda, Mohammed Zeeshan Ayyub",
+      "synopsis": "The story of Tamasha and Lavani artist Vithabai Narayangaonkar.",
+      "tags": [
+        "Musical",
+        "Biography",
+        "Drama"
+      ],
+      "trailer": {
+        "youtubeId": "nCa4BGy3MJ8",
+        "title": "Eetha | Official Trailer | Shraddha Kapoor | Randeep H | Dinesh V | Laxman U | In Cinemas Dec 4th",
+        "channel": "Maddock Films and Kathputli Creations",
+        "published": "1mo ago",
+        "durationSeconds": 183,
+        "verified": true,
+        "query": "Eetha Official Trailer Shraddha Kapoor Maddock Laxman Utekar",
+        "match": [
+          "eetha"
+        ],
+        "channels": [
+          "Maddock Films",
+          "Kathputli Creations"
+        ],
+        "prefer": [
+          "hindi"
+        ],
+        "exclude": [
+          "teaser",
+          "song",
+          "lyrical",
+          "reaction",
+          "review",
+          "making"
+        ]
+      }
+    },
+    {
+      "id": "yeh-prem-mol-liya-movie",
+      "title": "YEH PREM MOL LIYA",
+      "badge": "FAMILY ENTERTAINER",
+      "genre": "Hindi | Romance, Family, Drama",
+      "description": "A TOTT EXCLUSIVE PRESENTATION",
+      "certification": "U/A 13+",
+      "year": 2026,
+      "director": "Sooraj Barjatya",
+      "stars": "Ayushmann Khurrana, Sharvari, Anupam Kher",
+      "synopsis": "A Mumbai journalist and an aspiring musician navigate love, family and an unconventional marriage.",
+      "tags": [
+        "Romance",
+        "Family",
+        "Drama"
+      ],
+      "trailer": {
+        "youtubeId": "vdhNar4uxm4",
+        "title": "Yeh Prem Mol Liya – Official Trailer | Ayushmann, Sharvari, Sooraj Barjatya | Himesh Reshammiya",
+        "channel": "Rajshri",
+        "published": "3w ago",
+        "durationSeconds": 225,
+        "verified": true,
+        "query": "Yeh Prem Mol Liya Official Trailer Ayushmann Sharvari Rajshri",
+        "match": [
+          "yeh prem mol liya"
+        ],
+        "channels": [
+          "Rajshri",
+          "Rajshri Productions"
+        ],
+        "prefer": [
+          "hindi"
+        ],
+        "exclude": [
+          "teaser",
+          "song",
+          "lyrical",
+          "reaction",
+          "review",
+          "title track"
+        ]
+      }
+    },
     {
       "id": "maalik-movie",
       "title": "MAALIK",
+      "pin": true,
       "badge": "CLASSIC MOVIE",
       "genre": "Hindi | Action, Thriller",
       "description": "A TOTT STUDIOS PRODUCTION",
@@ -31,12 +434,23 @@
           "lyrical",
           "teaser",
           "making"
-        ]
-      }
+        ],
+        "durationSeconds": 166
+      },
+      "year": 2025,
+      "director": "Pulkit",
+      "stars": "Rajkummar Rao, Manushi Chhillar, Prosenjit Chatterjee",
+      "synopsis": "In 1980s Allahabad, a farmer's son avenges his family and rises as the feared don Maalik.",
+      "tags": [
+        "Action",
+        "Thriller",
+        "Drama"
+      ]
     },
     {
       "id": "love-aaj-kal-2-movie",
       "title": "LOVE AAJ KAL 2",
+      "pin": true,
       "badge": "ROMANCE",
       "genre": "Hindi | Romance, Drama",
       "description": "A TOTT EXCLUSIVE PRESENTATION",
@@ -64,45 +478,22 @@
           "lyrical",
           "music video",
           "teaser"
-        ]
-      }
-    },
-    {
-      "id": "animal-movie",
-      "title": "ANIMAL",
-      "badge": "BLOCKBUSTER",
-      "genre": "Hindi | Action, Drama",
-      "description": "A TOTT EXCLUSIVE PRESENTATION",
-      "certification": "ADULT",
-      "trailer": {
-        "youtubeId": "8FkLRUJj-o0",
-        "title": "ANIMAL (OFFICIAL TRAILER): Ranbir Kapoor | Rashmika M, Anil K, Bobby D | Sandeep Vanga | Bhushan K",
-        "channel": "T-Series",
-        "published": "3y ago",
-        "verified": true,
-        "query": "ANIMAL Official Trailer Ranbir Kapoor T-Series",
-        "match": [
-          "animal"
         ],
-        "channels": [
-          "T-Series"
-        ],
-        "prefer": [
-          "hindi"
-        ],
-        "exclude": [
-          "teaser",
-          "song",
-          "lyrical",
-          "scene",
-          "reaction",
-          "animal park"
-        ]
-      }
+        "durationSeconds": 181
+      },
+      "year": 2020,
+      "director": "Imtiaz Ali",
+      "stars": "Kartik Aaryan, Sara Ali Khan, Randeep Hooda",
+      "synopsis": "Two love stories, decades apart, explore how the idea of love has changed — and what stays the same.",
+      "tags": [
+        "Romance",
+        "Drama"
+      ]
     },
     {
       "id": "an-action-hero-movie",
       "title": "AN ACTION HERO",
+      "pin": true,
       "badge": "ACTION COMEDY",
       "genre": "Hindi | Action, Comedy, Thriller",
       "description": "A TOTT ORIGINAL PRODUCTION",
@@ -130,81 +521,18 @@
           "review",
           "song",
           "teaser"
-        ]
-      }
-    },
-    {
-      "id": "mirzapur-movie",
-      "title": "MIRZAPUR THE MOVIE",
-      "badge": "NEW MOVIE",
-      "genre": "Hindi | Action, Crime, Thriller",
-      "description": "A TOTT ORIGINAL PRODUCTION",
-      "certification": "A",
-      "trailer": {
-        "youtubeId": "5vMWZhHPlaw",
-        "title": "Mirzapur The Movie | Official Hindi Trailer |Ali Fazal |  Pankaj Tripathi | Divyenndu | 4th Sept",
-        "channel": "Excel Movies and 3 more",
-        "published": "4mo ago",
-        "verified": true,
-        "query": "Mirzapur The Movie Official Hindi Trailer Excel",
-        "match": [
-          "mirzapur"
         ],
-        "channels": [
-          "Excel Movies",
-          "Prime Video India",
-          "Amazon MGM Studios India"
-        ],
-        "prefer": [
-          "hindi"
-        ],
-        "exclude": [
-          "season",
-          "episode",
-          "web series",
-          "reaction",
-          "review",
-          "full movie",
-          "teaser"
-        ]
-      }
-    },
-    {
-      "id": "ramayana-movie",
-      "title": "RAMAYANA",
-      "badge": "EPIC SAGA",
-      "genre": "Hindi | Mythological, Action",
-      "description": "A TOTT GRAND PRESENTATION",
-      "certification": "U",
-      "trailer": {
-        "youtubeId": "lNaSdnz2I8g",
-        "title": "Namit Malhotra’s Ramayana- Hindi Trailer | Nitesh Tiwari | Ranbir, Yash, Hans Zimmer, A.R.Rahman",
-        "channel": "World Of Ramayana and T-Series",
-        "published": "4mo ago",
-        "verified": true,
-        "query": "Namit Malhotra's Ramayana Official Hindi Trailer Ranbir Kapoor",
-        "match": [
-          "ramayana",
-          "namit malhotra"
-        ],
-        "channels": [
-          "World Of Ramayana",
-          "Dharma Productions",
-          "T-Series",
-          "JioHotstar"
-        ],
-        "prefer": [
-          "hindi"
-        ],
-        "exclude": [
-          "rise of a legend",
-          "revenge",
-          "promo",
-          "teaser",
-          "song",
-          "reaction"
-        ]
-      }
+        "durationSeconds": 165
+      },
+      "year": 2022,
+      "director": "Anirudh Iyer",
+      "stars": "Ayushmann Khurrana, Jaideep Ahlawat",
+      "synopsis": "A film star goes on the run after accidentally killing the brother of a ruthless politician.",
+      "tags": [
+        "Action",
+        "Comedy",
+        "Thriller"
+      ]
     }
   ]
 }

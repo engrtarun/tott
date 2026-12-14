@@ -1,0 +1,469 @@
+import { proposeTrailers, type AiCandidate } from "./ai-providers";
+import {
+  acquireLock,
+  getHeroState,
+  recordRun,
+  releaseLock,
+  saveHeroItems,
+  storageKind,
+} from "./hero-store";
+import type { HeroItem, HeroRun, HeroRunItem, RejectedCandidate } from "./hero-types";
+import { resolveProviders } from "./settings-store";
+import {
+  pickSearchCandidates,
+  shouldReplace,
+  verifyCandidate,
+  type Verification,
+  type VideoMeta,
+} from "./trailer-verifier";
+import { checkEmbeddable, fetchVideoMeta } from "./youtube-meta";
+import { searchQueryFor, searchYouTube } from "./youtube-search";
+
+const CURRENT_TRUST_MS = 3 * 24 * 60 * 60 * 1000;
+const METADATA_BUDGET = 48;
+const EMBED_BUDGET = 8;
+const SEARCH_BUDGET = 14;
+const MAX_CANDIDATES = 2;
+const SCORE_THRESHOLD = 90;
+const REPLACE_MARGIN = 10;
+
+type Candidate = {
+  videoId: string;
+  confidence: number;
+  reason: string;
+  source: "ai" | "search";
+};
+
+type CheckedCandidate = {
+  meta: VideoMeta;
+  verification: Verification;
+  candidate: Candidate;
+};
+
+function newId(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  return `run-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
+function relativePublished(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "";
+  const days = Math.max(0, Math.floor((Date.now() - date.getTime()) / 86_400_000));
+  if (days === 0) return "today";
+  if (days < 7) return `${days}d ago`;
+  if (days < 30) return `${Math.floor(days / 7)}w ago`;
+  if (days < 365) return `${Math.floor(days / 30)}mo ago`;
+  return `${Math.floor(days / 365)}y ago`;
+}
+
+function sameTrailer(a: HeroItem["trailer"], b: HeroItem["trailer"]): boolean {
+  return (
+    a.youtubeId === b.youtubeId &&
+    a.title === b.title &&
+    a.channel === b.channel &&
+    a.durationSeconds === b.durationSeconds &&
+    a.publishedAt === b.publishedAt &&
+    a.verifiedAt === b.verifiedAt &&
+    a.score === b.score
+  );
+}
+
+function updateFromMeta(item: HeroItem, meta: VideoMeta, verification: Verification, now: string) {
+  item.trailer = {
+    ...item.trailer,
+    title: meta.title,
+    channel: meta.channel,
+    published: relativePublished(meta.publishedAt),
+    publishedAt: meta.publishedAt,
+    durationSeconds: meta.durationSeconds,
+    verified: true,
+    verifiedAt: now,
+    score: verification.score,
+    source: item.trailer.source ?? "seed",
+  };
+}
+
+function replaceTrailer(
+  item: HeroItem,
+  checked: CheckedCandidate,
+  now: string,
+): HeroItem["trailer"] {
+  return {
+    ...item.trailer,
+    youtubeId: checked.meta.videoId,
+    title: checked.meta.title,
+    channel: checked.meta.channel,
+    published: relativePublished(checked.meta.publishedAt),
+    publishedAt: checked.meta.publishedAt,
+    durationSeconds: checked.meta.durationSeconds,
+    verified: true,
+    verifiedAt: now,
+    score: checked.verification.score,
+    source: checked.candidate.source,
+  };
+}
+
+function emptySummary(total: number) {
+  return { total, kept: 0, replaced: 0, pinned: 0, errors: 0 };
+}
+
+export type RefreshOptions = {
+  trigger?: string;
+  dryRun?: boolean;
+};
+
+export async function runHeroRefresh(options: RefreshOptions = {}): Promise<HeroRun> {
+  const trigger = options.trigger ?? "manual";
+  const dryRun = options.dryRun === true;
+  const storage = storageKind();
+  if (storage === "unavailable") {
+    throw new Error(
+      "No writable storage. Hero automation needs MONGODB_URI or GITHUB_TOKEN + GITHUB_REPO to publish updates.",
+    );
+  }
+
+  const owner = newId();
+  const startedAt = new Date().toISOString();
+  const locked = await acquireLock(owner);
+  if (!locked) {
+    return {
+      id: owner,
+      startedAt,
+      finishedAt: new Date().toISOString(),
+      trigger,
+      provider: "none",
+      status: "locked",
+      summary: emptySummary(0),
+      items: [],
+    };
+  }
+
+  try {
+    const state = await getHeroState();
+    const items: HeroItem[] = structuredClone(state.items);
+    const chain = await resolveProviders();
+    let provider = "search";
+    let model: string | undefined;
+    let providerError: string | undefined;
+
+    let proposal = new Map<string, AiCandidate[]>();
+    const failures: string[] = [];
+    for (const candidate of chain) {
+      const ai = await proposeTrailers(candidate, items);
+      provider = ai.provider;
+      model = ai.model;
+      if (ai.ok) {
+        proposal = ai.candidates;
+        failures.length = 0;
+        break;
+      }
+      failures.push(
+        `${ai.provider}${ai.model ? ` (${ai.model})` : ""}: ${ai.error ?? "failed"}`,
+      );
+    }
+    if (failures.length > 0) providerError = failures.join(" | ");
+
+    const itemResults: HeroRunItem[] = [];
+    const summary = emptySummary(items.length);
+    let metadataBudget = METADATA_BUDGET;
+    let embedBudget = EMBED_BUDGET;
+    let searchBudget = SEARCH_BUDGET;
+    let changed = false;
+
+    for (const item of items) {
+      const now = new Date().toISOString();
+      const rejected: RejectedCandidate[] = [];
+
+      if (item.pin) {
+        summary.pinned += 1;
+        itemResults.push({
+          id: item.id,
+          title: item.title,
+          action: "pinned",
+          from: item.trailer.youtubeId,
+          reason: "Pinned slide — never replaced automatically",
+          rejected: [],
+        });
+        continue;
+      }
+
+      const before = { ...item.trailer };
+      let sawCurrentCandidate = false;
+      let currentValid = true;
+      let currentScore = item.trailer.score ?? SCORE_THRESHOLD;
+      let currentMeta: VideoMeta | null = null;
+      let currentReason = "Current trailer is still valid";
+      let currentWasChecked = false;
+
+      const verifiedAt = item.trailer.verifiedAt ? Date.parse(item.trailer.verifiedAt) : NaN;
+      const currentFresh =
+        item.trailer.verified === true &&
+        Number.isFinite(verifiedAt) &&
+        Date.now() - verifiedAt < CURRENT_TRUST_MS &&
+        typeof item.trailer.score === "number";
+
+      if (currentFresh) {
+        currentValid = true;
+        currentScore = item.trailer.score ?? SCORE_THRESHOLD;
+      } else if (metadataBudget > 0) {
+        metadataBudget -= 1;
+        try {
+          currentMeta = await fetchVideoMeta(item.trailer.youtubeId);
+          currentWasChecked = true;
+          const verification = verifyCandidate(item, currentMeta, {
+            now: new Date(),
+            confidence: 0,
+          });
+          currentValid = verification.accepted;
+          currentScore = verification.score;
+          if (currentValid) {
+            updateFromMeta(item, currentMeta, verification, now);
+          } else {
+            currentReason = `Current trailer failed the guard: ${verification.failures.join("; ")}`;
+          }
+        } catch (error) {
+          // A blocked scrape must not be mistaken for a bad trailer. Keep the
+          // current slide and try again next run.
+          currentReason = `Current trailer could not be re-checked (${(error as Error).message}); kept`;
+        }
+      } else {
+        currentReason = "Current trailer kept (verification budget exhausted)";
+      }
+
+      const aiCandidates: Candidate[] = (proposal.get(item.id) ?? [])
+        .slice(0, MAX_CANDIDATES)
+        .map((candidate) => ({
+          videoId: candidate.videoId,
+          confidence: candidate.confidence,
+          reason: candidate.reason,
+          source: "ai",
+        }));
+
+      let candidates = aiCandidates;
+      let usedSearch = false;
+      if (candidates.length === 0 && searchBudget > 0 && metadataBudget > 4) {
+        searchBudget -= 1;
+        usedSearch = true;
+        try {
+          const found = await searchYouTube(searchQueryFor(item), 12);
+          candidates = pickSearchCandidates(item, found).map((video) => ({
+            videoId: video.videoId,
+            confidence: 0.3,
+            reason: `YouTube search: ${video.channel || "unknown channel"}`,
+            source: "search",
+          }));
+        } catch (error) {
+          rejected.push({
+            videoId: "",
+            reason: `YouTube search failed: ${(error as Error).message}`,
+          });
+        }
+      } else if (candidates.length === 0) {
+        rejected.push({
+          videoId: "",
+          reason: providerError
+            ? `AI failed (${providerError}) and search fallback was skipped`
+            : "No AI candidates and search fallback was skipped",
+        });
+      }
+
+      const checked: CheckedCandidate[] = [];
+      const seen = new Set<string>();
+
+      const examine = async (candidate: Candidate) => {
+        if (seen.has(candidate.videoId)) return;
+        seen.add(candidate.videoId);
+        if (candidate.videoId === item.trailer.youtubeId) {
+          sawCurrentCandidate = true;
+          if (currentMeta) {
+            const verification = verifyCandidate(item, currentMeta, {
+              now: new Date(),
+              confidence: candidate.confidence,
+            });
+            if (verification.accepted) {
+              checked.push({ meta: currentMeta, verification, candidate });
+            }
+          }
+          return;
+        }
+        if (metadataBudget <= 0) {
+          rejected.push({
+            videoId: candidate.videoId,
+            reason: "Skipped: run budget exhausted",
+          });
+          return;
+        }
+        metadataBudget -= 1;
+        try {
+          const meta = await fetchVideoMeta(candidate.videoId);
+          const verification = verifyCandidate(item, meta, {
+            now: new Date(),
+            confidence: candidate.confidence,
+          });
+          if (!verification.accepted) {
+            rejected.push({
+              videoId: candidate.videoId,
+              title: meta.title,
+              channel: meta.channel,
+              reason: verification.failures.join("; "),
+            });
+            return;
+          }
+          checked.push({ meta, verification, candidate });
+        } catch (error) {
+          rejected.push({
+            videoId: candidate.videoId,
+            reason: `Could not verify video: ${(error as Error).message}`,
+          });
+        }
+      };
+
+      for (const candidate of candidates) {
+        await examine(candidate);
+      }
+
+      // If every AI proposal was wrong, try YouTube search once as a safety net.
+      if (
+        checked.length === 0 &&
+        !usedSearch &&
+        !sawCurrentCandidate &&
+        searchBudget > 0 &&
+        metadataBudget > 2
+      ) {
+        searchBudget -= 1;
+        try {
+          const found = await searchYouTube(searchQueryFor(item), 12);
+          for (const video of pickSearchCandidates(item, found)) {
+            await examine({
+              videoId: video.videoId,
+              confidence: 0.3,
+              reason: `YouTube search fallback: ${video.channel || "unknown channel"}`,
+              source: "search",
+            });
+          }
+        } catch (error) {
+          rejected.push({
+            videoId: "",
+            reason: `YouTube search fallback failed: ${(error as Error).message}`,
+          });
+        }
+      }
+
+      checked.sort((a, b) => {
+        if (b.verification.score !== a.verification.score) {
+          return b.verification.score - a.verification.score;
+        }
+        return (
+          new Date(b.meta.publishedAt).getTime() - new Date(a.meta.publishedAt).getTime()
+        );
+      });
+
+      const best = checked[0];
+
+      if (best && best.meta.videoId !== item.trailer.youtubeId) {
+        if (embedBudget > 0) {
+          embedBudget -= 1;
+          const embeddable = await checkEmbeddable(best.meta.videoId);
+          if (embeddable === false) {
+            rejected.push({
+              videoId: best.meta.videoId,
+              title: best.meta.title,
+              channel: best.meta.channel,
+              reason: "Embedding is disabled for this video",
+            });
+            checked.shift();
+          }
+        }
+      }
+
+      const winner = checked[0];
+      if (
+        winner &&
+        winner.meta.videoId !== item.trailer.youtubeId &&
+        shouldReplace(currentValid, currentScore, winner.verification.score, SCORE_THRESHOLD, REPLACE_MARGIN)
+      ) {
+        item.trailer = replaceTrailer(item, winner, now);
+        changed = changed || !sameTrailer(before, item.trailer);
+        summary.replaced += 1;
+        itemResults.push({
+          id: item.id,
+          title: item.title,
+          action: "replaced",
+          from: before.youtubeId,
+          to: winner.meta.videoId,
+          currentScore,
+          candidateScore: winner.verification.score,
+          reason: `Replaced with a verified official trailer (${winner.verification.score} vs ${currentScore})`,
+          rejected,
+        });
+        continue;
+      }
+
+      if (!currentValid && !winner) {
+        summary.errors += 1;
+        itemResults.push({
+          id: item.id,
+          title: item.title,
+          action: "error",
+          from: item.trailer.youtubeId,
+          currentScore,
+          reason: `${currentReason}. No safe replacement was found, so the old slide was kept.`,
+          rejected,
+        });
+        continue;
+      }
+
+      const after = { ...item.trailer };
+      changed = changed || !sameTrailer(before, after);
+      summary.kept += 1;
+      const winnerIsCurrent = winner?.meta.videoId === item.trailer.youtubeId;
+      itemResults.push({
+        id: item.id,
+        title: item.title,
+        action: "kept",
+        from: item.trailer.youtubeId,
+        currentScore,
+        candidateScore: winnerIsCurrent ? undefined : winner?.verification.score,
+        reason: winner
+          ? winnerIsCurrent
+            ? currentWasChecked
+              ? `${currentReason}. Re-verified; no better candidate found.`
+              : `${currentReason}. The current trailer is still the best match.`
+            : currentWasChecked
+              ? `${currentReason}. Best candidate scored ${winner.verification.score}, not enough to replace ${currentScore}.`
+              : `${currentReason}. Best candidate scored ${winner.verification.score}.`
+          : currentReason,
+        rejected,
+      });
+    }
+
+    if (changed && !dryRun) {
+      await saveHeroItems(items, { source: `agent:${provider}` });
+    }
+
+    const finishedAt = new Date().toISOString();
+    const run: HeroRun = {
+      id: newId(),
+      startedAt,
+      finishedAt,
+      trigger,
+      provider,
+      model,
+      status:
+        summary.errors === items.length && items.length > 0
+          ? "error"
+          : summary.errors > 0 || providerError
+            ? "partial"
+            : "ok",
+      summary,
+      providerError,
+      items: itemResults,
+    };
+    if (!dryRun) await recordRun(run);
+    return run;
+  } finally {
+    await releaseLock(owner);
+  }
+}

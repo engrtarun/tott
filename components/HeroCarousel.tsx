@@ -1,11 +1,9 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Play, Volume2, VolumeX, ChevronLeft, ChevronRight, Plus } from 'lucide-react';
 import Link from 'next/link';
-import heroTrailers from '@/data/hero-trailers.json';
-
-const carouselItems = heroTrailers.items;
+import type { HeroItem } from '@/lib/hero-types';
 
 function embedUrl(videoId: string) {
   const params = new URLSearchParams({
@@ -26,7 +24,7 @@ function embedUrl(videoId: string) {
   return `https://www.youtube.com/embed/${videoId}?${params.toString()}`;
 }
 
-export default function HeroCarousel() {
+export default function HeroCarousel({ items }: { items: HeroItem[] }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isMuted, setIsMuted] = useState(true);
   const [frameLoaded, setFrameLoaded] = useState(false);
@@ -37,16 +35,16 @@ export default function HeroCarousel() {
   const [touchEnd, setTouchEnd] = useState<number | null>(null);
   const minSwipeDistance = 50;
 
-  const handleNext = () => {
+  const handleNext = useCallback(() => {
     setIsMuted(true);
     setFrameLoaded(false);
-    setCurrentIndex((prev) => (prev + 1) % carouselItems.length);
-  };
+    setCurrentIndex((prev) => (prev + 1) % items.length);
+  }, [items.length]);
 
   const handlePrev = () => {
     setIsMuted(true);
     setFrameLoaded(false);
-    setCurrentIndex((prev) => (prev - 1 + carouselItems.length) % carouselItems.length);
+    setCurrentIndex((prev) => (prev - 1 + items.length) % items.length);
   };
 
   const goTo = (index: number) => {
@@ -81,12 +79,29 @@ export default function HeroCarousel() {
   // Every new trailer starts muted (autoplay-safe) and fades in once ready.
   // The reset lives in the navigation helpers above so changing slides does not
   // trigger a cascading setState from an effect.
-  const sendPlayerCommand = (func: 'mute' | 'unMute') => {
+  const sendPlayerCommand = useCallback((func: string, args: unknown[] = []) => {
     iframeRef.current?.contentWindow?.postMessage(
-      JSON.stringify({ event: 'command', func, args: [] }),
+      JSON.stringify({ event: 'command', func, args }),
       '*',
     );
-  };
+  }, []);
+
+  // YouTube shows its end screen (video suggestions) as soon as a trailer
+  // finishes. Restart two seconds before that so the suggestions never appear,
+  // even when the visitor unmuted the trailer and auto-slide is paused. The
+  // timer repeats because the trailer loops and would otherwise end again.
+  useEffect(() => {
+    if (!frameLoaded) return;
+    const seconds = items[currentIndex]?.trailer.durationSeconds ?? 0;
+    if (seconds < 8) return;
+
+    const timer = setInterval(() => {
+      sendPlayerCommand('seekTo', [0, true]);
+      sendPlayerCommand('playVideo');
+    }, Math.max(3000, (seconds - 2) * 1000));
+
+    return () => clearInterval(timer);
+  }, [currentIndex, frameLoaded, items, sendPlayerCommand]);
 
   const toggleMute = () => {
     const next = !isMuted;
@@ -102,9 +117,10 @@ export default function HeroCarousel() {
       handleNext();
     }, 30000);
     return () => clearInterval(timer);
-  }, [currentIndex, isMuted]);
+  }, [currentIndex, isMuted, handleNext]);
 
-  const currentItem = carouselItems[currentIndex];
+  if (items.length === 0) return null;
+  const currentItem = items[currentIndex] ?? items[0];
 
   return (
     <div 
@@ -116,7 +132,7 @@ export default function HeroCarousel() {
       
       {/* Video Container (16:9 on mobile, absolute full-screen on desktop) */}
       <div className="relative w-full aspect-video md:absolute md:inset-0 md:h-full md:aspect-auto z-10 bg-black" style={{ backgroundImage: 'radial-gradient(circle at 30% 40%, #2a1a10 0%, #08070b 60%)' }}>
-        {carouselItems.map((item, index) => (
+        {items.map((item, index) => (
           <div
             key={item.id}
             className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
@@ -272,7 +288,7 @@ export default function HeroCarousel() {
 
       {/* Pagination Dots (Bottom Center on desktop, below content on mobile) */}
       <div className="relative md:absolute md:bottom-6 left-0 w-full flex items-center justify-center gap-2 pb-4 pt-2 md:pb-0 md:pt-0 z-30">
-        {carouselItems.map((_, index) => (
+        {items.map((_, index) => (
           <button
             key={index}
             onClick={() => goTo(index)}
