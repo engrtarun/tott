@@ -41,6 +41,9 @@ export function githubStorageAvailable(): boolean {
 
 function githubHeaders(token: string): Record<string, string> {
   return {
+    // GitHub's REST API rejects requests without a User-Agent. Node's fetch
+    // sends a default one, Cloudflare Workers' fetch does not.
+    "User-Agent": "tott-trailer-store",
     Accept: "application/vnd.github+json",
     Authorization: `Bearer ${token}`,
     "X-GitHub-Api-Version": API_VERSION,
