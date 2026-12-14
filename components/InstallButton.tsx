@@ -18,6 +18,10 @@ type InstallWindow = Window & {
   __tottInstallPrompt?: BeforeInstallPromptEvent | null;
 };
 
+type NavigatorWithRelatedApps = Navigator & {
+  getInstalledRelatedApps?: () => Promise<Array<{ platform: string; id?: string; url?: string }>>;
+};
+
 const STANDALONE_QUERIES = [
   '(display-mode: standalone)',
   '(display-mode: fullscreen)',
@@ -88,6 +92,22 @@ export default function InstallButton() {
 
     const onInstalled = () => void markInstalled();
     window.addEventListener('appinstalled', onInstalled);
+
+    // Chrome can tell us the app is already installed for this origin, which
+    // catches devices that installed before the IndexedDB flag existed (exactly
+    // the "I installed it but the button is still there" case).
+    const maybeInstalledApps = (navigator as NavigatorWithRelatedApps).getInstalledRelatedApps;
+    if (typeof maybeInstalledApps === 'function') {
+      void maybeInstalledApps
+        .call(navigator)
+        .then((apps) => {
+          if (Array.isArray(apps) && apps.length > 0) void markInstalled();
+        })
+        .catch(() => {
+          // Not supported / blocked: the other signals still cover us.
+        });
+    }
+
     return () => window.removeEventListener('appinstalled', onInstalled);
   }, []);
 
