@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Search, Moon, Sun, ChevronDown } from 'lucide-react';
 import InstallButton from './InstallButton';
+import SearchOverlay from './SearchOverlay';
 
 export default function Header() {
   const [theme, setTheme] = useState('dark');
@@ -23,6 +24,18 @@ export default function Header() {
     localStorage.setItem('theme', newTheme);
     document.documentElement.setAttribute('data-theme', newTheme);
   };
+
+  // Ctrl/Cmd + K opens search, the shortcut everyone already knows.
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setIsSearchOpen(true);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   return (
     <header className="sticky top-0 z-50 px-6 flex items-center justify-between bg-[var(--background)]/95 backdrop-blur-sm border-b border-[var(--border-color)] h-14">
@@ -97,44 +110,8 @@ export default function Header() {
         </button>
       </div>
 
-      {/* Search Overlay */}
-      {isSearchOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm">
-          {/* Close Button */}
-          <button 
-            onClick={() => setIsSearchOpen(false)}
-            className="absolute top-6 right-6 p-2 rounded-full hover:bg-white/10 transition-colors text-white"
-            aria-label="Close search"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-8 h-8">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-          </button>
-          
-          <div className="w-full max-w-2xl px-4 -mt-32">
-            <form action="/" method="get" className="flex flex-col gap-4">
-              <div className="relative">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-6 h-6 text-gray-400" />
-                <input 
-                  type="search" 
-                  name="search"
-                  placeholder="Search Movies & TV-Shows"
-                  className="w-full bg-[#1e1e1e] border border-[#333] text-white placeholder-gray-500 rounded-lg py-4 pl-14 pr-4 focus:outline-none focus:border-[#ff9800] transition-colors text-lg"
-                  autoFocus
-                  autoComplete="off"
-                />
-              </div>
-              <button 
-                type="submit"
-                className="w-full bg-[#ff9800] hover:bg-[#e68a00] text-black font-bold py-4 rounded-lg transition-colors text-lg"
-              >
-                Search
-              </button>
-            </form>
-          </div>
-        </div>
-      )}
+      {/* Search Overlay: full-screen Netflix-style, GSAP-driven */}
+      {isSearchOpen && <SearchOverlay onClose={() => setIsSearchOpen(false)} />}
     </header>
   );
 }
