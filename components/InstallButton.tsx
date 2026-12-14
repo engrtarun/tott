@@ -1,7 +1,13 @@
 'use client';
 
-import React, { useCallback, useRef, useState, useSyncExternalStore } from 'react';
+import React, { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Download } from 'lucide-react';
+import {
+  getInstalledSnapshot,
+  getServerInstalledSnapshot,
+  markInstalled,
+  subscribeInstalled,
+} from '@/lib/pwa-install';
 
 type BeforeInstallPromptEvent = Event & {
   prompt: () => Promise<void>;
@@ -12,16 +18,24 @@ type InstallWindow = Window & {
   __tottInstallPrompt?: BeforeInstallPromptEvent | null;
 };
 
+const STANDALONE_QUERIES = [
+  '(display-mode: standalone)',
+  '(display-mode: fullscreen)',
+  '(display-mode: minimal-ui)',
+];
+
 function getPrompt(): BeforeInstallPromptEvent | null {
   if (typeof window === 'undefined') return null;
   return (window as InstallWindow).__tottInstallPrompt ?? null;
 }
 
-/**
- * Subscribes to the install-prompt state captured by the head script in
- * `app/layout.tsx`. The event itself can fire before React hydrates, so the
- * button reads the value from `window` instead of only listening for it.
- */
+function isStandalone(): boolean {
+  if (typeof window === 'undefined') return false;
+  if (STANDALONE_QUERIES.some((query) => window.matchMedia(query).matches)) return true;
+  return (navigator as Navigator & { standalone?: boolean }).standalone === true;
+}
+
+/** Reads the install prompt captured by the head script in `app/layout.tsx`. */
 function useInstallPrompt() {
   const subscribe = useCallback((onChange: () => void) => {
     window.addEventListener('tott-install-ready', onChange);
@@ -39,17 +53,45 @@ function useInstallPrompt() {
  * One-tap install button.
  *
  * A click goes straight to the browser's native install dialog — no help text,
- * no extra step. If the browser never offered a prompt (iOS Safari and Firefox
- * have no install API at all), the button reports that in a single line instead
- * of opening an instruction sheet.
+ * no extra step. Once the app is installed the button disappears for good,
+ * because the flag lives in IndexedDB: people often keep browsing the site in a
+ * normal tab after installing, where `beforeinstallprompt` never fires again
+ * and a stateless check would keep advertising the app forever.
  */
 export default function InstallButton() {
   const promptReady = useInstallPrompt();
-  const [installed, setInstalled] = useState(false);
+  const storedInstalled = useSyncExternalStore(
+    subscribeInstalled,
+    getInstalledSnapshot,
+    getServerInstalledSnapshot,
+  );
   const [note, setNote] = useState<string | null>(null);
   const busy = useRef(false);
 
-  if (installed) return null;
+  useEffect(() => {
+    // Launched from the home-screen shortcut, or already running standalone:
+    // record it so the button never comes back in a browser tab either.
+    const params = new URLSearchParams(window.location.search);
+    if (isStandalone() || params.get('source') === 'pwa') {
+      void markInstalled();
+    }
+
+    if (params.get('source') === 'pwa') {
+      params.delete('source');
+      const query = params.toString();
+      window.history.replaceState(
+        null,
+        '',
+        `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`,
+      );
+    }
+
+    const onInstalled = () => void markInstalled();
+    window.addEventListener('appinstalled', onInstalled);
+    return () => window.removeEventListener('appinstalled', onInstalled);
+  }, []);
+
+  if (storedInstalled) return null;
 
   const handleClick = async () => {
     if (busy.current) return;
@@ -66,8 +108,8 @@ export default function InstallButton() {
       await event.prompt();
       const choice = await event.userChoice;
       if (choice.outcome === 'accepted') {
-        setInstalled(true);
         setNote(null);
+        await markInstalled();
       } else {
         setNote(null);
       }

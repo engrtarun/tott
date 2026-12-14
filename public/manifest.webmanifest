@@ -3,7 +3,7 @@
   "short_name": "TOTT",
   "description": "TOTT is your ultimate destination for Movies, Web Series, Anime, and more.",
   "id": "/",
-  "start_url": "/",
+  "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],

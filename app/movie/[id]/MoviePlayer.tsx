@@ -28,6 +28,7 @@ type YTPlayer = {
   getCurrentTime: () => number;
   getPlayerState: () => number;
   isMuted: () => boolean;
+  setSize: (width: number, height: number) => void;
 };
 
 type YTPlayerEvent = {
@@ -176,6 +177,12 @@ export default function MoviePlayer({
     setCurrentTime(0);
     setDuration(0);
     setPseudoFullscreen(false);
+    try {
+      if (document.fullscreenElement) void document.exitFullscreen();
+      screen.orientation?.unlock?.();
+    } catch {
+      // no-op
+    }
   }, []);
 
   const persistProgress = useCallback(() => {
@@ -314,17 +321,57 @@ export default function MoviePlayer({
     };
   }, [playing, ready, persistProgress]);
 
+  // The YouTube player only relayouts when it is told about the new size.
+  // Without this, entering fullscreen (or rotating the phone) resized the
+  // iframe but left the video painted at its old, tiny dimensions.
+  const resizePlayer = useCallback(() => {
+    const container = containerRef.current;
+    const player = playerRef.current;
+    if (!container || !player) return;
+    const width = Math.round(container.clientWidth);
+    const height = Math.round(container.clientHeight);
+    if (width < 2 || height < 2) return;
+    try {
+      player.setSize(width, height);
+    } catch {
+      // Player not ready yet.
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!ready) return;
+    const container = containerRef.current;
+    if (!container) return;
+    resizePlayer();
+    const observer = new ResizeObserver(() => resizePlayer());
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [ready, playing, fullscreen, pseudoFullscreen, resizePlayer]);
+
   // Fullscreen change tracking (with the WebKit-prefixed events Safari fires).
   useEffect(() => {
     const doc = document as Document & { webkitFullscreenElement?: Element | null };
-    const onChange = () => setFullscreen(Boolean(doc.fullscreenElement ?? doc.webkitFullscreenElement));
+    const onChange = () => {
+      const active = Boolean(doc.fullscreenElement ?? doc.webkitFullscreenElement);
+      setFullscreen(active);
+      // The container has no size yet at the moment this event fires.
+      window.setTimeout(resizePlayer, 60);
+      window.setTimeout(resizePlayer, 320);
+      if (!active) {
+        try {
+          screen.orientation?.unlock?.();
+        } catch {
+          // no-op
+        }
+      }
+    };
     document.addEventListener('fullscreenchange', onChange);
     document.addEventListener('webkitfullscreenchange', onChange);
     return () => {
       document.removeEventListener('fullscreenchange', onChange);
       document.removeEventListener('webkitfullscreenchange', onChange);
     };
-  }, []);
+  }, [resizePlayer]);
 
   const kickControls = useCallback(() => {
     setShowControls(true);
@@ -434,6 +481,18 @@ export default function MoviePlayer({
     kickControls();
   }, [kickControls]);
 
+  const lockLandscape = useCallback(() => {
+    try {
+      const orientation = screen.orientation as ScreenOrientation & {
+        lock?: (orientation: string) => Promise<void>;
+      };
+      const result = orientation?.lock?.('landscape');
+      if (result && typeof result.catch === 'function') result.catch(() => {});
+    } catch {
+      // Orientation lock needs fullscreen; unsupported on desktop and iOS.
+    }
+  }, []);
+
   const toggleFullscreen = useCallback(() => {
     type LegacyShell = HTMLDivElement & { webkitRequestFullscreen?: () => Promise<void> | void };
     const shell = shellRef.current as LegacyShell | null;
@@ -473,18 +532,21 @@ export default function MoviePlayer({
     // nothing when the user taps the button.
     if (!request) {
       setPseudoFullscreen(true);
+      lockLandscape();
       return;
     }
 
     try {
       const result = request();
-      if (result && typeof (result as Promise<void>).catch === 'function') {
-        (result as Promise<void>).catch(() => setPseudoFullscreen(true));
+      if (result && typeof (result as Promise<void>).then === 'function') {
+        (result as Promise<void>).then(lockLandscape, () => setPseudoFullscreen(true));
+      } else {
+        lockLandscape();
       }
     } catch {
       setPseudoFullscreen(true);
     }
-  }, [kickControls, pseudoFullscreen]);
+  }, [kickControls, lockLandscape, pseudoFullscreen]);
 
   // Keyboard freedom while the player is open.
   useEffect(() => {
@@ -613,20 +675,22 @@ export default function MoviePlayer({
             onMouseLeave={() => setShowControls(false)}
           >
             {apiFailed ? (
-              <iframe
-                width="100%"
-                height="100%"
-                src={`https://www.youtube-nocookie.com/embed/${activeVideoId}?autoplay=1&mute=0&rel=0&iv_load_policy=3&modestbranding=1&playsinline=1`}
-                title={playing === 'movie' ? `${title} Full Movie` : `${title} Trailer`}
-                frameBorder="0"
-                referrerPolicy="origin"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-              />
+              <div className="player-stage w-full h-full">
+                <iframe
+                  width="100%"
+                  height="100%"
+                  src={`https://www.youtube-nocookie.com/embed/${activeVideoId}?autoplay=1&mute=0&rel=0&iv_load_policy=3&modestbranding=1&playsinline=1`}
+                  title={playing === 'movie' ? `${title} Full Movie` : `${title} Trailer`}
+                  frameBorder="0"
+                  referrerPolicy="origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
+              </div>
             ) : (
               <div
                 ref={containerRef}
-                className="w-full h-full [&_iframe]:w-full [&_iframe]:h-full [&_iframe]:pointer-events-none"
+                className="player-stage w-full h-full [&_iframe]:w-full [&_iframe]:h-full [&_iframe]:pointer-events-none"
               />
             )}
 

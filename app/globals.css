@@ -133,6 +133,22 @@ body {
   border-width: 0;
 }
 
+/* The YouTube embed gets a plain 16:9 stage, centred on the screen. Handing
+   YouTube an extreme portrait box (412x915 on a phone) made it paint the video
+   as a small strip stuck in a corner instead of filling the frame; a 16:9 box
+   is the shape it expects, so the video fills it edge to edge. In landscape
+   the stage fills the screen; in portrait it is full width and centred. */
+.player-shell:fullscreen .player-stage,
+.player-shell:-webkit-full-screen .player-stage,
+.player-pseudo-fullscreen .player-stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(100vw, 177.7778vh);
+  height: min(100vh, 56.25vw);
+  transform: translate(-50%, -50%);
+}
+
 /* CSS-only fallback for browsers without the Element Fullscreen API
    (iOS Safari, older Firefox): pin the shell over the whole viewport. */
 .player-pseudo-fullscreen {

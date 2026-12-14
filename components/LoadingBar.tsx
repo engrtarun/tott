@@ -1,68 +1,126 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 
-type Phase = 'hidden' | 'running' | 'done';
+type Phase = 'idle' | 'loading' | 'finishing';
+
+/** Progress the bar may reach on its own before the page actually changes. */
+const TRICKLE_CEILING = 92;
+/** A bar that appears and vanishes in one frame looks like a glitch. */
+const MIN_VISIBLE_MS = 320;
+/** Safety net: a navigation that never resolves must not leave the bar stuck. */
+const HARD_CAP_MS = 15000;
+const TICK_MS = 220;
 
 /**
- * Yellow + purple top progress bar. Shows on first page load and on every
- * internal navigation: an anchor click starts it, the new pathname completes
- * it, then it fades out. Pure CSS transitions — deliberately not GSAP so it
- * never waits on the animation bundle.
+ * Yellow + purple top progress bar.
+ *
+ * Starts at 8% on any internal navigation and *trickles* towards 92% while the
+ * page loads, then snaps to 100% and fades out when the new route renders.
+ * Without the trickle the bar sat at a fixed 60% for the whole navigation and
+ * read as frozen; a hard cap guarantees it always clears.
  */
 export default function LoadingBar() {
   const pathname = usePathname();
-  const [phase, setPhase] = useState<Phase>('hidden');
+  const [visible, setVisible] = useState(false);
   const [progress, setProgress] = useState(0);
-  const [duration, setDuration] = useState(350);
-  const phaseRef = useRef<Phase>('hidden');
-  const timers = useRef<number[]>([]);
-  const lastPath = useRef<string>('');
+  const [fading, setFading] = useState(false);
+  const [jumping, setJumping] = useState(false);
 
-  const clearTimers = () => {
+  const phase = useRef<Phase>('idle');
+  const value = useRef(0);
+  const startedAt = useRef(0);
+  const timers = useRef<number[]>([]);
+  const interval = useRef<number | null>(null);
+  const lastPath = useRef(pathname);
+
+  const clearTimers = useCallback(() => {
     for (const id of timers.current) window.clearTimeout(id);
     timers.current = [];
-  };
+    if (interval.current !== null) {
+      window.clearInterval(interval.current);
+      interval.current = null;
+    }
+  }, []);
 
-  const begin = (to: number, ms: number) => {
-    clearTimers();
-    phaseRef.current = 'running';
-    setDuration(ms);
-    setPhase('running');
-    setProgress(to);
-  };
+  const later = useCallback((ms: number, fn: () => void) => {
+    const id = window.setTimeout(fn, ms);
+    timers.current.push(id);
+  }, []);
 
-  const finish = () => {
+  const begin = useCallback(() => {
     clearTimers();
-    phaseRef.current = 'done';
-    setDuration(220);
-    setPhase('done');
-    setProgress(100);
-    timers.current.push(
-      window.setTimeout(() => {
-        phaseRef.current = 'hidden';
-        setPhase('hidden');
+    phase.current = 'loading';
+    value.current = 8;
+    startedAt.current = Date.now();
+    setFading(false);
+    setVisible(true);
+    // Jump straight to 8%: without this the bar animates *down* from wherever
+    // the previous run left it, which reads as the bar shrinking or jittering
+    // at the start of every navigation.
+    setJumping(true);
+    setProgress(8);
+    window.requestAnimationFrame(() => setJumping(false));
+
+    // Trickle: small, frequent steps that slow down as they approach the
+    // ceiling, so the bar keeps moving while the page is still loading.
+    interval.current = window.setInterval(() => {
+      if (phase.current !== 'loading') return;
+      const gap = TRICKLE_CEILING - value.current;
+      value.current = Math.min(TRICKLE_CEILING, value.current + Math.max(0.9, gap * 0.09));
+      setProgress(value.current);
+    }, TICK_MS);
+
+    later(HARD_CAP_MS, () => {
+      if (phase.current !== 'loading') return;
+      clearTimers();
+      phase.current = 'finishing';
+      setProgress(100);
+      later(400, () => {
+        setVisible(false);
+        setFading(false);
         setProgress(0);
-      }, 420),
-    );
-  };
+        value.current = 0;
+        phase.current = 'idle';
+      });
+    });
+  }, [clearTimers, later]);
 
-  // First load: run until the window finishes loading.
+  const finish = useCallback(() => {
+    if (phase.current === 'idle') return;
+    clearTimers();
+    phase.current = 'finishing';
+
+    const wait = Math.max(0, MIN_VISIBLE_MS - (Date.now() - startedAt.current));
+    later(wait, () => {
+      value.current = 100;
+      setProgress(100);
+      later(170, () => setFading(true));
+      later(430, () => {
+        setVisible(false);
+        setFading(false);
+        setProgress(0);
+        value.current = 0;
+        phase.current = 'idle';
+      });
+    });
+  }, [clearTimers, later]);
+
+  // First paint: run until the document is fully loaded.
   useEffect(() => {
     if (document.readyState === 'complete') return;
-    // Deferred a tick so the effect body never sets state synchronously.
-    const start = window.setTimeout(() => begin(60, 500), 0);
+    const start = window.setTimeout(begin, 0);
     const onLoad = () => finish();
     window.addEventListener('load', onLoad, { once: true });
     return () => {
       window.clearTimeout(start);
       window.removeEventListener('load', onLoad);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [begin, finish]);
 
-  // Internal navigation start: intercept anchor clicks (capture phase).
+  // Internal navigation start: intercept anchor clicks (capture phase) so the
+  // bar begins in the same frame as the tap, not after the route resolves.
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
       if (event.defaultPrevented || event.button !== 0) return;
@@ -73,28 +131,35 @@ export default function LoadingBar() {
       if (!href || !href.startsWith('/') || href.startsWith('//')) return;
       if (anchor.target === '_blank' || anchor.hasAttribute('download')) return;
       if (anchor.origin !== window.location.origin) return;
-      if (anchor.pathname === window.location.pathname) return;
-      begin(60, 450);
+      const next = new URL(anchor.href);
+      // Same page + same query, or a pure in-page hash jump: nothing to load.
+      if (next.pathname === window.location.pathname && next.search === window.location.search) return;
+      begin();
     };
     document.addEventListener('click', onClick, true);
     return () => document.removeEventListener('click', onClick, true);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [begin]);
 
-  // New page rendered: complete the bar.
+  // Back / forward: the route changes without a click to hook into.
+  useEffect(() => {
+    const onPop = () => begin();
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, [begin]);
+
+  // Route rendered: complete the bar.
   useEffect(() => {
     if (lastPath.current === pathname) {
       lastPath.current = pathname;
       return;
     }
     lastPath.current = pathname;
-    if (phaseRef.current !== 'hidden') finish();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pathname]);
+    finish();
+  }, [pathname, finish]);
 
-  useEffect(() => clearTimers, []);
+  useEffect(() => clearTimers, [clearTimers]);
 
-  if (phase === 'hidden') return null;
+  if (!visible) return null;
 
   return (
     <div
@@ -102,8 +167,10 @@ export default function LoadingBar() {
       className="tott-loading-bar"
       style={{
         transform: `scaleX(${progress / 100})`,
-        transitionDuration: `${duration}ms`,
-        opacity: phase === 'done' ? 0 : 1,
+        // Trickle steps are small and frequent; a shorter transition keeps the
+        // bar moving smoothly instead of easing behind every tick.
+        transitionDuration: jumping ? '0ms' : progress >= 100 ? '200ms' : '260ms',
+        opacity: fading ? 0 : 1,
       }}
     />
   );
