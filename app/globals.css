@@ -72,3 +72,30 @@ body {
 .hide-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* YouTube hero trailer: behave like object-fit: cover without changing the
+   carousel's existing 16:9 / 80-85vh layout. */
+.yt-hero-frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .yt-hero-frame {
+    width: max(100%, calc(80vh * 16 / 9));
+    height: max(56.25vw, 80vh);
+  }
+}
+
+@media (min-width: 1024px) {
+  .yt-hero-frame {
+    width: max(100%, calc(85vh * 16 / 9));
+    height: max(56.25vw, 85vh);
+  }
+}

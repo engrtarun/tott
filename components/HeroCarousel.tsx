@@ -3,98 +3,34 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Play, Volume2, VolumeX, ChevronLeft, ChevronRight, Plus } from 'lucide-react';
 import Link from 'next/link';
-import { ensureTrailerSrc } from '@/lib/trailer-store';
+import heroTrailers from '@/data/hero-trailers.json';
 
-const carouselItems = [
-  {
-    id: 'maalik-movie',
-    title: 'MAALIK',
-    badge: 'CLASSIC MOVIE',
-    genre: 'Hindi | Action, Thriller',
-    description: 'A TOTT STUDIOS PRODUCTION',
-    videoFile: 'maalik.mp4',
-    certification: 'U/A 18+',
-  },
-  {
-    id: 'love-aaj-kal-2-movie',
-    title: 'LOVE AAJ KAL 2',
-    badge: 'ROMANCE',
-    genre: 'Hindi | Romance, Drama',
-    description: 'A TOTT EXCLUSIVE PRESENTATION',
-    videoFile: 'loveaajkal.mp4',
-    certification: 'U/A 13+',
-  },
-  {
-    id: 'animal-movie',
-    title: 'ANIMAL',
-    badge: 'BLOCKBUSTER',
-    genre: 'Hindi | Action, Drama',
-    description: 'A TOTT EXCLUSIVE PRESENTATION',
-    videoFile: 'animal.mp4',
-    certification: 'ADULT',
-  },
-  {
-    id: 'an-action-hero-movie',
-    title: 'AN ACTION HERO',
-    badge: 'ACTION COMEDY',
-    genre: 'Hindi | Action, Comedy, Thriller',
-    description: 'A TOTT ORIGINAL PRODUCTION',
-    videoFile: 'actionhero.mp4',
-    certification: 'U/A 13+',
-  },
-  {
-    id: 'mirzapur-movie',
-    title: 'MIRZAPUR THE MOVIE',
-    badge: 'NEW MOVIE',
-    genre: 'Hindi | Action, Crime, Thriller',
-    description: 'A TOTT ORIGINAL PRODUCTION',
-    videoFile: 'mirzapur.mp4',
-    logoSrc: '', 
-    certification: 'A',
-  },
-  {
-    id: 'ramayana-movie',
-    title: 'RAMAYANA',
-    badge: 'EPIC SAGA',
-    genre: 'Hindi | Mythological, Action',
-    description: 'A TOTT GRAND PRESENTATION',
-    videoFile: 'ramayana.mp4',
-    certification: 'U',
-  },
-];
+const carouselItems = heroTrailers.items;
+
+function embedUrl(videoId: string) {
+  const params = new URLSearchParams({
+    autoplay: '1',
+    mute: '1',
+    controls: '0',
+    loop: '1',
+    playlist: videoId,
+    playsinline: '1',
+    modestbranding: '1',
+    rel: '0',
+    iv_load_policy: '3',
+    disablekb: '1',
+    fs: '0',
+    enablejsapi: '1',
+    color: 'white',
+  });
+  return `https://www.youtube.com/embed/${videoId}?${params.toString()}`;
+}
 
 export default function HeroCarousel() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isMuted, setIsMuted] = useState(true);
-  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
-  const ambientVideoRefs = useRef<(HTMLVideoElement | null)[]>([]);
-  const [trailerSrc, setTrailerSrc] = useState("");
-  const trailerUrlRef = useRef("");
-
-  // Download the active trailer once from GitHub, then reuse the IndexedDB copy.
-  useEffect(() => {
-    let cancelled = false;
-    ensureTrailerSrc(carouselItems[currentIndex].videoFile)
-      .then((url) => {
-        if (cancelled) {
-          URL.revokeObjectURL(url);
-          return;
-        }
-        if (trailerUrlRef.current && trailerUrlRef.current !== url) {
-          URL.revokeObjectURL(trailerUrlRef.current);
-        }
-        trailerUrlRef.current = url;
-        setTrailerSrc(url);
-      })
-      .catch((error) => console.error("Trailer unavailable:", error));
-    return () => {
-      cancelled = true;
-    };
-  }, [currentIndex]);
-
-  useEffect(() => () => {
-    if (trailerUrlRef.current) URL.revokeObjectURL(trailerUrlRef.current);
-  }, []);
+  const [frameLoaded, setFrameLoaded] = useState(false);
+  const iframeRef = useRef<HTMLIFrameElement | null>(null);
 
   // Swipe logic states
   const [touchStart, setTouchStart] = useState<number | null>(null);
@@ -102,11 +38,22 @@ export default function HeroCarousel() {
   const minSwipeDistance = 50;
 
   const handleNext = () => {
+    setIsMuted(true);
+    setFrameLoaded(false);
     setCurrentIndex((prev) => (prev + 1) % carouselItems.length);
   };
 
   const handlePrev = () => {
+    setIsMuted(true);
+    setFrameLoaded(false);
     setCurrentIndex((prev) => (prev - 1 + carouselItems.length) % carouselItems.length);
+  };
+
+  const goTo = (index: number) => {
+    if (index === currentIndex) return;
+    setIsMuted(true);
+    setFrameLoaded(false);
+    setCurrentIndex(index);
   };
 
   const onTouchStart = (e: React.TouchEvent) => {
@@ -131,6 +78,22 @@ export default function HeroCarousel() {
     }
   };
 
+  // Every new trailer starts muted (autoplay-safe) and fades in once ready.
+  // The reset lives in the navigation helpers above so changing slides does not
+  // trigger a cascading setState from an effect.
+  const sendPlayerCommand = (func: 'mute' | 'unMute') => {
+    iframeRef.current?.contentWindow?.postMessage(
+      JSON.stringify({ event: 'command', func, args: [] }),
+      '*',
+    );
+  };
+
+  const toggleMute = () => {
+    const next = !isMuted;
+    setIsMuted(next);
+    sendPlayerCommand(next ? 'mute' : 'unMute');
+  };
+
   // Auto-slide every 30 seconds if muted
   useEffect(() => {
     if (!isMuted) return; // If unmuted, let the user watch the full trailer without interrupting
@@ -140,30 +103,6 @@ export default function HeroCarousel() {
     }, 30000);
     return () => clearInterval(timer);
   }, [currentIndex, isMuted]);
-
-  // Play current video and pause others (wait until the source is ready)
-  useEffect(() => {
-    if (!trailerSrc) return;
-    videoRefs.current.forEach((video, index) => {
-      const ambientVideo = ambientVideoRefs.current[index];
-      if (video) {
-        if (index === currentIndex) {
-          // Seeking before metadata is loaded throws InvalidStateError.
-          try { video.currentTime = 0; } catch { /* not ready yet */ }
-          video.play().catch(e => console.log('Autoplay blocked:', e));
-          if (ambientVideo) {
-            try { ambientVideo.currentTime = 0; } catch { /* not ready yet */ }
-            ambientVideo.play().catch(e => console.log('Ambient autoplay blocked:', e));
-          }
-        } else {
-          video.pause();
-          if (ambientVideo) {
-            ambientVideo.pause();
-          }
-        }
-      }
-    });
-  }, [currentIndex, trailerSrc]);
 
   const currentItem = carouselItems[currentIndex];
 
@@ -184,29 +123,32 @@ export default function HeroCarousel() {
               index === currentIndex ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
             }`}
           >
-            {/* Ambient Mode Glow Video (All Screens) */}
-            <video
-              ref={(el) => {
-                ambientVideoRefs.current[index] = el;
-              }}
-              src={index === currentIndex ? trailerSrc : undefined}
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[140%] h-[160%] object-cover blur-[60px] opacity-80 saturate-[1.5] pointer-events-none"
-              muted={true}
-              loop
-              playsInline
+            {/* Ambient Mode Glow (blurred trailer still, all screens) */}
+            <div
+              aria-hidden="true"
+              className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[140%] h-[160%] bg-cover bg-center blur-[60px] saturate-[1.5] pointer-events-none transition-opacity duration-700 ${
+                frameLoaded ? 'opacity-80' : 'opacity-0'
+              }`}
+              style={{ backgroundImage: `url(https://i.ytimg.com/vi/${item.trailer.youtubeId}/hqdefault.jpg)` }}
             />
-            
-            {/* Main Video */}
-            <video
-              ref={(el) => {
-                videoRefs.current[index] = el;
-              }}
-              src={index === currentIndex ? trailerSrc : undefined}
-              className="w-full h-full object-cover relative z-10"
-              muted={isMuted}
-              loop
-              playsInline
-            />
+
+            {/* Main YouTube trailer */}
+            {index === currentIndex && item.trailer.youtubeId ? (
+              <iframe
+                key={item.trailer.youtubeId}
+                ref={iframeRef}
+                src={embedUrl(item.trailer.youtubeId)}
+                title={`${item.title} — official trailer`}
+                aria-hidden="true"
+                tabIndex={-1}
+                allow="autoplay; encrypted-media; picture-in-picture"
+                referrerPolicy="strict-origin-when-cross-origin"
+                onLoad={() => setFrameLoaded(true)}
+                className={`yt-hero-frame transition-opacity duration-700 ${
+                  frameLoaded ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+            ) : null}
           </div>
         ))}
         
@@ -244,7 +186,8 @@ export default function HeroCarousel() {
         {/* Mobile Mute Button */}
         <div className="absolute right-2 bottom-2 md:hidden z-30">
           <button 
-            onClick={() => setIsMuted(!isMuted)}
+            onClick={toggleMute}
+            aria-label={isMuted ? 'Unmute trailer' : 'Mute trailer'}
             className="w-8 h-8 rounded-full border border-white/30 bg-black/40 backdrop-blur-sm flex items-center justify-center text-white"
           >
             {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
@@ -305,7 +248,8 @@ export default function HeroCarousel() {
       {/* Desktop Controls (Right Bottom) */}
       <div className="hidden md:flex absolute right-12 lg:right-20 bottom-24 z-30 items-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
         <button 
-          onClick={() => setIsMuted(!isMuted)}
+          onClick={toggleMute}
+          aria-label={isMuted ? 'Unmute trailer' : 'Mute trailer'}
           className="w-12 h-12 rounded-full border border-white/30 bg-black/40 backdrop-blur-sm flex items-center justify-center text-white hover:bg-white/20 transition-colors"
         >
           {isMuted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
@@ -331,7 +275,7 @@ export default function HeroCarousel() {
         {carouselItems.map((_, index) => (
           <button
             key={index}
-            onClick={() => setCurrentIndex(index)}
+            onClick={() => goTo(index)}
             className={`transition-all duration-300 ${
               index === currentIndex 
                 ? 'w-6 md:w-10 h-1 md:h-1.5 bg-[#ff9800] md:bg-white rounded-full' 

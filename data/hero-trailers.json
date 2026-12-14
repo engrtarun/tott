@@ -1,0 +1,210 @@
+{
+  "updatedAt": "2026-12-14T03:24:14.602Z",
+  "items": [
+    {
+      "id": "maalik-movie",
+      "title": "MAALIK",
+      "badge": "CLASSIC MOVIE",
+      "genre": "Hindi | Action, Thriller",
+      "description": "A TOTT STUDIOS PRODUCTION",
+      "certification": "U/A 18+",
+      "trailer": {
+        "youtubeId": "4tUkrRrXl2Q",
+        "title": "Maalik Trailer | Rajkummar Rao, Manushi Chhillar, Prosenjit |Pulkit, Kumar Taurani & Jay S|11th July",
+        "channel": "Tips Official",
+        "published": "1y ago",
+        "verified": true,
+        "query": "Maalik Official Trailer Rajkummar Rao Tips",
+        "match": [
+          "maalik"
+        ],
+        "channels": [
+          "Tips Official",
+          "Tips Films"
+        ],
+        "prefer": [
+          "hindi"
+        ],
+        "exclude": [
+          "rap",
+          "song",
+          "lyrical",
+          "teaser",
+          "making"
+        ]
+      }
+    },
+    {
+      "id": "love-aaj-kal-2-movie",
+      "title": "LOVE AAJ KAL 2",
+      "badge": "ROMANCE",
+      "genre": "Hindi | Romance, Drama",
+      "description": "A TOTT EXCLUSIVE PRESENTATION",
+      "certification": "U/A 13+",
+      "trailer": {
+        "youtubeId": "4QvqHwH_je8",
+        "title": "Love Aaj Kal - Official Trailer | Kartik, Sara, Randeep, Arushi | Imtiaz Ali | Dinesh Vijan | 14 Feb",
+        "channel": "Maddock Films",
+        "published": "6y ago",
+        "verified": true,
+        "query": "Love Aaj Kal Official Trailer Kartik Sara Maddock",
+        "match": [
+          "love aaj kal"
+        ],
+        "channels": [
+          "Maddock Films",
+          "Reliance Entertainment",
+          "Jio Studios"
+        ],
+        "prefer": [
+          "hindi"
+        ],
+        "exclude": [
+          "song",
+          "lyrical",
+          "music video",
+          "teaser"
+        ]
+      }
+    },
+    {
+      "id": "animal-movie",
+      "title": "ANIMAL",
+      "badge": "BLOCKBUSTER",
+      "genre": "Hindi | Action, Drama",
+      "description": "A TOTT EXCLUSIVE PRESENTATION",
+      "certification": "ADULT",
+      "trailer": {
+        "youtubeId": "8FkLRUJj-o0",
+        "title": "ANIMAL (OFFICIAL TRAILER): Ranbir Kapoor | Rashmika M, Anil K, Bobby D | Sandeep Vanga | Bhushan K",
+        "channel": "T-Series",
+        "published": "3y ago",
+        "verified": true,
+        "query": "ANIMAL Official Trailer Ranbir Kapoor T-Series",
+        "match": [
+          "animal"
+        ],
+        "channels": [
+          "T-Series"
+        ],
+        "prefer": [
+          "hindi"
+        ],
+        "exclude": [
+          "teaser",
+          "song",
+          "lyrical",
+          "scene",
+          "reaction",
+          "animal park"
+        ]
+      }
+    },
+    {
+      "id": "an-action-hero-movie",
+      "title": "AN ACTION HERO",
+      "badge": "ACTION COMEDY",
+      "genre": "Hindi | Action, Comedy, Thriller",
+      "description": "A TOTT ORIGINAL PRODUCTION",
+      "certification": "U/A 13+",
+      "trailer": {
+        "youtubeId": "vCTt_PnWHPg",
+        "title": "An Action Hero (Official Trailer) Ayushmann Khurrana, Jaideep A | Aanand L Rai, Anirudh | Bhushan K",
+        "channel": "T-Series",
+        "published": "4y ago",
+        "verified": true,
+        "query": "An Action Hero Official Trailer Ayushmann T-Series",
+        "match": [
+          "an action hero"
+        ],
+        "channels": [
+          "T-Series",
+          "Netflix India"
+        ],
+        "prefer": [
+          "hindi"
+        ],
+        "exclude": [
+          "scene",
+          "reaction",
+          "review",
+          "song",
+          "teaser"
+        ]
+      }
+    },
+    {
+      "id": "mirzapur-movie",
+      "title": "MIRZAPUR THE MOVIE",
+      "badge": "NEW MOVIE",
+      "genre": "Hindi | Action, Crime, Thriller",
+      "description": "A TOTT ORIGINAL PRODUCTION",
+      "certification": "A",
+      "trailer": {
+        "youtubeId": "5vMWZhHPlaw",
+        "title": "Mirzapur The Movie | Official Hindi Trailer |Ali Fazal |  Pankaj Tripathi | Divyenndu | 4th Sept",
+        "channel": "Excel Movies and 3 more",
+        "published": "4mo ago",
+        "verified": true,
+        "query": "Mirzapur The Movie Official Hindi Trailer Excel",
+        "match": [
+          "mirzapur"
+        ],
+        "channels": [
+          "Excel Movies",
+          "Prime Video India",
+          "Amazon MGM Studios India"
+        ],
+        "prefer": [
+          "hindi"
+        ],
+        "exclude": [
+          "season",
+          "episode",
+          "web series",
+          "reaction",
+          "review",
+          "full movie",
+          "teaser"
+        ]
+      }
+    },
+    {
+      "id": "ramayana-movie",
+      "title": "RAMAYANA",
+      "badge": "EPIC SAGA",
+      "genre": "Hindi | Mythological, Action",
+      "description": "A TOTT GRAND PRESENTATION",
+      "certification": "U",
+      "trailer": {
+        "youtubeId": "lNaSdnz2I8g",
+        "title": "Namit Malhotra’s Ramayana- Hindi Trailer | Nitesh Tiwari | Ranbir, Yash, Hans Zimmer, A.R.Rahman",
+        "channel": "World Of Ramayana and T-Series",
+        "published": "4mo ago",
+        "verified": true,
+        "query": "Namit Malhotra's Ramayana Official Hindi Trailer Ranbir Kapoor",
+        "match": [
+          "ramayana",
+          "namit malhotra"
+        ],
+        "channels": [
+          "World Of Ramayana",
+          "Dharma Productions",
+          "T-Series",
+          "JioHotstar"
+        ],
+        "prefer": [
+          "hindi"
+        ],
+        "exclude": [
+          "rise of a legend",
+          "revenge",
+          "promo",
+          "teaser",
+          "song",
+          "reaction"
+        ]
+      }
+    }
+  ]
+}

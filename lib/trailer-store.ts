@@ -5,6 +5,9 @@
 // and hand the <video> element a local object URL. Later visits are instant
 // and work even if GitHub is temporarily unreachable.
 
+// Legacy: the hero carousel now embeds YouTube directly (data/hero-trailers.json).
+// This helper is kept for a possible self-hosted MP4 fallback.
+
 const DB_NAME = "tott-trailers";
 const STORE_NAME = "trailers";
 const DB_VERSION = 1;

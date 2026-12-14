@@ -52,13 +52,24 @@ Never commit real values. Set them on Cloudflare with
 
 ### How the hero trailers work
 
-The six MP4s in `public/trailers/` are up to 75 MB each — too big for Cloudflare's
-25 MB per-file limit. They stay in GitHub and are **not** uploaded to Cloudflare.
-`lib/trailer-store.ts` downloads the active trailer from
-`raw.githubusercontent.com`, saves the Blob in **IndexedDB**, and hands the
-`<video>` element a local `blob:` URL. The first play needs a download; every
-later visit plays from the browser cache. If IndexedDB is unavailable, the raw
-GitHub URL is used directly.
+The hero carousel embeds the latest **official** YouTube trailer for each featured
+title. `data/hero-trailers.json` holds the curated hero copy (title, badge, genre,
+certification) and the rules used to find the right upload (search query, required
+title words, official-channel allow-list, exclusions). The component only reads a
+video id, so no trailer is hardcoded in the UI.
+
+`node scripts/update-trailers.mjs` searches YouTube, keeps only uploads from the
+allow-listed official channels, rejects reaction/review/full-movie titles,
+prefers a trailer over a teaser, checks that the video allows embedding through
+YouTube's oEmbed endpoint, and writes the newest match back to the JSON. Run it
+locally with `npm run trailers:update` (or `npm run trailers:check` for a dry
+run). The daily GitHub Action in `.github/workflows/update-hero-trailers.yml`
+does the same automatically; a changed JSON is committed and triggers the normal
+Pages build.
+
+The old MP4 files in `public/trailers/` are no longer used by the carousel. They
+are left in the repo for now, and `scripts/build-pages.mjs` still excludes them
+from the Pages output.
 
 ## API routes
 
@@ -91,7 +102,8 @@ GitHub and its build command is `npm run pages:build` with output directory
 Pages output. `scripts/build-pages.mjs` excludes the trailer MP4s.
 
 Useful scripts: `npm run dev`, `npm run build`, `npm run lint`,
-`npm run preview` (local Worker), `npm run pages:build`, `npm run cf-typegen`.
+`npm run preview` (local Worker), `npm run pages:build`, `npm run trailers:update`,
+`npm run trailers:check`, `npm run cf-typegen`.
 
 ## Repository notes
 

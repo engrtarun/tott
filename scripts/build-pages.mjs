@@ -13,8 +13,8 @@ mkdirSync(out, { recursive: true });
 const assets = join(root, ".open-next", "assets");
 cpSync(assets, out, {
   recursive: true,
-  // Trailers are served from GitHub + IndexedDB (see lib/trailer-store.ts):
-  // they exceed Cloudflare's 25 MB per-file asset limit.
+  // The legacy hero MP4s exceed Cloudflare's 25 MB per-file asset limit. The
+  // carousel now embeds YouTube, so they are never part of the Pages output.
   filter: (src) => !src.endsWith(".mp4") && !src.endsWith(".assetsignore"),
 });
 
