@@ -23,6 +23,14 @@ const CURRENT_TRUST_MS = 3 * 24 * 60 * 60 * 1000;
 const METADATA_BUDGET = 48;
 const EMBED_BUDGET = 8;
 const SEARCH_BUDGET = 14;
+// Without YOUTUBE_API_KEY every metadata check costs a watch-page fetch (plus
+// possible retries), and Cloudflare IPs get429'd after a handful. Keep that
+// path's budgets small enough that a full run stays under the Workers
+// 50-subrequest limit — the guard then safe-keeps whatever it could not
+// re-check instead of crashing the invocation with a500.
+const SCRAPE_METADATA_BUDGET = 8;
+const SCRAPE_EMBED_BUDGET = 4;
+const SCRAPE_SEARCH_BUDGET = 4;
 const MAX_CANDIDATES = 2;
 const SCORE_THRESHOLD = 90;
 const REPLACE_MARGIN = 10;
@@ -173,8 +181,13 @@ export async function runHeroRefresh(options: RefreshOptions = {}): Promise<Hero
     // budgeted path runs unchanged (local dev).
     const apiMode = usesYouTubeApi();
     const metaCache = new Map<string, VideoMeta>();
+    // Once a batched videos.list call fails (quota exhausted, network blip),
+    // stop calling the YouTube API for the rest of the run: per-id retries
+    // would burn the subrequest budget one failure at a time. Slides then
+    // safe-keep exactly as if they were unverifiable.
+    let youtubeApiDown = false;
     const fillCache = async (ids: string[]) => {
-      if (!apiMode) return;
+      if (!apiMode || youtubeApiDown) return;
       const missing = ids.filter(
         (id) => /^[\w-]{11}$/.test(id) && !metaCache.has(id),
       );
@@ -183,8 +196,7 @@ export async function runHeroRefresh(options: RefreshOptions = {}): Promise<Hero
         const metas = await fetchVideoMetas(missing);
         for (const [id, meta] of metas) metaCache.set(id, meta);
       } catch {
-        // A failed batch must not break the run: lazy per-id fetches below
-        // still apply, and any error keeps the current trailer safe.
+        youtubeApiDown = true;
       }
     };
 
@@ -208,9 +220,9 @@ export async function runHeroRefresh(options: RefreshOptions = {}): Promise<Hero
 
     const itemResults: HeroRunItem[] = [];
     const summary = emptySummary(items.length);
-    let metadataBudget = METADATA_BUDGET;
-    let embedBudget = EMBED_BUDGET;
-    let searchBudget = SEARCH_BUDGET;
+    let metadataBudget = apiMode ? METADATA_BUDGET : SCRAPE_METADATA_BUDGET;
+    let embedBudget = apiMode ? EMBED_BUDGET : SCRAPE_EMBED_BUDGET;
+    let searchBudget = apiMode ? SEARCH_BUDGET : SCRAPE_SEARCH_BUDGET;
     let changed = false;
 
     for (const item of items) {
@@ -248,6 +260,8 @@ export async function runHeroRefresh(options: RefreshOptions = {}): Promise<Hero
       if (currentFresh) {
         currentValid = true;
         currentScore = item.trailer.score ?? SCORE_THRESHOLD;
+      } else if (apiMode && youtubeApiDown) {
+        currentReason = "Current trailer could not be re-checked (YouTube API unavailable); kept";
       } else if (metadataBudget > 0 || metaCache.has(item.trailer.youtubeId)) {
         try {
           const cached = metaCache.get(item.trailer.youtubeId);
@@ -289,7 +303,12 @@ export async function runHeroRefresh(options: RefreshOptions = {}): Promise<Hero
 
       let candidates = aiCandidates;
       let usedSearch = false;
-      if (candidates.length === 0 && searchBudget > 0 && metadataBudget > 4) {
+      if (
+        candidates.length === 0 &&
+        searchBudget > 0 &&
+        metadataBudget > 4 &&
+        !(apiMode && youtubeApiDown)
+      ) {
         searchBudget -= 1;
         usedSearch = true;
         try {
@@ -339,6 +358,13 @@ export async function runHeroRefresh(options: RefreshOptions = {}): Promise<Hero
           return;
         }
         const cached = metaCache.get(candidate.videoId);
+        if (!cached && apiMode && youtubeApiDown) {
+          rejected.push({
+            videoId: candidate.videoId,
+            reason: "Skipped: YouTube API unavailable this run",
+          });
+          return;
+        }
         if (!cached && metadataBudget <= 0) {
           rejected.push({
             videoId: candidate.videoId,
@@ -381,7 +407,8 @@ export async function runHeroRefresh(options: RefreshOptions = {}): Promise<Hero
         !usedSearch &&
         !sawCurrentCandidate &&
         searchBudget > 0 &&
-        metadataBudget > 2
+        metadataBudget > 2 &&
+        !(apiMode && youtubeApiDown)
       ) {
         searchBudget -= 1;
         try {
