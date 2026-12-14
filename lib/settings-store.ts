@@ -324,7 +324,7 @@ export async function saveSettings(input: SaveSettingsInput): Promise<SettingsVi
       if (trimmed) {
         next[provider] = {
           ...current,
-          key: encryptSecret(trimmed),
+          key: await encryptSecret(trimmed),
           hint: maskSecret(trimmed),
           updatedAt: new Date().toISOString(),
         };
@@ -374,7 +374,7 @@ export async function resolveProviders(): Promise<ResolvedProvider[]> {
       try {
         resolved.push({
           provider,
-          apiKey: decryptSecret(stored.key),
+          apiKey: await decryptSecret(stored.key),
           model,
           source: "admin",
         });
@@ -412,7 +412,7 @@ export async function resolveProviderKey(provider: ProviderId): Promise<Resolved
   const model = stored.model || defaultModel(provider);
   if (stored.key) {
     try {
-      return { provider, apiKey: decryptSecret(stored.key), model, source: "admin" };
+      return { provider, apiKey: await decryptSecret(stored.key), model, source: "admin" };
     } catch {
       // fall through
     }
