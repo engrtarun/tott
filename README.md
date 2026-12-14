@@ -42,7 +42,8 @@ Open http://localhost:3000. Admin panel: http://localhost:3000/admin
 
 | Variable | Used for |
 | --- | --- |
-| `MONGODB_URI` | MongoDB connection for `/api/movies`, admin-published titles, and trailer automation state |
+| `MONGODB_URI` | MongoDB connection for `/api/movies` and admin-published titles (optional — trailer automation does not need it when GitHub storage is configured) |
+| `GITHUB_TOKEN`, `GITHUB_REPO` | GitHub repo used as cloud storage for the hero lineup, run history, refresh lock and saved API keys when MongoDB is absent. `GITHUB_REPO` is `owner/name`; optional `GITHUB_BRANCH` (default: the repo default branch) and `GITHUB_STATE_PATH` (default: `data/runtime`). The token needs **Contents: Read and write** on that repo. State commits are prefixed `[Skip CI]` so Cloudflare Pages never rebuilds on them. |
 | `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET` | Admin login and signed 8-hour session cookie; the session secret also encrypts saved API keys when `SETTINGS_SECRET` is absent |
 | `SETTINGS_SECRET` | Encrypts Gemini/Grok/Groq keys saved in the admin panel (falls back to `ADMIN_SESSION_SECRET`) |
 | `GEMINI_API_KEY`, `XAI_API_KEY`, `GROQ_API_KEY` | Optional fallback AI keys when none is saved in the admin panel |
@@ -62,10 +63,13 @@ genre, certification) plus the rules used to find the right upload (search query
 required title words, official-channel allow-list, exclusions, Hindi requirement).
 The component only reads a video id, so no trailer is hardcoded in the UI.
 
-**Runtime storage.** The live lineup is `hero_trailers/current` in MongoDB, with
-`data/hero-trailers.json` as the seed/fallback. During local development, the app
-uses `.data/hero.json` instead so admin screens work without Atlas. Day-to-day
-trailer changes therefore do not need a commit or redeploy.
+**Runtime storage.** The live lineup is `hero_trailers/current` in MongoDB when
+`MONGODB_URI` is set; otherwise the app reads and writes small JSON files in the
+GitHub repo itself (`GITHUB_TOKEN` + `GITHUB_REPO`, default path `data/runtime/`),
+which removes the MongoDB dependency entirely. `data/hero-trailers.json` stays as
+the seed/fallback, and during local development the app uses `.data/` so admin
+screens work with no external service at all. Day-to-day trailer changes
+therefore do not need a commit or redeploy.
 
 **Admin panel.** Sign in at `/admin`, open **Trailer Automation**, and paste a
 Gemini, Grok or Groq API key. Keys are encrypted with AES-256-GCM before they are stored
@@ -90,9 +94,12 @@ higher (and ≥ 90) to replace it. If a re-check is blocked by YouTube, the curr
 slide is kept instead of being treated as broken. Pinned slides are never touched.
 Every run is recorded with per-slide decisions and reject reasons.
 
-**Daily refresh.** `.github/workflows/update-hero-trailers.yml` calls
-`POST /api/hero/refresh` with `Authorization: Bearer $CRON_SECRET` once a day. The
-admin **Daily automatic refresh** switch is honored by that endpoint. Auto mode
+**Refresh schedule.** `.github/workflows/update-hero-trailers.yml` calls
+`POST /api/hero/refresh` with `Authorization: Bearer $CRON_SECRET` every 12
+hours, and the endpoint only acts when the last run is **48 hours or older**, so
+the effective automatic cadence is every 2 days (a manual Run now is never
+followed by an immediate automatic re-run). The admin **Daily automatic
+refresh** switch is honored by that endpoint. Auto mode
 tries Gemini, then xAI Grok, then Groq before falling back to YouTube search, so
 one provider's quota error does not stop the run. If no AI key is configured (or
 every provider fails), the run falls back to YouTube search plus the same
@@ -100,10 +107,12 @@ validator. The old `scripts/update-trailers.mjs` remains available as a
 manual tool (`npm run trailers:update` / `npm run trailers:check`), but it is no
 longer the automation path.
 
-To enable the daily job, set `TOTT_SITE_URL` as a GitHub Actions **variable**
+To enable the scheduled job, set `TOTT_SITE_URL` as a GitHub Actions **variable**
 (e.g. `https://tottorignal.pages.dev`) and `CRON_SECRET` as a repository
-**secret**. On the app side, keep `MONGODB_URI`, `SETTINGS_SECRET` and
-`ADMIN_SESSION_SECRET` in Cloudflare, or paste the AI key in the admin panel.
+**secret**. On the app side, set `GITHUB_TOKEN` + `GITHUB_REPO` in Cloudflare so
+the app can store its state in the repo (or `MONGODB_URI` if you prefer Atlas),
+plus `SETTINGS_SECRET` and `ADMIN_SESSION_SECRET` — or paste the AI key in the
+admin panel after deploying.
 
 The old MP4 files in `public/trailers/` are no longer used by the carousel. They
 are left in the repo for now, and `scripts/build-pages.mjs` still excludes them
