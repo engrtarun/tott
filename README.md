@@ -7,10 +7,10 @@ studio for publishing new titles.
 
 ## Live
 
-**https://tott-90q.pages.dev** — deployed on Cloudflare Pages (advanced mode)
+**https://tottorignal.pages.dev** — deployed on Cloudflare Pages (advanced mode)
 with the [OpenNext adapter](https://opennext.js.org/cloudflare). The exact
-`tott.pages.dev` subdomain was already registered by another account, so
-Cloudflare assigned `tott-90q.pages.dev`. The same build also runs as a Worker
+`tott.pages.dev` subdomain was already registered by another account, so the
+project lives at `tottorignal.pages.dev`. The same build also runs as a Worker
 at https://tott.t9dev.workers.dev.
 
 > Previously: https://tott.netlify.app/
@@ -94,7 +94,7 @@ npm run deploy
 Worker config lives in `wrangler.worker.jsonc` (`name: tott`, `.open-next/worker.js`,
 assets in `.open-next/assets`, `nodejs_compat` for MongoDB).
 
-For Cloudflare **Pages** (https://tott-90q.pages.dev), the project is connected to
+For Cloudflare **Pages** (https://tottorignal.pages.dev), the project is connected to
 GitHub and its build command is `npm run pages:build` with output directory
 `.pages-output`. Pages reads `wrangler.toml` for compatibility flags;
 `wrangler.worker.jsonc` is the Worker deploy config. That command builds the app, bundles the OpenNext Worker with
