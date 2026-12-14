@@ -764,7 +764,8 @@ export default function TrailerAutomationPage() {
               </li>
               <li className="flex gap-2">
                 <Pin className="w-4 h-4 text-sky-400 mt-0.5 flex-none" />
-                Last 3 default slides pinned hain — automation unhe kabhi nahi badlega.
+                Pinned slides (Maalik, Love Aaj Kal 2, An Action Hero) automation
+                se bilkul safe hain — unhe kabhi nahi badlega.
               </li>
               <li className="flex gap-2">
                 <Clock className="w-4 h-4 text-amber-400 mt-0.5 flex-none" />
