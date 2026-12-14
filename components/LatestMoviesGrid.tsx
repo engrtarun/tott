@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Flame } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { catalogPosterFallback } from "@/lib/video-id";
 
 type Movie = {
   id: string;
@@ -109,7 +110,7 @@ export default function LatestMoviesGrid({
           <Link key={movie.id} href={`/movie/${movie.id}`} className="group relative bg-transparent flex flex-col gap-2 cursor-pointer transition-transform duration-300 hover:-translate-y-1">
             <div className="relative aspect-[2/3] w-full rounded shadow-sm overflow-hidden border border-[var(--border-color)]">
               <Image
-                src={movie.poster || `https://img.youtube.com/vi/${movie.id.split('_')[0]}/maxresdefault.jpg`}
+                src={movie.poster || catalogPosterFallback(movie.id)}
                 alt={movie.title}
                 fill
                 className={`object-cover ${!movie.poster && "object-center"} transition-opacity duration-300 group-hover:opacity-80`}

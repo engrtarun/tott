@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Play, Sparkles } from 'lucide-react';
+import { catalogPosterFallback } from '@/lib/video-id';
 import {
   getAllProgress,
   isResumable,
@@ -88,7 +89,7 @@ export default function PersonalizedRails({ movies }: { movies: RailMovie[] }) {
 
   const posterFor = (movie: RailMovie) =>
     movie.poster ||
-    `https://img.youtube.com/vi/${movie.id.split('_')[0]}/maxresdefault.jpg`;
+    catalogPosterFallback(movie.id);
 
   const progressRatio = (record: WatchRecord) =>
     record.duration > 0 ? Math.min(1, record.position / record.duration) : 0;

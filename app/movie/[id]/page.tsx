@@ -8,6 +8,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { getMongoClient } from "@/lib/mongodb";
 import { getHeroItems } from "@/lib/hero-store";
+import { catalogPosterFallback, videoIdFromCatalogId } from "@/lib/video-id";
 
 export const dynamic = "force-dynamic";
 
@@ -65,7 +66,7 @@ export default async function MovieDetails({ params }: { params: Promise<{ id: s
     ? {
         title: staticMovie.title,
         year: staticMovie.year,
-        poster: staticMovie.poster || `https://img.youtube.com/vi/${staticMovie.id.split("_")[0]}/maxresdefault.jpg`,
+        poster: staticMovie.poster || catalogPosterFallback(staticMovie.id),
         tagline: staticMovie.tagline || "",
         tags: staticMovie.tags ?? [],
         description: staticMovie.description || "",
@@ -98,7 +99,7 @@ export default async function MovieDetails({ params }: { params: Promise<{ id: s
         };
 
   const youtubeId = staticMovie
-    ? staticMovie.id.split("_")[0]
+    ? videoIdFromCatalogId(staticMovie.id)
     : dbMovie
       ? youtubeIdFromUrl(dbMovie.watchUrl)
       : "";

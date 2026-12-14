@@ -9,6 +9,7 @@ import HeroCarousel from '@/components/HeroCarousel';
 import LatestMoviesGrid from '@/components/LatestMoviesGrid';
 import PersonalizedRails from '@/components/PersonalizedRails';
 import { getHeroItems } from '@/lib/hero-store';
+import { catalogPosterFallback } from '@/lib/video-id';
 
 type HomepageMovie = {
   id: string;
@@ -116,7 +117,7 @@ export default async function YouTubeGoldmine({
             <Link key={movie.id} href={`/movie/${movie.id}`} className="flex-none w-[150px] md:w-[180px] lg:w-[200px] group relative bg-transparent flex flex-col gap-2 cursor-pointer transition-transform duration-300 hover:-translate-y-1 snap-start">
               <div className="relative aspect-[2/3] w-full rounded shadow-sm overflow-hidden border border-[var(--border-color)]">
                 <Image 
-                  src={movie.poster || `https://img.youtube.com/vi/${movie.id.split('_')[0]}/maxresdefault.jpg`}
+                  src={movie.poster || catalogPosterFallback(movie.id)}
                   alt={movie.title}
                   fill
                   className="object-cover transition-opacity duration-300 group-hover:opacity-80"
@@ -168,7 +169,7 @@ export default async function YouTubeGoldmine({
             <Link key={movie.id} href={`/movie/${movie.id}`} className="flex-none w-[150px] md:w-[180px] lg:w-[200px] group relative bg-transparent flex flex-col gap-2 cursor-pointer transition-transform duration-300 hover:-translate-y-1 snap-start">
               <div className="relative aspect-[2/3] w-full rounded shadow-sm overflow-hidden border border-[var(--border-color)]">
                 <Image 
-                  src={movie.poster || `https://img.youtube.com/vi/${movie.id.split('_')[0]}/maxresdefault.jpg`}
+                  src={movie.poster || catalogPosterFallback(movie.id)}
                   alt={movie.title}
                   fill
                   className="object-cover transition-opacity duration-300 group-hover:opacity-80"
@@ -220,7 +221,7 @@ export default async function YouTubeGoldmine({
             <Link key={movie.id} href={`/movie/${movie.id}`} className="flex-none w-[150px] md:w-[180px] lg:w-[200px] group relative bg-transparent flex flex-col gap-2 cursor-pointer transition-transform duration-300 hover:-translate-y-1 snap-start">
               <div className="relative aspect-[2/3] w-full rounded shadow-sm overflow-hidden border border-[var(--border-color)]">
                 <Image
-                  src={movie.poster || `https://img.youtube.com/vi/${movie.id.split('_')[0]}/maxresdefault.jpg`}
+                  src={movie.poster || catalogPosterFallback(movie.id)}
                   alt={movie.title}
                   fill
                   className="object-cover transition-opacity duration-300 group-hover:opacity-80"
@@ -265,7 +266,7 @@ export default async function YouTubeGoldmine({
             <Link key={movie.id} href={`/movie/${movie.id}`} className="flex-none w-[150px] md:w-[180px] lg:w-[200px] group relative bg-transparent flex flex-col gap-2 cursor-pointer transition-transform duration-300 hover:-translate-y-1 snap-start">
               <div className="relative aspect-[2/3] w-full rounded shadow-sm overflow-hidden border border-[var(--border-color)]">
                 <Image
-                  src={movie.poster || `https://img.youtube.com/vi/${movie.id.split('_')[0]}/maxresdefault.jpg`}
+                  src={movie.poster || catalogPosterFallback(movie.id)}
                   alt={movie.title}
                   fill
                   className="object-cover transition-opacity duration-300 group-hover:opacity-80"
