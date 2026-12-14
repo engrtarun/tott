@@ -30,7 +30,9 @@ function embedUrl(videoId: string) {
 export default function HeroCarousel({ items }: { items: HeroItem[] }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isMuted, setIsMuted] = useState(true);
-  const [frameLoaded, setFrameLoaded] = useState(false);
+  // Per-video load tracking: one shared flag made every slide's glow and
+  // fade-in depend on whichever iframe happened to load first.
+  const [loadedIds, setLoadedIds] = useState<Set<string>>(new Set());
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
 
   // Swipe logic states
@@ -40,20 +42,17 @@ export default function HeroCarousel({ items }: { items: HeroItem[] }) {
 
   const handleNext = useCallback(() => {
     setIsMuted(true);
-    setFrameLoaded(false);
     setCurrentIndex((prev) => (prev + 1) % items.length);
   }, [items.length]);
 
   const handlePrev = () => {
     setIsMuted(true);
-    setFrameLoaded(false);
     setCurrentIndex((prev) => (prev - 1 + items.length) % items.length);
   };
 
   const goTo = (index: number) => {
     if (index === currentIndex) return;
     setIsMuted(true);
-    setFrameLoaded(false);
     setCurrentIndex(index);
   };
 
@@ -94,7 +93,8 @@ export default function HeroCarousel({ items }: { items: HeroItem[] }) {
   // even when the visitor unmuted the trailer and auto-slide is paused. The
   // timer repeats because the trailer loops and would otherwise end again.
   useEffect(() => {
-    if (!frameLoaded) return;
+    const currentId = items[currentIndex]?.trailer.youtubeId ?? '';
+    if (!currentId || !loadedIds.has(currentId)) return;
     const seconds = items[currentIndex]?.trailer.durationSeconds ?? 0;
     if (seconds < 8) return;
 
@@ -104,7 +104,7 @@ export default function HeroCarousel({ items }: { items: HeroItem[] }) {
     }, Math.max(3000, (seconds - 2) * 1000));
 
     return () => clearInterval(timer);
-  }, [currentIndex, frameLoaded, items, sendPlayerCommand]);
+  }, [currentIndex, loadedIds, items, sendPlayerCommand]);
 
   const toggleMute = () => {
     const next = !isMuted;
@@ -124,6 +124,11 @@ export default function HeroCarousel({ items }: { items: HeroItem[] }) {
 
   if (items.length === 0) return null;
   const currentItem = items[currentIndex] ?? items[0];
+  const currentVideoId = currentItem.trailer.youtubeId;
+  const frameLoaded = loadedIds.has(currentVideoId);
+
+  const markLoaded = (videoId: string) =>
+    setLoadedIds((prev) => (prev.has(videoId) ? prev : new Set(prev).add(videoId)));
 
   return (
     <div 
@@ -146,7 +151,7 @@ export default function HeroCarousel({ items }: { items: HeroItem[] }) {
             <div
               aria-hidden="true"
               className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[140%] h-[160%] bg-cover bg-center blur-[60px] saturate-[1.5] pointer-events-none transition-opacity duration-700 ${
-                frameLoaded ? 'opacity-80' : 'opacity-0'
+                loadedIds.has(item.trailer.youtubeId) ? 'opacity-80' : 'opacity-0'
               }`}
               style={{ backgroundImage: `url(https://i.ytimg.com/vi/${item.trailer.youtubeId}/hqdefault.jpg)` }}
             />
@@ -162,14 +167,33 @@ export default function HeroCarousel({ items }: { items: HeroItem[] }) {
                 tabIndex={-1}
                 allow="autoplay; encrypted-media; picture-in-picture"
                 referrerPolicy="origin"
-                onLoad={() => setFrameLoaded(true)}
+                onLoad={() => markLoaded(item.trailer.youtubeId)}
                 className={`yt-hero-frame transition-opacity duration-700 ${
-                  frameLoaded ? 'opacity-100' : 'opacity-0'
+                  loadedIds.has(item.trailer.youtubeId) ? 'opacity-100' : 'opacity-0'
                 }`}
               />
             ) : null}
           </div>
         ))}
+
+        {/* Ambient edge bleed: the current trailer's colours washing out from
+            behind the video (masked centre keeps the picture crisp). Sits above
+            the video and the darkening gradients, below the content. */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 z-[25] pointer-events-none blur-[40px] saturate-[1.6] scale-110 transition-opacity duration-700"
+          style={{
+            backgroundImage: `url(https://i.ytimg.com/vi/${currentVideoId}/hqdefault.jpg)`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            mixBlendMode: 'screen',
+            opacity: frameLoaded ? 0.5 : 0,
+            WebkitMaskImage:
+              'radial-gradient(ellipse 70% 60% at 50% 50%, transparent 55%, black 100%)',
+            maskImage:
+              'radial-gradient(ellipse 70% 60% at 50% 50%, transparent 55%, black 100%)',
+          }}
+        />
         
         {/* Desktop Gradients inside video container */}
         <div className="absolute inset-0 z-20 bg-gradient-to-r from-[#0a0a0a] via-[#0a0a0a]/40 to-transparent pointer-events-none hidden md:block" />

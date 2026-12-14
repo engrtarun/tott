@@ -7,6 +7,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import HeroCarousel from '@/components/HeroCarousel';
 import LatestMoviesGrid from '@/components/LatestMoviesGrid';
+import PersonalizedRails from '@/components/PersonalizedRails';
 import { getHeroItems } from '@/lib/hero-store';
 
 type HomepageMovie = {
@@ -84,7 +85,14 @@ export default async function YouTubeGoldmine({
     <main className="min-h-screen pb-20 bg-[var(--background)]">
       <Header />
 
-      {!searchQuery && <HeroCarousel items={heroItems} />}
+      {!searchQuery && (
+        <div data-reveal>
+          <HeroCarousel items={heroItems} />
+        </div>
+      )}
+
+      {/* History-driven rails: hidden until the viewer has watched something */}
+      {!searchQuery && <PersonalizedRails movies={allMovies} />}
 
       {searchQuery && (
         <section className="px-4 md:px-8 mt-10 max-w-[1400px] mx-auto">
@@ -99,10 +107,10 @@ export default async function YouTubeGoldmine({
 
       {/* MHCU Grid */}
       {mhcuMovies.length > 0 && (
-      <section className="px-4 md:px-8 mt-10 mb-8 max-w-[1400px] mx-auto">
+      <section className="px-4 md:px-8 mt-10 mb-8 max-w-[1400px] mx-auto" data-reveal>
         <h3 className="text-[22px] font-extrabold text-[var(--foreground)] mb-6 border-l-[3px] border-[#ff9800] pl-3">Maddock Horror Comedy Universe</h3>
         
-        <div className="flex gap-4 md:gap-5 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-6 pt-2">
+        <div className="flex gap-4 md:gap-5 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-6 pt-2" data-reveal-stagger>
           {mhcuMovies.map((movie) => (
             <Link key={movie.id} href={`/movie/${movie.id}`} className="flex-none w-[150px] md:w-[180px] lg:w-[200px] group relative bg-transparent flex flex-col gap-2 cursor-pointer transition-transform duration-300 hover:-translate-y-1 snap-start">
               <div className="relative aspect-[2/3] w-full rounded shadow-sm overflow-hidden border border-[var(--border-color)]">
@@ -151,10 +159,10 @@ export default async function YouTubeGoldmine({
 
       {/* YRF Spy Universe Slider */}
       {yrfMovies.length > 0 && (
-      <section className="px-4 md:px-8 mt-4 mb-8 max-w-[1400px] mx-auto">
+      <section className="px-4 md:px-8 mt-4 mb-8 max-w-[1400px] mx-auto" data-reveal>
         <h3 className="text-[22px] font-extrabold text-[var(--foreground)] mb-6 border-l-[3px] border-[#ff9800] pl-3">YRF Spy Universe</h3>
         
-        <div className="flex gap-4 md:gap-5 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-6 pt-2">
+        <div className="flex gap-4 md:gap-5 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-6 pt-2" data-reveal-stagger>
           {yrfMovies.map((movie) => (
             <Link key={movie.id} href={`/movie/${movie.id}`} className="flex-none w-[150px] md:w-[180px] lg:w-[200px] group relative bg-transparent flex flex-col gap-2 cursor-pointer transition-transform duration-300 hover:-translate-y-1 snap-start">
               <div className="relative aspect-[2/3] w-full rounded shadow-sm overflow-hidden border border-[var(--border-color)]">
@@ -203,10 +211,10 @@ export default async function YouTubeGoldmine({
 
       {/* Popular Korean Movies Slider */}
       {koreanMovies.length > 0 && (
-      <section id="korean" className="px-4 md:px-8 mt-4 mb-8 max-w-[1400px] mx-auto scroll-mt-20">
+      <section id="korean" className="px-4 md:px-8 mt-4 mb-8 max-w-[1400px] mx-auto scroll-mt-20" data-reveal>
         <h3 className="text-[22px] font-extrabold text-[var(--foreground)] mb-6 border-l-[3px] border-[#ff9800] pl-3">Popular Korean Movies</h3>
 
-        <div className="flex gap-4 md:gap-5 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-6 pt-2">
+        <div className="flex gap-4 md:gap-5 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-6 pt-2" data-reveal-stagger>
           {koreanMovies.map((movie) => (
             <Link key={movie.id} href={`/movie/${movie.id}`} className="flex-none w-[150px] md:w-[180px] lg:w-[200px] group relative bg-transparent flex flex-col gap-2 cursor-pointer transition-transform duration-300 hover:-translate-y-1 snap-start">
               <div className="relative aspect-[2/3] w-full rounded shadow-sm overflow-hidden border border-[var(--border-color)]">

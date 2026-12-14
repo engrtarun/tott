@@ -40,6 +40,24 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Yellow + purple top loading bar */
+.tott-loading-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 9999;
+  pointer-events: none;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #ff9800 0%, #f59e0b 40%, #a855f7 100%);
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.7), 0 0 8px rgba(255, 152, 0, 0.55);
+  transition-property: transform, opacity;
+  transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-duration: 350ms;
+}
+
 /* Netflix Style Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

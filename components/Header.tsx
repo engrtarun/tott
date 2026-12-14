@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Search, Moon, Sun, ChevronDown } from 'lucide-react';
+import InstallButton from './InstallButton';
 
 export default function Header() {
   const [theme, setTheme] = useState('dark');
@@ -83,6 +84,8 @@ export default function Header() {
       </div>
 
       <div className="flex items-center gap-4 text-[var(--foreground)] h-full">
+        {/* Install app (PWA) */}
+        <InstallButton />
         {/* Search Icon */}
         <button onClick={() => setIsSearchOpen(true)} className="hover:text-[#ff9800] transition-colors focus:outline-none py-4">
           <Search className="w-5 h-5" />

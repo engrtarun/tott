@@ -104,7 +104,7 @@ export default function LatestMoviesGrid({
         <Flame className="w-6 h-6 text-[#ff9800] fill-[#ff9800]" /> Latest Releases
       </h3>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-4 gap-y-8">
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-4 gap-y-8" data-reveal-stagger>
         {movies.map((movie) => (
           <Link key={movie.id} href={`/movie/${movie.id}`} className="group relative bg-transparent flex flex-col gap-2 cursor-pointer transition-transform duration-300 hover:-translate-y-1">
             <div className="relative aspect-[2/3] w-full rounded shadow-sm overflow-hidden border border-[var(--border-color)]">

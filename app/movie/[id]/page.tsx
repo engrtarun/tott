@@ -109,10 +109,25 @@ export default async function MovieDetails({ params }: { params: Promise<{ id: s
       : heroItem!.trailer.youtubeId;
 
   return (
-    <main className="min-h-screen bg-[var(--background)] text-[var(--foreground)] pb-20">
+    <main className="relative min-h-screen bg-[var(--background)] text-[var(--foreground)] pb-20">
       <Header />
 
-      <div className="max-w-7xl mx-auto px-4 md:px-8 py-8 md:py-12">
+      {/* Ambient backdrop: the poster bleeding colour behind the page head */}
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[460px] overflow-hidden pointer-events-none">
+        <div
+          className="absolute inset-0 blur-[64px] saturate-[1.6] scale-110 opacity-45"
+          style={{
+            backgroundImage: `url(${movie.poster || `https://img.youtube.com/vi/${youtubeId}/maxresdefault.jpg`})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center top',
+            WebkitMaskImage: 'linear-gradient(to bottom, black 0%, transparent 100%)',
+            maskImage: 'linear-gradient(to bottom, black 0%, transparent 100%)',
+          }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-[var(--background)]" />
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 py-8 md:py-12">
         <div className="flex flex-col md:flex-row gap-8 lg:gap-12">
 
           {/* Left Column: Poster */}
@@ -151,6 +166,9 @@ export default async function MovieDetails({ params }: { params: Promise<{ id: s
               youtubeId={youtubeId}
               title={movie.title}
               trailerId={trailerId}
+              watchId={id}
+              poster={movie.poster}
+              tags={movie.tags}
             />
 
             {/* Description */}
