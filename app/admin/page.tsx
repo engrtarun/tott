@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { Lock, Plus, Trash2, Image as ImageIcon, Video, Play, Upload, Sparkles, ChevronUp, ChevronDown, Eye, EyeOff } from "lucide-react";
+import { Activity, Lock, Plus, Trash2, Image as ImageIcon, Video, Play, Upload, Sparkles, ChevronUp, ChevronDown, Eye, EyeOff } from "lucide-react";
 import { HOME_SECTIONS } from "@/lib/home-sections";
 
 type AdminMovie = {
@@ -343,6 +343,13 @@ export default function AdminPage() {
             <p className="text-zinc-400 mt-1">Publish and manage movies</p>
           </div>
           <div className="flex items-center gap-4">
+            <Link
+              href="/admin/activity"
+              className="inline-flex items-center gap-2 rounded-lg border border-zinc-700 bg-zinc-900 px-4 py-2 text-sm font-bold text-zinc-300 hover:text-white hover:border-zinc-500 transition-colors"
+            >
+              <Activity className="w-4 h-4" />
+              Activity Log
+            </Link>
             <Link
               href="/admin/automation"
               className="inline-flex items-center gap-2 rounded-lg border border-[#ff9800]/40 bg-[#ff9800]/10 px-4 py-2 text-sm font-bold text-[#ff9800] hover:bg-[#ff9800]/20 transition-colors"

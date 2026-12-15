@@ -3,6 +3,7 @@ import { getMongoClient } from "./mongodb";
 import { devStorageAvailable, readDevJson, writeDevJson } from "./dev-store";
 import { githubStorageAvailable, readGitHubJson, writeGitHubJson } from "./github-store";
 import { normalizeHeroItems, type HeroItem, type HeroRun } from "./hero-types";
+import { MAX_RUNS, pruneRuns, retentionCutoff } from "./activity-log";
 import type { StorageKind } from "./settings-store";
 
 const DB_NAME = "tott_movies";
@@ -10,7 +11,6 @@ const HERO_COLLECTION = "hero_trailers";
 const RUNS_COLLECTION = "hero_runs";
 const LOCK_COLLECTION = "hero_locks";
 const LOCK_ID = "refresh";
-const MAX_RUNS = 25;
 
 const DEV_HERO = "hero.json";
 const DEV_RUNS = "hero-runs.json";
@@ -207,6 +207,10 @@ export async function recordRun(run: HeroRun): Promise<void> {
       const client = await getMongoClient();
       const collection = client.db(DB_NAME).collection<RunDoc>(RUNS_COLLECTION);
       await collection.insertOne({ ...safe, _id: safe.id });
+      // Auto-clear: drop runs past the 15-day window (activity-log.ts), then
+      // enforce the hard cap on whatever remains.
+      const cutoff = new Date(retentionCutoff(Date.now())).toISOString();
+      await collection.deleteMany({ startedAt: { $lt: cutoff } });
       const stale = await collection
         .find({}, { projection: { _id: 1 } })
         .sort({ startedAt: -1 })
@@ -222,7 +226,7 @@ export async function recordRun(run: HeroRun): Promise<void> {
       const runs = await readGitHubJson<HeroRun[]>(DEV_RUNS, []);
       await writeGitHubJson(
         DEV_RUNS,
-        [safe, ...runs].slice(0, MAX_RUNS),
+        pruneRuns([safe, ...runs], Date.now()),
         "chore(trailers): record refresh run",
       );
       return;
@@ -230,7 +234,7 @@ export async function recordRun(run: HeroRun): Promise<void> {
 
     if (devStorageAvailable()) {
       const runs = await readDevJson<HeroRun[]>(DEV_RUNS, []);
-      await writeDevJson(DEV_RUNS, [safe, ...runs].slice(0, MAX_RUNS));
+      await writeDevJson(DEV_RUNS, pruneRuns([safe, ...runs], Date.now()));
     }
   } catch (error) {
     console.warn("Hero run could not be recorded:", (error as Error).message);
@@ -239,13 +243,16 @@ export async function recordRun(run: HeroRun): Promise<void> {
 
 export async function getRuns(limit = 10): Promise<HeroRun[]> {
   const safeLimit = Math.max(1, Math.min(limit, MAX_RUNS));
+  // Reads apply the 15-day window too, so history disappears from the admin
+  // panel the moment it ages out — even before the next run rewrites storage.
+  const cutoff = new Date(retentionCutoff(Date.now())).toISOString();
   if (process.env.MONGODB_URI) {
     try {
       const client = await getMongoClient();
       const docs = await client
         .db(DB_NAME)
         .collection<RunDoc>(RUNS_COLLECTION)
-        .find({})
+        .find({ startedAt: { $gte: cutoff } })
         .sort({ startedAt: -1 })
         .limit(safeLimit)
         .toArray();
@@ -259,7 +266,7 @@ export async function getRuns(limit = 10): Promise<HeroRun[]> {
   if (githubStorageAvailable()) {
     try {
       const runs = await readGitHubJson<HeroRun[]>(DEV_RUNS, []);
-      return runs.slice(0, safeLimit);
+      return pruneRuns(runs, Date.now()).slice(0, safeLimit);
     } catch (error) {
       console.warn("GitHub hero runs could not be read:", (error as Error).message);
       return [];
@@ -268,7 +275,7 @@ export async function getRuns(limit = 10): Promise<HeroRun[]> {
 
   if (devStorageAvailable()) {
     const runs = await readDevJson<HeroRun[]>(DEV_RUNS, []);
-    return runs.slice(0, safeLimit);
+    return pruneRuns(runs, Date.now()).slice(0, safeLimit);
   }
 
   return [];
