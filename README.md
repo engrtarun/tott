@@ -51,9 +51,10 @@ Open http://localhost:3000. Admin panel: http://localhost:3000/admin
 | `GEMINI_API_KEY`, `XAI_API_KEY`, `GROQ_API_KEY` | Optional fallback AI keys when none is saved in the admin panel |
 | `GEMINI_MODEL`, `XAI_MODEL`, `GROQ_MODEL` | Optional model overrides (defaults: `gemini-3.5-flash`, `grok-4.7`, `openai/gpt-oss-120b`) |
 | `CRON_SECRET` | Bearer token that lets the daily GitHub Action call `/api/hero/refresh` |
-| `QWEN_IMAGE_URL` | Base URL of the local image bridge (default `http://127.0.0.1:8090`). Set it in production to a tunnel URL, and the trailer automation starts backfilling hero artwork. |
+| `QWEN_IMAGE_URL` | Base URL of the local image bridge (default `http://127.0.0.1:8090`). Only needed for the legacy bridge path; the deployed Worker uses the `AI` binding. |
 | `QWEN_IMAGE_TOKEN` | Optional bearer token the bridge expects (`QWEN_BRIDGE_TOKEN` on the Python side) |
 | `QWEN_ARTWORK_LIMIT` | Backdrops generated per automation run (default `1`, max `3`) |
+| `WORKERS_AI_IMAGE_MODEL` | Workers AI image model (default `@cf/black-forest-labs/flux-2-klein-9b`) |
 | `QWEN_TOKEN` | chat.qwen.ai bearer token. **Required for the qwen provider** — anonymous guest access is blocked by Aliyun risk control and the package's device-login endpoint returns 405. Without it the bridge falls back to a keyless provider. |
 | `OMDB_API_KEY` | Admin auto-fill via `/api/omdb` |
 | `TMDB_READ_ACCESS_TOKEN` (or `TMDB_API_KEY`) | Server-side TMDB proxy at `/api/tmdb` |
@@ -124,11 +125,47 @@ The old MP4 files in `public/trailers/` are no longer used by the carousel. They
 are left in the repo for now, and `scripts/build-pages.mjs` still excludes them
 from the Pages output.
 
-### Hero artwork (image bridge)
+### Artwork and 2:3 posters (Workers AI)
 
-YouTube only serves a **480×360** `hqdefault.jpg` for most trailers, which looks
-soft stretched behind a full-screen hero. A small local Python bridge generates a
-proper 16:9 backdrop instead and the slide stores it in `poster`.
+`wrangler.worker.jsonc` binds Workers AI as `AI`, so the deployed Worker can
+generate images itself — no local bridge, no tunnel, no captcha. The model is
+FLUX.2 [klein] (`@cf/black-forest-labs/flux-2-klein-9b`), which takes a
+reference image and honours an explicit `width`/`height`, so a 16:9 YouTube
+thumbnail is **outpainted** into a true 2:3 poster (1024×1536) instead of being
+cropped, letterboxed or blurred. The output has to be requested as
+`multipart/form-data`; a JSON body is rejected with
+`required properties at '/' are 'multipart'`.
+
+The admin **AI Poster Studio** card sits inside the poster field: paste the
+YouTube thumbnail URL, press *Generate poster*, and it returns two candidates
+(`clean` keeps the title and logo but drops tiny presenter strips; `preserve`
+tries to keep every element). Pick one and it drops straight into the existing
+upload flow.
+
+Bulk backfill runs the same model from this machine:
+
+```bash
+npm run ai:serve                         # wrangler dev with the AI binding, port 8787
+npm run ai:poster -- --limit 5           # writes public/artwork/posters/<id>.jpg
+npm run ai:poster -- --ids <videoId> --force --style preserve
+```
+
+`scripts/ai-outpaint/worker.js` is that local service (`POST /generate`,
+`GET /health`); `scripts/qwen-poster.mjs` writes the bytes into
+`public/artwork/posters/` and repoints `poster` in the catalog. Nothing stores a
+CDN URL. Requests are spaced ~2.5 s apart, and `--via bridge` still uses the old
+local bridge when someone needs it.
+
+> The model is not perfect at small print: with `clean` the presenter strip is
+> deliberately omitted rather than misspelled, which is why the two candidates
+> exist.
+
+### Legacy: the qwen bridge
+
+Before the AI binding existed, artwork came from a local Python bridge. It is
+still supported for `next dev` and for reference-image requests, but it needs a
+logged-in chat.qwen.ai session and trips Aliyun risk control when driven from a
+script, so it is not the production path.
 
 ```bash
 npm run qwen:setup                      # creates .qwen/venv and installs qwen-reverse
@@ -143,16 +180,8 @@ npm run qwen:artwork -- --limit 3       # writes public/artwork/hero/<id>.jpg
 - **pollinations** — keyless fallback on the free tier (watermarked, ~896×504) so
   artwork still flows without a token.
 
-Generated links are temporary, so nothing stores a CDN URL: the artwork script
-downloads the bytes immediately into `public/artwork/hero/`, and the automation
-commits them through the GitHub Contents API and serves them from
-`/api/artwork/...`. Requests are spaced ~2.5 s apart to stay clear of the
-free-tier throttle, and the bridge retries `402`/`429` with backoff.
-
-In the admin panel the **AI Poster Studio** card sits inside the poster field:
-pick `2:3` or `16:9`, generate, preview, and the result drops straight into the
-existing upload flow. It shows a live bridge status pill and explains how to
-start the bridge when it is offline.
+Generated bytes are committed through the GitHub Contents API and served from
+`/api/artwork/...`, or straight from `public/` when the file ships with the repo.
 
 ## API routes
 
@@ -163,8 +192,8 @@ start the bridge when it is offline.
 - `POST /api/hero/refresh` — run the trailer refresh (admin session or `CRON_SECRET`)
 - `GET /api/omdb?title=...` — server-side OMDb proxy
 - `GET /api/tmdb?id=...` — server-side TMDB proxy
-- `GET /api/thumbnail` — image-bridge status for the admin panel (admin session)
-- `POST /api/thumbnail` — generate one image, returns a ready-to-store data URL (admin session)
+- `GET /api/thumbnail` — generator status for the admin panel (admin session)
+- `POST /api/thumbnail` — generate one image, or `count: 2` for a pair of 2:3 poster candidates; returns ready-to-store data URLs (admin session)
 - `GET /api/artwork/[...path]` — serves artwork committed to `public/artwork/` straight from the repo
 
 Static pages copied from the original 4KHDHub design (`about`, `contact`,

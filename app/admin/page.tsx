@@ -52,7 +52,11 @@ export default function AdminPage() {
   const [artError, setArtError] = useState("");
   const [artUrl, setArtUrl] = useState("");
   const [artStatus, setArtStatus] = useState<"unknown" | "online" | "offline">("unknown");
+  const [artProvider, setArtProvider] = useState("");
+  const [artCandidates, setArtCandidates] = useState<Array<{ dataUrl: string; style?: string }>>([]);
   const [artBridge, setArtBridge] = useState("");
+  const [artReference, setArtReference] = useState("");
+  const [artSupportsImage, setArtSupportsImage] = useState(false);
   
   // OMDB State
   const [omdbTitle, setOmdbTitle] = useState("");
@@ -126,7 +130,9 @@ export default function AdminPage() {
         .then((data) => {
           if (!data) return;
           setArtStatus(data.online ? "online" : "offline");
+          setArtProvider(typeof data.provider === "string" ? data.provider : "");
           setArtBridge(typeof data.bridge === "string" ? data.bridge : "");
+          setArtSupportsImage(data.supportsImage === true);
         })
         .catch(() => setArtStatus("offline"));
     }
@@ -244,23 +250,35 @@ export default function AdminPage() {
   };
 
   const generatePoster = async () => {
+    const reference = artReference.trim();
+    // With a thumbnail there is no need to invent a prompt: the server owns two
+    // tuned outpaint prompts and returns both candidates to choose from.
+    const wantsCandidates = Boolean(reference) && artRatio === "2:3";
     const prompt =
       artPrompt.trim() ||
-      `Cinematic movie poster for "${title || "an untitled film"}"${
-        year ? ` (${year})` : ""
-      }, dramatic lighting, ${artRatio === "16:9" ? "widescreen" : "2:3 vertical"} key art, high detail, no text, no logos, no watermarks.`;
-    if (prompt.length < 3) {
+      (reference
+        ? ""
+        : `Cinematic movie poster for "${title || "an untitled film"}"${
+            year ? ` (${year})` : ""
+          }, dramatic lighting, ${artRatio === "16:9" ? "widescreen" : "2:3 vertical"} key art, high detail, no text, no logos, no watermarks.`);
+    if (!wantsCandidates && prompt.length < 3) {
       setArtError("Movie title ya prompt likho pehle.");
       return;
     }
 
     setArtBusy(true);
     setArtError("");
+    setArtCandidates([]);
     try {
       const res = await fetch("/api/thumbnail", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ prompt, aspectRatio: artRatio }),
+        body: JSON.stringify({
+          ...(prompt ? { prompt } : {}),
+          aspectRatio: artRatio,
+          ...(reference ? { imageUrl: reference } : {}),
+          ...(wantsCandidates ? { count: 2, title, year } : {}),
+        }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -268,14 +286,24 @@ export default function AdminPage() {
           data.hint ? `${data.error} — ${data.hint}` : data.error || `HTTP ${res.status}`,
         );
       }
-      if (!data.dataUrl) throw new Error("Bridge ne koi image nahi di.");
+      if (!data.dataUrl) throw new Error("Generator ne koi image nahi di.");
 
       // A data URL needs no storage: the existing upload flow already accepts
       // it, and the live preview updates immediately.
+      const list = Array.isArray(data.candidates) ? data.candidates : [];
+      setArtCandidates(
+        list
+          .filter((c: unknown) => c && typeof (c as { dataUrl?: unknown }).dataUrl === "string")
+          .map((c: { dataUrl: string; style?: unknown }) => ({
+            dataUrl: c.dataUrl,
+            style: typeof c.style === "string" ? c.style : undefined,
+          })),
+      );
       setThumbnailUrl(data.dataUrl);
       setThumbnailMode("upload");
       setArtUrl(typeof data.url === "string" ? data.url : "");
       setArtStatus("online");
+      if (typeof data.provider === "string") setArtProvider(data.provider);
     } catch (err) {
       setArtError((err as Error).message);
     } finally {
@@ -532,31 +560,62 @@ export default function AdminPage() {
                       }`}
                     />
                     {artStatus === "online"
-                      ? "Qwen bridge online"
+                      ? artProvider === "workers-ai"
+                        ? "FLUX.2 · Workers AI"
+                        : artProvider === "qwen-bridge"
+                          ? "Qwen bridge online"
+                          : "Generator online"
                       : artStatus === "offline"
-                        ? "Bridge offline"
-                        : "Checking bridge…"}
+                        ? "Generator offline"
+                        : "Checking generator…"}
                   </span>
                 </div>
 
                 <p className="mt-1 text-[11px] leading-relaxed text-zinc-500">
-                  Blurry thumbnail? Yahan se clean poster banao.{" "}
-                  {artBridge && (
+                  Blurry thumbnail? Yahan se clean 2:3 poster banao.{" "}
+                  {artProvider === "workers-ai" ? (
                     <>
-                      Bridge: <code className="text-zinc-400">{artBridge}</code>.{" "}
+                      Workers AI (FLUX.2) Worker ke andar hi chalta hai — koi bridge,
+                      tunnel ya captcha nahi.
+                    </>
+                  ) : (
+                    <>
+                      {artBridge && (
+                        <>
+                          Bridge: <code className="text-zinc-400">{artBridge}</code>.{" "}
+                        </>
+                      )}
+                      {artStatus === "online" && !artSupportsImage && (
+                        <span className="text-amber-400">
+                          Reference images need <code>QWEN_TOKEN</code>.{" "}
+                        </span>
+                      )}
+                      Local start: <code className="text-zinc-400">npm run qwen:bridge</code>
                     </>
                   )}
-                  Local start: <code className="text-zinc-400">npm run qwen:bridge</code>
                 </p>
+
+                <label className="mt-2 block text-[11px] font-semibold text-zinc-400">
+                  YouTube thumbnail (2:3 outpaint ke liye)
+                </label>
+                <input
+                  type="url"
+                  value={artReference}
+                  onChange={(e) => setArtReference(e.target.value)}
+                  placeholder="https://i.ytimg.com/vi/VIDEO_ID/maxresdefault.jpg"
+                  className="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white focus:outline-none focus:border-[#ff9800]"
+                />
 
                 <textarea
                   rows={2}
                   value={artPrompt}
                   onChange={(e) => setArtPrompt(e.target.value)}
                   placeholder={
-                    title
-                      ? `Movie poster for "${title}"${year ? ` (${year})` : ""}, cinematic, no text…`
-                      : "Movie poster for ..., cinematic, no text…"
+                    artReference.trim()
+                      ? "Optional: extra instructions for the outpaint…"
+                      : title
+                        ? `Movie poster for "${title}"${year ? ` (${year})` : ""}, cinematic, no text…`
+                        : "Movie poster for ..., cinematic, no text…"
                   }
                   className="mt-2 w-full resize-none rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white focus:outline-none focus:border-[#ff9800]"
                 />
@@ -602,13 +661,47 @@ export default function AdminPage() {
                   )}
                 </div>
 
-                {thumbnailUrl.startsWith("data:") && (
-                  <div
-                    role="img"
-                    aria-label="Generated poster preview"
-                    className="mt-2 h-48 w-full rounded-lg border border-zinc-700 bg-zinc-900 bg-cover bg-center"
-                    style={{ backgroundImage: `url(${thumbnailUrl})` }}
-                  />
+                {artCandidates.length > 1 ? (
+                  <div className="mt-2 grid grid-cols-2 gap-2">
+                    {artCandidates.map((candidate) => {
+                      const selected = thumbnailUrl === candidate.dataUrl;
+                      return (
+                        <button
+                          key={candidate.style ?? candidate.dataUrl.slice(0, 32)}
+                          type="button"
+                          onClick={() => {
+                            setThumbnailUrl(candidate.dataUrl);
+                            setThumbnailMode("upload");
+                          }}
+                          className={`overflow-hidden rounded-lg border text-left transition-all ${
+                            selected
+                              ? "border-[#ff9800] ring-1 ring-[#ff9800]"
+                              : "border-zinc-700 hover:border-zinc-500"
+                          }`}
+                        >
+                          <span
+                            role="img"
+                            aria-label={`${candidate.style ?? "poster"} candidate`}
+                            className="block h-56 w-full bg-zinc-900 bg-cover bg-center"
+                            style={{ backgroundImage: `url(${candidate.dataUrl})` }}
+                          />
+                          <span className="block px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-zinc-400">
+                            {candidate.style === "preserve" ? "Sab elements" : "Clean"}
+                            {selected ? " · selected" : ""}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  thumbnailUrl.startsWith("data:") && (
+                    <div
+                      role="img"
+                      aria-label="Generated poster preview"
+                      className="mt-2 h-48 w-full rounded-lg border border-zinc-700 bg-zinc-900 bg-cover bg-center"
+                      style={{ backgroundImage: `url(${thumbnailUrl})` }}
+                    />
+                  )
                 )}
 
                 {artError && <p className="mt-2 text-[11px] text-red-400">{artError}</p>}

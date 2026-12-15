@@ -5,6 +5,11 @@
   "compatibility_date": "2026-12-01",
   // mongodb driver needs Node APIs (net/tls); nodejs_compat enables them.
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // FLUX.2 [klein] on Workers AI. This is what turns a 16:9 YouTube thumbnail
+  // into a real 2:3 poster inside the Worker itself — no bridge, no captcha.
+  "ai": {
+    "binding": "AI"
+  },
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"

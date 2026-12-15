@@ -54,3 +54,7 @@ next-env.d.ts
 *.mp4
 /Trailers/
 /TRAILERS_UNDER100MB/
+
+# python bytecode from the local bridge scripts
+__pycache__/
+*.pyc

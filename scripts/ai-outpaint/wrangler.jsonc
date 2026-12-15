@@ -1,0 +1,10 @@
+{
+  // Local FLUX.2 [klein] image-edit service used by `npm run ai:poster`.
+  // Run: npm run ai:serve
+  "name": "tott-ai-outpaint",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "ai": {
+    "binding": "AI"
+  }
+}

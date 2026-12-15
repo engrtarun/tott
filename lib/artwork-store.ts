@@ -23,6 +23,19 @@ function decodeDataUrl(dataUrl: string): { bytes: Buffer; ext: string } | null {
  * link that will expire.
  */
 export async function storeHeroArtwork(id: string, image: GeneratedImage): Promise<string> {
+  return storeImage("hero", id, image);
+}
+
+/** Persists a 2:3 card poster generated from a YouTube thumbnail. */
+export async function storeMoviePoster(id: string, image: GeneratedImage): Promise<string> {
+  return storeImage("posters", id, image);
+}
+
+async function storeImage(
+  kind: "hero" | "posters",
+  id: string,
+  image: GeneratedImage,
+): Promise<string> {
   const decoded = decodeDataUrl(image.dataUrl);
   if (!decoded || decoded.bytes.length === 0) {
     throw new Error("Generated image is not a usable base64 data URL");
@@ -32,7 +45,7 @@ export async function storeHeroArtwork(id: string, image: GeneratedImage): Promi
   await writeGitHubBinary(
     `${REPO_DIR}/${file}`,
     decoded.bytes,
-    `artwork: hero backdrop for ${id}`,
+    `artwork: ${kind} image for ${id}`,
   );
-  return `/api/artwork/hero/${file}`;
+  return `/api/artwork/${kind}/${file}`;
 }

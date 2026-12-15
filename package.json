@@ -16,7 +16,10 @@
     "lint": "eslint",
     "qwen:setup": "node scripts/qwen-setup.mjs",
     "qwen:bridge": "node scripts/qwen-bridge.mjs",
-    "qwen:artwork": "node scripts/qwen-artwork.mjs"
+    "qwen:artwork": "node scripts/qwen-artwork.mjs",
+    "qwen:poster": "node scripts/qwen-poster.mjs",
+    "ai:serve": "wrangler dev -c scripts/ai-outpaint/wrangler.jsonc --port 8787",
+    "ai:poster": "node scripts/qwen-poster.mjs"
   },
   "dependencies": {
     "framer-motion": "^13.4.4",

@@ -75,7 +75,13 @@ test("Haryanvi full movies and trailers are unique across the catalog", () => {
 test("Haryanvi posters exist and are real image files", () => {
   for (const movie of haryanvi) {
     const poster = movie.poster as string;
-    assert.ok(poster?.startsWith("/posters/Haryanvi/"), `${movie.title} poster path: ${poster}`);
+    // A generated 2:3 poster (public/artwork/posters/<id>.jpg) is just as valid
+    // as a hand-uploaded one under /posters/Haryanvi.
+    const generated = /^\/artwork\/posters\/[\w.-]+\.(jpe?g|png|webp)$/.test(poster || "");
+    assert.ok(
+      generated || poster?.startsWith("/posters/Haryanvi/"),
+      `${movie.title} poster path: ${poster}`,
+    );
     const file = path.join(root, "public", poster.replace(/^\//, ""));
     assert.ok(fs.existsSync(file), `missing poster file for ${movie.title}: ${poster}`);
     assert.ok(fs.statSync(file).size > 5000, `poster too small for ${movie.title}: ${poster}`);

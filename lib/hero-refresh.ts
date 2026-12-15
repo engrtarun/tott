@@ -1,6 +1,6 @@
 import { proposeTrailers, type AiCandidate } from "./ai-providers";
 import { storeHeroArtwork } from "./artwork-store";
-import { artworkPrompt, generateImage, imageBridgeConfigured } from "./image-gen";
+import { artworkPrompt, generateImage, imageGenAvailable } from "./image-gen";
 import {
   acquireLock,
   getHeroState,
@@ -127,7 +127,7 @@ function emptySummary(total: number) {
  * are non-fatal: the slide keeps the YouTube thumbnail.
  */
 async function ensureHeroArtwork(items: HeroItem[]): Promise<number> {
-  if (!imageBridgeConfigured()) return 0;
+  if (!(await imageGenAvailable())) return 0;
   const configured = Number(process.env.QWEN_ARTWORK_LIMIT ?? "1");
   const limit = Number.isFinite(configured) ? Math.max(0, Math.min(3, configured)) : 1;
   let generated = 0;
