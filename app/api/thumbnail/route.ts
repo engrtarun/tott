@@ -118,11 +118,19 @@ export async function POST(request: Request) {
   } catch (error) {
     const message = (error as Error).message;
     const offline = /ECONNREFUSED|fetch failed|connect|timed out|timeout|network/i.test(message);
+    // Workers AI answers 4006 once the daily free neurons are gone. That is a
+    // billing state, not a bug, so say what to do instead of echoing the code.
+    const quota = /4006|free allocation/i.test(message);
     return NextResponse.json(
       {
         error: message,
         bridge: imageBridgeUrl(),
         model: workersAiModel(),
+        ...(quota
+          ? {
+              hint: "Workers AI ka daily free quota (10,000 neurons) khatam ho gaya — 00:00 UTC par reset hota hai. Bulk posters ke liye Workers Paid plan on karein.",
+            }
+          : {}),
         ...(offline
           ? {
               hint: "Start the bridge with `npm run qwen:bridge`, or deploy so the AI binding is available.",

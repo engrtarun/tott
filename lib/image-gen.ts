@@ -85,8 +85,12 @@ async function workersAi(): Promise<WorkersAi | null> {
 
   let value: WorkersAi | null = null;
   try {
+    // Sync mode reads the context the OpenNext worker puts on globalThis and
+    // throws straight away in `next dev`, where there is none. The async mode
+    // would boot a wrangler platform proxy instead, which is not what a local
+    // dev server should do just to answer a poster request.
     const mod = await import("@opennextjs/cloudflare");
-    const context = await mod.getCloudflareContext({ async: true });
+    const context = mod.getCloudflareContext();
     const binding = (context?.env as Record<string, unknown> | undefined)?.AI;
     if (binding && typeof (binding as WorkersAi).run === "function") {
       value = binding as WorkersAi;
