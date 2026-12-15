@@ -26,7 +26,7 @@ type SectionRailProps = {
  */
 export default function SectionRail({ id, label, movies }: SectionRailProps) {
   return (
-    <section id={id} className="px-4 md:px-8 scroll-mt-20" data-reveal>
+    <section id={id} className="px-4 md:px-8 max-w-[1400px] mx-auto scroll-mt-20" data-reveal>
       <h3 className="text-[22px] font-extrabold text-[var(--foreground)] mb-6 border-l-[3px] border-[#ff9800] pl-3">
         {label}
       </h3>
@@ -56,7 +56,7 @@ export default function SectionRail({ id, label, movies }: SectionRailProps) {
                   {movie.quality || "HD"}
                 </span>
                 <span className="inline-flex items-center justify-center px-[5px] py-[2px] rounded-[2px] font-[system-ui] text-[9px] font-bold tracking-[0.3px] uppercase bg-gradient-to-br from-[#1d4ed8] to-[#2563eb] text-white border border-blue-400/40 shadow-[0_1px_3px_rgba(29,78,216,0.5)] backdrop-blur-sm">
-                  Hindi
+                  {movie.tags?.includes("Haryanvi") ? "Haryanvi" : "Hindi"}
                 </span>
               </div>
 
