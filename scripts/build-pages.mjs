@@ -35,7 +35,7 @@ writeFileSync(
       "/_next/*",
       "/about/*", "/contact/*", "/dmca/*", "/privacy-policy/*",
       "/category/*", "/posters/*", "/images/*", "/js/*", "/css/*",
-      "/trailers/*", "/icons/*",
+      "/trailers/*", "/icons/*", "/page/*",
       "/sw.js", "/manifest.webmanifest",
       "/*.png", "/*.jpg", "/*.jpeg", "/*.webp", "/*.svg", "/*.ico",
       "/*.gif", "/*.webmanifest", "/*.txt", "/*.html",

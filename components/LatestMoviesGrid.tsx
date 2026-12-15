@@ -164,19 +164,19 @@ export default function LatestMoviesGrid({
           1
         </span>
         <Link
-          href="/page/2/"
+          href="/page/2/index.html"
           className="w-10 h-10 flex items-center justify-center rounded bg-[var(--pagination-bg)] border border-[var(--pagination-border)] text-[var(--foreground)] hover:text-[#ff9800] hover:border-[#ff9800] font-medium transition-colors shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff9800]"
         >
           2
         </Link>
         <Link
-          href="/page/394/"
+          href="/page/394/index.html"
           className="w-10 h-10 flex items-center justify-center rounded bg-[var(--pagination-bg)] border border-[var(--pagination-border)] text-[var(--foreground)] hover:text-[#ff9800] hover:border-[#ff9800] font-medium transition-colors shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff9800]"
         >
           394
         </Link>
         <Link
-          href="/page/2/"
+          href="/page/2/index.html"
           aria-label="Next page"
           className="w-10 h-10 flex items-center justify-center rounded bg-[var(--pagination-bg)] border border-[var(--pagination-border)] text-[var(--foreground)] hover:text-[#ff9800] hover:border-[#ff9800] font-medium transition-colors shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff9800]"
         >
