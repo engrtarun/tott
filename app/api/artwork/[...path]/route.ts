@@ -25,7 +25,7 @@ const CONTENT_TYPES: Record<string, string> = {
  * it is generated instead of showing a broken image until the next deploy.
  */
 export async function GET(
-  _request: Request,
+  request: Request,
   context: { params: Promise<{ path: string[] }> },
 ) {
   const { path } = await context.params;
@@ -46,7 +46,11 @@ export async function GET(
 
   const config = githubConfig();
   if (!config) {
-    return NextResponse.json({ error: "Artwork storage is not configured" }, { status: 404 });
+    // No repo storage: the file may still ship with the deployed assets.
+    return NextResponse.redirect(
+      new URL(`/artwork/${segments.join("/")}`, new URL(request.url).origin),
+      307,
+    );
   }
 
   const repoPath = [REPO_DIR, ...segments].join("/");

@@ -48,7 +48,8 @@
           "lyrical",
           "song"
         ]
-      }
+      },
+      "poster": "/artwork/hero/love-and-war-movie.jpg"
     },
     {
       "id": "avengers-doomsday-movie",
@@ -93,7 +94,8 @@
           "clip",
           "scene"
         ]
-      }
+      },
+      "poster": "/artwork/hero/avengers-doomsday-movie.jpg"
     },
     {
       "id": "dune-part-three-movie",
@@ -137,7 +139,8 @@
           "clip",
           "scene"
         ]
-      }
+      },
+      "poster": "/artwork/hero/dune-part-three-movie.jpg"
     },
     {
       "id": "chor-nikal-ke-bhaga-2-movie",

@@ -602,6 +602,15 @@ export default function AdminPage() {
                   )}
                 </div>
 
+                {thumbnailUrl.startsWith("data:") && (
+                  <div
+                    role="img"
+                    aria-label="Generated poster preview"
+                    className="mt-2 h-48 w-full rounded-lg border border-zinc-700 bg-zinc-900 bg-cover bg-center"
+                    style={{ backgroundImage: `url(${thumbnailUrl})` }}
+                  />
+                )}
+
                 {artError && <p className="mt-2 text-[11px] text-red-400">{artError}</p>}
               </div>
             </div>

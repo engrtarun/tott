@@ -157,7 +157,13 @@ async function main() {
   }
 
   await mkdir(OUT_DIR, { recursive: true });
-  let changed = false;
+
+  // Save after every image: the bytes are already on disk, so a crash or a
+  // killed run must not leave the slide pointing at the old thumbnail.
+  const saveDoc = async () => {
+    doc.updatedAt = new Date().toISOString();
+    await writeFile(HERO_FILE, `${JSON.stringify(doc, null, 2)}\n`, "utf8");
+  };
 
   for (const item of targets) {
     console.log(`\n${item.id} — ${item.title}`);
@@ -172,23 +178,22 @@ async function main() {
       await writeFile(file, buffer);
       const { width, height } = dimensions(buffer);
       item.poster = `/artwork/hero/${item.id}.${ext}`;
-      changed = true;
+      await saveDoc();
       const source = url ? new URL(url).host : "bridge base64";
       console.log(
         `  saved ${path.relative(root, file)} — ${width}x${height}, ` +
           `${Math.round(buffer.length / 1024)} KB (source ${source})`,
       );
     } catch (error) {
+      // One bad slide should not stop a batch.
       console.error(`  failed: ${error.message}`);
       console.error("  Is the bridge running? npm run qwen:bridge");
-      break;
     }
     await sleep(2500);
   }
 
-  if (changed && !DRY) {
-    doc.updatedAt = new Date().toISOString();
-    await writeFile(HERO_FILE, `${JSON.stringify(doc, null, 2)}\n`, "utf8");
+  if (!DRY) {
+    await saveDoc();
     console.log(`\nUpdated ${path.relative(root, HERO_FILE)}`);
   }
 }
