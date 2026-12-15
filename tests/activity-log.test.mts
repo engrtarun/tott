@@ -154,6 +154,74 @@ test("a search-fallback run names the search path", () => {
   assert.match(activity.how.headline, /YouTube search fallback/);
 });
 
+test("to5W1H keeps a full per-slide work log, including kept slides", () => {
+  const activity = to5W1H(run());
+
+  // Every slide appears — not just the ones that changed.
+  assert.equal(activity.work.length, 3);
+  assert.deepEqual(
+    activity.work.map((slide) => slide.title),
+    ["War 2", "Pathaan", "Alpha"],
+  );
+  assert.equal(activity.work[1].action, "kept");
+
+  // Records written before the proposed log existed simply show an empty list.
+  assert.deepEqual(activity.work[0].proposed, []);
+  assert.deepEqual(activity.work[0].rejected, []);
+});
+
+test("work carries the proposals and rejections the provider produced", () => {
+  const activity = to5W1H(
+    run({
+      summary: { total: 1, kept: 0, replaced: 1, pinned: 0, errors: 0 },
+      items: [
+        {
+          id: "a",
+          title: "War 2",
+          action: "replaced",
+          from: "oldId000000",
+          to: "newId000000",
+          currentScore: 80,
+          candidateScore: 96,
+          reason: "Replaced with a verified official trailer (96 vs 80)",
+          rejected: [
+            { videoId: "fanupload01", title: "War 2 trailer (fan)", channel: "FanChan", reason: "Not an official channel" },
+          ],
+          proposed: [
+            { videoId: "newId000000", confidence: 0.94, reason: "Official Hindi trailer", source: "ai" },
+            { videoId: "oldId000000", confidence: 0.4, reason: "Search fallback", source: "search" },
+          ],
+        },
+      ],
+    }),
+  );
+
+  const slide = activity.work[0];
+  assert.equal(slide.currentScore, 80);
+  assert.equal(slide.candidateScore, 96);
+  assert.equal(slide.proposed.length, 2);
+  assert.equal(slide.proposed[0].confidence, 0.94);
+  assert.equal(slide.proposed[0].source, "ai");
+  assert.equal(slide.proposed[1].source, "search");
+  assert.equal(slide.rejected[0].channel, "FanChan");
+  assert.match(slide.rejected[0].reason, /Not an official/);
+});
+
+test("work is capped so one bloated run cannot flood the panel", () => {
+  const many = Array.from({ length: 40 }, (_, index) => ({
+    id: `s${index}`,
+    title: `Slide ${index}`,
+    action: "kept" as const,
+    reason: "Current trailer is still valid.",
+    rejected: Array.from({ length: 8 }, (_, r) => ({ videoId: `v${r}`, reason: `rejected ${r}` })),
+    proposed: Array.from({ length: 6 }, (_, p) => ({ videoId: `p${p}`, confidence: 0.5, reason: `prop ${p}`, source: "ai" as const })),
+  }));
+  const activity = to5W1H(run({ items: many, summary: { total: 40, kept: 40, replaced: 0, pinned: 0, errors: 0 } }));
+  assert.equal(activity.work.length, 30, "slides capped at 30");
+  assert.equal(activity.work[0].proposed.length, 4, "proposals capped at 4");
+  assert.equal(activity.work[0].rejected.length, 4, "rejections capped at 4 in the view");
+});
+
 test("groupByDay buckets newest day first and keeps run order", () => {
   const older = to5W1H(run({ id: "old", startedAt: "2026-12-13T10:00:00.000Z" }));
   const newerA = to5W1H(run({ id: "new-a", startedAt: "2026-12-14T11:00:00.000Z" }));

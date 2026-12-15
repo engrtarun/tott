@@ -196,6 +196,12 @@ function sanitizeRun(run: HeroRun): HeroRun {
         channel: candidate.channel?.slice(0, 120),
         reason: candidate.reason.slice(0, 300),
       })),
+      proposed: item.proposed
+        ?.slice(0, 4)
+        .map((candidate) => ({
+          ...candidate,
+          reason: candidate.reason.slice(0, 300),
+        })),
     })),
   };
 }

@@ -1,4 +1,5 @@
 import { proposeTrailers, type AiCandidate } from "./ai-providers";
+import { artworkPrompt, generateImage, imageBridgeConfigured } from "./image-gen";
 import {
   acquireLock,
   getHeroState,
@@ -115,6 +116,50 @@ function replaceTrailer(
 
 function emptySummary(total: number) {
   return { total, kept: 0, replaced: 0, pinned: 0, errors: 0 };
+}
+
+/**
+ * Qwen artwork backfill. YouTube only serves a 480x360 thumbnail for most
+ * trailers, which looks soft behind a full-screen hero. When a bridge is
+ * configured, generate a proper backdrop for a few slides per run. Failures are
+ * non-fatal: the slide keeps the YouTube thumbnail.
+ */
+async function ensureHeroArtwork(items: HeroItem[]): Promise<number> {
+  if (!imageBridgeConfigured()) return 0;
+  const configured = Number(process.env.QWEN_ARTWORK_LIMIT ?? "1");
+  const limit = Number.isFinite(configured) ? Math.max(0, Math.min(3, configured)) : 1;
+  let generated = 0;
+  for (const item of items) {
+    if (generated >= limit) break;
+    if (item.poster) continue;
+    try {
+      const image = await generateImage({
+        prompt: artworkPrompt(item),
+        aspectRatio: "16:9",
+      });
+      // A base64-only answer would bloat the hero document; skip it and let the
+      // next run retry once the bridge returns a CDN URL.
+      if (!image.url) continue;
+      item.poster = image.url;
+      generated += 1;
+    } catch (error) {
+      console.warn(
+        `Artwork for "${item.title}" could not be generated: ${(error as Error).message}`,
+      );
+    }
+  }
+  return generated;
+}
+
+/** Cap the per-slide proposal log so a run record stays small. */
+function proposeLog(candidates: Candidate[]): HeroRunItem["proposed"] {
+  const list = candidates.slice(0, 4).map((candidate) => ({
+    videoId: candidate.videoId,
+    confidence: candidate.confidence,
+    reason: candidate.reason.slice(0, 300),
+    source: candidate.source,
+  }));
+  return list.length > 0 ? list : undefined;
 }
 
 export type RefreshOptions = {
@@ -480,6 +525,7 @@ export async function runHeroRefresh(options: RefreshOptions = {}): Promise<Hero
           candidateScore: winner.verification.score,
           reason: `Replaced with a verified official trailer (${winner.verification.score} vs ${currentScore})`,
           rejected,
+          proposed: proposeLog(candidates),
         });
         continue;
       }
@@ -494,6 +540,7 @@ export async function runHeroRefresh(options: RefreshOptions = {}): Promise<Hero
           currentScore,
           reason: `${currentReason}. No safe replacement was found, so the old slide was kept.`,
           rejected,
+          proposed: proposeLog(candidates),
         });
         continue;
       }
@@ -519,7 +566,14 @@ export async function runHeroRefresh(options: RefreshOptions = {}): Promise<Hero
               : `${currentReason}. Best candidate scored ${winner.verification.score}.`
           : currentReason,
         rejected,
+        proposed: proposeLog(candidates),
       });
+    }
+
+    let artworkGenerated = 0;
+    if (!dryRun) {
+      artworkGenerated = await ensureHeroArtwork(items);
+      if (artworkGenerated > 0) changed = true;
     }
 
     if (changed && !dryRun) {
@@ -542,6 +596,7 @@ export async function runHeroRefresh(options: RefreshOptions = {}): Promise<Hero
             : "ok",
       summary,
       providerError,
+      ...(artworkGenerated > 0 ? { artwork: { generated: artworkGenerated } } : {}),
       items: itemResults,
     };
     if (!dryRun) await recordRun(run);

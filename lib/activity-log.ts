@@ -84,6 +84,20 @@ export type Activity5W1H = {
   where: { scope: string; changed: Array<{ title: string; action: string; reason: string }> };
   why: { trigger: string; note?: string };
   how: { status: string; headline: string; details: string[] };
+  /**
+   * The full per-slide work log (every slide, not just the ones that changed):
+   * what was proposed for it, what the guard rejected and the final call —
+   * this is the "kya kaam kiya" list the panel expands.
+   */
+  work: Array<{
+    title: string;
+    action: string;
+    reason: string;
+    currentScore?: number;
+    candidateScore?: number;
+    proposed: Array<{ videoId: string; confidence: number; reason: string; source: string }>;
+    rejected: Array<{ videoId: string; title?: string; channel?: string; reason: string }>;
+  }>;
 };
 
 const WHO_LABELS: Record<string, string> = {
@@ -128,6 +142,30 @@ export function to5W1H(run: HeroRun): Activity5W1H {
     .slice(0, 6)
     .map((item) => `${item.title}: ${item.reason}`);
 
+  // Full per-slide log: every slide the run touched, what was offered for it
+  // and what the guard threw out. Old records simply have no proposed list.
+  const work = run.items.slice(0, 30).map((item) => ({
+    title: item.title,
+    action: item.action,
+    reason: item.reason,
+    currentScore: item.currentScore,
+    candidateScore: item.candidateScore,
+    proposed: (item.proposed ?? []).slice(0, 4).map((candidate) => ({
+      videoId: candidate.videoId,
+      confidence: candidate.confidence,
+      reason: candidate.reason,
+      source: candidate.source,
+    })),
+    rejected: item.rejected
+      .slice(0, 4)
+      .map((candidate) => ({
+        videoId: candidate.videoId,
+        title: candidate.title,
+        channel: candidate.channel,
+        reason: candidate.reason,
+      })),
+  }));
+
   return {
     id: run.id,
     day: dayKey(run.startedAt),
@@ -151,6 +189,7 @@ export function to5W1H(run: HeroRun): Activity5W1H {
     },
     why: { trigger: triggerLabel(run.trigger), note },
     how: { status: run.status, headline: howHeadline, details },
+    work,
   };
 }
 

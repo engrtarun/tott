@@ -41,6 +41,11 @@ export type HeroItem = {
   stars?: string;
   synopsis?: string;
   tags?: string[];
+  /**
+   * Artwork for the slide. YouTube's hqdefault is only 480x360, so a generated
+   * backdrop takes over when one exists.
+   */
+  poster?: string;
   /** Pinned slides are never replaced automatically. */
   pin?: boolean;
   trailer: TrailerConfig;
@@ -61,6 +66,14 @@ export type RejectedCandidate = {
   reason: string;
 };
 
+/** What the AI (or search fallback) offered for one slide before the guard judged it. */
+export type ProposedCandidate = {
+  videoId: string;
+  confidence: number;
+  reason: string;
+  source: "ai" | "search";
+};
+
 export type HeroRunItem = {
   id: string;
   title: string;
@@ -71,6 +84,8 @@ export type HeroRunItem = {
   candidateScore?: number;
   reason: string;
   rejected: RejectedCandidate[];
+  /** Candidates examined for this slide — the actual work the provider did. */
+  proposed?: ProposedCandidate[];
 };
 
 export type HeroRun = {
@@ -89,6 +104,8 @@ export type HeroRun = {
     errors: number;
   };
   providerError?: string;
+  /** Hero backdrops generated during this run, when a bridge was configured. */
+  artwork?: { generated: number };
   items: HeroRunItem[];
 };
 

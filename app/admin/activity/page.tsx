@@ -7,6 +7,7 @@ import {
   AlertTriangle,
   ArrowLeft,
   CalendarClock,
+  ChevronDown,
   Clock,
   Loader2,
   ShieldCheck,
@@ -14,6 +15,16 @@ import {
 } from "lucide-react";
 
 type ChangedSlide = { title: string; action: string; reason: string };
+
+type WorkSlide = {
+  title: string;
+  action: string;
+  reason: string;
+  currentScore?: number;
+  candidateScore?: number;
+  proposed: Array<{ videoId: string; confidence: number; reason: string; source: string }>;
+  rejected: Array<{ videoId: string; title?: string; channel?: string; reason: string }>;
+};
 
 type Activity5W1H = {
   id: string;
@@ -24,6 +35,7 @@ type Activity5W1H = {
   where: { scope: string; changed: ChangedSlide[] };
   why: { trigger: string; note?: string };
   how: { status: string; headline: string; details: string[] };
+  work: WorkSlide[];
 };
 
 type ActivityResponse = {
@@ -54,6 +66,8 @@ const PROVIDER_STYLE: Record<string, string> = {
 const ACTION_STYLE: Record<string, string> = {
   replaced: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
   error: "border-red-500/30 bg-red-500/10 text-red-300",
+  kept: "border-zinc-700 bg-zinc-900 text-zinc-300",
+  pinned: "border-sky-500/30 bg-sky-500/10 text-sky-300",
   skipped: "border-zinc-700 bg-zinc-900 text-zinc-400",
 };
 
@@ -126,6 +140,7 @@ export default function ActivityLogPage() {
   const [authRequired, setAuthRequired] = useState(false);
   const [error, setError] = useState("");
   const [filter, setFilter] = useState<(typeof FILTERS)[number]["id"]>("all");
+  const [openWork, setOpenWork] = useState<Record<string, boolean>>({});
 
   const load = useCallback(async () => {
     try {
@@ -380,6 +395,77 @@ export default function ActivityLogPage() {
                       </ul>
                     )}
                   </WRow>
+                </div>
+
+                {/* Full per-slide work log: what was proposed, rejected and decided */}
+                <div className="border-t border-zinc-800 pt-3">
+                  <button
+                    onClick={() =>
+                      setOpenWork((previous) => ({
+                        ...previous,
+                        [activity.id]: !previous[activity.id],
+                      }))
+                    }
+                    aria-expanded={openWork[activity.id] === true}
+                    className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-zinc-500 hover:text-[#ff9800] transition-colors"
+                  >
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 transition-transform ${
+                        openWork[activity.id] ? "rotate-180" : ""
+                      }`}
+                    />
+                    Poora kaam — {(activity.work ?? []).length} slides
+                  </button>
+
+                  {openWork[activity.id] && (
+                    <ol className="mt-2.5 space-y-2">
+                      {(activity.work ?? []).map((slide) => (
+                        <li
+                          key={`${activity.id}-${slide.title}`}
+                          className="rounded-lg border border-zinc-800 bg-black/40 p-3 space-y-1.5"
+                        >
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span
+                              className={`px-1.5 py-0.5 rounded border text-[10px] font-bold uppercase ${
+                                ACTION_STYLE[slide.action] ?? ACTION_STYLE.skipped
+                              }`}
+                            >
+                              {slide.action}
+                            </span>
+                            <span className="text-sm font-semibold text-white">{slide.title}</span>
+                            {typeof slide.currentScore === "number" && (
+                              <span className="text-[11px] text-zinc-600">
+                                score {slide.currentScore}
+                                {typeof slide.candidateScore === "number" &&
+                                  ` → ${slide.candidateScore}`}
+                              </span>
+                            )}
+                          </div>
+
+                          <p className="text-xs text-zinc-400">{slide.reason}</p>
+
+                          {slide.proposed.map((proposal) => (
+                            <p key={proposal.videoId} className="text-xs text-zinc-500 flex flex-wrap items-baseline gap-x-1.5">
+                              <span className="text-emerald-400/80 font-bold">→ {proposal.source}</span>
+                              <span className="text-zinc-400 font-semibold">
+                                {Math.round(proposal.confidence * 100)}%
+                              </span>
+                              <code className="text-[10px] text-zinc-600">{proposal.videoId}</code>
+                              <span>— {proposal.reason}</span>
+                            </p>
+                          ))}
+
+                          {slide.rejected.map((candidate, index) => (
+                            <p key={`${candidate.videoId}-${index}`} className="text-xs text-zinc-600">
+                              <span className="text-red-400/70 font-bold">✗ rejected</span>{" "}
+                              {candidate.title ?? candidate.videoId}
+                              {candidate.channel ? ` (${candidate.channel})` : ""}: {candidate.reason}
+                            </p>
+                          ))}
+                        </li>
+                      ))}
+                    </ol>
+                  )}
                 </div>
               </article>
             ))}
