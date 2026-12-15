@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { Lock, Plus, Trash2, Image as ImageIcon, Video, Play, Upload, Sparkles, ChevronUp, ChevronDown } from "lucide-react";
+import { Lock, Plus, Trash2, Image as ImageIcon, Video, Play, Upload, Sparkles, ChevronUp, ChevronDown, Eye, EyeOff } from "lucide-react";
 import { HOME_SECTIONS } from "@/lib/home-sections";
 
 type AdminMovie = {
@@ -58,6 +58,9 @@ export default function AdminPage() {
   const [orderDirty, setOrderDirty] = useState(false);
   const [orderSaving, setOrderSaving] = useState(false);
   const [orderMessage, setOrderMessage] = useState("");
+
+  // Login: reveal the password while typing so a typo is visible
+  const [showPassword, setShowPassword] = useState(false);
 
   // Success Modal State
   const [showSuccessModal, setShowSuccessModal] = useState(false);
@@ -299,14 +302,24 @@ export default function AdminPage() {
             <h1 className="text-2xl font-bold">Admin Access</h1>
           </div>
           <div className="space-y-4">
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Enter Admin Password"
-              className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-white focus:outline-none"
-              style={{ outlineColor: BRAND_COLOR }}
-            />
+            <div className="relative">
+              <input
+                type={showPassword ? "text" : "password"}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Enter Admin Password"
+                className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 pr-12 text-white focus:outline-none"
+                style={{ outlineColor: BRAND_COLOR }}
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((visible) => !visible)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white transition-colors"
+              >
+                {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+              </button>
+            </div>
             {error && <p className="text-red-500 text-sm">{error}</p>}
             <button
               type="submit"
