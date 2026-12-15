@@ -2,7 +2,7 @@
 
 @theme {
   --color-netflix-bg: #141414;
-  --color-hdhub-bg: #08070b;
+  --color-hdhub-bg: #000000;
   --color-hdhub-card: #18151b;
   --color-netflix-red: #E50914;
   --color-text-main: #f7f7f8;
@@ -10,7 +10,7 @@
 }
 
 :root {
-  --background: #08070b;
+  --background: #000000;
   --foreground: #f7f7f8;
   --border-color: rgba(255, 255, 255, 0.1);
   --text-muted: #aaa4af;
@@ -61,7 +61,7 @@ body {
 /* Netflix Style Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
-  background: #08070b;
+  background: #000000;
 }
 ::-webkit-scrollbar-thumb {
   background: #211a20;

@@ -139,7 +139,7 @@ export default function HeroCarousel({ items }: { items: HeroItem[] }) {
     >
       
       {/* Video Container (16:9 on mobile, absolute full-screen on desktop) */}
-      <div className="relative w-full aspect-video md:absolute md:inset-0 md:h-full md:aspect-auto z-10 bg-black" style={{ backgroundImage: 'radial-gradient(circle at 30% 40%, #2a1a10 0%, #08070b 60%)' }}>
+      <div className="relative w-full aspect-video md:absolute md:inset-0 md:h-full md:aspect-auto z-10 bg-black" style={{ backgroundImage: 'radial-gradient(circle at 30% 40%, #2a1a10 0%, #000000 60%)' }}>
         {items.map((item, index) => (
           <div
             key={item.id}
