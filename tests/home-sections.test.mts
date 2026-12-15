@@ -13,12 +13,12 @@ test("registry ids are unique and 'latest' always exists", () => {
   assert.ok(ids.includes("latest"), "latest must be registered");
 });
 
-test("default order is the registry order, Latest Releases first", () => {
+test("default order is the registry order, Latest Releases last", () => {
   assert.deepEqual(defaultSectionOrder(), [
-    "latest",
     "hollywood",
     "apna-haryana",
     "korean",
+    "latest",
   ]);
 });
 
@@ -26,30 +26,35 @@ test("an admin-saved order wins over the registry order", () => {
   const saved = ["korean", "latest", "hollywood"];
   assert.deepEqual(resolveSectionOrder(saved), [
     "korean",
+    "apna-haryana",
     "latest",
     "hollywood",
-    "apna-haryana",
   ]);
 });
 
 test("sections removed from the registry are dropped from a saved order", () => {
   // A saved order that still lists the deleted Maddock/YRF rails.
   const order = resolveSectionOrder(["mhcu", "korean", "yrf-spy", "latest"]);
-  assert.deepEqual(order, ["korean", "latest", "hollywood", "apna-haryana"]);
+  assert.deepEqual(order, ["korean", "hollywood", "apna-haryana", "latest"]);
 });
 
-test("a section added after the save is appended automatically", () => {
+test("a section added after the save joins above the Latest strip", () => {
   // Saved before 'hollywood' and 'apna-haryana' existed in the registry.
   const order = resolveSectionOrder(["korean", "latest"]);
-  assert.deepEqual(order, ["korean", "latest", "hollywood", "apna-haryana"]);
+  assert.deepEqual(order, ["korean", "hollywood", "apna-haryana", "latest"]);
+});
+
+test("a saved order without 'latest' still ends with the Latest strip", () => {
+  const order = resolveSectionOrder(["korean", "hollywood"]);
+  assert.deepEqual(order, ["korean", "hollywood", "apna-haryana", "latest"]);
 });
 
 test("duplicates collapse to the first occurrence", () => {
   assert.deepEqual(resolveSectionOrder(["latest", "korean", "latest"]), [
-    "latest",
-    "korean",
     "hollywood",
     "apna-haryana",
+    "latest",
+    "korean",
   ]);
 });
 

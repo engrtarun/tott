@@ -1,11 +1,8 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import { Flame } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { catalogPosterFallback } from "@/lib/video-id";
-import { sectionTags } from "@/lib/home-sections";
+import Pagination from "@/components/Pagination";
 
 type Movie = {
   id: string;
@@ -19,88 +16,26 @@ type Movie = {
   stars?: string;
 };
 
-type ApiMovie = {
-  _id: string;
-  title?: string;
-  year?: string | number;
-  thumbnailUrl?: string;
-  tags?: string[];
-  qualityBadges?: string[];
-  director?: string;
-  stars?: string;
-};
-
 type LatestMoviesGridProps = {
-  initialDatabaseMovies: Movie[];
-  staticMovies: Movie[];
-  searchQuery: string;
+  /** The slice of the archive this page shows (homepage = page 1). */
+  movies: Movie[];
+  /** 1-based; page 1 renders the homepage strip. */
+  currentPage?: number;
+  totalPages: number;
+  /** Hidden in search mode and when the catalog fits on one page. */
+  showPagination?: boolean;
 };
 
+/**
+ * "Latest Releases on TOTT" strip: a pure render of the archive slice it is
+ * given, plus the pagination row that continues into /page/N.
+ */
 export default function LatestMoviesGrid({
-  initialDatabaseMovies,
-  staticMovies,
-  searchQuery,
+  movies,
+  currentPage = 1,
+  totalPages,
+  showPagination = true,
 }: LatestMoviesGridProps) {
-  const [databaseMovies, setDatabaseMovies] = useState(initialDatabaseMovies);
-  const [isLoading, setIsLoading] = useState(true);
-  const [loadFailed, setLoadFailed] = useState(false);
-
-  useEffect(() => {
-    let isActive = true;
-
-    const loadMovies = async () => {
-      try {
-        const response = await fetch("/api/movies", { cache: "no-store" });
-        if (response.status === 503) {
-          // Local dev without MongoDB: the static catalog is still valid.
-          if (isActive) {
-            setDatabaseMovies([]);
-            setLoadFailed(false);
-          }
-          return;
-        }
-        if (!response.ok) throw new Error("Movie list request failed");
-
-        const data: ApiMovie[] = await response.json();
-        if (!isActive) return;
-
-        setDatabaseMovies(data.map((movie) => ({
-          id: String(movie._id),
-          title: movie.title || "Untitled",
-          year: movie.year || "",
-          poster: movie.thumbnailUrl || "",
-          tags: Array.isArray(movie.tags) ? movie.tags : [],
-          quality: movie.qualityBadges?.[0] || "HD",
-          genre: "TOTT",
-          director: movie.director,
-          stars: movie.stars,
-        })));
-        setLoadFailed(false);
-      } catch (error) {
-        console.error("Failed to load latest movies:", error);
-        if (isActive) setLoadFailed(true);
-      } finally {
-        if (isActive) setIsLoading(false);
-      }
-    };
-
-    void loadMovies();
-    return () => {
-      isActive = false;
-    };
-  }, []);
-
-  const visibleDatabaseMovies = databaseMovies.filter((movie) => {
-    // Tags owned by a dedicated rail (see lib/home-sections.ts) never repeat here.
-    if (sectionTags().some((tag) => movie.tags?.includes(tag))) return false;
-    if (!searchQuery) return true;
-
-    return movie.title.toLowerCase().includes(searchQuery)
-      || movie.director?.toLowerCase().includes(searchQuery)
-      || movie.stars?.toLowerCase().includes(searchQuery);
-  });
-  const movies = [...visibleDatabaseMovies, ...staticMovies];
-
   return (
     <section className="px-4 md:px-8 max-w-[1400px] mx-auto">
       <h3 className="text-[22px] font-extrabold text-[var(--foreground)] mb-6 border-l-[3px] border-[#ff9800] pl-3 flex items-center gap-2">
@@ -149,42 +84,9 @@ export default function LatestMoviesGrid({
             </div>
           </Link>
         ))}
-
-        {isLoading && visibleDatabaseMovies.length === 0 && (
-          <p className="text-sm text-[var(--text-muted)]" role="status">Loading latest movies...</p>
-        )}
-        {!isLoading && loadFailed && visibleDatabaseMovies.length === 0 && (
-          <p className="text-sm text-[var(--text-muted)]" role="status">Latest movies could not be loaded.</p>
-        )}
       </div>
 
-      <nav aria-label="Latest Releases pagination" className="mt-16 flex items-center justify-center gap-2">
-        <span
-          aria-current="page"
-          className="w-10 h-10 flex items-center justify-center rounded bg-[#ff9800] text-white font-bold shadow-sm"
-        >
-          1
-        </span>
-        <Link
-          href="/page/2/index.html"
-          className="w-10 h-10 flex items-center justify-center rounded bg-[var(--pagination-bg)] border border-[var(--pagination-border)] text-[var(--foreground)] hover:text-[#ff9800] hover:border-[#ff9800] font-medium transition-colors shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff9800]"
-        >
-          2
-        </Link>
-        <Link
-          href="/page/394/index.html"
-          className="w-10 h-10 flex items-center justify-center rounded bg-[var(--pagination-bg)] border border-[var(--pagination-border)] text-[var(--foreground)] hover:text-[#ff9800] hover:border-[#ff9800] font-medium transition-colors shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff9800]"
-        >
-          394
-        </Link>
-        <Link
-          href="/page/2/index.html"
-          aria-label="Next page"
-          className="w-10 h-10 flex items-center justify-center rounded bg-[var(--pagination-bg)] border border-[var(--pagination-border)] text-[var(--foreground)] hover:text-[#ff9800] hover:border-[#ff9800] font-medium transition-colors shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff9800]"
-        >
-          &gt;
-        </Link>
-      </nav>
+      {showPagination && <Pagination currentPage={currentPage} totalPages={totalPages} />}
     </section>
   );
 }
