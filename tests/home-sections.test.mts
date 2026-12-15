@@ -14,24 +14,34 @@ test("registry ids are unique and 'latest' always exists", () => {
 });
 
 test("default order is the registry order, Latest Releases first", () => {
-  assert.deepEqual(defaultSectionOrder(), ["latest", "hollywood", "korean"]);
+  assert.deepEqual(defaultSectionOrder(), [
+    "latest",
+    "hollywood",
+    "apna-haryana",
+    "korean",
+  ]);
 });
 
 test("an admin-saved order wins over the registry order", () => {
   const saved = ["korean", "latest", "hollywood"];
-  assert.deepEqual(resolveSectionOrder(saved), saved);
+  assert.deepEqual(resolveSectionOrder(saved), [
+    "korean",
+    "latest",
+    "hollywood",
+    "apna-haryana",
+  ]);
 });
 
 test("sections removed from the registry are dropped from a saved order", () => {
   // A saved order that still lists the deleted Maddock/YRF rails.
   const order = resolveSectionOrder(["mhcu", "korean", "yrf-spy", "latest"]);
-  assert.deepEqual(order, ["korean", "latest", "hollywood"]);
+  assert.deepEqual(order, ["korean", "latest", "hollywood", "apna-haryana"]);
 });
 
 test("a section added after the save is appended automatically", () => {
-  // Saved before 'hollywood' existed in the registry.
+  // Saved before 'hollywood' and 'apna-haryana' existed in the registry.
   const order = resolveSectionOrder(["korean", "latest"]);
-  assert.deepEqual(order, ["korean", "latest", "hollywood"]);
+  assert.deepEqual(order, ["korean", "latest", "hollywood", "apna-haryana"]);
 });
 
 test("duplicates collapse to the first occurrence", () => {
@@ -39,6 +49,7 @@ test("duplicates collapse to the first occurrence", () => {
     "latest",
     "korean",
     "hollywood",
+    "apna-haryana",
   ]);
 });
 
@@ -50,6 +61,6 @@ test("garbage input falls back to the default order", () => {
 });
 
 test("sectionTags lists only tag-backed sections", () => {
-  assert.deepEqual(sectionTags(), ["Hollywood", "Korean"]);
+  assert.deepEqual(sectionTags(), ["Hollywood", "Haryanvi", "Korean"]);
   assert.ok(!sectionTags().includes("latest"), "latest has no tag");
 });
