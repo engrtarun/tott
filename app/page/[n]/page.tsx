@@ -46,6 +46,7 @@ export default async function ArchivePage({ params }: Props) {
           movies={slicePage(archive, page)}
           currentPage={page}
           totalPages={totalPages}
+          showHeading={false}
         />
       </div>
 

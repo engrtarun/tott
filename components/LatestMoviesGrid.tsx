@@ -24,6 +24,11 @@ type LatestMoviesGridProps = {
   totalPages: number;
   /** Hidden in search mode and when the catalog fits on one page. */
   showPagination?: boolean;
+  /**
+   * The strip heading. Continuation pages (/page/N) hide it — the browser
+   * title already says which page this is.
+   */
+  showHeading?: boolean;
 };
 
 /**
@@ -35,12 +40,15 @@ export default function LatestMoviesGrid({
   currentPage = 1,
   totalPages,
   showPagination = true,
+  showHeading = true,
 }: LatestMoviesGridProps) {
   return (
     <section className="px-4 md:px-8 max-w-[1400px] mx-auto">
-      <h3 className="text-[22px] font-extrabold text-[var(--foreground)] mb-6 border-l-[3px] border-[#ff9800] pl-3 flex items-center gap-2">
-        <Flame className="w-6 h-6 text-[#ff9800] fill-[#ff9800]" /> Latest Releases on TOTT
-      </h3>
+      {showHeading && (
+        <h3 className="text-[22px] font-extrabold text-[var(--foreground)] mb-6 border-l-[3px] border-[#ff9800] pl-3 flex items-center gap-2">
+          <Flame className="w-6 h-6 text-[#ff9800] fill-[#ff9800]" /> Latest Releases on TOTT
+        </h3>
+      )}
 
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-4 gap-y-8" data-reveal-stagger>
         {movies.map((movie) => (
