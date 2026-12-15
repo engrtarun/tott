@@ -153,7 +153,12 @@ export default function HeroCarousel({ items }: { items: HeroItem[] }) {
               className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[140%] h-[160%] bg-cover bg-center blur-[60px] saturate-[1.5] pointer-events-none transition-opacity duration-700 ${
                 loadedIds.has(item.trailer.youtubeId) ? 'opacity-80' : 'opacity-0'
               }`}
-              style={{ backgroundImage: `url(https://i.ytimg.com/vi/${item.trailer.youtubeId}/hqdefault.jpg)` }}
+              style={{
+                backgroundImage: `url(${
+                  item.poster ||
+                  `https://i.ytimg.com/vi/${item.trailer.youtubeId}/hqdefault.jpg`
+                })`,
+              }}
             />
 
             {/* Main YouTube trailer */}
@@ -183,7 +188,10 @@ export default function HeroCarousel({ items }: { items: HeroItem[] }) {
           aria-hidden="true"
           className="absolute inset-0 z-[25] pointer-events-none blur-[40px] saturate-[1.6] scale-110 transition-opacity duration-700"
           style={{
-            backgroundImage: `url(https://i.ytimg.com/vi/${currentVideoId}/hqdefault.jpg)`,
+            backgroundImage: `url(${
+              currentItem.poster ||
+              `https://i.ytimg.com/vi/${currentVideoId}/hqdefault.jpg`
+            })`,
             backgroundSize: 'cover',
             backgroundPosition: 'center',
             mixBlendMode: 'screen',

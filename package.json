@@ -13,7 +13,10 @@
     "trailers:check": "node scripts/update-trailers.mjs --dry-run",
     "test": "node --test tests/*.test.mts",
     "cf-typegen": "wrangler types -c wrangler.worker.jsonc",
-    "lint": "eslint"
+    "lint": "eslint",
+    "qwen:setup": "node scripts/qwen-setup.mjs",
+    "qwen:bridge": "node scripts/qwen-bridge.mjs",
+    "qwen:artwork": "node scripts/qwen-artwork.mjs"
   },
   "dependencies": {
     "framer-motion": "^13.4.4",

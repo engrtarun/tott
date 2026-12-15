@@ -1,4 +1,5 @@
 import { proposeTrailers, type AiCandidate } from "./ai-providers";
+import { storeHeroArtwork } from "./artwork-store";
 import { artworkPrompt, generateImage, imageBridgeConfigured } from "./image-gen";
 import {
   acquireLock,
@@ -119,10 +120,11 @@ function emptySummary(total: number) {
 }
 
 /**
- * Qwen artwork backfill. YouTube only serves a 480x360 thumbnail for most
- * trailers, which looks soft behind a full-screen hero. When a bridge is
- * configured, generate a proper backdrop for a few slides per run. Failures are
- * non-fatal: the slide keeps the YouTube thumbnail.
+ * Artwork backfill. YouTube only serves a 480x360 thumbnail for most trailers,
+ * which looks soft behind a full-screen hero. When a bridge is configured,
+ * generate a proper backdrop for a few slides per run and commit the bytes to
+ * the repo so the poster survives the generator's temporary CDN links. Failures
+ * are non-fatal: the slide keeps the YouTube thumbnail.
  */
 async function ensureHeroArtwork(items: HeroItem[]): Promise<number> {
   if (!imageBridgeConfigured()) return 0;
@@ -137,10 +139,7 @@ async function ensureHeroArtwork(items: HeroItem[]): Promise<number> {
         prompt: artworkPrompt(item),
         aspectRatio: "16:9",
       });
-      // A base64-only answer would bloat the hero document; skip it and let the
-      // next run retry once the bridge returns a CDN URL.
-      if (!image.url) continue;
-      item.poster = image.url;
+      item.poster = await storeHeroArtwork(item.id, image);
       generated += 1;
     } catch (error) {
       console.warn(

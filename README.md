@@ -51,6 +51,10 @@ Open http://localhost:3000. Admin panel: http://localhost:3000/admin
 | `GEMINI_API_KEY`, `XAI_API_KEY`, `GROQ_API_KEY` | Optional fallback AI keys when none is saved in the admin panel |
 | `GEMINI_MODEL`, `XAI_MODEL`, `GROQ_MODEL` | Optional model overrides (defaults: `gemini-3.5-flash`, `grok-4.7`, `openai/gpt-oss-120b`) |
 | `CRON_SECRET` | Bearer token that lets the daily GitHub Action call `/api/hero/refresh` |
+| `QWEN_IMAGE_URL` | Base URL of the local image bridge (default `http://127.0.0.1:8090`). Set it in production to a tunnel URL, and the trailer automation starts backfilling hero artwork. |
+| `QWEN_IMAGE_TOKEN` | Optional bearer token the bridge expects (`QWEN_BRIDGE_TOKEN` on the Python side) |
+| `QWEN_ARTWORK_LIMIT` | Backdrops generated per automation run (default `1`, max `3`) |
+| `QWEN_TOKEN` | chat.qwen.ai bearer token. **Required for the qwen provider** — anonymous guest access is blocked by Aliyun risk control and the package's device-login endpoint returns 405. Without it the bridge falls back to a keyless provider. |
 | `OMDB_API_KEY` | Admin auto-fill via `/api/omdb` |
 | `TMDB_READ_ACCESS_TOKEN` (or `TMDB_API_KEY`) | Server-side TMDB proxy at `/api/tmdb` |
 
@@ -120,6 +124,36 @@ The old MP4 files in `public/trailers/` are no longer used by the carousel. They
 are left in the repo for now, and `scripts/build-pages.mjs` still excludes them
 from the Pages output.
 
+### Hero artwork (image bridge)
+
+YouTube only serves a **480×360** `hqdefault.jpg` for most trailers, which looks
+soft stretched behind a full-screen hero. A small local Python bridge generates a
+proper 16:9 backdrop instead and the slide stores it in `poster`.
+
+```bash
+npm run qwen:setup                      # creates .qwen/venv and installs qwen-reverse
+QWEN_TOKEN=<chat.qwen.ai bearer token> npm run qwen:bridge
+npm run qwen:artwork -- --limit 3       # writes public/artwork/hero/<id>.jpg
+```
+
+`scripts/qwen-bridge.py` speaks the OpenAI images API (`POST /v1/images/generations`,
+`GET /health`) so the app never depends on a specific generator:
+
+- **qwen** — qwen-reverse, used when `QWEN_TOKEN` is present.
+- **pollinations** — keyless fallback on the free tier (watermarked, ~896×504) so
+  artwork still flows without a token.
+
+Generated links are temporary, so nothing stores a CDN URL: the artwork script
+downloads the bytes immediately into `public/artwork/hero/`, and the automation
+commits them through the GitHub Contents API and serves them from
+`/api/artwork/...`. Requests are spaced ~2.5 s apart to stay clear of the
+free-tier throttle, and the bridge retries `402`/`429` with backoff.
+
+In the admin panel the **AI Poster Studio** card sits inside the poster field:
+pick `2:3` or `16:9`, generate, preview, and the result drops straight into the
+existing upload flow. It shows a live bridge status pill and explains how to
+start the bridge when it is offline.
+
 ## API routes
 
 - `GET|POST|DELETE /api/movies` — list / publish / delete movies (writes require admin session)
@@ -129,6 +163,9 @@ from the Pages output.
 - `POST /api/hero/refresh` — run the trailer refresh (admin session or `CRON_SECRET`)
 - `GET /api/omdb?title=...` — server-side OMDb proxy
 - `GET /api/tmdb?id=...` — server-side TMDB proxy
+- `GET /api/thumbnail` — image-bridge status for the admin panel (admin session)
+- `POST /api/thumbnail` — generate one image, returns a ready-to-store data URL (admin session)
+- `GET /api/artwork/[...path]` — serves artwork committed to `public/artwork/` straight from the repo
 
 Static pages copied from the original 4KHDHub design (`about`, `contact`,
 `dmca`, `privacy-policy`, `category/...`) are served directly from `public/`.

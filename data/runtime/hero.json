@@ -51,7 +51,8 @@
         "verifiedAt": "2026-12-14T11:34:03.079Z",
         "score": 115,
         "source": "seed"
-      }
+      },
+      "poster": "/artwork/hero/love-and-war-movie.jpg"
     },
     {
       "id": "avengers-doomsday-movie",
@@ -100,7 +101,8 @@
         "verifiedAt": "2026-12-14T11:34:03.079Z",
         "score": 120,
         "source": "seed"
-      }
+      },
+      "poster": "/artwork/hero/avengers-doomsday-movie.jpg"
     },
     {
       "id": "dune-part-three-movie",
@@ -148,7 +150,8 @@
         "verifiedAt": "2026-12-14T11:34:03.079Z",
         "score": 120,
         "source": "seed"
-      }
+      },
+      "poster": "/artwork/hero/dune-part-three-movie.jpg"
     },
     {
       "id": "chor-nikal-ke-bhaga-2-movie",
@@ -826,5 +829,5 @@
     }
   ],
   "source": "agent:groq",
-  "updatedAt": "2026-12-14T11:34:06.385Z"
+  "updatedAt": "2026-12-15T18:51:09.883Z"
 }

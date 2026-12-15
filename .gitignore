@@ -47,6 +47,9 @@ next-env.d.ts
 # local runtime state (settings, hero state) used when MongoDB is absent
 /.data/
 
+# local Qwen image bridge (Python venv, never part of the app bundle)
+/.qwen/
+
 # large media files
 *.mp4
 /Trailers/

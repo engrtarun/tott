@@ -44,6 +44,15 @@ export default function AdminPage() {
   const [selectedBadges, setSelectedBadges] = useState<string[]>([]);
   const [trailerUrl, setTrailerUrl] = useState("");
   const [watchUrl, setWatchUrl] = useState("");
+
+  // AI Poster Studio (qwen-reverse bridge, see scripts/qwen-bridge.py)
+  const [artPrompt, setArtPrompt] = useState("");
+  const [artRatio, setArtRatio] = useState<"2:3" | "16:9">("2:3");
+  const [artBusy, setArtBusy] = useState(false);
+  const [artError, setArtError] = useState("");
+  const [artUrl, setArtUrl] = useState("");
+  const [artStatus, setArtStatus] = useState<"unknown" | "online" | "offline">("unknown");
+  const [artBridge, setArtBridge] = useState("");
   
   // OMDB State
   const [omdbTitle, setOmdbTitle] = useState("");
@@ -110,6 +119,16 @@ export default function AdminPage() {
         .catch(() => {
           /* keep the default order; saving will surface any real error */
         });
+      // The image bridge is optional: "offline" only disables the generate
+      // button, everything else keeps working.
+      fetch("/api/thumbnail")
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (!data) return;
+          setArtStatus(data.online ? "online" : "offline");
+          setArtBridge(typeof data.bridge === "string" ? data.bridge : "");
+        })
+        .catch(() => setArtStatus("offline"));
     }
   }, [isAuthenticated]);
 
@@ -221,6 +240,46 @@ export default function AdminPage() {
         setThumbnailMode("upload");
       };
       reader.readAsDataURL(file);
+    }
+  };
+
+  const generatePoster = async () => {
+    const prompt =
+      artPrompt.trim() ||
+      `Cinematic movie poster for "${title || "an untitled film"}"${
+        year ? ` (${year})` : ""
+      }, dramatic lighting, ${artRatio === "16:9" ? "widescreen" : "2:3 vertical"} key art, high detail, no text, no logos, no watermarks.`;
+    if (prompt.length < 3) {
+      setArtError("Movie title ya prompt likho pehle.");
+      return;
+    }
+
+    setArtBusy(true);
+    setArtError("");
+    try {
+      const res = await fetch("/api/thumbnail", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt, aspectRatio: artRatio }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(
+          data.hint ? `${data.error} — ${data.hint}` : data.error || `HTTP ${res.status}`,
+        );
+      }
+      if (!data.dataUrl) throw new Error("Bridge ne koi image nahi di.");
+
+      // A data URL needs no storage: the existing upload flow already accepts
+      // it, and the live preview updates immediately.
+      setThumbnailUrl(data.dataUrl);
+      setThumbnailMode("upload");
+      setArtUrl(typeof data.url === "string" ? data.url : "");
+      setArtStatus("online");
+    } catch (err) {
+      setArtError((err as Error).message);
+    } finally {
+      setArtBusy(false);
     }
   };
 
@@ -447,6 +506,104 @@ export default function AdminPage() {
                   style={{ outlineColor: BRAND_COLOR }}
                 />
               )}
+
+              {/* AI Poster Studio */}
+              <div className="mt-4 rounded-lg border border-[#ff9800]/25 bg-black/40 p-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="flex items-center gap-2 text-xs font-bold text-[#ff9800]">
+                    <Sparkles className="h-4 w-4" /> AI Poster Studio
+                  </h3>
+                  <span
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[10px] font-bold ${
+                      artStatus === "online"
+                        ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-400"
+                        : artStatus === "offline"
+                          ? "border-amber-500/40 bg-amber-500/10 text-amber-400"
+                          : "border-zinc-600 bg-zinc-800 text-zinc-400"
+                    }`}
+                  >
+                    <span
+                      className={`h-1.5 w-1.5 rounded-full ${
+                        artStatus === "online"
+                          ? "bg-emerald-400"
+                          : artStatus === "offline"
+                            ? "bg-amber-400"
+                            : "bg-zinc-500"
+                      }`}
+                    />
+                    {artStatus === "online"
+                      ? "Qwen bridge online"
+                      : artStatus === "offline"
+                        ? "Bridge offline"
+                        : "Checking bridge…"}
+                  </span>
+                </div>
+
+                <p className="mt-1 text-[11px] leading-relaxed text-zinc-500">
+                  Blurry thumbnail? Yahan se clean poster banao.{" "}
+                  {artBridge && (
+                    <>
+                      Bridge: <code className="text-zinc-400">{artBridge}</code>.{" "}
+                    </>
+                  )}
+                  Local start: <code className="text-zinc-400">npm run qwen:bridge</code>
+                </p>
+
+                <textarea
+                  rows={2}
+                  value={artPrompt}
+                  onChange={(e) => setArtPrompt(e.target.value)}
+                  placeholder={
+                    title
+                      ? `Movie poster for "${title}"${year ? ` (${year})` : ""}, cinematic, no text…`
+                      : "Movie poster for ..., cinematic, no text…"
+                  }
+                  className="mt-2 w-full resize-none rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white focus:outline-none focus:border-[#ff9800]"
+                />
+
+                <div className="mt-2 flex flex-wrap items-center gap-2">
+                  <div className="flex rounded-md border border-zinc-700 bg-zinc-800 p-0.5">
+                    {(["2:3", "16:9"] as const).map((ratio) => (
+                      <button
+                        key={ratio}
+                        type="button"
+                        onClick={() => setArtRatio(ratio)}
+                        className={`rounded px-2.5 py-1 text-[11px] font-bold transition-colors ${
+                          artRatio === ratio
+                            ? "bg-[#ff9800] text-black"
+                            : "text-zinc-400 hover:text-white"
+                        }`}
+                      >
+                        {ratio}
+                      </button>
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={generatePoster}
+                    disabled={artBusy}
+                    className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-bold text-black transition-all ${
+                      artBusy ? "cursor-wait opacity-60" : "hover:scale-[1.03]"
+                    }`}
+                    style={{ backgroundColor: BRAND_COLOR }}
+                  >
+                    <Sparkles className="h-3.5 w-3.5" />
+                    {artBusy ? "Generating…" : "Generate poster"}
+                  </button>
+                  {artUrl && (
+                    <a
+                      href={artUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-[11px] text-zinc-400 underline hover:text-white"
+                    >
+                      CDN copy
+                    </a>
+                  )}
+                </div>
+
+                {artError && <p className="mt-2 text-[11px] text-red-400">{artError}</p>}
+              </div>
             </div>
 
             <div>

@@ -125,6 +125,52 @@ export async function readGitHubJson<T>(name: string, fallback: T): Promise<T> {
   }
 }
 
+export async function writeGitHubBinary(
+  path: string,
+  bytes: Uint8Array,
+  message: string,
+): Promise<void> {
+  const config = githubConfig();
+  if (!config) {
+    throw new Error("GitHub storage is not configured (set GITHUB_TOKEN and GITHUB_REPO).");
+  }
+
+  const clean = path.replace(/^\/+/, "");
+  const url = new URL(`/repos/${config.repo}/contents/${clean}`, GITHUB_API).toString();
+  const content = Buffer.from(bytes).toString("base64");
+  const commitMessage = `[Skip CI] ${message}`.slice(0, 200);
+
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    let sha: string | undefined;
+    try {
+      const existing = await fetch(
+        `${url}${config.branch ? `?ref=${encodeURIComponent(config.branch)}` : ""}`,
+        { headers: githubHeaders(config.token), signal: AbortSignal.timeout(20_000) },
+      );
+      if (existing.ok) sha = ((await existing.json()) as GitHubContent).sha;
+    } catch {
+      // Treat an unreadable existing file as a new one.
+    }
+
+    const response = await fetch(url, {
+      method: "PUT",
+      headers: { ...githubHeaders(config.token), "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message: commitMessage,
+        content,
+        ...(config.branch ? { branch: config.branch } : {}),
+        ...(sha ? { sha } : {}),
+      }),
+      signal: AbortSignal.timeout(60_000),
+    });
+    if (response.ok) return;
+
+    const raw = await response.text();
+    if ((response.status === 409 || response.status === 422) && attempt === 0) continue;
+    throw new Error(`GitHub ${response.status}: ${raw.slice(0, 300)}`);
+  }
+}
+
 export async function writeGitHubJson(
   name: string,
   value: unknown,

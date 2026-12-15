@@ -89,7 +89,9 @@ export default async function MovieDetails({ params }: { params: Promise<{ id: s
       : {
           title: heroItem!.title,
           year: heroItem!.year ?? "",
-          poster: `https://i.ytimg.com/vi/${heroItem!.trailer.youtubeId}/maxresdefault.jpg`,
+          poster:
+            heroItem!.poster ||
+            `https://i.ytimg.com/vi/${heroItem!.trailer.youtubeId}/maxresdefault.jpg`,
           tagline: heroItem!.synopsis ?? "",
           tags: heroItem!.tags ?? [],
           description: heroItem!.synopsis ?? "",
