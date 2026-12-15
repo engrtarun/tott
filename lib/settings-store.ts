@@ -1,4 +1,5 @@
 import { getMongoClient } from "./mongodb";
+import { defaultSectionOrder, resolveSectionOrder } from "./home-sections";
 import { readDevJson, writeDevJson, devStorageAvailable } from "./dev-store";
 import { githubStorageAvailable, readGitHubJson, writeGitHubJson } from "./github-store";
 import {
@@ -28,6 +29,8 @@ export type StoredSettings = {
   gemini: StoredProvider;
   grok: StoredProvider;
   groq: StoredProvider;
+  /** Homepage section ids in display order (see lib/home-sections.ts). */
+  sectionOrder?: string[];
   updatedAt?: string;
 };
 
@@ -45,6 +48,8 @@ export type SettingsView = {
   encryptionReady: boolean;
   activeProvider: ActiveProvider;
   autoRefresh: boolean;
+  /** Resolved homepage order: saved positions plus any newer sections. */
+  sectionOrder: string[];
   providers: Record<ProviderId, ProviderView>;
   env: Record<ProviderId, boolean>;
   updatedAt?: string;
@@ -121,6 +126,9 @@ function normalizeStored(value: unknown): StoredSettings {
     gemini: normalizeProvider(raw.gemini),
     grok: normalizeProvider(raw.grok),
     groq: normalizeProvider(raw.groq),
+    sectionOrder: Array.isArray(raw.sectionOrder)
+      ? raw.sectionOrder.filter((entry): entry is string => typeof entry === "string")
+      : undefined,
     updatedAt: typeof raw.updatedAt === "string" ? raw.updatedAt : undefined,
   };
 }
@@ -265,6 +273,7 @@ export async function getSettingsView(): Promise<SettingsView> {
     encryptionReady: hasEncryptionSecret(),
     activeProvider: settings.activeProvider,
     autoRefresh: settings.autoRefresh,
+    sectionOrder: resolveSectionOrder(settings.sectionOrder),
     providers,
     env: {
       gemini: Boolean(envKey("gemini")),
@@ -282,6 +291,8 @@ export type SaveSettingsInput = {
   provider?: ProviderId;
   apiKey?: string;
   model?: string;
+  /** Full or partial homepage section order; missing ids are appended. */
+  sectionOrder?: string[];
 };
 
 export async function saveSettings(input: SaveSettingsInput): Promise<SettingsView> {
@@ -291,7 +302,10 @@ export async function saveSettings(input: SaveSettingsInput): Promise<SettingsVi
       "not-configured",
     );
   }
-  if (!hasEncryptionSecret()) {
+  // The secret only protects stored API keys; plain settings (section order,
+  // autoRefresh) must stay saveable when it is not configured.
+  const writingKey = Boolean(input.apiKey?.trim());
+  if (writingKey && !hasEncryptionSecret()) {
     throw new SettingsStorageError(
       "SETTINGS_SECRET (or ADMIN_SESSION_SECRET) is not configured.",
       "encryption",
@@ -315,6 +329,9 @@ export async function saveSettings(input: SaveSettingsInput): Promise<SettingsVi
     next.activeProvider = input.activeProvider;
   }
   if (typeof input.autoRefresh === "boolean") next.autoRefresh = input.autoRefresh;
+  if (input.sectionOrder !== undefined) {
+    next.sectionOrder = resolveSectionOrder(input.sectionOrder);
+  }
 
   if (input.provider === "gemini" || input.provider === "grok" || input.provider === "groq") {
     const provider = input.provider;
@@ -344,11 +361,34 @@ export async function saveSettings(input: SaveSettingsInput): Promise<SettingsVi
   }
 
   await writeStoredSettings(next);
+  sectionOrderCache = null;
   return getSettingsView();
 }
 
 export async function clearProviderKey(provider: ProviderId): Promise<SettingsView> {
   return saveSettings({ provider, apiKey: "" });
+}
+
+// The homepage resolves the section order on every request; cache it briefly
+// so the GitHub-storage tier is not hit per visit. A save invalidates the
+// cache, so an admin reorder shows up on the next page load.
+const SECTION_ORDER_CACHE_MS = 30_000;
+let sectionOrderCache: { order: string[]; at: number } | null = null;
+
+export async function readHomeSectionOrder(): Promise<string[]> {
+  if (sectionOrderCache && Date.now() - sectionOrderCache.at < SECTION_ORDER_CACHE_MS) {
+    return sectionOrderCache.order;
+  }
+  try {
+    const { settings } = await readStoredSettings();
+    const order = resolveSectionOrder(settings.sectionOrder);
+    sectionOrderCache = { order, at: Date.now() };
+    return order;
+  } catch {
+    // Storage outage must not break the homepage: fall back to the last known
+    // order, or the default when we never loaded one.
+    return sectionOrderCache?.order ?? defaultSectionOrder();
+  }
 }
 
 function providerCandidates(active: ActiveProvider): ProviderId[] {

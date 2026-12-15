@@ -2,7 +2,8 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { Lock, Plus, Trash2, Image as ImageIcon, Video, Play, Upload, Sparkles } from "lucide-react";
+import { Lock, Plus, Trash2, Image as ImageIcon, Video, Play, Upload, Sparkles, ChevronUp, ChevronDown } from "lucide-react";
+import { HOME_SECTIONS } from "@/lib/home-sections";
 
 type AdminMovie = {
   _id: string;
@@ -52,6 +53,12 @@ export default function AdminPage() {
   const [movies, setMovies] = useState<AdminMovie[]>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  // Homepage Section Order State
+  const [sectionOrder, setSectionOrder] = useState<string[]>(() => HOME_SECTIONS.map((s) => s.id));
+  const [orderDirty, setOrderDirty] = useState(false);
+  const [orderSaving, setOrderSaving] = useState(false);
+  const [orderMessage, setOrderMessage] = useState("");
+
   // Success Modal State
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [lastPublishedMovie, setLastPublishedMovie] = useState<PublishedMovie | null>(null);
@@ -88,6 +95,18 @@ export default function AdminPage() {
       // Load the protected list only after the session check completes.
       // eslint-disable-next-line react-hooks/set-state-in-effect
       fetchMovies();
+      // Saved homepage order (server resolves it against the registry, so
+      // sections added after the save show up here automatically).
+      fetch("/api/settings")
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (Array.isArray(data?.sectionOrder)) {
+            setSectionOrder(data.sectionOrder.filter((id: unknown): id is string => typeof id === "string"));
+          }
+        })
+        .catch(() => {
+          /* keep the default order; saving will surface any real error */
+        });
     }
   }, [isAuthenticated]);
 
@@ -126,6 +145,37 @@ export default function AdminPage() {
     setSelectedBadges(prev => 
       prev.includes(badgeId) ? prev.filter(id => id !== badgeId) : [...prev, badgeId]
     );
+  };
+
+  const moveSection = (index: number, direction: -1 | 1) => {
+    const target = index + direction;
+    if (target < 0 || target >= sectionOrder.length) return;
+    const next = [...sectionOrder];
+    [next[index], next[target]] = [next[target], next[index]];
+    setSectionOrder(next);
+    setOrderDirty(true);
+    setOrderMessage("");
+  };
+
+  const saveSectionOrder = async () => {
+    setOrderSaving(true);
+    setOrderMessage("");
+    try {
+      const res = await fetch("/api/settings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sectionOrder }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      setSectionOrder(Array.isArray(data.sectionOrder) ? data.sectionOrder : sectionOrder);
+      setOrderDirty(false);
+      setOrderMessage("Saved! Homepage will show this order on the next load.");
+    } catch (err) {
+      setOrderMessage(`Save failed: ${(err as Error).message}`);
+    } finally {
+      setOrderSaving(false);
+    }
   };
 
   const fetchOMDBDetails = async () => {
@@ -486,6 +536,72 @@ export default function AdminPage() {
               Details directly movie page par fetch hongi jaise hi user card par click karega.
             </p>
           </div>
+        </div>
+
+        {/* Homepage Section Order */}
+        <div className="mt-12 bg-zinc-900 p-6 rounded-xl border border-zinc-800">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-1">
+            <h2 className="text-xl font-bold">Homepage Section Order</h2>
+            <button
+              onClick={saveSectionOrder}
+              disabled={!orderDirty || orderSaving}
+              className={`px-5 py-2 rounded-lg text-sm font-bold transition-all ${
+                !orderDirty || orderSaving
+                  ? "bg-zinc-800 text-zinc-500 cursor-not-allowed"
+                  : "bg-[#ff9800] text-black hover:scale-105"
+              }`}
+            >
+              {orderSaving ? "Saving..." : orderDirty ? "Save Order" : "Saved ✓"}
+            </button>
+          </div>
+          <p className="text-zinc-400 text-sm mb-5">
+            Homepage par sections isi order me dikhenge. Up/Down se badlo, phir Save dabao — naye
+            sections list me apne aap aa jate hain.
+          </p>
+          <ol className="space-y-2">
+            {sectionOrder.map((id, index) => {
+              const definition = HOME_SECTIONS.find((s) => s.id === id);
+              return (
+                <li
+                  key={id}
+                  className="flex items-center gap-3 bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3"
+                >
+                  <span className="w-6 text-center font-bold text-[#ff9800]">{index + 1}</span>
+                  <span className="flex-1 font-medium text-sm sm:text-base">
+                    {definition?.label || id}
+                    {!definition && (
+                      <span className="ml-2 text-xs text-zinc-500">(unknown section)</span>
+                    )}
+                  </span>
+                  <button
+                    onClick={() => moveSection(index, -1)}
+                    disabled={index === 0}
+                    aria-label={`Move ${definition?.label || id} up`}
+                    className="p-2 rounded border border-zinc-600 text-zinc-300 hover:border-[#ff9800] hover:text-[#ff9800] disabled:opacity-30 disabled:hover:border-zinc-600 disabled:hover:text-zinc-300 transition-colors"
+                  >
+                    <ChevronUp className="w-4 h-4" />
+                  </button>
+                  <button
+                    onClick={() => moveSection(index, 1)}
+                    disabled={index === sectionOrder.length - 1}
+                    aria-label={`Move ${definition?.label || id} down`}
+                    className="p-2 rounded border border-zinc-600 text-zinc-300 hover:border-[#ff9800] hover:text-[#ff9800] disabled:opacity-30 disabled:hover:border-zinc-600 disabled:hover:text-zinc-300 transition-colors"
+                  >
+                    <ChevronDown className="w-4 h-4" />
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+          {orderMessage && (
+            <p
+              className={`mt-3 text-sm ${
+                orderMessage.startsWith("Save failed") ? "text-red-400" : "text-emerald-400"
+              }`}
+            >
+              {orderMessage}
+            </p>
+          )}
         </div>
 
         {/* Manage Movies Section */}

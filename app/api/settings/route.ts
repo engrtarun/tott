@@ -74,6 +74,9 @@ export async function POST(request: Request) {
     if (body.activeProvider !== undefined && !isActive(body.activeProvider)) {
       return NextResponse.json({ error: "Unknown active provider" }, { status: 400, headers: NO_STORE });
     }
+    if (body.sectionOrder !== undefined && !Array.isArray(body.sectionOrder)) {
+      return NextResponse.json({ error: "sectionOrder must be an array" }, { status: 400, headers: NO_STORE });
+    }
 
     const view = await saveSettings({
       activeProvider: isActive(body.activeProvider) ? body.activeProvider : undefined,
@@ -81,6 +84,9 @@ export async function POST(request: Request) {
       provider: isProvider(body.provider) ? body.provider : undefined,
       apiKey: typeof body.apiKey === "string" ? body.apiKey : undefined,
       model: typeof body.model === "string" ? body.model : undefined,
+      sectionOrder: Array.isArray(body.sectionOrder)
+        ? body.sectionOrder.filter((entry): entry is string => typeof entry === "string")
+        : undefined,
     });
     return NextResponse.json(view, { headers: NO_STORE });
   } catch (error) {

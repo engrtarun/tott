@@ -5,6 +5,7 @@ import { Flame } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { catalogPosterFallback } from "@/lib/video-id";
+import { sectionTags } from "@/lib/home-sections";
 
 type Movie = {
   id: string;
@@ -90,7 +91,8 @@ export default function LatestMoviesGrid({
   }, []);
 
   const visibleDatabaseMovies = databaseMovies.filter((movie) => {
-    if (movie.tags?.includes("MHCU") || movie.tags?.includes("YRF Spy Universe") || movie.tags?.includes("Korean") || movie.tags?.includes("Hollywood")) return false;
+    // Tags owned by a dedicated rail (see lib/home-sections.ts) never repeat here.
+    if (sectionTags().some((tag) => movie.tags?.includes(tag))) return false;
     if (!searchQuery) return true;
 
     return movie.title.toLowerCase().includes(searchQuery)
@@ -100,7 +102,7 @@ export default function LatestMoviesGrid({
   const movies = [...visibleDatabaseMovies, ...staticMovies];
 
   return (
-    <section className="px-4 md:px-8 mt-12 mb-16 max-w-[1400px] mx-auto">
+    <section className="px-4 md:px-8 max-w-[1400px] mx-auto">
       <h3 className="text-[22px] font-extrabold text-[var(--foreground)] mb-6 border-l-[3px] border-[#ff9800] pl-3 flex items-center gap-2">
         <Flame className="w-6 h-6 text-[#ff9800] fill-[#ff9800]" /> Latest Releases on TOTT
       </h3>
