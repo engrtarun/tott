@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import staticMovies from "@/data/youtube-movies.json";
 import { getMongoClient } from "@/lib/mongodb";
+import { normalize, pickBest, tokenize } from "@/lib/search-rank";
+import type { MatchField } from "@/lib/search-rank";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -17,67 +19,10 @@ export type SearchHit = {
   stars?: string;
   /** Higher is better; used for ordering and for the highlighted match field. */
   score: number;
-  matchedOn: "title" | "director" | "stars" | "genre" | "tag";
+  matchedOn: MatchField;
 };
 
 type StaticMovie = (typeof staticMovies)[number];
-
-/** Lowercase, strip punctuation/diacritics, collapse whitespace. */
-function normalize(value: unknown): string {
-  return String(value ?? "")
-    .toLowerCase()
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9\s]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-/**
- * Score one haystack against the query.
- * Order matters: prefix beats contains, which beats word-boundary beats fuzzy.
- */
-function score(haystackNorm: string, queryNorm: string, queryTokens: string[]): number {
-  if (!haystackNorm) return 0;
-  if (haystackNorm === queryNorm) return 100;
-  if (haystackNorm.startsWith(queryNorm)) return 85;
-  if (haystackNorm.includes(` ${queryNorm}`)) return 75;
-  if (haystackNorm.includes(queryNorm)) return 60;
-
-  // All query tokens must appear (any order) — "akshay kumar" finds the cast.
-  if (queryTokens.length > 1 && queryTokens.every((token) => haystackNorm.includes(token))) {
-    return 55;
-  }
-  // Loose: at least half the tokens, minimum 1.
-  const hits = queryTokens.filter((token) => haystackNorm.includes(token)).length;
-  if (hits > 0 && hits >= Math.ceil(queryTokens.length / 2)) return 35;
-  return 0;
-}
-
-function pickBest(
-  queryNorm: string,
-  queryTokens: string[],
-  fields: Array<{ value: unknown; field: SearchHit["matchedOn"] }>,
-): { score: number; matchedOn: SearchHit["matchedOn"] } {
-  let best = 0;
-  let matchedOn: SearchHit["matchedOn"] = "title";
-  const weight: Record<SearchHit["matchedOn"], number> = {
-    title: 1,
-    director: 0.82,
-    stars: 0.82,
-    genre: 0.7,
-    tag: 0.65,
-  };
-  for (const entry of fields) {
-    const raw = Array.isArray(entry.value) ? entry.value.join(" , ") : entry.value;
-    const s = score(normalize(raw), queryNorm, queryTokens) * weight[entry.field];
-    if (s > best) {
-      best = s;
-      matchedOn = entry.field;
-    }
-  }
-  return { score: Math.round(best * 100) / 100, matchedOn };
-}
 
 async function searchDb(queryNorm: string, queryTokens: string[]): Promise<SearchHit[]> {
   if (!process.env.MONGODB_URI) return [];
@@ -147,7 +92,7 @@ export async function GET(request: Request) {
       { headers: { "Cache-Control": "no-store" } },
     );
   }
-  const queryTokens = queryNorm.split(" ").filter(Boolean);
+  const queryTokens = tokenize(queryNorm);
 
   const staticHits: SearchHit[] = [];
   for (const movie of staticMovies as StaticMovie[]) {
