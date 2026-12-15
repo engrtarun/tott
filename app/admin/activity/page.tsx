@@ -206,7 +206,8 @@ export default function ActivityLogPage() {
     );
   }
 
-  const total = data?.activities.length ?? 0;
+  const allCount = data?.activities.length ?? 0;
+  const visibleCount = visible.length;
 
   return (
     <main className="min-h-screen bg-black text-white p-4 md:p-8">
@@ -243,7 +244,7 @@ export default function ActivityLogPage() {
             <span className="text-zinc-400">run{todayCount === 1 ? "" : "s"} today</span>
           </span>
           <span className="text-sm text-zinc-400">
-            {total} run{total === 1 ? "" : "s"} in the last {data?.retentionDays ?? 15} days
+            {allCount} run{allCount === 1 ? "" : "s"} in the last {data?.retentionDays ?? 15} days
           </span>
           <div className="ml-auto flex flex-wrap gap-1.5">
             {FILTERS.map((option) => (
@@ -268,7 +269,7 @@ export default function ActivityLogPage() {
           </div>
         )}
 
-        {!error && total === 0 && (
+        {!error && visibleCount === 0 && (
           <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-10 text-center">
             <Clock className="w-10 h-10 mx-auto mb-3 text-zinc-600" />
             <p className="text-zinc-300 font-medium">
