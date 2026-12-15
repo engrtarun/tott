@@ -1,4 +1,5 @@
 {
+  "_id": "global",
   "activeProvider": "auto",
   "autoRefresh": true,
   "gemini": {},
@@ -11,9 +12,13 @@
       "data": "/CpD7uabFBKktoCMirYFKXYhGvPURSe/PTPdtO9Nk7i+FQ6EHOKTb7GQ/tfLEP07d/4nkbUDbpU="
     },
     "hint": "gsk_••••••••7ysv",
-    "updatedAt": "2026-12-14T06:49:26.024Z",
-    "model": "openai/gpt-oss-120b"
+    "model": "openai/gpt-oss-120b",
+    "updatedAt": "2026-12-14T06:49:26.024Z"
   },
-  "_id": "global",
-  "updatedAt": "2026-12-14T06:49:26.024Z"
+  "sectionOrder": [
+    "hollywood",
+    "latest",
+    "korean"
+  ],
+  "updatedAt": "2026-12-15T16:18:49.366Z"
 }
