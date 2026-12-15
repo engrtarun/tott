@@ -403,12 +403,23 @@ export async function generateImage(options: {
   const ai = await workersAi();
   if (ai) {
     const reference = options.image ? await loadReference(options.image) : null;
-    try {
-      return await workersAiGenerate({ ai, prompt, aspectRatio, reference });
-    } catch (error) {
-      // A reference-less backdrop can still be drawn by the local bridge, but a
-      // reference request must not silently become a different poster.
-      if (!reference || !imageBridgeConfigured()) throw error;
+    for (let attempt = 0; ; attempt += 1) {
+      try {
+        return await workersAiGenerate({ ai, prompt, aspectRatio, reference });
+      } catch (error) {
+        // 3030 is a probabilistic safety filter, not a hard block: the same
+        // prompt and image routinely pass on a second attempt. Retrying here
+        // keeps a single flagged render from turning into an admin error.
+        const flagged = /3030|output has been flagged/i.test((error as Error).message);
+        if (flagged && attempt < 2) {
+          await new Promise((resolve) => setTimeout(resolve, 700 * (attempt + 1)));
+          continue;
+        }
+        // A reference-less backdrop can still be drawn by the local bridge, but
+        // a reference request must not silently become a different poster.
+        if (!reference || !imageBridgeConfigured()) throw error;
+        break;
+      }
     }
   }
 
@@ -515,12 +526,22 @@ export async function generatePoster(options: {
 }): Promise<PosterCandidate[]> {
   const styles = options.styles?.length ? options.styles : (["clean", "preserve"] as PosterStyle[]);
   const candidates: PosterCandidate[] = [];
+  const failures: Error[] = [];
 
   for (const style of styles) {
     const prompt = posterPrompt(options.item, style);
-    const image = await generateImage({ prompt, aspectRatio: "2:3", image: options.image });
-    candidates.push({ ...image, style, prompt });
+    try {
+      const image = await generateImage({ prompt, aspectRatio: "2:3", image: options.image });
+      candidates.push({ ...image, style, prompt });
+    } catch (error) {
+      // One style failing (safety filter, quota hiccup) must not throw away the
+      // candidate that did render; only an empty set is a real failure.
+      failures.push(error as Error);
+    }
   }
 
+  if (candidates.length === 0) {
+    throw failures[0] ?? new Error("No poster candidate was generated");
+  }
   return candidates;
 }

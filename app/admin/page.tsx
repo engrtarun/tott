@@ -45,16 +45,16 @@ export default function AdminPage() {
   const [trailerUrl, setTrailerUrl] = useState("");
   const [watchUrl, setWatchUrl] = useState("");
 
-  // AI Poster Studio (qwen-reverse bridge, see scripts/qwen-bridge.py)
+  // AI Poster Studio (Workers AI FLUX.2, bridge only as a dev fallback)
   const [artPrompt, setArtPrompt] = useState("");
   const [artRatio, setArtRatio] = useState<"2:3" | "16:9">("2:3");
   const [artBusy, setArtBusy] = useState(false);
   const [artError, setArtError] = useState("");
-  const [artUrl, setArtUrl] = useState("");
   const [artStatus, setArtStatus] = useState<"unknown" | "online" | "offline">("unknown");
   const [artProvider, setArtProvider] = useState("");
   const [artCandidates, setArtCandidates] = useState<Array<{ dataUrl: string; style?: string }>>([]);
   const [artBridge, setArtBridge] = useState("");
+  const [artReferenceUrl, setArtReferenceUrl] = useState("");
   const [artReference, setArtReference] = useState("");
   const [artSupportsImage, setArtSupportsImage] = useState(false);
   
@@ -301,7 +301,9 @@ export default function AdminPage() {
       );
       setThumbnailUrl(data.dataUrl);
       setThumbnailMode("upload");
-      setArtUrl(typeof data.url === "string" ? data.url : "");
+      // Remember which thumbnail this was outpainted from: the publish step
+      // uses its video id as the permanent poster filename.
+      setArtReferenceUrl(reference);
       setArtStatus("online");
       if (typeof data.provider === "string") setArtProvider(data.provider);
     } catch (err) {
@@ -317,6 +319,28 @@ export default function AdminPage() {
 
     setIsSubmitting(true);
     try {
+      // A generated poster is a data URL in the preview. Never send that to
+      // MongoDB — commit the bytes first and publish the permanent path.
+      let posterUrl = thumbnailUrl;
+      if (thumbnailUrl.startsWith("data:")) {
+        const persisted = await fetch("/api/thumbnail/persist", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            dataUrl: thumbnailUrl,
+            imageUrl: artReferenceUrl,
+            title,
+          }),
+        });
+        const saved = await persisted.json().catch(() => ({}));
+        if (!persisted.ok || typeof saved.url !== "string" || !saved.url) {
+          throw new Error(
+            saved.hint ? `${saved.error} — ${saved.hint}` : saved.error || "Poster save failed",
+          );
+        }
+        posterUrl = saved.url;
+      }
+
       const response = await fetch("/api/movies", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -328,15 +352,15 @@ export default function AdminPage() {
           qualityBadges: selectedBadges,
           trailerUrl,
           watchUrl,
-          thumbnailType: thumbnailMode,
-          thumbnailUrl,
+          thumbnailType: "link",
+          thumbnailUrl: posterUrl,
         }),
       });
 
       const data = await response.json();
       
       if (response.ok) {
-        setLastPublishedMovie({ title, year, thumbnailUrl, qualityBadges: selectedBadges });
+        setLastPublishedMovie({ title, year, thumbnailUrl: posterUrl, qualityBadges: selectedBadges });
         setShowSuccessModal(true);
         setTitle("");
         setYear("");
@@ -346,14 +370,15 @@ export default function AdminPage() {
         setTrailerUrl("");
         setWatchUrl("");
         setThumbnailMode("link");
+        setArtCandidates([]);
+        setArtReferenceUrl("");
         if (fileInputRef.current) fileInputRef.current.value = "";
         fetchMovies();
       } else {
         alert("Database Error: \nDetail: " + data.error);
       }
     } catch (err) {
-      console.error(err);
-      alert("Failed to publish movie. Check console.");
+      alert((err as Error).message);
     } finally {
       setIsSubmitting(false);
     }
@@ -649,14 +674,13 @@ export default function AdminPage() {
                     <Sparkles className="h-3.5 w-3.5" />
                     {artBusy ? "Generating…" : "Generate poster"}
                   </button>
-                  {artUrl && (
+                  {thumbnailUrl.startsWith("data:") && (
                     <a
-                      href={artUrl}
-                      target="_blank"
-                      rel="noreferrer"
+                      href={thumbnailUrl}
+                      download={`${title || "poster"}.jpg`}
                       className="text-[11px] text-zinc-400 underline hover:text-white"
                     >
-                      CDN copy
+                      Download
                     </a>
                   )}
                 </div>
