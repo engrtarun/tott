@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { Search, X, ArrowLeft, Clock, Trash2, Film, SearchX } from 'lucide-react';
@@ -226,7 +227,12 @@ export default function SearchOverlay({ onClose }: { onClose: () => void }) {
 
   const showTopSearches = trimmed.length === 0;
 
-  return (
+  // Portal out of <header>: its backdrop-blur makes the header a containing
+  // block for fixed descendants, which would trap this overlay inside the
+  // 56px bar instead of covering the viewport.
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
     <div className="fixed inset-0 z-[200]" role="dialog" aria-modal="true" aria-label="Search TOTT">
       {/* Backdrop */}
       <div ref={backdropRef} className="absolute inset-0 bg-black/96 backdrop-blur-md" onClick={requestClose} />
@@ -257,7 +263,13 @@ export default function SearchOverlay({ onClose }: { onClose: () => void }) {
                 ref={inputRef}
                 type="text"
                 value={query}
-                onChange={(event) => setQuery(event.target.value)}
+                onChange={(event) => {
+                  // Flip to loading in the handler (not the effect) so the
+                  // heading never shows the previous result count during the
+                  // debounce window.
+                  setQuery(event.target.value);
+                  setStatus('loading');
+                }}
                 placeholder="Movies, web series, actors, directors…"
                 autoComplete="off"
                 spellCheck={false}
@@ -396,6 +408,7 @@ export default function SearchOverlay({ onClose }: { onClose: () => void }) {
           </p>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
