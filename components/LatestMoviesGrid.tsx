@@ -102,7 +102,7 @@ export default function LatestMoviesGrid({
   return (
     <section className="px-4 md:px-8 mt-12 mb-16 max-w-[1400px] mx-auto">
       <h3 className="text-[22px] font-extrabold text-[var(--foreground)] mb-6 border-l-[3px] border-[#ff9800] pl-3 flex items-center gap-2">
-        <Flame className="w-6 h-6 text-[#ff9800] fill-[#ff9800]" /> Latest Releases
+        <Flame className="w-6 h-6 text-[#ff9800] fill-[#ff9800]" /> Latest Releases on TOTT
       </h3>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-4 gap-y-8" data-reveal-stagger>
@@ -156,12 +156,33 @@ export default function LatestMoviesGrid({
         )}
       </div>
 
-      <div className="mt-16 flex items-center justify-center gap-2">
-        <button className="w-10 h-10 flex items-center justify-center rounded bg-[#ff9800] text-white font-bold shadow-sm">1</button>
-        <button className="w-10 h-10 flex items-center justify-center rounded bg-[var(--pagination-bg)] border border-[var(--pagination-border)] text-[var(--foreground)] hover:text-[#ff9800] hover:border-[#ff9800] font-medium transition-colors shadow-sm">2</button>
-        <button className="w-10 h-10 flex items-center justify-center rounded bg-[var(--pagination-bg)] border border-[var(--pagination-border)] text-[var(--foreground)] hover:text-[#ff9800] hover:border-[#ff9800] font-medium transition-colors shadow-sm">394</button>
-        <button className="w-10 h-10 flex items-center justify-center rounded bg-[var(--pagination-bg)] border border-[var(--pagination-border)] text-[var(--foreground)] hover:text-[#ff9800] hover:border-[#ff9800] font-medium transition-colors shadow-sm">&gt;</button>
-      </div>
+      <nav aria-label="Latest Releases pagination" className="mt-16 flex items-center justify-center gap-2">
+        <span
+          aria-current="page"
+          className="w-10 h-10 flex items-center justify-center rounded bg-[#ff9800] text-white font-bold shadow-sm"
+        >
+          1
+        </span>
+        <Link
+          href="/page/2/"
+          className="w-10 h-10 flex items-center justify-center rounded bg-[var(--pagination-bg)] border border-[var(--pagination-border)] text-[var(--foreground)] hover:text-[#ff9800] hover:border-[#ff9800] font-medium transition-colors shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff9800]"
+        >
+          2
+        </Link>
+        <Link
+          href="/page/394/"
+          className="w-10 h-10 flex items-center justify-center rounded bg-[var(--pagination-bg)] border border-[var(--pagination-border)] text-[var(--foreground)] hover:text-[#ff9800] hover:border-[#ff9800] font-medium transition-colors shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff9800]"
+        >
+          394
+        </Link>
+        <Link
+          href="/page/2/"
+          aria-label="Next page"
+          className="w-10 h-10 flex items-center justify-center rounded bg-[var(--pagination-bg)] border border-[var(--pagination-border)] text-[var(--foreground)] hover:text-[#ff9800] hover:border-[#ff9800] font-medium transition-colors shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff9800]"
+        >
+          &gt;
+        </Link>
+      </nav>
     </section>
   );
 }

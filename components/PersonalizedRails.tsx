@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Play, Sparkles } from 'lucide-react';
+import { Play } from 'lucide-react';
 import { catalogPosterFallback } from '@/lib/video-id';
 import {
   getAllProgress,
@@ -155,8 +155,7 @@ export default function PersonalizedRails({ movies }: { movies: RailMovie[] }) {
 
       {recommended.length > 0 && (
         <section className="px-4 md:px-8 mt-4 mb-8 max-w-[1400px] mx-auto" data-reveal>
-          <h3 className="text-[22px] font-extrabold text-[var(--foreground)] mb-6 border-l-[3px] border-[#a855f7] pl-3 inline-flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-[#a855f7]" />
+          <h3 className="text-[22px] font-extrabold text-[var(--foreground)] mb-6 border-l-[3px] border-[#a855f7] pl-3">
             Recommended For You
           </h3>
           <div
