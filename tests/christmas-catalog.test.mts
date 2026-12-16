@@ -49,6 +49,25 @@ test("Christmas posters exist and are real image files", () => {
   }
 });
 
+/** Width/height straight from the JPEG SOF marker. */
+function jpegSize(file: string): { width: number; height: number } {
+  const buf = fs.readFileSync(file);
+  for (let i = 0; i < buf.length - 9; i++) {
+    if (buf[i] === 0xff && (buf[i + 1] === 0xc0 || buf[i + 1] === 0xc2)) {
+      return { height: buf.readUInt16BE(i + 5), width: buf.readUInt16BE(i + 7) };
+    }
+  }
+  return { width: 0, height: 0 };
+}
+
+test("Christmas posters are 9:16 vertical artwork", () => {
+  for (const movie of christmas) {
+    const file = path.join(root, "public", String(movie.poster).replace(/^\//, ""));
+    const { width, height } = jpegSize(file);
+    assert.equal(width * 16, height * 9, `${movie.title} poster is ${width}x${height}, not 9:16`);
+  }
+});
+
 test("Christmas entries carry the metadata the detail page renders", () => {
   for (const movie of christmas) {
     assert.ok(String(movie.title).trim().length > 1, `missing title: ${movie.id}`);
