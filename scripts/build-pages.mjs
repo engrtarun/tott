@@ -35,10 +35,21 @@ writeFileSync(
       "/_next/*",
       "/about/*", "/contact/*", "/dmca/*", "/privacy-policy/*",
       "/category/*", "/posters/*", "/images/*", "/js/*", "/css/*",
-      "/trailers/*", "/icons/*", "/christmas-special/*", "/christmas-special",
+      "/trailers/*", "/icons/*", "/artwork/*",
+      "/christmas-special/*", "/christmas-special",
+      // 206 legacy static pages (public/<slug>-movie-<id>/index.html).
+      // None of the app routes or catalog ids contain "-movie-"/"-series-"
+      // as a mid-segment, so these two wildcards cannot shadow /movie/[id].
+      "/*-movie-*", "/*-series-*",
       "/sw.js", "/manifest.webmanifest",
-      "/*.png", "/*.jpg", "/*.jpeg", "/*.webp", "/*.svg", "/*.ico",
-      "/*.gif", "/*.webmanifest", "/*.txt", "/*.html",
+      // Root files listed explicitly. Cloudflare matches an extension
+      // wildcard (/*.jpg) at ANY depth, so the old rule also excluded
+      // /api/artwork/*.jpg and the poster API answered with a static 404.
+      "/alpha.jpg", "/apple-touch-icon.png", "/chupChupKe.jpg",
+      "/ek-tha-tiger-french-movie-poster.webp", "/favicon-96x96.png",
+      "/heraFeri.jpg", "/icon.png", "/pathaan2.jpg", "/tigerJindaH.webp",
+      "/tigervspathaan.jpg", "/TOTTlogo.png",
+      "/*.svg", "/*.ico", "/*.webmanifest", "/*.txt", "/*.html",
     ],
   }),
 );

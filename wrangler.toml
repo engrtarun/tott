@@ -1,6 +1,13 @@
 # Pages-specific config. Cloudflare Pages reads this during the build to apply
 # the compatibility flags to the advanced-mode _worker.js bundle.
-name = "tott"
+name = "tottorignal"
 pages_build_output_dir = ".pages-output"
 compatibility_date = "2026-12-01"
 compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public"]
+
+# Workers AI (FLUX.2 klein). Without this binding the deployed Worker has no
+# env.AI, the local bridge is unreachable from Pages (127.0.0.1 +
+# global_fetch_strictly_public), and every poster/thumbnail render fails.
+# Docs: developers.cloudflare.com/pages/functions/wrangler-configuration
+[ai]
+binding = "AI"
