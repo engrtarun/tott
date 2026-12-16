@@ -78,6 +78,46 @@ export function buildTrailerPrompt(items: HeroItem[]): string {
   ].join("\n");
 }
 
+export type ReuploadItem = {
+  id: string;
+  title: string;
+  year?: number | string;
+  studio?: string;
+};
+
+/**
+ * Prompt for healing dead movie links: the provider proposes full-movie
+ * re-uploads, and the deterministic guard in lib/dead-link.ts still checks
+ * every id before anything reaches the site.
+ */
+export function buildReuploadPrompt(items: ReuploadItem[]): string {
+  const list = items.map((item) => ({
+    id: item.id,
+    title: item.title,
+    year: item.year,
+    originalChannel: item.studio,
+  }));
+  return [
+    "You are the catalog repair bot for TOTT, an Indian movie streaming site.",
+    "Every movie below had its YouTube link removed (takedown, private, or copyright strike).",
+    "Find a working YouTube re-upload of the COMPLETE movie for each title.",
+    "",
+    "Hard rules:",
+    "1. The video must be the complete movie — never a trailer, teaser, clip, scene, review, reaction, breakdown, interview, song, or fan edit.",
+    "2. The title must contain the movie title and ideally the release year.",
+    "3. Prefer uploads from the original studio or an official movie channel. A re-upload channel is acceptable only when the upload is clearly the full movie.",
+    "4. The video id must be a real 11-character YouTube id that you found. Never guess or construct an id.",
+    "5. If you are not confident, return an empty candidates array. A wrong movie is worse than no candidate.",
+    "6. Put the best candidate first.",
+    "",
+    "Return ONLY valid JSON, with no markdown fences or explanation:",
+    '{"items":[{"id":"exact id from the list","candidates":[{"videoId":"11-char-id","confidence":0.0,"reason":"one short sentence"}]}]}',
+    "",
+    "Movies:",
+    JSON.stringify(list, null, 2),
+  ].join("\n");
+}
+
 function parseJsonObject(text: string): unknown {
   const cleaned = text.replace(/```(?:json)?/gi, "").replace(/```/g, "").trim();
   const start = cleaned.indexOf("{");
@@ -90,7 +130,10 @@ function parseJsonObject(text: string): unknown {
   }
 }
 
-export function parseProposal(text: string, items: HeroItem[]): Map<string, AiCandidate[]> {
+export function parseProposal(
+  text: string,
+  items: Array<{ id: string }>,
+): Map<string, AiCandidate[]> {
   const parsed = parseJsonObject(text);
   const result = new Map<string, AiCandidate[]>();
   if (!parsed || typeof parsed !== "object") return result;
@@ -442,6 +485,45 @@ export async function proposeTrailers(
   items: HeroItem[],
 ): Promise<AiProposal> {
   const prompt = buildTrailerPrompt(items);
+  try {
+    const result =
+      resolved.provider === "gemini"
+        ? await proposeWithGemini(resolved, prompt)
+        : resolved.provider === "grok"
+          ? await proposeWithGrok(resolved, prompt)
+          : await proposeWithGroq(resolved, prompt);
+    return {
+      ok: true,
+      provider: resolved.provider,
+      model: result.model,
+      candidates: parseProposal(result.text, items),
+    };
+  } catch (error) {
+    return {
+      ok: false,
+      provider: resolved.provider,
+      model: resolved.model,
+      candidates: new Map(),
+      error: (error as Error).message,
+    };
+  }
+}
+
+/** Same provider chain, different prompt: full-movie re-upload search. */
+export async function proposeReuploads(
+  resolved: ResolvedProvider,
+  items: ReuploadItem[],
+): Promise<AiProposal> {
+  if (items.length === 0) {
+    return {
+      ok: true,
+      provider: resolved.provider,
+      model: resolved.model,
+      candidates: new Map(),
+    };
+  }
+
+  const prompt = buildReuploadPrompt(items);
   try {
     const result =
       resolved.provider === "gemini"

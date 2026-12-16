@@ -3,6 +3,8 @@
 // after — the same merge the homepage has always used.
 
 import jsonMovies from "@/data/youtube-movies.json";
+import { isMovieHidden } from "@/lib/dead-link";
+import { getMovieHealth } from "@/lib/movie-health";
 import { getMongoClient } from "@/lib/mongodb";
 
 export type ArchiveMovie = {
@@ -39,5 +41,6 @@ export async function loadArchiveMovies(): Promise<ArchiveMovie[]> {
     }
   }
 
-  return [...dbMovies, ...jsonMovies];
+  const health = await getMovieHealth();
+  return [...dbMovies, ...jsonMovies].filter((movie) => !isMovieHidden(health[movie.id]));
 }

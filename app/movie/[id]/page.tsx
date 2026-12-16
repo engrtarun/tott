@@ -8,6 +8,8 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { getMongoClient } from "@/lib/mongodb";
 import { getHeroItems } from "@/lib/hero-store";
+import { isMovieHidden } from "@/lib/dead-link";
+import { getMovieHealth } from "@/lib/movie-health";
 import { catalogPosterFallback, videoIdFromCatalogId } from "@/lib/video-id";
 
 export const dynamic = "force-dynamic";
@@ -62,6 +64,12 @@ export default async function MovieDetails({ params }: { params: Promise<{ id: s
 
   if (!staticMovie && !dbMovie && !heroItem) notFound();
 
+  // The link monitor hides dead uploads by default: no replacement and no
+  // admin "keep" decision means the page must not be reachable.
+  const health = await getMovieHealth();
+  const healthEntry = staticMovie ? health[staticMovie.id] : undefined;
+  if (staticMovie && isMovieHidden(healthEntry)) notFound();
+
   const movie = staticMovie
     ? {
         title: staticMovie.title,
@@ -101,7 +109,7 @@ export default async function MovieDetails({ params }: { params: Promise<{ id: s
         };
 
   const youtubeId = staticMovie
-    ? videoIdFromCatalogId(staticMovie.id)
+    ? healthEntry?.replacement?.videoId ?? videoIdFromCatalogId(staticMovie.id)
     : dbMovie
       ? youtubeIdFromUrl(dbMovie.watchUrl)
       : "";
@@ -165,6 +173,14 @@ export default async function MovieDetails({ params }: { params: Promise<{ id: s
             </div>
 
             {/* Action Buttons & Player */}
+            {healthEntry?.status === "dead" &&
+              healthEntry.decision === "keep" &&
+              !healthEntry.replacement && (
+                <div className="mb-4 rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-300">
+                  Yeh video abhi YouTube par available nahi hai. Admin ne ise list me
+                  rakhne ka decision liya hai.
+                </div>
+              )}
             <MoviePlayer
               youtubeId={youtubeId}
               title={movie.title}

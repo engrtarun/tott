@@ -10,6 +10,7 @@ import {
   Clock,
   Database,
   ExternalLink,
+  HeartPulse,
   KeyRound,
   Loader2,
   Pin,
@@ -366,6 +367,13 @@ export default function TrailerAutomationPage() {
             </p>
           </div>
           <div className="flex items-center gap-3">
+            <Link
+              href="/admin/health"
+              className="inline-flex items-center gap-2 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-sm font-semibold text-red-300 hover:bg-red-500/20"
+            >
+              <HeartPulse className="w-4 h-4" />
+              Link Health
+            </Link>
             <Link
               href="/admin/activity"
               className="inline-flex items-center gap-2 rounded-lg border border-zinc-700 px-4 py-2.5 text-sm font-semibold text-zinc-300 hover:bg-zinc-900"

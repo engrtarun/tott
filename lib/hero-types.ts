@@ -95,6 +95,10 @@ export type HeroRun = {
   trigger: string;
   provider: string;
   model?: string;
+  /** What this run touched; older records are hero refreshes. */
+  kind?: "hero" | "dead-link";
+  /** Human scope label for the 5W1H "where" row. */
+  scope?: string;
   status: "ok" | "partial" | "error" | "locked";
   summary: {
     total: number;

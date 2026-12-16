@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import staticMovies from "@/data/youtube-movies.json";
+import { isMovieHidden } from "@/lib/dead-link";
+import { getMovieHealth } from "@/lib/movie-health";
 import { getMongoClient } from "@/lib/mongodb";
 import { normalize, pickBest, tokenize } from "@/lib/search-rank";
 import type { MatchField } from "@/lib/search-rank";
@@ -74,7 +76,11 @@ export async function GET(request: Request) {
   const queryNorm = normalize(rawQuery);
   if (!queryNorm) {
     // No query: return a stable "Top searches" shelf instead of an empty list.
-    const trending: SearchHit[] = (staticMovies as StaticMovie[]).slice(0, 12).map((movie) => ({
+    const health = await getMovieHealth();
+    const trending: SearchHit[] = (staticMovies as StaticMovie[])
+      .filter((movie) => !isMovieHidden(health[movie.id]))
+      .slice(0, 12)
+      .map((movie) => ({
       id: movie.id,
       title: movie.title,
       year: movie.year,
@@ -93,9 +99,11 @@ export async function GET(request: Request) {
     );
   }
   const queryTokens = tokenize(queryNorm);
+  const health = await getMovieHealth();
 
   const staticHits: SearchHit[] = [];
   for (const movie of staticMovies as StaticMovie[]) {
+    if (isMovieHidden(health[movie.id])) continue;
     const { score: s, matchedOn } = pickBest(queryNorm, queryTokens, [
       { value: movie.title, field: "title" },
       { value: movie.director, field: "director" },

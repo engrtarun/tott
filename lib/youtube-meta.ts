@@ -287,3 +287,41 @@ export async function checkEmbeddable(videoId: string): Promise<boolean | undefi
     return undefined;
   }
 }
+
+export type VideoAvailability = {
+  status: "ok" | "unavailable" | "unknown";
+  reason: string;
+};
+
+/**
+ * Dead-link check without an API key: YouTube's oEmbed returns 200 for a
+ * public, embeddable video; 401/403 when embedding is blocked; 404 when the
+ * upload was removed, made private, or taken down. Network/platform errors are
+ * "unknown" so they never mark a healthy movie as dead.
+ */
+export async function checkVideoAvailable(videoId: string): Promise<VideoAvailability> {
+  try {
+    const response = await fetch(
+      `https://www.youtube.com/oembed?url=${encodeURIComponent(
+        `https://www.youtube.com/watch?v=${videoId}`,
+      )}&format=json`,
+      {
+        headers: { "User-Agent": USER_AGENT, Accept: "application/json" },
+        signal: AbortSignal.timeout(15_000),
+      },
+    );
+    if (response.ok) return { status: "ok", reason: "Playable and embeddable" };
+    if (response.status === 401 || response.status === 403) {
+      return { status: "unavailable", reason: "embedding is disabled for this video" };
+    }
+    if (response.status === 404) {
+      return {
+        status: "unavailable",
+        reason: "video was removed, made private, or taken down",
+      };
+    }
+    return { status: "unknown", reason: `oEmbed returned ${response.status}` };
+  } catch (error) {
+    return { status: "unknown", reason: `oEmbed check failed: ${(error as Error).message}` };
+  }
+}

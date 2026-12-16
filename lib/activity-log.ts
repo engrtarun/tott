@@ -109,15 +109,18 @@ export function to5W1H(run: HeroRun): Activity5W1H {
   const provider = run.provider || "none";
   const model = run.model ?? "";
   const whoLabel = WHO_LABELS[provider] ?? (model ? `${provider} · ${model}` : provider);
+  const kind = run.kind ?? "hero";
 
   const { total, replaced, kept, pinned, errors } = run.summary;
   const whatParts = [`${replaced} replaced`, `${kept} kept`];
-  if (pinned > 0) whatParts.push(`${pinned} pinned`);
+  if (pinned > 0) whatParts.push(`${pinned} ${kind === "dead-link" ? "unverified" : "pinned"}`);
   if (errors > 0) whatParts.push(`${errors} error(s)`);
   const whatHeadline =
     run.status === "locked"
       ? "Skipped — another refresh held the lock"
-      : `Trailer refresh: ${whatParts.join(" · ")}`;
+      : kind === "dead-link"
+        ? `Dead-link check: ${total} checked · ${errors} dead · ${replaced} healed`
+        : `Trailer refresh: ${whatParts.join(" · ")}`;
 
   // Interesting slides only: anything that changed or failed. "kept" rows are
   // the majority and say nothing the summary counts do not already say.
@@ -133,9 +136,13 @@ export function to5W1H(run: HeroRun): Activity5W1H {
       : undefined;
 
   const howHeadline =
-    provider === "search"
-      ? "AI proposal failed → YouTube search fallback → verification guard"
-      : `AI proposal (${provider}) → verification guard → replace/keep decisions`;
+    kind === "dead-link"
+      ? provider === "search"
+        ? "YouTube search → re-upload guard → replace/hide decisions"
+        : `AI re-upload search (${provider}) → re-upload guard → replace/hide decisions`
+      : provider === "search"
+        ? "AI proposal failed → YouTube search fallback → verification guard"
+        : `AI proposal (${provider}) → verification guard → replace/keep decisions`;
 
   const details = run.items
     .filter((item) => item.action === "replaced" || item.action === "error")
@@ -184,7 +191,7 @@ export function to5W1H(run: HeroRun): Activity5W1H {
       durationMs: durationMs(run.startedAt, run.finishedAt),
     },
     where: {
-      scope: `Hero carousel · ${total} slide${total === 1 ? "" : "s"}`,
+      scope: run.scope ?? `Hero carousel · ${total} slide${total === 1 ? "" : "s"}`,
       changed,
     },
     why: { trigger: triggerLabel(run.trigger), note },
