@@ -11,11 +11,12 @@ import { getHeroItems } from "@/lib/hero-store";
 import { isMovieHidden } from "@/lib/dead-link";
 import { getMovieHealth } from "@/lib/movie-health";
 import { catalogPosterFallback, videoIdFromCatalogId } from "@/lib/video-id";
+import { loadPublishedQueueMovies } from "@/lib/upcoming-store";
 
 export const dynamic = "force-dynamic";
 
 type DbMovie = {
-  _id: ObjectId;
+  _id: ObjectId | string;
   title?: string;
   year?: string | number;
   description?: string;
@@ -41,14 +42,19 @@ export default async function MovieDetails({ params }: { params: Promise<{ id: s
 
   // Cards for admin-added movies link to their MongoDB ObjectId, so look
   // those up here instead of sending every one of them to a 404 page.
+  // "Next on ToTT" movies use their queue id as the Mongo _id, so also try
+  // the raw string id.
   let dbMovie: DbMovie | null = null;
-  if (!staticMovie && process.env.MONGODB_URI && ObjectId.isValid(id)) {
+  if (!staticMovie && process.env.MONGODB_URI) {
     try {
       const client = await getMongoClient();
-      dbMovie = await client
-        .db("tott_movies")
-        .collection<DbMovie>("movies")
-        .findOne({ _id: new ObjectId(id) });
+      const moviesCollection = client.db("tott_movies").collection<DbMovie>("movies");
+      if (ObjectId.isValid(id)) {
+        dbMovie = await moviesCollection.findOne({ _id: new ObjectId(id) });
+      }
+      if (!dbMovie) {
+        dbMovie = await moviesCollection.findOne({ _id: id } as never);
+      }
     } catch (error) {
       console.error("Movie lookup failed:", error);
     }
@@ -62,7 +68,14 @@ export default async function MovieDetails({ params }: { params: Promise<{ id: s
       ? (await getHeroItems()).find((item) => item.id === id)
       : undefined;
 
-  if (!staticMovie && !dbMovie && !heroItem) notFound();
+  // On the GitHub/dev-file tiers a published "Next on ToTT" queue row is the
+  // catalog, so resolve the detail page from the queue when Mongo is absent.
+  const queueMovie =
+    !staticMovie && !dbMovie && !heroItem
+      ? (await loadPublishedQueueMovies()).find((item) => item.id === id)
+      : undefined;
+
+  if (!staticMovie && !dbMovie && !heroItem && !queueMovie) notFound();
 
   // The link monitor hides dead uploads by default: no replacement and no
   // admin "keep" decision means the page must not be reachable.
@@ -94,30 +107,46 @@ export default async function MovieDetails({ params }: { params: Promise<{ id: s
           stars: dbMovie.stars || "",
           quality: dbMovie.qualityBadges?.[0] || "HD",
         }
-      : {
-          title: heroItem!.title,
-          year: heroItem!.year ?? "",
-          poster:
-            heroItem!.poster ||
-            `https://i.ytimg.com/vi/${heroItem!.trailer.youtubeId}/maxresdefault.jpg`,
-          tagline: heroItem!.synopsis ?? "",
-          tags: heroItem!.tags ?? [],
-          description: heroItem!.synopsis ?? "",
-          director: heroItem!.director ?? "",
-          stars: heroItem!.stars ?? "",
-          quality: "4K",
-        };
+      : queueMovie
+        ? {
+            title: queueMovie.title,
+            year: queueMovie.year,
+            poster: queueMovie.poster,
+            tagline: "",
+            tags: queueMovie.tags,
+            description: queueMovie.description,
+            director: queueMovie.director,
+            stars: queueMovie.stars,
+            quality: queueMovie.quality,
+          }
+        : {
+            title: heroItem!.title,
+            year: heroItem!.year ?? "",
+            poster:
+              heroItem!.poster ||
+              `https://i.ytimg.com/vi/${heroItem!.trailer.youtubeId}/maxresdefault.jpg`,
+            tagline: heroItem!.synopsis ?? "",
+            tags: heroItem!.tags ?? [],
+            description: heroItem!.synopsis ?? "",
+            director: heroItem!.director ?? "",
+            stars: heroItem!.stars ?? "",
+            quality: "4K",
+          };
 
   const youtubeId = staticMovie
     ? healthEntry?.replacement?.videoId ?? videoIdFromCatalogId(staticMovie.id)
     : dbMovie
       ? youtubeIdFromUrl(dbMovie.watchUrl)
-      : "";
+      : queueMovie
+        ? queueMovie.movieVideoId
+        : heroItem!.trailer.youtubeId;
   const trailerId = staticMovie
     ? staticMovie.trailerId || ""
     : dbMovie
       ? youtubeIdFromUrl(dbMovie.trailerUrl)
-      : heroItem!.trailer.youtubeId;
+      : queueMovie
+        ? queueMovie.trailerVideoId
+        : heroItem!.trailer.youtubeId;
 
   return (
     <main className="relative min-h-screen bg-[var(--background)] text-[var(--foreground)] pb-20">

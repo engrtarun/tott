@@ -8,6 +8,7 @@ type PlayerResponse = {
   playabilityStatus?: {
     status?: string;
     reason?: string;
+    playableInEmbed?: boolean;
   };
   videoDetails?: {
     videoId?: string;
@@ -258,7 +259,12 @@ export async function fetchVideoMeta(videoId: string): Promise<VideoMeta> {
     live:
       Boolean(details.isLiveContent) ||
       Boolean(micro?.liveBroadcastDetails?.isLiveNow),
-    embeddable: playable,
+    // Only trust an explicit player flag on the scrape path; callers that need
+    // a strict guarantee (Next on ToTT) confirm with checkEmbeddable().
+    embeddable:
+      typeof player.playabilityStatus?.playableInEmbed === "boolean"
+        ? player.playabilityStatus.playableInEmbed
+        : undefined,
     error: playable
       ? undefined
       : player.playabilityStatus?.reason || `YouTube status: ${status || "unknown"}`,

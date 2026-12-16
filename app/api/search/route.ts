@@ -5,6 +5,7 @@ import { getMovieHealth } from "@/lib/movie-health";
 import { getMongoClient } from "@/lib/mongodb";
 import { normalize, pickBest, tokenize } from "@/lib/search-rank";
 import type { MatchField } from "@/lib/search-rank";
+import { loadPublishedQueueMovies } from "@/lib/upcoming-store";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -129,8 +130,40 @@ export async function GET(request: Request) {
 
   const dbHits = await searchDb(queryNorm, queryTokens);
 
+  // "Next on ToTT" movies that were published on the GitHub/dev-file tier are
+  // not in the Mongo `movies` collection; search the published queue rows too
+  // (duplicates on the Mongo tier are removed by id below).
+  const queueHits: SearchHit[] = [];
+  try {
+    for (const movie of await loadPublishedQueueMovies()) {
+      const { score: s, matchedOn } = pickBest(queryNorm, queryTokens, [
+        { value: movie.title, field: "title" },
+        { value: movie.director, field: "director" },
+        { value: movie.stars, field: "stars" },
+        { value: movie.genre, field: "genre" },
+        { value: movie.tags, field: "tag" },
+      ]);
+      if (s <= 0) continue;
+      queueHits.push({
+        id: movie.id,
+        title: movie.title,
+        year: movie.year,
+        poster: movie.poster,
+        tags: movie.tags,
+        quality: movie.quality,
+        genre: movie.genre,
+        director: movie.director,
+        stars: movie.stars,
+        score: s,
+        matchedOn,
+      });
+    }
+  } catch (error) {
+    console.warn("Search queue rows could not be read:", (error as Error).message);
+  }
+
   const seen = new Set<string>();
-  const merged = [...staticHits, ...dbHits]
+  const merged = [...staticHits, ...dbHits, ...queueHits]
     .sort((a, b) => b.score - a.score || a.title.localeCompare(b.title))
     .filter((hit) => {
       if (seen.has(hit.id)) return false;

@@ -1,0 +1,75 @@
+name: Next on ToTT schedule
+
+on:
+  schedule:
+    # IST is UTC+5:30, so :30 UTC is exactly on the hour in IST. With the
+    # default settings this tick lands at 8:00 AM IST (publish due titles) and
+    # 9:00 AM IST (prepare tomorrow's slate for the next drop).
+    - cron: "30 * * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "What to run"
+        type: choice
+        default: auto
+        options:
+          - auto
+          - publish
+          - prepare
+
+permissions:
+  contents: read
+
+concurrency:
+  group: next-on-tott
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Publish due titles
+        if: ${{ github.event_name == 'schedule' || inputs.mode == 'auto' || inputs.mode == 'publish' }}
+        env:
+          TOTT_SITE_URL: ${{ vars.TOTT_SITE_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$TOTT_SITE_URL" ]; then
+            echo "Set the TOTT_SITE_URL repository variable (for example https://tottorignal.pages.dev)."
+            exit 1
+          fi
+          if [ -z "$CRON_SECRET" ]; then
+            echo "Set the CRON_SECRET repository secret."
+            exit 1
+          fi
+          curl --fail-with-body --silent --show-error \
+            --max-time 300 \
+            -X POST "${TOTT_SITE_URL%/}/api/upcoming/publish" \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            -H "Content-Type: application/json" \
+            -d '{"trigger":"cron"}'
+
+      - name: Prepare next slate
+        if: ${{ github.event_name == 'schedule' || inputs.mode == 'auto' || inputs.mode == 'prepare' }}
+        env:
+          TOTT_SITE_URL: ${{ vars.TOTT_SITE_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$TOTT_SITE_URL" ]; then
+            echo "Set the TOTT_SITE_URL repository variable (for example https://tottorignal.pages.dev)."
+            exit 1
+          fi
+          if [ -z "$CRON_SECRET" ]; then
+            echo "Set the CRON_SECRET repository secret."
+            exit 1
+          fi
+          # The endpoint gates itself: it only prepares inside the planner
+          # window, respects autoPrepare / batch size, and backs off for an
+          # hour after a failed run or 18 hours after a completed slate.
+          curl --fail-with-body --silent --show-error \
+            --max-time 900 \
+            -X POST "${TOTT_SITE_URL%/}/api/upcoming/prepare" \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            -H "Content-Type: application/json" \
+            -d '{"trigger":"cron"}'

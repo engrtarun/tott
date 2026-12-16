@@ -15,6 +15,7 @@ test("registry ids are unique and 'latest' always exists", () => {
 
 test("default order is the registry order, Latest Releases last", () => {
   assert.deepEqual(defaultSectionOrder(), [
+    "next-on-tott",
     "christmas",
     "hollywood",
     "apna-haryana",
@@ -27,6 +28,7 @@ test("an admin-saved order wins over the registry order", () => {
   const saved = ["korean", "latest", "hollywood"];
   assert.deepEqual(resolveSectionOrder(saved), [
     "korean",
+    "next-on-tott",
     "christmas",
     "apna-haryana",
     "latest",
@@ -37,22 +39,44 @@ test("an admin-saved order wins over the registry order", () => {
 test("sections removed from the registry are dropped from a saved order", () => {
   // A saved order that still lists the deleted Maddock/YRF rails.
   const order = resolveSectionOrder(["mhcu", "korean", "yrf-spy", "latest"]);
-  assert.deepEqual(order, ["korean", "christmas", "hollywood", "apna-haryana", "latest"]);
+  assert.deepEqual(order, [
+    "korean",
+    "next-on-tott",
+    "christmas",
+    "hollywood",
+    "apna-haryana",
+    "latest",
+  ]);
 });
 
 test("a section added after the save joins above the Latest strip", () => {
   // Saved before the Christmas strip and the Hollywood/Haryanvi rails existed.
   const order = resolveSectionOrder(["korean", "latest"]);
-  assert.deepEqual(order, ["korean", "christmas", "hollywood", "apna-haryana", "latest"]);
+  assert.deepEqual(order, [
+    "korean",
+    "next-on-tott",
+    "christmas",
+    "hollywood",
+    "apna-haryana",
+    "latest",
+  ]);
 });
 
 test("a saved order without 'latest' still ends with the Latest strip", () => {
   const order = resolveSectionOrder(["korean", "hollywood"]);
-  assert.deepEqual(order, ["korean", "hollywood", "christmas", "apna-haryana", "latest"]);
+  assert.deepEqual(order, [
+    "korean",
+    "hollywood",
+    "next-on-tott",
+    "christmas",
+    "apna-haryana",
+    "latest",
+  ]);
 });
 
 test("duplicates collapse to the first occurrence", () => {
   assert.deepEqual(resolveSectionOrder(["latest", "korean", "latest"]), [
+    "next-on-tott",
     "christmas",
     "hollywood",
     "apna-haryana",

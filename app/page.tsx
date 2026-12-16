@@ -5,10 +5,12 @@ import HeroCarousel from '@/components/HeroCarousel';
 import LatestMoviesGrid from '@/components/LatestMoviesGrid';
 import PersonalizedRails from '@/components/PersonalizedRails';
 import SectionRail from '@/components/SectionRail';
+import NextOnTott from '@/components/NextOnTott';
 import { HOME_SECTIONS, sectionTags } from '@/lib/home-sections';
 import { readHomeSectionOrder } from '@/lib/settings-store';
 import { getHeroItems } from '@/lib/hero-store';
 import { loadArchiveMovies } from '@/lib/archive-movies';
+import { getUpcomingStrip } from '@/lib/upcoming-publish';
 import { slicePage, totalPagesFor } from '@/lib/pagination';
 
 export const dynamic = 'force-dynamic';
@@ -22,7 +24,12 @@ export default async function YouTubeGoldmine({
   const resolvedParams = await searchParams;
   const searchQuery = resolvedParams?.search?.toLowerCase() || '';
 
-  // Full archive: MongoDB (newest first) + the static catalog.
+  // Lazy publish tick: anything due in the "Next on ToTT" queue goes live
+  // before the archive is read so it shows up in Latest Releases on the same
+  // render. Never throws - a queue problem cannot take the homepage down.
+  const upcoming = await getUpcomingStrip({ lazy: true });
+
+  // Full archive: MongoDB (newest first) + published queue rows + the static catalog.
   const archive = await loadArchiveMovies();
 
   const filteredMovies = searchQuery
@@ -65,6 +72,14 @@ export default async function YouTubeGoldmine({
             showPagination={!searchQuery}
           />,
         );
+      }
+      continue;
+    }
+    if (id === 'next-on-tott') {
+      // Premiere strip: renders from the queue, hides itself when empty, and
+      // stays out of search results.
+      if (!searchQuery && upcoming.items.length > 0) {
+        sectionNodes.push(<NextOnTott key={id} initial={upcoming} />);
       }
       continue;
     }

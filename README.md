@@ -50,14 +50,14 @@ Open http://localhost:3000. Admin panel: http://localhost:3000/admin
 | `SETTINGS_SECRET` | Encrypts Gemini/Grok/Groq keys saved in the admin panel (falls back to `ADMIN_SESSION_SECRET`) |
 | `GEMINI_API_KEY`, `XAI_API_KEY`, `GROQ_API_KEY` | Optional fallback AI keys when none is saved in the admin panel |
 | `GEMINI_MODEL`, `XAI_MODEL`, `GROQ_MODEL` | Optional model overrides (defaults: `gemini-3.5-flash`, `grok-4.7`, `openai/gpt-oss-120b`) |
-| `CRON_SECRET` | Bearer token that lets the daily GitHub Action call `/api/hero/refresh` |
+| `CRON_SECRET` | Bearer token that lets the GitHub Actions call `/api/hero/refresh`, `/api/upcoming/publish` and `/api/upcoming/prepare` |
 | `QWEN_IMAGE_URL` | Base URL of the local image bridge (default `http://127.0.0.1:8090`). Only needed for the legacy bridge path; the deployed Worker uses the `AI` binding. |
 | `QWEN_IMAGE_TOKEN` | Optional bearer token the bridge expects (`QWEN_BRIDGE_TOKEN` on the Python side) |
 | `QWEN_ARTWORK_LIMIT` | Backdrops generated per automation run (default `1`, max `3`) |
 | `WORKERS_AI_IMAGE_MODEL` | Workers AI image model (default `@cf/black-forest-labs/flux-2-klein-9b`) |
 | `QWEN_TOKEN` | chat.qwen.ai bearer token. **Required for the qwen provider** — anonymous guest access is blocked by Aliyun risk control and the package's device-login endpoint returns 405. Without it the bridge falls back to a keyless provider. |
-| `OMDB_API_KEY` | Admin auto-fill via `/api/omdb` |
-| `TMDB_READ_ACCESS_TOKEN` (or `TMDB_API_KEY`) | Server-side TMDB proxy at `/api/tmdb` |
+| `OMDB_API_KEY` | Admin auto-fill via `/api/omdb`, and second poster source for Next on ToTT |
+| `TMDB_READ_ACCESS_TOKEN` (or `TMDB_API_KEY`) | Server-side TMDB proxy at `/api/tmdb`, and preferred poster source for Next on ToTT |
 
 Never commit real values. Set them on Cloudflare with
 `npx wrangler secret put <NAME>` (see `.env.example`).
@@ -124,6 +124,79 @@ admin panel after deploying.
 The old MP4 files in `public/trailers/` are no longer used by the carousel. They
 are left in the repo for now, and `scripts/build-pages.mjs` still excludes them
 from the Pages output.
+
+### Next on ToTT (day-ahead premiere queue)
+
+The homepage has a "Next on ToTT" band (right under the hero) that previews the
+next slate of movies and flips cards to **NOW LIVE** at the scheduled drop. The
+planner runs a day ahead: Groq only proposes titles + metadata, and every link
+is then found and verified deterministically by code before a title can enter
+the queue.
+
+- **Queue storage.** Same tier pattern as trailer automation: MongoDB
+  (`tott_movies.upcoming_queue`, single doc `_id: "current"`) → GitHub JSON
+  (`GITHUB_STATE_PATH/upcoming-queue.json`) → `.data/upcoming-queue.json` during
+  local development. Locks use `upcoming_locks` / `upcoming-lock.json` with a
+  short TTL so overlapping cron/manual runs do not duplicate work.
+- **Planner (Groq daily).** `lib/upcoming-planner.ts` asks Groq first whenever
+  any Groq key exists (saved in Admin → Settings or `GROQ_API_KEY`), even when
+  another provider is active for the rest of the site, and only falls back to
+  the active provider when no Groq key is configured. The model proposes titles
+  + metadata only; code drops titles already in the catalog or queue, then
+  verifies each one: YouTube search + `verifyCandidate` for the official trailer,
+  YouTube search + `verifyReupload` + the embeddability gate for a public,
+  **free, embeddable** full-movie upload (explicit YouTube Data API
+  `status.embeddable` when `YOUTUBE_API_KEY` is set, otherwise an oEmbed
+  confirmation; paid/rental storefront channels and embedding-disabled videos
+  are rejected), and a poster from TMDB → OMDb → the verified YouTube thumbnail. Only items passing `evaluateUpcomingAssets` are
+  queued as `scheduled` with a `publishAt` of the next IST drop hour (default
+  8:00 AM IST, batch size 5, clamped 3–8, planner window opens 9:00 AM IST for
+  the following day). A successful slate is not re-planned for 18 hours; an
+  empty failed run retries hourly and a partially filled slate tops up after 2
+  hours, so the daily drop gets filled without spamming Groq.
+- **Publishing.** `lib/upcoming-publish.ts` publishes due items atomically and
+  idempotently: with MongoDB each published movie is upserted into
+  `tott_movies.movies` using the queue id as `_id`; on the GitHub/dev tiers the
+  published queue row itself is the catalog. The hourly
+  `.github/workflows/next-on-tott.yml` calls `/api/upcoming/publish` then
+  `/api/upcoming/prepare` with `CRON_SECRET` (cron `30 * * * *` lands exactly on
+  the IST hour), and homepage renders / `GET /api/upcoming` also run a
+  best-effort lazy publish so the drop is on time even if cron is delayed.
+  Published cards stay in the strip as NOW LIVE for about 24 hours, and
+  published movies appear in Latest Releases, search and `/movie/[id]`.
+- **Admin studio.** `/admin/releases` (linked from the admin header as **Next
+  on ToTT**) shows the queue with verified poster/trailer/movie chips and links,
+  Publish now / Cancel / Retry / Remove actions, Publish due now, planner
+  Dry-run preview + Run now, `autoPrepare` / `autoPublish` / drop hour / planner
+  hour / batch size settings, and run history with per-title reasons.
+- **Local verification without a Groq key.** In `npm run dev` only,
+  `POST /api/upcoming/prepare` accepts a `devSlate` fixture in the body instead
+  of calling Groq; the real YouTube search and poster verification still run,
+  so the queue/strip/publish flow can be exercised end to end. The `devSlate`
+  parameter is ignored outside development.
+- **Env.** Needs `CRON_SECRET` for the workflow, `ADMIN_PASSWORD` +
+  `ADMIN_SESSION_SECRET` for the admin studio, and AI keys saved in the admin
+  panel (or `GROQ_API_KEY`). `TMDB_READ_ACCESS_TOKEN` / `OMDB_API_KEY` are
+  optional poster sources; without them verified YouTube thumbnails are used.
+  `YOUTUBE_API_KEY` is strongly recommended in production so search and
+  metadata lookups stay within quota.
+
+### Daily Groq automation checklist
+
+- Cloudflare Pages production env: `GROQ_API_KEY` (or a Groq key saved in
+  Admin → Settings) + `SETTINGS_SECRET`, `YOUTUBE_API_KEY` (recommended),
+  `CRON_SECRET`, `ADMIN_PASSWORD` + `ADMIN_SESSION_SECRET`, and the GitHub
+  storage vars (`GITHUB_TOKEN`, `GITHUB_REPO`) so queue updates persist.
+- GitHub repo settings: Actions **variable** `TOTT_SITE_URL`
+  (`https://tottorignal.pages.dev`) and Actions **secret** `CRON_SECRET`
+  (same value as the Pages secret). `.github/workflows/next-on-tott.yml` runs
+  hourly at `:30` UTC (on the IST hour): every tick publishes due titles, and
+  from 9:00 AM IST (default) prepares tomorrow's slate for the 8:00 AM IST
+  drop. A good slate is not re-planned for 18 hours; an empty failed run
+  retries after 1 hour and a partial slate tops up after 2 hours.
+- Manual check: GitHub Actions → **Next on ToTT schedule** → Run workflow with
+  `mode: prepare` or `publish`, or use **Dry-run preview** / **Run planner now**
+  in `/admin/releases`.
 
 ### Artwork and 2:3 posters (Workers AI)
 
@@ -192,6 +265,10 @@ Generated bytes are committed through the GitHub Contents API and served from
 - `GET|POST|DELETE /api/settings` — masked AI settings, save/test keys (admin session)
 - `GET /api/hero/status` — hero state, settings and run history for the automation screen
 - `POST /api/hero/refresh` — run the trailer refresh (admin session or `CRON_SECRET`)
+- `GET /api/upcoming` — public Next on ToTT strip payload (NOW LIVE + next drop; runs a lazy publish tick)
+- `POST /api/upcoming/prepare` — run the day-ahead planner + asset verification (admin session or `CRON_SECRET`)
+- `POST /api/upcoming/publish` — publish due scheduled titles (admin session or `CRON_SECRET`)
+- `GET|POST /api/upcoming/manage` — Next on ToTT studio status and queue/settings actions (admin session)
 - `GET /api/omdb?title=...` — server-side OMDb proxy
 - `GET /api/tmdb?id=...` — server-side TMDB proxy
 - `GET /api/thumbnail` — generator status for the admin panel (admin session)

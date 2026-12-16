@@ -488,6 +488,18 @@ export async function resolveProvider(): Promise<ResolvedProvider | null> {
   return (await resolveProviders())[0] ?? null;
 }
 
+/**
+ * "Next on ToTT" always plans on Groq when any Groq key exists (saved in
+ * Admin → Settings or set as GROQ_API_KEY), even if another provider is
+ * selected for the rest of the site. Falls back to the active provider chain
+ * only when no Groq key is configured at all.
+ */
+export async function resolveGroqFirstProvider(): Promise<ResolvedProvider | null> {
+  const groq = await resolveProviderKey("groq");
+  if (groq) return groq;
+  return (await resolveProviders())[0] ?? null;
+}
+
 export async function resolveProviderKey(provider: ProviderId): Promise<ResolvedProvider | null> {
   let settings = defaultStoredSettings();
   try {

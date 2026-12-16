@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { Activity, HeartPulse, Lock, Plus, Trash2, Image as ImageIcon, Video, Play, Upload, Sparkles, ChevronUp, ChevronDown, Eye, EyeOff } from "lucide-react";
+import { Activity, CalendarClock, HeartPulse, Lock, Plus, Trash2, Image as ImageIcon, Video, Play, Upload, Sparkles, ChevronUp, ChevronDown, Eye, EyeOff } from "lucide-react";
 import { HOME_SECTIONS } from "@/lib/home-sections";
 
 type AdminMovie = {
@@ -707,6 +707,13 @@ export default function AdminPage() {
             >
               <Sparkles className="w-4 h-4" />
               Trailer Automation
+            </Link>
+            <Link
+              href="/admin/releases"
+              className="inline-flex items-center gap-2 rounded-lg border border-sky-500/40 bg-sky-500/10 px-4 py-2 text-sm font-bold text-sky-300 hover:bg-sky-500/20 transition-colors"
+            >
+              <CalendarClock className="w-4 h-4" />
+              Next on ToTT
             </Link>
             <button onClick={handleLogout} className="text-sm text-zinc-400 hover:text-white">
               Logout

@@ -1,0 +1,73 @@
+import { NextResponse } from "next/server";
+import { upcomingRequestRole } from "@/lib/upcoming-auth";
+import { runUpcomingPrepare } from "@/lib/upcoming-planner";
+import { upcomingStorageKind } from "@/lib/upcoming-store";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
+const NO_STORE = { "Cache-Control": "no-store" };
+
+export async function POST(request: Request) {
+  const role = upcomingRequestRole(request);
+  if (!role.admin && !role.cron) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401, headers: NO_STORE });
+  }
+  if (upcomingStorageKind() === "unavailable") {
+    return NextResponse.json(
+      {
+        error:
+          "No writable storage. Next on ToTT needs MONGODB_URI or GITHUB_TOKEN + GITHUB_REPO to save its queue.",
+      },
+      { status: 503, headers: NO_STORE },
+    );
+  }
+
+  let body: Record<string, unknown> = {};
+  try {
+    const parsed = (await request.json()) as unknown;
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+      body = parsed as Record<string, unknown>;
+    }
+  } catch {
+    // body is optional
+  }
+
+  const dryRun = role.admin && body.dryRun === true;
+  const trigger = role.cron && !role.admin ? "cron" : "admin";
+  // Local-only fixture slate so the planner pipeline can be exercised without
+  // a Groq key during `npm run dev` (never honored in production).
+  const devSlate =
+    process.env.NODE_ENV === "development" && body.devSlate !== undefined
+      ? body.devSlate
+      : undefined;
+
+  try {
+    const outcome = await runUpcomingPrepare({
+      trigger,
+      dryRun,
+      ...(devSlate !== undefined ? { devSlate } : {}),
+    });
+    if (outcome.locked) {
+      return NextResponse.json(
+        {
+          error: "A planner run is already in progress. Try again in a minute.",
+          locked: true,
+        },
+        { status: 409, headers: NO_STORE },
+      );
+    }
+    return NextResponse.json(
+      {
+        ok: outcome.run ? outcome.run.status !== "error" : true,
+        ...outcome,
+      },
+      { headers: NO_STORE },
+    );
+  } catch (error) {
+    const message = (error as Error).message;
+    const status = /No writable storage/i.test(message) ? 503 : 500;
+    return NextResponse.json({ error: message }, { status, headers: NO_STORE });
+  }
+}
