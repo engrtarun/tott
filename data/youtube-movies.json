@@ -826,28 +826,6 @@
     ]
   },
   {
-    "id": "qwMG3b8Ei6I",
-    "trailerId": "nX5PwfEMBM0",
-    "title": "Snowpiercer",
-    "studio": "Korean Cinema",
-    "genre": "Sci-Fi, Action",
-    "year": 2013,
-    "quality": "1080p",
-    "runtime": "126m",
-    "poster": "/posters/Korean/snowpiercer.jpg",
-    "tagline": "The revolution is on board.",
-    "description": "The last survivors of a frozen planet live on a train split by class, and the poorest passengers start a revolution.",
-    "director": "Bong Joon-ho",
-    "stars": "Chris Evans, Song Kang-ho, Tilda Swinton",
-    "tags": [
-      "1080p",
-      "Korean",
-      "Hindi Dubbed",
-      "Sci-Fi",
-      "Action"
-    ]
-  },
-  {
     "id": "YixiI3gXbFQ",
     "trailerId": "HSBKqPbZz0Y",
     "title": "The Good, the Bad, the Weird",
@@ -4720,6 +4698,509 @@
       "Haryanvi",
       "HD",
       "Comedy"
+    ]
+  },
+  {
+    "id": "S_DWyxIqv2A",
+    "title": "Red One",
+    "studio": "The Movie Channel",
+    "genre": "Action",
+    "year": 2024,
+    "quality": "1080P",
+    "runtime": "153m",
+    "tagline": "Christmas Special",
+    "description": "Santa Claus has been kidnapped, and the North Pole's head of security has to team up with a bounty hunter to get Christmas back on track.",
+    "director": "",
+    "stars": "",
+    "tags": [
+      "Christmas",
+      "1080P",
+      "Hindi Dubbed",
+      "Action"
+    ],
+    "poster": "/posters/christmas/S_DWyxIqv2A.jpg"
+  },
+  {
+    "id": "lBcfW9ieoRM",
+    "title": "Home Sweet Home Alone",
+    "studio": "Vortex Bunny",
+    "genre": "Comedy",
+    "year": 2021,
+    "quality": "1080P",
+    "runtime": "93m",
+    "tagline": "Christmas Special",
+    "description": "Left home alone for the holidays, a resourceful kid takes on a married couple who are trying to steal a priceless family heirloom.",
+    "director": "",
+    "stars": "",
+    "tags": [
+      "Christmas",
+      "1080P",
+      "Hindi Dubbed",
+      "Comedy"
+    ],
+    "poster": "/posters/christmas/lBcfW9ieoRM.jpg"
+  },
+  {
+    "id": "lzcIUAOU1aU",
+    "title": "The Grinch",
+    "studio": "Ndustry",
+    "genre": "Animated",
+    "year": 2018,
+    "quality": "1080P",
+    "runtime": "90m",
+    "tagline": "Christmas Special",
+    "description": "A grumpy green Grinch plots to ruin Whoville's Christmas by stealing every present, decoration and roast beast in town.",
+    "director": "",
+    "stars": "",
+    "tags": [
+      "Christmas",
+      "1080P",
+      "Hindi Dubbed",
+      "Animated"
+    ],
+    "poster": "/posters/christmas/lzcIUAOU1aU.jpg"
+  },
+  {
+    "id": "4N91Wk-I_EY",
+    "title": "A Bad Moms Christmas",
+    "studio": "GAMERFUSER",
+    "genre": "Comedy",
+    "year": 2017,
+    "quality": "1080P",
+    "runtime": "105m",
+    "tagline": "Christmas Special",
+    "description": "Three overworked mothers rebel against the impossible expectations of the perfect Christmas while their own mothers arrive in town.",
+    "director": "",
+    "stars": "",
+    "tags": [
+      "Christmas",
+      "1080P",
+      "Hindi Dubbed",
+      "Comedy"
+    ],
+    "poster": "/posters/christmas/4N91Wk-I_EY.jpg"
+  },
+  {
+    "id": "65HBL1nrVVw",
+    "title": "Christmas With A Crown",
+    "studio": "Hungama OTT",
+    "genre": "Romance",
+    "year": 2020,
+    "quality": "1080P",
+    "runtime": "88m",
+    "tagline": "Christmas Special",
+    "description": "A small-town baker is swept into royal protocol when a handsome prince returns home for the holidays and needs her help.",
+    "director": "",
+    "stars": "",
+    "tags": [
+      "Christmas",
+      "1080P",
+      "Hindi Dubbed",
+      "Romance"
+    ],
+    "poster": "/posters/christmas/65HBL1nrVVw.jpg"
+  },
+  {
+    "id": "Av2MJcaUx9M",
+    "title": "Rudolph the Red-Nosed Reindeer",
+    "studio": "IOF - DISKOVERY",
+    "genre": "Animated",
+    "year": 1964,
+    "quality": "1080P",
+    "runtime": "75m",
+    "tagline": "Christmas Special",
+    "description": "The classic stop-motion tale of a young reindeer whose glowing nose saves a foggy Christmas Eve.",
+    "director": "",
+    "stars": "",
+    "tags": [
+      "Christmas",
+      "1080P",
+      "Hindi Dubbed",
+      "Animated"
+    ],
+    "poster": "/posters/christmas/Av2MJcaUx9M.jpg"
+  },
+  {
+    "id": "eUh0s4OXXaw",
+    "title": "The Nutcracker",
+    "studio": "All Movies Hindi",
+    "genre": "Family",
+    "year": 2010,
+    "quality": "1080P",
+    "runtime": "108m",
+    "tagline": "Christmas Special",
+    "description": "A young girl's toy nutcracker comes alive on Christmas Eve and leads her into a magical kingdom of sweets and danger.",
+    "director": "",
+    "stars": "",
+    "tags": [
+      "Christmas",
+      "1080P",
+      "Hindi Dubbed",
+      "Family"
+    ],
+    "poster": "/posters/christmas/eUh0s4OXXaw.jpg"
+  },
+  {
+    "id": "Kuz1w9F4s4I",
+    "title": "Christmas Party",
+    "studio": "Eagle Home Entertainments",
+    "genre": "Romance",
+    "year": 2026,
+    "quality": "1080P",
+    "runtime": "61m",
+    "tagline": "Christmas Special",
+    "description": "A festive office Christmas party turns into a night of secrets, romance and unexpected guests.",
+    "director": "",
+    "stars": "",
+    "tags": [
+      "Christmas",
+      "1080P",
+      "Hindi Dubbed",
+      "Romance"
+    ],
+    "poster": "/posters/christmas/Kuz1w9F4s4I.jpg"
+  },
+  {
+    "id": "v_4eMjFZlZI",
+    "title": "Christmas in New York",
+    "studio": "CRIC-TIME",
+    "genre": "Animated",
+    "year": 2020,
+    "quality": "1080P",
+    "runtime": "86m",
+    "tagline": "Christmas Special",
+    "description": "An animated holiday adventure through a snow-covered New York where Christmas magic is at stake.",
+    "director": "",
+    "stars": "",
+    "tags": [
+      "Christmas",
+      "1080P",
+      "Hindi Dubbed",
+      "Animated"
+    ],
+    "poster": "/posters/christmas/v_4eMjFZlZI.jpg"
+  },
+  {
+    "id": "mbe0B9xqxS0",
+    "title": "Christmas in Slum",
+    "studio": "Zoe Life Productions",
+    "genre": "Drama",
+    "year": 2020,
+    "quality": "1080P",
+    "runtime": "69m",
+    "tagline": "Christmas Special",
+    "description": "A heartfelt Hindi film about a family in the slums finding hope, faith and the Christmas spirit.",
+    "director": "",
+    "stars": "",
+    "tags": [
+      "Christmas",
+      "1080P",
+      "Hindi Dubbed",
+      "Drama"
+    ],
+    "poster": "/posters/christmas/mbe0B9xqxS0.jpg"
+  },
+  {
+    "id": "5ja_dhzHrYw",
+    "title": "Merry Christmas",
+    "studio": "Hindi Movie Music",
+    "genre": "Bollywood",
+    "year": 2024,
+    "quality": "1080P",
+    "runtime": "127m",
+    "tagline": "Christmas Special",
+    "description": "On Christmas Eve in Mumbai, two strangers cross paths and their lives quietly unravel into a tense, romantic mystery.",
+    "director": "",
+    "stars": "",
+    "tags": [
+      "Christmas",
+      "1080P",
+      "Hindi Dubbed",
+      "Bollywood"
+    ],
+    "poster": "/posters/christmas/5ja_dhzHrYw.jpg"
+  },
+  {
+    "id": "XgvVTTY53vA",
+    "title": "Bada Din",
+    "studio": "Saregama Movies",
+    "genre": "Bollywood",
+    "year": 1998,
+    "quality": "1080P",
+    "runtime": "117m",
+    "tagline": "Christmas Special",
+    "description": "A 1990s Hindi film set against Christmas in Calcutta, following a journalist drawn into love and danger.",
+    "director": "",
+    "stars": "",
+    "tags": [
+      "Christmas",
+      "1080P",
+      "Hindi Dubbed",
+      "Bollywood"
+    ],
+    "poster": "/posters/christmas/XgvVTTY53vA.jpg"
+  },
+  {
+    "id": "4w3tVod7IwU",
+    "title": "Santa",
+    "studio": "Eagle Home Entertainments",
+    "genre": "Comedy",
+    "year": 2026,
+    "quality": "1080P",
+    "runtime": "103m",
+    "tagline": "Christmas Special",
+    "description": "A fun South Indian comedy about a man who gets tangled up in a case involving a supposed Santa Claus.",
+    "director": "",
+    "stars": "",
+    "tags": [
+      "Christmas",
+      "1080P",
+      "Hindi Dubbed",
+      "Comedy"
+    ],
+    "poster": "/posters/christmas/4w3tVod7IwU.jpg"
+  },
+  {
+    "id": "I05jW1whJ48",
+    "title": "The House Elf",
+    "studio": "Hollywood Hindi Movie",
+    "genre": "Fantasy",
+    "year": 2025,
+    "quality": "1080P",
+    "runtime": "88m",
+    "tagline": "Christmas Special",
+    "description": "A family discovers that the grumpy little house spirit living behind the stove has ideas of his own.",
+    "director": "",
+    "stars": "",
+    "tags": [
+      "Christmas",
+      "1080P",
+      "Hindi Dubbed",
+      "Fantasy"
+    ],
+    "poster": "/posters/christmas/I05jW1whJ48.jpg"
+  },
+  {
+    "id": "iaBglaCCXg8",
+    "title": "Ice Age",
+    "studio": "Rising Nova Hindi",
+    "genre": "Animated",
+    "year": 2002,
+    "quality": "1080P",
+    "runtime": "97m",
+    "tagline": "Christmas Special",
+    "description": "A mammoth, a sloth and a sabertooth tiger team up to return a human baby to its family in the frozen prehistoric world.",
+    "director": "",
+    "stars": "",
+    "tags": [
+      "Christmas",
+      "1080P",
+      "Hindi Dubbed",
+      "Animated"
+    ],
+    "poster": "/posters/christmas/iaBglaCCXg8.jpg"
+  },
+  {
+    "id": "ysoCRy4XZ6E",
+    "title": "Norm of the North",
+    "studio": "WorldMoviesLocal Hindi",
+    "genre": "Animated",
+    "year": 2016,
+    "quality": "1080P",
+    "runtime": "87m",
+    "tagline": "Christmas Special",
+    "description": "A polar bear who cannot hunt finds his real talent as a dancer and takes his friends' message all the way to New York.",
+    "director": "",
+    "stars": "",
+    "tags": [
+      "Christmas",
+      "1080P",
+      "Hindi Dubbed",
+      "Animated"
+    ],
+    "poster": "/posters/christmas/ysoCRy4XZ6E.jpg"
+  },
+  {
+    "id": "qxjWLJcxf94",
+    "title": "The Royal Cat",
+    "studio": "YT Anime09",
+    "genre": "Animated",
+    "year": 2026,
+    "quality": "1080P",
+    "runtime": "98m",
+    "tagline": "Christmas Special",
+    "description": "A pampered royal cat discovers a world of adventure and friendship in this animated family film.",
+    "director": "",
+    "stars": "",
+    "tags": [
+      "Christmas",
+      "1080P",
+      "Hindi Dubbed",
+      "Animated"
+    ],
+    "poster": "/posters/christmas/qxjWLJcxf94.jpg"
+  },
+  {
+    "id": "qF9bLyTqliE",
+    "title": "A Christmas Carol",
+    "studio": "MZ Khan",
+    "genre": "Family",
+    "year": 1985,
+    "quality": "1080P",
+    "runtime": "99m",
+    "tagline": "Christmas Special",
+    "description": "Charles Dickens' classic story of the miser Ebenezer Scrooge and the three spirits who give him one night to change.",
+    "director": "",
+    "stars": "",
+    "tags": [
+      "Christmas",
+      "1080P",
+      "Hindi Dubbed",
+      "Family"
+    ],
+    "poster": "/posters/christmas/qF9bLyTqliE.jpg"
+  },
+  {
+    "id": "aWwgh4HpR6c",
+    "title": "Christmas Icetastrophe",
+    "studio": "Aman Mehra",
+    "genre": "Thriller",
+    "year": 2014,
+    "quality": "1080P",
+    "runtime": "87m",
+    "tagline": "Christmas Special",
+    "description": "A small town is hit by a meteor strike that freezes everything in its path, and a family fights through the ice.",
+    "director": "",
+    "stars": "",
+    "tags": [
+      "Christmas",
+      "1080P",
+      "Hindi Dubbed",
+      "Thriller"
+    ],
+    "poster": "/posters/christmas/aWwgh4HpR6c.jpg"
+  },
+  {
+    "id": "WEyt1xFuzI8",
+    "title": "Christmas Killer",
+    "studio": "ADMD Studios",
+    "genre": "Thriller",
+    "year": 2024,
+    "quality": "1080P",
+    "runtime": "96m",
+    "tagline": "Christmas Special",
+    "description": "A festive-set thriller with a chilling mystery unravelling around the holidays.",
+    "director": "",
+    "stars": "",
+    "tags": [
+      "Christmas",
+      "1080P",
+      "Hindi Dubbed",
+      "Thriller"
+    ],
+    "poster": "/posters/christmas/WEyt1xFuzI8.jpg"
+  },
+  {
+    "id": "ldWhre1eaAI",
+    "title": "Snow Storm",
+    "studio": "Hollywood Movie Collection",
+    "genre": "Action",
+    "year": 2013,
+    "quality": "1080P",
+    "runtime": "117m",
+    "tagline": "Christmas Special",
+    "description": "A violent snowstorm buries the world in ice and a group of survivors must find a way out.",
+    "director": "",
+    "stars": "",
+    "tags": [
+      "Christmas",
+      "1080P",
+      "Hindi Dubbed",
+      "Action"
+    ],
+    "poster": "/posters/christmas/ldWhre1eaAI.jpg"
+  },
+  {
+    "id": "Wt-yJ5MWYm0",
+    "title": "Ice Disaster",
+    "studio": "Hollywood Movie Collection",
+    "genre": "Action",
+    "year": 2024,
+    "quality": "1080P",
+    "runtime": "83m",
+    "tagline": "Christmas Special",
+    "description": "A deadly freeze descends without warning, and ordinary people are left fighting for their lives in the ice.",
+    "director": "",
+    "stars": "",
+    "tags": [
+      "Christmas",
+      "1080P",
+      "Hindi Dubbed",
+      "Action"
+    ],
+    "poster": "/posters/christmas/Wt-yJ5MWYm0.jpg"
+  },
+  {
+    "id": "_Ha4IvKV_hY",
+    "title": "Dead of Winter",
+    "studio": "Movies Guru",
+    "genre": "Thriller",
+    "year": 2024,
+    "quality": "1080P",
+    "runtime": "98m",
+    "tagline": "Christmas Special",
+    "description": "A winter trip turns into a survival fight when the cold and the wrong company close in.",
+    "director": "",
+    "stars": "",
+    "tags": [
+      "Christmas",
+      "1080P",
+      "Hindi Dubbed",
+      "Thriller"
+    ],
+    "poster": "/posters/christmas/_Ha4IvKV_hY.jpg"
+  },
+  {
+    "id": "5WN_lQutS4k",
+    "title": "Horror Holiday",
+    "studio": "Hollywood Movie Collection",
+    "genre": "Horror",
+    "year": 2015,
+    "quality": "1080P",
+    "runtime": "101m",
+    "tagline": "Christmas Special",
+    "description": "A holiday vacation becomes a nightmare when the getaway turns into a fight for survival.",
+    "director": "",
+    "stars": "",
+    "tags": [
+      "Christmas",
+      "1080P",
+      "Hindi Dubbed",
+      "Horror"
+    ],
+    "poster": "/posters/christmas/5WN_lQutS4k.jpg"
+  },
+  {
+    "id": "qwMG3b8Ei6I",
+    "trailerId": "nX5PwfEMBM0",
+    "title": "Snowpiercer",
+    "studio": "Korean Cinema",
+    "genre": "Sci-Fi, Action",
+    "year": 2013,
+    "quality": "1080p",
+    "runtime": "126m",
+    "poster": "/posters/Korean/snowpiercer.jpg",
+    "tagline": "The revolution is on board.",
+    "description": "The last survivors of a frozen planet live on a train split by class, and the poorest passengers start a revolution.",
+    "director": "Bong Joon-ho",
+    "stars": "Chris Evans, Song Kang-ho, Tilda Swinton",
+    "tags": [
+      "1080p",
+      "Korean",
+      "Hindi Dubbed",
+      "Sci-Fi",
+      "Action",
+      "Christmas"
     ]
   }
 ]

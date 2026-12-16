@@ -19,6 +19,7 @@ export type HomeSectionDef = {
 };
 
 export const HOME_SECTIONS: HomeSectionDef[] = [
+  { id: "christmas", label: "Ho Ho Ho! Christmas", tag: "Christmas" },
   { id: "hollywood", label: "Popcorn Ready? Hollywood", tag: "Hollywood" },
   { id: "apna-haryana", label: "Apna Haryana", tag: "Haryanvi" },
   { id: "korean", label: "Popular Korean Movies", tag: "Korean" },
