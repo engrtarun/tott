@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /**
- * Turns 16:9 YouTube thumbnails into real 2:3 card posters.
+ * Turns 16:9 YouTube thumbnails into real 2:3 card posters or 9:16 artwork.
  *
  *   npm run ai:serve                                   # once, in another shell
  *   npm run ai:poster -- --ids jay1pk4JuWE
  *   npm run ai:poster -- --limit 5 --style preserve
+ *   npm run ai:poster -- --limit 5 --ratio 9:16        # two passes, vertical
  *   npm run ai:poster -- --limit 5 --via bridge        # legacy qwen path
  *
  * The thumbnail is sent as a reference image, so the model only extends the top
@@ -46,17 +47,29 @@ const FORCE = flag("--force");
 const DRY = flag("--dry-run");
 const STYLE = value("--style", "clean");
 const VIA = value("--via", "auto");
+const RATIO = (() => {
+  const raw = value("--ratio", "2:3");
+  return ["2:3", "3:4", "9:16", "16:9", "1:1"].includes(raw) ? raw : "2:3";
+})();
+const SIZES = {
+  "2:3": [1024, 1536],
+  "3:4": [1152, 1536],
+  "9:16": [864, 1536],
+  "16:9": [1536, 864],
+  "1:1": [1024, 1024],
+};
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-function promptFor(item, style) {
+function promptFor(item, style, ratio = "2:3") {
   const year = item.year ? ` (${item.year})` : "";
+  const shape = ratio === "9:16" ? "9:16 vertical" : ratio === "3:4" ? "3:4 vertical" : "2:3 vertical";
   const shared =
     "No crop, no letterbox, no blurred bars, no black bars, no border, no watermark, no new text, no numbers, no extra people or limbs.";
 
   if (style === "preserve") {
     return [
-      `Extend this exact thumbnail of "${item.title}"${year} into a vertical 2:3 poster by outpainting only the top and bottom background.`,
+      `Extend this exact thumbnail of "${item.title}"${year} into a ${shape} poster by outpainting only the top and bottom background.`,
       "Keep every original element exactly as it is: studio logo, presenter line, title lettering, badges, cast, faces, poses and clothes, with the same spelling and position.",
       "Continue the scene naturally with matching sky, trees, ground or set so the poster is full-bleed and seamless.",
       shared,
@@ -65,7 +78,7 @@ function promptFor(item, style) {
 
   if (style === "standard") {
     return [
-      `Extend this exact thumbnail of "${item.title}"${year} into a vertical 2:3 movie poster.`,
+      `Extend this exact thumbnail of "${item.title}"${year} into a ${shape} movie poster.`,
       "Outpaint only the top and bottom background naturally — sky, ground, bokeh or cinematic set — so the frame is full-bleed.",
       "Keep the original actors, faces, poses, clothes, title lettering, studio logo and every text element exactly as they are, in the same position.",
       "Seamless continuation, matching grain and lighting, no visible seam.",
@@ -76,7 +89,7 @@ function promptFor(item, style) {
   // "clean": deliberately drops the tiny presenter strip / view counter.
   // Asking the model to reproduce those is what makes it misspell them.
   return [
-    `Extend this exact thumbnail of "${item.title}"${year} into a vertical 2:3 poster by outpainting only the top and bottom background.`,
+    `Extend this exact thumbnail of "${item.title}"${year} into a ${shape} poster by outpainting only the top and bottom background.`,
     "Keep the movie title lettering and the studio logo exactly as they are, in the same place, with the same spelling.",
     "Keep the cast, faces, poses and clothes unchanged.",
     "Continue the scene naturally with matching sky, trees, ground or set so the poster is full-bleed.",
@@ -84,6 +97,9 @@ function promptFor(item, style) {
     shared,
   ].join(" ");
 }
+
+const asDataUrl = ({ buffer, contentType }) =>
+  `data:${contentType};base64,${buffer.toString("base64")}`;
 
 const YOUTUBE_ID = /^[\w-]{11}$/;
 
@@ -114,11 +130,12 @@ async function aiAvailable() {
   }
 }
 
-async function generateViaAi(prompt, reference) {
+async function generateViaAi(prompt, reference, ratio = "2:3") {
+  const [width, height] = SIZES[ratio] || SIZES["2:3"];
   const response = await fetch(`${AI_URL}/generate`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ prompt, image: reference, width: 1024, height: 1536 }),
+    body: JSON.stringify({ prompt, image: reference, width, height }),
     signal: AbortSignal.timeout(480_000),
   });
   if (!response.ok) {
@@ -135,7 +152,8 @@ async function generateViaAi(prompt, reference) {
 
 const EXT = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
 
-async function generateViaBridge(prompt, reference) {
+async function generateViaBridge(prompt, reference, ratio = "2:3") {
+  const [width, height] = SIZES[ratio] || SIZES["2:3"];
   const headers = { "Content-Type": "application/json", Accept: "application/json" };
   if (TOKEN) headers.Authorization = `Bearer ${TOKEN}`;
 
@@ -146,8 +164,8 @@ async function generateViaBridge(prompt, reference) {
       prompt,
       image: reference,
       n: 1,
-      size: "1024x1536",
-      aspect_ratio: "2:3",
+      size: `${width}x${height}`,
+      aspect_ratio: ratio,
       response_format: "url",
     }),
     signal: AbortSignal.timeout(480_000),
@@ -217,10 +235,19 @@ async function main() {
     throw new Error(`Workers AI service is not answering on ${AI_URL} — start it with npm run ai:serve`);
   }
   const generate = useAi ? generateViaAi : generateViaBridge;
+  /**
+   * 9:16 runs two passes (16:9 -> 3:4 -> 9:16), matching the app. The 3:4
+   * intermediate goes back in as a data URL and is never written to disk.
+   */
+  const renderPoster = async (movie, reference) => {
+    if (RATIO !== "9:16") return generate(promptFor(movie, STYLE, RATIO), reference, RATIO);
+    const middle = await generate(promptFor(movie, STYLE, "3:4"), reference, "3:4");
+    return generate(promptFor(movie, STYLE, "9:16"), asDataUrl(middle), "9:16");
+  };
   console.log(
     useAi
-      ? `generator: Workers AI FLUX.2 (${AI_URL}), style: ${STYLE}`
-      : `generator: Qwen bridge (${BRIDGE}), style: ${STYLE}`,
+      ? `generator: Workers AI FLUX.2 (${AI_URL}), style: ${STYLE}, ratio: ${RATIO}${RATIO === "9:16" ? " (two passes)" : ""}`
+      : `generator: Qwen bridge (${BRIDGE}), style: ${STYLE}, ratio: ${RATIO}${RATIO === "9:16" ? " (two passes)" : ""}`,
   );
 
   await mkdir(OUT_DIR, { recursive: true });
@@ -238,7 +265,7 @@ async function main() {
     }
     console.log(`  reference: ${reference}`);
     if (DRY) {
-      console.log("  dry run: would outpaint to 2:3");
+      console.log(`  dry run: would outpaint to ${RATIO}${RATIO === "9:16" ? " via 3:4" : ""}`);
       continue;
     }
 
@@ -246,7 +273,7 @@ async function main() {
     for (const delay of [0, 20, 45]) {
       if (delay) await sleep(delay);
       try {
-        const { buffer, contentType } = await generate(promptFor(movie, STYLE), reference);
+        const { buffer, contentType } = await renderPoster(movie, reference);
         if (buffer.length === 0) throw new Error("empty image");
         const ext = EXT[contentType] || "jpg";
         const file = path.join(OUT_DIR, `${movie.id}.${ext}`);

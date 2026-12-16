@@ -15,6 +15,9 @@
     "cf-typegen": "wrangler types -c wrangler.worker.jsonc",
     "lint": "eslint",
     "qwen:setup": "node scripts/qwen-setup.mjs",
+    "qwen:session": "node scripts/qwen-session.mjs capture",
+    "qwen:session:status": "node scripts/qwen-session.mjs status",
+    "qwen:refresh": "node scripts/qwen-session.mjs ensure",
     "qwen:bridge": "node scripts/qwen-bridge.mjs",
     "qwen:artwork": "node scripts/qwen-artwork.mjs",
     "qwen:poster": "node scripts/qwen-poster.mjs",
@@ -38,6 +41,8 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "patchright": "^1.66.0",
+    "playwright": "^1.66.0",
     "tailwindcss": "^4",
     "typescript": "^5",
     "wrangler": "^4.170.0"

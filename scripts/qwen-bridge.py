@@ -34,7 +34,9 @@ from __future__ import annotations
 import asyncio
 import base64
 import json
+import math
 import os
+import subprocess
 import sys
 import time
 from typing import Literal, Optional
@@ -74,20 +76,100 @@ def _read_token_file() -> str:
 
 _ENV_TOKEN = os.environ.get("QWEN_TOKEN", "").strip()
 
+_BRIDGE_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_SESSION_SCRIPT = os.path.join(_BRIDGE_ROOT, "scripts", "qwen-session.mjs")
+_last_refresh_attempt = 0.0
+
+
+def _token_expiry(token: str) -> Optional[float]:
+    """Read the JWT `exp` claim. Scheduling only — never an authenticity check."""
+    try:
+        payload = token.split(".")[1]
+        padded = payload + "=" * (-len(payload) % 4)
+        claims = json.loads(base64.urlsafe_b64decode(padded))
+        exp = float(claims["exp"])
+        return exp if math.isfinite(exp) else None
+    except (AttributeError, IndexError, KeyError, TypeError, ValueError):
+        return None
+
+
+def _refresh_via_node() -> None:
+    """Ask the Node session manager for a fresh access token.
+
+    The access token lives about 15 minutes and the renewing credential is the
+    HttpOnly `refresh_token` cookie, which only a real browser context can read.
+    scripts/qwen-session.mjs owns both the Playwright capture and the refresh
+    header contract (Origin / x-request-origin / Version), so Python must not
+    grow a second copy of it.
+    """
+    global _last_refresh_attempt
+    now = time.time()
+    # A dead session must not spawn a node process on every single request.
+    if now - _last_refresh_attempt < 30:
+        return
+    _last_refresh_attempt = now
+    if not os.path.exists(_SESSION_SCRIPT):
+        return
+    try:
+        subprocess.run(
+            ["node", _SESSION_SCRIPT, "ensure"],
+            cwd=_BRIDGE_ROOT,
+            timeout=45,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return
+
+
+def _cookie_value(header: str, name: str) -> str:
+    """Read one cookie out of a `a=b; c=d` header string."""
+    for part in (header or "").split(";"):
+        key, _, value = part.strip().partition("=")
+        if key == name:
+            return value
+    return ""
+
+
+def peek_token() -> tuple[str, Optional[float]]:
+    """The stored token and its expiry, without refreshing.
+
+    /health must answer in milliseconds: the admin badge polls it on every
+    page load, and a refresh attempt can take seconds. Only a real generation
+    request is allowed to spend time minting a token.
+    """
+    token = _ENV_TOKEN or _read_token_file()
+    return token, (_token_expiry(token) if token else None)
+
 
 def current_token() -> str:
-    """Bearer token for chat.qwen.ai.
+    """A bearer token that is valid *now*.
 
-    The env var wins; otherwise the token file is re-read on every use, so
-    dropping a fresh token into .qwen/token.txt takes effect without restarting
-    the bridge.
+    The env var wins; otherwise the token file is read and, when it is missing
+    or within three minutes of expiry, the session manager refreshes it. Before
+    this, the bridge reused whatever the old capture saved, which died roughly
+    15 minutes later and answered "Token has expired" on every request.
     """
-    return _ENV_TOKEN or _read_token_file()
+    if _ENV_TOKEN:
+        return _ENV_TOKEN
+
+    token = _read_token_file()
+    expiry = _token_expiry(token) if token else None
+    if not token or expiry is None or expiry - time.time() < 180:
+        _refresh_via_node()
+        token = _read_token_file() or token
+    return token
 
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SESSION_FILE = os.path.join(REPO_ROOT, ".qwen", "session.json")
-WEB_VERSION = os.environ.get("QWEN_WEB_VERSION", "0.3.65").strip() or "0.3.65"
+# Live /api/config answers 0.4.4 (checked 2026-12-16); a stale version header is
+# one of the reasons the WAF starts answering with a challenge.
+WEB_VERSION = os.environ.get("QWEN_WEB_VERSION", "0.4.4").strip() or "0.4.4"
+# The real chat.qwen.ai client sends only `bx-v`; bx-ua/bx-umidtoken ride as
+# browser cookies. Set QWEN_SEND_BX_UA=1 to restore the old synthetic headers.
+SEND_BX_UA = os.environ.get("QWEN_SEND_BX_UA", "").strip().lower() in ("1", "true", "yes")
 
 _session_cache: dict = {"mtime": None, "data": {}}
 
@@ -115,31 +197,95 @@ def _read_session() -> dict:
 
 
 def _install_session_headers() -> None:
-    """Make qwen-reverse send the captured browser cookies and user agent.
+    """Make qwen-reverse send the captured browser cookies and fingerprint.
 
-    The package builds its own cookies for anonymous use; a logged-in session
-    has to keep the browser's, otherwise Qwen answers 401 on file uploads.
+    Three things differ from the package defaults, all verified against the live
+    site and against working reverse-engineered clients:
+
+    1. The access token comes from `.qwen/session.json` and is refreshed by
+       scripts/qwen-session.mjs, because it expires in ~15 minutes.
+    2. `version` tracks the site's own /api/config value; the package ships 0.2.84
+       and this bridge used to pin 0.3.65 while the site was on 0.4.4.
+    3. The package injects a synthetic `bx-ua` header and a fetched `bx-umidtoken`.
+       The real web client sends neither as headers — the WAF already carries them
+       as cookies from the captured browser session. Set QWEN_SEND_BX_UA=1 to put
+       the legacy headers back when debugging.
     """
     try:
         import qwen_reverse.client as client
     except ImportError:
         return
-    original = client._get_headers
-    if getattr(original, "__tott_session__", False):
-        return
 
-    def patched(token: Optional[str] = None):
-        headers = original(token)
-        session = _read_session()
-        if session.get("cookie"):
-            headers["Cookie"] = session["cookie"]
-        if session.get("user_agent"):
-            headers["User-Agent"] = session["user_agent"]
-        headers["version"] = WEB_VERSION
-        return headers
+    original_headers = client._get_headers
+    original_attach = getattr(client, "_attach_extra_headers", None)
 
-    patched.__tott_session__ = True  # type: ignore[attr-defined]
-    client._get_headers = patched
+    if not getattr(original_headers, "__tott_session__", False):
+
+        def patched(token: Optional[str] = None):
+            headers = original_headers(token)
+            session = _read_session()
+            if session.get("cookie"):
+                headers["Cookie"] = session["cookie"]
+            if session.get("user_agent"):
+                headers["User-Agent"] = session["user_agent"]
+            headers["version"] = session.get("web_version") or WEB_VERSION
+            if session.get("bx_version"):
+                headers["bx-v"] = session["bx_version"]
+            if session.get("sec_ch_ua"):
+                headers["sec-ch-ua"] = session["sec_ch_ua"]
+                headers["sec-ch-ua-mobile"] = session.get("sec_ch_ua_mobile") or "?0"
+                if session.get("sec_ch_ua_platform"):
+                    headers["sec-ch-ua-platform"] = session["sec_ch_ua_platform"]
+            return headers
+
+        patched.__tott_session__ = True  # type: ignore[attr-defined]
+        client._get_headers = patched
+
+    if original_attach is not None and not getattr(original_attach, "__tott_session__", False):
+
+        async def patched_attach(headers: dict, proxy: Optional[str] = None):
+            await original_attach(headers, proxy)
+            session = _read_session()
+            if not SEND_BX_UA:
+                headers.pop("bx-ua", None)
+                headers.pop("bx-umidtoken", None)
+            headers["version"] = session.get("web_version") or WEB_VERSION
+            if session.get("bx_version"):
+                headers["bx-v"] = session["bx_version"]
+            return headers
+
+        patched_attach.__tott_session__ = True  # type: ignore[attr-defined]
+        client._attach_extra_headers = patched_attach
+
+    original_events = getattr(client, "_events_from_chunk", None)
+    if original_events is not None and not getattr(original_events, "__tott_session__", False):
+
+        def patched_events(chunk: dict):
+            events, usage, response_id = original_events(chunk)
+            # Live site (web 0.4.4) delivers the image URL in `content` of the
+            # phase=image_gen, status=finished chunk. The package only reads
+            # `status=typing`, so the URL was silently dropped and
+            # edit_image() came back empty (verified 2026-12-16 from a raw
+            # SSE chunk dump: one final chunk carrying the cdn.qwenlm.ai URL).
+            choices = chunk.get("choices") or []
+            if choices:
+                delta = (choices[0] or {}).get("delta") or {}
+                if (
+                    delta.get("phase") == "image_gen"
+                    and delta.get("status") == "finished"
+                    and delta.get("content")
+                ):
+                    events = [
+                        (
+                            "image",
+                            {"url": delta["content"], "extra": delta.get("extra") or {}},
+                        ),
+                        *events,
+                    ]
+            return events, usage, response_id
+
+        patched_events.__tott_session__ = True  # type: ignore[attr-defined]
+        client._events_from_chunk = patched_events
 
 QWEN_MODEL = os.environ.get("QWEN_IMAGE_MODEL", "qwen3.8-max")
 # `flux` and the default model sit behind the paid tier and answer 402 for
@@ -149,6 +295,12 @@ POLLINATIONS_MODEL = os.environ.get("POLLINATIONS_MODEL", "turbo")
 # qwen-reverse documents five ratios, but the upstream API also accepts 2:3 and
 # 3:2, and a movie poster needs a true 2:3.
 RATIOS = ("1:1", "2:3", "3:2", "4:3", "3:4", "16:9", "9:16")
+# The old behaviour swapped to Pollinations whenever Qwen hiccuped, so the admin
+# saw "a poster appeared" while the real problem (expired token, captcha) stayed
+# invisible. That is opt-in now: a failure must reach the admin badge.
+ALLOW_TEXT_FALLBACK = os.environ.get(
+    "QWEN_ALLOW_POLLINATIONS_FALLBACK", ""
+).strip().lower() in ("1", "true", "yes")
 POLLINATIONS_SIZE = {
     "1:1": (512, 512),
     "4:3": (640, 480),
@@ -227,14 +379,44 @@ class ImageRequest(BaseModel):
     strength: float = 0.45
 
 
-OUTPAINT_PROMPT = (
-    "Extend this exact movie thumbnail into a vertical 2:3 movie poster. "
-    "Outpaint the top and bottom background naturally (sky, ground, bokeh, "
-    "cinematic set) so it fills the frame. Keep the original actors, faces, "
-    "poses, clothes, title, logo and every piece of text exactly as they are. "
-    "Seamless continuation, cinematic lighting, full-bleed. "
-    "No borders, no letterbox, no blur bars, no black bars, no text distortion."
-)
+def _outpaint_prompt(ratio: str) -> str:
+    """Outpaint contract for one pass.
+
+    The wording names the target frame because the model reads the prompt as
+    well as the requested ratio. A 9:16 pass told to build a "2:3 poster"
+    draws a 2:3 poster, and the resize then squeezes exactly the title
+    lettering this prompt exists to protect.
+    """
+    if ratio == "9:16":
+        shape = "9:16 vertical"
+    elif ratio == "3:4":
+        shape = "3:4 vertical"
+    else:
+        shape = "2:3 vertical"
+    return (
+        f"Extend this exact movie thumbnail into a {shape} movie poster. "
+        "Outpaint the top and bottom background naturally (sky, ground, bokeh, "
+        "cinematic set) so it fills the frame. Keep the original actors, faces, "
+        "poses, clothes, title, logo and every piece of text exactly as they are. "
+        "Seamless continuation, cinematic lighting, full-bleed. "
+        "No borders, no letterbox, no blur bars, no black bars, no text distortion."
+    )
+
+
+def _reference_input(image: str):
+    """ImageEdit takes a path / bytes / URL — not a data URL.
+
+    The 9:16 flow feeds its 3:4 intermediate back in as a data URL (it must
+    never touch disk or git), so decode it here and let the uploader receive
+    raw bytes. qwen_reverse sniffs the file type from magic bytes, so the
+    missing filename extension is harmless.
+    """
+    if not image.startswith("data:"):
+        return image
+    header, _, payload = image.partition(",")
+    if ";base64" not in header.lower() or not payload:
+        raise ValueError("Reference data URL must be base64 encoded")
+    return base64.b64decode(payload)
 
 
 async def generate_qwen(prompt: str, ratio: str, image: Optional[str]) -> list[dict]:
@@ -253,7 +435,9 @@ async def generate_qwen(prompt: str, ratio: str, image: Optional[str]) -> list[d
                 # people, costumes and typography; the model only extends canvas.
                 editor = ImageEdit(token=current_token(), model=QWEN_MODEL)
                 urls = await editor.edit_image(
-                    f"{prompt}\n\n{OUTPAINT_PROMPT}", image, aspect_ratio=candidate
+                    f"{prompt}\n\n{_outpaint_prompt(candidate)}",
+                    _reference_input(image),
+                    aspect_ratio=candidate,
                 )
             else:
                 generator = Image(token=current_token(), model=QWEN_MODEL)
@@ -363,7 +547,7 @@ async def save_session(body: SessionPayload) -> JSONResponse:
         {
             "ok": True,
             "cookies": cookie.count("="),
-            "token": bool(token or current_token()),
+            "token": bool(token or _read_token_file()),
         },
         headers={"Access-Control-Allow-Origin": "*"},
     )
@@ -372,14 +556,27 @@ async def save_session(body: SessionPayload) -> JSONResponse:
 @app.get("/health")
 async def health() -> dict:
     session = _read_session()
+    token, expiry = peek_token()
+    now = time.time()
+    authenticated = bool(token) and expiry is not None and expiry > now
+    can_refresh = bool(
+        session.get("refresh_token") or _cookie_value(session.get("cookie", ""), "refresh_token")
+    )
     return {
         "status": "ok",
         "provider": active_provider(),
-        "qwen_authenticated": bool(current_token()),
+        # Authenticated means "a token that is valid right now", not "some
+        # string sits in token.txt". Auth failures arrive as HTTP 200 with
+        # success:false, so the expiry claim is the only honest signal.
+        "qwen_authenticated": authenticated,
         "qwen_session": bool(session.get("cookie")),
+        # The renewing credential. If this is false, the next expiry is fatal
+        # and the admin has to run `npm run qwen:session` again.
+        "qwen_refresh": can_refresh,
+        "qwen_token_expires_at": int(expiry) if expiry else None,
         "model": QWEN_MODEL if active_provider() == "qwen" else POLLINATIONS_MODEL,
-        # Only qwen-reverse can take a reference image, and only with a token.
-        "supports_image": active_provider() == "qwen" and bool(current_token()),
+        # Only qwen-reverse can take a reference image, and only with a live token.
+        "supports_image": active_provider() == "qwen" and authenticated,
     }
 
 
@@ -447,10 +644,12 @@ async def generate(request: Request, body: ImageRequest) -> JSONResponse:
         else:
             data = await generate_pollinations(prompt, ratio)
     except Exception as error:  # surfaced to the caller as a 502
-        # Last resort only: a dead token should not stop widescreen backdrops.
-        # With a reference image there is no keyless fallback, so we fail loudly
-        # instead of quietly inventing a different poster.
-        if provider == "qwen" and not body.image and PROVIDER == "auto":
+        # A dead token used to be papered over with a Pollinations render, which
+        # is why the pipeline "worked" while producing different artwork. Only
+        # an explicit QWEN_ALLOW_POLLINATIONS_FALLBACK=1 brings that back, and a
+        # reference image never falls back: a text-only render is a different
+        # poster, not a worse one.
+        if provider == "qwen" and not body.image and PROVIDER == "auto" and ALLOW_TEXT_FALLBACK:
             print(f"[bridge] qwen failed ({error}); falling back to pollinations")
             try:
                 data = await generate_pollinations(prompt, ratio)
@@ -480,7 +679,11 @@ async def generate(request: Request, body: ImageRequest) -> JSONResponse:
 
     if provider == "pollinations":
         data = data[: body.n]
-    return JSONResponse({"created": int(time.time()), "data": data})
+    # `provider` lets the caller badge a fallback instead of pretending the
+    # primary generator answered.
+    return JSONResponse(
+        {"created": int(time.time()), "data": data, "provider": provider}
+    )
 
 
 if BRIDGE_TOKEN:
