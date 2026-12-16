@@ -1,0 +1,34 @@
+{
+  "updatedAt": "2026-12-16T17:37:10.961Z",
+  "settings": {
+    "autoPrepare": true,
+    "autoPublish": true,
+    "dropHourIst": 8,
+    "prepareHourIst": 9,
+    "batchSize": 5
+  },
+  "items": [],
+  "runs": [
+    {
+      "id": "mxqew7bd-uozj01",
+      "kind": "prepare",
+      "startedAt": "2026-12-16T17:36:04.873Z",
+      "finishedAt": "2026-12-16T17:37:10.961Z",
+      "trigger": "cron",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "targetPublishAt": "2026-12-17T02:30:00.000Z",
+      "status": "error",
+      "summary": {
+        "requested": 5,
+        "proposed": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "published": 0,
+        "failed": 0
+      },
+      "providerError": "Groq 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9sgnedredwsrhv1ztfgy5gs` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199999, Requested 1755. Please try again in 12m37.728s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n",
+      "items": []
+    }
+  ]
+}
