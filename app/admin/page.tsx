@@ -20,6 +20,28 @@ type PublishedMovie = {
   qualityBadges: string[];
 };
 
+/** Budget state of the artwork rate shaper (10 images/hour, 20 renders). */
+type ShaperBadge = {
+  imageCap?: number;
+  renderCap?: number;
+  imagesInWindow?: number;
+  rendersInWindow?: number;
+  queued?: number;
+  running?: boolean;
+  nextRenderAt?: number;
+  blockedUntil?: number;
+  blockReason?: string;
+  /** Derived when the payload arrives (render must stay pure). */
+  blocked?: boolean;
+};
+
+/** Normalise a shaper payload from the API and precompute the paused flag. */
+function toShaperBadge(raw: unknown): ShaperBadge | null {
+  if (!raw || typeof raw !== "object") return null;
+  const shaper = raw as ShaperBadge;
+  return { ...shaper, blocked: (shaper.blockedUntil ?? 0) > Date.now() };
+}
+
 const BRAND_COLOR = "#ff9800";
 const AVAILABLE_BADGES = [
   { id: "4K", label: "4K", color: "bg-[#ff9800] text-black" },
@@ -47,7 +69,7 @@ export default function AdminPage() {
 
   // AI Poster Studio (Workers AI FLUX.2, bridge only as a dev fallback)
   const [artPrompt, setArtPrompt] = useState("");
-  const [artRatio, setArtRatio] = useState<"2:3" | "16:9">("2:3");
+  const [artRatio, setArtRatio] = useState<"2:3" | "16:9" | "9:16">("2:3");
   const [artBusy, setArtBusy] = useState(false);
   const [artError, setArtError] = useState("");
   const [artStatus, setArtStatus] = useState<"unknown" | "online" | "offline">("unknown");
@@ -57,6 +79,7 @@ export default function AdminPage() {
   const [artReferenceUrl, setArtReferenceUrl] = useState("");
   const [artReference, setArtReference] = useState("");
   const [artSupportsImage, setArtSupportsImage] = useState(false);
+  const [artShaper, setArtShaper] = useState<ShaperBadge | null>(null);
   
   // OMDB State
   const [omdbTitle, setOmdbTitle] = useState("");
@@ -71,6 +94,23 @@ export default function AdminPage() {
   const [orderDirty, setOrderDirty] = useState(false);
   const [orderSaving, setOrderSaving] = useState(false);
   const [orderMessage, setOrderMessage] = useState("");
+
+  // System prompt (outpaint rulebook) — the exact text the server sends to the
+  // image model. Loaded from settings, editable per style, saveable/resettable.
+  const PROMPT_STYLES = ["clean", "preserve", "standard"] as const;
+  type PromptStyle = (typeof PROMPT_STYLES)[number];
+  const [promptTemplates, setPromptTemplates] = useState<Record<PromptStyle, string>>({
+    clean: "",
+    preserve: "",
+    standard: "",
+  });
+  const [promptOverrides, setPromptOverrides] = useState<PromptStyle[]>([]);
+  const [promptStyle, setPromptStyle] = useState<PromptStyle>("clean");
+  const [promptDirty, setPromptDirty] = useState(false);
+  const [promptSaving, setPromptSaving] = useState(false);
+  const [promptMessage, setPromptMessage] = useState("");
+  const [promptAiBusy, setPromptAiBusy] = useState(false);
+  const [artPromptAiBusy, setArtPromptAiBusy] = useState(false);
 
   // Login: reveal the password while typing so a typo is visible
   const [showPassword, setShowPassword] = useState(false);
@@ -119,6 +159,24 @@ export default function AdminPage() {
           if (Array.isArray(data?.sectionOrder)) {
             setSectionOrder(data.sectionOrder.filter((id: unknown): id is string => typeof id === "string"));
           }
+          if (data?.promptTemplates && typeof data.promptTemplates === "object") {
+            // Effective text (override, else built-in) so the admin always
+            // sees exactly what the image model receives.
+            setPromptTemplates({
+              clean: String(data.promptTemplates.clean ?? ""),
+              preserve: String(data.promptTemplates.preserve ?? ""),
+              standard: String(data.promptTemplates.standard ?? ""),
+            });
+            setPromptDirty(false);
+          }
+          if (Array.isArray(data?.promptOverrides)) {
+            setPromptOverrides(
+              data.promptOverrides.filter(
+                (style: unknown): style is PromptStyle =>
+                  style === "clean" || style === "preserve" || style === "standard",
+              ),
+            );
+          }
         })
         .catch(() => {
           /* keep the default order; saving will surface any real error */
@@ -133,6 +191,7 @@ export default function AdminPage() {
           setArtProvider(typeof data.provider === "string" ? data.provider : "");
           setArtBridge(typeof data.bridge === "string" ? data.bridge : "");
           setArtSupportsImage(data.supportsImage === true);
+          setArtShaper(toShaperBadge(data.shaper));
         })
         .catch(() => setArtStatus("offline"));
     }
@@ -206,6 +265,131 @@ export default function AdminPage() {
     }
   };
 
+  /** Pull the prompt fields back out of a /api/settings response. */
+  const applyPromptView = (data: Record<string, unknown>) => {
+    const templates = data.promptTemplates;
+    if (templates && typeof templates === "object") {
+      const raw = templates as Record<string, unknown>;
+      setPromptTemplates({
+        clean: typeof raw.clean === "string" ? raw.clean : "",
+        preserve: typeof raw.preserve === "string" ? raw.preserve : "",
+        standard: typeof raw.standard === "string" ? raw.standard : "",
+      });
+    }
+    if (Array.isArray(data.promptOverrides)) {
+      setPromptOverrides(
+        data.promptOverrides.filter(
+          (style): style is PromptStyle =>
+            style === "clean" || style === "preserve" || style === "standard",
+        ),
+      );
+    }
+    setPromptDirty(false);
+  };
+
+  const savePromptTemplates = async () => {
+    setPromptSaving(true);
+    setPromptMessage("");
+    try {
+      const res = await fetch("/api/settings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ promptTemplates }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      applyPromptView(data);
+      setPromptMessage("Saved! Agla poster render isi prompt se banega.");
+    } catch (err) {
+      setPromptMessage(`Save failed: ${(err as Error).message}`);
+    } finally {
+      setPromptSaving(false);
+    }
+  };
+
+  const resetPromptTemplate = async () => {
+    setPromptSaving(true);
+    setPromptMessage("");
+    try {
+      const res = await fetch("/api/settings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ promptTemplates: { [promptStyle]: "" } }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      applyPromptView(data);
+      setPromptMessage(`"${promptStyle}" wapas built-in default par aa gaya.`);
+    } catch (err) {
+      setPromptMessage(`Reset failed: ${(err as Error).message}`);
+    } finally {
+      setPromptSaving(false);
+    }
+  };
+
+  const requestAiPrompt = async (
+    body: Record<string, unknown>,
+  ): Promise<{ prompt: string; source?: string; reason?: string; model?: string }> => {
+    const res = await fetch("/api/thumbnail/prompt", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+    return data;
+  };
+
+  // Groq (ya jo bhi provider configured hai) se naya system prompt likhwana,
+  // phir check karke Save karna — render tabhi badalta hai.
+  const generatePromptTemplate = async () => {
+    setPromptAiBusy(true);
+    setPromptMessage("");
+    try {
+      const data = await requestAiPrompt({ mode: "template", style: promptStyle });
+      const next: Record<PromptStyle, string> = { ...promptTemplates };
+      next[promptStyle] = data.prompt;
+      setPromptTemplates(next);
+      setPromptDirty(true);
+      setPromptMessage(
+        data.source === "llm"
+          ? `AI ne prompt likha (${data.model ?? "model"}) — check karke Save dabao.`
+          : `Built-in prompt use hua: ${data.reason || "provider unavailable"}`,
+      );
+    } catch (err) {
+      setPromptMessage(`AI se nahi likha paya: ${(err as Error).message}`);
+    } finally {
+      setPromptAiBusy(false);
+    }
+  };
+
+  // Art prompt box ke liye film-specific prompt (title/year/ratio ke hisaab se).
+  const generateArtPrompt = async () => {
+    if (!title.trim()) {
+      alert("Pehle movie title dalo, tabhi AI film ke hisaab se prompt likhega.");
+      return;
+    }
+    setArtPromptAiBusy(true);
+    setArtError("");
+    try {
+      const data = await requestAiPrompt({
+        mode: "poster",
+        title: title.trim(),
+        year: year.trim() || undefined,
+        ratio: artRatio,
+        style: "clean",
+      });
+      setArtPrompt(data.prompt);
+      if (data.source !== "llm" && data.reason) {
+        setArtError(data.reason);
+      }
+    } catch (err) {
+      setArtError((err as Error).message);
+    } finally {
+      setArtPromptAiBusy(false);
+    }
+  };
+
   const fetchOMDBDetails = async () => {
     if (!omdbTitle) return alert("Bhai, Movie ka naam dalo pehle!");
 
@@ -251,16 +435,23 @@ export default function AdminPage() {
 
   const generatePoster = async () => {
     const reference = artReference.trim();
-    // With a thumbnail there is no need to invent a prompt: the server owns two
-    // tuned outpaint prompts and returns both candidates to choose from.
-    const wantsCandidates = Boolean(reference) && artRatio === "2:3";
+    // With a thumbnail there is no need to invent a prompt: the server owns the
+    // tuned outpaint prompts and returns the candidates to choose from. 9:16 is
+    // two passes (3:4 intermediate), so it is always server-prompted.
+    const wantsCandidates = Boolean(reference) && (artRatio === "2:3" || artRatio === "9:16");
     const prompt =
       artPrompt.trim() ||
       (reference
         ? ""
         : `Cinematic movie poster for "${title || "an untitled film"}"${
             year ? ` (${year})` : ""
-          }, dramatic lighting, ${artRatio === "16:9" ? "widescreen" : "2:3 vertical"} key art, high detail, no text, no logos, no watermarks.`);
+          }, dramatic lighting, ${
+            artRatio === "16:9"
+              ? "widescreen"
+              : artRatio === "9:16"
+                ? "9:16 vertical"
+                : "2:3 vertical"
+          } key art, high detail, no text, no logos, no watermarks.`);
     if (!wantsCandidates && prompt.length < 3) {
       setArtError("Movie title ya prompt likho pehle.");
       return;
@@ -281,10 +472,20 @@ export default function AdminPage() {
         }),
       });
       const data = await res.json().catch(() => ({}));
+      const shaper = toShaperBadge(data.shaper);
+      if (shaper) setArtShaper(shaper);
       if (!res.ok) {
-        throw new Error(
-          data.hint ? `${data.error} — ${data.hint}` : data.error || `HTTP ${res.status}`,
-        );
+        let message = data.hint ? `${data.error} — ${data.hint}` : data.error || `HTTP ${res.status}`;
+        // Rate-shaper 429: say when to come back if the server did not already.
+        if (
+          data.busy &&
+          typeof data.retryInSec === "number" &&
+          data.retryInSec > 0 &&
+          !/try again|until/i.test(message)
+        ) {
+          message += ` — ${Math.max(1, Math.ceil(data.retryInSec / 60))} min baad try karo`;
+        }
+        throw new Error(message);
       }
       if (!data.dataUrl) throw new Error("Generator ne koi image nahi di.");
 
@@ -601,6 +802,31 @@ export default function AdminPage() {
                         ? "Generator offline"
                         : "Checking generator…"}
                   </span>
+                  {artShaper && (
+                    <span
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[10px] font-bold ${
+                        artShaper.blocked
+                          ? "border-red-500/40 bg-red-500/10 text-red-400"
+                          : "border-zinc-600 bg-zinc-800 text-zinc-400"
+                      }`}
+                      title="Artwork budget: accepted images per hour and upstream renders per hour"
+                    >
+                      {(artShaper.blocked ?? false)
+                        ? `Paused${
+                            artShaper.blockedUntil
+                              ? ` till ${new Date(artShaper.blockedUntil).toLocaleTimeString([], {
+                                  hour: "2-digit",
+                                  minute: "2-digit",
+                                })}`
+                              : ""
+                          }: ${artShaper.blockReason || "rate control"}`
+                        : `${artShaper.imagesInWindow ?? 0}/${artShaper.imageCap ?? 10} imgs · ${
+                            artShaper.rendersInWindow ?? 0
+                          }/${artShaper.renderCap ?? 20} renders${
+                            artShaper.queued ? ` · ${artShaper.queued} queued` : ""
+                          }`}
+                    </span>
+                  )}
                 </div>
 
                 <p className="mt-1 text-[11px] leading-relaxed text-zinc-500">
@@ -628,7 +854,7 @@ export default function AdminPage() {
                 </p>
 
                 <label className="mt-2 block text-[11px] font-semibold text-zinc-400">
-                  YouTube thumbnail (2:3 outpaint ke liye)
+                  YouTube thumbnail (9:16 / 2:3 outpaint ke liye)
                 </label>
                 <input
                   type="url"
@@ -654,7 +880,7 @@ export default function AdminPage() {
 
                 <div className="mt-2 flex flex-wrap items-center gap-2">
                   <div className="flex rounded-md border border-zinc-700 bg-zinc-800 p-0.5">
-                    {(["2:3", "16:9"] as const).map((ratio) => (
+                    {(["2:3", "9:16", "16:9"] as const).map((ratio) => (
                       <button
                         key={ratio}
                         type="button"
@@ -669,6 +895,16 @@ export default function AdminPage() {
                       </button>
                     ))}
                   </div>
+                  <button
+                    type="button"
+                    onClick={generateArtPrompt}
+                    disabled={artBusy || artPromptAiBusy}
+                    title="AI se film-specific prompt likhwao (title/year/ratio ke hisaab se)"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-zinc-700 px-3 py-1.5 text-xs font-bold text-zinc-300 transition-colors hover:border-[#ff9800] hover:text-[#ff9800] disabled:opacity-50"
+                  >
+                    <Sparkles className="h-3.5 w-3.5" />
+                    {artPromptAiBusy ? "Likha ja raha hai…" : "AI prompt"}
+                  </button>
                   <button
                     type="button"
                     onClick={generatePoster}
@@ -713,8 +949,11 @@ export default function AdminPage() {
                           <span
                             role="img"
                             aria-label={`${candidate.style ?? "poster"} candidate`}
-                            className="block h-56 w-full bg-zinc-900 bg-cover bg-center"
-                            style={{ backgroundImage: `url(${candidate.dataUrl})` }}
+                            className="block w-full bg-zinc-900 bg-cover bg-center"
+                            style={{
+                              aspectRatio: artRatio === "9:16" ? "9 / 16" : "2 / 3",
+                              backgroundImage: `url(${candidate.dataUrl})`,
+                            }}
                           />
                           <span className="block px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-zinc-400">
                             {candidate.style === "preserve" ? "Sab elements" : "Clean"}
@@ -729,8 +968,12 @@ export default function AdminPage() {
                     <div
                       role="img"
                       aria-label="Generated poster preview"
-                      className="mt-2 h-48 w-full rounded-lg border border-zinc-700 bg-zinc-900 bg-cover bg-center"
-                      style={{ backgroundImage: `url(${thumbnailUrl})` }}
+                      className="mt-2 rounded-lg border border-zinc-700 bg-zinc-900 bg-cover bg-center"
+                      style={{
+                        backgroundImage: `url(${thumbnailUrl})`,
+                        width: artRatio === "9:16" ? "10.5rem" : "100%",
+                        height: artRatio === "9:16" ? "18.667rem" : "12rem",
+                      }}
                     />
                   )
                 )}
@@ -910,6 +1153,100 @@ export default function AdminPage() {
               }`}
             >
               {orderMessage}
+            </p>
+          )}
+        </div>
+
+        {/* System Prompt: the exact outpaint rulebook the image model receives */}
+        <div className="mt-12 bg-zinc-900 p-6 rounded-xl border border-zinc-800">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-1">
+            <h2 className="text-xl font-bold">System Prompt</h2>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={generatePromptTemplate}
+                disabled={promptAiBusy || promptSaving}
+                title="AI se naya rulebook likhwao (phir check karke Save karo)"
+                className="inline-flex items-center gap-1.5 rounded-md border border-zinc-700 px-3 py-1.5 text-xs font-bold text-zinc-300 transition-colors hover:border-[#ff9800] hover:text-[#ff9800] disabled:opacity-50"
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                {promptAiBusy ? "Likha ja raha hai…" : "AI se likhao"}
+              </button>
+              <button
+                type="button"
+                onClick={resetPromptTemplate}
+                disabled={promptSaving || promptAiBusy}
+                className="rounded-md border border-zinc-700 px-3 py-1.5 text-xs font-bold text-zinc-300 transition-colors hover:border-red-500 hover:text-red-400 disabled:opacity-50"
+              >
+                Reset
+              </button>
+              <button
+                type="button"
+                onClick={savePromptTemplates}
+                disabled={!promptDirty || promptSaving || promptAiBusy}
+                className={`rounded-md px-4 py-1.5 text-xs font-bold transition-all ${
+                  !promptDirty || promptSaving || promptAiBusy
+                    ? "bg-zinc-800 text-zinc-500 cursor-not-allowed"
+                    : "bg-[#ff9800] text-black hover:scale-105"
+                }`}
+              >
+                {promptSaving ? "Saving..." : promptDirty ? "Save Prompt" : "Saved ✓"}
+              </button>
+            </div>
+          </div>
+          <p className="text-zinc-400 text-sm mb-4">
+            Yahi text image model ko jaata hai — har 2:3 aur 9:16 poster isi rulebook se banta hai.
+            Placeholders <code className="text-zinc-300">{"{title}"}</code>,{" "}
+            <code className="text-zinc-300">{"{year}"}</code> aur{" "}
+            <code className="text-zinc-300">{"{shape}"}</code> render time par replace hote hain.
+            Edit karke Save dabao, ya Reset se built-in wapas le aao.
+          </p>
+          <div className="mb-3 flex gap-2">
+            {PROMPT_STYLES.map((style) => (
+              <button
+                key={style}
+                type="button"
+                onClick={() => setPromptStyle(style)}
+                className={`rounded-md px-3 py-1.5 text-xs font-bold transition-colors ${
+                  promptStyle === style
+                    ? "bg-[#ff9800] text-black"
+                    : "border border-zinc-700 text-zinc-400 hover:text-white"
+                }`}
+              >
+                {style}
+                {promptOverrides.includes(style) && (
+                  <span
+                    className={`ml-1.5 inline-block h-1.5 w-1.5 rounded-full ${
+                      promptStyle === style ? "bg-black" : "bg-emerald-400"
+                    }`}
+                    title="Modified (saved override)"
+                  />
+                )}
+              </button>
+            ))}
+          </div>
+          <textarea
+            rows={8}
+            value={promptTemplates[promptStyle]}
+            onChange={(e) => {
+              const next: Record<PromptStyle, string> = { ...promptTemplates };
+              next[promptStyle] = e.target.value;
+              setPromptTemplates(next);
+              setPromptDirty(true);
+              setPromptMessage("");
+            }}
+            spellCheck={false}
+            className="w-full resize-y rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 font-mono text-xs leading-relaxed text-zinc-200 focus:outline-none focus:border-[#ff9800]"
+          />
+          {promptMessage && (
+            <p
+              className={`mt-3 text-sm ${
+                /failed|nahi|unavailable|khali/i.test(promptMessage)
+                  ? "text-amber-400"
+                  : "text-emerald-400"
+              }`}
+            >
+              {promptMessage}
             </p>
           )}
         </div>

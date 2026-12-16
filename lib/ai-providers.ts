@@ -480,6 +480,20 @@ async function proposeWithGroq(
   return { text: attempt.text, model };
 }
 
+/**
+ * One-shot text completion on the resolved provider (gemini/grok/groq), with
+ * each provider's model-retirement fallback intact. The propose* wrappers
+ * build JSON on top of this; the admin prompt builder uses it directly.
+ */
+export async function generateText(
+  resolved: ResolvedProvider,
+  prompt: string,
+): Promise<{ text: string; model: string }> {
+  if (resolved.provider === "gemini") return proposeWithGemini(resolved, prompt);
+  if (resolved.provider === "grok") return proposeWithGrok(resolved, prompt);
+  return proposeWithGroq(resolved, prompt);
+}
+
 export async function proposeTrailers(
   resolved: ResolvedProvider,
   items: HeroItem[],

@@ -10,6 +10,13 @@ import {
   maskSecret,
   type EncryptedSecret,
 } from "./secret-crypto";
+import {
+  DEFAULT_PROMPT_TEMPLATES,
+  overriddenStyles,
+  resolvePromptTemplates,
+  type PosterStyle,
+  type PromptTemplates,
+} from "./image-gen";
 
 export type ProviderId = "gemini" | "grok" | "groq";
 export type ActiveProvider = "auto" | ProviderId;
@@ -31,6 +38,8 @@ export type StoredSettings = {
   groq: StoredProvider;
   /** Homepage section ids in display order (see lib/home-sections.ts). */
   sectionOrder?: string[];
+  /** Per-style outpaint prompt overrides ({title}/{year}/{shape} placeholders). */
+  promptTemplates?: PromptTemplates;
   updatedAt?: string;
 };
 
@@ -50,6 +59,10 @@ export type SettingsView = {
   autoRefresh: boolean;
   /** Resolved homepage order: saved positions plus any newer sections. */
   sectionOrder: string[];
+  /** Effective outpaint prompt templates: admin override, else built-in. */
+  promptTemplates: Record<PosterStyle, string>;
+  /** Styles with a saved override (the UI marks these as "modified"). */
+  promptOverrides: PosterStyle[];
   providers: Record<ProviderId, ProviderView>;
   env: Record<ProviderId, boolean>;
   updatedAt?: string;
@@ -110,6 +123,17 @@ function normalizeProvider(value: unknown): StoredProvider {
   };
 }
 
+function normalizePromptTemplates(value: unknown): PromptTemplates | undefined {
+  if (!value || typeof value !== "object") return undefined;
+  const raw = value as Record<string, unknown>;
+  const out: PromptTemplates = {};
+  for (const style of ["clean", "preserve", "standard"] as PosterStyle[]) {
+    const entry = raw[style];
+    if (typeof entry === "string" && entry.trim()) out[style] = entry.trim();
+  }
+  return Object.keys(out).length ? out : undefined;
+}
+
 function normalizeStored(value: unknown): StoredSettings {
   if (!value || typeof value !== "object") return defaultStoredSettings();
   const raw = value as Record<string, unknown>;
@@ -119,6 +143,7 @@ function normalizeStored(value: unknown): StoredSettings {
     raw.activeProvider === "groq"
       ? raw.activeProvider
       : "auto";
+  const promptTemplates = normalizePromptTemplates(raw.promptTemplates);
   return {
     _id: "global",
     activeProvider: active,
@@ -129,6 +154,7 @@ function normalizeStored(value: unknown): StoredSettings {
     sectionOrder: Array.isArray(raw.sectionOrder)
       ? raw.sectionOrder.filter((entry): entry is string => typeof entry === "string")
       : undefined,
+    ...(promptTemplates ? { promptTemplates } : {}),
     updatedAt: typeof raw.updatedAt === "string" ? raw.updatedAt : undefined,
   };
 }
@@ -274,6 +300,8 @@ export async function getSettingsView(): Promise<SettingsView> {
     activeProvider: settings.activeProvider,
     autoRefresh: settings.autoRefresh,
     sectionOrder: resolveSectionOrder(settings.sectionOrder),
+    promptTemplates: resolvePromptTemplates(settings.promptTemplates),
+    promptOverrides: overriddenStyles(settings.promptTemplates),
     providers,
     env: {
       gemini: Boolean(envKey("gemini")),
@@ -293,6 +321,11 @@ export type SaveSettingsInput = {
   model?: string;
   /** Full or partial homepage section order; missing ids are appended. */
   sectionOrder?: string[];
+  /**
+   * Partial prompt-template overrides. An empty string (or text identical to
+   * the built-in default) drops that style's override back to the default.
+   */
+  promptTemplates?: Partial<Record<PosterStyle, string>>;
 };
 
 export async function saveSettings(input: SaveSettingsInput): Promise<SettingsView> {
@@ -331,6 +364,20 @@ export async function saveSettings(input: SaveSettingsInput): Promise<SettingsVi
   if (typeof input.autoRefresh === "boolean") next.autoRefresh = input.autoRefresh;
   if (input.sectionOrder !== undefined) {
     next.sectionOrder = resolveSectionOrder(input.sectionOrder);
+  }
+  if (input.promptTemplates !== undefined) {
+    const merged: PromptTemplates = { ...settings.promptTemplates };
+    for (const style of ["clean", "preserve", "standard"] as PosterStyle[]) {
+      if (!(style in input.promptTemplates)) continue;
+      const raw = input.promptTemplates[style];
+      const trimmed = typeof raw === "string" ? raw.trim() : "";
+      // Empty text, or text back at the built-in wording, removes the override
+      // so the store never carries a copy of the default.
+      if (!trimmed || trimmed === DEFAULT_PROMPT_TEMPLATES[style]) delete merged[style];
+      else merged[style] = trimmed;
+    }
+    if (Object.keys(merged).length) next.promptTemplates = merged;
+    else delete next.promptTemplates;
   }
 
   if (input.provider === "gemini" || input.provider === "grok" || input.provider === "groq") {

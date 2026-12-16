@@ -77,6 +77,27 @@ export async function POST(request: Request) {
     if (body.sectionOrder !== undefined && !Array.isArray(body.sectionOrder)) {
       return NextResponse.json({ error: "sectionOrder must be an array" }, { status: 400, headers: NO_STORE });
     }
+    if (body.promptTemplates !== undefined) {
+      const value = body.promptTemplates;
+      const valid =
+        value !== null &&
+        typeof value === "object" &&
+        !Array.isArray(value) &&
+        Object.entries(value as Record<string, unknown>).every(
+          ([style, text]) =>
+            (style === "clean" || style === "preserve" || style === "standard") &&
+            (typeof text === "string" || text === null),
+        ) &&
+        Object.values(value as Record<string, unknown>).every(
+          (text) => text === null || (typeof text === "string" && text.length <= 4000),
+        );
+      if (!valid) {
+        return NextResponse.json(
+          { error: "promptTemplates must map clean/preserve/standard to text (max 4000 chars)" },
+          { status: 400, headers: NO_STORE },
+        );
+      }
+    }
 
     const view = await saveSettings({
       activeProvider: isActive(body.activeProvider) ? body.activeProvider : undefined,
@@ -87,6 +108,10 @@ export async function POST(request: Request) {
       sectionOrder: Array.isArray(body.sectionOrder)
         ? body.sectionOrder.filter((entry): entry is string => typeof entry === "string")
         : undefined,
+      promptTemplates:
+        body.promptTemplates && typeof body.promptTemplates === "object"
+          ? (body.promptTemplates as Record<string, unknown>) as Partial<Record<"clean" | "preserve" | "standard", string>>
+          : undefined,
     });
     return NextResponse.json(view, { headers: NO_STORE });
   } catch (error) {

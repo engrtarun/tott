@@ -4,10 +4,15 @@ import {
   bridgeHealth,
   generateImage,
   generatePoster,
+  generateVerticalPoster,
   imageBridgeUrl,
   workersAiModel,
   type ImageAspectRatio,
+  type PromptTemplates,
+  type RenderGate,
 } from "@/lib/image-gen";
+import { readStoredSettings } from "@/lib/settings-store";
+import { artworkShaper, ShaperBusyError } from "@/lib/rate-shaper";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -15,8 +20,41 @@ export const revalidate = 0;
 
 const NO_STORE = { "Cache-Control": "no-store" };
 
+/**
+ * The 10 images/hour + single-flight + ~90s gap budget. Every render in this
+ * route goes through it, so a burst of admin clicks drains as a queue instead
+ * of a burst — and a full budget answers 429 with a retry time rather than
+ * hanging the button.
+ */
+function shaperBusyResponse(error: ShaperBusyError) {
+  return NextResponse.json(
+    {
+      error: error.message,
+      busy: true,
+      retryAt: error.retryAt,
+      retryInSec: Math.max(0, Math.ceil((error.retryAt - Date.now()) / 1000)),
+      shaper: artworkShaper.status(),
+    },
+    { status: 429, headers: NO_STORE },
+  );
+}
+
+/**
+ * Admin-edited outpaint templates, best effort: a settings-store outage must
+ * not take the generator down, so the built-in prompts are the fallback.
+ */
+async function loadPromptTemplates(): Promise<PromptTemplates | undefined> {
+  try {
+    return (await readStoredSettings()).settings.promptTemplates;
+  } catch {
+    return undefined;
+  }
+}
+
 function isRatio(value: unknown): value is ImageAspectRatio {
-  return value === "2:3" || value === "16:9" || value === "1:1";
+  // 3:4 is internal (the 9:16 intermediate); the public surface only accepts
+  // frames an admin can actually pick.
+  return value === "2:3" || value === "16:9" || value === "1:1" || value === "9:16";
 }
 
 /** Generator status for the admin panel badge. */
@@ -25,7 +63,11 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401, headers: NO_STORE });
   }
   const health = await bridgeHealth();
-  return NextResponse.json(health, { headers: NO_STORE });
+  // Budget state for the admin badge: used/queued/blocked + last failure.
+  return NextResponse.json(
+    { ...health, shaper: artworkShaper.status() },
+    { headers: NO_STORE },
+  );
 }
 
 /** Generate one image (or a candidate pair) and hand the admin panel data URLs. */
@@ -99,23 +141,52 @@ export async function POST(request: Request) {
     );
   }
 
+  // One image slot per job: the admin picks one of the candidates, so a
+  // candidate pair still costs one accepted image. The slot is held while the
+  // job runs and given back on failure, so a failed run burns no budget.
+  let release: (keep: boolean) => void = () => {};
   try {
-    if (wantsCandidates && image && aspectRatio === "2:3") {
-      const candidates = await generatePoster({
-        item: { title: title || "this film", year },
-        image,
-      });
-      const first = candidates[0];
-      if (!first) throw new Error("No candidate was generated");
-      return NextResponse.json(
-        { ok: true, ...first, candidates },
-        { headers: NO_STORE },
-      );
-    }
+    release = await artworkShaper.reserveImages(1);
 
-    const result = await generateImage({ prompt, aspectRatio, image });
-    return NextResponse.json({ ok: true, ...result }, { headers: NO_STORE });
+    const templates = await loadPromptTemplates();
+    // Every upstream render passes the shaper: single flight, ~90s + jitter
+    // gap, hourly render budget, quarantine on a risk-control challenge.
+    const gate: RenderGate = (fn) => artworkShaper.runRender(fn);
+    const item = { title: title || "this film", year };
+
+    let delivered = false;
+    try {
+      let payload: Record<string, unknown>;
+      // Vertical artwork goes through two passes (16:9 -> 3:4 -> 9:16), so the
+      // server owns the prompt: a caller cannot describe the intermediate frame.
+      if (wantsCandidates && image && aspectRatio === "9:16") {
+        const candidates = await generateVerticalPoster({
+          item,
+          image,
+          templates,
+          render: gate,
+        });
+        const first = candidates[0];
+        if (!first) throw new Error("No vertical candidate was generated");
+        payload = { ok: true, ...first, candidates, stages: 2 };
+      } else if (wantsCandidates && image && aspectRatio === "2:3") {
+        const candidates = await generatePoster({ item, image, templates, render: gate });
+        const first = candidates[0];
+        if (!first) throw new Error("No candidate was generated");
+        payload = { ok: true, ...first, candidates };
+      } else {
+        const result = await gate(() => generateImage({ prompt, aspectRatio, image }));
+        payload = { ok: true, ...result };
+      }
+      // Budget state rides along so the admin badge stays current.
+      payload.shaper = artworkShaper.status();
+      delivered = true;
+      return NextResponse.json(payload, { headers: NO_STORE });
+    } finally {
+      release(delivered);
+    }
   } catch (error) {
+    if (error instanceof ShaperBusyError) return shaperBusyResponse(error);
     const message = (error as Error).message;
     const offline = /ECONNREFUSED|fetch failed|connect|timed out|timeout|network/i.test(message);
     // Workers AI answers 4006 once the daily free neurons are gone. That is a

@@ -25,7 +25,12 @@ const GENERATE_TIMEOUT_MS = 420_000;
 const DOWNLOAD_TIMEOUT_MS = 60_000;
 const WORKERS_AI_DEFAULT_MODEL = "@cf/black-forest-labs/flux-2-klein-9b";
 
-export type ImageAspectRatio = "2:3" | "16:9" | "1:1";
+/**
+ * `3:4` is not a poster format — it is the intermediate the 16:9 -> 9:16 flow
+ * outgrows into. Keeping it in the union lets that flow reuse every provider
+ * helper instead of carrying a parallel set of sizes.
+ */
+export type ImageAspectRatio = "2:3" | "3:4" | "16:9" | "1:1" | "9:16";
 
 export type GeneratedImage = {
   /** CDN URL returned by the provider; empty when the answer was base64. */
@@ -117,6 +122,8 @@ export function aspectSize(ratio: ImageAspectRatio): string {
   // providers that only read `size`.
   if (ratio === "16:9") return "1792x1024";
   if (ratio === "1:1") return "1024x1024";
+  if (ratio === "9:16") return "864x1536";
+  if (ratio === "3:4") return "1152x1536";
   return "1024x1536";
 }
 
@@ -124,6 +131,8 @@ export function aspectSize(ratio: ImageAspectRatio): string {
 export function workersAiSize(ratio: ImageAspectRatio): [number, number] {
   if (ratio === "16:9") return [1536, 864];
   if (ratio === "1:1") return [1024, 1024];
+  if (ratio === "9:16") return [864, 1536];
+  if (ratio === "3:4") return [1152, 1536];
   return [1024, 1536];
 }
 
@@ -338,12 +347,17 @@ async function bridgeGenerate(options: {
     throw new Error(`Qwen bridge ${response.status}: ${raw.slice(0, 300)}`);
   }
 
-  let body: { data?: Array<{ url?: string; b64_json?: string }> };
+  let body: { data?: Array<{ url?: string; b64_json?: string }>; provider?: string };
   try {
     body = JSON.parse(raw) as typeof body;
   } catch {
     throw new Error("Qwen bridge returned invalid JSON");
   }
+
+  // The bridge reports which generator actually answered, so a fallback shows
+  // up in the admin badge instead of masquerading as Qwen.
+  const provider =
+    typeof body.provider === "string" && body.provider ? body.provider : "qwen-bridge";
 
   const first = body.data?.[0];
   if (!first) throw new Error("Qwen bridge returned no image");
@@ -358,7 +372,7 @@ async function bridgeGenerate(options: {
       dataUrl: `data:${contentType};base64,${bytes.toString("base64")}`,
       contentType,
       bytes: bytes.length,
-      provider: "qwen-bridge",
+      provider,
     };
   }
 
@@ -382,7 +396,7 @@ async function bridgeGenerate(options: {
     dataUrl: `data:${contentType};base64,${buffer.toString("base64")}`,
     contentType,
     bytes: buffer.length,
-    provider: "qwen-bridge",
+    provider,
   };
 }
 
@@ -392,7 +406,8 @@ export async function generateImage(options: {
   /**
    * Reference image (https URL or data URL). When set, the generator extends
    * this exact frame instead of inventing a new one — that is what keeps the
-   * actors, costumes and title art intact while the canvas grows to 2:3.
+   * actors, costumes and title art intact while the canvas grows towards the
+   * requested ratio.
    */
   image?: string;
 }): Promise<GeneratedImage> {
@@ -449,10 +464,16 @@ export function artworkPrompt(item: {
 export type PosterStyle = "clean" | "preserve" | "standard";
 
 /**
- * Outpaint prompt for the 2:3 card poster.
+ * Outpaint prompt for one vertical stage.
  *
- * The reference is the official 16:9 YouTube thumbnail. Two variants exist
- * because the model cannot be trusted with every element at once:
+ * `ratio` is the target of *this* pass, not necessarily the final poster: the
+ * 9:16 flow runs 16:9 -> 3:4 -> 9:16 so each pass invents less frame. The
+ * wording has to follow, otherwise the model draws a 2:3 poster and the resize
+ * stretches exactly the lettering this prompt is trying to protect.
+ *
+ * The reference is the official 16:9 YouTube thumbnail (or the previous stage).
+ * Two style variants exist because the model cannot be trusted with every
+ * element at once:
  *
  *  - "clean" keeps the big title and the logo, and deliberately drops the
  *    small presenter strip / view counter. Asking for those too is what makes
@@ -460,56 +481,104 @@ export type PosterStyle = "clean" | "preserve" | "standard";
  *  - "preserve" asks for every original element to survive; it is the better
  *    pick when the thumbnail has a tagline or a "PART-1" lockup worth keeping.
  */
+/**
+ * Built-in outpaint prompt templates, one per style.
+ *
+ * These are the *system prompts*: the admin panel shows them verbatim and an
+ * admin edit (settings `promptTemplates`) overrides them per style. Three
+ * placeholders are substituted at render time:
+ *
+ *  - `{title}`  → the film title
+ *  - `{year}`   → ` (2016)` including the parentheses, or empty when unknown
+ *  - `{shape}`  → `2:3 vertical` | `3:4 vertical` | `9:16 vertical`
+ *
+ * The strings below must render byte-identically to the previous inline
+ * construction — they are the prompts that produced the verified posters.
+ */
+export const DEFAULT_PROMPT_TEMPLATES: Record<PosterStyle, string> = {
+  clean:
+    'Extend this exact thumbnail of "{title}"{year} into a {shape} poster by outpainting only the top and bottom background. ' +
+    "Keep the movie title lettering and the studio logo exactly as they are, in the same place, with the same spelling. " +
+    "Keep the cast, faces, poses and clothes unchanged. " +
+    "Continue the scene naturally with matching sky, trees, ground or set so the poster is full-bleed. " +
+    "Do not reproduce small presenter name strips, view counters or badges; leave that space as clean background. " +
+    "No crop, no letterbox, no blurred bars, no black bars, no border, no watermark, no new text, no numbers, no extra people or limbs.",
+  preserve:
+    'Extend this exact thumbnail of "{title}"{year} into a {shape} poster by outpainting only the top and bottom background. ' +
+    "Keep every original element exactly as it is: studio logo, presenter line, title lettering, badges, cast, faces, poses and clothes, with the same spelling and position. " +
+    "Continue the scene naturally with matching sky, trees, ground or set so the poster is full-bleed and seamless. " +
+    "No crop, no letterbox, no blurred bars, no black bars, no border, no watermark, no new text, no numbers, no extra people or limbs.",
+  standard:
+    'Extend this exact thumbnail of "{title}"{year} into a {shape} movie poster. ' +
+    "Outpaint only the top and bottom background naturally — sky, ground, bokeh or cinematic set — so the frame is full-bleed. " +
+    "Keep the original actors, faces, poses, clothes, title lettering, studio logo and every text element exactly as they are, in the same position. " +
+    "Seamless continuation, matching grain and lighting, no visible seam. " +
+    "No crop, no letterbox, no blurred bars, no black bars, no border, no watermark, no extra text, no spelling changes.",
+};
+
+/** Per-style prompt template overrides saved by the admin (empty = default). */
+export type PromptTemplates = Partial<Record<PosterStyle, string>>;
+
+function shapeFor(ratio: ImageAspectRatio): string {
+  if (ratio === "9:16") return "9:16 vertical";
+  if (ratio === "3:4") return "3:4 vertical";
+  if (ratio === "16:9") return "16:9 widescreen";
+  return "2:3 vertical";
+}
+
+/** Substitutes `{title}`/`{year}`/`{shape}` and normalises whitespace. */
+export function fillPromptTemplate(
+  template: string,
+  item: { title: string; year?: string | number },
+  ratio: ImageAspectRatio = "2:3",
+): string {
+  const year = item.year ? ` (${item.year})` : "";
+  return template
+    .replaceAll("{shape}", shapeFor(ratio))
+    .replaceAll("{year}", year)
+    .replaceAll("{title}", item.title)
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 export function posterPrompt(
   item: { title: string; year?: string | number },
   style: PosterStyle = "standard",
+  ratio: ImageAspectRatio = "2:3",
+  templates?: PromptTemplates,
 ): string {
-  const year = item.year ? ` (${item.year})` : "";
-  const shared =
-    "No crop, no letterbox, no blurred bars, no black bars, no border, no watermark, no new text, no numbers, no extra people or limbs.";
+  const template = templates?.[style]?.trim() || DEFAULT_PROMPT_TEMPLATES[style];
+  return fillPromptTemplate(template, item, ratio);
+}
 
-  if (style === "clean") {
-    return [
-      `Extend this exact thumbnail of "${item.title}"${year} into a vertical 2:3 poster by outpainting only the top and bottom background.`,
-      `Keep the movie title lettering and the studio logo exactly as they are, in the same place, with the same spelling.`,
-      "Keep the cast, faces, poses and clothes unchanged.",
-      "Continue the scene naturally with matching sky, trees, ground or set so the poster is full-bleed.",
-      "Do not reproduce small presenter name strips, view counters or badges; leave that space as clean background.",
-      shared,
-    ]
-      .join(" ")
-      .replace(/\s+/g, " ")
-      .trim();
-  }
+/** Effective templates per style: the admin override, else the built-in text. */
+export function resolvePromptTemplates(overrides?: PromptTemplates): Record<PosterStyle, string> {
+  return {
+    clean: overrides?.clean?.trim() || DEFAULT_PROMPT_TEMPLATES.clean,
+    preserve: overrides?.preserve?.trim() || DEFAULT_PROMPT_TEMPLATES.preserve,
+    standard: overrides?.standard?.trim() || DEFAULT_PROMPT_TEMPLATES.standard,
+  };
+}
 
-  if (style === "preserve") {
-    return [
-      `Extend this exact thumbnail of "${item.title}"${year} into a vertical 2:3 poster by outpainting only the top and bottom background.`,
-      "Keep every original element exactly as it is: studio logo, presenter line, title lettering, badges, cast, faces, poses and clothes, with the same spelling and position.",
-      "Continue the scene naturally with matching sky, trees, ground or set so the poster is full-bleed and seamless.",
-      shared,
-    ]
-      .join(" ")
-      .replace(/\s+/g, " ")
-      .trim();
-  }
-
-  return [
-    `Extend this exact thumbnail of "${item.title}"${year} into a vertical 2:3 movie poster.`,
-    "Outpaint only the top and bottom background naturally — sky, ground, bokeh or cinematic set — so the frame is full-bleed.",
-    "Keep the original actors, faces, poses, clothes, title lettering, studio logo and every text element exactly as they are, in the same position.",
-    "Seamless continuation, matching grain and lighting, no visible seam.",
-    "No crop, no letterbox, no blurred bars, no black bars, no border, no watermark, no extra text, no spelling changes.",
-  ]
-    .join(" ")
-    .replace(/\s+/g, " ")
-    .trim();
+/** Styles whose stored text differs from the built-in default. */
+export function overriddenStyles(overrides?: PromptTemplates): PosterStyle[] {
+  return (["clean", "preserve", "standard"] as PosterStyle[]).filter(
+    (style) => Boolean(overrides?.[style]?.trim()),
+  );
 }
 
 export type PosterCandidate = GeneratedImage & {
   style: PosterStyle;
   prompt: string;
 };
+
+/**
+ * Wraps one upstream render so the caller can shape it (rate limit, queue).
+ * Default is a pass-through: nothing is gated unless the route asks for it.
+ */
+export type RenderGate = <T>(fn: () => Promise<T>) => Promise<T>;
+
+const passThroughRender: RenderGate = (fn) => fn();
 
 /**
  * Generates the candidate set the admin panel shows side by side.
@@ -523,15 +592,25 @@ export async function generatePoster(options: {
   item: { title: string; year?: string | number };
   image: string;
   styles?: PosterStyle[];
+  /** Target frame; 2:3 for card posters, 9:16 for vertical artwork. */
+  ratio?: ImageAspectRatio;
+  /** Admin-edited prompt templates; falls back to the built-in text. */
+  templates?: PromptTemplates;
+  /** Rate-shaping wrapper applied around each upstream render. */
+  render?: RenderGate;
 }): Promise<PosterCandidate[]> {
+  const ratio = options.ratio ?? "2:3";
+  const gate = options.render ?? passThroughRender;
   const styles = options.styles?.length ? options.styles : (["clean", "preserve"] as PosterStyle[]);
   const candidates: PosterCandidate[] = [];
   const failures: Error[] = [];
 
   for (const style of styles) {
-    const prompt = posterPrompt(options.item, style);
+    const prompt = posterPrompt(options.item, style, ratio, options.templates);
     try {
-      const image = await generateImage({ prompt, aspectRatio: "2:3", image: options.image });
+      const image = await gate(() =>
+        generateImage({ prompt, aspectRatio: ratio, image: options.image }),
+      );
       candidates.push({ ...image, style, prompt });
     } catch (error) {
       // One style failing (safety filter, quota hiccup) must not throw away the
@@ -544,4 +623,52 @@ export async function generatePoster(options: {
     throw failures[0] ?? new Error("No poster candidate was generated");
   }
   return candidates;
+}
+
+/**
+ * 16:9 thumbnail -> 9:16 artwork in two outpaint passes.
+ *
+ * A single 16:9 -> 9:16 jump asks the model to invent 68% of the frame at once
+ * (a 1280px-wide thumbnail covers only 316px of an 864x1536 canvas). Splitting
+ * it into 16:9 -> 3:4 -> 9:16 keeps each pass to a smaller extension, and the
+ * second pass starts from artwork the model has already drawn, so title
+ * lettering is carried forward instead of being re-typed from a description.
+ *
+ * The 3:4 intermediate deliberately never touches disk or git: it lives in
+ * this function's memory as a data URL and is handed straight to pass two.
+ * Storage only ever sees the final 9:16 frame.
+ *
+ * One style, not two: every extra style doubles the upstream renders, and the
+ * 10/hour cap budgets two renders per accepted image.
+ */
+export async function generateVerticalPoster(options: {
+  item: { title: string; year?: string | number };
+  image: string;
+  style?: PosterStyle;
+  /** Admin-edited prompt templates; falls back to the built-in text. */
+  templates?: PromptTemplates;
+  /** Rate-shaping wrapper applied around each of the two renders. */
+  render?: RenderGate;
+}): Promise<PosterCandidate[]> {
+  const style = options.style ?? "clean";
+  const gate = options.render ?? passThroughRender;
+
+  const middle = await gate(() =>
+    generateImage({
+      prompt: posterPrompt(options.item, style, "3:4", options.templates),
+      aspectRatio: "3:4",
+      image: options.image,
+    }),
+  );
+
+  const prompt = posterPrompt(options.item, style, "9:16", options.templates);
+  const final = await gate(() =>
+    generateImage({
+      prompt,
+      aspectRatio: "9:16",
+      image: middle.dataUrl,
+    }),
+  );
+
+  return [{ ...final, style, prompt }];
 }
