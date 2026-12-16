@@ -535,15 +535,30 @@ export async function runMovieHealthCheck(
 
   const checkedAt = new Date().toISOString();
   const nextMovies: Record<string, MovieHealthEntry> = {};
-  for (const movie of moviesToCheck) {
-    const previousEntry = previous.movies[movie.id];
-    const result = results.get(movie.id);
-    if (!result) continue;
-    const replacement =
-      result.status === "ok"
-        ? previousEntry?.replacement
-        : replacements.get(movie.id);
-    nextMovies[movie.id] = buildEntry(movie, result, replacement, previousEntry, checkedAt);
+  if (results.size === 0) {
+    // The whole check failed (no API key and oEmbed errors): never wipe the
+    // stored decisions — keep the last known state untouched.
+    Object.assign(nextMovies, previous.movies);
+  } else {
+    for (const movie of moviesToCheck) {
+      const previousEntry = previous.movies[movie.id];
+      const result = results.get(movie.id);
+      if (!result) {
+        // Rotating no-API-key window: this title was not checked this round.
+        // Carry the previous entry forward so decisions survive every run.
+        if (previousEntry) nextMovies[movie.id] = previousEntry;
+        continue;
+      }
+      const replacement =
+        result.status === "ok"
+          ? previousEntry?.replacement
+          : replacements.get(movie.id);
+      nextMovies[movie.id] = buildEntry(movie, result, replacement, previousEntry, checkedAt);
+    }
+    // Keep records for catalog titles that disappeared since the last run.
+    for (const [id, previousEntry] of Object.entries(previous.movies)) {
+      if (!nextMovies[id]) nextMovies[id] = previousEntry;
+    }
   }
 
   let okCount = 0;
@@ -584,6 +599,7 @@ export async function runMovieHealthCheck(
   if (!dryRun) await saveHealthState(nextState);
 
   // Feed the admin activity log with the same 5W1H history as hero runs.
+  const checkFailed = results.size === 0;
   const runItems: HeroRunItem[] = [];
   for (const movie of moviesToCheck) {
     const entry = nextMovies[movie.id];
@@ -595,7 +611,9 @@ export async function runMovieHealthCheck(
         title: movie.title,
         action: "skipped",
         from: originalId,
-        reason: "Could not check this run (YouTube unavailable); previous status kept",
+        reason: checkFailed
+          ? `Could not check this run (${providerError ?? "YouTube unavailable"}); previous status kept`
+          : "Not in this run's check window (no YouTube API key) — previous status kept",
         rejected: [],
       });
       continue;
