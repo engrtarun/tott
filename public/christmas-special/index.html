@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Special — 25 Movies | TOTT</title>
+<meta name="description" content="Ho Ho Ho! 25 Christmas movies — Hindi originals and Hindi-dubbed picks from Bollywood, Hollywood and beyond. Verified status shown honestly.">
+<link rel="icon" href="/icons/icon-192.png">
+<style>
+  :root{--bg:#080b12;--card:#121724;--card2:#171d2e;--line:#242c40;--txt:#e9edf6;--muted:#95a0b8;--gold:#f5c451;--red:#ff5d5d;--green:#4ade80;--amber:#fbbf24;}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#18213a 0%,var(--bg) 60%);color:var(--txt);font-family:Inter,ui-sans-serif,system-ui,"Segoe UI",sans-serif;min-height:100vh}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:32px 20px 80px}
+  header{text-align:center;padding:26px 0 8px}
+  .kicker{color:var(--gold);letter-spacing:.22em;text-transform:uppercase;font-size:12px;font-weight:700}
+  h1{font-size:clamp(30px,6vw,58px);margin:10px 0 6px;line-height:1.05;background:linear-gradient(90deg,#fff,#f5c451 55%,#ff8a8a);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);max-width:720px;margin:0 auto;font-size:15px;line-height:1.6}
+  .snow{font-size:26px;letter-spacing:6px;margin:14px 0 4px}
+  .note{background:#141b2b;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;padding:14px 18px;margin:26px 0 20px;color:#c9d2e6;font-size:14px;line-height:1.65}
+  .note b{color:#fff}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:0 0 22px;font-size:13px;color:var(--muted)}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+  .ok{background:var(--green)}.warn{background:var(--amber)}.bad{background:var(--red)}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:24px}
+  .filters button{background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13px;cursor:pointer;transition:.2s}
+  .filters button:hover,.filters button.active{background:var(--gold);color:#1a1206;border-color:var(--gold);font-weight:700}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:14px}
+  .card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;min-height:196px;transition:transform .18s,border-color .18s}
+  .card:hover{transform:translateY(-3px);border-color:#3a4666}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .num{font-size:12px;color:var(--gold);font-weight:800;background:#2a2415;border-radius:6px;padding:3px 7px}
+  .badge{font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:4px 8px;border-radius:999px;white-space:nowrap}
+  .b-ok{background:rgba(74,222,128,.14);color:var(--green);border:1px solid rgba(74,222,128,.35)}
+  .b-warn{background:rgba(251,191,36,.12);color:var(--amber);border:1px solid rgba(251,191,36,.3)}
+  .b-bad{background:rgba(255,93,93,.12);color:var(--red);border:1px solid rgba(255,93,93,.3)}
+  .title{font-size:17px;font-weight:800;line-height:1.25;margin:0}
+  .meta{color:var(--muted);font-size:12px}
+  .desc{color:#aeb8cf;font-size:12.5px;line-height:1.5;flex:1}
+  .yt{display:inline-flex;align-items:center;gap:7px;background:#ff3b30;color:#fff;text-decoration:none;font-size:12px;font-weight:700;padding:8px 12px;border-radius:8px;justify-self:start;margin-top:4px}
+  .yt:hover{background:#e02e25}
+  .flag{font-size:11px;color:var(--muted)}
+  h2{font-size:26px;margin:54px 0 6px}
+  .recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+  .rec{background:linear-gradient(140deg,#241c10,#121724);border:1px solid #4a3a1c;border-radius:14px;padding:16px;color:var(--txt);text-decoration:none}
+  .rec:hover{border-color:var(--gold)}
+  .rec b{display:block;font-size:15px;margin-bottom:6px}
+  .rec span{font-size:12px;color:var(--muted)}
+  footer{text-align:center;color:#69748d;font-size:12px;margin-top:60px;border-top:1px solid var(--line);padding-top:22px}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">TOTT · Christmas Special</div>
+  <div class="snow">🎄 🎅 ❄️ 🍿</div>
+  <h1>Ho Ho Ho! 25 Christmas Movies</h1>
+  <p class="sub">Hindi originals aur Hindi-dubbed picks — Bollywood, Hollywood, Korean aur animated. Popcorn ready? Har entry ke saath uska <b>sachcha verification status</b> diya hai, taaki aapko pata ho kya free hai aur kya nahi.</p>
+</header>
+
+<div class="note">
+  <b>Important — honest note:</b> Film ki pehchaan (title / year / Christmas theme) Wikipedia ke "List of Christmas films" se verify ki gayi. Lekin <b>"Hindi + free on YouTube"</b> har film ke liye guarantee nahi hai. YouTube par bahut saare "Hindi dubbed full movie" results <b>knock-offs, recaps ya paid</b> hote hain. Isliye niche teen status diye gaye hain — <span style="color:var(--green)">✅ verified</span>, <span style="color:var(--amber)">⚠️ dub available, free/full confirm nahi</span>, <span style="color:var(--red)">❌ paid / recap only</span>. "Watch" button verified entries ke liye asli video kholta hai; baaki ke liye YouTube search khulta hai.
+</div>
+
+<div class="legend">
+  <span><i class="dot ok"></i>Verified: Hindi + full + free on YouTube</span>
+  <span><i class="dot warn"></i>Hindi dub milta hai, free/full upload confirm nahi</span>
+  <span><i class="dot bad"></i>Sirf paid ya recap/explain version</span>
+</div>
+
+<div class="filters">
+  <button class="active" data-f="all">All 25</button>
+  <button data-f="ok">✅ Verified free</button>
+  <button data-f="warn">⚠️ Dub available</button>
+  <button data-f="bad">❌ Paid / recap</button>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<h2>⭐ Recommended for you</h2>
+<div class="recs">
+  <a class="rec" href="https://www.youtube.com/watch?v=lBcfW9ieoRM" target="_blank" rel="noopener"><b>🥇 Home Alone</b><span>Search pe pehla result knock-off hai — asli 1990 wala dhoondh ke dekho.</span></a>
+  <a class="rec" href="https://www.youtube.com/results?search_query=Merry+Christmas+2024+full+movie+Hindi" target="_blank" rel="noopener"><b>🇮🇳 Merry Christmas (2024)</b><span>Katrina Kaif + Vijay Sethupathi; asli Hindi, Netflix par.</span></a>
+  <a class="rec" href="https://www.youtube.com/watch?v=Av2MJcaUx9M" target="_blank" rel="noopener"><b>🦌 Rudolph</b><span>Verified — Hindi dubbed full movie, free.</span></a>
+  <a class="rec" href="https://www.youtube.com/results?search_query=Klaus+full+movie+Hindi+dubbed" target="_blank" rel="noopener"><b>✉️ Klaus</b><span>Sabse heartwarming animated pick, Hindi dub available.</span></a>
+  <a class="rec" href="https://www.youtube.com/results?search_query=Elf+2003+full+movie+Hindi" target="_blank" rel="noopener"><b>🧝 Elf</b><span>Super fun — par YouTube par mostly paid ("Buy or rent").</span></a>
+</div>
+
+<footer>TOTT · Christmas Special list · Status verified via YouTube spot-checks on 16 Dec 2026 · Availability badal sakta hai (region / platform).</footer>
+</div>
+
+<script>
+const M=[
+ {t:"Merry Christmas",y:2024,o:"Bollywood",s:"ok",k:"warn",d:"Sriram Raghavan ka Hindi mystery-thriller. Christmas Eve, Bombay. Netflix par available — YouTube free nahi.",q:"Merry Christmas 2024 full movie Hindi"},
+ {t:"Bada Din",y:1998,o:"Bollywood",s:"ok",k:"warn",d:"Hindi romantic drama — Christmas Day ke aas-paas kuchh competing vows.",q:"Bada Din 1998 full movie Hindi"},
+ {t:"My Santa",y:2019,o:"Bollywood",s:"ok",k:"warn",d:"Hindi children's film — ek ladki aur Santa ki kahani.",q:"My Santa 2019 Hindi full movie"},
+ {t:"Christmas in August",y:1998,o:"Korean",s:"ok",k:"warn",d:"Hur Jin-ho ki South Korean romantic drama (Blue Dragon Best Film). Hindi dub milta hai.",q:"Christmas in August 1998 Hindi dubbed full movie"},
+ {t:"Rudolph the Red-Nosed Reindeer",y:1964,o:"Animated",s:"ok",k:"ok",id:"Av2MJcaUx9M",d:"Verified: 'Hindi Dubbed | Full Movie' — IOF-DISKOVERY, 1:14:45, free.",q:"Rudolph the Red Nosed Reindeer Hindi dubbed full movie"},
+ {t:"Christmas With A Crown",y:2026,o:"Hollywood",s:"ok",k:"ok",id:"65HBL1nrVVw",d:"Verified: Hungama OTT, 1:28:07, full Hindi dubbed, free.",q:"Christmas With A Crown full movie Hindi dubbed"},
+ {t:"Frozen",y:2013,o:"Animated",s:"ok",k:"ok",id:"-j5ciMyUh6o",d:"Verified Hindi dubbed full upload (WorldMoviesLocal_Hindi). Winter/Christmas-adjacent.",q:"Frozen Hindi dubbed full movie"},
+ {t:"Home Alone",y:1990,o:"Hollywood",s:"dub",k:"warn",d:"Classic Kevin McCallister. YouTube par 'Home Alone 6' knock-off milta hai — asli 1990 ka verified free Hindi full upload nahi mila.",q:"Home Alone 1990 full movie Hindi dubbed"},
+ {t:"Home Alone 2: Lost in New York",y:1992,o:"Hollywood",s:"dub",k:"warn",d:"Kevin New York me. Search me zyadatar English recap/facts videos hain.",q:"Home Alone 2 Lost in New York full movie Hindi dubbed"},
+ {t:"The Santa Clause",y:1994,o:"Hollywood",s:"dub",k:"warn",d:"Tim Allen. Free Hindi full upload verify nahi hua.",q:"The Santa Clause 1994 full movie Hindi dubbed"},
+ {t:"Elf",y:2003,o:"Hollywood",s:"dub",k:"bad",d:"Will Ferrell. YouTube par official listing 'Buy or rent' hai — free nahi.",q:"Elf 2003 full movie Hindi"},
+ {t:"Love Actually",y:2003,o:"Hollywood",s:"dub",k:"warn",d:"Hugh Grant, ensemble romance. Hindi dub milta hai; free/full confirm nahi.",q:"Love Actually full movie Hindi dubbed"},
+ {t:"The Holiday",y:2006,o:"Hollywood",s:"dub",k:"warn",d:"Kate Winslet + Cameron Diaz, home swap. Hindi dub available.",q:"The Holiday 2006 full movie Hindi dubbed"},
+ {t:"Miracle on 34th Street",y:1947,o:"Hollywood",s:"dub",k:"warn",d:"Classic Santa court-room drama. Hindi dubbed prints maujood hain.",q:"Miracle on 34th Street Hindi dubbed full movie"},
+ {t:"National Lampoon's Christmas Vacation",y:1989,o:"Hollywood",s:"dub",k:"warn",d:"Griswold family chaos. Free Hindi full upload confirm nahi.",q:"Christmas Vacation 1989 Hindi dubbed full movie"},
+ {t:"A Christmas Story",y:1983,o:"Hollywood",s:"dub",k:"warn",d:"Red Ryder BB gun. Hindi dub available, free status uncertain.",q:"A Christmas Story 1983 Hindi dubbed full movie"},
+ {t:"Jingle All the Way",y:1996,o:"Hollywood",s:"dub",k:"warn",d:"Arnold, toy hunt. Hindi dubbed versions milte hain.",q:"Jingle All the Way Hindi dubbed full movie"},
+ {t:"Dr. Seuss' How the Grinch Stole Christmas",y:2000,o:"Hollywood",s:"dub",k:"warn",d:"Jim Carrey Grinch. Hindi dub hai; free/full verify nahi hua.",q:"How the Grinch Stole Christmas Hindi dubbed full movie"},
+ {t:"The Family Man",y:2000,o:"Hollywood",s:"dub",k:"warn",d:"Nicolas Cage, Christmas-time life swap. Hindi dub available.",q:"The Family Man 2000 Hindi dubbed full movie"},
+ {t:"Four Christmases",y:2008,o:"Hollywood",s:"dub",k:"warn",d:"Vince Vaughn + Reese Witherspoon. Hindi dub milta hai.",q:"Four Christmases Hindi dubbed full movie"},
+ {t:"Christmas with the Kranks",y:2004,o:"Hollywood",s:"dub",k:"warn",d:"Tim Allen, Jamie Lee Curtis. Free Hindi full upload nahi mila.",q:"Christmas with the Kranks Hindi dubbed full movie"},
+ {t:"Last Holiday",y:2006,o:"Hollywood",s:"dub",k:"warn",d:"Queen Latifah. Search me sirf playlists/recaps mile — free Hindi full confirm nahi.",q:"Last Holiday 2006 Hindi dubbed full movie"},
+ {t:"The Christmas Chronicles",y:2018,o:"Hollywood",s:"dub",k:"warn",d:"Kurt Russell as Santa. Netflix original; Hindi dub hai, YouTube free nahi.",q:"The Christmas Chronicles Hindi dubbed full movie"},
+ {t:"Klaus",y:2019,o:"Animated",s:"dub",k:"warn",d:"Netflix gem, Hindi dub ke saath. Free YouTube upload confirm nahi.",q:"Klaus 2019 Hindi dubbed full movie"},
+ {t:"The Polar Express",y:2004,o:"Animated",s:"dub",k:"warn",d:"Tom Hanks, North Pole train. Hindi dubbed versions milte hain.",q:"The Polar Express Hindi dubbed full movie"}
+];
+const L={ok:{txt:"Verified free",cls:"b-ok"},warn:{txt:"Dub available",cls:"b-warn"},bad:{txt:"Paid / recap",cls:"b-bad"}};
+const g=document.getElementById('grid');
+function render(f){
+  g.innerHTML='';
+  M.forEach((m,i)=>{
+    if(f!=='all' && m.k!==f) return;
+    const l=L[m.k];
+    const url=m.id?('https://www.youtube.com/watch?v='+m.id):('https://www.youtube.com/results?search_query='+encodeURIComponent(m.q));
+    const c=document.createElement('article');c.className='card';
+    c.innerHTML='<div class="top"><span class="num">#'+String(i+1).padStart(2,'0')+'</span><span class="badge '+l.cls+'">'+l.txt+'</span></div>'+
+      '<h3 class="title">'+m.t+'</h3><div class="meta">'+m.y+' · '+m.o+' · '+(m.s==='ok'?'Original Hindi':'Hindi dubbed')+'</div>'+
+      '<div class="desc">'+m.d+'</div>'+
+      '<a class="yt" href="'+url+'" target="_blank" rel="noopener">▶ '+(m.id?'Watch on YouTube':'Find on YouTube')+'</a>';
+    g.appendChild(c);
+  });
+}
+render('all');
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');render(b.dataset.f);
+}));
+</script>
+</body>
+</html>
