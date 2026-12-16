@@ -29,17 +29,23 @@
 // Aliyun captcha auto-passes in an undetected browser. Fall back to stock
 // playwright when patchright is not installed; QWEN_ENGINE=playwright
 // forces the old engine for A/B comparison.
+// Loaded lazily: `ensure`/`refresh`/`status` are pure HTTP and must run on a
+// headless server (Render) where no browser package is installed. Only
+// `capture` opens a browser, so only `capture` pays for the import.
 let chromium;
 let ENGINE = "playwright";
-if (process.env.QWEN_ENGINE !== "playwright") {
-  try {
-    ({ chromium } = await import("patchright"));
-    ENGINE = "patchright";
-  } catch {
+async function loadEngine() {
+  if (chromium) return;
+  if (process.env.QWEN_ENGINE !== "playwright") {
+    try {
+      ({ chromium } = await import("patchright"));
+      ENGINE = "patchright";
+    } catch {
+      ({ chromium } = await import("playwright"));
+    }
+  } else {
     ({ chromium } = await import("playwright"));
   }
-} else {
-  ({ chromium } = await import("playwright"));
 }
 import { chmod, mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import https from "node:https";
@@ -471,6 +477,7 @@ async function solveBaxia(page) {
 
 // ------------------------------------------------------------------ capture
 async function capture() {
+  await loadEngine();
   await mkdir(QWEN_DIR, { recursive: true });
 
   log("");

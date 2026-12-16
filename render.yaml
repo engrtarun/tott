@@ -1,0 +1,35 @@
+# Render Blueprint — Qwen image bridge (the live site's generator).
+#
+# Budget constraint (user, 2026-12-16): production = $0, no credit card.
+# Render Free web service: 0.1 CPU / 512 MB, spins down after 15 min idle,
+# wakes on request (~1 min), 750 free instance hours/month (render.com/docs/free).
+#
+# The Next.js site stays on Cloudflare Pages — this service only runs
+# scripts/qwen-bridge.py behind a public onrender.com URL so the deployed
+# Worker can reach it (Pages cannot call 127.0.0.1).
+services:
+  - type: web
+    name: qwen-bridge
+    runtime: docker
+    plan: free
+    # Singapore is the closest Render region to Qwen's Aliyun endpoints.
+    region: singapore
+    dockerfilePath: ./deploy/qwen-bridge/Dockerfile
+    # Health endpoint is in the bridge's PUBLIC_PATHS, so the check passes
+    # even with the bearer token enabled.
+    healthCheckPath: /health
+    # A site push must never restart the bridge mid-render; redeploy only
+    # when bridge code actually changes, from the Render dashboard.
+    autoDeployTrigger: "off"
+    envVars:
+      # Bearer token the Pages Worker must send (QWEN_IMAGE_TOKEN).
+      # Required: the bridge refuses a non-loopback bind without it.
+      - key: QWEN_BRIDGE_TOKEN
+        generateValue: true
+      # Captured .qwen/session.json contents, pasted in the Render dashboard
+      # (sync: false). Never committed — .qwen/ is gitignored.
+      - key: QWEN_SESSION_JSON
+        sync: false
+      # Qwen only — no silent Pollinations fallback on the live site.
+      - key: QWEN_IMAGE_PROVIDER
+        value: qwen

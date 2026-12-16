@@ -1,0 +1,11 @@
+# Build-context allowlist for the Render qwen-bridge image: only the two
+# bridge scripts and the deploy folder are ever copied into the image.
+# Keeping everything else out guarantees .qwen/session.json (refresh token +
+# browser cookies) can never end up in an image, even locally.
+*
+!scripts/
+!scripts/qwen-bridge.py
+!scripts/qwen-session.mjs
+!deploy/
+!deploy/qwen-bridge/
+!deploy/qwen-bridge/**
