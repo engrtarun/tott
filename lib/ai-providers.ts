@@ -1,6 +1,7 @@
 import type { HeroItem } from "./hero-types";
 import type { ResolvedProvider } from "./settings-store";
 import { listModels } from "./settings-store";
+import { groqFallbackChain, isGroqModelRetryableError } from "./groq-models";
 
 export type AiCandidate = {
   videoId: string;
@@ -492,6 +493,45 @@ export async function generateText(
   if (resolved.provider === "gemini") return proposeWithGemini(resolved, prompt);
   if (resolved.provider === "grok") return proposeWithGrok(resolved, prompt);
   return proposeWithGroq(resolved, prompt);
+}
+
+/**
+ * Groq request without browser_search. The daily slate planner only needs
+ * titles + metadata, so skipping the search tool keeps token usage small.
+ * Rate limits on Groq are per-model: when one model is out of daily tokens,
+ * the next model in the fallback chain is tried before giving up.
+ */
+async function proposeWithGroqPlain(
+  resolved: ResolvedProvider,
+  prompt: string,
+): Promise<{ text: string; model: string }> {
+  const available = await listModels("groq", resolved.apiKey).catch(() => []);
+  const chain = groqFallbackChain(resolved.model, available);
+  let lastError = "Groq returned no usable model";
+  const failures: string[] = [];
+
+  for (const model of chain) {
+    const attempt = await groqRequest(resolved.apiKey, model, prompt, false);
+    if (attempt.ok) return { text: attempt.text, model };
+    lastError = attempt.error || `Groq model ${model} failed`;
+    failures.push(`${model}: ${lastError.slice(0, 140)}`);
+    if (!isGroqModelRetryableError(lastError)) break;
+  }
+
+  throw new Error(failures.length > 1 ? failures.join(" | ").slice(0, 600) : lastError);
+}
+
+/**
+ * Text completion for structured planner prompts. Same provider resolution as
+ * generateText, but Groq calls go through the no-search, model-fallback path.
+ */
+export async function generateStructuredText(
+  resolved: ResolvedProvider,
+  prompt: string,
+): Promise<{ text: string; model: string }> {
+  if (resolved.provider === "gemini") return proposeWithGemini(resolved, prompt);
+  if (resolved.provider === "grok") return proposeWithGrok(resolved, prompt);
+  return proposeWithGroqPlain(resolved, prompt);
 }
 
 export async function proposeTrailers(

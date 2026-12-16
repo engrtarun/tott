@@ -7,7 +7,7 @@
 //   poster  → TMDB / OMDb when configured, else the verified YouTube thumb
 // An item is only queued when all three pass lib/upcoming-schedule.ts's gate.
 
-import { generateText } from "./ai-providers";
+import { generateStructuredText } from "./ai-providers";
 import { loadArchiveMovies } from "./archive-movies";
 import { verifyReupload } from "./dead-link";
 import { resolveGroqFirstProvider } from "./settings-store";
@@ -907,7 +907,7 @@ export async function runUpcomingPrepare(
           ],
         });
         try {
-          const result = await generateText(resolved, prompt);
+          const result = await generateStructuredText(resolved, prompt);
           rawText = result.text;
           model = result.model || model;
         } catch (error) {

@@ -141,7 +141,10 @@ the queue.
 - **Planner (Groq daily).** `lib/upcoming-planner.ts` asks Groq first whenever
   any Groq key exists (saved in Admin → Settings or `GROQ_API_KEY`), even when
   another provider is active for the rest of the site, and only falls back to
-  the active provider when no Groq key is configured. The model proposes titles
+  the active provider when no Groq key is configured. Slate calls skip the
+  browser-search tool and, if the configured Groq model is rate-limited or
+  retired, rotate through other available Groq chat models before recording a
+  failed run. The model proposes titles
   + metadata only; code drops titles already in the catalog or queue, then
   verifies each one: YouTube search + `verifyCandidate` for the official trailer,
   YouTube search + `verifyReupload` + the embeddability gate for a public,
