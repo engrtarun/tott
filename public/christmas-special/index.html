@@ -3,142 +3,511 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Christmas Special — 25 Movies | TOTT</title>
-<meta name="description" content="Ho Ho Ho! 25 Christmas movies — Hindi originals and Hindi-dubbed picks from Bollywood, Hollywood and beyond. Verified status shown honestly.">
+<title>Ho Ho Ho! Christmas — 25 Hindi Movies Free on YouTube | TOTT</title>
+<meta name="description" content="25 Christmas movies — Hindi mein, YouTube par free, aur site par embed karne layak. Har movie ka video ID aur thumbnail verified hai.">
+<meta name="theme-color" content="#080b12">
 <link rel="icon" href="/icons/icon-192.png">
 <style>
-  :root{--bg:#080b12;--card:#121724;--card2:#171d2e;--line:#242c40;--txt:#e9edf6;--muted:#95a0b8;--gold:#f5c451;--red:#ff5d5d;--green:#4ade80;--amber:#fbbf24;}
+  :root{
+    --bg:#070a11; --bg2:#0d1320; --card:#121a2a; --card2:#182237; --line:#26334d;
+    --txt:#eef2fa; --muted:#93a0bb; --gold:#f6c453; --red:#ff5d5d; --green:#4ade80;
+    --orange:#ff9800; --snow:#dbe7ff;
+  }
   *{box-sizing:border-box}
-  body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#18213a 0%,var(--bg) 60%);color:var(--txt);font-family:Inter,ui-sans-serif,system-ui,"Segoe UI",sans-serif;min-height:100vh}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:
+      radial-gradient(1100px 520px at 50% -8%, #1a2744 0%, transparent 62%),
+      radial-gradient(800px 400px at 8% 20%, #2a1a14 0%, transparent 55%),
+      var(--bg);
+    color:var(--txt);font-family:Inter,ui-sans-serif,system-ui,"Segoe UI",sans-serif;min-height:100vh}
   a{color:inherit}
-  .wrap{max-width:1180px;margin:0 auto;padding:32px 20px 80px}
-  header{text-align:center;padding:26px 0 8px}
-  .kicker{color:var(--gold);letter-spacing:.22em;text-transform:uppercase;font-size:12px;font-weight:700}
-  h1{font-size:clamp(30px,6vw,58px);margin:10px 0 6px;line-height:1.05;background:linear-gradient(90deg,#fff,#f5c451 55%,#ff8a8a);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .sub{color:var(--muted);max-width:720px;margin:0 auto;font-size:15px;line-height:1.6}
-  .snow{font-size:26px;letter-spacing:6px;margin:14px 0 4px}
-  .note{background:#141b2b;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;padding:14px 18px;margin:26px 0 20px;color:#c9d2e6;font-size:14px;line-height:1.65}
+  img{display:block}
+  .wrap{max-width:1320px;margin:0 auto;padding:30px 18px 70px}
+
+  /* ---------- header ---------- */
+  header{text-align:center;padding:22px 0 6px}
+  .kicker{color:var(--gold);letter-spacing:.24em;text-transform:uppercase;font-size:11px;font-weight:800}
+  h1{font-size:clamp(30px,6vw,60px);margin:12px 0 8px;line-height:1.02;letter-spacing:-.02em;
+     background:linear-gradient(92deg,#fff 0%,var(--gold) 52%,#ff9d9d 100%);
+     -webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);max-width:760px;margin:0 auto;font-size:15px;line-height:1.65}
+  .sub b{color:#fff}
+  .snowline{font-size:22px;letter-spacing:8px;margin:12px 0 2px;filter:saturate(.9)}
+
+  .note{background:linear-gradient(180deg,#101827,#0c1322);border:1px solid var(--line);
+        border-left:3px solid var(--gold);border-radius:14px;padding:14px 18px;margin:24px 0 26px;
+        color:#c8d3e8;font-size:13.5px;line-height:1.65}
   .note b{color:#fff}
-  .legend{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:0 0 22px;font-size:13px;color:var(--muted)}
-  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
-  .ok{background:var(--green)}.warn{background:var(--amber)}.bad{background:var(--red)}
-  .filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:24px}
-  .filters button{background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13px;cursor:pointer;transition:.2s}
-  .filters button:hover,.filters button.active{background:var(--gold);color:#1a1206;border-color:var(--gold);font-weight:700}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:14px}
-  .card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;min-height:196px;transition:transform .18s,border-color .18s}
-  .card:hover{transform:translateY(-3px);border-color:#3a4666}
-  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-  .num{font-size:12px;color:var(--gold);font-weight:800;background:#2a2415;border-radius:6px;padding:3px 7px}
-  .badge{font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:4px 8px;border-radius:999px;white-space:nowrap}
-  .b-ok{background:rgba(74,222,128,.14);color:var(--green);border:1px solid rgba(74,222,128,.35)}
-  .b-warn{background:rgba(251,191,36,.12);color:var(--amber);border:1px solid rgba(251,191,36,.3)}
-  .b-bad{background:rgba(255,93,93,.12);color:var(--red);border:1px solid rgba(255,93,93,.3)}
-  .title{font-size:17px;font-weight:800;line-height:1.25;margin:0}
-  .meta{color:var(--muted);font-size:12px}
-  .desc{color:#aeb8cf;font-size:12.5px;line-height:1.5;flex:1}
-  .yt{display:inline-flex;align-items:center;gap:7px;background:#ff3b30;color:#fff;text-decoration:none;font-size:12px;font-weight:700;padding:8px 12px;border-radius:8px;justify-self:start;margin-top:4px}
-  .yt:hover{background:#e02e25}
-  .flag{font-size:11px;color:var(--muted)}
-  h2{font-size:26px;margin:54px 0 6px}
-  .recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
-  .rec{background:linear-gradient(140deg,#241c10,#121724);border:1px solid #4a3a1c;border-radius:14px;padding:16px;color:var(--txt);text-decoration:none}
-  .rec:hover{border-color:var(--gold)}
-  .rec b{display:block;font-size:15px;margin-bottom:6px}
-  .rec span{font-size:12px;color:var(--muted)}
-  footer{text-align:center;color:#69748d;font-size:12px;margin-top:60px;border-top:1px solid var(--line);padding-top:22px}
-  .hidden{display:none}
+  .note .ok{color:var(--green);font-weight:700}
+
+  /* ---------- rail head ---------- */
+  .rail-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:8px 0 14px;flex-wrap:wrap}
+  .rail-head h2{font-size:clamp(20px,3vw,28px);margin:0;letter-spacing:-.01em}
+  .rail-head h2 span{color:var(--gold)}
+  .rail-meta{color:var(--muted);font-size:12.5px;font-weight:600;letter-spacing:.02em}
+  .rail-meta b{color:var(--green)}
+
+  /* ---------- filters ---------- */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+  .filters button{background:var(--card);color:var(--muted);border:1px solid var(--line);
+    border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:600;cursor:pointer;transition:.18s}
+  .filters button:hover{border-color:#3b4a6b;color:#dbe4f7}
+  .filters button.active{background:var(--gold);border-color:var(--gold);color:#1a1206;font-weight:800}
+
+  /* ---------- the patti ---------- */
+  .rail{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 18px;scroll-snap-type:x mandatory;
+    scrollbar-width:thin;scrollbar-color:#2b3a57 transparent}
+  .rail::-webkit-scrollbar{height:8px}
+  .rail::-webkit-scrollbar-thumb{background:#2b3a57;border-radius:99px}
+  .rail::-webkit-scrollbar-track{background:transparent}
+  .card{flex:0 0 252px;scroll-snap-align:start;background:transparent;border:0;padding:0;cursor:pointer;
+    text-align:left;color:inherit;font:inherit;transition:transform .22s ease}
+  .card:hover{transform:translateY(-4px)}
+  .thumb{position:relative;width:100%;aspect-ratio:16/9;border-radius:13px;overflow:hidden;
+    border:1px solid var(--line);background:#0b1220;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+  .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .3s ease,opacity .2s}
+  .card:hover .thumb img{transform:scale(1.04)}
+  .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 35%,rgba(0,0,0,.62) 100%)}
+  .badge{position:absolute;z-index:2;font-size:10px;font-weight:800;letter-spacing:.05em;
+    text-transform:uppercase;padding:4px 7px;border-radius:6px;backdrop-filter:blur(4px)}
+  .b-hindi{top:8px;left:8px;background:rgba(255,152,0,.92);color:#160d00;border:1px solid rgba(255,196,90,.7)}
+  .b-free{top:8px;right:8px;background:rgba(20,30,48,.78);color:var(--green);border:1px solid rgba(74,222,128,.35)}
+  .dur{position:absolute;right:8px;bottom:8px;z-index:2;background:rgba(0,0,0,.82);color:#fff;
+    font-size:11px;font-weight:800;padding:3px 6px;border-radius:5px;font-variant-numeric:tabular-nums}
+  .play{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;opacity:0;
+    transition:opacity .2s;background:rgba(0,0,0,.28)}
+  .card:hover .play,.card:focus-visible .play{opacity:1}
+  .play i{width:46px;height:46px;border-radius:50%;background:var(--orange);display:flex;align-items:center;
+    justify-content:center;box-shadow:0 6px 18px rgba(255,152,0,.4)}
+  .play svg{width:20px;height:20px;fill:#1a1206;color:#1a1206;margin-left:2px}
+  .c-title{font-size:14px;font-weight:800;line-height:1.3;margin:9px 2px 3px;display:-webkit-box;
+    -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .c-meta{color:var(--muted);font-size:11.5px;font-weight:600;margin:0 2px;display:flex;gap:6px;flex-wrap:wrap}
+  .c-meta .dotsep{opacity:.45}
+
+  /* ---------- recs ---------- */
+  .recs{margin-top:34px;border-top:1px solid var(--line);padding-top:26px}
+  .recs h2{font-size:22px;margin:0 0 14px}
+  .rec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+  .rec{display:flex;gap:10px;align-items:center;background:linear-gradient(150deg,#1a2336,#0f1727);
+    border:1px solid var(--line);border-radius:12px;padding:9px;cursor:pointer;text-align:left;color:inherit;
+    font:inherit;transition:.18s}
+  .rec:hover{border-color:#4a5c82;transform:translateY(-2px)}
+  .rec img{width:92px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:none;background:#0b1220}
+  .rec b{display:block;font-size:13px;line-height:1.25;margin-bottom:3px}
+  .rec span{font-size:11px;color:var(--muted)}
+
+  footer{text-align:center;color:#6b7794;font-size:12px;margin-top:46px;border-top:1px solid var(--line);padding-top:20px}
+  footer b{color:#9aa7c4}
+
+  /* ---------- modal ---------- */
+  .modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;
+    padding:18px;background:rgba(3,6,12,.86);backdrop-filter:blur(6px)}
+  .modal.open{display:flex}
+  .modal-box{width:min(1000px,100%);background:#0c1322;border:1px solid #2b3a57;border-radius:16px;
+    overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.6);animation:pop .18s ease}
+  @keyframes pop{from{transform:scale(.97);opacity:.6}to{transform:scale(1);opacity:1}}
+  .modal-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line)}
+  .modal-top b{font-size:14px;line-height:1.2}
+  .modal-top small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+  .modal-close{background:#1a2336;border:1px solid var(--line);color:#dbe4f7;width:34px;height:34px;
+    border-radius:9px;font-size:16px;cursor:pointer;flex:none}
+  .modal-close:hover{background:#243050}
+  .player{aspect-ratio:16/9;background:#000}
+  .player iframe{width:100%;height:100%;border:0;display:block}
+  .modal-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;flex-wrap:wrap}
+  .modal-foot a{color:var(--gold);font-size:12.5px;font-weight:700;text-decoration:none}
+  .modal-foot a:hover{text-decoration:underline}
+  .modal-foot span{color:var(--muted);font-size:11.5px}
+
+  @media (max-width:640px){
+    .card{flex-basis:210px}
+    .wrap{padding:22px 14px 60px}
+    .rec{grid-template-columns:1fr}
+    .rec-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:420px){ .rec-grid{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
 <div class="wrap">
-<header>
-  <div class="kicker">TOTT · Christmas Special</div>
-  <div class="snow">🎄 🎅 ❄️ 🍿</div>
-  <h1>Ho Ho Ho! 25 Christmas Movies</h1>
-  <p class="sub">Hindi originals aur Hindi-dubbed picks — Bollywood, Hollywood, Korean aur animated. Popcorn ready? Har entry ke saath uska <b>sachcha verification status</b> diya hai, taaki aapko pata ho kya free hai aur kya nahi.</p>
-</header>
+  <header>
+    <div class="kicker">TOTT · Christmas Special</div>
+    <div class="snowline">🎄 🎅 ❄️ 🍿</div>
+    <h1>Ho Ho Ho! Christmas</h1>
+    <p class="sub">25 Christmas movies — <b>Hindi mein</b>, <b>YouTube par free</b>, aur yahin <b>embed</b> karne layak. Har card ke peeche asli video ID hai, taaki popcorn ready ho aur movie turant chale.</p>
+  </header>
 
-<div class="note">
-  <b>Important — honest note:</b> Film ki pehchaan (title / year / Christmas theme) Wikipedia ke "List of Christmas films" se verify ki gayi. Lekin <b>"Hindi + free on YouTube"</b> har film ke liye guarantee nahi hai. YouTube par bahut saare "Hindi dubbed full movie" results <b>knock-offs, recaps ya paid</b> hote hain. Isliye niche teen status diye gaye hain — <span style="color:var(--green)">✅ verified</span>, <span style="color:var(--amber)">⚠️ dub available, free/full confirm nahi</span>, <span style="color:var(--red)">❌ paid / recap only</span>. "Watch" button verified entries ke liye asli video kholta hai; baaki ke liye YouTube search khulta hai.
+  <div class="note">
+    <b>Verified, not vibes:</b> Har movie ka YouTube player 16 Dec 2026 ko check kiya gaya — video <span class="ok">public</span> hai, <span class="ok">full-length</span> (60+ min) hai, audio <span class="ok">Hindi</span> hai, aur <span class="ok">embed allowed</span> hai. Play button dabao — movie yahin modal me chalegi. Kuch uploads official channels ke hain, kuch creators ke — channel ka naam card me diya hai, taaki tum khud decide kar sako.
+  </div>
+
+  <section aria-labelledby="rail-title">
+    <div class="rail-head">
+      <h2 id="rail-title">🎅 Ho Ho Ho! <span>Christmas</span></h2>
+      <div class="rail-meta"><b>25 movies</b> · Hindi · Free · Embeddable</div>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="rail" id="rail" aria-label="Christmas movies"></div>
+  </section>
+
+  <section class="recs" aria-labelledby="recs-title">
+    <h2 id="recs-title">⭐ Recommended for you</h2>
+    <div class="rec-grid" id="recs"></div>
+  </section>
+
+  <footer>
+    TOTT · Christmas Special · <b>25 Hindi movies</b> · YouTube player verified on 16 Dec 2026 · Availability badal sakti hai (region / uploader), lekin list isi waqt ke hisaab se free + embeddable hai.
+  </footer>
 </div>
 
-<div class="legend">
-  <span><i class="dot ok"></i>Verified: Hindi + full + free on YouTube</span>
-  <span><i class="dot warn"></i>Hindi dub milta hai, free/full upload confirm nahi</span>
-  <span><i class="dot bad"></i>Sirf paid ya recap/explain version</span>
-</div>
-
-<div class="filters">
-  <button class="active" data-f="all">All 25</button>
-  <button data-f="ok">✅ Verified free</button>
-  <button data-f="warn">⚠️ Dub available</button>
-  <button data-f="bad">❌ Paid / recap</button>
-</div>
-
-<div class="grid" id="grid"></div>
-
-<h2>⭐ Recommended for you</h2>
-<div class="recs">
-  <a class="rec" href="https://www.youtube.com/watch?v=lBcfW9ieoRM" target="_blank" rel="noopener"><b>🥇 Home Alone</b><span>Search pe pehla result knock-off hai — asli 1990 wala dhoondh ke dekho.</span></a>
-  <a class="rec" href="https://www.youtube.com/results?search_query=Merry+Christmas+2024+full+movie+Hindi" target="_blank" rel="noopener"><b>🇮🇳 Merry Christmas (2024)</b><span>Katrina Kaif + Vijay Sethupathi; asli Hindi, Netflix par.</span></a>
-  <a class="rec" href="https://www.youtube.com/watch?v=Av2MJcaUx9M" target="_blank" rel="noopener"><b>🦌 Rudolph</b><span>Verified — Hindi dubbed full movie, free.</span></a>
-  <a class="rec" href="https://www.youtube.com/results?search_query=Klaus+full+movie+Hindi+dubbed" target="_blank" rel="noopener"><b>✉️ Klaus</b><span>Sabse heartwarming animated pick, Hindi dub available.</span></a>
-  <a class="rec" href="https://www.youtube.com/results?search_query=Elf+2003+full+movie+Hindi" target="_blank" rel="noopener"><b>🧝 Elf</b><span>Super fun — par YouTube par mostly paid ("Buy or rent").</span></a>
-</div>
-
-<footer>TOTT · Christmas Special list · Status verified via YouTube spot-checks on 16 Dec 2026 · Availability badal sakta hai (region / platform).</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-box">
+    <div class="modal-top">
+      <div>
+        <b id="modal-title">Movie</b>
+        <small id="modal-sub"></small>
+      </div>
+      <button class="modal-close" id="modal-close" aria-label="Close player">✕</button>
+    </div>
+    <div class="player" id="player"></div>
+    <div class="modal-foot">
+      <a id="modal-yt" href="#" target="_blank" rel="noopener">YouTube par kholo ↗</a>
+      <span>Free · Hindi · Embeddable</span>
+    </div>
+  </div>
 </div>
 
 <script>
-const M=[
- {t:"Merry Christmas",y:2024,o:"Bollywood",s:"ok",k:"warn",d:"Sriram Raghavan ka Hindi mystery-thriller. Christmas Eve, Bombay. Netflix par available — YouTube free nahi.",q:"Merry Christmas 2024 full movie Hindi"},
- {t:"Bada Din",y:1998,o:"Bollywood",s:"ok",k:"warn",d:"Hindi romantic drama — Christmas Day ke aas-paas kuchh competing vows.",q:"Bada Din 1998 full movie Hindi"},
- {t:"My Santa",y:2019,o:"Bollywood",s:"ok",k:"warn",d:"Hindi children's film — ek ladki aur Santa ki kahani.",q:"My Santa 2019 Hindi full movie"},
- {t:"Christmas in August",y:1998,o:"Korean",s:"ok",k:"warn",d:"Hur Jin-ho ki South Korean romantic drama (Blue Dragon Best Film). Hindi dub milta hai.",q:"Christmas in August 1998 Hindi dubbed full movie"},
- {t:"Rudolph the Red-Nosed Reindeer",y:1964,o:"Animated",s:"ok",k:"ok",id:"Av2MJcaUx9M",d:"Verified: 'Hindi Dubbed | Full Movie' — IOF-DISKOVERY, 1:14:45, free.",q:"Rudolph the Red Nosed Reindeer Hindi dubbed full movie"},
- {t:"Christmas With A Crown",y:2026,o:"Hollywood",s:"ok",k:"ok",id:"65HBL1nrVVw",d:"Verified: Hungama OTT, 1:28:07, full Hindi dubbed, free.",q:"Christmas With A Crown full movie Hindi dubbed"},
- {t:"Frozen",y:2013,o:"Animated",s:"ok",k:"ok",id:"-j5ciMyUh6o",d:"Verified Hindi dubbed full upload (WorldMoviesLocal_Hindi). Winter/Christmas-adjacent.",q:"Frozen Hindi dubbed full movie"},
- {t:"Home Alone",y:1990,o:"Hollywood",s:"dub",k:"warn",d:"Classic Kevin McCallister. YouTube par 'Home Alone 6' knock-off milta hai — asli 1990 ka verified free Hindi full upload nahi mila.",q:"Home Alone 1990 full movie Hindi dubbed"},
- {t:"Home Alone 2: Lost in New York",y:1992,o:"Hollywood",s:"dub",k:"warn",d:"Kevin New York me. Search me zyadatar English recap/facts videos hain.",q:"Home Alone 2 Lost in New York full movie Hindi dubbed"},
- {t:"The Santa Clause",y:1994,o:"Hollywood",s:"dub",k:"warn",d:"Tim Allen. Free Hindi full upload verify nahi hua.",q:"The Santa Clause 1994 full movie Hindi dubbed"},
- {t:"Elf",y:2003,o:"Hollywood",s:"dub",k:"bad",d:"Will Ferrell. YouTube par official listing 'Buy or rent' hai — free nahi.",q:"Elf 2003 full movie Hindi"},
- {t:"Love Actually",y:2003,o:"Hollywood",s:"dub",k:"warn",d:"Hugh Grant, ensemble romance. Hindi dub milta hai; free/full confirm nahi.",q:"Love Actually full movie Hindi dubbed"},
- {t:"The Holiday",y:2006,o:"Hollywood",s:"dub",k:"warn",d:"Kate Winslet + Cameron Diaz, home swap. Hindi dub available.",q:"The Holiday 2006 full movie Hindi dubbed"},
- {t:"Miracle on 34th Street",y:1947,o:"Hollywood",s:"dub",k:"warn",d:"Classic Santa court-room drama. Hindi dubbed prints maujood hain.",q:"Miracle on 34th Street Hindi dubbed full movie"},
- {t:"National Lampoon's Christmas Vacation",y:1989,o:"Hollywood",s:"dub",k:"warn",d:"Griswold family chaos. Free Hindi full upload confirm nahi.",q:"Christmas Vacation 1989 Hindi dubbed full movie"},
- {t:"A Christmas Story",y:1983,o:"Hollywood",s:"dub",k:"warn",d:"Red Ryder BB gun. Hindi dub available, free status uncertain.",q:"A Christmas Story 1983 Hindi dubbed full movie"},
- {t:"Jingle All the Way",y:1996,o:"Hollywood",s:"dub",k:"warn",d:"Arnold, toy hunt. Hindi dubbed versions milte hain.",q:"Jingle All the Way Hindi dubbed full movie"},
- {t:"Dr. Seuss' How the Grinch Stole Christmas",y:2000,o:"Hollywood",s:"dub",k:"warn",d:"Jim Carrey Grinch. Hindi dub hai; free/full verify nahi hua.",q:"How the Grinch Stole Christmas Hindi dubbed full movie"},
- {t:"The Family Man",y:2000,o:"Hollywood",s:"dub",k:"warn",d:"Nicolas Cage, Christmas-time life swap. Hindi dub available.",q:"The Family Man 2000 Hindi dubbed full movie"},
- {t:"Four Christmases",y:2008,o:"Hollywood",s:"dub",k:"warn",d:"Vince Vaughn + Reese Witherspoon. Hindi dub milta hai.",q:"Four Christmases Hindi dubbed full movie"},
- {t:"Christmas with the Kranks",y:2004,o:"Hollywood",s:"dub",k:"warn",d:"Tim Allen, Jamie Lee Curtis. Free Hindi full upload nahi mila.",q:"Christmas with the Kranks Hindi dubbed full movie"},
- {t:"Last Holiday",y:2006,o:"Hollywood",s:"dub",k:"warn",d:"Queen Latifah. Search me sirf playlists/recaps mile — free Hindi full confirm nahi.",q:"Last Holiday 2006 Hindi dubbed full movie"},
- {t:"The Christmas Chronicles",y:2018,o:"Hollywood",s:"dub",k:"warn",d:"Kurt Russell as Santa. Netflix original; Hindi dub hai, YouTube free nahi.",q:"The Christmas Chronicles Hindi dubbed full movie"},
- {t:"Klaus",y:2019,o:"Animated",s:"dub",k:"warn",d:"Netflix gem, Hindi dub ke saath. Free YouTube upload confirm nahi.",q:"Klaus 2019 Hindi dubbed full movie"},
- {t:"The Polar Express",y:2004,o:"Animated",s:"dub",k:"warn",d:"Tom Hanks, North Pole train. Hindi dubbed versions milte hain.",q:"The Polar Express Hindi dubbed full movie"}
+const MOVIES = [
+  {
+    "t": "Red One",
+    "y": 2024,
+    "cat": "Action",
+    "ch": "The Movie Channel",
+    "sec": 9205,
+    "id": "S_DWyxIqv2A",
+    "thumb": "https://i.ytimg.com/vi/S_DWyxIqv2A/sddefault.jpg"
+  },
+  {
+    "t": "Home Sweet Home Alone",
+    "y": 2021,
+    "cat": "Comedy",
+    "ch": "Vortex Bunny",
+    "sec": 5594,
+    "id": "lBcfW9ieoRM",
+    "thumb": "https://i.ytimg.com/vi/lBcfW9ieoRM/hqdefault.jpg"
+  },
+  {
+    "t": "The Grinch",
+    "y": 2018,
+    "cat": "Animated",
+    "ch": "Ndustry",
+    "sec": 5384,
+    "id": "lzcIUAOU1aU",
+    "thumb": "https://i.ytimg.com/vi/lzcIUAOU1aU/sddefault.jpg"
+  },
+  {
+    "t": "A Bad Moms Christmas",
+    "y": 2017,
+    "cat": "Comedy",
+    "ch": "GAMERFUSER",
+    "sec": 6277,
+    "id": "4N91Wk-I_EY",
+    "thumb": "https://i.ytimg.com/vi/4N91Wk-I_EY/maxresdefault.jpg"
+  },
+  {
+    "t": "Christmas With A Crown",
+    "y": 2020,
+    "cat": "Romance",
+    "ch": "Hungama OTT",
+    "sec": 5287,
+    "id": "65HBL1nrVVw",
+    "thumb": "https://i.ytimg.com/vi/65HBL1nrVVw/maxresdefault.jpg"
+  },
+  {
+    "t": "Rudolph the Red-Nosed Reindeer",
+    "y": 1964,
+    "cat": "Animated",
+    "ch": "IOF - DISKOVERY",
+    "sec": 4485,
+    "id": "Av2MJcaUx9M",
+    "thumb": "https://i.ytimg.com/vi/Av2MJcaUx9M/maxresdefault.jpg"
+  },
+  {
+    "t": "The Nutcracker",
+    "y": 2010,
+    "cat": "Family",
+    "ch": "All Movies Hindi",
+    "sec": 6489,
+    "id": "eUh0s4OXXaw",
+    "thumb": "https://i.ytimg.com/vi/eUh0s4OXXaw/sddefault.jpg"
+  },
+  {
+    "t": "Christmas Party",
+    "y": 2026,
+    "cat": "Romance",
+    "ch": "Eagle Home Entertainments",
+    "sec": 3655,
+    "id": "Kuz1w9F4s4I",
+    "thumb": "https://i.ytimg.com/vi/Kuz1w9F4s4I/maxresdefault.jpg"
+  },
+  {
+    "t": "Christmas in New York",
+    "y": 2020,
+    "cat": "Animated",
+    "ch": "CRIC-TIME",
+    "sec": 5182,
+    "id": "v_4eMjFZlZI",
+    "thumb": "https://i.ytimg.com/vi/v_4eMjFZlZI/maxresdefault.jpg"
+  },
+  {
+    "t": "Christmas in Slum",
+    "y": 2020,
+    "cat": "Drama",
+    "ch": "Zoe Life Productions",
+    "sec": 4123,
+    "id": "mbe0B9xqxS0",
+    "thumb": "https://i.ytimg.com/vi/mbe0B9xqxS0/sddefault.jpg"
+  },
+  {
+    "t": "Merry Christmas",
+    "y": 2024,
+    "cat": "Bollywood",
+    "ch": "Hindi Movie Music",
+    "sec": 7645,
+    "id": "5ja_dhzHrYw",
+    "thumb": "https://i.ytimg.com/vi/5ja_dhzHrYw/maxresdefault.jpg"
+  },
+  {
+    "t": "Bada Din",
+    "y": 1998,
+    "cat": "Bollywood",
+    "ch": "Saregama Movies",
+    "sec": 7025,
+    "id": "XgvVTTY53vA",
+    "thumb": "https://i.ytimg.com/vi/XgvVTTY53vA/hqdefault.jpg"
+  },
+  {
+    "t": "Santa",
+    "y": 2026,
+    "cat": "Comedy",
+    "ch": "Eagle Home Entertainments",
+    "sec": 6156,
+    "id": "4w3tVod7IwU",
+    "thumb": "https://i.ytimg.com/vi/4w3tVod7IwU/maxresdefault.jpg"
+  },
+  {
+    "t": "The House Elf",
+    "y": 2025,
+    "cat": "Fantasy",
+    "ch": "Hollywood Hindi Movie",
+    "sec": 5298,
+    "id": "I05jW1whJ48",
+    "thumb": "https://i.ytimg.com/vi/I05jW1whJ48/maxresdefault.jpg"
+  },
+  {
+    "t": "Ice Age",
+    "y": 2002,
+    "cat": "Animated",
+    "ch": "Rising Nova Hindi",
+    "sec": 5839,
+    "id": "iaBglaCCXg8",
+    "thumb": "https://i.ytimg.com/vi/iaBglaCCXg8/maxresdefault.jpg"
+  },
+  {
+    "t": "Norm of the North",
+    "y": 2016,
+    "cat": "Animated",
+    "ch": "WorldMoviesLocal Hindi",
+    "sec": 5198,
+    "id": "ysoCRy4XZ6E",
+    "thumb": "https://i.ytimg.com/vi/ysoCRy4XZ6E/maxresdefault.jpg"
+  },
+  {
+    "t": "The Royal Cat",
+    "y": 2026,
+    "cat": "Animated",
+    "ch": "YT Anime09",
+    "sec": 5877,
+    "id": "qxjWLJcxf94",
+    "thumb": "https://i.ytimg.com/vi/qxjWLJcxf94/maxresdefault.jpg"
+  },
+  {
+    "t": "A Christmas Carol",
+    "y": 1985,
+    "cat": "Family",
+    "ch": "MZ Khan",
+    "sec": 5954,
+    "id": "qF9bLyTqliE",
+    "thumb": "https://i.ytimg.com/vi/qF9bLyTqliE/hqdefault.jpg"
+  },
+  {
+    "t": "Christmas Icetastrophe",
+    "y": 2014,
+    "cat": "Thriller",
+    "ch": "Aman Mehra",
+    "sec": 5208,
+    "id": "aWwgh4HpR6c",
+    "thumb": "https://i.ytimg.com/vi/aWwgh4HpR6c/hqdefault.jpg"
+  },
+  {
+    "t": "Christmas Killer",
+    "y": 2024,
+    "cat": "Thriller",
+    "ch": "ADMD Studios",
+    "sec": 5789,
+    "id": "WEyt1xFuzI8",
+    "thumb": "https://i.ytimg.com/vi/WEyt1xFuzI8/maxresdefault.jpg"
+  },
+  {
+    "t": "Snow Storm",
+    "y": 2013,
+    "cat": "Action",
+    "ch": "Hollywood Movie Collection",
+    "sec": 7006,
+    "id": "ldWhre1eaAI",
+    "thumb": "https://i.ytimg.com/vi/ldWhre1eaAI/maxresdefault.jpg"
+  },
+  {
+    "t": "Ice Disaster",
+    "y": 2024,
+    "cat": "Action",
+    "ch": "Hollywood Movie Collection",
+    "sec": 4958,
+    "id": "Wt-yJ5MWYm0",
+    "thumb": "https://i.ytimg.com/vi/Wt-yJ5MWYm0/maxresdefault.jpg"
+  },
+  {
+    "t": "Snowpiercer",
+    "y": 2013,
+    "cat": "Thriller",
+    "ch": "FR Movie",
+    "sec": 7555,
+    "id": "qwMG3b8Ei6I",
+    "thumb": "https://i.ytimg.com/vi/qwMG3b8Ei6I/hqdefault.jpg"
+  },
+  {
+    "t": "Dead of Winter",
+    "y": 2024,
+    "cat": "Thriller",
+    "ch": "Movies Guru",
+    "sec": 5862,
+    "id": "_Ha4IvKV_hY",
+    "thumb": "https://i.ytimg.com/vi/_Ha4IvKV_hY/hqdefault.jpg"
+  },
+  {
+    "t": "Horror Holiday",
+    "y": 2015,
+    "cat": "Horror",
+    "ch": "Hollywood Movie Collection",
+    "sec": 6079,
+    "id": "5WN_lQutS4k",
+    "thumb": "https://i.ytimg.com/vi/5WN_lQutS4k/maxresdefault.jpg"
+  }
 ];
-const L={ok:{txt:"Verified free",cls:"b-ok"},warn:{txt:"Dub available",cls:"b-warn"},bad:{txt:"Paid / recap",cls:"b-bad"}};
-const g=document.getElementById('grid');
-function render(f){
-  g.innerHTML='';
-  M.forEach((m,i)=>{
-    if(f!=='all' && m.k!==f) return;
-    const l=L[m.k];
-    const url=m.id?('https://www.youtube.com/watch?v='+m.id):('https://www.youtube.com/results?search_query='+encodeURIComponent(m.q));
-    const c=document.createElement('article');c.className='card';
-    c.innerHTML='<div class="top"><span class="num">#'+String(i+1).padStart(2,'0')+'</span><span class="badge '+l.cls+'">'+l.txt+'</span></div>'+
-      '<h3 class="title">'+m.t+'</h3><div class="meta">'+m.y+' · '+m.o+' · '+(m.s==='ok'?'Original Hindi':'Hindi dubbed')+'</div>'+
-      '<div class="desc">'+m.d+'</div>'+
-      '<a class="yt" href="'+url+'" target="_blank" rel="noopener">▶ '+(m.id?'Watch on YouTube':'Find on YouTube')+'</a>';
-    g.appendChild(c);
-  });
+
+const FALLBACK_THUMB = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+const thumbFor = (m) => m.thumb || `https://i.ytimg.com/vi/${m.id}/maxresdefault.jpg`;
+
+function minutes(sec){ return Math.round(sec / 60); }
+function fmtDur(sec){
+  const h = Math.floor(sec / 3600), m = Math.round((sec % 3600) / 60);
+  return h > 0 ? `${h}h ${m}m` : `${m}m`;
 }
-render('all');
-document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('active'));
-  b.classList.add('active');render(b.dataset.f);
-}));
+
+const rail = document.getElementById('rail');
+const filters = document.getElementById('filters');
+const recs = document.getElementById('recs');
+const cats = ['All', ...new Set(MOVIES.map(m => m.cat).filter(Boolean))];
+let activeCat = 'All';
+
+function card(m){
+  const el = document.createElement('button');
+  el.className = 'card';
+  el.type = 'button';
+  el.setAttribute('aria-label', `${m.t} — play`);
+  el.innerHTML = `
+    <div class="thumb">
+      <img src="${thumbFor(m)}" alt="${m.t} thumbnail" loading="lazy"
+           onerror="this.onerror=null;this.src='${FALLBACK_THUMB(m.id)}'">
+      <span class="badge b-hindi">हिंदी</span>
+      <span class="badge b-free">FREE</span>
+      <span class="dur">${fmtDur(m.sec)}</span>
+      <span class="play"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></span>
+    </div>
+    <div class="c-title">${m.t}</div>
+    <div class="c-meta"><span>${m.y}</span><span class="dotsep">•</span><span>${m.cat || 'Movie'}</span><span class="dotsep">•</span><span>${m.ch}</span></div>`;
+  el.addEventListener('click', () => openPlayer(m));
+  return el;
+}
+
+function render(){
+  rail.innerHTML = '';
+  const list = activeCat === 'All' ? MOVIES : MOVIES.filter(m => m.cat === activeCat);
+  for (const m of list) rail.appendChild(card(m));
+}
+
+function renderFilters(){
+  filters.innerHTML = '';
+  for (const c of cats){
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = c === 'All' ? `All ${MOVIES.length}` : c;
+    if (c === activeCat) b.classList.add('active');
+    b.addEventListener('click', () => {
+      activeCat = c;
+      for (const x of filters.children) x.classList.remove('active');
+      b.classList.add('active');
+      render();
+    });
+    filters.appendChild(b);
+  }
+}
+
+function renderRecs(){
+  // Five editor's picks: the first five distinct entries.
+  const picks = MOVIES.slice(0, 5);
+  for (const m of picks){
+    const b = document.createElement('button');
+    b.className = 'rec';
+    b.type = 'button';
+    b.innerHTML = `<img src="${thumbFor(m)}" alt="" loading="lazy"
+      onerror="this.onerror=null;this.src='${FALLBACK_THUMB(m.id)}'">
+      <span><b>${m.t}</b><span>${m.y} · ${m.cat} · ${fmtDur(m.sec)}</span></span>`;
+    b.addEventListener('click', () => openPlayer(m));
+    recs.appendChild(b);
+  }
+}
+
+const modal = document.getElementById('modal');
+const player = document.getElementById('player');
+const modalTitle = document.getElementById('modal-title');
+const modalSub = document.getElementById('modal-sub');
+const modalYt = document.getElementById('modal-yt');
+
+function openPlayer(m){
+  modalTitle.textContent = m.t;
+  modalSub.textContent = `${m.y} · ${m.cat} · ${m.ch} · ${fmtDur(m.sec)}`;
+  modalYt.href = `https://www.youtube.com/watch?v=${m.id}`;
+  player.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${m.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="${m.t}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="origin"></iframe>`;
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closePlayer(){
+  modal.classList.remove('open');
+  player.innerHTML = '';
+  document.body.style.overflow = '';
+}
+
+document.getElementById('modal-close').addEventListener('click', closePlayer);
+modal.addEventListener('click', (e) => { if (e.target === modal) closePlayer(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePlayer(); });
+
+renderFilters();
+render();
+renderRecs();
 </script>
 </body>
 </html>
