@@ -65,8 +65,8 @@ jobs:
             exit 1
           fi
           # The endpoint gates itself: it only prepares inside the planner
-          # window, respects autoPrepare / batch size, and backs off for an
-          # hour after a failed run or 18 hours after a completed slate.
+          # window, respects autoPrepare / batch size, and backs off for
+          # 45 minutes after a failed run or 18 hours after a completed slate.
           curl --fail-with-body --silent --show-error \
             --max-time 900 \
             -X POST "${TOTT_SITE_URL%/}/api/upcoming/prepare" \

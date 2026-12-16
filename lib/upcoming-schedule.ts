@@ -923,8 +923,11 @@ export function autoPrepareDecision(input: {
         skip: "The last slate was partially filled under 2 hours ago; topping it up next tick.",
       };
     }
-    if (lastPrepare.status === "error" && elapsed < 60 * 60 * 1000) {
-      return { targetPublishAt: target, skip: "Last prepare failed under an hour ago; retrying next hour." };
+    // Hourly ticks land at :30 and a failed run can take a minute, so a full
+    // 60 minute backoff would skip the very next tick. 45 minutes keeps the
+    // "retry on the next hourly tick" behaviour intact.
+    if (lastPrepare.status === "error" && elapsed < 45 * 60 * 1000) {
+      return { targetPublishAt: target, skip: "Last prepare failed under 45 minutes ago; retrying on the next hourly tick." };
     }
   }
   return { targetPublishAt: target };

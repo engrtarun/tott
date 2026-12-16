@@ -425,7 +425,7 @@ test("nextUpcomingAt returns earliest scheduled future publish or null", () => {
   assert.equal(nextUpcomingAt([], now), null);
 });
 
-test("autoPrepareDecision: window, batch full, dedupe within 18h, error retry after 1h", () => {
+test("autoPrepareDecision: window, batch full, dedupe within 18h, error retry after 45m", () => {
   const target = new Date(ist(2026, 12, 17, 8, 0)).toISOString();
   const now = ist(2026, 12, 16, 9, 0);
   const settings = DEFAULT_UPCOMING_SETTINGS;
@@ -468,6 +468,13 @@ test("autoPrepareDecision: window, batch full, dedupe within 18h, error retry af
     lastPrepare: { ...lastPrepare, status: "error", finishedAt: new Date(now - 10 * 60_000).toISOString() },
   });
   assert.ok(failedRecently.skip);
+  const failedNextTick = autoPrepareDecision({
+    now,
+    settings,
+    scheduledForTarget: 0,
+    lastPrepare: { ...lastPrepare, status: "error", finishedAt: new Date(now - 46 * 60_000).toISOString() },
+  });
+  assert.equal(failedNextTick.skip, undefined);
   const failedLongAgo = autoPrepareDecision({
     now,
     settings,
