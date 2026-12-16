@@ -3,18 +3,20 @@
  *
  * Two providers, chosen automatically:
  *
- *  1. Workers AI (`env.AI`, model @cf/black-forest-labs/flux-2-klein-9b).
- *     Runs inside the deployed Worker itself — no bridge, no tunnel, no
- *     captcha. This is the production path: it accepts a reference image, so a
- *     16:9 thumbnail can be outpainted into a real 2:3 poster with the actors
- *     and title lettering preserved. The input has to be multipart; the model
- *     rejects a plain JSON body with "required properties at '/' are multipart".
+ *  1. The qwen-reverse bridge (scripts/qwen-bridge.py) — the primary
+ *     generator whenever `QWEN_IMAGE_URL` is configured. The admin's policy is
+ *     "no Cloudflare AI": the live site generates through Qwen web (the same
+ *     chat.qwen.ai image-edit flow that works in a browser: attach a
+ *     thumbnail, get the extended frame back), and a Qwen failure must surface
+ *     as a Qwen error instead of silently switching providers.
  *
- *  2. The local qwen-reverse bridge (scripts/qwen-bridge.py), used by
- *     `next dev` and by anyone who has not deployed yet. It is also the only
- *     fallback for a reference-image request, and only when QWEN_IMAGE_URL was
- *     configured on purpose — a silent text-to-image poster is worse than a
- *     visible error.
+ *  2. Workers AI (`env.AI`, model @cf/black-forest-labs/flux-2-klein-9b) —
+ *     only when no bridge is configured (local dev or a deployment that has
+ *     never set QWEN_IMAGE_URL). It accepts a reference image, so a 16:9
+ *     thumbnail can be outpainted into a real 2:3 poster. The input has to be
+ *     multipart; the model rejects a plain JSON body with "required
+ *     properties at '/' are multipart". Note the free tier is 10,000
+ *     neurons/day and returns 4006 once exhausted.
  *
  * Nothing here is imported by client components: the AI binding and the bridge
  * URL stay on the server.
@@ -142,16 +144,24 @@ export function workersAiSize(ratio: ImageAspectRatio): [number, number] {
 
 export async function bridgeHealth(timeoutMs = 5000): Promise<BridgeHealth> {
   const bridge = imageBridgeUrl();
-  const ai = await workersAi();
-  if (ai) {
-    return {
-      online: true,
-      provider: "workers-ai",
-      bridge,
-      model: workersAiModel(),
-      // FLUX.2 klein takes up to four reference images.
-      supportsImage: true,
-    };
+
+  // A configured bridge wins over the binding: the badge must report the
+  // backend that actually generates (Qwen on the live site), not a Workers AI
+  // binding that is never called. The binding is only shown when no bridge
+  // URL exists at all — local dev without QWEN_IMAGE_URL, or a deployment
+  // that has never wired the bridge.
+  if (!imageBridgeConfigured()) {
+    const ai = await workersAi();
+    if (ai) {
+      return {
+        online: true,
+        provider: "workers-ai",
+        bridge,
+        model: workersAiModel(),
+        // FLUX.2 klein takes up to four reference images.
+        supportsImage: true,
+      };
+    }
   }
 
   try {
@@ -427,6 +437,14 @@ export async function generateImage(options: {
   const prompt = options.prompt.trim();
   if (prompt.length < 3) throw new Error("Prompt is too short");
   const aspectRatio = options.aspectRatio ?? "2:3";
+
+  // Qwen first: when a bridge URL is configured the deployment generates
+  // through Qwen on purpose (admin decision — no Cloudflare AI). There is no
+  // silent fallback: a Qwen/session/WAF failure has to reach the admin as a
+  // Qwen error, otherwise a poster would quietly come from another model.
+  if (imageBridgeConfigured()) {
+    return bridgeGenerate({ prompt, aspectRatio, image: options.image });
+  }
 
   const ai = await workersAi();
   if (ai) {
