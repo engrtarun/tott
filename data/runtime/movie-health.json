@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T02:01:19.056Z",
+  "updatedAt": "2026-12-16T02:01:46.822Z",
   "lastRun": {
     "id": "7056b3b3-1659-449f-8b4a-835b0c9451ea",
     "startedAt": "2026-12-16T01:57:44.996Z",
@@ -63,7 +63,8 @@
       "checkedAt": "2026-12-16T02:01:19.056Z",
       "status": "ok",
       "reason": "Playable and embeddable",
-      "decision": "pending"
+      "decision": "hide",
+      "decidedAt": "2026-12-16T02:01:46.822Z"
     },
     "DbNsEXLKSkA": {
       "id": "DbNsEXLKSkA",
