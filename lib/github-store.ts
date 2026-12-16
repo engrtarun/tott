@@ -39,6 +39,23 @@ export function githubStorageAvailable(): boolean {
   return githubConfig() !== null;
 }
 
+/**
+ * Branch generated artwork is committed to.
+ *
+ * Binary blobs never belong on the release branch: every poster would ride
+ * along in every clone and in Pages' build context. `GITHUB_ARTWORK_BRANCH`
+ * moves them to their own branch (created from main, so files committed there
+ * before the split stay readable), and a weekly workflow squashes that
+ * branch's history so it cannot grow without bound.
+ *
+ * Unset = fall back to the configured state branch (previous behaviour).
+ */
+export function artworkBranch(): string | undefined {
+  const explicit = (process.env.GITHUB_ARTWORK_BRANCH || "").trim();
+  if (explicit) return explicit;
+  return githubConfig()?.branch;
+}
+
 function githubHeaders(token: string): Record<string, string> {
   return {
     // GitHub's REST API rejects requests without a User-Agent. Node's fetch
@@ -129,11 +146,14 @@ export async function writeGitHubBinary(
   path: string,
   bytes: Uint8Array,
   message: string,
+  /** Branch override; defaults to the configured state branch. */
+  branch?: string,
 ): Promise<void> {
   const config = githubConfig();
   if (!config) {
     throw new Error("GitHub storage is not configured (set GITHUB_TOKEN and GITHUB_REPO).");
   }
+  const target = branch || config.branch;
 
   const clean = path.replace(/^\/+/, "");
   const url = new URL(`/repos/${config.repo}/contents/${clean}`, GITHUB_API).toString();
@@ -144,7 +164,7 @@ export async function writeGitHubBinary(
     let sha: string | undefined;
     try {
       const existing = await fetch(
-        `${url}${config.branch ? `?ref=${encodeURIComponent(config.branch)}` : ""}`,
+        `${url}${target ? `?ref=${encodeURIComponent(target)}` : ""}`,
         { headers: githubHeaders(config.token), signal: AbortSignal.timeout(20_000) },
       );
       if (existing.ok) sha = ((await existing.json()) as GitHubContent).sha;
@@ -158,7 +178,7 @@ export async function writeGitHubBinary(
       body: JSON.stringify({
         message: commitMessage,
         content,
-        ...(config.branch ? { branch: config.branch } : {}),
+        ...(target ? { branch: target } : {}),
         ...(sha ? { sha } : {}),
       }),
       signal: AbortSignal.timeout(60_000),
@@ -168,6 +188,70 @@ export async function writeGitHubBinary(
     const raw = await response.text();
     if ((response.status === 409 || response.status === 422) && attempt === 0) continue;
     throw new Error(`GitHub ${response.status}: ${raw.slice(0, 300)}`);
+  }
+}
+
+/** File names sitting directly under a repo directory (for pruning). */
+export async function listGitHubDir(dir: string, branch?: string): Promise<string[]> {
+  const config = githubConfig();
+  if (!config) return [];
+  const target = branch || config.branch;
+  const url = new URL(`/repos/${config.repo}/contents/${dir}`, GITHUB_API);
+  if (target) url.searchParams.set("ref", target);
+
+  const response = await fetch(url.toString(), {
+    headers: githubHeaders(config.token),
+    signal: AbortSignal.timeout(20_000),
+  });
+  if (response.status === 404) return [];
+  if (!response.ok) return [];
+
+  const body = (await response.json().catch(() => null)) as
+    | Array<{ name?: string; type?: string }>
+    | null;
+  if (!Array.isArray(body)) return [];
+  return body
+    .filter((entry) => entry?.type === "file" && typeof entry.name === "string")
+    .map((entry) => entry.name as string);
+}
+
+/**
+ * Removes a committed file. Best effort on purpose: a prune that fails must
+ * never fail the persist that just wrote the new image.
+ */
+export async function deleteGitHubFile(
+  path: string,
+  message: string,
+  branch?: string,
+): Promise<boolean> {
+  const config = githubConfig();
+  if (!config) return false;
+  const target = branch || config.branch;
+  const clean = path.replace(/^\/+/, "");
+
+  try {
+    const url = new URL(`/repos/${config.repo}/contents/${clean}`, GITHUB_API);
+    if (target) url.searchParams.set("ref", target);
+    const existing = await fetch(url.toString(), {
+      headers: githubHeaders(config.token),
+      signal: AbortSignal.timeout(20_000),
+    });
+    if (!existing.ok) return false;
+    const { sha } = (await existing.json()) as GitHubContent;
+
+    const response = await fetch(url.toString(), {
+      method: "DELETE",
+      headers: { ...githubHeaders(config.token), "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message: `[Skip CI] ${message}`.slice(0, 200),
+        sha,
+        ...(target ? { branch: target } : {}),
+      }),
+      signal: AbortSignal.timeout(30_000),
+    });
+    return response.ok;
+  } catch {
+    return false;
   }
 }
 

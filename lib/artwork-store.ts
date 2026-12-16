@@ -1,4 +1,4 @@
-import { githubConfig, writeGitHubBinary } from "./github-store";
+import { artworkBranch, deleteGitHubFile, githubConfig, listGitHubDir, writeGitHubBinary } from "./github-store";
 import type { GeneratedImage } from "./image-gen";
 
 /**
@@ -72,10 +72,25 @@ async function storeImage(
   const file = `${id.replace(/[^A-Za-z0-9._-]/g, "-")}.${decoded.ext}`;
 
   if (githubConfig()) {
+    const branch = artworkBranch();
+    const dir = `public/artwork/${kind}`;
     await writeGitHubBinary(
-      `public/artwork/${kind}/${file}`,
+      `${dir}/${file}`,
       decoded.bytes,
       `artwork: ${kind} image for ${id}`,
+      branch,
+    );
+    // Prune: regenerating the same id in another format must not leave the
+    // old bytes behind. Rejected candidates never reach this function at all
+    // (persist runs only when the admin accepts a render), so this is the
+    // only stale file that can exist.
+    const base = file.slice(0, file.length - decoded.ext.length - 1);
+    const siblings = await listGitHubDir(dir, branch);
+    const stale = siblings.filter((name) => name.startsWith(`${base}.`) && name !== file);
+    await Promise.all(
+      stale.map((name) =>
+        deleteGitHubFile(`${dir}/${name}`, `artwork: prune superseded ${kind} for ${id}`, branch),
+      ),
     );
     return `/api/artwork/${kind}/${file}`;
   }

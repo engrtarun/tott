@@ -49,6 +49,10 @@ export type BridgeHealth = {
   bridge: string;
   model?: string;
   supportsImage?: boolean;
+  /** Qwen access-token expiry, epoch **seconds** (from the bridge /health). */
+  tokenExpiresAt?: number;
+  /** Bridge-side flag: is the token itself still accepted upstream. */
+  authenticated?: boolean;
   error?: string;
 };
 
@@ -167,6 +171,8 @@ export async function bridgeHealth(timeoutMs = 5000): Promise<BridgeHealth> {
     const body = (await response.json().catch(() => ({}))) as {
       model?: unknown;
       supports_image?: unknown;
+      qwen_token_expires_at?: unknown;
+      qwen_authenticated?: unknown;
     };
     return {
       online: true,
@@ -174,6 +180,13 @@ export async function bridgeHealth(timeoutMs = 5000): Promise<BridgeHealth> {
       bridge,
       model: typeof body.model === "string" ? body.model : undefined,
       supportsImage: body.supports_image === true,
+      tokenExpiresAt:
+        typeof body.qwen_token_expires_at === "number" &&
+        Number.isFinite(body.qwen_token_expires_at)
+          ? body.qwen_token_expires_at
+          : undefined,
+      authenticated:
+        typeof body.qwen_authenticated === "boolean" ? body.qwen_authenticated : undefined,
     };
   } catch (error) {
     return { online: false, provider: "none", bridge, error: (error as Error).message };

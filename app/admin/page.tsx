@@ -33,6 +33,7 @@ type ShaperBadge = {
   blockReason?: string;
   /** Derived when the payload arrives (render must stay pure). */
   blocked?: boolean;
+  renderStats?: { lastMs?: number; avgMs?: number; samples?: number; failures?: number };
 };
 
 /** Normalise a shaper payload from the API and precompute the paused flag. */
@@ -80,6 +81,12 @@ export default function AdminPage() {
   const [artReference, setArtReference] = useState("");
   const [artSupportsImage, setArtSupportsImage] = useState(false);
   const [artShaper, setArtShaper] = useState<ShaperBadge | null>(null);
+  // Qwen access-token countdown (epoch seconds from the bridge /health).
+  // Remaining seconds live in state so render stays pure: only the interval
+  // below is allowed to read the clock.
+  const [artTokenExpiry, setArtTokenExpiry] = useState<number | null>(null);
+  const [artTokenRemaining, setArtTokenRemaining] = useState<number | null>(null);
+  const [artTokenAuthed, setArtTokenAuthed] = useState<boolean | null>(null);
   
   // OMDB State
   const [omdbTitle, setOmdbTitle] = useState("");
@@ -192,10 +199,34 @@ export default function AdminPage() {
           setArtBridge(typeof data.bridge === "string" ? data.bridge : "");
           setArtSupportsImage(data.supportsImage === true);
           setArtShaper(toShaperBadge(data.shaper));
+          const expiry =
+            typeof data.tokenExpiresAt === "number" && Number.isFinite(data.tokenExpiresAt)
+              ? data.tokenExpiresAt
+              : null;
+          setArtTokenExpiry(expiry);
+          // Seed here (a fetch callback), so the effect below only has to
+          // refresh it on a timer.
+          setArtTokenRemaining(
+            expiry ? Math.max(0, Math.floor(expiry - Date.now() / 1000)) : null,
+          );
+          setArtTokenAuthed(
+            typeof data.authenticated === "boolean" ? data.authenticated : null,
+          );
         })
         .catch(() => setArtStatus("offline"));
     }
   }, [isAuthenticated]);
+
+  // Refresh the Qwen token countdown on a timer; the value itself is seeded
+  // by the health fetch. The clock is read inside the interval callback, never
+  // during render.
+  useEffect(() => {
+    if (!artTokenExpiry) return;
+    const timer = setInterval(() => {
+      setArtTokenRemaining(Math.max(0, Math.floor(artTokenExpiry - Date.now() / 1000)));
+    }, 10_000);
+    return () => clearInterval(timer);
+  }, [artTokenExpiry]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -809,7 +840,21 @@ export default function AdminPage() {
                           ? "border-red-500/40 bg-red-500/10 text-red-400"
                           : "border-zinc-600 bg-zinc-800 text-zinc-400"
                       }`}
-                      title="Artwork budget: accepted images per hour and upstream renders per hour"
+                      title={`Artwork budget: ${
+                        artShaper.imagesInWindow ?? 0
+                      }/${artShaper.imageCap ?? 10} images, ${
+                        artShaper.rendersInWindow ?? 0
+                      }/${artShaper.renderCap ?? 20} renders${
+                        artShaper.renderStats?.samples
+                          ? `, avg ${Math.round((artShaper.renderStats.avgMs ?? 0) / 1000)}s over ${
+                              artShaper.renderStats.samples
+                            } renders`
+                          : ""
+                      }${
+                        artShaper.renderStats?.failures
+                          ? `, ${artShaper.renderStats.failures} failures`
+                          : ""
+                      }`}
                     >
                       {(artShaper.blocked ?? false)
                         ? `Paused${
@@ -824,7 +869,33 @@ export default function AdminPage() {
                             artShaper.rendersInWindow ?? 0
                           }/${artShaper.renderCap ?? 20} renders${
                             artShaper.queued ? ` · ${artShaper.queued} queued` : ""
+                          }${
+                            artShaper.renderStats?.samples
+                              ? ` · ${Math.round((artShaper.renderStats.avgMs ?? 0) / 1000)}s avg`
+                              : ""
+                          }${
+                            artShaper.renderStats?.failures
+                              ? ` · ${artShaper.renderStats.failures}✗`
+                              : ""
                           }`}
+                    </span>
+                  )}
+                  {artProvider === "qwen-bridge" &&
+                    artTokenExpiry !== null &&
+                    artTokenRemaining !== null && (
+                    <span
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[10px] font-bold ${
+                        artTokenAuthed === false || artTokenRemaining < 120
+                          ? "border-amber-500/40 bg-amber-500/10 text-amber-400"
+                          : "border-zinc-600 bg-zinc-800 text-zinc-400"
+                      }`}
+                      title="Qwen access token (~15 min); the bridge mints a fresh one automatically"
+                    >
+                      {artTokenAuthed === false
+                        ? "token expired · bridge refresh"
+                        : `token ${Math.floor(artTokenRemaining / 60)}:${String(
+                            artTokenRemaining % 60,
+                          ).padStart(2, "0")}`}
                     </span>
                   )}
                 </div>

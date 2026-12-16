@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { githubConfig } from "@/lib/github-store";
+import { artworkBranch, githubConfig } from "@/lib/github-store";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -55,7 +55,10 @@ export async function GET(
 
   const repoPath = [REPO_DIR, ...segments].join("/");
   const url = new URL(`/repos/${config.repo}/contents/${repoPath}`, GITHUB_API);
-  if (config.branch) url.searchParams.set("ref", config.branch);
+  // Artwork lives on its own branch when configured; the release branch is
+  // only the fallback for files committed before that split.
+  const ref = artworkBranch();
+  if (ref) url.searchParams.set("ref", ref);
 
   const response = await fetch(url.toString(), {
     headers: {

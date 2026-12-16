@@ -54,6 +54,12 @@ export type ShaperStatus = {
   blockedUntil: number;
   blockReason: string;
   lastFailure: { message: string; at: number; kind: FailureKind } | null;
+  /**
+   * Measurement: how long recent upstream renders actually took and how many
+   * failed. In-memory over the last renders, not windowed — the badge reads
+   * it to answer "is this run healthy" at a glance.
+   */
+  renderStats: { lastMs: number; avgMs: number; samples: number; failures: number };
 };
 
 /** Thrown when the budget, the cooldown or the max wait says "not now". */
@@ -108,6 +114,8 @@ export class RateShaper {
   private blockReason = "";
   private lastFailure: { message: string; at: number; kind: FailureKind } | null = null;
   private timer: ReturnType<typeof setTimeout> | null = null;
+  private durations: number[] = [];
+  private failures = 0;
 
   constructor(opts: ShaperOptions) {
     this.opts = opts;
@@ -127,7 +135,25 @@ export class RateShaper {
       blockedUntil: this.blockedUntil,
       blockReason: this.blockReason,
       lastFailure: this.lastFailure,
+      renderStats: this.currentRenderStats(),
     };
+  }
+
+  private currentRenderStats(): ShaperStatus["renderStats"] {
+    const samples = this.durations.length;
+    const total = this.durations.reduce((sum, ms) => sum + ms, 0);
+    return {
+      lastMs: samples > 0 ? this.durations[samples - 1] : 0,
+      avgMs: samples > 0 ? Math.round(total / samples) : 0,
+      samples,
+      failures: this.failures,
+    };
+  }
+
+  private recordDuration(ms: number): void {
+    // Last 20 renders: enough to see a slowdown, small enough to ignore.
+    this.durations.push(ms);
+    if (this.durations.length > 20) this.durations.shift();
   }
 
   /**
@@ -200,12 +226,15 @@ export class RateShaper {
     });
 
     this.running = true;
+    const started = Date.now();
     try {
       return await fn();
     } catch (error) {
+      this.failures += 1;
       this.noteFailure(error as Error);
       throw error;
     } finally {
+      this.recordDuration(Date.now() - started);
       this.running = false;
       this.lastRenderEndAt = Date.now();
       this.gapTarget =

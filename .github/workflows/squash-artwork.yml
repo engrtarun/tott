@@ -1,0 +1,48 @@
+name: Squash artwork branch
+
+on:
+  schedule:
+    # Weekly (Monday 04:17 UTC). Accepted artwork lands on the `artwork`
+    # branch one commit per image; squashing it there keeps clones and the
+    # Pages build context from growing with every poster. The release branch
+    # is untouched.
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: squash-artwork
+  cancel-in-progress: false
+
+jobs:
+  squash:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Git context only: the artwork branch may not exist yet, and a missing
+      # ref would fail the checkout itself.
+      - name: Check out the release branch
+        uses: actions/checkout@v4
+
+      - name: Rebuild the artwork branch as a single commit
+        env:
+          BRANCH: artwork
+        run: |
+          set -euo pipefail
+          if ! git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
+            echo "No '$BRANCH' branch yet — nothing to squash."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin "$BRANCH"
+          git checkout -B "$BRANCH" "origin/$BRANCH"
+          # Orphan commit keeps every file, drops every parent: history becomes
+          # one commit instead of one-per-image.
+          git checkout --orphan squashed
+          git add -A
+          git commit -m "[Skip CI] art: weekly artwork squash ($(date -u +%F))"
+          git push --force origin "HEAD:refs/heads/$BRANCH"
+          echo "Squashed '$BRANCH' to a single commit."
