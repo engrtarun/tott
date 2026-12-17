@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T05:14:20.617Z",
+  "updatedAt": "2026-12-17T05:30:48.042Z",
   "settings": {
     "autoPrepare": true,
     "autoPublish": true,
@@ -145,9 +145,160 @@
           "score": 90
         }
       }
+    },
+    {
+      "id": "up-mxr4fb7zrql6-inception",
+      "title": "Inception",
+      "year": "2010",
+      "description": "A skilled thief leads a team into layered dreams to plant an idea, blurring reality and illusion.",
+      "language": "Hindi",
+      "genre": "Sci-Fi",
+      "quality": "720p",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "Christopher Nolan",
+      "stars": "Leonardo DiCaprio, Joseph Gordon-Levitt",
+      "poster": "https://i.ytimg.com/vi/8hP9D6kZseM/maxresdefault.jpg",
+      "trailerVideoId": "8hP9D6kZseM",
+      "movieVideoId": "uecADKc-th0",
+      "publishAt": "2026-12-18T02:30:00.000Z",
+      "preparedAt": "2026-12-17T05:30:33.448Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "workflow-dispatch"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "https://i.ytimg.com/vi/8hP9D6kZseM/maxresdefault.jpg",
+          "source": "youtube"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "8hP9D6kZseM",
+          "title": "Inception - Official Trailer [HD]",
+          "channel": "BoxOfficeSmashers",
+          "durationSeconds": 84,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "uecADKc-th0",
+          "title": "Inception 2010 Full Movie HD In Hindi Dubbed | Leonardo DiCaprio | Cillian Murphy | Facts & Story",
+          "channel": "FactoBolly",
+          "durationSeconds": 7650,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-mxr4fc6icmsf-interstellar",
+      "title": "Interstellar",
+      "year": "2014",
+      "description": "Explorers travel through a wormhole to find a new habitable world for a dying Earth.",
+      "language": "Hindi",
+      "genre": "Sci-Fi",
+      "quality": "720p",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "Christopher Nolan",
+      "stars": "Matthew McConaughey, Anne Hathaway",
+      "poster": "https://i.ytimg.com/vi/Lm8p5rlrSkY/maxresdefault.jpg",
+      "trailerVideoId": "Lm8p5rlrSkY",
+      "movieVideoId": "VSuF_hK3qMI",
+      "publishAt": "2026-12-18T02:30:00.000Z",
+      "preparedAt": "2026-12-17T05:30:33.448Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "workflow-dispatch"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "https://i.ytimg.com/vi/Lm8p5rlrSkY/maxresdefault.jpg",
+          "source": "youtube"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "Lm8p5rlrSkY",
+          "title": "Interstellar Official Trailer #2 (2014) - Matthew McConaughey, Christopher Nolan Sci-Fi Movie HD",
+          "channel": "Rotten Tomatoes Trailers",
+          "durationSeconds": 154,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "VSuF_hK3qMI",
+          "title": "Interstellar (2014) Malayalam Explanation | നോളചരിതം | Perfect Film in All manner | CinemaStellar",
+          "channel": "CinemaStellar",
+          "durationSeconds": 2093,
+          "score": 65
+        }
+      }
     }
   ],
   "runs": [
+    {
+      "id": "mxr4f0x4-snmna7",
+      "kind": "prepare",
+      "startedAt": "2026-12-17T05:30:33.448Z",
+      "finishedAt": "2026-12-17T05:30:48.042Z",
+      "trigger": "workflow-dispatch",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "targetPublishAt": "2026-12-18T02:30:00.000Z",
+      "status": "ok",
+      "summary": {
+        "requested": 2,
+        "proposed": 5,
+        "accepted": 2,
+        "rejected": 1,
+        "published": 0,
+        "failed": 0
+      },
+      "items": [
+        {
+          "title": "The Dark Knight",
+          "year": "2008",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer abER52pzkG0: published in 2014, outside the 2007–2009 release window",
+          "failures": [
+            "trailer abER52pzkG0: published in 2014, outside the 2007–2009 release window",
+            "trailer EXeTwQWrcwY: published in 2013, outside the 2007–2009 release window",
+            "trailer RbMnzkcknQ8: published in 2012, outside the 2007–2009 release window",
+            "trailer TQfATDZY5Y4: published in 2013, outside the 2007–2009 release window",
+            "trailer kmJLuwP3MbY: published in 2011, outside the 2007–2009 release window",
+            "trailer g8evyE9TuYk: published in 2012, outside the 2007–2009 release window",
+            "trailer z5Humz3ONgk: teaser, not a trailer; published in 2011, outside the 2007–2009 release window",
+            "trailer GokKUqLcvD8: published in 2011, outside the 2007–2009 release window"
+          ]
+        },
+        {
+          "title": "Inception",
+          "year": "2010",
+          "action": "scheduled",
+          "reason": "Verified poster (youtube), trailer (score 110) and free/embeddable full movie (128m, score 100)",
+          "poster": "https://i.ytimg.com/vi/8hP9D6kZseM/maxresdefault.jpg",
+          "trailerVideoId": "8hP9D6kZseM",
+          "movieVideoId": "uecADKc-th0"
+        },
+        {
+          "title": "Interstellar",
+          "year": "2014",
+          "action": "scheduled",
+          "reason": "Verified poster (youtube), trailer (score 110) and free/embeddable full movie (35m, score 65)",
+          "poster": "https://i.ytimg.com/vi/Lm8p5rlrSkY/maxresdefault.jpg",
+          "trailerVideoId": "Lm8p5rlrSkY",
+          "movieVideoId": "VSuF_hK3qMI"
+        }
+      ]
+    },
     {
       "id": "mxr3txlp-qnr7xo",
       "kind": "prepare",
