@@ -317,6 +317,8 @@ export async function runAssistantTurn(input: TurnInput): Promise<AssistantTurnR
           name: call.function.name,
           arguments: call.function.arguments || "{}",
         },
+        // Gemini 3 requires its thought_signature back on the next round.
+        ...(call.extra_content ? { extra_content: call.extra_content } : {}),
       })),
     });
 

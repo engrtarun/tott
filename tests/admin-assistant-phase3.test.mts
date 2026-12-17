@@ -19,6 +19,7 @@ import {
 } from "../lib/admin-assistant/budgets.ts";
 import { buildUpcomingDigest } from "../lib/admin-assistant/upcoming-digest.ts";
 import { buildTimelineItems } from "../lib/admin-assistant/timeline.ts";
+import { normalizeToolCalls } from "../lib/admin-assistant/protocol.ts";
 import {
   buildTurnPrompt,
   fitRequestMessages,
@@ -231,6 +232,43 @@ test("buildTimelineItems indexes only admin prompts with previews and attachment
   assert.equal(items[1].fullText, "[1 image]");
   assert.ok(items[2].preview.endsWith("…"));
   assert.ok(items[2].preview.length <= 78);
+});
+
+test("Gemini thought signatures survive tool-call normalization and compaction", () => {
+  const [call] = normalizeToolCalls([
+    {
+      id: "call_1",
+      type: "function",
+      function: { name: "list_upcoming", arguments: '{"day":"kal"}' },
+      extra_content: { google: { thought_signature: "sig_abc123" } },
+    },
+  ]);
+  assert.equal(call.function.name, "list_upcoming");
+  assert.deepEqual(call.extra_content, { google: { thought_signature: "sig_abc123" } });
+
+  // Plain providers do not gain an extra_content key.
+  const [plain] = normalizeToolCalls([
+    { id: "call_2", type: "function", function: { name: "get_health", arguments: "{}" } },
+  ]);
+  assert.equal("extra_content" in plain, false);
+
+  // Compaction keeps assistant tool_calls intact (signature must be echoed back).
+  const compacted = fitRequestMessages(
+    [
+      { role: "user", content: "Next on ToTT ka kal ka schedule batao" },
+      {
+        role: "assistant",
+        content: "",
+        tool_calls: [call],
+      },
+      { role: "tool", tool_call_id: "call_1", name: "list_upcoming", content: "x".repeat(40_000) },
+    ],
+    { toolContextChars: 2_000, toolMessageChars: 2_000 },
+  );
+  assert.deepEqual(compacted[1].tool_calls?.[0].extra_content, {
+    google: { thought_signature: "sig_abc123" },
+  });
+  assert.ok(compacted[2].content.length < 40_000);
 });
 
 test("system prompt carries IST time, language mirror and the list_upcoming rule", () => {

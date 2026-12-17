@@ -10,6 +10,7 @@
 import { groqFallbackChain, isGroqModelRetryableError } from "@/lib/groq-models";
 import { listModels, resolveProviderKey } from "@/lib/settings-store";
 import type { ProviderAttempt } from "./types";
+import { normalizeToolCalls } from "./protocol";
 import { errorClassFor } from "./protocol";
 import {
   budgetForProvider,
@@ -27,6 +28,7 @@ import {
 
 export {
   deriveTitle,
+  normalizeToolCalls,
   parseAssistantReply,
   type ParsedAction,
   type ParsedAssistantReply,
@@ -45,6 +47,12 @@ export type ProviderToolCall = {
   id: string;
   type: "function";
   function: { name: string; arguments: string };
+  /**
+   * Opaque provider metadata that must be echoed back with the call in later
+   * turns. Gemini 3 returns `{ google: { thought_signature } }` here and
+   * rejects the follow-up request with HTTP 400 when it is dropped.
+   */
+  extra_content?: Record<string, unknown>;
 };
 
 export type ChatRole = "system" | "user" | "assistant" | "tool";
@@ -91,30 +99,6 @@ type RawCall = {
   /** Cooldown suggested by a 429 (`retry-after` header or error body hint). */
   retryAfterMs?: number;
 };
-
-function normalizeToolCalls(raw: unknown): ProviderToolCall[] {
-  if (!Array.isArray(raw)) return [];
-  const calls: ProviderToolCall[] = [];
-  raw.forEach((entry, index) => {
-    if (!entry || typeof entry !== "object") return;
-    const record = entry as { id?: unknown; function?: { name?: unknown; arguments?: unknown } };
-    const name = typeof record.function?.name === "string" ? record.function.name.trim() : "";
-    if (!name) return;
-    const rawArgs = record.function?.arguments;
-    const args =
-      typeof rawArgs === "string"
-        ? rawArgs
-        : rawArgs && typeof rawArgs === "object"
-          ? JSON.stringify(rawArgs)
-          : "{}";
-    calls.push({
-      id: typeof record.id === "string" && record.id ? record.id : `call_${index}_${Date.now().toString(36)}`,
-      type: "function",
-      function: { name, arguments: args || "{}" },
-    });
-  });
-  return calls;
-}
 
 async function readCompletion(
   response: Response,
@@ -543,9 +527,9 @@ export async function chatComplete({
           lastGeminiError = cooldownFailure("Gemini", model, cooldown);
           continue;
         }
-        const callStarted = Date.now();
-        const call = await callGemini(apiKey, model, messages, maxTokens, temperature, tools);
-        const errorClass = call.ok ? undefined : errorClassFor(call.status, call.error ?? "");
+        let callStarted = Date.now();
+        let call = await callGemini(apiKey, model, messages, maxTokens, temperature, tools);
+        let errorClass = call.ok ? undefined : errorClassFor(call.status, call.error ?? "");
         attempts.push({
           provider: "gemini",
           model,
@@ -553,6 +537,21 @@ export async function chatComplete({
           ms: Date.now() - callStarted,
           ...(errorClass ? { errorClass } : {}),
         });
+        // Gemini 3 occasionally answers 503 during demand spikes; one short
+        // retry recovers without surfacing a provider error to the admin.
+        if (!call.ok && call.status === 503) {
+          await new Promise((resolve) => setTimeout(resolve, 900));
+          callStarted = Date.now();
+          call = await callGemini(apiKey, model, messages, maxTokens, temperature, tools);
+          errorClass = call.ok ? undefined : errorClassFor(call.status, call.error ?? "");
+          attempts.push({
+            provider: "gemini",
+            model,
+            ok: call.ok,
+            ms: Date.now() - callStarted,
+            ...(errorClass ? { errorClass } : {}),
+          });
+        }
         if (call.ok) {
           return {
             ok: true,

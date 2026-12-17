@@ -10,6 +10,57 @@ export type ParsedAction = {
   args: Record<string, unknown>;
 };
 
+export type NormalizedToolCall = {
+  id: string;
+  type: "function";
+  function: { name: string; arguments: string };
+  /**
+   * Opaque provider metadata to echo back with the call on later rounds.
+   * Gemini 3 returns `{ google: { thought_signature } }` and rejects the
+   * follow-up request when it is dropped.
+   */
+  extra_content?: Record<string, unknown>;
+};
+
+export function normalizeToolCalls(raw: unknown): NormalizedToolCall[] {
+  if (!Array.isArray(raw)) return [];
+  const calls: NormalizedToolCall[] = [];
+  raw.forEach((entry, index) => {
+    if (!entry || typeof entry !== "object") return;
+    const record = entry as {
+      id?: unknown;
+      function?: { name?: unknown; arguments?: unknown };
+      extra_content?: unknown;
+    };
+    const name = typeof record.function?.name === "string" ? record.function.name.trim() : "";
+    if (!name) return;
+    const rawArgs = record.function?.arguments;
+    const args =
+      typeof rawArgs === "string"
+        ? rawArgs
+        : rawArgs && typeof rawArgs === "object"
+          ? JSON.stringify(rawArgs)
+          : "{}";
+    const extraContent =
+      record.extra_content &&
+      typeof record.extra_content === "object" &&
+      !Array.isArray(record.extra_content) &&
+      Object.keys(record.extra_content).length > 0
+        ? (record.extra_content as Record<string, unknown>)
+        : null;
+    calls.push({
+      id:
+        typeof record.id === "string" && record.id
+          ? record.id
+          : `call_${index}_${Date.now().toString(36)}`,
+      type: "function",
+      function: { name, arguments: args || "{}" },
+      ...(extraContent ? { extra_content: extraContent } : {}),
+    });
+  });
+  return calls;
+}
+
 export type ParsedAssistantReply = {
   reply: string;
   actions: ParsedAction[];
