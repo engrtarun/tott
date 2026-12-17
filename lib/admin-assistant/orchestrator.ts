@@ -1,14 +1,16 @@
 // Turn orchestration for AdminAssistant.
 //
-// One turn = build prompt → ask provider → run requested read tools → repeat
-// (max 4 rounds) → return the final reply plus every trace. The model never
-// receives a mutation tool in this phase, so there is nothing to approve.
+// One turn = build prompt → ask provider (with native function definitions) →
+// run requested read tools → repeat (max 4 rounds) → return the final reply
+// plus every trace. Native OpenAI-compatible tool_calls are preferred; a
+// provider that ignores the tools and answers with the JSON action protocol
+// still works through the tolerant parser.
 
 import { buildSystemPrompt } from "./knowledge";
 import { buildTurnPrompt, formatObservation, formatToolError } from "./context";
-import { chatComplete, type ChatMessage } from "./providers";
+import { chatComplete, type ChatMessage, type ProviderToolCall } from "./providers";
 import { parseAssistantReply } from "./protocol";
-import { runTool, summarizeArgs, toolManifest } from "./tools";
+import { runTool, summarizeArgs, toolDefinitions, toolManifest } from "./tools";
 import type {
   AssistantChatMessage,
   AssistantTurnResponse,
@@ -45,6 +47,18 @@ function safeError(message: string): string {
     .slice(0, 500);
 }
 
+function parseToolArgs(raw: string): Record<string, unknown> {
+  try {
+    const parsed = JSON.parse(raw || "{}") as unknown;
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+      return parsed as Record<string, unknown>;
+    }
+  } catch {
+    // fall through to empty args; validation inside runTool reports the miss
+  }
+  return {};
+}
+
 export type TurnInput = {
   history: AssistantChatMessage[];
   message: string;
@@ -60,6 +74,7 @@ export async function runAssistantTurn(input: TurnInput): Promise<AssistantTurnR
   const system = buildSystemPrompt({ toolManifest: toolManifest() });
   const prompt = buildTurnPrompt({ system, history: input.history, userMessage: message });
   const messages: ChatMessage[] = [...prompt.messages];
+  const tools = toolDefinitions();
 
   const traces: ToolTrace[] = [];
   const attempts: ProviderAttempt[] = [];
@@ -70,10 +85,59 @@ export async function runAssistantTurn(input: TurnInput): Promise<AssistantTurnR
   let finalModel = "";
   let lastReply = "";
 
+  const executeAction = async (
+    tool: string,
+    args: Record<string, unknown>,
+  ): Promise<{ observation: string; resultSummary: string }> => {
+    const argsSummary = summarizeArgs(args);
+    const key = `${tool}:${JSON.stringify(args)}`;
+    const cached = seen.get(key);
+    if (cached) {
+      traces.push({
+        id: traceId(traces.length),
+        tool,
+        argsSummary,
+        status: "skipped",
+        ms: 0,
+        resultSummary: "duplicate call — reused earlier result",
+      });
+      return { observation: cached, resultSummary: "duplicate call — reused earlier result" };
+    }
+
+    const started = Date.now();
+    try {
+      const outcome = await runTool(tool, args);
+      const observation = formatObservation(tool, outcome.data);
+      seen.set(key, observation);
+      traces.push({
+        id: traceId(traces.length),
+        tool,
+        argsSummary,
+        status: "ok",
+        ms: Date.now() - started,
+        resultSummary: outcome.summary.slice(0, 240),
+      });
+      return { observation, resultSummary: outcome.summary.slice(0, 240) };
+    } catch (error) {
+      const failure = formatToolError(tool, safeError((error as Error).message));
+      traces.push({
+        id: traceId(traces.length),
+        tool,
+        argsSummary,
+        status: "error",
+        ms: Date.now() - started,
+        resultSummary: "tool failed",
+        error: safeError((error as Error).message),
+      });
+      return { observation: failure, resultSummary: "tool failed" };
+    }
+  };
+
   for (let round = 0; round < MAX_TOOL_ROUNDS; round += 1) {
     const result = await chatComplete({
       messages,
       provider: input.provider ?? "auto",
+      tools,
     });
     attempts.push(...result.attempts);
 
@@ -105,78 +169,67 @@ export async function runAssistantTurn(input: TurnInput): Promise<AssistantTurnR
     finalModel = result.model;
     const parsed = parseAssistantReply(result.text);
     if (parsed.title && !title) title = parsed.title;
-    if (parsed.reply) lastReply = parsed.reply;
 
-    if (parsed.actions.length === 0) {
-      return {
-        reply: parsed.reply || lastReply || "No reply was produced.",
-        traces,
-        provider: finalProvider,
-        model: finalModel,
-        attempts,
-        rounds,
-        context: {
-          estimatedTokens: prompt.estimatedTokens,
-          historyMessages: prompt.historyMessages,
-          systemChars: prompt.systemChars,
+    // Legacy / fallback path: model answered JSON instead of native tools.
+    if (!result.toolCalls || result.toolCalls.length === 0) {
+      if (parsed.reply) lastReply = parsed.reply;
+      if (parsed.actions.length === 0) {
+        return {
+          reply: parsed.reply || lastReply || "No reply was produced.",
+          traces,
+          provider: finalProvider,
+          model: finalModel,
+          attempts,
+          rounds,
+          context: {
+            estimatedTokens: prompt.estimatedTokens,
+            historyMessages: prompt.historyMessages,
+            systemChars: prompt.systemChars,
+          },
+          ...(title ? { title } : {}),
+        };
+      }
+
+      if (round === MAX_TOOL_ROUNDS - 1) break;
+
+      const actions = parsed.actions.slice(0, MAX_ACTIONS_PER_ROUND);
+      messages.push({ role: "assistant", content: result.text });
+      const observations: string[] = [];
+      for (const action of actions) {
+        const outcome = await executeAction(action.tool, action.args);
+        observations.push(outcome.observation);
+      }
+      messages.push({ role: "user", content: observations.join("\n\n") });
+      rounds += 1;
+      continue;
+    }
+
+    // Native function calling path (Groq gpt-oss, OpenRouter, Qwen).
+    const selectedCalls = result.toolCalls.slice(0, MAX_ACTIONS_PER_ROUND);
+    if (round === MAX_TOOL_ROUNDS - 1) break;
+
+    messages.push({
+      role: "assistant",
+      content: result.text || "",
+      tool_calls: selectedCalls.map<ProviderToolCall>((call) => ({
+        id: call.id,
+        type: "function",
+        function: {
+          name: call.function.name,
+          arguments: call.function.arguments || "{}",
         },
-        ...(title ? { title } : {}),
-      };
+      })),
+    });
+
+    for (const call of selectedCalls) {
+      const outcome = await executeAction(call.function.name, parseToolArgs(call.function.arguments));
+      messages.push({
+        role: "tool",
+        tool_call_id: call.id,
+        name: call.function.name,
+        content: outcome.observation,
+      });
     }
-
-    const actions = parsed.actions.slice(0, MAX_ACTIONS_PER_ROUND);
-    const observations: string[] = [];
-    messages.push({ role: "assistant", content: result.text });
-
-    for (let index = 0; index < actions.length; index += 1) {
-      const action = actions[index];
-      const argsSummary = summarizeArgs(action.args);
-      const key = `${action.tool}:${JSON.stringify(action.args)}`;
-      const cached = seen.get(key);
-
-      if (cached) {
-        traces.push({
-          id: traceId(traces.length),
-          tool: action.tool,
-          argsSummary,
-          status: "skipped",
-          ms: 0,
-          resultSummary: "duplicate call — reused earlier result",
-        });
-        observations.push(cached);
-        continue;
-      }
-
-      const started = Date.now();
-      try {
-        const outcome = await runTool(action.tool, action.args);
-        const observation = formatObservation(action.tool, outcome.data);
-        seen.set(key, observation);
-        observations.push(observation);
-        traces.push({
-          id: traceId(traces.length),
-          tool: action.tool,
-          argsSummary,
-          status: "ok",
-          ms: Date.now() - started,
-          resultSummary: outcome.summary.slice(0, 240),
-        });
-      } catch (error) {
-        const failure = formatToolError(action.tool, safeError((error as Error).message));
-        observations.push(failure);
-        traces.push({
-          id: traceId(traces.length),
-          tool: action.tool,
-          argsSummary,
-          status: "error",
-          ms: Date.now() - started,
-          resultSummary: "tool failed",
-          error: safeError((error as Error).message),
-        });
-      }
-    }
-
-    messages.push({ role: "user", content: observations.join("\n\n") });
     rounds += 1;
   }
 
@@ -184,7 +237,7 @@ export async function runAssistantTurn(input: TurnInput): Promise<AssistantTurnR
   messages.push({
     role: "user",
     content:
-      "Tool round limit reached. Answer now using the observations above. Set actions to [] and put the complete answer in reply.",
+      "Tool round limit reached. Answer now using the observations above. Do not call any tools. Put the complete answer in your reply.",
   });
   const finalResult = await chatComplete({ messages, provider: input.provider ?? "auto" });
   attempts.push(...finalResult.attempts);

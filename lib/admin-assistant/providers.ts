@@ -19,11 +19,31 @@ export {
   type ParsedAssistantReply,
 } from "./protocol";
 
-export type ChatRole = "system" | "user" | "assistant";
+export type ToolDefinition = {
+  type: "function";
+  function: {
+    name: string;
+    description: string;
+    parameters: Record<string, unknown>;
+  };
+};
+
+export type ProviderToolCall = {
+  id: string;
+  type: "function";
+  function: { name: string; arguments: string };
+};
+
+export type ChatRole = "system" | "user" | "assistant" | "tool";
 
 export type ChatMessage = {
   role: ChatRole;
   content: string;
+  /** Assistant→tool calls (native OpenAI-compatible function calling). */
+  tool_calls?: ProviderToolCall[];
+  /** Tool result linkage. */
+  tool_call_id?: string;
+  name?: string;
 };
 
 export type ProviderName = "groq" | "openrouter" | "qwen";
@@ -35,6 +55,7 @@ export type ProviderResult = {
   model: string;
   attempts: ProviderAttempt[];
   error?: string;
+  toolCalls?: ProviderToolCall[];
 };
 
 const DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b";
@@ -50,7 +71,32 @@ type RawCall = {
   text: string;
   error?: string;
   model: string;
+  toolCalls?: ProviderToolCall[];
 };
+
+function normalizeToolCalls(raw: unknown): ProviderToolCall[] {
+  if (!Array.isArray(raw)) return [];
+  const calls: ProviderToolCall[] = [];
+  raw.forEach((entry, index) => {
+    if (!entry || typeof entry !== "object") return;
+    const record = entry as { id?: unknown; function?: { name?: unknown; arguments?: unknown } };
+    const name = typeof record.function?.name === "string" ? record.function.name.trim() : "";
+    if (!name) return;
+    const rawArgs = record.function?.arguments;
+    const args =
+      typeof rawArgs === "string"
+        ? rawArgs
+        : rawArgs && typeof rawArgs === "object"
+          ? JSON.stringify(rawArgs)
+          : "{}";
+    calls.push({
+      id: typeof record.id === "string" && record.id ? record.id : `call_${index}_${Date.now().toString(36)}`,
+      type: "function",
+      function: { name, arguments: args || "{}" },
+    });
+  });
+  return calls;
+}
 
 async function readCompletion(
   response: Response,
@@ -75,14 +121,22 @@ async function readCompletion(
     };
   }
 
-  let body: { choices?: Array<{ message?: { content?: unknown } }> };
+  let body: {
+    choices?: Array<{
+      message?: {
+        content?: unknown;
+        tool_calls?: unknown;
+      };
+    }>;
+  };
   try {
     body = JSON.parse(raw) as typeof body;
   } catch {
     return { ok: false, status: response.status, text: "", error: "Provider returned invalid JSON", model };
   }
 
-  const content = body.choices?.[0]?.message?.content;
+  const message = body.choices?.[0]?.message;
+  const content = message?.content;
   const text =
     typeof content === "string"
       ? content.trim()
@@ -92,11 +146,17 @@ async function readCompletion(
             .join("\n")
             .trim()
         : "";
+  const toolCalls = normalizeToolCalls(message?.tool_calls);
 
-  if (!text) {
+  if (!text && toolCalls.length === 0) {
     return { ok: false, status: response.status, text: "", error: "Provider returned an empty reply", model };
   }
-  return { ok: true, status: response.status, text, model };
+  return { ok: true, status: response.status, text, model, ...(toolCalls.length ? { toolCalls } : {}) };
+}
+
+function toolPayload(tools: ToolDefinition[] | undefined): Record<string, unknown> {
+  if (!tools || tools.length === 0) return {};
+  return { tools, tool_choice: "auto" };
 }
 
 async function callGroq(
@@ -105,6 +165,7 @@ async function callGroq(
   messages: ChatMessage[],
   maxTokens: number,
   temperature: number,
+  tools?: ToolDefinition[],
 ): Promise<RawCall> {
   try {
     const response = await fetch(GROQ_URL, {
@@ -119,6 +180,7 @@ async function callGroq(
         messages,
         temperature,
         max_completion_tokens: maxTokens,
+        ...toolPayload(tools),
       }),
       signal: AbortSignal.timeout(45_000),
     });
@@ -134,6 +196,7 @@ async function callOpenRouter(
   messages: ChatMessage[],
   maxTokens: number,
   temperature: number,
+  tools?: ToolDefinition[],
 ): Promise<RawCall> {
   try {
     const response = await fetch(OPENROUTER_URL, {
@@ -150,6 +213,7 @@ async function callOpenRouter(
         messages,
         temperature,
         max_tokens: maxTokens,
+        ...toolPayload(tools),
       }),
       signal: AbortSignal.timeout(45_000),
     });
@@ -164,11 +228,17 @@ function qwenBridgeUrl(): string | null {
   return base ? `${base.replace(/\/+$/, "")}/v1/chat/completions` : null;
 }
 
+/** Qwen chat is opt-in: the image bridge does not expose /v1/chat/completions yet. */
+function qwenChatEnabled(): boolean {
+  return process.env.QWEN_CHAT_ENABLED === "true";
+}
+
 async function callQwen(
   model: string,
   messages: ChatMessage[],
   maxTokens: number,
   temperature: number,
+  tools?: ToolDefinition[],
 ): Promise<RawCall> {
   const url = qwenBridgeUrl();
   if (!url) {
@@ -183,7 +253,14 @@ async function callQwen(
         Accept: "application/json",
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
-      body: JSON.stringify({ model, messages, temperature, max_tokens: maxTokens, stream: false }),
+      body: JSON.stringify({
+        model,
+        messages,
+        temperature,
+        max_tokens: maxTokens,
+        stream: false,
+        ...toolPayload(tools),
+      }),
       signal: AbortSignal.timeout(60_000),
     });
     return readCompletion(response, model);
@@ -208,13 +285,20 @@ export type ChatOptions = {
   temperature?: number;
   /** "auto" runs the full chain; a provider name pins one provider. */
   provider?: string;
+  /** Native function definitions; omit for plain text calls (summaries, final answer). */
+  tools?: ToolDefinition[];
 };
+
+function isToolLoopRetryable(error: string): boolean {
+  return /tool choice|tool call|tool_calls|tool use/i.test(error);
+}
 
 export async function chatComplete({
   messages,
   maxTokens = 2400,
   temperature = 0.2,
   provider = "auto",
+  tools,
 }: ChatOptions): Promise<ProviderResult> {
   const attempts: ProviderAttempt[] = [];
   const order = providerOrder(provider);
@@ -233,7 +317,7 @@ export async function chatComplete({
         continue;
       }
 
-      let call = await callGroq(apiKey, model, messages, maxTokens, temperature);
+      let call = await callGroq(apiKey, model, messages, maxTokens, temperature, tools);
       attempts.push({
         provider: "groq",
         model,
@@ -242,18 +326,26 @@ export async function chatComplete({
         ...(call.ok ? {} : { errorClass: errorClassFor(call.status, call.error ?? "") }),
       });
       if (call.ok) {
-        return { ok: true, text: call.text, provider: "groq", model, attempts };
+        return {
+          ok: true,
+          text: call.text,
+          provider: "groq",
+          model,
+          attempts,
+          ...(call.toolCalls ? { toolCalls: call.toolCalls } : {}),
+        };
       }
       let lastGroqError = call.error ?? "Groq failed";
 
-      // Groq rate limits are per model. A second model usually keeps the turn
-      // alive; auth errors are never retried.
-      if (isGroqModelRetryableError(lastGroqError)) {
+      // Groq rate limits are per model, and gpt-oss tool-call glitches are
+      // model-specific. A second model usually keeps the turn alive; auth
+      // errors are never retried.
+      if (isGroqModelRetryableError(lastGroqError) || isToolLoopRetryable(lastGroqError)) {
         const available = await listModels("groq", apiKey).catch(() => []);
         const chain = groqFallbackChain(model, available).filter((name) => name !== model).slice(0, 2);
         for (const fallbackModel of chain) {
           const fallbackStarted = Date.now();
-          call = await callGroq(apiKey, fallbackModel, messages, maxTokens, temperature);
+          call = await callGroq(apiKey, fallbackModel, messages, maxTokens, temperature, tools);
           attempts.push({
             provider: "groq",
             model: fallbackModel,
@@ -262,10 +354,17 @@ export async function chatComplete({
             ...(call.ok ? {} : { errorClass: errorClassFor(call.status, call.error ?? "") }),
           });
           if (call.ok) {
-            return { ok: true, text: call.text, provider: "groq", model: fallbackModel, attempts };
+            return {
+              ok: true,
+              text: call.text,
+              provider: "groq",
+              model: fallbackModel,
+              attempts,
+              ...(call.toolCalls ? { toolCalls: call.toolCalls } : {}),
+            };
           }
           lastGroqError = call.error ?? lastGroqError;
-          if (!isGroqModelRetryableError(lastGroqError)) break;
+          if (!isGroqModelRetryableError(lastGroqError) && !isToolLoopRetryable(lastGroqError)) break;
         }
       }
       failures.push(`Groq: ${lastGroqError}`);
@@ -280,7 +379,7 @@ export async function chatComplete({
         failures.push("OpenRouter: OPENROUTER_API_KEY is not configured");
         continue;
       }
-      const call = await callOpenRouter(apiKey, model, messages, maxTokens, temperature);
+      const call = await callOpenRouter(apiKey, model, messages, maxTokens, temperature, tools);
       attempts.push({
         provider: "openrouter",
         model,
@@ -288,18 +387,27 @@ export async function chatComplete({
         ms: Date.now() - started,
         ...(call.ok ? {} : { errorClass: errorClassFor(call.status, call.error ?? "") }),
       });
-      if (call.ok) return { ok: true, text: call.text, provider: "openrouter", model, attempts };
+      if (call.ok) {
+        return {
+          ok: true,
+          text: call.text,
+          provider: "openrouter",
+          model,
+          attempts,
+          ...(call.toolCalls ? { toolCalls: call.toolCalls } : {}),
+        };
+      }
       failures.push(`OpenRouter: ${call.error ?? "failed"}`);
       continue;
     }
 
     const model = process.env.QWEN_CHAT_MODEL || DEFAULT_QWEN_MODEL;
-    if (!qwenBridgeUrl()) {
+    if (!qwenBridgeUrl() || !qwenChatEnabled()) {
       attempts.push({ provider: "qwen", model, ok: false, ms: 0, errorClass: "config" });
-      failures.push("Qwen: bridge is not configured (set QWEN_IMAGE_URL)");
+      failures.push("Qwen: chat not enabled (set QWEN_CHAT_ENABLED=true after the bridge exposes /v1/chat/completions)");
       continue;
     }
-    const call = await callQwen(model, messages, maxTokens, temperature);
+    const call = await callQwen(model, messages, maxTokens, temperature, tools);
     attempts.push({
       provider: "qwen",
       model,
@@ -307,7 +415,16 @@ export async function chatComplete({
       ms: Date.now() - started,
       ...(call.ok ? {} : { errorClass: errorClassFor(call.status, call.error ?? "") }),
     });
-    if (call.ok) return { ok: true, text: call.text, provider: "qwen", model, attempts };
+    if (call.ok) {
+      return {
+        ok: true,
+        text: call.text,
+        provider: "qwen",
+        model,
+        attempts,
+        ...(call.toolCalls ? { toolCalls: call.toolCalls } : {}),
+      };
+    }
     failures.push(`Qwen: ${call.error ?? "failed"}`);
   }
 

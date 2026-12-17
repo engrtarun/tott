@@ -20,6 +20,7 @@ export type ToolSpec = {
   className: "read";
   description: string;
   args: string;
+  parameters: Record<string, unknown>;
 };
 
 export type ToolOutcome = {
@@ -27,72 +28,122 @@ export type ToolOutcome = {
   data: unknown;
 };
 
+function schema(properties: Record<string, unknown>, required: string[] = []): Record<string, unknown> {
+  return {
+    type: "object",
+    properties,
+    ...(required.length > 0 ? { required } : {}),
+    additionalProperties: false,
+  };
+}
+
 export const TOOL_SPECS: ToolSpec[] = [
   {
     name: "project_map",
     className: "read",
     description: "Curated map of the repo: stack, routes, core modules, data, commands, env names, where to change what.",
     args: `{ "section"?: ${PROJECT_MAP_SECTION_KEYS.map((key) => `"${key}"`).join(" | ")} | "all" }`,
+    parameters: schema({
+      section: { type: "string", description: `One of: all, ${PROJECT_MAP_SECTION_KEYS.join(", ")}` },
+    }),
   },
   {
     name: "list_files",
     className: "read",
     description: "List files in the generated source snapshot (path, lines, bytes).",
     args: `{ "prefix"?: string, "limit"?: number }`,
+    parameters: schema({
+      prefix: { type: "string", description: "Optional repo-relative folder prefix, e.g. lib/admin-assistant" },
+      limit: { type: "number", minimum: 1, maximum: 500 },
+    }),
   },
   {
     name: "read_file",
     className: "read",
     description: "Read a source file (or a line range) from the snapshot. Max 400 lines / 16k chars per call.",
     args: `{ "path": string, "startLine"?: number, "endLine"?: number }`,
+    parameters: schema(
+      {
+        path: { type: "string", description: "Repo-relative path, e.g. lib/dead-link.ts" },
+        startLine: { type: "number", minimum: 1 },
+        endLine: { type: "number", minimum: 1 },
+      },
+      ["path"],
+    ),
   },
   {
     name: "search_code",
     className: "read",
     description: "Plain-text search across snapshot files. Returns path, line number and preview.",
     args: `{ "query": string, "pathPrefix"?: string, "maxResults"?: number }`,
+    parameters: schema(
+      {
+        query: { type: "string" },
+        pathPrefix: { type: "string" },
+        maxResults: { type: "number", minimum: 1, maximum: 40 },
+      },
+      ["query"],
+    ),
   },
   {
     name: "db_overview",
     className: "read",
     description: "MongoDB availability plus document counts for the known collections.",
     args: `{}`,
+    parameters: schema({}),
   },
   {
     name: "list_movies",
     className: "read",
     description: "List catalogue movies from MongoDB (fallback: static data/youtube-movies.json) with filters.",
     args: `{ "query"?: string, "year"?: string | number, "tag"?: string, "quality"?: string, "limit"?: number, "source"?: "auto" | "db" | "catalog" }`,
+    parameters: schema({
+      query: { type: "string", description: "Case-insensitive title substring" },
+      year: { oneOf: [{ type: "string" }, { type: "number" }] },
+      tag: { type: "string" },
+      quality: { type: "string" },
+      limit: { type: "number", minimum: 1, maximum: 50 },
+      source: { type: "string", enum: ["auto", "db", "catalog"] },
+    }),
   },
   {
     name: "get_movie",
     className: "read",
     description: "Fetch one movie by MongoDB _id or static catalogue YouTube id.",
     args: `{ "id": string }`,
+    parameters: schema({ id: { type: "string" } }, ["id"]),
   },
   {
     name: "get_catalog_stats",
     className: "read",
     description: "Catalogue size, year distribution, top tags and quality badges.",
     args: `{}`,
+    parameters: schema({}),
   },
   {
     name: "get_settings",
     className: "read",
     description: "Sanitized admin settings: active provider, provider configured flags/models, section order, prompt overrides. Never keys.",
     args: `{}`,
+    parameters: schema({}),
   },
   {
     name: "get_health",
     className: "read",
     description: "Dead-link health counts and entries (filter by status/decision).",
     args: `{ "status"?: "ok" | "dead" | "unverified", "decision"?: "pending" | "keep" | "hide", "limit"?: number }`,
+    parameters: schema({
+      status: { type: "string", enum: ["ok", "dead", "unverified"] },
+      decision: { type: "string", enum: ["pending", "keep", "hide"] },
+      limit: { type: "number", minimum: 1, maximum: 50 },
+    }),
   },
   {
     name: "get_activity",
     className: "read",
     description: "Recent trailer-automation / health runs with status and summary counts.",
     args: `{ "limit"?: number }`,
+    parameters: schema({ limit: { type: "number", minimum: 1, maximum: 20 } }),
   },
 ];
 
@@ -100,6 +151,21 @@ export const TOOL_NAMES = TOOL_SPECS.map((spec) => spec.name);
 
 export function toolManifest(): string {
   return TOOL_SPECS.map((spec) => `- ${spec.name}${spec.args}\n  ${spec.description}`).join("\n");
+}
+
+/** OpenAI-compatible function definitions for native tool calling. */
+export function toolDefinitions(): Array<{
+  type: "function";
+  function: { name: string; description: string; parameters: Record<string, unknown> };
+}> {
+  return TOOL_SPECS.map((spec) => ({
+    type: "function" as const,
+    function: {
+      name: spec.name,
+      description: `${spec.description} Arguments: ${spec.args}`,
+      parameters: spec.parameters,
+    },
+  }));
 }
 
 type CatalogItem = {
