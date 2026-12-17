@@ -10,8 +10,6 @@ import {
   CalendarClock,
   ChevronLeft,
   ChevronRight,
-  Clock,
-  ExternalLink,
   Play,
   X,
 } from "lucide-react";
@@ -81,10 +79,6 @@ function CountdownClock({
   return <span className={className}>{formatCountdownClock(remaining)}</span>;
 }
 
-function shortPremiereLabel(publishAt: string, nowMs: number): string {
-  return premiereLabel(publishAt, nowMs).replace(/^PREMIERES\s+/i, "");
-}
-
 function PreviewModal({
   item,
   serverNow,
@@ -141,6 +135,7 @@ function PreviewModal({
 
   const moviePage = `/movie/${item.publishedMovieId || item.id}`;
   const nowMs = Date.parse(serverNow);
+  const metaLine = [item.year, item.language, item.genre].filter(Boolean).join(" · ");
 
   return (
     <div className="fixed inset-0 z-[120] flex items-end justify-center sm:items-center sm:p-6">
@@ -178,7 +173,7 @@ function PreviewModal({
           </button>
         </div>
 
-        <div className="space-y-4 p-5 sm:p-6">
+        <div className="space-y-3 p-5 sm:p-6">
           <div className="flex flex-wrap items-center gap-2">
             {isLive ? (
               <span className="inline-flex items-center gap-1.5 rounded-md bg-[#ff9800] px-2 py-1 text-[10px] font-extrabold uppercase tracking-wider text-black">
@@ -191,9 +186,9 @@ function PreviewModal({
                 {premiereLabel(item.publishAt, nowMs)}
               </span>
             )}
-            <span className="text-[11px] font-medium text-white/60">
-              {[item.year, item.language, item.genre, item.quality].filter(Boolean).join(" · ")}
-            </span>
+            {metaLine && (
+              <span className="text-[11px] font-medium text-white/50">{metaLine}</span>
+            )}
           </div>
 
           <h3
@@ -204,41 +199,11 @@ function PreviewModal({
           </h3>
 
           {item.description && (
-            <p className="text-sm leading-relaxed text-white/75">{item.description}</p>
-          )}
-
-          {(item.director || item.stars) && (
-            <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-xs text-white/60">
-              {item.director && (
-                <>
-                  <dt className="font-bold uppercase tracking-wider text-white/40">Director</dt>
-                  <dd>{item.director}</dd>
-                </>
-              )}
-              {item.stars && (
-                <>
-                  <dt className="font-bold uppercase tracking-wider text-white/40">Stars</dt>
-                  <dd>{item.stars}</dd>
-                </>
-              )}
-            </dl>
-          )}
-
-          {item.tags.length > 0 && (
-            <div className="flex flex-wrap gap-1.5">
-              {item.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white/70"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
+            <p className="text-sm leading-relaxed text-white/70">{item.description}</p>
           )}
 
           {isLive ? (
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="pt-1">
               <Link
                 href={moviePage}
                 onClick={onClose}
@@ -247,50 +212,23 @@ function PreviewModal({
                 <Play className="h-4 w-4 fill-current" aria-hidden="true" />
                 Watch now on ToTT
               </Link>
-              <a
-                href={`https://www.youtube.com/watch?v=${item.trailerVideoId}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/65 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800] focus-visible:ring-offset-2 focus-visible:ring-offset-[#121116]"
-              >
-                Trailer on YouTube
-                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
             </div>
           ) : (
-            <div className="space-y-3 pt-1">
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3">
-                <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/55">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/50">
                   Premieres in
-                </span>
+                </p>
                 <CountdownClock
                   key={`${item.publishAt}:${serverNow}`}
                   targetIso={item.publishAt}
                   serverNow={serverNow}
                   className="font-mono text-lg font-bold tabular-nums text-[#ffb74d]"
                 />
-                <span className="text-xs font-medium text-white/60">
-                  {formatIstDateTime(item.publishAt)}
-                </span>
               </div>
-              <div className="flex flex-wrap items-center gap-3">
-                <span
-                  className="inline-flex cursor-default items-center gap-2 rounded-lg border border-white/15 bg-white/[0.06] px-4 py-2.5 text-sm font-bold text-white/70"
-                  aria-disabled="true"
-                >
-                  <Play className="h-4 w-4" aria-hidden="true" />
-                  Unlocks at drop time
-                </span>
-                <a
-                  href={`https://www.youtube.com/watch?v=${item.trailerVideoId}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/65 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800] focus-visible:ring-offset-2 focus-visible:ring-offset-[#121116]"
-                >
-                  Trailer on YouTube
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              </div>
+              <p className="text-xs font-medium text-white/60">
+                {formatIstDateTime(item.publishAt)}
+              </p>
             </div>
           )}
         </div>
@@ -300,10 +238,10 @@ function PreviewModal({
 }
 
 /**
- * "Next on ToTT": Zee5-style premiere band. Recently published titles (last
- * 24h) show NOW LIVE, scheduled titles show their premiere date; clicking a
- * card opens an accessible trailer preview. The strip hides itself when the
- * queue is empty and refreshes itself the moment the countdown hits zero.
+ * "Next on ToTT": minimal Zee5-style premiere strip. Just the brand label,
+ * 2:3 poster cards and a clean name + year caption; any scheduled title opens
+ * an accessible trailer preview with the drop countdown. The strip hides
+ * itself when the queue is empty and refreshes the moment a drop is due.
  */
 export default function NextOnTott({ initial }: NextOnTottProps) {
   const router = useRouter();
@@ -417,58 +355,18 @@ export default function NextOnTott({ initial }: NextOnTottProps) {
       data-reveal
       className="next-on-tott-band relative scroll-mt-20 overflow-hidden border-y border-white/10 text-white"
     >
-      <div className="relative mx-auto max-w-[1400px] px-4 py-7 md:px-8 md:py-9">
-        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 lg:flex-nowrap lg:items-stretch lg:justify-start lg:gap-8">
-          {/* Left label block */}
-          <div className="flex shrink-0 flex-col justify-between gap-4 lg:w-[228px]">
-            <div>
-              <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.24em] text-[#ff9800]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#ff9800]" aria-hidden="true" />
-                Premieres daily
-              </p>
-              <h2
-                id="next-on-tott-heading"
-                className="mt-2 text-[26px] font-extrabold leading-[1.02] tracking-tight text-white md:text-[30px]"
-              >
-                Next on <span className="text-[#ff9800]">ToTT</span>
-              </h2>
-              <p className="mt-2 hidden max-w-[190px] text-xs leading-relaxed text-white/60 lg:block">
-                Free full movies drop every morning at 8:00 AM IST. Watch them first on ToTT.
-              </p>
-            </div>
-
-            <div>
-              {active.nextPublishAt ? (
-                <div className="inline-flex w-fit flex-col rounded-xl border border-white/10 bg-white/[0.06] px-3.5 py-2.5 backdrop-blur-sm">
-                  <span className="flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.18em] text-white/55">
-                    <Clock className="h-3 w-3 text-[#ff9800]" aria-hidden="true" />
-                    Next drop in
-                  </span>
-                  <CountdownClock
-                    key={`${active.nextPublishAt}:${active.serverNow}`}
-                    targetIso={active.nextPublishAt}
-                    serverNow={active.serverNow}
-                    onDue={refreshStrip}
-                    className="mt-0.5 font-mono text-xl font-bold tabular-nums tracking-tight text-white"
-                  />
-                  <span className="mt-0.5 text-[10px] font-medium text-white/60">
-                    {formatIstDateTime(active.nextPublishAt)}
-                  </span>
-                </div>
-              ) : (
-                <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[#ff9800]/30 bg-[#ff9800]/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#ffb74d]">
-                  <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
-                    <span className="absolute inline-flex h-full w-full rounded-full bg-[#ff9800] opacity-75 motion-safe:animate-ping" />
-                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#ff9800]" />
-                  </span>
-                  Streaming now on ToTT
-                </div>
-              )}
-            </div>
-          </div>
+      <div className="relative mx-auto max-w-[1400px] px-4 py-6 md:px-8 md:py-8">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-7 xl:gap-8">
+          {/* Minimal left label, like Zee5's "Next on Zee 5" */}
+          <h2
+            id="next-on-tott-heading"
+            className="shrink-0 text-[22px] font-extrabold leading-none tracking-tight text-white sm:text-2xl lg:whitespace-nowrap lg:text-[24px] xl:text-[26px]"
+          >
+            Next on <span className="text-[#ff9800]">ToTT</span>
+          </h2>
 
           {/* Poster strip */}
-          <div className="relative min-w-0 basis-full lg:flex-1 lg:basis-auto">
+          <div className="relative min-w-0 flex-1">
             <div
               ref={scrollerRef}
               tabIndex={0}
@@ -476,13 +374,13 @@ export default function NextOnTott({ initial }: NextOnTottProps) {
               aria-label="Next on ToTT premieres"
               onScroll={updateArrows}
               onKeyDown={handleScrollerKeyDown}
-              className="hide-scrollbar flex snap-x snap-mandatory gap-3.5 overflow-x-auto rounded-lg px-0.5 pb-1 pt-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800]/80 focus-visible:ring-offset-4 focus-visible:ring-offset-[#0b0a0f] md:gap-4"
+              className="hide-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto rounded-lg px-0.5 pb-1 pt-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800]/80 focus-visible:ring-offset-4 focus-visible:ring-offset-[#0b0a0f] md:gap-4"
             >
               {items.map((item) => {
                 const isLive = item.status === "published";
                 const ariaLabel = isLive
-                  ? `${item.title} (${item.year}) — Now live on ToTT. Watch now or preview trailer.`
-                  : `${item.title} (${item.year}) — ${premiereLabel(item.publishAt, nowMs)} at ${dropClockLabel(item.publishAt)}. Preview trailer.`;
+                  ? `${item.title} (${item.year}) — Now live on ToTT. Open preview.`
+                  : `${item.title} (${item.year}) — ${premiereLabel(item.publishAt, nowMs)} at ${dropClockLabel(item.publishAt)}. Open preview.`;
 
                 return (
                   <button
@@ -493,7 +391,7 @@ export default function NextOnTott({ initial }: NextOnTottProps) {
                       setSelectedId(item.id);
                     }}
                     aria-label={ariaLabel}
-                    className="group flex w-[142px] flex-none snap-start flex-col text-left focus-visible:outline-none sm:w-[156px] md:w-[176px] lg:w-[188px]"
+                    className="group flex w-[138px] flex-none snap-start flex-col text-left focus-visible:outline-none sm:w-[156px] md:w-[172px] lg:w-[188px]"
                   >
                     <div className="relative aspect-[2/3] w-full overflow-hidden rounded-lg border border-white/10 bg-white/5 shadow-lg ring-offset-2 ring-offset-[#0b0a0f] group-focus-visible:ring-2 group-focus-visible:ring-[#ff9800] motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:-translate-y-1">
                       <Image
@@ -501,15 +399,11 @@ export default function NextOnTott({ initial }: NextOnTottProps) {
                         alt=""
                         fill
                         unoptimized
-                        sizes="(max-width: 640px) 142px, (max-width: 768px) 156px, 188px"
-                        className="object-cover motion-safe:transition-opacity motion-safe:duration-300 group-hover:opacity-85"
-                      />
-                      <div
-                        aria-hidden="true"
-                        className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent opacity-80"
+                        sizes="(max-width: 640px) 138px, (max-width: 768px) 156px, 188px"
+                        className="object-cover"
                       />
 
-                      {isLive ? (
+                      {isLive && (
                         <span className="absolute left-2 top-2 z-10 inline-flex items-center gap-1 rounded-md bg-[#ff9800] px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-black shadow-md">
                           <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
                             <span className="absolute inline-flex h-full w-full rounded-full bg-black/60 motion-safe:animate-ping" />
@@ -517,40 +411,27 @@ export default function NextOnTott({ initial }: NextOnTottProps) {
                           </span>
                           Now Live
                         </span>
-                      ) : (
-                        <span className="absolute left-2 top-2 z-10 inline-flex items-center gap-1 rounded-md border border-white/15 bg-black/75 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white backdrop-blur-sm">
-                          <CalendarClock className="h-2.5 w-2.5 text-[#ff9800]" aria-hidden="true" />
-                          {shortPremiereLabel(item.publishAt, nowMs)}
-                        </span>
                       )}
 
                       <span
                         aria-hidden="true"
-                        className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-1.5 bg-gradient-to-t from-black/90 to-transparent pb-2.5 pt-8 text-[10px] font-bold uppercase tracking-wider text-white opacity-0 motion-safe:transition-opacity motion-safe:duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
+                        className="pointer-events-none absolute inset-0 bg-black/25 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute left-1/2 top-1/2 inline-flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#ff9800] text-black opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
                       >
-                        <Play className="h-3.5 w-3.5 fill-current text-[#ff9800]" />
-                        {isLive ? "Watch now" : "Preview"}
+                        <Play className="h-4 w-4 fill-current" />
                       </span>
                     </div>
 
-                    <div className="mt-2.5 flex flex-col gap-0.5 px-0.5">
-                      <h3 className="line-clamp-1 text-[13px] font-semibold leading-snug text-white motion-safe:transition-colors group-hover:text-[#ff9800] md:text-sm">
+                    <div className="mt-2 flex items-baseline gap-1.5 px-0.5">
+                      <h3 className="truncate text-sm font-semibold leading-snug text-white transition-colors group-hover:text-[#ff9800] group-focus-visible:text-[#ff9800] md:text-[15px]">
                         {item.title}
                       </h3>
-                      {isLive ? (
-                        <p className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.08em] text-[#ff9800]">
-                          Streaming now
-                        </p>
-                      ) : (
-                        <p className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.06em] text-[#ffb74d]">
-                          {premiereLabel(item.publishAt, nowMs)}
-                        </p>
-                      )}
-                      <p className="line-clamp-1 text-[10px] font-medium text-white/55">
-                        {isLive
-                          ? [item.year, item.language].filter(Boolean).join(" · ")
-                          : `${dropClockLabel(item.publishAt)} · ${item.year}`}
-                      </p>
+                      <span className="shrink-0 text-xs font-medium tabular-nums text-white/45">
+                        {item.year}
+                      </span>
                     </div>
                   </button>
                 );
@@ -591,6 +472,18 @@ export default function NextOnTott({ initial }: NextOnTottProps) {
           </div>
         </div>
       </div>
+
+      {/* Invisible ticker: refreshes the strip (and flips cards live) at drop time */}
+      {active.nextPublishAt && (
+        <span className="hidden" aria-hidden="true">
+          <CountdownClock
+            key={`${active.nextPublishAt}:${active.serverNow}`}
+            targetIso={active.nextPublishAt}
+            serverNow={active.serverNow}
+            onDue={refreshStrip}
+          />
+        </span>
+      )}
 
       {selected &&
         typeof document !== "undefined" &&
