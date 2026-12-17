@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T13:35:24.168Z",
+  "updatedAt": "2026-12-17T14:35:45.210Z",
   "settings": {
     "autoPrepare": true,
     "autoPublish": true,
@@ -244,6 +244,130 @@
     }
   ],
   "runs": [
+    {
+      "id": "mxrnvjcl-hlefvz",
+      "kind": "prepare",
+      "startedAt": "2026-12-17T14:35:16.533Z",
+      "finishedAt": "2026-12-17T14:35:37.420Z",
+      "trigger": "workflow-dispatch",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "targetPublishAt": "2026-12-18T02:30:00.000Z",
+      "status": "error",
+      "summary": {
+        "requested": 3,
+        "proposed": 7,
+        "accepted": 0,
+        "rejected": 7,
+        "published": 0,
+        "failed": 0
+      },
+      "providerError": "No proposed title passed free/embeddable trailer + movie + 9:16 poster verification.",
+      "items": [
+        {
+          "title": "Shree 420",
+          "year": "1955",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer HLrNsz5kp2w: published in 2018, outside the 1954–1956 release window",
+          "failures": [
+            "trailer HLrNsz5kp2w: published in 2018, outside the 1954–1956 release window",
+            "trailer bzJkq0j_3rQ: published in 2022, outside the 1954–1956 release window",
+            "trailer ksR_EWF4-Go: published in 2021, outside the 1954–1956 release window",
+            "trailer xyB7zKsevd0: published in 2023, outside the 1954–1956 release window",
+            "trailer fYH0DXf1hpc: published in 2022, outside the 1954–1956 release window",
+            "trailer uh-1ejrbCJs: published in 2025, outside the 1954–1956 release window",
+            "trailer Ka2RgWjsz50: published in 2025, outside the 1954–1956 release window",
+            "trailer MlIqezvqgUE: duration is too short to be a trailer; published in 2025, outside the 1954–1956 release window"
+          ]
+        },
+        {
+          "title": "Chandrawal",
+          "year": "1984",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer 4yKrLzft5HM: title does not identify a trailer; duration is too short to be a trailer; published in 2025, outside the 1983–1985 release window",
+          "failures": [
+            "trailer 4yKrLzft5HM: title does not identify a trailer; duration is too short to be a trailer; published in 2025, outside the 1983–1985 release window",
+            "trailer imuI6K_VqB4: title does not identify a trailer; published in 2019, outside the 1983–1985 release window",
+            "trailer _sB6be7GFi4: published in 2012, outside the 1983–1985 release window",
+            "trailer g0W46uMc0RQ: title does not identify a trailer; published in 2012, outside the 1983–1985 release window"
+          ]
+        },
+        {
+          "title": "Night of the Living Dead",
+          "year": "1968",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer o7xO_ciIEeA: published in 2018, outside the 1967–1969 release window",
+          "failures": [
+            "trailer o7xO_ciIEeA: published in 2018, outside the 1967–1969 release window",
+            "trailer pd5a0gs-UCQ: published in 2018, outside the 1967–1969 release window",
+            "trailer V5XwrRFP7Zw: published in 2018, outside the 1967–1969 release window",
+            "trailer 6OyMC_EYPnU: published in 2026, outside the 1967–1969 release window",
+            "trailer QatjnHgAK0g: published in 2026, outside the 1967–1969 release window",
+            "trailer bZw-7qdFJe8: published in 2026, outside the 1967–1969 release window",
+            "trailer fVsbPBAWCGY: published in 2019, outside the 1967–1969 release window",
+            "trailer 6TNx_-zIbB4: title does not identify a trailer; duration is too long to be a trailer; published in 2023, outside the 1967–1969 release window"
+          ]
+        },
+        {
+          "title": "Thillana Mohanambal",
+          "year": "1968",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer VtorUpP9oEw: published in 2018, outside the 1967–1969 release window",
+          "failures": [
+            "trailer VtorUpP9oEw: published in 2018, outside the 1967–1969 release window",
+            "trailer 6qlLxiuqncA: title does not identify a trailer; duration is too short to be a trailer; published in 2024, outside the 1967–1969 release window",
+            "trailer 3Qgq5E-_F0w: title does not identify a trailer; published in 2024, outside the 1967–1969 release window",
+            "trailer OGCB4SdAKxY: title does not identify a trailer; duration is too short to be a trailer; published in 2024, outside the 1967–1969 release window",
+            "trailer TO29WUR5EXI: title does not identify a trailer; published in 2021, outside the 1967–1969 release window",
+            "trailer H6iB-kC5y8g: title does not identify a trailer; published in 2024, outside the 1967–1969 release window",
+            "trailer pe0OqWoWQtk: title does not identify a trailer; published in 2024, outside the 1967–1969 release window",
+            "trailer Eaxcd_z6bXw: title does not identify a trailer; published in 2026, outside the 1967–1969 release window"
+          ]
+        },
+        {
+          "title": "Madhumati",
+          "year": "1958",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer E2Yk8yfK2aY: published in 2025, outside the 1957–1959 release window",
+          "failures": [
+            "trailer E2Yk8yfK2aY: published in 2025, outside the 1957–1959 release window",
+            "trailer JXQ-Uh1fZrg: title does not identify a trailer; published in 2024, outside the 1957–1959 release window",
+            "trailer nglGw1kv_54: title does not identify a trailer; published in 2023, outside the 1957–1959 release window",
+            "trailer n9p34i1oFqQ: title does not identify a trailer; published in 2025, outside the 1957–1959 release window",
+            "trailer GbjPUaJB2Ho: title does not identify a trailer; duration is too long to be a trailer; published in 2015, outside the 1957–1959 release window",
+            "trailer LmkCCVLTVTs: published in 2026, outside the 1957–1959 release window",
+            "trailer EkVjSLkyiyc: published in 2013, outside the 1957–1959 release window",
+            "trailer n7aWs__1Y1E: published in 2023, outside the 1957–1959 release window"
+          ]
+        },
+        {
+          "title": "Maa Bhoomi",
+          "year": "1979",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer 81JyB-OUSpI: title does not identify a trailer; duration is too long to be a trailer; published in 2020, outside the 1978–1980 release window",
+          "failures": [
+            "trailer 81JyB-OUSpI: title does not identify a trailer; duration is too long to be a trailer; published in 2020, outside the 1978–1980 release window",
+            "trailer fd5CEzneqGU: title does not identify a trailer; duration is too short to be a trailer; published in 2021, outside the 1978–1980 release window"
+          ]
+        },
+        {
+          "title": "Kummatty",
+          "year": "1979",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer cRo8QTdrNPU: published in 2021, outside the 1978–1980 release window",
+          "failures": [
+            "trailer cRo8QTdrNPU: published in 2021, outside the 1978–1980 release window",
+            "trailer IIKHw8epPQ0: published in 2022, outside the 1978–1980 release window",
+            "trailer cAfaGlRX8Eg: published in 2020, outside the 1978–1980 release window",
+            "trailer W9dECzwS-oE: title does not identify a trailer; duration is too long to be a trailer; published in 2020, outside the 1978–1980 release window",
+            "trailer bxxSZgyMcJ4: title does not identify a trailer; published in 2026, outside the 1978–1980 release window",
+            "trailer INu8r9BTQrY: published in 2023, outside the 1978–1980 release window",
+            "trailer NfOK4iMv-To: title does not identify a trailer; published in 2022, outside the 1978–1980 release window",
+            "trailer aVFsfUX7D0g: title does not identify a trailer; published in 2026, outside the 1978–1980 release window"
+          ]
+        }
+      ]
+    },
     {
       "id": "mxrlq9v9-8sshsu",
       "kind": "prepare",
