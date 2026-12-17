@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T17:46:13.705Z",
+  "updatedAt": "2026-12-17T02:31:32.423Z",
   "settings": {
     "autoPrepare": true,
     "autoPublish": true,
@@ -7,6 +7,262 @@
     "prepareHourIst": 9,
     "batchSize": 5
   },
-  "items": [],
-  "runs": []
+  "items": [
+    {
+      "id": "up-mxqy0ngia862-murder-2",
+      "title": "Murder 2",
+      "year": "2011",
+      "description": "A serial killer stalks women, and a determined cop races to stop him.",
+      "language": "Hindi",
+      "genre": "Thriller",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Mohit Suri",
+      "stars": "Emraan Hashmi, Jacqueline Fernandez, Prashant Narayanan",
+      "poster": "https://i.ytimg.com/vi/Kz-ymKdSMTQ/maxresdefault.jpg",
+      "trailerVideoId": "Kz-ymKdSMTQ",
+      "movieVideoId": "EfNAOr9pg8Q",
+      "publishAt": "2026-12-18T02:30:00.000Z",
+      "preparedAt": "2026-12-17T02:31:13.241Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "workflow-dispatch"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "https://i.ytimg.com/vi/Kz-ymKdSMTQ/maxresdefault.jpg",
+          "source": "youtube"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "Kz-ymKdSMTQ",
+          "title": "MURDER 2   -Haal E Dil- EXCLUSIVE Promo  - Emraan Hashmi",
+          "channel": "FirstTrailers",
+          "durationSeconds": 60,
+          "score": 105
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "EfNAOr9pg8Q",
+          "title": "Murder 2 (2011) Full Movie  in Hindi | Emraan Hashmi Thriller Film",
+          "channel": "MOVIES_Junction24",
+          "durationSeconds": 6389,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-mxqy0q1eiir0-jannat",
+      "title": "Jannat",
+      "year": "2008",
+      "description": "A young man gets entangled in the world of illegal betting and crime.",
+      "language": "Hindi",
+      "genre": "Crime Drama",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Kunal Deshmukh",
+      "stars": "Emraan Hashmi, Sonal Chauhan, Esha Gupta",
+      "poster": "https://i.ytimg.com/vi/K9n-aMlLJlo/hqdefault.jpg",
+      "trailerVideoId": "K9n-aMlLJlo",
+      "movieVideoId": "GqBZsFEMVQM",
+      "publishAt": "2026-12-18T02:30:00.000Z",
+      "preparedAt": "2026-12-17T02:31:13.241Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "workflow-dispatch"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "https://i.ytimg.com/vi/K9n-aMlLJlo/hqdefault.jpg",
+          "source": "youtube"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "K9n-aMlLJlo",
+          "title": "JANNAT - TRAILER",
+          "channel": "sahil755755",
+          "durationSeconds": 91,
+          "score": 105
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "GqBZsFEMVQM",
+          "title": "Jannat Full Movie HD 2008 | Emraan Hashmi | Sonal Chauhan | Vishal Malhotra | Jannat Movie | R&Facts",
+          "channel": "RKC MEDIA",
+          "durationSeconds": 8336,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-mxqy0qz6e0cp-jannat-2",
+      "title": "Jannat 2",
+      "year": "2012",
+      "description": "A conman uses a fake lottery scheme to fund his love, facing dangerous foes.",
+      "language": "Hindi",
+      "genre": "Crime Thriller",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Kunal Deshmukh",
+      "stars": "Emraan Hashmi, Sonam Kapoor, Esha Gupta",
+      "poster": "https://i.ytimg.com/vi/5n_4kIu6dcY/maxresdefault.jpg",
+      "trailerVideoId": "5n_4kIu6dcY",
+      "movieVideoId": "QI47JokEwuU",
+      "publishAt": "2026-12-18T02:30:00.000Z",
+      "preparedAt": "2026-12-17T02:31:13.241Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "workflow-dispatch"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "https://i.ytimg.com/vi/5n_4kIu6dcY/maxresdefault.jpg",
+          "source": "youtube"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "5n_4kIu6dcY",
+          "title": "Jannat 2 (2012) - Official Trailer *HD* Ft. Emraan Hashmi, Prachi Desai",
+          "channel": "MissDiLBaRaKTrailers",
+          "durationSeconds": 139,
+          "score": 120
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "QI47JokEwuU",
+          "title": "Jannat 2 Full Movie (2013) HD | Emraan Hashmi | Randeep Hooda | Jmd Films & Movies #DeepakSankhala",
+          "channel": "Moiz Vlogs ",
+          "durationSeconds": 8853,
+          "score": 90
+        }
+      }
+    }
+  ],
+  "runs": [
+    {
+      "id": "mxqy0eah-ldlm40",
+      "kind": "prepare",
+      "startedAt": "2026-12-17T02:31:13.241Z",
+      "finishedAt": "2026-12-17T02:31:32.423Z",
+      "trigger": "workflow-dispatch",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "targetPublishAt": "2026-12-18T02:30:00.000Z",
+      "status": "partial",
+      "summary": {
+        "requested": 5,
+        "proposed": 8,
+        "accepted": 3,
+        "rejected": 5,
+        "published": 0,
+        "failed": 0
+      },
+      "items": [
+        {
+          "title": "Murder",
+          "year": "2004",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer WJtqUOFcUVE: title does not identify a trailer; duration is too short to be a trailer; published in 2024, outside the 2003–2005 release window",
+          "failures": [
+            "trailer WJtqUOFcUVE: title does not identify a trailer; duration is too short to be a trailer; published in 2024, outside the 2003–2005 release window",
+            "trailer Lq4GBX1_mBs: title does not identify a trailer; published in 2026, outside the 2003–2005 release window",
+            "trailer IzFgGhFrx0o: published in 2026, outside the 2003–2005 release window",
+            "trailer L_5nnNq-kU8: published in 2026, outside the 2003–2005 release window",
+            "trailer evaH2L-7NRQ: published in 2020, outside the 2003–2005 release window",
+            "trailer K8X6yTa92VY: published in 2014, outside the 2003–2005 release window",
+            "trailer S2SKB9ozVIc: published in 2013, outside the 2003–2005 release window"
+          ]
+        },
+        {
+          "title": "Murder 2",
+          "year": "2011",
+          "action": "scheduled",
+          "reason": "Verified poster (youtube), trailer (score 105) and free/embeddable full movie (106m, score 100)",
+          "poster": "https://i.ytimg.com/vi/Kz-ymKdSMTQ/maxresdefault.jpg",
+          "trailerVideoId": "Kz-ymKdSMTQ",
+          "movieVideoId": "EfNAOr9pg8Q"
+        },
+        {
+          "title": "Murder 3",
+          "year": "2013",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie dKzk_u8oGm0: too short to be a full movie",
+          "trailerVideoId": "S2SKB9ozVIc",
+          "failures": [
+            "movie dKzk_u8oGm0: too short to be a full movie",
+            "movie BgmVrguFO4o: too short to be a full movie",
+            "movie oeKejlCXOYo: too short to be a full movie",
+            "movie KI9lTa_XMno: match score 55 is below the 65 threshold",
+            "movie bf2w7GFCq4I: too short to be a full movie"
+          ]
+        },
+        {
+          "title": "Jannat",
+          "year": "2008",
+          "action": "scheduled",
+          "reason": "Verified poster (youtube), trailer (score 105) and free/embeddable full movie (139m, score 100)",
+          "poster": "https://i.ytimg.com/vi/K9n-aMlLJlo/hqdefault.jpg",
+          "trailerVideoId": "K9n-aMlLJlo",
+          "movieVideoId": "GqBZsFEMVQM"
+        },
+        {
+          "title": "Jannat 2",
+          "year": "2012",
+          "action": "scheduled",
+          "reason": "Verified poster (youtube), trailer (score 120) and free/embeddable full movie (148m, score 90)",
+          "poster": "https://i.ytimg.com/vi/5n_4kIu6dcY/maxresdefault.jpg",
+          "trailerVideoId": "5n_4kIu6dcY",
+          "movieVideoId": "QI47JokEwuU"
+        },
+        {
+          "title": "Madhumati",
+          "year": "1958",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer E2Yk8yfK2aY: published in 2025, outside the 1957–1959 release window",
+          "failures": [
+            "trailer E2Yk8yfK2aY: published in 2025, outside the 1957–1959 release window",
+            "trailer JXQ-Uh1fZrg: title does not identify a trailer; published in 2024, outside the 1957–1959 release window",
+            "trailer GbjPUaJB2Ho: title does not identify a trailer; duration is too long to be a trailer; published in 2015, outside the 1957–1959 release window",
+            "trailer nglGw1kv_54: title does not identify a trailer; published in 2023, outside the 1957–1959 release window",
+            "trailer n9p34i1oFqQ: title does not identify a trailer; published in 2025, outside the 1957–1959 release window",
+            "trailer LmkCCVLTVTs: published in 2026, outside the 1957–1959 release window",
+            "trailer n7aWs__1Y1E: published in 2023, outside the 1957–1959 release window",
+            "trailer EkVjSLkyiyc: published in 2013, outside the 1957–1959 release window"
+          ]
+        },
+        {
+          "title": "Chaudhvin Ka Chand",
+          "year": "1960",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer 2AudG9CP2XM: published in 2022, outside the 1959–1961 release window",
+          "failures": [
+            "trailer 2AudG9CP2XM: published in 2022, outside the 1959–1961 release window",
+            "trailer R5I9cUQHp_s: title does not identify a trailer; published in 2024, outside the 1959–1961 release window",
+            "trailer uAsM_D5oO9c: title does not identify a trailer; published in 2020, outside the 1959–1961 release window",
+            "trailer FgpffLrlUos: video does not allow embedding; title does not identify a trailer; published in 2023, outside the 1959–1961 release window",
+            "trailer dO-2-NjnjD0: title does not identify a trailer; published in 2026, outside the 1959–1961 release window",
+            "trailer ajF0ESjbuGs: title does not identify a trailer; published in 2021, outside the 1959–1961 release window"
+          ]
+        },
+        {
+          "title": "Jab Pyar Kisi Se Hota Hai",
+          "year": "1961",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer MLUWt4l1RaY: title does not identify a trailer; published in 2022, outside the 1960–1962 release window",
+          "failures": [
+            "trailer MLUWt4l1RaY: title does not identify a trailer; published in 2022, outside the 1960–1962 release window"
+          ]
+        }
+      ]
+    }
+  ]
 }
