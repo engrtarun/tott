@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T14:35:45.210Z",
+  "updatedAt": "2026-12-17T15:35:23.729Z",
   "settings": {
     "autoPrepare": true,
     "autoPublish": true,
@@ -244,6 +244,27 @@
     }
   ],
   "runs": [
+    {
+      "id": "mxrq0lg9-2rfcic",
+      "kind": "prepare",
+      "startedAt": "2026-12-17T15:35:11.769Z",
+      "finishedAt": "2026-12-17T15:35:23.729Z",
+      "trigger": "workflow-dispatch",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "targetPublishAt": "2026-12-18T02:30:00.000Z",
+      "status": "error",
+      "summary": {
+        "requested": 3,
+        "proposed": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "published": 0,
+        "failed": 0
+      },
+      "providerError": "Planner returned no new usable titles.",
+      "items": []
+    },
     {
       "id": "mxrnvjcl-hlefvz",
       "kind": "prepare",
