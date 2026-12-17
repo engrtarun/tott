@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-17T05:30:48.042Z",
+  "updatedAt": "2026-12-17T10:42:07.910Z",
   "settings": {
     "autoPrepare": true,
     "autoPublish": true,
     "dropHourIst": 8,
     "prepareHourIst": 9,
-    "batchSize": 5
+    "batchSize": 8
   },
   "items": [
     {
