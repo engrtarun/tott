@@ -36,7 +36,14 @@ import {
 import {
   normalizeChatForSave,
   normalizeChatMessage,
+  normalizeProjectName,
 } from "../lib/admin-assistant/chat-payload.ts";
+import {
+  MAX_ASSISTANT_SOURCES,
+  extractSourcesFromToolData,
+  mergeAssistantSources,
+  normalizeAssistantSources,
+} from "../lib/admin-assistant/sources.ts";
 import type { AssistantChatMessage } from "../lib/admin-assistant/types.ts";
 
 const PNG_1X1 =
@@ -325,4 +332,162 @@ test("chat payload normalizer strips image data and bulky code bodies before Git
   assert.equal(chat!.messages.length, 1);
   assert.equal(normalizeChatForSave({ id: "../bad", messages: [] }), null);
   assert.equal(normalizeChatMessage({ role: "tool", text: "x" }), null);
+});
+
+test("assistant sources normalize safe http URLs, dedupe, clean markup and dates", () => {
+  const sources = normalizeAssistantSources([
+    {
+      title: "  <b>Hello</b>   world ",
+      url: "https://www.Example.com/path?q=1#frag",
+      snippet: "A <i>snippet</i>",
+      source: "Brave Search",
+      date: "2026-12-17T10:00:00.000Z",
+      kind: "search",
+    },
+    {
+      title: "Duplicate",
+      url: "https://www.example.com/path?q=1#other",
+    },
+    { title: "Script", url: "javascript:alert(1)" },
+    { title: "FTP", url: "ftp://example.com/file" },
+    { title: "Broken", url: "not a url" },
+    {
+      title: "",
+      url: "https://sub.example.org/a",
+      date: "not-a-date",
+    },
+  ]);
+  assert.equal(sources.length, 2);
+  assert.deepEqual(sources[0], {
+    title: "Hello world",
+    url: "https://www.example.com/path?q=1",
+    domain: "example.com",
+    snippet: "A snippet",
+    source: "Brave Search",
+    date: "2026-12-17T10:00:00.000Z",
+    kind: "search",
+  });
+  assert.equal(sources[1].url, "https://sub.example.org/a");
+  assert.equal(sources[1].domain, "sub.example.org");
+  assert.equal(sources[1].title, "sub.example.org");
+  assert.equal("date" in sources[1], false);
+  assert.equal("kind" in sources[1], false);
+
+  const many: Array<Record<string, string>> = Array.from({ length: 25 }, (_, index) => ({
+    title: `Page ${index}`,
+    url: `https://example.com/${index}`,
+  }));
+  assert.equal(normalizeAssistantSources(many, 2).length, 2);
+  assert.equal(normalizeAssistantSources(many).length, MAX_ASSISTANT_SOURCES);
+  assert.deepEqual(normalizeAssistantSources("nope"), []);
+});
+
+test("web_search and fetch_page tool data become assistant sources", () => {
+  const search = extractSourcesFromToolData("web_search", {
+    provider: "Brave Search",
+    query: "tott",
+    results: [
+      {
+        title: "Result A",
+        url: "https://a.example/page",
+        snippet: "Snip A",
+        date: "2026-12-16T10:00:00.000Z",
+      },
+      {
+        title: "Result B",
+        url: "https://b.example/",
+        publishedDate: "2026-12-15",
+      },
+      { title: "Blocked", url: "data:text/html,hello" },
+    ],
+  });
+  assert.equal(search.length, 2);
+  assert.equal(search[0].kind, "search");
+  assert.equal(search[0].source, "Brave Search");
+  assert.equal(search[0].date, "2026-12-16T10:00:00.000Z");
+  assert.equal(search[1].date, "2026-12-15T00:00:00.000Z");
+  assert.equal(search[1].domain, "b.example");
+
+  const page = extractSourcesFromToolData("fetch_page", {
+    url: "http://final.example/start",
+    finalUrl: "https://Final.Example/article#section",
+    title: "<b>Final</b> Title",
+    text: "<p>Body text</p>",
+  });
+  assert.equal(page.length, 1);
+  assert.equal(page[0].url, "https://final.example/article");
+  assert.equal(page[0].domain, "final.example");
+  assert.equal(page[0].title, "Final Title");
+  assert.equal(page[0].snippet, "Body text");
+  assert.equal(page[0].kind, "page");
+  assert.equal(page[0].source, "fetch_page");
+
+  assert.deepEqual(extractSourcesFromToolData("fetch_page", { url: "ftp://x" }), []);
+  assert.deepEqual(extractSourcesFromToolData("read_file", { results: [] }), []);
+  assert.deepEqual(extractSourcesFromToolData("web_search", null), []);
+});
+
+test("mergeAssistantSources preserves order, dedupes URLs and enforces a cap", () => {
+  const first = normalizeAssistantSources([
+    { title: "One", url: "https://one.example/a" },
+    { title: "Two", url: "https://two.example/b" },
+  ]);
+  const incoming = normalizeAssistantSources([
+    { title: "Two again", url: "https://two.example/b" },
+    { title: "Three", url: "https://three.example/c" },
+  ]);
+  const merged = mergeAssistantSources(first, incoming);
+  assert.deepEqual(
+    merged.map((source) => source.title),
+    ["One", "Two", "Three"],
+  );
+  assert.equal(mergeAssistantSources(first, incoming, 2).length, 2);
+  assert.deepEqual(mergeAssistantSources([], incoming, 1).map((source) => source.title), ["Two again"]);
+});
+
+test("chat payloads keep normalized sources and project names", () => {
+  const message = normalizeChatMessage({
+    id: "msg_src_1",
+    role: "assistant",
+    text: "Answer with citation [1].",
+    at: "2026-12-17T10:00:00.000Z",
+    sources: [
+      {
+        title: "Good source",
+        url: "https://www.example.com/read#top",
+        snippet: "Useful snippet",
+        source: "Brave",
+        date: "2026-12-16T00:00:00.000Z",
+        kind: "search",
+      },
+      { title: "Bad source", url: "javascript:alert(1)" },
+    ],
+  });
+  assert.ok(message);
+  assert.equal(message!.sources?.length, 1);
+  assert.deepEqual(message!.sources?.[0], {
+    title: "Good source",
+    url: "https://www.example.com/read",
+    domain: "example.com",
+    snippet: "Useful snippet",
+    source: "Brave",
+    date: "2026-12-16T00:00:00.000Z",
+    kind: "search",
+  });
+
+  const saved = normalizeChatForSave({
+    id: "chat_test_abc123",
+    title: "Research",
+    project: "  ToTT \t Site  ",
+    createdAt: "2026-12-17T09:00:00.000Z",
+    updatedAt: "2026-12-17T10:00:00.000Z",
+    messages: [message],
+  });
+  assert.ok(saved);
+  assert.equal(saved!.project, "ToTT Site");
+  assert.equal(saved!.messages[0].sources?.length, 1);
+
+  assert.equal(normalizeProjectName("  "), undefined);
+  assert.equal(normalizeProjectName("A".repeat(80))?.length, 40);
+  assert.equal("project" in normalizeChatForSave({ id: "chat_test_abc123", messages: [] })!, false);
 });

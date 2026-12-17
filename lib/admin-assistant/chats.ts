@@ -12,7 +12,12 @@
 // Writes are redacted, retried on sha conflicts, and use a "[Skip CI]" prefix.
 
 import { redactSecrets } from "./protocol.ts";
-import { normalizeAttachmentsForStorage, normalizeProposalForStorage } from "./chat-payload.ts";
+import {
+  normalizeAttachmentsForStorage,
+  normalizeProjectName,
+  normalizeProposalForStorage,
+} from "./chat-payload.ts";
+import { normalizeAssistantSources } from "./sources.ts";
 import type { AssistantChat, AssistantChatMeta, AssistantChatMessage } from "./types.ts";
 
 const GITHUB_API = "https://api.github.com";
@@ -80,7 +85,41 @@ export function redactForStorage(text: string): string {
     .slice(0, 200_000);
 }
 
+function redactSourceLabel(value: string): string {
+  const cleaned = redactForStorage(value);
+  return cleaned.replace(/\[redacted\]/g, "").trim() ? cleaned : "";
+}
+
+function redactSourceUrl(raw: string): string {
+  try {
+    const url = new URL(raw);
+    let changed = false;
+    if (url.username || url.password) {
+      url.username = "";
+      url.password = "";
+      changed = true;
+    }
+    for (const key of Array.from(url.searchParams.keys())) {
+      if (/token|secret|pass(word)?|auth|api[_-]?key|sig(nature)?|session/i.test(key)) {
+        url.searchParams.set(key, "redacted");
+        changed = true;
+      }
+    }
+    return changed ? url.toString() : raw;
+  } catch {
+    return raw;
+  }
+}
+
 function redactMessage(message: AssistantChatMessage): AssistantChatMessage {
+  const sources = normalizeAssistantSources(message.sources).map((source) => ({
+    ...source,
+    title: redactSourceLabel(source.title) || source.domain,
+    url: redactSourceUrl(source.url),
+    domain: redactSourceLabel(source.domain) || source.domain,
+    ...(source.snippet ? { snippet: redactForStorage(source.snippet) } : {}),
+    ...(source.source ? { source: redactSourceLabel(source.source) || undefined } : {}),
+  }));
   const attachments = message.attachments
     ? normalizeAttachmentsForStorage(message.attachments).map((attachment) => ({
         ...attachment,
@@ -122,6 +161,7 @@ function redactMessage(message: AssistantChatMessage): AssistantChatMessage {
     ...(message.error ? { error: redactForStorage(message.error) } : {}),
     ...(attachments.length ? { attachments } : { attachments: undefined }),
     ...(proposals.length ? { proposals } : { proposals: undefined }),
+    ...(sources.length ? { sources } : { sources: undefined }),
     ...(message.traces
       ? {
           traces: message.traces.map((trace) => ({
@@ -145,6 +185,7 @@ type MetaRecord = {
   summary?: string;
   summaryCoveredCount?: number;
   tags?: string[];
+  project?: string;
   messageCount?: number;
 };
 
@@ -304,6 +345,7 @@ function metaOf(chat: AssistantChat): MetaRecord {
     ...(chat.summary ? { summary: redactForStorage(chat.summary) } : {}),
     ...(chat.summaryCoveredCount ? { summaryCoveredCount: chat.summaryCoveredCount } : {}),
     ...(chat.tags?.length ? { tags: chat.tags.slice(0, 12) } : {}),
+    ...(normalizeProjectName(chat.project) ? { project: normalizeProjectName(chat.project) } : {}),
     messageCount: chat.messages.length,
   };
 }
@@ -318,6 +360,7 @@ function toMeta(record: MetaRecord): AssistantChatMeta {
     pinned: Boolean(record.pinned),
     archived: Boolean(record.archived),
     ...(record.summary ? { summaryPreview: record.summary.slice(0, 160) } : {}),
+    ...(record.project ? { project: record.project } : {}),
   };
 }
 
@@ -374,6 +417,7 @@ export async function loadChat(id: string): Promise<AssistantChat | null> {
     ...(meta?.summary ? { summary: meta.summary } : {}),
     ...(meta?.summaryCoveredCount ? { summaryCoveredCount: meta.summaryCoveredCount } : {}),
     ...(meta?.tags?.length ? { tags: meta.tags } : {}),
+    ...(meta?.project ? { project: meta.project } : {}),
     messages: safe,
   };
 }
@@ -390,7 +434,7 @@ export async function saveChat(chat: AssistantChat): Promise<AssistantChatMeta> 
 
 export async function patchChatMeta(
   id: string,
-  patch: { title?: string; pinned?: boolean; archived?: boolean },
+  patch: { title?: string; pinned?: boolean; archived?: boolean; project?: string | null },
 ): Promise<AssistantChatMeta> {
   if (!isValidChatId(id)) throw new Error("Invalid chat id");
   const config = await requireConfig();
@@ -403,6 +447,11 @@ export async function patchChatMeta(
     ...(patch.archived !== undefined ? { archived: patch.archived } : {}),
     updatedAt: new Date().toISOString(),
   };
+  if (patch.project !== undefined) {
+    const project = patch.project === null ? undefined : normalizeProjectName(patch.project);
+    if (project) next.project = project;
+    else delete next.project;
+  }
   await putFileJson(config, `${id}/meta.json`, next, `assistant: update chat ${id}`);
   return toMeta(next);
 }

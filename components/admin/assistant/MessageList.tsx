@@ -1,34 +1,47 @@
 "use client";
 
-import { Fragment, useMemo } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { motion } from "framer-motion";
 import {
   Activity,
   AlertTriangle,
   CalendarClock,
   Check,
+  ChevronDown,
   Code2,
   Copy,
+  Download,
   GraduationCap,
   Image as ImageIcon,
   Loader2,
+  RefreshCw,
+  Share2,
+  ThumbsDown,
+  ThumbsUp,
   User,
+  Volume2,
+  VolumeX,
 } from "lucide-react";
 import type {
   AssistantChatMessage,
   AssistantContextSnapshot,
   AssistantProposal,
+  AssistantSource,
 } from "@/lib/admin-assistant/types";
 import AssistantMarkdown from "./AssistantMarkdown";
 import BrandMark from "./BrandMark";
+import Favicon from "./Favicon";
 import ProviderIcon, { providerIconSrc } from "./ProviderIcon";
 import ToolTraceList from "./ToolTraceList";
 import ProposalCard from "./ProposalCard";
+import { useGsapEffect } from "./use-gsap";
 import {
   STARTERS,
   STATUS_LABELS,
   decodeProviderAttempts,
+  downloadText,
   formatClock,
+  stripMarkdown,
   type ToastTone,
 } from "./page-helpers";
 import type { LightboxImage } from "./ImageLightbox";
@@ -50,6 +63,9 @@ type Props = {
   onToast: (text: string, tone?: ToastTone) => void;
   onOpenImage: (image: LightboxImage) => void;
   onPickStarter: (prompt: string) => void;
+  onOpenSources: (message: AssistantChatMessage, sourceIndex?: number) => void;
+  activeSourcesMessageId?: string | null;
+  onRegenerate?: (message: AssistantChatMessage) => void;
   startersDisabled: boolean;
   bottomRef: React.RefObject<HTMLDivElement | null>;
 };
@@ -148,6 +164,81 @@ function Avatar({ provider }: { provider?: string }) {
   );
 }
 
+function ActionButton({
+  label,
+  onClick,
+  active,
+  disabled,
+  children,
+}: {
+  label: string;
+  onClick: () => void;
+  active?: boolean;
+  disabled?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      title={label}
+      {...(active !== undefined ? { "aria-pressed": active } : {})}
+      disabled={disabled}
+      className={`rounded-md p-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800]/60 disabled:cursor-not-allowed disabled:opacity-40 ${
+        active
+          ? "bg-[#ff9800]/[0.12] text-[#ffb74d]"
+          : "text-zinc-500 hover:bg-white/[0.06] hover:text-zinc-200"
+      }`}
+    >
+      {children}
+    </button>
+  );
+}
+
+function SourcesPill({
+  sources,
+  active,
+  onClick,
+}: {
+  sources: AssistantSource[];
+  active: boolean;
+  onClick: () => void;
+}) {
+  const icons = sources.slice(0, 4);
+  const label = `${sources.length} web page${sources.length === 1 ? "" : "s"}`;
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-expanded={active}
+      aria-label={`${label} — open sources`}
+      className={`group/pill inline-flex items-center gap-2 rounded-full border py-1 pl-1.5 pr-2.5 text-[11.5px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800]/60 ${
+        active
+          ? "border-[#ff9800]/45 bg-[#ff9800]/[0.08] text-zinc-100"
+          : "border-white/[0.09] bg-white/[0.03] text-zinc-300 hover:border-white/[0.18] hover:bg-white/[0.06] hover:text-zinc-100"
+      }`}
+    >
+      <span className="flex items-center -space-x-1.5" aria-hidden>
+        {icons.map((source, index) => (
+          <Favicon
+            key={`${source.url}-${index}`}
+            domain={source.domain}
+            className="h-[18px] w-[18px] rounded-full bg-[#1b1b20] object-cover ring-1 ring-white/15"
+          />
+        ))}
+      </span>
+      <span className="font-medium">{label}</span>
+      <ChevronDown
+        className={`h-3 w-3 transition-transform ${
+          active ? "rotate-180 text-[#ff9800]" : "text-zinc-500 group-hover/pill:text-zinc-300"
+        }`}
+        aria-hidden
+      />
+    </button>
+  );
+}
+
 export default function MessageList({
   messages,
   summary,
@@ -165,9 +256,16 @@ export default function MessageList({
   onToast,
   onOpenImage,
   onPickStarter,
+  onOpenSources,
+  activeSourcesMessageId,
+  onRegenerate,
   startersDisabled,
   bottomRef,
 }: Props) {
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const [feedback, setFeedback] = useState<Record<string, "up" | "down">>({});
+  const [speakingId, setSpeakingId] = useState<string | null>(null);
+
   const coveredCount = useMemo(() => {
     if (!summaryCoveredCount || summaryCoveredCount <= 0) return 0;
     const total = messages.filter((message) => !message.error).length;
@@ -184,6 +282,125 @@ export default function MessageList({
     return null;
   }, [messages, coveredCount]);
 
+  const lastAssistantId = useMemo(() => {
+    for (let index = messages.length - 1; index >= 0; index -= 1) {
+      const message = messages[index];
+      if (message.role === "assistant" && !message.error) return message.id;
+    }
+    return null;
+  }, [messages]);
+
+  const showEmpty = messages.length === 0 && !sending && !loadingChat;
+
+  useGsapEffect(
+    rootRef,
+    (gsap, root) => {
+      const mark = root.querySelector<HTMLElement>('[data-gsap="empty-mark"]');
+      if (!mark) return;
+      const starters = root.querySelectorAll<HTMLElement>('[data-gsap="starter-row"]');
+      const tl = gsap.timeline();
+      tl.fromTo(
+        mark,
+        { rotateY: -170, rotateX: 12, scale: 0.5, opacity: 0 },
+        {
+          rotateY: 0,
+          rotateX: 0,
+          scale: 1,
+          opacity: 1,
+          duration: 0.75,
+          ease: "back.out(1.7)",
+        },
+      );
+      if (starters.length > 0) {
+        tl.fromTo(
+          starters,
+          { opacity: 0, y: 10 },
+          { opacity: 1, y: 0, duration: 0.26, stagger: 0.05, ease: "power2.out", clearProps: "transform" },
+          "-=0.4",
+        );
+      }
+      const float = gsap.to(mark, {
+        y: -5,
+        rotateY: 16,
+        rotateX: -5,
+        duration: 2.6,
+        ease: "sine.inOut",
+        repeat: -1,
+        yoyo: true,
+        delay: 0.8,
+      });
+      return () => {
+        tl.kill();
+        float.kill();
+      };
+    },
+    [showEmpty],
+    showEmpty && !reduceMotion,
+  );
+
+  useEffect(
+    () => () => {
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    },
+    [],
+  );
+
+  function toggleFeedback(id: string, value: "up" | "down") {
+    setFeedback((prev) => {
+      const next = { ...prev };
+      if (next[id] === value) delete next[id];
+      else next[id] = value;
+      return next;
+    });
+  }
+
+  function toggleSpeech(message: AssistantChatMessage) {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+      onToast("Speech playback is not supported in this browser.", "info");
+      return;
+    }
+    const synth = window.speechSynthesis;
+    if (speakingId === message.id) {
+      synth.cancel();
+      setSpeakingId(null);
+      return;
+    }
+    synth.cancel();
+    const spoken = stripMarkdown(message.text).slice(0, 3800);
+    if (!spoken) return;
+    const utterance = new SpeechSynthesisUtterance(spoken);
+    utterance.lang = /[\u0900-\u097F]/.test(spoken) ? "hi-IN" : "en-IN";
+    utterance.onend = () => setSpeakingId((current) => (current === message.id ? null : current));
+    utterance.onerror = () => setSpeakingId((current) => (current === message.id ? null : current));
+    synth.speak(utterance);
+    setSpeakingId(message.id);
+  }
+
+  async function shareMessage(message: AssistantChatMessage) {
+    const plain = stripMarkdown(message.text);
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      try {
+        await navigator.share({ title: "AdminAssistant reply", text: plain.slice(0, 2000) });
+        return;
+      } catch (error) {
+        if ((error as Error).name === "AbortError") return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(message.text);
+      onToast("Reply copied — share it from the clipboard.", "ok");
+    } catch {
+      onToast("Could not copy the reply to share.", "error");
+    }
+  }
+
+  function saveMessage(message: AssistantChatMessage) {
+    downloadText(`reply-${message.id}.md`, message.text, "text/markdown;charset=utf-8");
+    onToast("Reply saved as Markdown.", "ok");
+  }
+
   if (loadingChat) {
     return (
       <div className="relative mx-auto w-full max-w-3xl space-y-5 px-4 py-10 sm:px-6">
@@ -198,11 +415,21 @@ export default function MessageList({
     );
   }
 
-  if (messages.length === 0 && !sending) {
+  if (showEmpty) {
     return (
-      <div className="relative mx-auto flex min-h-full w-full max-w-2xl flex-col items-center justify-center px-5 py-14 text-center">
+      <div
+        ref={rootRef}
+        className="relative mx-auto flex min-h-full w-full max-w-2xl flex-col items-center justify-center px-5 py-14 text-center"
+        style={{ perspective: "900px" }}
+      >
         <div className="flex items-center gap-2.5">
-          <BrandMark className="h-6 w-6 shrink-0 text-[#ff9800] sm:h-7 sm:w-7" />
+          <span
+            data-gsap="empty-mark"
+            className="inline-flex"
+            style={{ transformStyle: "preserve-3d" }}
+          >
+            <BrandMark className="h-6 w-6 shrink-0 text-[#ff9800] sm:h-7 sm:w-7" />
+          </span>
           <h1 className="text-[26px] font-semibold tracking-[-0.03em] text-zinc-100 sm:text-[32px]">
             What should we look into?
           </h1>
@@ -218,6 +445,7 @@ export default function MessageList({
               <button
                 key={starter.label}
                 type="button"
+                data-gsap="starter-row"
                 onClick={() => onPickStarter(starter.prompt)}
                 disabled={startersDisabled}
                 title={starter.prompt}
@@ -249,7 +477,7 @@ export default function MessageList({
   }
 
   return (
-    <div className="relative mx-auto w-full max-w-3xl space-y-7 px-4 py-6 pb-10 sm:px-6">
+    <div ref={rootRef} className="relative mx-auto w-full max-w-3xl space-y-7 px-4 py-6 pb-10 sm:px-6">
       {messages.map((message) => {
         const isUser = message.role === "user";
         const diagnostic = decodeProviderAttempts(message.attempts);
@@ -298,20 +526,6 @@ export default function MessageList({
                       <span className="text-zinc-600" title={new Date(message.at).toLocaleString("en-IN")}>
                         {formatClock(message.at)}
                       </span>
-                      {!message.error ? (
-                        <button
-                          type="button"
-                          onClick={() => onCopyMessage(message)}
-                          aria-label="Copy reply"
-                          className="rounded p-0.5 text-zinc-600 transition-opacity hover:text-zinc-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800]/60 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
-                        >
-                          {copiedId === message.id ? (
-                            <Check className="h-3 w-3 text-emerald-400" aria-hidden />
-                          ) : (
-                            <Copy className="h-3 w-3" aria-hidden />
-                          )}
-                        </button>
-                      ) : null}
                     </div>
 
                     {message.error ? (
@@ -326,7 +540,82 @@ export default function MessageList({
                         </div>
                       </div>
                     ) : (
-                      <AssistantMarkdown text={message.text} />
+                      <>
+                        <AssistantMarkdown
+                          text={message.text}
+                          sources={message.sources}
+                          onCitationClick={
+                            message.sources && message.sources.length > 0
+                              ? (index) => onOpenSources(message, index)
+                              : undefined
+                          }
+                        />
+
+                        {message.sources && message.sources.length > 0 ? (
+                          <div className="mt-2">
+                            <SourcesPill
+                              sources={message.sources}
+                              active={activeSourcesMessageId === message.id}
+                              onClick={() => onOpenSources(message)}
+                            />
+                          </div>
+                        ) : null}
+
+                        <div className="mt-1 flex flex-wrap items-center gap-0.5">
+                          <ActionButton
+                            label={copiedId === message.id ? "Copied reply" : "Copy reply"}
+                            onClick={() => onCopyMessage(message)}
+                          >
+                            {copiedId === message.id ? (
+                              <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden />
+                            ) : (
+                              <Copy className="h-3.5 w-3.5" aria-hidden />
+                            )}
+                          </ActionButton>
+                          {onRegenerate && lastAssistantId === message.id && !sending ? (
+                            <ActionButton
+                              label="Regenerate reply"
+                              onClick={() => onRegenerate(message)}
+                            >
+                              <RefreshCw className="h-3.5 w-3.5" aria-hidden />
+                            </ActionButton>
+                          ) : null}
+                          <ActionButton
+                            label="Helpful"
+                            active={feedback[message.id] === "up"}
+                            onClick={() => toggleFeedback(message.id, "up")}
+                          >
+                            <ThumbsUp className="h-3.5 w-3.5" aria-hidden />
+                          </ActionButton>
+                          <ActionButton
+                            label="Not helpful"
+                            active={feedback[message.id] === "down"}
+                            onClick={() => toggleFeedback(message.id, "down")}
+                          >
+                            <ThumbsDown className="h-3.5 w-3.5" aria-hidden />
+                          </ActionButton>
+                          <ActionButton
+                            label={speakingId === message.id ? "Stop reading aloud" : "Read aloud"}
+                            active={speakingId === message.id}
+                            onClick={() => toggleSpeech(message)}
+                          >
+                            {speakingId === message.id ? (
+                              <VolumeX className="h-3.5 w-3.5" aria-hidden />
+                            ) : (
+                              <Volume2 className="h-3.5 w-3.5" aria-hidden />
+                            )}
+                          </ActionButton>
+                          <ActionButton label="Share reply" onClick={() => void shareMessage(message)}>
+                            <Share2 className="h-3.5 w-3.5" aria-hidden />
+                          </ActionButton>
+                          <ActionButton
+                            label="Save reply as Markdown"
+                            onClick={() => saveMessage(message)}
+                          >
+                            <Download className="h-3.5 w-3.5" aria-hidden />
+                          </ActionButton>
+                        </div>
+                      </>
                     )}
 
                     {diagnostic.length > 0 ? (

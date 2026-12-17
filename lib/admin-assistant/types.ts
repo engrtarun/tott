@@ -7,6 +7,19 @@ export type AssistantRole = "user" | "assistant";
 
 export type ToolTraceStatus = "ok" | "error" | "skipped" | "pending_approval" | "running";
 
+/** One web source attached to an assistant reply (search result or fetched page). */
+export type AssistantSource = {
+  title: string;
+  url: string;
+  domain: string;
+  snippet?: string;
+  /** Provider label or page origin (web_search, fetch_page, tavily, …). */
+  source?: string;
+  /** Publication date when the search provider exposes one. */
+  date?: string;
+  kind?: "search" | "page";
+};
+
 export type ToolTrace = {
   id: string;
   tool: string;
@@ -71,6 +84,7 @@ export type AssistantChatMessage = {
   traces?: ToolTrace[];
   proposals?: AssistantProposal[];
   attachments?: ImageAttachment[];
+  sources?: AssistantSource[];
   provider?: string;
   model?: string;
   attempts?: ProviderAttempt[];
@@ -90,6 +104,8 @@ export type AssistantChat = {
   summary?: string;
   summaryCoveredCount?: number;
   tags?: string[];
+  /** Optional sidebar project bucket ("Trailers", "Link Health", …). */
+  project?: string;
 };
 
 export type AssistantChatMeta = {
@@ -101,6 +117,7 @@ export type AssistantChatMeta = {
   pinned: boolean;
   archived: boolean;
   summaryPreview?: string;
+  project?: string;
 };
 
 export type AssistantIntegrationStatus = {
@@ -188,6 +205,7 @@ export type AssistantTurnResponse = {
   reply: string;
   traces: ToolTrace[];
   proposals?: AssistantProposal[];
+  sources?: AssistantSource[];
   provider: string;
   model: string;
   attempts: ProviderAttempt[];

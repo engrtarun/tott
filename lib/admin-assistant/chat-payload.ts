@@ -11,6 +11,7 @@ import type {
   ImageAttachment,
   ToolTrace,
 } from "./types.ts";
+import { normalizeAssistantSources } from "./sources.ts";
 
 const CHAT_ID_RE = /^chat_[a-z0-9_]{6,40}$/;
 const MIME_SET = new Set(["image/jpeg", "image/png", "image/webp"]);
@@ -162,6 +163,7 @@ export function normalizeChatMessage(raw: unknown): AssistantChatMessage | null 
   if (!text.trim()) return null;
   const attachments = normalizeAttachmentsForStorage(raw.attachments);
   const traces = normalizeTraces(raw.traces);
+  const sources = normalizeAssistantSources(raw.sources);
   const proposals = Array.isArray(raw.proposals)
     ? raw.proposals.map(normalizeProposalForStorage).filter((entry): entry is AssistantProposal => Boolean(entry)).slice(0, 12)
     : [];
@@ -177,11 +179,22 @@ export function normalizeChatMessage(raw: unknown): AssistantChatMessage | null 
     ...(traces.length ? { traces } : {}),
     ...(proposals.length ? { proposals } : {}),
     ...(attachments.length ? { attachments } : {}),
+    ...(sources.length ? { sources } : {}),
     ...(typeof raw.provider === "string" && raw.provider ? { provider: str(raw.provider, 40) } : {}),
     ...(typeof raw.model === "string" && raw.model ? { model: str(raw.model, 120) } : {}),
     ...(typeof raw.error === "string" && raw.error ? { error: str(raw.error, 80) } : {}),
     ...(estimated !== undefined ? { usage: { estimatedTokens: estimated } } : {}),
   };
+}
+
+export function normalizeProjectName(value: unknown): string | undefined {
+  if (typeof value !== "string") return undefined;
+  const cleaned = value
+    .replace(/[\u0000-\u001f\u007f]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 40);
+  return cleaned || undefined;
 }
 
 export function normalizeChatForSave(raw: unknown): AssistantChat | null {
@@ -200,6 +213,7 @@ export function normalizeChatForSave(raw: unknown): AssistantChat | null {
   const tags = Array.isArray(raw.tags)
     ? raw.tags.filter((tag): tag is string => typeof tag === "string").map((tag) => tag.trim().slice(0, 24)).filter(Boolean).slice(0, 12)
     : [];
+  const project = normalizeProjectName(raw.project);
   return {
     id: raw.id,
     title,
@@ -211,5 +225,6 @@ export function normalizeChatForSave(raw: unknown): AssistantChat | null {
     ...(summary ? { summary } : {}),
     ...(covered !== undefined ? { summaryCoveredCount: covered } : {}),
     ...(tags.length ? { tags } : {}),
+    ...(project ? { project } : {}),
   };
 }

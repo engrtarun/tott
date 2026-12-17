@@ -51,12 +51,14 @@ export async function PATCH(request: Request, context: RouteContext) {
   if (!parsed.ok) return parsed.response;
   const body = parsed.body;
 
-  const patch: { title?: string; pinned?: boolean; archived?: boolean } = {};
+  const patch: { title?: string; pinned?: boolean; archived?: boolean; project?: string | null } = {};
   if (typeof body.title === "string" && body.title.trim()) patch.title = body.title.trim().slice(0, 120);
   if (typeof body.pinned === "boolean") patch.pinned = body.pinned;
   if (typeof body.archived === "boolean") patch.archived = body.archived;
+  if (typeof body.project === "string") patch.project = body.project.trim().slice(0, 40) || null;
+  else if (body.project === null) patch.project = null;
   if (Object.keys(patch).length === 0) {
-    return errorJson("invalid_patch", "Provide title, pinned or archived", 400);
+    return errorJson("invalid_patch", "Provide title, pinned, archived or project", 400);
   }
 
   const status: ChatStoreStatus = await chatStoreStatus().catch(

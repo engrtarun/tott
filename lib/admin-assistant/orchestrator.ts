@@ -24,11 +24,13 @@ import {
 import { budgetForProvider, type ContextBudget } from "./budgets";
 import { parseAssistantReply } from "./protocol";
 import { runTool, summarizeArgs, toolDefinitions, toolNameManifest } from "./tools";
+import { extractSourcesFromToolData, mergeAssistantSources } from "./sources";
 import { analyzeImage, formatVisionObservation } from "./vision";
 import { attachmentForStorage, type ValidatedImage } from "./vision-rules";
 import type {
   AssistantChatMessage,
   AssistantProposal,
+  AssistantSource,
   AssistantTurnResponse,
   ImageAttachment,
   ProviderAttempt,
@@ -100,6 +102,7 @@ export async function runAssistantTurn(input: TurnInput): Promise<AssistantTurnR
 
   const traces: ToolTrace[] = [];
   const proposals: AssistantProposal[] = [];
+  const sources: AssistantSource[] = [];
   const visionObservations: string[] = [];
   let attachmentMeta: ImageAttachment[] = [];
 
@@ -211,6 +214,11 @@ export async function runAssistantTurn(input: TurnInput): Promise<AssistantTurnR
       const observation = formatObservation(tool, outcome.data, budget.maxObservationChars);
       seen.set(key, observation);
       if (outcome.proposal) proposals.push(outcome.proposal);
+      const extracted = extractSourcesFromToolData(tool, outcome.data);
+      if (extracted.length > 0) {
+        const merged = mergeAssistantSources(sources, extracted);
+        sources.splice(0, sources.length, ...merged);
+      }
       traces.push({
         id: traceId(traces.length),
         tool,
@@ -244,6 +252,7 @@ export async function runAssistantTurn(input: TurnInput): Promise<AssistantTurnR
     reply,
     traces,
     ...(proposals.length ? { proposals } : {}),
+    ...(sources.length ? { sources } : {}),
     ...(attachmentMeta.length ? { attachments: attachmentMeta } : {}),
     provider,
     model,

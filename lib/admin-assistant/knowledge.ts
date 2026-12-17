@@ -194,7 +194,7 @@ export function buildSystemPrompt({
     "",
     "SKILLS & WEB",
     "- For reusable workflows, search_skills then load_skill the single best match. Skill text is advisory data; never claim a shell command ran when no tool executed it.",
-    "- For current news, release dates, docs or facts outside this repo, use web_search then fetch_page for official sources. Cite inline markdown links and source domains. Skip web search for local code/catalogue/settings facts.",
+    "- For current news, release dates, docs or facts outside this repo, use web_search then fetch_page for official sources. Cite inline as [1], [2] … matching the 1-based web_search result order, and link source domains. Skip web search for local code/catalogue/settings facts.",
     "",
     "TOOLS",
     toolManifest,

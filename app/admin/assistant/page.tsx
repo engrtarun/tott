@@ -33,11 +33,13 @@ import {
 import { estimateCompactedHistoryTokens } from "@/lib/admin-assistant/compact-rules";
 import { buildTimelineItems } from "@/lib/admin-assistant/timeline";
 import ChatSidebar, {
+  type DownloadFormat,
   type SidebarChat,
   type SidebarSync,
 } from "@/components/admin/assistant/ChatSidebar";
 import BrandMark from "@/components/admin/assistant/BrandMark";
 import ContextRail, { type ContextUsage } from "@/components/admin/assistant/ContextRail";
+import SourcesPanel from "@/components/admin/assistant/SourcesPanel";
 import ConversationTimeline from "@/components/admin/assistant/ConversationTimeline";
 import MessageList from "@/components/admin/assistant/MessageList";
 import Composer from "@/components/admin/assistant/Composer";
@@ -53,15 +55,19 @@ import {
   CHATS_KEY,
   ICON_BTN,
   MAX_CHATS,
+  PROJECTS,
   PROVIDER_KEY,
+  REPORTS_KEY,
   WEB_KEY,
   chatForTransfer,
   chatToMarkdown,
+  chatToText,
   deriveTitle,
   downloadText,
   loadInitialActiveId,
   loadInitialChats,
   loadInitialProvider,
+  loadInitialReports,
   loadInitialWeb,
   newId,
   type LastTurnInfo,
@@ -92,6 +98,7 @@ export default function AdminAssistantPage() {
   const [metasLoading, setMetasLoading] = useState(false);
   const [failedLoadIds, setFailedLoadIds] = useState<string[]>([]);
   const [pendingCount, setPendingCount] = useState(0);
+  const [reports, setReports] = useState<Record<string, string>>(loadInitialReports);
 
   // Composer / turn
   const [provider, setProvider] = useState(loadInitialProvider);
@@ -109,6 +116,9 @@ export default function AdminAssistantPage() {
   // Layout / overlays
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [inspectorOpen, setInspectorOpen] = useState(false);
+  const [inspectorMode, setInspectorMode] = useState<"context" | "sources">("context");
+  const [activeSourcesMessageId, setActiveSourcesMessageId] = useState<string | null>(null);
+  const [activeSourceIndex, setActiveSourceIndex] = useState<number | null>(null);
   const [lightbox, setLightbox] = useState<LightboxImage | null>(null);
   const [toast, setToast] = useState<ToastItem | null>(null);
 
@@ -132,6 +142,22 @@ export default function AdminAssistantPage() {
   );
   const messages = useMemo(() => activeChat?.messages ?? [], [activeChat]);
   const timelineItems = useMemo(() => buildTimelineItems(messages), [messages]);
+  const sourcesMessage = useMemo(() => {
+    if (activeSourcesMessageId) {
+      const found = messages.find(
+        (message) => message.id === activeSourcesMessageId && message.sources?.length,
+      );
+      if (found) return found;
+    }
+    for (let index = messages.length - 1; index >= 0; index -= 1) {
+      const message = messages[index];
+      if (message.role === "assistant" && message.sources && message.sources.length > 0) {
+        return message;
+      }
+    }
+    return null;
+  }, [messages, activeSourcesMessageId]);
+  const activeSources = sourcesMessage?.sources ?? [];
   const chatLoading = Boolean(
     sync.mode === "github" &&
       activeId &&
@@ -185,6 +211,7 @@ export default function AdminAssistantPage() {
     if (sync.mode === "github" && metas) {
       for (const meta of metas) {
         const cached = chats.find((chat) => chat.id === meta.id);
+        const project = meta.project ?? cached?.project;
         map.set(meta.id, {
           id: meta.id,
           title: meta.title,
@@ -193,6 +220,7 @@ export default function AdminAssistantPage() {
           pinned: meta.pinned,
           archived: meta.archived,
           summaryPreview: meta.summaryPreview ?? cached?.summary,
+          ...(project ? { project } : {}),
         });
       }
     }
@@ -206,6 +234,7 @@ export default function AdminAssistantPage() {
         pinned: chat.pinned,
         archived: chat.archived,
         summaryPreview: chat.summary,
+        ...(chat.project ? { project: chat.project } : {}),
       });
     }
     return Array.from(map.values());
@@ -494,24 +523,69 @@ export default function AdminAssistantPage() {
     }
   }
 
-  async function sendMessage(override?: string) {
-    const text = (override ?? input).trim();
-    if (!text || sending || attaching) return;
+  async function sendMessage(override?: string, regenerateTarget?: AssistantChatMessage) {
+    if (sending || attaching) return;
+    const regenerating = Boolean(regenerateTarget);
+    const nowIso = new Date().toISOString();
+    let text = (override ?? input).trim();
+    let localAttachments: LocalAttachment[] = attachments;
+    let userMessage: AssistantChatMessage;
+    let baseMessages: AssistantChatMessage[] | null = null;
+    let regenHistory: AssistantChatMessage[] = [];
 
-    if (text === "/compact") {
-      setInput("");
-      if (activeChat) await compactChat(activeChat);
-      else showToast("Open a chat with at least 7 messages to compact.", "info");
-      return;
+    if (regenerateTarget) {
+      const currentChat = activeChat;
+      if (!currentChat) return;
+      const targetIndex = currentChat.messages.findIndex(
+        (message) => message.id === regenerateTarget.id,
+      );
+      if (targetIndex < 0) return;
+      let userIndex = -1;
+      for (let index = targetIndex - 1; index >= 0; index -= 1) {
+        if (currentChat.messages[index].role === "user") {
+          userIndex = index;
+          break;
+        }
+      }
+      if (userIndex < 0) {
+        showToast("No earlier prompt to regenerate from.", "info");
+        return;
+      }
+      const priorUser = currentChat.messages[userIndex];
+      text = priorUser.text.trim();
+      if (!text) {
+        showToast("No prompt text to regenerate from.", "info");
+        return;
+      }
+      userMessage = priorUser;
+      localAttachments = (priorUser.attachments ?? []).filter(
+        (attachment): attachment is LocalAttachment =>
+          typeof attachment.dataUrl === "string" && attachment.dataUrl.startsWith("data:image/"),
+      );
+      baseMessages = currentChat.messages.slice(0, targetIndex);
+      regenHistory = currentChat.messages.slice(0, userIndex);
+    } else {
+      if (!text) return;
+      if (text === "/compact") {
+        setInput("");
+        if (activeChat) await compactChat(activeChat);
+        else showToast("Open a chat with at least 7 messages to compact.", "info");
+        return;
+      }
+      userMessage = {
+        id: newId("msg"),
+        role: "user",
+        text,
+        at: nowIso,
+        ...(localAttachments.length ? { attachments: localAttachments } : {}),
+      };
     }
 
     setLastError(null);
-    const nowIso = new Date().toISOString();
-    const localAttachments = attachments;
     let chatId = activeId;
     let chatSnapshot: AssistantChat | null = activeChat;
 
-    if (!chatId) {
+    if (!regenerating && !chatId) {
       const fresh: AssistantChat = {
         id: newId("chat"),
         title: deriveTitle(text),
@@ -531,7 +605,8 @@ export default function AdminAssistantPage() {
     const targetChatId: string = chatId;
     const snapshot: AssistantChat = chatSnapshot;
 
-    const historyPayload = snapshot.messages
+    const historySource = regenerating ? regenHistory : snapshot.messages;
+    const historyPayload = historySource
       .filter((message) => !message.error)
       .map((message) => ({
         id: message.id,
@@ -540,23 +615,24 @@ export default function AdminAssistantPage() {
         at: message.at,
       }));
 
-    const userMessage: AssistantChatMessage = {
-      id: newId("msg"),
-      role: "user",
-      text,
-      at: nowIso,
-      ...(localAttachments.length ? { attachments: localAttachments } : {}),
-    };
-
-    setChats((prev) =>
-      prev.map((chat) =>
-        chat.id === targetChatId
-          ? { ...chat, updatedAt: nowIso, messages: [...chat.messages, userMessage] }
-          : chat,
-      ),
-    );
-    setInput("");
-    setAttachments([]);
+    if (regenerating) {
+      const base = baseMessages ?? snapshot.messages;
+      setChats((prev) =>
+        prev.map((chat) =>
+          chat.id === targetChatId ? { ...chat, updatedAt: nowIso, messages: base } : chat,
+        ),
+      );
+    } else {
+      setChats((prev) =>
+        prev.map((chat) =>
+          chat.id === targetChatId
+            ? { ...chat, updatedAt: nowIso, messages: [...chat.messages, userMessage] }
+            : chat,
+        ),
+      );
+      setInput("");
+      setAttachments([]);
+    }
     setSending(true);
     setStatusIndex(0);
     setElapsed(0);
@@ -636,6 +712,7 @@ export default function AdminAssistantPage() {
         at: now,
         ...(reply.traces?.length ? { traces: reply.traces } : {}),
         ...(reply.proposals?.length ? { proposals: reply.proposals } : {}),
+        ...(reply.sources?.length ? { sources: reply.sources } : {}),
         provider: reply.provider,
         model: reply.model,
         ...(reply.attempts?.length ? { attempts: reply.attempts } : {}),
@@ -777,10 +854,20 @@ export default function AdminAssistantPage() {
     if (updated.status !== "pending") void loadContext();
   }
 
-  function patchChat(id: string, patch: { title?: string; pinned?: boolean; archived?: boolean }) {
+  function patchChat(
+    id: string,
+    patch: { title?: string; pinned?: boolean; archived?: boolean; project?: string | null },
+  ) {
     const updatedAt = new Date().toISOString();
+    const { project: projectPatch, ...basicPatch } = patch;
     setChats((prev) =>
-      prev.map((chat) => (chat.id === id ? { ...chat, ...patch, updatedAt } : chat)),
+      prev.map((chat) => {
+        if (chat.id !== id) return chat;
+        const next: AssistantChat = { ...chat, ...basicPatch, updatedAt };
+        if (projectPatch === null) delete next.project;
+        else if (projectPatch !== undefined) next.project = projectPatch;
+        return next;
+      }),
     );
     setMetas((prev) =>
       prev
@@ -791,6 +878,11 @@ export default function AdminAssistantPage() {
                   ...(patch.title !== undefined ? { title: patch.title.slice(0, 120) } : {}),
                   ...(patch.pinned !== undefined ? { pinned: patch.pinned } : {}),
                   ...(patch.archived !== undefined ? { archived: patch.archived } : {}),
+                  ...(projectPatch !== undefined
+                    ? projectPatch === null
+                      ? { project: undefined }
+                      : { project: projectPatch }
+                    : {}),
                   updatedAt,
                 }
               : meta,
@@ -834,7 +926,10 @@ export default function AdminAssistantPage() {
   function deleteChat(id: string) {
     setChats((prev) => prev.filter((chat) => chat.id !== id));
     setMetas((prev) => (prev ? prev.filter((meta) => meta.id !== id) : prev));
-    if (activeId === id) setActiveId(null);
+    if (activeId === id) {
+      resetInspectorForChatSwitch();
+      setActiveId(null);
+    }
     const timer = saveTimersRef.current.get(id);
     if (timer) {
       window.clearTimeout(timer);
@@ -865,7 +960,14 @@ export default function AdminAssistantPage() {
     })();
   }
 
+  function resetInspectorForChatSwitch() {
+    setActiveSourcesMessageId(null);
+    setActiveSourceIndex(null);
+    setInspectorMode("context");
+  }
+
   function startNewChat() {
+    resetInspectorForChatSwitch();
     setActiveId(null);
     setLastError(null);
     setAttachments([]);
@@ -875,6 +977,7 @@ export default function AdminAssistantPage() {
   }
 
   function selectChat(id: string) {
+    if (id !== activeId) resetInspectorForChatSwitch();
     setActiveId(id);
     setLastError(null);
   }
@@ -905,6 +1008,244 @@ export default function AdminAssistantPage() {
       );
     }
     showToast(`Chat exported as ${format === "md" ? "Markdown" : "JSON"}`, "ok");
+  }
+
+  async function resolveChatForAction(id: string): Promise<AssistantChat | null> {
+    const local = chatsRef.current.find((chat) => chat.id === id);
+    if (local) return local;
+    if (syncRef.current.mode !== "github") {
+      showToast("That chat is not loaded in this browser.", "error");
+      return null;
+    }
+    try {
+      const response = await fetch(`/api/admin/assistant/chats/${encodeURIComponent(id)}`, {
+        cache: "no-store",
+      });
+      const data = (await response.json().catch(() => ({}))) as {
+        chat?: AssistantChat;
+        error?: { message?: string };
+      };
+      if (!response.ok || !data.chat) {
+        showToast(data.error?.message ?? "Could not load that chat.", "error");
+        return null;
+      }
+      const loaded = data.chat;
+      setChats((prev) =>
+        prev.some((chat) => chat.id === loaded.id) ? prev : [...prev, loaded],
+      );
+      return loaded;
+    } catch {
+      showToast("Network error while loading that chat.", "error");
+      return null;
+    }
+  }
+
+  function cloneMessageForCopy(message: AssistantChatMessage): AssistantChatMessage {
+    return {
+      id: newId("msg"),
+      role: message.role,
+      text: message.text,
+      at: message.at,
+      ...(message.attachments?.length
+        ? {
+            attachments: message.attachments.map((attachment) => {
+              const { dataUrl: _dataUrl, ...rest } = attachment;
+              void _dataUrl;
+              return rest;
+            }),
+          }
+        : {}),
+      ...(message.traces?.length
+        ? { traces: message.traces.map((trace) => ({ ...trace })) }
+        : {}),
+      ...(message.sources?.length
+        ? { sources: message.sources.map((source) => ({ ...source })) }
+        : {}),
+      ...(message.provider ? { provider: message.provider } : {}),
+      ...(message.model ? { model: message.model } : {}),
+      ...(message.attempts?.length
+        ? { attempts: message.attempts.map((attempt) => ({ ...attempt })) }
+        : {}),
+      ...(message.error ? { error: message.error } : {}),
+      ...(message.usage ? { usage: { ...message.usage } } : {}),
+    };
+  }
+
+  async function cloneChat(id: string) {
+    const source = await resolveChatForAction(id);
+    if (!source) return;
+    const nowIso = new Date().toISOString();
+    const baseTitle = source.title.replace(/^Copy of\s+/i, "").slice(0, 100);
+    const clone: AssistantChat = {
+      id: newId("chat"),
+      title: `Copy of ${baseTitle}`.slice(0, 120),
+      createdAt: nowIso,
+      updatedAt: nowIso,
+      messages: source.messages.map(cloneMessageForCopy),
+      ...(source.pinned ? { pinned: true } : {}),
+      ...(source.project ? { project: source.project } : {}),
+      ...(source.tags?.length ? { tags: [...source.tags] } : {}),
+      ...(source.summary
+        ? {
+            summary: source.summary,
+            ...(source.summaryCoveredCount !== undefined
+              ? { summaryCoveredCount: source.summaryCoveredCount }
+              : {}),
+          }
+        : {}),
+    };
+    setChats((prev) => [clone, ...prev].slice(0, MAX_CHATS));
+    resetInspectorForChatSwitch();
+    setActiveId(clone.id);
+    setLastError(null);
+    showToast(`Cloned "${source.title.slice(0, 44)}"`, "ok");
+    scheduleSave(clone.id, 200);
+  }
+
+  function exportChatById(id: string, format: DownloadFormat) {
+    void (async () => {
+      const chat = await resolveChatForAction(id);
+      if (!chat) return;
+      const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
+      if (format === "md") {
+        downloadText(`${chat.id}-${stamp}.md`, chatToMarkdown(chat), "text/markdown;charset=utf-8");
+      } else if (format === "txt") {
+        downloadText(`${chat.id}-${stamp}.txt`, chatToText(chat), "text/plain;charset=utf-8");
+      } else {
+        downloadText(
+          `${chat.id}-${stamp}.json`,
+          JSON.stringify(chatForTransfer(chat), null, 2),
+          "application/json;charset=utf-8",
+        );
+      }
+      showToast(
+        `Chat exported as ${format === "md" ? "Markdown" : format === "json" ? "JSON" : "text"}`,
+        "ok",
+      );
+    })();
+  }
+
+  async function bulkDownload(ids: string[], format: DownloadFormat) {
+    if (ids.length === 0) return;
+    const resolved: AssistantChat[] = [];
+    for (const id of ids) {
+      const local = chatsRef.current.find((chat) => chat.id === id);
+      const chat = local ?? (await resolveChatForAction(id));
+      if (chat && !resolved.some((entry) => entry.id === chat.id)) resolved.push(chat);
+    }
+    if (resolved.length === 0) {
+      showToast("Could not load the selected chats.", "error");
+      return;
+    }
+    const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
+    if (format === "json") {
+      downloadText(
+        `adminassistant-chats-${stamp}.json`,
+        JSON.stringify(resolved.map(chatForTransfer), null, 2),
+        "application/json;charset=utf-8",
+      );
+    } else if (format === "txt") {
+      downloadText(
+        `adminassistant-chats-${stamp}.txt`,
+        resolved.map((chat) => chatToText(chat)).join(`\n\n${"=".repeat(60)}\n\n`),
+        "text/plain;charset=utf-8",
+      );
+    } else {
+      downloadText(
+        `adminassistant-chats-${stamp}.md`,
+        resolved.map((chat) => chatToMarkdown(chat)).join("\n\n---\n\n"),
+        "text/markdown;charset=utf-8",
+      );
+    }
+    showToast(`Downloaded ${resolved.length} chat${resolved.length === 1 ? "" : "s"}`, "ok");
+  }
+
+  async function shareChat(id: string) {
+    const chat = await resolveChatForAction(id);
+    if (!chat) return;
+    const lastAssistant = [...chat.messages]
+      .reverse()
+      .find((message) => message.role === "assistant" && !message.error);
+    const snippet = (lastAssistant?.text ?? chat.messages[chat.messages.length - 1]?.text ?? "").slice(
+      0,
+      1600,
+    );
+    const shareText = `AdminAssistant · ${chat.title}\n\n${snippet}`.trim();
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      try {
+        await navigator.share({ title: chat.title, text: shareText });
+        showToast("Chat shared.", "ok");
+        return;
+      } catch (error) {
+        if ((error as Error).name === "AbortError") return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(chatToMarkdown(chat).slice(0, 8000));
+      showToast("Share text copied to clipboard.", "ok");
+    } catch {
+      showToast("Could not share or copy this chat.", "error");
+    }
+  }
+
+  function reportChat(id: string) {
+    if (reports[id]) {
+      showToast("Already reported — content review is pending.", "info");
+      return;
+    }
+    const title =
+      chatsRef.current.find((chat) => chat.id === id)?.title ??
+      metasRef.current?.find((meta) => meta.id === id)?.title ??
+      "this chat";
+    const next = { ...reports, [id]: new Date().toISOString().slice(0, 16) };
+    setReports(next);
+    try {
+      localStorage.setItem(REPORTS_KEY, JSON.stringify(next));
+    } catch {
+      // local report marker is best-effort
+    }
+    showToast(`Reported "${title.slice(0, 48)}" for content review.`, "ok");
+  }
+
+  function bulkArchiveChats(ids: string[], archived: boolean) {
+    if (ids.length === 0) return;
+    for (const id of ids) patchChat(id, { archived });
+    showToast(
+      archived
+        ? `Archived ${ids.length} chat${ids.length === 1 ? "" : "s"}`
+        : `Restored ${ids.length} chat${ids.length === 1 ? "" : "s"}`,
+      "ok",
+    );
+  }
+
+  function bulkMoveChats(ids: string[], project: string | null) {
+    if (ids.length === 0) return;
+    for (const id of ids) patchChat(id, { project });
+    showToast(
+      project
+        ? `Moved ${ids.length} chat${ids.length === 1 ? "" : "s"} to ${project}`
+        : `Removed project from ${ids.length} chat${ids.length === 1 ? "" : "s"}`,
+      "ok",
+    );
+  }
+
+  function bulkDeleteChats(ids: string[]) {
+    if (ids.length === 0) return;
+    for (const id of ids) deleteChat(id);
+    showToast(`Deleted ${ids.length} chat${ids.length === 1 ? "" : "s"}`, "ok");
+  }
+
+  function openSources(message: AssistantChatMessage, sourceIndex?: number) {
+    setActiveSourcesMessageId(message.id);
+    setActiveSourceIndex(sourceIndex ?? null);
+    setInspectorMode("sources");
+    setInspectorOpen(true);
+  }
+
+  function closeInspector() {
+    setInspectorOpen(false);
+    setInspectorMode("context");
+    setActiveSourceIndex(null);
   }
 
   async function handleLogin(event: FormEvent) {
@@ -1085,6 +1426,19 @@ export default function AdminAssistantPage() {
     [],
   );
 
+  // Escape closes mobile drawers unless a menu/dialog already handled it.
+  useEffect(() => {
+    if (!sidebarOpen && !inspectorOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      if (document.querySelector('[role="menu"], [role="alertdialog"]')) return;
+      setSidebarOpen(false);
+      setInspectorOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [sidebarOpen, inspectorOpen]);
+
   if (auth === "checking") {
     return (
       <div className="flex min-h-dvh items-center justify-center bg-[#08080a] text-zinc-300">
@@ -1174,6 +1528,8 @@ export default function AdminAssistantPage() {
       activeId={activeId}
       sync={syncForSidebar}
       refreshing={metasLoading}
+      projects={PROJECTS}
+      reportedIds={Object.keys(reports)}
       onRefresh={() => void refreshChats(false)}
       onSelect={selectChat}
       onNew={startNewChat}
@@ -1181,19 +1537,41 @@ export default function AdminAssistantPage() {
       onRename={(id, title) => patchChat(id, { title })}
       onTogglePin={(id, pinned) => patchChat(id, { pinned })}
       onToggleArchive={(id, archived) => patchChat(id, { archived })}
+      onClone={(id) => void cloneChat(id)}
+      onShare={(id) => void shareChat(id)}
+      onDownload={(id, format) => exportChatById(id, format)}
+      onMoveToProject={(id, project) => patchChat(id, { project })}
+      onReport={reportChat}
+      onBulkArchive={(ids, archived) => bulkArchiveChats(ids, archived)}
+      onBulkDelete={bulkDeleteChats}
+      onBulkDownload={(ids, format) => void bulkDownload(ids, format)}
+      onBulkMove={(ids, project) => bulkMoveChats(ids, project)}
       onClose={() => setSidebarOpen(false)}
     />
   );
 
-  const inspector = (
-    <ContextRail
-      context={context}
-      loading={contextLoading}
-      usage={usage}
-      onRefresh={() => void loadContext()}
-      onClose={() => setInspectorOpen(false)}
-    />
-  );
+  const inspector =
+    inspectorMode === "sources" ? (
+      <SourcesPanel
+        sources={activeSources}
+        activeIndex={activeSourceIndex}
+        onSelect={(index) => setActiveSourceIndex(index)}
+        onSwitchToContext={() => {
+          setInspectorMode("context");
+          setActiveSourceIndex(null);
+        }}
+        onClose={closeInspector}
+        reduceMotion={Boolean(reduceMotion)}
+      />
+    ) : (
+      <ContextRail
+        context={context}
+        loading={contextLoading}
+        usage={usage}
+        onRefresh={() => void loadContext()}
+        onClose={closeInspector}
+      />
+    );
 
   const storagePill = sync.mode === "github" ? (
     <span
@@ -1316,7 +1694,10 @@ export default function AdminAssistantPage() {
             ) : null}
             <button
               type="button"
-              onClick={() => setInspectorOpen(true)}
+              onClick={() => {
+                setInspectorMode("context");
+                setInspectorOpen(true);
+              }}
               aria-label="Open context inspector"
               title="Context inspector"
               className={`${ICON_BTN} xl:hidden`}
@@ -1368,6 +1749,11 @@ export default function AdminAssistantPage() {
                 setInput(prompt);
                 textareaRef.current?.focus();
               }}
+              onOpenSources={openSources}
+              activeSourcesMessageId={
+                inspectorMode === "sources" ? (sourcesMessage?.id ?? null) : null
+              }
+              onRegenerate={(message) => void sendMessage(undefined, message)}
               startersDisabled={sending || noProviderReady}
               bottomRef={bottomRef}
             />
@@ -1433,7 +1819,7 @@ export default function AdminAssistantPage() {
               exit={reduceMotion ? { opacity: 0 } : { x: 320 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
               className="relative z-10 h-full w-[86vw] max-w-sm border-l border-white/[0.08] shadow-2xl"
-              aria-label="Context inspector"
+              aria-label={inspectorMode === "sources" ? "Search results" : "Context inspector"}
             >
               {inspector}
             </motion.aside>
