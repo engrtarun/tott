@@ -35,7 +35,7 @@ writeFileSync(
       "/_next/*",
       "/about/*", "/contact/*", "/dmca/*", "/privacy-policy/*",
       "/category/*", "/posters/*", "/images/*", "/js/*", "/css/*",
-      "/trailers/*", "/icons/*", "/artwork/*",
+      "/trailers/*", "/icons/*", "/artwork/*", "/admin-assistant/*",
       "/christmas-special/*", "/christmas-special",
       // 206 legacy static pages (public/<slug>-movie-<id>/index.html).
       // None of the app routes or catalog ids contain "-movie-"/"-series-"
