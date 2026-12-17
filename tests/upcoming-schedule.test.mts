@@ -491,6 +491,13 @@ test("autoPrepareDecision: window, batch full, dedupe within 18h, error retry af
     lastPrepare: { ...lastPrepare, status: "partial", finishedAt: new Date(now - 30 * 60_000).toISOString() },
   });
   assert.match(partialRecently.skip ?? "", /partially filled/);
+  const partialTwoHourTick = autoPrepareDecision({
+    now,
+    settings,
+    scheduledForTarget: 2,
+    lastPrepare: { ...lastPrepare, status: "partial", finishedAt: new Date(now - 116 * 60_000).toISOString() },
+  });
+  assert.equal(partialTwoHourTick.skip, undefined);
   const partialLongAgo = autoPrepareDecision({
     now,
     settings,

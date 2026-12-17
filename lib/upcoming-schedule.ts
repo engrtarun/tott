@@ -917,10 +917,13 @@ export function autoPrepareDecision(input: {
         skip: "Tomorrow's slate was already prepared in the last 18 hours.",
       };
     }
-    if (lastPrepare.status === "partial" && elapsed < 2 * 60 * 60 * 1000) {
+    // Top up on the second hourly tick after a partial run: a run finishing at
+    // :01 would otherwise just miss the :00 tick two hours later and wait a
+    // third hour. 1h55m aligns the retry with that 2-hour tick.
+    if (lastPrepare.status === "partial" && elapsed < 115 * 60 * 1000) {
       return {
         targetPublishAt: target,
-        skip: "The last slate was partially filled under 2 hours ago; topping it up next tick.",
+        skip: "The last slate was partially filled under 2 hours ago; topping it up on the next tick.",
       };
     }
     // Hourly ticks land at :30 and a failed run can take a minute, so a full
