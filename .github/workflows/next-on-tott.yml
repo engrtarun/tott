@@ -27,7 +27,7 @@ concurrency:
 jobs:
   tick:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 50
     steps:
       - name: Publish due titles
         if: ${{ github.event_name == 'schedule' || inputs.mode == 'auto' || inputs.mode == 'publish' }}
@@ -69,7 +69,7 @@ jobs:
           # window, respects autoPrepare / batch size, and backs off for
           # 45 minutes after a failed run or 18 hours after a completed slate.
           curl --fail-with-body --silent --show-error \
-            --max-time 900 \
+            --max-time 2700 \
             -X POST "${TOTT_SITE_URL%/}/api/upcoming/prepare" \
             -H "Authorization: Bearer $CRON_SECRET" \
             -H "Content-Type: application/json" \

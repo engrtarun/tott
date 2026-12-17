@@ -144,17 +144,25 @@ the queue.
   the active provider when no Groq key is configured. Slate calls skip the
   browser-search tool and, if the configured Groq model is rate-limited or
   retired, rotate through other available Groq chat models before recording a
-  failed run. The model proposes titles
+  failed run. The prompt asks for a mixed slate across Bollywood, Hollywood,
+  Haryanvi, Korean and other regional cinema, and code round-robins those
+  buckets while verifying. The model proposes titles
   + metadata only; code drops titles already in the catalog or queue, then
   verifies each one: YouTube search + `verifyCandidate` for the official trailer,
   YouTube search + `verifyReupload` + the embeddability gate for a public,
   **free, embeddable** full-movie upload (explicit YouTube Data API
   `status.embeddable` when `YOUTUBE_API_KEY` is set, otherwise an oEmbed
   confirmation; paid/rental storefront channels and embedding-disabled videos
-  are rejected), and a poster from TMDB → OMDb → the verified YouTube thumbnail. Only items passing `evaluateUpcomingAssets` are
+  are rejected), and a **9:16 poster**. The poster check tries TMDB → OMDb →
+  the verified YouTube thumbnail; when a candidate is not already 9:16 vertical,
+  Qwen generates a 9:16 poster using it as the reference image, the output
+  dimensions are verified, and the bytes are stored via `storeMoviePoster`.
+  Only items passing `evaluateUpcomingAssets` are
   queued as `scheduled` with a `publishAt` of the next IST drop hour (default
-  8:00 AM IST, batch size 5, clamped 3–8, planner window opens 9:00 AM IST for
-  the following day). A successful slate is not re-planned for 18 hours; an
+  8:00 AM IST, batch size 7, clamped 7–8, planner window opens 9:00 AM IST for
+  the following day). Legacy scheduled rows with non-9:16 posters keep their
+  slot and are upgraded in place on the next prepare run. A successful slate is
+  not re-planned for 18 hours; an
   empty failed run retries hourly and a partially filled slate tops up after 2
   hours, so the daily drop gets filled without spamming Groq.
 - **Publishing.** `lib/upcoming-publish.ts` publishes due items atomically and
@@ -167,6 +175,16 @@ the queue.
   best-effort lazy publish so the drop is on time even if cron is delayed.
   Published cards stay in the strip as NOW LIVE for about 24 hours, and
   published movies appear in Latest Releases, search and `/movie/[id]`.
+- **The strip.** The homepage `NextOnTott` band follows Zee5's "Next on Zee 5"
+  layout: a left column carries the stacked `Next on ToTT` brand text with a
+  live countdown card (reference-proportioned dark gradient card with orange →
+  purple border, layered `New Update` / `release In` lines and a gradient timer
+  pill whose digits odometer-roll with motion blur; reduced motion snaps without
+  blur) directly beneath it, beside a horizontal rail of 9:16 poster cards. It
+  hides when the queue is empty, renders after the tag rails just above Latest
+  Releases by default (admin reorder can move it), flips cards to NOW LIVE at
+  the drop, and opens an accessible trailer preview with keyboard support and
+  reduced-motion handling.
 - **Admin studio.** `/admin/releases` (linked from the admin header as **Next
   on ToTT**) shows the queue with verified poster/trailer/movie chips and links,
   Publish now / Cancel / Retry / Remove actions, Publish due now, planner
@@ -180,7 +198,10 @@ the queue.
 - **Env.** Needs `CRON_SECRET` for the workflow, `ADMIN_PASSWORD` +
   `ADMIN_SESSION_SECRET` for the admin studio, and AI keys saved in the admin
   panel (or `GROQ_API_KEY`). `TMDB_READ_ACCESS_TOKEN` / `OMDB_API_KEY` are
-  optional poster sources; without them verified YouTube thumbnails are used.
+  optional poster sources; without them verified YouTube thumbnails are used
+  as the reference. `QWEN_IMAGE_URL` (the local Qwen bridge) must be reachable
+  for 9:16 poster generation; if Qwen cannot produce a 9:16 image the title is
+  rejected with the exact error in the run history.
   `YOUTUBE_API_KEY` is strongly recommended in production so search and
   metadata lookups stay within quota.
 

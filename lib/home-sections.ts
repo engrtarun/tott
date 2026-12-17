@@ -19,14 +19,15 @@ export type HomeSectionDef = {
 };
 
 export const HOME_SECTIONS: HomeSectionDef[] = [
-  // Next on ToTT is the queue-driven premiere strip (no tag): it renders right
-  // after the hero, above the tag rails, and hides itself when the queue is
-  // empty. Admin "Homepage Section Order" can move it like any other section.
-  { id: "next-on-tott", label: "Next on ToTT" },
   { id: "christmas", label: "Ho Ho Ho! Christmas", tag: "Christmas" },
   { id: "hollywood", label: "Popcorn Ready? Hollywood", tag: "Hollywood" },
   { id: "apna-haryana", label: "Apna Haryana", tag: "Haryanvi" },
   { id: "korean", label: "Popular Korean Movies", tag: "Korean" },
+  // Next on ToTT is the queue-driven premiere strip (no tag): it hides itself
+  // when the queue is empty and sits after the tag rails, just above Latest
+  // Releases, so the hero and category rails lead the homepage. Admin
+  // "Homepage Section Order" can move it like any other section.
+  { id: "next-on-tott", label: "Next on ToTT" },
   { id: "latest", label: "Latest Releases on TOTT" },
 ];
 

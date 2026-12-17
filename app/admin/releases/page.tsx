@@ -72,7 +72,7 @@ type PrepareResult = {
 
 const BRAND = "#ff9800";
 const HOURS = Array.from({ length: 24 }, (_, hour) => hour);
-const BATCH_SIZES = [3, 4, 5, 6, 7, 8];
+const BATCH_SIZES = [7, 8];
 
 const ITEM_STATUS_LABEL: Record<UpcomingMovie["status"], string> = {
   scheduled: "Scheduled",
@@ -246,7 +246,7 @@ export default function ReleaseQueuePage() {
     autoPublish: true,
     dropHourIst: 8,
     prepareHourIst: 9,
-    batchSize: 5,
+    batchSize: 7,
   });
 
   const load = useCallback(async () => {
@@ -602,7 +602,7 @@ export default function ReleaseQueuePage() {
             </p>
             <p className="mt-1 text-xs text-zinc-500">
               {failedCount > 0 ? `${failedCount} failed · ` : ""}
-              batch size {status?.settings.batchSize ?? 5}
+              batch size {status?.settings.batchSize ?? 7} (min 7)
             </p>
           </div>
         </div>

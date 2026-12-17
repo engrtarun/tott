@@ -15,11 +15,11 @@ test("registry ids are unique and 'latest' always exists", () => {
 
 test("default order is the registry order, Latest Releases last", () => {
   assert.deepEqual(defaultSectionOrder(), [
-    "next-on-tott",
     "christmas",
     "hollywood",
     "apna-haryana",
     "korean",
+    "next-on-tott",
     "latest",
   ]);
 });
@@ -28,9 +28,9 @@ test("an admin-saved order wins over the registry order", () => {
   const saved = ["korean", "latest", "hollywood"];
   assert.deepEqual(resolveSectionOrder(saved), [
     "korean",
-    "next-on-tott",
     "christmas",
     "apna-haryana",
+    "next-on-tott",
     "latest",
     "hollywood",
   ]);
@@ -41,10 +41,10 @@ test("sections removed from the registry are dropped from a saved order", () => 
   const order = resolveSectionOrder(["mhcu", "korean", "yrf-spy", "latest"]);
   assert.deepEqual(order, [
     "korean",
-    "next-on-tott",
     "christmas",
     "hollywood",
     "apna-haryana",
+    "next-on-tott",
     "latest",
   ]);
 });
@@ -54,10 +54,10 @@ test("a section added after the save joins above the Latest strip", () => {
   const order = resolveSectionOrder(["korean", "latest"]);
   assert.deepEqual(order, [
     "korean",
-    "next-on-tott",
     "christmas",
     "hollywood",
     "apna-haryana",
+    "next-on-tott",
     "latest",
   ]);
 });
@@ -67,19 +67,19 @@ test("a saved order without 'latest' still ends with the Latest strip", () => {
   assert.deepEqual(order, [
     "korean",
     "hollywood",
-    "next-on-tott",
     "christmas",
     "apna-haryana",
+    "next-on-tott",
     "latest",
   ]);
 });
 
 test("duplicates collapse to the first occurrence", () => {
   assert.deepEqual(resolveSectionOrder(["latest", "korean", "latest"]), [
-    "next-on-tott",
     "christmas",
     "hollywood",
     "apna-haryana",
+    "next-on-tott",
     "latest",
     "korean",
   ]);

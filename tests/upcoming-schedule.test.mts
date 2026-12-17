@@ -12,7 +12,11 @@ import {
   evaluateUpcomingAssets,
   existingTitleKeySet,
   filterNewCandidates,
+  isNineSixteenPoster,
   isPaidStorefrontChannel,
+  orderCandidatesForMix,
+  posterNeedsVerticalUpgrade,
+  slateCategory,
   formatCountdown,
   formatCountdownClock,
   formatHourIst,
@@ -173,8 +177,12 @@ test("settings normalization clamps batch size and hours", () => {
   assert.equal(s.dropHourIst, 23);
   assert.equal(s.prepareHourIst, 0);
   assert.equal(s.batchSize, 8);
-  assert.equal(normalizeUpcomingSettings({ batchSize: "6" }).batchSize, 6);
-  assert.equal(normalizeUpcomingSettings({ batchSize: 1 }).batchSize, 3);
+  assert.equal(DEFAULT_UPCOMING_SETTINGS.batchSize, 7);
+  // Legacy persisted batchSize 5 / 3 / 6 migrates up to the 7-title minimum.
+  assert.equal(normalizeUpcomingSettings({ batchSize: 5 }).batchSize, 7);
+  assert.equal(normalizeUpcomingSettings({ batchSize: "6" }).batchSize, 7);
+  assert.equal(normalizeUpcomingSettings({ batchSize: 1 }).batchSize, 7);
+  assert.equal(normalizeUpcomingSettings({ batchSize: "8" }).batchSize, 8);
   assert.equal(normalizeUpcomingSettings({ dropHourIst: "8" }).dropHourIst, 8);
 });
 
@@ -264,6 +272,166 @@ test("asset gate accepts three independently verified distinct assets", () => {
   const item = makeItem();
   const gate = evaluateUpcomingAssets(item.checks);
   assert.equal(gate.accepted, true, gate.failures.join(", "));
+});
+
+test("9:16 poster gate accepts verified vertical art and rejects other ratios", () => {
+  // Real Qwen output dimensions (1536x2752 = 0.558, ~0.8% off exact 9:16).
+  assert.equal(isNineSixteenPoster(1536, 2752), true);
+  assert.equal(isNineSixteenPoster(1080, 1920), true);
+  assert.equal(isNineSixteenPoster(1000, 1500), false); // 2:3 TMDB
+  assert.equal(isNineSixteenPoster(1280, 720), false); // 16:9 YouTube
+  assert.equal(isNineSixteenPoster(1920, 1080), false); // landscape
+  assert.equal(isNineSixteenPoster(100, 178), false); // too small
+
+  const base = makeItem();
+  const verified = evaluateUpcomingAssets({
+    ...base.checks,
+    poster: {
+      ok: true,
+      url: "/api/artwork/posters/up-1.png",
+      source: "qwen",
+      aspectRatio: "9:16",
+      width: 1536,
+      height: 2752,
+      reference: "https://image.tmdb.org/t/p/w500/poster.jpg",
+    },
+  });
+  assert.equal(verified.accepted, true, verified.failures.join(", "));
+
+  const legacy = evaluateUpcomingAssets({
+    ...base.checks,
+    poster: { ok: true, url: "https://example.com/poster.jpg", source: "youtube" },
+  });
+  assert.equal(legacy.accepted, true, "legacy rows without aspect metadata stay valid");
+
+  const wide = evaluateUpcomingAssets({
+    ...base.checks,
+    poster: {
+      ok: true,
+      url: "https://i.ytimg.com/vi/abcdefghijk/maxresdefault.jpg",
+      source: "youtube",
+      aspectRatio: "9:16",
+      width: 1280,
+      height: 720,
+    },
+  });
+  assert.equal(wide.accepted, false);
+  assert.ok(wide.failures.some((failure) => failure.includes("not 9:16 vertical")));
+
+  const wrongLabel = evaluateUpcomingAssets({
+    ...base.checks,
+    poster: {
+      ok: true,
+      url: "https://example.com/poster.jpg",
+      source: "tmdb",
+      aspectRatio: "2:3",
+      width: 1000,
+      height: 1500,
+    },
+  });
+  assert.equal(wrongLabel.accepted, false);
+  assert.ok(wrongLabel.failures.some((failure) => failure.includes("aspect ratio is 2:3")));
+
+  const missingDims = evaluateUpcomingAssets({
+    ...base.checks,
+    poster: {
+      ok: true,
+      url: "/api/artwork/posters/up-2.png",
+      source: "qwen",
+      aspectRatio: "9:16",
+    },
+  });
+  assert.equal(missingDims.accepted, false);
+  assert.ok(missingDims.failures.some((failure) => failure.includes("dimensions are missing")));
+});
+
+test("legacy scheduled posters are flagged for upgrade but not failed on normalize", () => {
+  const legacy = makeItem();
+  assert.equal(posterNeedsVerticalUpgrade(legacy.checks.poster), true);
+  const normalizedLegacy = normalizeUpcomingItem(legacy);
+  assert.ok(normalizedLegacy);
+  assert.equal(normalizedLegacy!.status, "scheduled");
+
+  const verified = makeItem({
+    poster: "/api/artwork/posters/up-1.png",
+    checks: {
+      ...legacy.checks,
+      poster: {
+        ok: true,
+        url: "/api/artwork/posters/up-1.png",
+        source: "qwen",
+        aspectRatio: "9:16",
+        width: 1536,
+        height: 2752,
+        reference: "https://image.tmdb.org/t/p/w500/poster.jpg",
+      },
+    },
+  });
+  assert.equal(posterNeedsVerticalUpgrade(verified.checks.poster), false);
+  const normalizedVerified = normalizeUpcomingItem(verified);
+  assert.equal(normalizedVerified!.status, "scheduled");
+  assert.equal(normalizedVerified!.checks.poster.aspectRatio, "9:16");
+  assert.equal(normalizedVerified!.checks.poster.width, 1536);
+  assert.equal(normalizedVerified!.checks.poster.height, 2752);
+  assert.equal(
+    normalizedVerified!.checks.poster.reference,
+    "https://image.tmdb.org/t/p/w500/poster.jpg",
+  );
+
+  const bad = normalizeUpcomingItem(
+    makeItem({
+      checks: {
+        ...legacy.checks,
+        poster: {
+          ok: true,
+          url: "https://i.ytimg.com/vi/abcdefghijk/maxresdefault.jpg",
+          source: "youtube",
+          aspectRatio: "9:16",
+          width: 1280,
+          height: 720,
+        },
+      },
+    }),
+  );
+  assert.ok(bad);
+  assert.equal(bad!.status, "failed");
+  assert.match(bad!.error ?? "", /not 9:16 vertical/);
+});
+
+test("slate mix buckets and round-robin ordering", () => {
+  assert.equal(slateCategory({ language: "Hindi", tags: [] }), "bollywood");
+  assert.equal(slateCategory({ language: "Hindi", tags: ["Haryanvi"] }), "haryanvi");
+  assert.equal(slateCategory({ language: "Haryanvi", tags: [] }), "haryanvi");
+  assert.equal(slateCategory({ language: "Hindi", tags: ["Korean"] }), "korean");
+  assert.equal(slateCategory({ language: "Korean", tags: [] }), "korean");
+  assert.equal(slateCategory({ language: "English", tags: [] }), "hollywood");
+  assert.equal(slateCategory({ language: "Hindi", tags: ["Hollywood"] }), "hollywood");
+  assert.equal(slateCategory({ language: "Tamil", tags: [] }), "regional");
+
+  const candidates = [
+    { title: "B1", year: "2020", language: "Hindi", tags: [] },
+    { title: "B2", year: "2021", language: "Hindi", tags: [] },
+    { title: "H1", year: "2020", language: "Haryanvi", tags: ["Haryanvi"] },
+    { title: "K1", year: "2020", language: "Korean", tags: ["Korean"] },
+    { title: "W1", year: "2020", language: "English", tags: ["Hollywood"] },
+    { title: "R1", year: "2020", language: "Tamil", tags: [] },
+    { title: "H2", year: "2021", language: "Hindi", tags: ["Haryanvi"] },
+  ].map((entry) => ({
+    ...entry,
+    description: "",
+    genre: "Drama",
+    quality: "HD",
+  }));
+  const ordered = orderCandidatesForMix(candidates);
+  assert.equal(ordered.length, candidates.length);
+  assert.deepEqual(
+    ordered.slice(0, 5).map((c) => c.title),
+    ["B1", "H1", "K1", "W1", "R1"],
+  );
+  assert.deepEqual(
+    ordered.slice(5).map((c) => c.title),
+    ["B2", "H2"],
+  );
 });
 
 test("asset gate rejects trailer==movie, unverified assets, bad ids, shorter movie", () => {

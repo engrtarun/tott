@@ -9,7 +9,10 @@
 
 import { generateStructuredText } from "./ai-providers";
 import { loadArchiveMovies } from "./archive-movies";
+import { storeMoviePoster } from "./artwork-store";
 import { verifyReupload } from "./dead-link";
+import { generateImage, posterPrompt } from "./image-gen";
+import { imageMimeType, readImageDimensions } from "./image-meta";
 import { resolveGroqFirstProvider } from "./settings-store";
 import {
   DEFAULT_EXCLUDE,
@@ -26,6 +29,7 @@ import {
 } from "./youtube-meta";
 import { searchYouTube, type SearchVideo } from "./youtube-search";
 import {
+  MIN_BATCH_SIZE,
   autoPrepareDecision,
   emptyRunSummary,
   evaluateEmbeddability,
@@ -34,11 +38,14 @@ import {
   filterNewCandidates,
   formatHourIst,
   formatIstDate,
+  isNineSixteenPoster,
   isPaidStorefrontChannel,
   istParts,
   nextDropAt,
   normalizeUpcomingItem,
+  orderCandidatesForMix,
   parseSlate,
+  posterNeedsVerticalUpgrade,
   slugifyTitle,
   targetScheduledCount,
   titleKey,
@@ -62,7 +69,11 @@ const USER_AGENT =
 
 const MAX_TRAILER_CANDIDATES = 5;
 const MAX_MOVIE_CANDIDATES = 5;
-const PREPARE_LOCK_TTL_MS = 10 * 60 * 1000;
+// Seven titles can take ~2 minutes each when Qwen generates 9:16 posters, so
+// the lock has to outlive the whole run instead of expiring mid-slate.
+const PREPARE_LOCK_TTL_MS = 50 * 60 * 1000;
+const MAX_POSTER_REFERENCE_BYTES = 3 * 1024 * 1024;
+const MAX_POSTER_GENERATION_ATTEMPTS = 2;
 
 const NOT_FULL_MOVIE_HINTS = [
   "trailer",
@@ -105,17 +116,26 @@ export function buildSlatePrompt(input: {
     .filter(Boolean)
     .slice(0, 400)
     .join(" | ");
+  const only = Math.max(1, Math.trunc(input.count));
+  const bollywoodQuota = Math.max(2, Math.round(only * 0.28));
+  const hollywoodQuota = Math.max(1, Math.round(only * 0.2));
+  const haryanviQuota = Math.max(1, Math.round(only * 0.2));
+  const koreanQuota = Math.max(1, Math.round(only * 0.18));
   return [
     'You are the content planner for TOTT, an Indian movie streaming website.',
-    `Pick ${input.count} real feature films for the "Next on ToTT" slate that premieres on ${dateLabel} at ${clock} IST.`,
+    `Pick ${only} real feature films for the "Next on ToTT" slate that premieres on ${dateLabel} at ${clock} IST.`,
     "",
     "Rules:",
     "- Only real, already-released feature films. No web series, TV shows, documentaries or unreleased films without a trailer.",
     "- The COMPLETE movie must be available to watch for FREE on YouTube right now, on a public upload with embedding enabled — not a rent/buy YouTube Movies title, not premium/members-only, not a trailer, scene, song or clip. TOTT embeds the full movie, so paid or non-embeddable uploads are useless.",
-    "- Prefer popular Hindi films (or Hindi-dubbed Hollywood / Korean / Haryanvi films) that have an official trailer AND a free, embeddable full-movie upload on YouTube.",
+    "- Build a MIXED slate across film industries — never return only Hindi/Bollywood films. Across the slate aim for roughly: " +
+      `${bollywoodQuota} Bollywood/Hindi, ${hollywoodQuota} Hollywood/English, ${haryanviQuota} Haryanvi, ${koreanQuota} Korean (original or Hindi-dubbed), and the remaining picks from other Indian regional cinema (Tamil, Telugu, Punjabi, Malayalam, Bhojpuri, etc.). ` +
+      "Only include a category when you know a real eligible film for it; if a category has no eligible free/embeddable film, substitute another category and still return the full count.",
+    "- Every pick needs an official trailer AND a free, embeddable full-movie upload on YouTube (Hindi-dubbed or subtitled versions are fine when that is the free upload).",
     "- Never repeat a title that is already on TOTT or already in the queue (list below).",
     "- Return titles + metadata only. Never invent URLs; the server resolves and verifies poster, trailer and movie links itself and rejects anything that is not free and embeddable on YouTube.",
-    '- tags may contain only: "Christmas", "Hollywood", "Haryanvi", "Korean" (use only when accurate).',
+    '- language must be accurate, e.g. "Hindi", "Haryanvi", "Korean", "English", "Tamil", "Telugu", "Punjabi", "Malayalam", "Bhojpuri".',
+    '- tags may contain only: "Christmas", "Hollywood", "Haryanvi", "Korean" (use only when accurate; mark Korean films with "Korean", English/Hollywood films with "Hollywood", Haryanvi films with "Haryanvi").',
     '- quality must be one of: "4K", "1080p", "720p", "HD".',
     "",
     "Return ONLY strict JSON in this shape:",
@@ -453,42 +473,112 @@ async function resolveMovie(
 /* Poster verification                                                         */
 /* -------------------------------------------------------------------------- */
 
-async function checkImageUrl(url: string): Promise<{ ok: boolean; note?: string }> {
+type PosterReference = {
+  url: string;
+  source: string;
+  dataUrl: string;
+  width: number;
+  height: number;
+};
+
+async function fetchPosterReference(
+  url: string,
+  source: string,
+): Promise<{ ok: true; reference: PosterReference } | { ok: false; note: string }> {
   if (!/^https:\/\//i.test(url)) return { ok: false, note: "poster URL must be https" };
-  for (const method of ["HEAD", "GET"] as const) {
-    try {
-      const response = await fetch(url, {
-        method,
-        redirect: "follow",
-        headers: { Accept: "image/*,*/*;q=0.8", "User-Agent": USER_AGENT },
-        signal: AbortSignal.timeout(15_000),
-      });
-      if (!response.ok) {
-        if (method === "HEAD") continue;
-        return { ok: false, note: `poster URL returned HTTP ${response.status}` };
-      }
-      const type = (response.headers.get("content-type") || "").toLowerCase();
-      if (!type.startsWith("image/")) {
-        if (method === "HEAD") continue;
-        return { ok: false, note: `poster URL is not an image (${type || "unknown"})` };
-      }
-      const length = Number(response.headers.get("content-length") || 0);
-      if (Number.isFinite(length) && length > 0 && length < 1500) {
-        if (method === "HEAD") continue;
-        return { ok: false, note: "poster image is a placeholder or too small" };
-      }
-      try {
-        await response.body?.cancel();
-      } catch {
-        // ignore
-      }
-      return { ok: true };
-    } catch (error) {
-      if (method === "HEAD") continue;
-      return { ok: false, note: `poster check failed: ${(error as Error).message}` };
+  try {
+    const response = await fetch(url, {
+      method: "GET",
+      redirect: "follow",
+      headers: { Accept: "image/*,*/*;q=0.8", "User-Agent": USER_AGENT },
+      signal: AbortSignal.timeout(20_000),
+    });
+    if (!response.ok) {
+      return { ok: false, note: `poster URL returned HTTP ${response.status}` };
     }
+    const type = (response.headers.get("content-type") || "").toLowerCase();
+    if (type && !type.startsWith("image/")) {
+      return { ok: false, note: `poster URL is not an image (${type})` };
+    }
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    if (bytes.length < 1500) {
+      return { ok: false, note: "poster image is a placeholder or too small" };
+    }
+    if (bytes.length > MAX_POSTER_REFERENCE_BYTES) {
+      return { ok: false, note: "poster reference image is too large" };
+    }
+    const dims = readImageDimensions(bytes);
+    if (!dims) {
+      return { ok: false, note: "could not read poster image dimensions" };
+    }
+    const dataUrl = `data:${imageMimeType(dims.format)};base64,${Buffer.from(bytes).toString("base64")}`;
+    return {
+      ok: true,
+      reference: {
+        url,
+        source,
+        dataUrl,
+        width: dims.width,
+        height: dims.height,
+      },
+    };
+  } catch (error) {
+    return { ok: false, note: `poster check failed: ${(error as Error).message}` };
   }
-  return { ok: false, note: "poster URL could not be checked" };
+}
+
+function dataUrlImageBytes(dataUrl: string): Uint8Array | null {
+  const match = /^data:image\/[a-z0-9.+-]+;base64,([A-Za-z0-9+/=\s]+)$/i.exec(dataUrl);
+  if (!match) return null;
+  const bytes = Buffer.from(match[1].replace(/\s+/g, ""), "base64");
+  return bytes.length > 0 ? new Uint8Array(bytes) : null;
+}
+
+/**
+ * Qwen generates a 9:16 poster from an official poster / thumbnail reference.
+ * The returned bytes are verified to actually be 9:16 before they are stored;
+ * a non-9:16 or failed render never reaches the queue.
+ */
+async function generateNineSixteenPosterFromReference(input: {
+  item: { title: string; year?: string | number };
+  reference: PosterReference;
+  itemId: string;
+}): Promise<{ ok: true; check: PosterCheck } | { ok: false; note: string }> {
+  try {
+    const generated = await generateImage({
+      prompt: posterPrompt(input.item, "clean", "9:16"),
+      aspectRatio: "9:16",
+      image: input.reference.dataUrl,
+    });
+    const bytes = dataUrlImageBytes(generated.dataUrl);
+    if (!bytes) return { ok: false, note: "Qwen returned an unusable image" };
+    const dims = readImageDimensions(bytes);
+    if (!dims || !isNineSixteenPoster(dims.width, dims.height)) {
+      return {
+        ok: false,
+        note: `Qwen output ${dims ? `${dims.width}x${dims.height}` : "unknown size"} is not 9:16 vertical`,
+      };
+    }
+    const storedUrl = await storeMoviePoster(input.itemId, generated);
+    return {
+      ok: true,
+      check: {
+        ok: true,
+        url: storedUrl,
+        source: "qwen",
+        aspectRatio: "9:16",
+        width: dims.width,
+        height: dims.height,
+        reference: input.reference.url,
+        note: `9:16 poster generated via Qwen from ${input.reference.source} reference (${input.reference.width}x${input.reference.height})`,
+      },
+    };
+  } catch (error) {
+    return {
+      ok: false,
+      note: `Qwen poster failed: ${(error as Error).message.slice(0, 240)}`,
+    };
+  }
 }
 
 async function tmdbPosterUrl(title: string, year: string): Promise<string | null> {
@@ -554,41 +644,124 @@ async function omdbPosterUrl(title: string, year: string): Promise<string | null
 }
 
 async function resolvePoster(
-  candidate: UpcomingCandidate,
+  candidate: Pick<UpcomingCandidate, "title" | "year">,
   trailerVideoId: string,
   movieVideoId: string,
+  itemId: string,
 ): Promise<PosterCheck> {
   const notes: string[] = [];
+  const sources: Array<{ url: string; source: string }> = [];
+  const push = (url: string | null, source: string) => {
+    if (url) sources.push({ url, source });
+  };
 
-  const tmdb = await tmdbPosterUrl(candidate.title, candidate.year);
-  if (tmdb) {
-    const check = await checkImageUrl(tmdb);
-    if (check.ok) return { ok: true, url: tmdb, source: "tmdb" };
-    notes.push(`tmdb: ${check.note ?? "failed"}`);
-  }
-
-  const omdb = await omdbPosterUrl(candidate.title, candidate.year);
-  if (omdb) {
-    const check = await checkImageUrl(omdb);
-    if (check.ok) return { ok: true, url: omdb, source: "omdb" };
-    notes.push(`omdb: ${check.note ?? "failed"}`);
-  }
-
+  push(await tmdbPosterUrl(candidate.title, candidate.year), "tmdb");
+  push(await omdbPosterUrl(candidate.title, candidate.year), "omdb");
   for (const videoId of [trailerVideoId, movieVideoId]) {
     for (const size of ["maxresdefault", "hqdefault"] as const) {
-      const url = `https://i.ytimg.com/vi/${videoId}/${size}.jpg`;
-      const check = await checkImageUrl(url);
-      if (check.ok) return { ok: true, url, source: "youtube" };
-      notes.push(`youtube ${size}: ${check.note ?? "failed"}`);
+      push(`https://i.ytimg.com/vi/${videoId}/${size}.jpg`, "youtube");
     }
+  }
+
+  const seen = new Set<string>();
+  let generationAttempts = 0;
+  for (const entry of sources) {
+    if (seen.has(entry.url)) continue;
+    seen.add(entry.url);
+    const fetched = await fetchPosterReference(entry.url, entry.source);
+    if (!fetched.ok) {
+      notes.push(`${entry.source}: ${fetched.note}`);
+      continue;
+    }
+    const reference = fetched.reference;
+    if (isNineSixteenPoster(reference.width, reference.height)) {
+      return {
+        ok: true,
+        url: reference.url,
+        source: entry.source,
+        aspectRatio: "9:16",
+        width: reference.width,
+        height: reference.height,
+      };
+    }
+    if (generationAttempts >= MAX_POSTER_GENERATION_ATTEMPTS) break;
+    generationAttempts += 1;
+    const generated = await generateNineSixteenPosterFromReference({
+      item: { title: candidate.title, year: candidate.year },
+      reference,
+      itemId,
+    });
+    if (generated.ok) return generated.check;
+    notes.push(`${entry.source} ${reference.width}x${reference.height}: ${generated.note}`);
   }
 
   return {
     ok: false,
     url: "",
     source: "none",
-    note: notes.slice(0, 3).join("; ") || "no verified poster found",
+    note: notes.slice(0, 3).join("; ") || "no verified 9:16 poster found",
   };
+}
+
+/** Upgrade legacy scheduled rows whose stored poster was not verified 9:16. */
+async function upgradeScheduledPosters(
+  items: UpcomingMovie[],
+  targetPublishAt: string,
+): Promise<UpcomingMovie[]> {
+  let changed = false;
+  const next: UpcomingMovie[] = [];
+  for (const item of items) {
+    if (
+      item.status !== "scheduled" ||
+      item.publishAt !== targetPublishAt ||
+      !posterNeedsVerticalUpgrade(item.checks.poster) ||
+      !/^https:\/\//i.test(item.poster)
+    ) {
+      next.push(item);
+      continue;
+    }
+    const fetched = await fetchPosterReference(item.poster, "existing");
+    if (!fetched.ok) {
+      console.warn(`Legacy poster upgrade skipped for ${item.title}: ${fetched.note}`);
+      next.push(item);
+      continue;
+    }
+    if (isNineSixteenPoster(fetched.reference.width, fetched.reference.height)) {
+      changed = true;
+      next.push({
+        ...item,
+        checks: {
+          ...item.checks,
+          poster: {
+            ...item.checks.poster,
+            ok: true,
+            url: item.poster,
+            aspectRatio: "9:16",
+            width: fetched.reference.width,
+            height: fetched.reference.height,
+          },
+        },
+      });
+      continue;
+    }
+    const generated = await generateNineSixteenPosterFromReference({
+      item: { title: item.title, year: item.year },
+      reference: fetched.reference,
+      itemId: item.id,
+    });
+    if (!generated.ok) {
+      console.warn(`Legacy poster upgrade failed for ${item.title}: ${generated.note}`);
+      next.push(item);
+      continue;
+    }
+    changed = true;
+    next.push({
+      ...item,
+      poster: generated.check.url,
+      checks: { ...item.checks, poster: generated.check },
+    });
+  }
+  return changed ? next : items;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -643,10 +816,17 @@ async function verifyCandidateAssets(
     };
   }
 
+  const nowIso = context.now.toISOString();
+  const stamp = Date.now().toString(36);
+  const random = Math.random().toString(36).slice(2, 6);
+  const slug = slugifyTitle(candidate.title).slice(0, 24) || "movie";
+  const itemId = `up-${stamp}${random}-${slug}`;
+
   const poster = await resolvePoster(
     candidate,
     trailer.check.videoId,
     movie.check.videoId,
+    itemId,
   );
   const gate = evaluateUpcomingAssets({
     poster,
@@ -669,17 +849,13 @@ async function verifyCandidateAssets(
     };
   }
 
-  const nowIso = context.now.toISOString();
-  const stamp = Date.now().toString(36);
-  const random = Math.random().toString(36).slice(2, 6);
-  const slug = slugifyTitle(candidate.title).slice(0, 24) || "movie";
   const description =
     candidate.description ||
     (trailer.meta.description ?? "").trim().slice(0, 500) ||
     `${candidate.title} (${candidate.year}) premieres on TOTT.`;
 
   const item = normalizeUpcomingItem({
-    id: `up-${stamp}${random}-${slug}`,
+    id: itemId,
     title: candidate.title,
     year: candidate.year,
     description,
@@ -724,6 +900,10 @@ async function verifyCandidateAssets(
   context.usedVideoIds.add(movie.check.videoId);
 
   const posterSource = poster.source;
+  const posterSize =
+    typeof poster.width === "number" && typeof poster.height === "number"
+      ? ` ${poster.width}x${poster.height}`
+      : "";
   const trailerScore = trailer.check.score ?? 0;
   const movieScore = movie.check.score ?? 0;
   const minutes = Math.round((movie.meta.durationSeconds || 0) / 60);
@@ -734,7 +914,7 @@ async function verifyCandidateAssets(
       title: item.title,
       year: item.year,
       action: "scheduled",
-      reason: `Verified poster (${posterSource}), trailer (score ${trailerScore}) and free/embeddable full movie (${minutes}m, score ${movieScore})`,
+      reason: `Verified 9:16 poster (${posterSource}${posterSize}), trailer (score ${trailerScore}) and free/embeddable full movie (${minutes}m, score ${movieScore})`,
       poster: poster.url,
       trailerVideoId: trailer.check.videoId,
       movieVideoId: movie.check.videoId,
@@ -823,10 +1003,11 @@ export async function runUpcomingPrepare(
       }
 
       const requested = Math.max(
-        1,
+        MIN_BATCH_SIZE,
         Math.min(20, Number.isFinite(options.count) ? Math.trunc(options.count as number) : settings.batchSize),
       );
       const needed = Math.max(0, requested - scheduledForTarget);
+      const targetCount = dryRun ? Math.max(1, needed || requested) : needed;
       if (needed === 0 && !dryRun) {
         return {
           run: null,
@@ -846,7 +1027,7 @@ export async function runUpcomingPrepare(
         provider: "none",
         targetPublishAt,
         status: "error",
-        summary: { ...emptyRunSummary(), requested: dryRun ? (needed || requested) : needed },
+        summary: { ...emptyRunSummary(), requested: targetCount },
         items: [],
       };
 
@@ -862,8 +1043,9 @@ export async function runUpcomingPrepare(
         if (item.movieVideoId) usedVideoIds.add(item.movieVideoId);
       }
 
-      // 1) Slate from Groq (or the local dev fixture).
-      const wantFromModel = Math.min(12, Math.max(needed, 1) + 3);
+      // 1) Slate from Groq (or the local dev fixture). Ask for headroom above
+      // the target so rejected/unembeddable picks do not leave the slate short.
+      const wantFromModel = Math.min(20, Math.max(targetCount, 1) + 4);
       const devFixture =
         process.env.NODE_ENV === "development" && options.devSlate !== undefined
           ? options.devSlate
@@ -926,7 +1108,7 @@ export async function runUpcomingPrepare(
       if (model) run.model = model;
 
       // 2) Parse + filter the model's titles (the model never supplies URLs).
-      const parsed = parseSlate(rawText, 12);
+      const parsed = parseSlate(rawText, wantFromModel);
       const fresh = filterNewCandidates(parsed, existingKeys);
       run.summary.proposed = fresh.length;
 
@@ -940,11 +1122,13 @@ export async function runUpcomingPrepare(
         return { run, queued: 0, items: [], targetPublishAt };
       }
 
-      // 3) Deterministically verify assets and queue the accepted titles.
+      // 3) Deterministically verify assets and queue the accepted titles,
+      // interleaving language/industry buckets so the slate stays mixed.
       const accepted: UpcomingMovie[] = [];
-      const target = dryRun ? Math.max(1, needed || requested) : needed;
+      const target = targetCount;
+      const orderedFresh = orderCandidatesForMix(fresh);
       const queuedKeys = new Set<string>();
-      for (const candidate of fresh) {
+      for (const candidate of orderedFresh) {
         if (accepted.length >= target) break;
         const key = titleKey(candidate.title);
         if (!key || queuedKeys.has(key)) {
@@ -988,17 +1172,30 @@ export async function runUpcomingPrepare(
       run.status =
         accepted.length === 0
           ? "error"
-          : accepted.length >= Math.max(1, needed || requested)
+          : accepted.length >= Math.max(1, target)
             ? "ok"
             : "partial";
       if (accepted.length === 0) {
-        run.providerError = "No proposed title passed free/embeddable trailer + movie + poster verification.";
+        run.providerError = "No proposed title passed free/embeddable trailer + movie + 9:16 poster verification.";
       }
       run.finishedAt = new Date().toISOString();
 
+      // Existing scheduled rows created before the 9:16 rule keep their queue
+      // slot; upgrade their posters in place so deploying this rule never
+      // wipes or hides titles already scheduled for the next drop.
+      let stateForSave = state;
+      if (!dryRun) {
+        try {
+          const upgraded = await upgradeScheduledPosters(state.items, targetPublishAt);
+          if (upgraded !== state.items) stateForSave = { ...state, items: upgraded };
+        } catch (error) {
+          console.warn("Legacy poster upgrade pass failed:", (error as Error).message);
+        }
+      }
+
       await finishRun(
         run,
-        state,
+        stateForSave,
         accepted,
         dryRun,
         accepted.length > 0

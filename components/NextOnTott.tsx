@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { KeyboardEvent as ReactKeyboardEvent } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
@@ -20,6 +20,7 @@ import {
   premiereLabel,
   type UpcomingPublicItem,
 } from "@/lib/upcoming-schedule";
+import { gsap, prefersReducedMotion } from "@/lib/gsap";
 
 export type NextOnTottPayload = {
   items: UpcomingPublicItem[];
@@ -31,11 +32,6 @@ export type NextOnTottPayload = {
 type NextOnTottProps = {
   initial: NextOnTottPayload;
 };
-
-function prefersReducedMotion(): boolean {
-  if (typeof window === "undefined" || !window.matchMedia) return false;
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
 
 /**
  * Current time derived from the server clock so the countdown stays right even
@@ -52,18 +48,11 @@ function useServerNow(serverNow: string): number {
   return nowMs;
 }
 
-function CountdownClock({
-  targetIso,
-  serverNow,
-  onDue,
-  className,
-}: {
-  targetIso: string;
-  serverNow: string;
-  /** Called once the target time is reached (and retried every ~15s while still due). */
-  onDue?: () => void;
-  className?: string;
-}) {
+/**
+ * Counts down to `targetIso` on the server-derived clock. Calls `onDue` once
+ * the target is reached (throttled to 15s while the drop is still pending).
+ */
+function useCountdown(targetIso: string, serverNow: string, onDue?: () => void): number {
   const nowMs = useServerNow(serverNow);
   const remaining = Math.max(0, Date.parse(targetIso) - nowMs);
   const lastFiredRef = useRef(0);
@@ -76,7 +65,248 @@ function CountdownClock({
     onDue();
   }, [onDue, remaining, nowMs]);
 
+  return remaining;
+}
+
+function CountdownClock({
+  targetIso,
+  serverNow,
+  onDue,
+  className,
+}: {
+  targetIso: string;
+  serverNow: string;
+  /** Called once the target time is reached (and retried every ~15s while still due). */
+  onDue?: () => void;
+  className?: string;
+}) {
+  const remaining = useCountdown(targetIso, serverNow, onDue);
   return <span className={className}>{formatCountdownClock(remaining)}</span>;
+}
+
+/** 0-9 twice: the strip rolls through the duplicate copy on a 0 -> 9 wrap. */
+const TIMER_DIGIT_CELLS = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
+/** Strip has 20 equal cells, so one digit step is 5% of the strip height. */
+const TIMER_DIGIT_STEP = 100 / TIMER_DIGIT_CELLS.length;
+
+/**
+ * One odometer digit of the countdown card. The strip holds two copies of
+ * 0-9 and rolls down one cell whenever the countdown digit drops, with a short
+ * vertical blur like the reference countdown's motion blur. Under
+ * prefers-reduced-motion it keeps/uses a plain CSS transform and snaps without
+ * any GSAP tween or blur.
+ */
+function RollingDigit({
+  value,
+  slot,
+}: {
+  value: string;
+  slot: "hours" | "minutes" | "seconds";
+}) {
+  const digit = Number(value);
+  const indexRef = useRef(10 + digit);
+  const previousRef = useRef(digit);
+  const stripRef = useRef<HTMLSpanElement>(null);
+  const tweenRef = useRef<gsap.core.Tween | null>(null);
+  const mountedRef = useRef(false);
+  // Constant style object: React never rewrites the strip's inline transform
+  // after mount, so GSAP (or the reduced-motion branch) owns it while ticking.
+  const [initialStyle] = useState(() => ({
+    transform: `translateY(-${(10 + digit) * TIMER_DIGIT_STEP}%)`,
+    // The odometer owns its transform (GSAP tween or reduced-motion snap);
+    // never let a global CSS transition lag a digit behind the countdown.
+    transition: "none",
+  }));
+
+  useLayoutEffect(() => {
+    const strip = stripRef.current;
+    if (!strip) return;
+    const previous = previousRef.current;
+    previousRef.current = digit;
+
+    if (!mountedRef.current) {
+      mountedRef.current = true;
+      // Reduced motion: keep plain CSS, no GSAP. Write the transform for the
+      // current digit in case the clock ticked between SSR and hydration.
+      if (prefersReducedMotion()) {
+        strip.style.transform = `translateY(-${indexRef.current * TIMER_DIGIT_STEP}%)`;
+        return;
+      }
+      // Hand the SSR transform over to GSAP's yPercent model. Zeroing x/y as
+      // well makes sure a matrix-parsed pixel offset can never stack on top of
+      // the percentage roll (which would show the wrong digit in the window).
+      strip.style.transform = "";
+      gsap.set(strip, {
+        x: 0,
+        y: 0,
+        xPercent: 0,
+        yPercent: -indexRef.current * TIMER_DIGIT_STEP,
+      });
+      return;
+    }
+
+    if (previous === digit) return;
+
+    // Countdown digits roll downward into the earlier cell. A 0 -> 9 wrap
+    // walks into the first copy of the strip, so it never jumps backwards.
+    const delta = (previous - digit + 10) % 10;
+    let from = indexRef.current;
+    tweenRef.current?.kill();
+    if (from - delta < 0) {
+      from += 10;
+      if (!prefersReducedMotion()) {
+        gsap.set(strip, { x: 0, y: 0, yPercent: -from * TIMER_DIGIT_STEP });
+      }
+    }
+    const to = from - delta;
+    indexRef.current = to;
+
+    if (prefersReducedMotion()) {
+      strip.style.removeProperty("filter");
+      strip.style.transform = `translateY(-${to * TIMER_DIGIT_STEP}%)`;
+      return;
+    }
+
+    tweenRef.current = gsap.fromTo(
+      strip,
+      { x: 0, y: 0, yPercent: -from * TIMER_DIGIT_STEP, filter: "blur(4px)" },
+      {
+        x: 0,
+        y: 0,
+        yPercent: -to * TIMER_DIGIT_STEP,
+        filter: "blur(0px)",
+        duration: 0.52,
+        ease: "power3.out",
+        overwrite: "auto",
+      },
+    );
+  }, [digit]);
+
+  useEffect(
+    () => () => {
+      tweenRef.current?.kill();
+    },
+    [],
+  );
+
+  return (
+    <span
+      aria-hidden="true"
+      className="inline-flex h-[1.15em] w-[1ch] shrink-0 items-start justify-center overflow-hidden align-top"
+    >
+      <span
+        ref={stripRef}
+        data-timer-strip={slot}
+        style={initialStyle}
+        className="flex shrink-0 flex-col items-center will-change-transform"
+      >
+        {TIMER_DIGIT_CELLS.map((cell, index) => (
+          <span
+            key={index}
+            className="flex h-[1.15em] w-[1ch] shrink-0 items-center justify-center leading-none"
+          >
+            {cell}
+          </span>
+        ))}
+      </span>
+    </span>
+  );
+}
+
+/**
+ * Reference-video countdown lockup adapted to ToTT's brand theme: the same
+ * proportioned rounded card carrying two big lines ("New Update" / "release
+ * In") with a timer pill layered on top, recolored from the site's dark /
+ * orange / purple palette instead of the reference's monochrome white. Every
+ * size below is in container-query units of the card width, mirroring the
+ * reference's measured proportions (card 314×180, pill 240×59 at 20% from
+ * top, pill radius ~1/6 height).
+ */
+function StripTimer({
+  targetIso,
+  serverNow,
+  onDue,
+}: {
+  targetIso: string;
+  serverNow: string;
+  onDue?: () => void;
+}) {
+  const remaining = useCountdown(targetIso, serverNow, onDue);
+  const clock = formatCountdownClock(remaining);
+  const [hours = "00", minutes = "00", seconds = "00"] = clock.split(":");
+
+  return (
+    <div
+      role="timer"
+      aria-live="off"
+      aria-label={`Next drop in ${hours} hours ${minutes} minutes ${seconds} seconds`}
+      data-timer-root=""
+      className="@container w-[clamp(136px,43vw,148px)] shrink-0 sm:w-full"
+    >
+      <div
+        data-timer-card=""
+        style={{
+          border: "1px solid transparent",
+          background:
+            "radial-gradient(78% 95% at 8% 0%, rgba(255,152,0,0.42), transparent 58%) padding-box, radial-gradient(72% 90% at 96% 100%, rgba(168,85,247,0.48), transparent 60%) padding-box, linear-gradient(155deg, #22151a 0%, #130f19 48%, #1a1026 100%) padding-box, linear-gradient(135deg, #ffb300 0%, #ff9800 28%, #f59e0b 46%, #a855f7 100%) border-box",
+          boxShadow:
+            "0 18px 38px -14px rgba(0,0,0,0.95), 0 0 30px -12px rgba(168,85,247,0.65), 0 0 24px -14px rgba(255,152,0,0.7), inset 0 1px 0 rgba(255,255,255,0.08)",
+        }}
+        className="relative flex aspect-[314/180] w-full items-center justify-center overflow-hidden rounded-[12.7cqw]"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 select-none font-sans"
+        >
+          <span
+            data-timer-text="top"
+            className="absolute inset-x-0 top-[9.7cqw] bg-gradient-to-r from-[#ffd493] via-[#ff9d1a] to-[#ff6a00] bg-clip-text text-center text-[13.1cqw] font-semibold leading-none tracking-[-0.015em] whitespace-nowrap text-transparent"
+          >
+            New Update
+          </span>
+          <span
+            data-timer-text="bottom"
+            className="absolute inset-x-0 top-[34.9cqw] bg-gradient-to-r from-[#ead9ff] via-[#c084fc] to-[#8b5cf6] bg-clip-text text-center text-[13.1cqw] font-semibold leading-none tracking-[-0.015em] whitespace-nowrap text-transparent"
+          >
+            release In
+          </span>
+        </div>
+
+        <div
+          aria-hidden="true"
+          data-timer-pill=""
+          data-timer-value={clock}
+          style={{
+            background:
+              "linear-gradient(96deg, #ffb300 0%, #ff9800 36%, #f59e0b 64%, #b66df8 100%)",
+            boxShadow:
+              "0 8px 20px -6px rgba(255,152,0,0.55), 0 4px 14px -4px rgba(168,85,247,0.45), 0 2px 4px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.35), inset 0 -1px 0 rgba(0,0,0,0.18)",
+          }}
+          className="absolute left-1/2 top-[20.06cqw] z-10 inline-flex h-[18.8cqw] w-[76.4cqw] -translate-x-1/2 select-none items-center justify-center rounded-[5.1cqw] font-sans text-[10.9cqw] font-bold leading-none tabular-nums text-[#150e08]"
+        >
+          <span className="inline-flex items-center">
+            {hours.split("").map((digit, index) => (
+              <RollingDigit key={`hours-${index}`} value={digit} slot="hours" />
+            ))}
+          </span>
+          <span className="mx-[0.34em] inline-flex h-[1.15em] items-center justify-center text-[#150e08]">
+            :
+          </span>
+          <span className="inline-flex items-center">
+            <RollingDigit value={minutes[0] ?? "0"} slot="minutes" />
+            <RollingDigit value={minutes[1] ?? "0"} slot="minutes" />
+          </span>
+          <span className="mx-[0.34em] inline-flex h-[1.15em] items-center justify-center text-[#150e08]">
+            :
+          </span>
+          <span className="inline-flex items-center">
+            <RollingDigit value={seconds[0] ?? "0"} slot="seconds" />
+            <RollingDigit value={seconds[1] ?? "0"} slot="seconds" />
+          </span>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 function PreviewModal({
@@ -238,10 +468,11 @@ function PreviewModal({
 }
 
 /**
- * "Next on ToTT": minimal Zee5-style premiere strip. Just the brand label,
- * 2:3 poster cards and a clean name + year caption; any scheduled title opens
- * an accessible trailer preview with the drop countdown. The strip hides
- * itself when the queue is empty and refreshes the moment a drop is due.
+ * "Next on ToTT": Zee5-style premiere strip. The left block carries the brand
+ * label and a live ticking countdown to the drop; the horizontal rail shows
+ * 9:16 poster cards with a clean name + year caption. Any title opens an
+ * accessible trailer preview. The strip hides itself when the queue is empty
+ * and refreshes the moment a drop is due.
  */
 export default function NextOnTott({ initial }: NextOnTottProps) {
   const router = useRouter();
@@ -356,14 +587,25 @@ export default function NextOnTott({ initial }: NextOnTottProps) {
       className="next-on-tott-band relative scroll-mt-20 overflow-hidden border-y border-white/10 text-white"
     >
       <div className="relative mx-auto max-w-[1400px] px-4 py-6 md:px-8 md:py-8">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-7 xl:gap-8">
-          {/* Minimal left label, like Zee5's "Next on Zee 5" */}
-          <h2
-            id="next-on-tott-heading"
-            className="shrink-0 text-[22px] font-extrabold leading-none tracking-tight text-white sm:text-2xl lg:whitespace-nowrap lg:text-[24px] xl:text-[26px]"
-          >
-            Next on <span className="text-[#ff9800]">ToTT</span>
-          </h2>
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-5 md:gap-7 xl:gap-8">
+          {/* Left column: ToTT wordmark above a reference-style countdown card */}
+          <div className="flex items-center justify-between gap-2 sm:w-[160px] sm:shrink-0 sm:flex-col sm:items-start sm:justify-center sm:gap-4 md:w-[174px] lg:w-[188px] xl:w-[204px] xl:gap-5">
+            <h2
+              id="next-on-tott-heading"
+              className="text-[20px] font-extrabold leading-[1.02] tracking-tight text-white min-[380px]:text-[22px] sm:text-[28px] xl:text-[32px]"
+            >
+              <span className="sm:block">Next on</span>{" "}
+              <span className="text-[#ff9800] sm:block">ToTT</span>
+            </h2>
+            {active.nextPublishAt && (
+              <StripTimer
+                key={`${active.nextPublishAt}:${active.serverNow}`}
+                targetIso={active.nextPublishAt}
+                serverNow={active.serverNow}
+                onDue={refreshStrip}
+              />
+            )}
+          </div>
 
           {/* Poster strip */}
           <div className="relative min-w-0 flex-1">
@@ -391,15 +633,15 @@ export default function NextOnTott({ initial }: NextOnTottProps) {
                       setSelectedId(item.id);
                     }}
                     aria-label={ariaLabel}
-                    className="group flex w-[138px] flex-none snap-start flex-col text-left focus-visible:outline-none sm:w-[156px] md:w-[172px] lg:w-[188px]"
+                    className="group flex w-[132px] flex-none snap-start flex-col text-left focus-visible:outline-none sm:w-[148px] md:w-[166px] lg:w-[176px] xl:w-[190px]"
                   >
-                    <div className="relative aspect-[2/3] w-full overflow-hidden rounded-lg border border-white/10 bg-white/5 shadow-lg ring-offset-2 ring-offset-[#0b0a0f] group-focus-visible:ring-2 group-focus-visible:ring-[#ff9800] motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:-translate-y-1">
+                    <div className="relative aspect-[9/16] w-full overflow-hidden rounded-lg border border-white/15 bg-white/5 shadow-lg ring-offset-2 ring-offset-[#0b0a0f] group-focus-visible:ring-2 group-focus-visible:ring-[#ff9800] motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:-translate-y-1">
                       <Image
                         src={item.poster}
                         alt=""
                         fill
                         unoptimized
-                        sizes="(max-width: 640px) 138px, (max-width: 768px) 156px, 188px"
+                        sizes="(max-width: 640px) 132px, (max-width: 768px) 148px, (max-width: 1024px) 166px, (max-width: 1280px) 176px, 190px"
                         className="object-cover"
                       />
 
@@ -426,7 +668,7 @@ export default function NextOnTott({ initial }: NextOnTottProps) {
                     </div>
 
                     <div className="mt-2 flex items-baseline gap-1.5 px-0.5">
-                      <h3 className="truncate text-sm font-semibold leading-snug text-white transition-colors group-hover:text-[#ff9800] group-focus-visible:text-[#ff9800] md:text-[15px]">
+                      <h3 className="truncate text-sm font-semibold leading-snug text-white transition-colors group-hover:text-[#ff9800] group-focus-visible:text-[#ff9800] sm:text-[15px] xl:text-base">
                         {item.title}
                       </h3>
                       <span className="shrink-0 text-xs font-medium tabular-nums text-white/45">
@@ -472,18 +714,6 @@ export default function NextOnTott({ initial }: NextOnTottProps) {
           </div>
         </div>
       </div>
-
-      {/* Invisible ticker: refreshes the strip (and flips cards live) at drop time */}
-      {active.nextPublishAt && (
-        <span className="hidden" aria-hidden="true">
-          <CountdownClock
-            key={`${active.nextPublishAt}:${active.serverNow}`}
-            targetIso={active.nextPublishAt}
-            serverNow={active.serverNow}
-            onDue={refreshStrip}
-          />
-        </span>
-      )}
 
       {selected &&
         typeof document !== "undefined" &&

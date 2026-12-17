@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import LoadingBar from "@/components/LoadingBar";
+import InstallPromptCapture from "@/components/InstallPromptCapture";
 import ScrollAnimations from "@/components/ScrollAnimations";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import "./globals.css";
@@ -47,14 +48,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         {/* Capture the install prompt the moment the browser fires it, before
-            React hydrates — otherwise a fast event is lost and the Install
-            button has nothing to call. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              'window.__tottInstallPrompt=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__tottInstallPrompt=e;window.dispatchEvent(new Event("tott-install-ready"));});',
-          }}
-        />
+            React hydrates. Streamed via useServerInsertedHTML so React never
+            renders a raw <script> tag in the component tree. */}
+        <InstallPromptCapture />
         <LoadingBar />
         <ScrollAnimations />
         <ServiceWorkerRegister />

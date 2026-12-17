@@ -16,7 +16,7 @@ export type UpcomingSettings = {
   dropHourIst: number;
   /** IST hour (0-23) from which the hourly cron may prepare the next slate. */
   prepareHourIst: number;
-  /** Movies prepared per daily drop (3-8). */
+  /** Movies prepared per daily drop (7-8; minimum 7-title slate). */
   batchSize: number;
 };
 
@@ -25,11 +25,23 @@ export const DEFAULT_UPCOMING_SETTINGS: UpcomingSettings = {
   autoPublish: true,
   dropHourIst: 8,
   prepareHourIst: 9,
-  batchSize: 5,
+  batchSize: 7,
 };
 
-export const MIN_BATCH_SIZE = 3;
+export const MIN_BATCH_SIZE = 7;
 export const MAX_BATCH_SIZE = 8;
+
+/** 9:16 vertical poster: width/height ≈ 0.5625 (accepts small model rounding). */
+export const POSTER_TARGET_RATIO = 9 / 16;
+export const POSTER_RATIO_TOLERANCE = 0.045;
+
+export function isNineSixteenPoster(width: number, height: number): boolean {
+  if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) {
+    return false;
+  }
+  if (width < 180 || height < 320 || height <= width) return false;
+  return Math.abs(width / height - POSTER_TARGET_RATIO) <= POSTER_RATIO_TOLERANCE;
+}
 export const LIVE_WINDOW_MS = 24 * 60 * 60 * 1000;
 export const RUN_RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
 export const TERMINAL_ITEM_RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
@@ -430,6 +442,55 @@ export function existingTitleKeySet(titles: string[]): Set<string> {
   return set;
 }
 
+export type SlateCategory = "bollywood" | "haryanvi" | "korean" | "hollywood" | "regional";
+
+/** Round-robin bucket order: every cycle covers each requested category. */
+export const SLATE_MIX_ORDER: SlateCategory[] = [
+  "bollywood",
+  "haryanvi",
+  "korean",
+  "hollywood",
+  "regional",
+];
+
+export function slateCategory(
+  candidate: Pick<UpcomingCandidate, "language" | "tags">,
+): SlateCategory {
+  const language = (candidate.language || "").toLowerCase();
+  const tags = (candidate.tags || []).map((tag) => tag.toLowerCase());
+  if (tags.includes("haryanvi") || language.includes("haryanvi")) return "haryanvi";
+  if (tags.includes("korean") || language.includes("korean")) return "korean";
+  if (tags.includes("hollywood") || /\b(english|hollywood)\b/.test(language)) return "hollywood";
+  if (/\b(hindi|bollywood|urdu)\b/.test(language)) return "bollywood";
+  return "regional";
+}
+
+/**
+ * Interleaves candidates across language/industry buckets so the first titles
+ * that pass asset verification give a mixed slate instead of a single-industry
+ * run. Category counts stay exactly the same; only order changes.
+ */
+export function orderCandidatesForMix(candidates: UpcomingCandidate[]): UpcomingCandidate[] {
+  const buckets = new Map<SlateCategory, UpcomingCandidate[]>();
+  for (const category of SLATE_MIX_ORDER) buckets.set(category, []);
+  for (const candidate of candidates) {
+    buckets.get(slateCategory(candidate))!.push(candidate);
+  }
+  const ordered: UpcomingCandidate[] = [];
+  while (ordered.length < candidates.length) {
+    let progressed = false;
+    for (const category of SLATE_MIX_ORDER) {
+      const next = buckets.get(category)!.shift();
+      if (next) {
+        ordered.push(next);
+        progressed = true;
+      }
+    }
+    if (!progressed) break;
+  }
+  return ordered;
+}
+
 /* -------------------------------------------------------------------------- */
 /* Asset checks + flow types                                                   */
 /* -------------------------------------------------------------------------- */
@@ -439,7 +500,21 @@ export type PosterCheck = {
   url: string;
   source: string;
   note?: string;
+  /** Present on verified 9:16 posters. */
+  aspectRatio?: string;
+  width?: number;
+  height?: number;
+  /** Official poster used as the Qwen reference when it was not 9:16 itself. */
+  reference?: string;
 };
+
+/** True when a poster check is positively verified as 9:16 vertical. */
+export function posterNeedsVerticalUpgrade(poster: PosterCheck | undefined): boolean {
+  if (!poster || !poster.ok) return true;
+  if (poster.aspectRatio !== "9:16") return true;
+  if (typeof poster.width !== "number" || typeof poster.height !== "number") return true;
+  return !isNineSixteenPoster(poster.width, poster.height);
+}
 
 export type VideoAssetCheck = {
   ok: boolean;
@@ -502,6 +577,36 @@ export function evaluateUpcomingAssets(checks: UpcomingChecks): {
   if (!checks.poster?.ok) failures.push(checks.poster?.note || "poster link is not verified");
   if (!/^https:\/\//i.test(posterUrl) && !/^\/(?!\/)/.test(posterUrl)) {
     failures.push("poster URL is missing or not a safe https/local path");
+  }
+  if (checks.poster?.aspectRatio && checks.poster.aspectRatio !== "9:16") {
+    failures.push(`poster aspect ratio is ${checks.poster.aspectRatio}, expected 9:16`);
+  }
+  if (checks.poster?.aspectRatio === "9:16") {
+    if (
+      typeof checks.poster.width !== "number" ||
+      typeof checks.poster.height !== "number"
+    ) {
+      failures.push("poster dimensions are missing for the 9:16 poster");
+    } else if (!isNineSixteenPoster(checks.poster.width, checks.poster.height)) {
+      failures.push(
+        `poster dimensions ${checks.poster.width}x${checks.poster.height} are not 9:16 vertical`,
+      );
+    }
+  } else if (
+    typeof checks.poster?.width === "number" ||
+    typeof checks.poster?.height === "number"
+  ) {
+    const width = checks.poster.width;
+    const height = checks.poster.height;
+    if (
+      typeof width !== "number" ||
+      typeof height !== "number" ||
+      !isNineSixteenPoster(width, height)
+    ) {
+      failures.push(
+        `poster dimensions ${width ?? "?"}x${height ?? "?"} are not 9:16 vertical`,
+      );
+    }
   }
   if (!checks.trailer?.ok) failures.push(checks.trailer?.note || "trailer link is not verified");
   if (!/^[\w-]{11}$/.test(checks.trailer?.videoId ?? "")) {
@@ -672,6 +777,20 @@ export function normalizeUpcomingItem(value: unknown): UpcomingMovie | null {
     url: typeof rawPoster.url === "string" && rawPoster.url ? rawPoster.url.slice(0, 600) : poster,
     source: typeof rawPoster.source === "string" ? rawPoster.source.slice(0, 60) : "unknown",
     ...(typeof rawPoster.note === "string" ? { note: rawPoster.note.slice(0, 300) } : {}),
+    ...(typeof rawPoster.aspectRatio === "string"
+      ? { aspectRatio: rawPoster.aspectRatio.slice(0, 20) }
+      : {}),
+    ...(typeof rawPoster.width === "number" &&
+    Number.isFinite(rawPoster.width) &&
+    rawPoster.width > 0 &&
+    typeof rawPoster.height === "number" &&
+    Number.isFinite(rawPoster.height) &&
+    rawPoster.height > 0
+      ? { width: Math.round(rawPoster.width), height: Math.round(rawPoster.height) }
+      : {}),
+    ...(typeof rawPoster.reference === "string" && rawPoster.reference
+      ? { reference: rawPoster.reference.slice(0, 600) }
+      : {}),
   };
 
   const status = ALLOWED_STATUSES.includes(raw.status as UpcomingStatus)
