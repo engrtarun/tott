@@ -688,6 +688,34 @@ async function refresh(session) {
     expires_at: Math.floor(expiresAt.getTime() / 1000),
     refreshed_at: Math.floor(Date.now() / 1000),
   };
+
+  // Rotation safety (2026-12-17): a refresh can hand back a REPLACEMENT
+  // refresh_token — via the body or a Set-Cookie header — and the old one is
+  // revoked the moment that response lands. If we keep only the access token,
+  // the next ensure() dies with "Token is revoked, please login again" even
+  // though nothing is actually wrong with the session. Persist any replacement
+  // (field first, because refreshToken() prefers it, plus the cookie string).
+  const setCookies =
+    typeof response.headers.getSetCookie === "function" ? response.headers.getSetCookie() : [];
+  let rotated = body?.data?.refresh_token || body?.data?.refreshToken || "";
+  for (const sc of setCookies) {
+    const m = sc.match(/refresh_token=([^;]+)/);
+    if (m && m[1] && m[1] !== rt) {
+      rotated = m[1];
+      break;
+    }
+  }
+  // Key names only — values are credentials and never get logged.
+  const dataKeys = body?.data ? Object.keys(body.data).join(",") : "(no data)";
+  log(`  refresh response: data keys [${dataKeys}] set-cookie [${setCookies.map((c) => c.split("=")[0].trim()).join(",") || "none"}]`);
+  if (rotated && rotated !== rt) {
+    next.refresh_token = rotated;
+    next.cookie = /refresh_token=/.test(next.cookie || "")
+      ? next.cookie.replace(/refresh_token=[^;]*/, `refresh_token=${rotated}`)
+      : `refresh_token=${rotated}; ${next.cookie || ""}`.trim();
+    log("  refresh_token rotated by the server — persisted.");
+  }
+
   await writeAtomic(SESSION_FILE, JSON.stringify(next, null, 2));
   await writeAtomic(TOKEN_FILE, access);
   return { token: access, expiresAt };
