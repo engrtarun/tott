@@ -109,18 +109,30 @@ def _refresh_via_node() -> None:
         return
     _last_refresh_attempt = now
     if not os.path.exists(_SESSION_SCRIPT):
+        print("[bridge] qwen-session.mjs not found; cannot refresh", flush=True)
         return
     try:
-        subprocess.run(
+        # Capture the output: a refresh that dies silently leaves the bridge
+        # answering 401 with no clue in the logs. `ensure` prints either
+        # "token refreshed — expires …" or the upstream reason; neither is a
+        # secret (tokens are never logged by the session manager).
+        proc = subprocess.run(
             ["node", _SESSION_SCRIPT, "ensure"],
             cwd=_BRIDGE_ROOT,
             timeout=45,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
+            capture_output=True,
+            text=True,
             check=False,
         )
-    except (OSError, subprocess.SubprocessError):
+    except (OSError, subprocess.SubprocessError) as error:
+        print(f"[bridge] token refresh spawn failed: {error}", flush=True)
         return
+    tail = ((proc.stdout or "") + (proc.stderr or "")).strip().splitlines()
+    if proc.returncode != 0:
+        detail = tail[-1][:200] if tail else "no output"
+        print(f"[bridge] token refresh failed (rc={proc.returncode}): {detail}", flush=True)
+    elif tail:
+        print(f"[bridge] {tail[-1][:200]}", flush=True)
 
 
 def _cookie_value(header: str, name: str) -> str:
