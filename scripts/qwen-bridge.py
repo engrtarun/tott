@@ -419,6 +419,14 @@ def _reference_input(image: str):
     return base64.b64decode(payload)
 
 
+# Every chat.qwen.ai call runs in explicit Thinking mode — the same option the
+# web UI's Auto/Thinking/Fast dropdown marks with a check. `reasoning_effort`
+# must not be "none" (that short-circuits to thinking_enabled: false inside
+# qwen-reverse), and thinking_mode="Thinking" pins the mode instead of letting
+# the effort level pick Fast/Auto.
+QWEN_THINKING_KWARGS = {"reasoning_effort": "medium", "thinking_mode": "Thinking"}
+
+
 async def generate_qwen(prompt: str, ratio: str, image: Optional[str]) -> list[dict]:
     from qwen_reverse import Image, ImageEdit
 
@@ -428,6 +436,11 @@ async def generate_qwen(prompt: str, ratio: str, image: Optional[str]) -> list[d
     ratios = [ratio] + (["3:4"] if ratio == "2:3" else [])
     urls: list[str] = []
     last_error: Optional[Exception] = None
+    print(
+        f"[bridge] qwen {QWEN_MODEL} ratio={ratio} "
+        f"reference={'yes' if image else 'no'} "
+        f"thinking={QWEN_THINKING_KWARGS['thinking_mode']}"
+    )
     for candidate in ratios:
         try:
             if image:
@@ -438,10 +451,13 @@ async def generate_qwen(prompt: str, ratio: str, image: Optional[str]) -> list[d
                     f"{prompt}\n\n{_outpaint_prompt(candidate)}",
                     _reference_input(image),
                     aspect_ratio=candidate,
+                    **QWEN_THINKING_KWARGS,
                 )
             else:
                 generator = Image(token=current_token(), model=QWEN_MODEL)
-                urls = await generator.generate(prompt, aspect_ratio=candidate)
+                urls = await generator.generate(
+                    prompt, aspect_ratio=candidate, **QWEN_THINKING_KWARGS
+                )
         except Exception as error:  # noqa: BLE001 - surfaced to the caller below
             last_error = error
             urls = []

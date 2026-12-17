@@ -622,6 +622,16 @@ async function capture() {
     // minutes old, and this proves the refresh path works before we leave.
     const minted = await refresh(session);
     log(`  Access token minted, expires ${minted.expiresAt.toISOString()}.`);
+
+    // Hand the fresh session to Render automatically — the user never wants
+    // a manual env-PUT + restart after logging in. Failure is non-fatal:
+    // the local session still works and `push` can be re-run any time.
+    try {
+      await pushSessionToRender();
+    } catch (error) {
+      log(`  Render push skipped: ${error.message}`);
+      log("  Push later with: node scripts/qwen-session.mjs push");
+    }
     log("");
     log("  Done. Next: npm run qwen:bridge");
     return { ok: true, ...sessionShape(await readJson(SESSION_FILE)) };
@@ -743,6 +753,68 @@ async function status({ json = false } = {}) {
   return shape;
 }
 
+// ------------------------------------------------------------------ push
+const RENDER_API_BASE = "https://api.render.com/v1";
+const RENDER_SERVICE = "srv-dchcbiavcj2c73al2rdg";
+
+/** Render API key from the env, else the local temp file. Never logged. */
+async function renderApiKey() {
+  const fromEnv = (process.env.RENDER_API_KEY || "").trim();
+  if (fromEnv) return fromEnv;
+  const temp = process.env.TEMP || process.env.TMP || "";
+  if (!temp) return "";
+  try {
+    const value = await readFile(path.join(temp, "render_api_key.txt"), "utf8");
+    return value.trim();
+  } catch {
+    return "";
+  }
+}
+
+/**
+ * PUT the captured session into Render's QWEN_SESSION_JSON and redeploy, so
+ * the live bridge picks it up without a dashboard visit (start.sh bootstraps
+ * .qwen/session.json from that env var on every boot). Response bodies are
+ * never printed: the PUT response echoes the session JSON itself.
+ */
+async function pushSessionToRender() {
+  const key = await renderApiKey();
+  if (!key) {
+    throw new Error("no RENDER_API_KEY and no render_api_key.txt in TEMP");
+  }
+  const session = await readJson(SESSION_FILE);
+  if (!session) throw new Error("no session.json to push - run capture first");
+
+  const headers = {
+    authorization: `Bearer ${key}`,
+    "content-type": "application/json",
+  };
+  const put = await fetch(
+    `${RENDER_API_BASE}/services/${RENDER_SERVICE}/env-vars/QWEN_SESSION_JSON`,
+    {
+      method: "PUT",
+      headers,
+      body: JSON.stringify({ value: JSON.stringify(session) }),
+      signal: AbortSignal.timeout(30_000),
+    },
+  );
+  if (!put.ok) throw new Error(`Render env PUT failed (HTTP ${put.status})`);
+  log("  Render: QWEN_SESSION_JSON updated.");
+
+  const deploy = await fetch(
+    `${RENDER_API_BASE}/services/${RENDER_SERVICE}/deploys`,
+    {
+      method: "POST",
+      headers,
+      body: JSON.stringify({}),
+      signal: AbortSignal.timeout(30_000),
+    },
+  );
+  if (!deploy.ok) throw new Error(`Render deploy trigger failed (HTTP ${deploy.status})`);
+  log("  Render: redeploy triggered (bridge restarts in ~2-3 min).");
+  return { pushed: true };
+}
+
 // --------------------------------------------------------------------- main
 const argv = process.argv.slice(2);
 const command = argv.find((arg) => !arg.startsWith("-")) ?? "capture";
@@ -750,10 +822,13 @@ const json = argv.includes("--json");
 
 try {
   if (command === "capture") await capture();
-  else if (command === "ensure") await ensure({ force: argv.includes("--force"), json });
+  else if (command === "push") {
+    const result = await pushSessionToRender();
+    if (json) log(JSON.stringify(result));
+  } else if (command === "ensure") await ensure({ force: argv.includes("--force"), json });
   else if (command === "status") await status({ json });
   else {
-    log("usage: node scripts/qwen-session.mjs [capture|status|ensure] [--json] [--force]");
+    log("usage: node scripts/qwen-session.mjs [capture|push|status|ensure] [--json] [--force]");
     process.exitCode = 2;
   }
 } catch (error) {

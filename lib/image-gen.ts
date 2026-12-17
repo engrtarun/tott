@@ -523,28 +523,14 @@ export type PosterStyle = "clean" | "preserve" | "standard";
  *  - `{year}`   → ` (2016)` including the parentheses, or empty when unknown
  *  - `{shape}`  → `2:3 vertical` | `3:4 vertical` | `9:16 vertical`
  *
- * The strings below must render byte-identically to the previous inline
- * construction — they are the prompts that produced the verified posters.
+ * Minimal by design (user, 2026-12-17): Qwen runs in Thinking mode, so a one
+ * line instruction plus the reference image is enough — the admin panel can
+ * still override any style with the older detailed outpaint wording.
  */
 export const DEFAULT_PROMPT_TEMPLATES: Record<PosterStyle, string> = {
-  clean:
-    'Extend this exact thumbnail of "{title}"{year} into a {shape} poster by outpainting only the top and bottom background. ' +
-    "Keep the movie title lettering and the studio logo exactly as they are, in the same place, with the same spelling. " +
-    "Keep the cast, faces, poses and clothes unchanged. " +
-    "Continue the scene naturally with matching sky, trees, ground or set so the poster is full-bleed. " +
-    "Do not reproduce small presenter name strips, view counters or badges; leave that space as clean background. " +
-    "No crop, no letterbox, no blurred bars, no black bars, no border, no watermark, no new text, no numbers, no extra people or limbs.",
-  preserve:
-    'Extend this exact thumbnail of "{title}"{year} into a {shape} poster by outpainting only the top and bottom background. ' +
-    "Keep every original element exactly as it is: studio logo, presenter line, title lettering, badges, cast, faces, poses and clothes, with the same spelling and position. " +
-    "Continue the scene naturally with matching sky, trees, ground or set so the poster is full-bleed and seamless. " +
-    "No crop, no letterbox, no blurred bars, no black bars, no border, no watermark, no new text, no numbers, no extra people or limbs.",
-  standard:
-    'Extend this exact thumbnail of "{title}"{year} into a {shape} movie poster. ' +
-    "Outpaint only the top and bottom background naturally — sky, ground, bokeh or cinematic set — so the frame is full-bleed. " +
-    "Keep the original actors, faces, poses, clothes, title lettering, studio logo and every text element exactly as they are, in the same position. " +
-    "Seamless continuation, matching grain and lighting, no visible seam. " +
-    "No crop, no letterbox, no blurred bars, no black bars, no border, no watermark, no extra text, no spelling changes.",
+  clean: "Generate this in {shape}.",
+  preserve: "Generate this in {shape}.",
+  standard: "Generate this in {shape}.",
 };
 
 /** Per-style prompt template overrides saved by the admin (empty = default). */
