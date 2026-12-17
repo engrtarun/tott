@@ -697,6 +697,13 @@ async function ensure({ force = false, json = false } = {}) {
   if (force || msLeft < REFRESH_BEFORE_MS) {
     await refresh(session);
     refreshed = true;
+  } else if (session.token) {
+    // The bridge only reads .qwen/token.txt (peek/current_token never open
+    // session.json), and Render's ephemeral disk wipes that file on every
+    // boot. Without this, a boot with a still-valid session token left the
+    // file missing and every request answered 401 until the token dropped
+    // under 3 minutes and the refresh path finally ran.
+    await writeAtomic(TOKEN_FILE, session.token);
   }
 
   const fresh = await readJson(SESSION_FILE);
