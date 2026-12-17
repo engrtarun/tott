@@ -19,6 +19,7 @@ import type { AssistantContextSnapshot } from "@/lib/admin-assistant/types";
 export type ContextUsage = {
   tokens: number;
   compactAt: number;
+  windowTokens?: number;
   messages: number;
   covered: number;
   summaryChars: number;
@@ -52,6 +53,12 @@ function shortDate(iso: string | undefined): string {
   return date.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "2-digit" });
 }
 
+function shortTokens(value: number): string {
+  if (value >= 1_000_000) return `${Number((value / 1_000_000).toFixed(2))}M`;
+  if (value >= 1_000) return `${Number((value / 1_000).toFixed(1))}K`;
+  return String(value);
+}
+
 function StatusDot({ ok, warn }: { ok: boolean; warn?: boolean }) {
   const color = ok ? "bg-emerald-400" : warn ? "bg-amber-400" : "bg-zinc-600";
   return <span className={`inline-block h-1.5 w-1.5 shrink-0 rounded-full ${color}`} aria-hidden />;
@@ -59,7 +66,7 @@ function StatusDot({ ok, warn }: { ok: boolean; warn?: boolean }) {
 
 function SectionLabel({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
   return (
-    <div className="mb-2 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">
+    <div className="mb-1.5 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500">
       {icon}
       {children}
     </div>
@@ -100,9 +107,9 @@ export default function ContextRail({ context, loading, usage, onRefresh, onClos
   const proposalCount = context?.tools.filter((tool) => tool.class === "proposal").length ?? 0;
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-[#0c0c0f]">
-      <div className="flex items-center justify-between border-b border-white/[0.08] px-4 py-3">
-        <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-400">
+    <div className="flex h-full min-h-0 flex-col bg-[#0b0b0d]">
+      <div className="flex items-center justify-between gap-2 px-4 pb-1 pt-3">
+        <div className="text-[11px] font-medium uppercase tracking-[0.16em] text-zinc-500">
           Context inspector
         </div>
         <div className="flex items-center gap-1">
@@ -128,7 +135,7 @@ export default function ContextRail({ context, loading, usage, onRefresh, onClos
         </div>
       </div>
 
-      <div className="min-h-0 flex-1 space-y-5 overflow-y-auto px-4 py-4">
+      <div className="min-h-0 flex-1 space-y-5 overflow-y-auto px-4 pb-5 pt-3">
         {!context ? (
           <div className="space-y-2">
             {[0, 1, 2, 3, 4, 5].map((row) => (
@@ -146,7 +153,7 @@ export default function ContextRail({ context, loading, usage, onRefresh, onClos
                     ~{usage.tokens.toLocaleString("en-IN")} tokens
                   </span>
                   <span className="font-mono text-[10px] text-zinc-500">
-                    limit {usage.compactAt.toLocaleString("en-IN")}
+                    compact {shortTokens(usage.compactAt)}
                   </span>
                 </div>
                 <div
@@ -163,11 +170,12 @@ export default function ContextRail({ context, loading, usage, onRefresh, onClos
                   />
                 </div>
                 <p className="mt-1.5 font-mono text-[10px] text-zinc-600">
+                  {usage.windowTokens ? `window ${shortTokens(usage.windowTokens)} · ` : ""}
                   {ratio >= 0.9
-                    ? "Compaction triggers on the next turn"
+                    ? "compaction triggers next turn"
                     : ratio >= 0.6
-                      ? "Auto-compaction approaching"
-                      : "Auto-compaction armed"}
+                      ? "auto-compaction approaching"
+                      : "auto-compaction armed"}
                 </p>
               </div>
               <Row label="Messages" value={String(usage.messages)} />
@@ -241,6 +249,17 @@ export default function ContextRail({ context, loading, usage, onRefresh, onClos
               />
               <p className="mt-1 text-[11px] leading-snug text-zinc-500">{context.providers.qwen.note}</p>
               <div className="mt-1.5">
+                <Row
+                  label={`Gemini · ${context.providers.gemini.model}`}
+                  value={
+                    !context.providers.gemini.configured
+                      ? "not set"
+                      : context.providers.gemini.source === "admin"
+                        ? "admin key"
+                        : "env key"
+                  }
+                  ok={context.providers.gemini.configured}
+                />
                 <Row
                   label={`Web search · ${context.web.provider}`}
                   value={context.web.configured ? (context.web.keyed ? "keyed" : "keyless") : "off"}

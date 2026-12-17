@@ -36,20 +36,12 @@ export const STARTERS: Array<{ label: string; prompt: string }> = [
     prompt: "Poore project ka architecture samjhao — kya kya modules hain aur kaise connect hote hain?",
   },
   {
-    label: "Database",
-    prompt: "MongoDB me kaunsi collections hain, kitni movies hain, aur latest 5 movies dikhao.",
+    label: "Next on ToTT",
+    prompt: "Next on ToTT ka kal ka schedule batao — kaunsi movies publish hongi aur IST time kya hai?",
   },
   {
     label: "Link health",
     prompt: "Dead links ka health status batao — counts aur koi pending decisions.",
-  },
-  {
-    label: "Trailer runs",
-    prompt: "Trailer automation ke last runs kaisa raha — status aur summary batao.",
-  },
-  {
-    label: "Integrations",
-    prompt: "Qwen bridge, yt-dlp runner, web search aur GitHub chat storage ka status batao.",
   },
   {
     label: "Skills vault",
@@ -195,7 +187,7 @@ export function loadInitialProvider(): string {
   if (typeof window === "undefined") return "auto";
   try {
     const saved = localStorage.getItem(PROVIDER_KEY);
-    return saved && ["auto", "groq", "openrouter", "qwen"].includes(saved) ? saved : "auto";
+    return saved && ["auto", "groq", "openrouter", "qwen", "gemini"].includes(saved) ? saved : "auto";
   } catch {
     return "auto";
   }

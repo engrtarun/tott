@@ -18,6 +18,7 @@ import {
   Trash2,
   X,
 } from "lucide-react";
+import BrandMark from "./BrandMark";
 
 export type SidebarChat = {
   id: string;
@@ -176,10 +177,15 @@ export default function ChatSidebar({
         : "Local browser only";
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-[#0c0c0f]">
-      <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] px-3 py-3">
-        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-400">Chats</span>
-        <div className="flex items-center gap-1">
+    <div className="flex h-full min-h-0 flex-col bg-[#0b0b0d]">
+      <div className="flex items-center justify-between gap-2 px-3 pb-2 pt-3">
+        <span className="flex min-w-0 items-center gap-2">
+          <BrandMark className="h-4 w-4 shrink-0 text-[#ff9800]" />
+          <span className="truncate text-[13.5px] font-semibold tracking-tight text-zinc-100">
+            AdminAssistant
+          </span>
+        </span>
+        <div className="flex items-center gap-0.5">
           {onRefresh ? (
             <button
               type="button"
@@ -205,30 +211,30 @@ export default function ChatSidebar({
         </div>
       </div>
 
-      <div className="space-y-2 border-b border-white/[0.08] px-3 py-3">
+      <div className="space-y-2 px-2.5 pb-2.5 pt-1">
         <button
           type="button"
           onClick={onNew}
-          className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#ff9800]/40 bg-[#ff9800]/10 px-3 py-2 text-xs font-semibold text-[#ff9800] transition-colors hover:bg-[#ff9800]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800]/60"
+          className="flex w-full items-center gap-2 rounded-lg px-2 py-2 text-left text-[13px] text-zinc-200 transition-colors hover:bg-white/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800]/60"
         >
-          <Plus className="h-3.5 w-3.5" aria-hidden />
+          <Plus className="h-4 w-4 shrink-0 text-zinc-400" aria-hidden />
           New chat
         </button>
         <div className="relative">
           <Search
-            className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500"
+            className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-600"
             aria-hidden
           />
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search title or summary…"
+            placeholder="Search chats…"
             aria-label="Search chats"
-            className="w-full rounded-lg border border-white/[0.08] bg-white/[0.03] py-1.5 pl-8 pr-2.5 text-xs text-zinc-200 placeholder:text-zinc-600 focus:border-[#ff9800]/50 focus:outline-none"
+            className="w-full rounded-lg border border-white/[0.05] bg-white/[0.02] py-1.5 pl-8 pr-2.5 text-[12px] text-zinc-200 placeholder:text-zinc-600 focus:border-white/[0.14] focus:outline-none"
           />
         </div>
         <div
-          className="grid grid-cols-3 gap-1 rounded-lg border border-white/[0.06] bg-black/20 p-0.5"
+          className="flex items-center gap-0.5 px-0.5"
           role="tablist"
           aria-label="Chat filters"
         >
@@ -241,14 +247,14 @@ export default function ChatSidebar({
                 role="tab"
                 aria-selected={selected}
                 onClick={() => setFilter(entry.id)}
-                className={`flex items-center justify-center gap-1 rounded-md px-1.5 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800]/60 ${
+                className={`flex items-center gap-1 rounded-md px-2 py-1 text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800]/60 ${
                   selected
-                    ? "bg-white/[0.08] text-zinc-100"
-                    : "text-zinc-500 hover:bg-white/[0.04] hover:text-zinc-300"
+                    ? "bg-white/[0.06] text-zinc-100"
+                    : "text-zinc-500 hover:bg-white/[0.03] hover:text-zinc-300"
                 }`}
               >
                 {entry.label}
-                <span className={selected ? "text-[#ff9800]" : "text-zinc-600"}>{counts[entry.id]}</span>
+                <span className={selected ? "text-zinc-400" : "text-zinc-600"}>{counts[entry.id]}</span>
               </button>
             );
           })}
@@ -300,7 +306,7 @@ export default function ChatSidebar({
                   ) : (
                     <div
                       className={`group relative flex items-center rounded-lg transition-colors ${
-                        active ? "bg-white/[0.07]" : "hover:bg-white/[0.04]"
+                        active ? "bg-white/[0.06]" : "hover:bg-white/[0.04]"
                       }`}
                     >
                       <button
@@ -315,20 +321,20 @@ export default function ChatSidebar({
                       >
                         <span className="flex w-full min-w-0 items-center gap-1.5">
                           {chat.pinned ? (
-                            <Pin className="h-2.5 w-2.5 shrink-0 text-[#ff9800]" aria-label="Pinned" />
+                            <Pin className="h-2.5 w-2.5 shrink-0 text-zinc-500" aria-label="Pinned" />
                           ) : null}
                           {chat.archived ? (
                             <Archive className="h-2.5 w-2.5 shrink-0 text-zinc-500" aria-label="Archived" />
                           ) : null}
                           <span
-                            className={`min-w-0 flex-1 truncate text-xs font-medium ${
+                            className={`min-w-0 flex-1 truncate text-[13px] ${
                               active ? "text-zinc-100" : "text-zinc-300"
                             }`}
                           >
                             {chat.title || "New chat"}
                           </span>
                         </span>
-                        <span className="mt-0.5 font-mono text-[10px] text-zinc-600">
+                        <span className="mt-0.5 text-[10.5px] text-zinc-600">
                           {relativeTime(chat.updatedAt)} · {chat.messageCount} msg
                         </span>
                       </button>
@@ -383,8 +389,8 @@ export default function ChatSidebar({
         )}
       </div>
 
-      <div className="border-t border-white/[0.08] px-3 py-2.5">
-        <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">
+      <div className="border-t border-white/[0.05] px-3 py-2.5">
+        <div className="flex items-center gap-1.5 text-[10.5px] text-zinc-500">
           {github ? (
             <Cloud className="h-3 w-3 shrink-0 text-emerald-400" aria-hidden />
           ) : sync.mode === "local" ? (

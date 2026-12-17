@@ -2,6 +2,7 @@ import { resolveProviderKey } from "@/lib/settings-store";
 import { CODE_SNAPSHOT } from "@/lib/admin-assistant/code-snapshot.generated";
 import {
   COMPACT_AT_TOKENS,
+  CONTEXT_WINDOW_TOKENS,
   MAX_ACTIONS_PER_ROUND,
   MAX_ATTACHMENTS,
   MAX_HISTORY_MESSAGES,
@@ -11,7 +12,8 @@ import {
   type AssistantContextSnapshot,
 } from "@/lib/admin-assistant/types";
 import { TOOL_SPECS, runTool } from "@/lib/admin-assistant/tools";
-import { PROVIDER_DEFAULTS } from "@/lib/admin-assistant/providers";
+import { PROVIDER_DEFAULTS, resolveChatBudget } from "@/lib/admin-assistant/providers";
+import { providerBudgetSummaries } from "@/lib/admin-assistant/budgets";
 import { AssistantTurnError, runAssistantTurn } from "@/lib/admin-assistant/orchestrator";
 import { skillStats } from "@/lib/admin-assistant/skills";
 import { webSearchStatus } from "@/lib/admin-assistant/web";
@@ -35,8 +37,9 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 async function buildContext(): Promise<AssistantContextSnapshot> {
-  const [groq, chats, qwen, ytdlp, persistent, pending, dbOutcome] = await Promise.all([
+  const [groq, gemini, chats, qwen, ytdlp, persistent, pending, dbOutcome] = await Promise.all([
     resolveProviderKey("groq").catch(() => null),
+    resolveProviderKey("gemini").catch(() => null),
     chatStoreStatus().catch(
       (): ChatStoreStatus => ({
         available: false,
@@ -103,6 +106,11 @@ async function buildContext(): Promise<AssistantContextSnapshot> {
             ? "Qwen bridge is set, but chat is opt-in (set QWEN_CHAT_ENABLED=true). Image generation works when the Qwen session is authenticated."
             : "Qwen bridge URL is not configured; Qwen chat and Kohinoor image generation are unavailable.",
       },
+      gemini: {
+        configured: Boolean(gemini?.apiKey),
+        model: gemini?.model ?? process.env.GEMINI_MODEL ?? PROVIDER_DEFAULTS.gemini,
+        source: gemini ? gemini.source : "none",
+      },
     },
     knowledge: {
       generatedAt: CODE_SNAPSHOT.generatedAt,
@@ -153,6 +161,8 @@ async function buildContext(): Promise<AssistantContextSnapshot> {
       maxObservationChars: MAX_OBSERVATION_CHARS,
       maxAttachments: MAX_ATTACHMENTS,
       compactAtTokens: COMPACT_AT_TOKENS,
+      contextWindowTokens: CONTEXT_WINDOW_TOKENS,
+      providerBudgets: providerBudgetSummaries(),
     },
   };
 }
@@ -197,7 +207,9 @@ export async function POST(request: Request) {
   }
 
   const rawProvider = typeof body.provider === "string" ? body.provider.trim().toLowerCase() : "auto";
-  const provider = ["auto", "groq", "openrouter", "qwen"].includes(rawProvider) ? rawProvider : "auto";
+  const provider = ["auto", "groq", "openrouter", "qwen", "gemini"].includes(rawProvider)
+    ? rawProvider
+    : "auto";
   const chatId =
     typeof body.chatId === "string" && /^chat_[a-z0-9_]{6,40}$/.test(body.chatId)
       ? body.chatId
@@ -222,17 +234,24 @@ export async function POST(request: Request) {
   let compactedDegraded = false;
 
   // Automatic rolling compaction before the provider loop when the verbatim
-  // window grew past the threshold (or 10+ messages since the last summary).
+  // window grows past the active provider's budget (Groq stays small; large
+  // context providers only compact near their own threshold).
+  const budget = await resolveChatBudget(provider).catch(() => null);
+  const compactAtTokens = budget?.compactAtTokens ?? COMPACT_AT_TOKENS;
+  const compactAfterMessages = budget?.compactAfterMessages ?? 10;
+  const compactKeepMessages = budget?.compactKeepMessages ?? 6;
   const sinceSummary = history.slice(summaryCoveredCount);
   const shouldCompact =
-    sinceSummary.length > 10 ||
-    (sinceSummary.length > 6 && historyTokens(sinceSummary) > COMPACT_AT_TOKENS);
-  if (shouldCompact && sinceSummary.length > 6) {
+    sinceSummary.length > compactAfterMessages ||
+    (sinceSummary.length > compactKeepMessages &&
+      historyTokens(sinceSummary) > compactAtTokens);
+  if (shouldCompact && sinceSummary.length > compactKeepMessages) {
     try {
       const compact = await compactHistory({
         history,
         ...(summary ? { previousSummary: summary } : {}),
         alreadyCovered: summaryCoveredCount,
+        keepMessages: compactKeepMessages,
       });
       if (compact.compactedMessages > 0) {
         summary = compact.summary;
@@ -255,6 +274,7 @@ export async function POST(request: Request) {
       ...(attachments.length > 0 ? { attachments } : {}),
       ...(summary ? { summary } : {}),
       ...(summaryCoveredCount ? { summaryCoveredCount } : {}),
+      ...(budget ? { budget } : {}),
     });
     return json({
       ...result,

@@ -8,13 +8,20 @@
 // tolerant parser.
 
 import { buildSystemPrompt } from "./knowledge";
+import { detectUserLanguage } from "./language";
 import {
   buildTurnPrompt,
   fitRequestMessages,
   formatObservation,
   formatToolError,
 } from "./context";
-import { chatComplete, type ChatMessage, type ProviderToolCall } from "./providers";
+import {
+  chatComplete,
+  resolveChatBudget,
+  type ChatMessage,
+  type ProviderToolCall,
+} from "./providers";
+import { budgetForProvider, type ContextBudget } from "./budgets";
 import { parseAssistantReply } from "./protocol";
 import { runTool, summarizeArgs, toolDefinitions, toolNameManifest } from "./tools";
 import { analyzeImage, formatVisionObservation } from "./vision";
@@ -78,6 +85,8 @@ export type TurnInput = {
   summary?: string;
   summaryCoveredCount?: number;
   attachments?: ValidatedImage[];
+  /** Per-turn context budget; resolved from the active provider when omitted. */
+  budget?: ContextBudget;
 };
 
 export async function runAssistantTurn(input: TurnInput): Promise<AssistantTurnResponse> {
@@ -85,6 +94,9 @@ export async function runAssistantTurn(input: TurnInput): Promise<AssistantTurnR
   if (!message) {
     throw new AssistantTurnError("Message is empty", [], []);
   }
+  const budget =
+    input.budget ?? (await resolveChatBudget(input.provider ?? "auto").catch(() => budgetForProvider("groq")));
+  const userLanguage = detectUserLanguage(message);
 
   const traces: ToolTrace[] = [];
   const proposals: AssistantProposal[] = [];
@@ -138,7 +150,7 @@ export async function runAssistantTurn(input: TurnInput): Promise<AssistantTurnR
     visionObservations.push(...results.map((entry) => entry.observation));
   }
 
-  let system = buildSystemPrompt({ toolManifest: toolNameManifest() });
+  let system = buildSystemPrompt({ toolManifest: toolNameManifest(), userLanguage });
   if (input.allowWebSearch === false) {
     system += "\n\nWEB ACCESS IS OFF for this turn: do not call web_search or fetch_page.";
   }
@@ -147,6 +159,7 @@ export async function runAssistantTurn(input: TurnInput): Promise<AssistantTurnR
     history: input.history,
     userMessage: message,
     extraObservations: visionObservations,
+    budget,
     ...(input.summary ? { summary: input.summary } : {}),
     ...(input.summaryCoveredCount ? { summaryCoveredCount: input.summaryCoveredCount } : {}),
   });
@@ -195,7 +208,7 @@ export async function runAssistantTurn(input: TurnInput): Promise<AssistantTurnR
     const started = Date.now();
     try {
       const outcome = await runTool(tool, args, toolContext);
-      const observation = formatObservation(tool, outcome.data);
+      const observation = formatObservation(tool, outcome.data, budget.maxObservationChars);
       seen.set(key, observation);
       if (outcome.proposal) proposals.push(outcome.proposal);
       traces.push({
@@ -242,7 +255,7 @@ export async function runAssistantTurn(input: TurnInput): Promise<AssistantTurnR
 
   for (let round = 0; round < MAX_TOOL_ROUNDS; round += 1) {
     const result = await chatComplete({
-      messages: fitRequestMessages(messages),
+      messages: fitRequestMessages(messages, budget),
       provider: input.provider ?? "auto",
       tools,
     });
@@ -282,8 +295,8 @@ export async function runAssistantTurn(input: TurnInput): Promise<AssistantTurnR
       messages.push({
         role: "user",
         content:
-          joined.length > 5500
-            ? `${joined.slice(0, 5500)}\n…[observations truncated for context budget]`
+          joined.length > budget.toolContextChars
+            ? `${joined.slice(0, budget.toolContextChars)}\n…[observations truncated for context budget]`
             : joined,
       });
       rounds += 1;
@@ -326,7 +339,7 @@ export async function runAssistantTurn(input: TurnInput): Promise<AssistantTurnR
       "Tool round limit reached. Answer now using the observations above. Do not call any tools. Put the complete answer in your reply.",
   });
   const finalResult = await chatComplete({
-    messages: fitRequestMessages(messages),
+    messages: fitRequestMessages(messages, budget),
     provider: input.provider ?? "auto",
   });
   attempts.push(...finalResult.attempts);

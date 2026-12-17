@@ -145,6 +145,7 @@ export type AssistantContextSnapshot = {
     groq: { configured: boolean; model: string; source: "admin" | "env" | "none"; visionModel: string };
     openrouter: { configured: boolean; model: string };
     qwen: { configured: boolean; chatEnabled: boolean; model: string; note: string };
+    gemini: { configured: boolean; model: string; source: "admin" | "env" | "none" };
   };
   knowledge: {
     generatedAt: string;
@@ -170,6 +171,16 @@ export type AssistantContextSnapshot = {
     maxObservationChars: number;
     maxAttachments: number;
     compactAtTokens: number;
+    contextWindowTokens: number;
+    providerBudgets: Record<
+      "groq" | "openrouter" | "qwen" | "gemini",
+      {
+        contextWindowTokens: number;
+        compactAtTokens: number;
+        maxHistoryMessages: number;
+        maxObservationChars: number;
+      }
+    >;
   };
 };
 
@@ -217,5 +228,7 @@ export const MAX_ATTACHMENTS = 2;
 export const MAX_ATTACHMENT_BYTES = 3 * 1024 * 1024;
 /** History token estimate that triggers automatic compaction (fits Groq Free 8K TPM). */
 export const COMPACT_AT_TOKENS = 3500;
+/** Default baseline context window (Groq Free); large providers use budgets.ts. */
+export const CONTEXT_WINDOW_TOKENS = 8000;
 /** Recent messages kept verbatim after compaction. */
 export const COMPACT_KEEP_MESSAGES = 6;

@@ -6,7 +6,6 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   AlertTriangle,
   ArrowLeft,
-  Bot,
   Braces,
   Check,
   Cloud,
@@ -18,11 +17,11 @@ import {
   Loader2,
   Lock,
   Menu,
-  ShieldCheck,
   X,
 } from "lucide-react";
 import {
   COMPACT_AT_TOKENS,
+  CONTEXT_WINDOW_TOKENS,
   type AssistantChat,
   type AssistantChatMessage,
   type AssistantChatMeta,
@@ -32,11 +31,14 @@ import {
   type ProviderAttempt,
 } from "@/lib/admin-assistant/types";
 import { estimateCompactedHistoryTokens } from "@/lib/admin-assistant/compact-rules";
+import { buildTimelineItems } from "@/lib/admin-assistant/timeline";
 import ChatSidebar, {
   type SidebarChat,
   type SidebarSync,
 } from "@/components/admin/assistant/ChatSidebar";
+import BrandMark from "@/components/admin/assistant/BrandMark";
 import ContextRail, { type ContextUsage } from "@/components/admin/assistant/ContextRail";
+import ConversationTimeline from "@/components/admin/assistant/ConversationTimeline";
 import MessageList from "@/components/admin/assistant/MessageList";
 import Composer from "@/components/admin/assistant/Composer";
 import ImageLightbox, { type LightboxImage } from "@/components/admin/assistant/ImageLightbox";
@@ -111,6 +113,7 @@ export default function AdminAssistantPage() {
   const [toast, setToast] = useState<ToastItem | null>(null);
 
   const bottomRef = useRef<HTMLDivElement | null>(null);
+  const scrollRef = useRef<HTMLDivElement | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const saveTimersRef = useRef<Map<string, number>>(new Map());
   const savingRef = useRef<Set<string>>(new Set());
@@ -128,6 +131,7 @@ export default function AdminAssistantPage() {
     [chats, activeId],
   );
   const messages = useMemo(() => activeChat?.messages ?? [], [activeChat]);
+  const timelineItems = useMemo(() => buildTimelineItems(messages), [messages]);
   const chatLoading = Boolean(
     sync.mode === "github" &&
       activeId &&
@@ -138,21 +142,43 @@ export default function AdminAssistantPage() {
 
   const openRouterReady = Boolean(context?.providers.openrouter.configured);
   const qwenChatReady = Boolean(context?.providers.qwen.configured && context.providers.qwen.chatEnabled);
-  const providerBlocked = provider === "groq" && context !== null && !context.providers.groq.configured;
-  const noProviderReady =
-    context !== null && !context.providers.groq.configured && !openRouterReady && !qwenChatReady;
-  const providerPillText = context
+  const geminiReady = Boolean(context?.providers.gemini.configured);
+  const readyProviderId: "groq" | "openrouter" | "qwen" | "gemini" | null = context
     ? context.providers.groq.configured
-      ? `Groq · ${context.providers.groq.model}`
+      ? "groq"
       : openRouterReady
-        ? `OpenRouter · ${context.providers.openrouter.model}`
+        ? "openrouter"
         : qwenChatReady
-          ? `Qwen · ${context.providers.qwen.model}`
-          : "No provider configured"
+          ? "qwen"
+          : geminiReady
+            ? "gemini"
+            : null
+    : null;
+  const providerLabels: Record<string, string> = {
+    auto: "Auto",
+    groq: "Groq",
+    openrouter: "OpenRouter",
+    qwen: "Qwen",
+    gemini: "Gemini",
+  };
+  const providerReadyFor = (id: string): boolean => {
+    if (id === "auto") return readyProviderId !== null;
+    if (id === "groq") return Boolean(context?.providers.groq.configured);
+    if (id === "openrouter") return openRouterReady;
+    if (id === "qwen") return qwenChatReady;
+    if (id === "gemini") return geminiReady;
+    return false;
+  };
+  const providerBlocked = provider !== "auto" && context !== null && !providerReadyFor(provider);
+  const noProviderReady = context !== null && readyProviderId === null;
+  const providerPillText = context
+    ? provider === "auto"
+      ? readyProviderId
+        ? `Auto · ${providerLabels[readyProviderId]}`
+        : "No provider configured"
+      : `${providerLabels[provider] ?? provider} · ${providerReadyFor(provider) ? "ready" : "not set"}`
     : "Checking provider…";
-  const providerPillOk = Boolean(
-    context && (context.providers.groq.configured || openRouterReady || qwenChatReady),
-  );
+  const providerPillOk = Boolean(context && readyProviderId);
 
   const sidebarItems = useMemo<SidebarChat[]>(() => {
     const map = new Map<string, SidebarChat>();
@@ -198,19 +224,32 @@ export default function AdminAssistantPage() {
     [sync, pendingCount],
   );
 
+  const activeBudgetId = (
+    provider === "auto" ? (readyProviderId ?? "groq") : provider
+  ) as "groq" | "openrouter" | "qwen" | "gemini";
+  const activeBudget = context?.limits.providerBudgets[activeBudgetId];
+
   const usage = useMemo<ContextUsage>(() => {
     const nonError = messages.filter((message) => !message.error);
     const covered = Math.max(0, Math.min(activeChat?.summaryCoveredCount ?? 0, nonError.length));
     const tokens = estimateCompactedHistoryTokens(activeChat?.summary, nonError.slice(covered));
     return {
       tokens: Math.round(tokens),
-      compactAt: context?.limits.compactAtTokens ?? COMPACT_AT_TOKENS,
+      compactAt: activeBudget?.compactAtTokens ?? COMPACT_AT_TOKENS,
+      windowTokens: activeBudget?.contextWindowTokens ?? CONTEXT_WINDOW_TOKENS,
       messages: messages.length,
       covered,
       summaryChars: (activeChat?.summary ?? "").length,
       lastTurn,
     };
-  }, [activeChat?.summary, activeChat?.summaryCoveredCount, context?.limits.compactAtTokens, lastTurn, messages]);
+  }, [
+    activeChat?.summary,
+    activeChat?.summaryCoveredCount,
+    activeBudget?.compactAtTokens,
+    activeBudget?.contextWindowTokens,
+    lastTurn,
+    messages,
+  ]);
 
   const showToast = useCallback((text: string, tone: ToastTone = "info") => {
     setToast({ id: Date.now() + Math.random(), text: text.slice(0, 260), tone });
@@ -235,6 +274,7 @@ export default function AdminAssistantPage() {
           ) {
             return "auto";
           }
+          if (current === "gemini" && !nextContext.providers.gemini.configured) return "auto";
           return current;
         });
       }
@@ -970,11 +1010,14 @@ export default function AdminAssistantPage() {
 
   // Auto-scroll to the newest message
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({
+    if (auth !== "in") return;
+    const scroller = scrollRef.current;
+    if (!scroller) return;
+    scroller.scrollTo({
+      top: scroller.scrollHeight,
       behavior: reduceMotion ? "auto" : "smooth",
-      block: "end",
     });
-  }, [activeChat?.messages.length, sending, reduceMotion, activeId]);
+  }, [activeChat?.messages.length, sending, reduceMotion, activeId, auth]);
 
   // Lazily load a selected chat from GitHub
   useEffect(() => {
@@ -1153,27 +1196,28 @@ export default function AdminAssistantPage() {
   );
 
   const storagePill = sync.mode === "github" ? (
-    <span className="hidden items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-400/[0.07] px-2.5 py-1 font-mono text-[10px] text-emerald-200 md:inline-flex">
-      <Cloud className="h-3 w-3" aria-hidden />
-      GitHub sync
-      {pendingCount > 0 ? (
-        <span className="text-amber-300">· {pendingCount} pending</span>
-      ) : null}
+    <span
+      className="hidden items-center gap-1.5 font-mono text-[10px] text-zinc-500 md:inline-flex"
+      title={`GitHub sync · ${sync.repo ?? ""}/${sync.path ?? ""}`}
+    >
+      <Cloud className="h-3 w-3 text-emerald-400/80" aria-hidden />
+      GitHub
+      {pendingCount > 0 ? <span className="text-amber-300">· {pendingCount} pending</span> : null}
     </span>
   ) : sync.mode === "local" ? (
     <span
-      className="hidden items-center gap-1.5 rounded-full border border-amber-400/25 bg-amber-400/[0.07] px-2.5 py-1 font-mono text-[10px] text-amber-200 md:inline-flex"
+      className="hidden items-center gap-1.5 font-mono text-[10px] text-zinc-500 md:inline-flex"
       title={sync.reason}
     >
-      <HardDrive className="h-3 w-3" aria-hidden />
-      Local only
+      <HardDrive className="h-3 w-3 text-amber-400/80" aria-hidden />
+      Local
     </span>
   ) : null;
 
   return (
     <div className="flex h-dvh overflow-hidden bg-[#08080a] text-zinc-100">
       {/* Desktop sidebar */}
-      <aside className="hidden w-72 shrink-0 border-r border-white/[0.08] lg:block">{sidebar}</aside>
+      <aside className="hidden w-72 shrink-0 border-r border-white/[0.05] lg:block">{sidebar}</aside>
 
       {/* Mobile sidebar drawer */}
       <AnimatePresence>
@@ -1207,7 +1251,7 @@ export default function AdminAssistantPage() {
 
       {/* Main column */}
       <main className="flex min-w-0 flex-1 flex-col">
-        <header className="flex shrink-0 items-center justify-between gap-2 border-b border-white/[0.08] bg-[#0b0b0e]/90 px-3 py-2.5 backdrop-blur sm:px-4">
+        <header className="flex shrink-0 items-center justify-between gap-2 border-b border-white/[0.05] bg-[#08080a]/90 px-3 py-2 backdrop-blur sm:px-4">
           <div className="flex min-w-0 items-center gap-2">
             <button
               type="button"
@@ -1225,21 +1269,11 @@ export default function AdminAssistantPage() {
             >
               <ArrowLeft className="h-4 w-4" aria-hidden />
             </Link>
-            <span
-              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#ff9800]/30 bg-[#ff9800]/10 text-[#ff9800]"
-              aria-hidden
-            >
-              <Bot className="h-4 w-4" />
-            </span>
+            <BrandMark className="h-[18px] w-[18px] shrink-0 text-[#ff9800]" />
             <div className="min-w-0 leading-tight">
-              <div className="flex items-center gap-1.5">
-                <h1 className="truncate text-sm font-semibold tracking-tight text-zinc-100">
-                  AdminAssistant
-                </h1>
-                <span className="hidden rounded border border-[#ff9800]/30 bg-[#ff9800]/10 px-1.5 py-px font-mono text-[9px] uppercase tracking-widest text-[#ff9800] sm:inline">
-                  Phase 2
-                </span>
-              </div>
+              <h1 className="truncate text-[13px] font-semibold tracking-tight text-zinc-100">
+                AdminAssistant
+              </h1>
               <p className="hidden truncate text-[11px] text-zinc-500 sm:block">
                 {activeChat ? activeChat.title : "New conversation"}
               </p>
@@ -1249,14 +1283,13 @@ export default function AdminAssistantPage() {
           <div className="flex shrink-0 items-center gap-1.5">
             {storagePill}
             <span
-              className={`hidden items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] xl:inline-flex ${
-                providerPillOk
-                  ? "border-white/[0.08] bg-white/[0.03] text-zinc-300"
-                  : "border-amber-400/25 bg-amber-400/[0.06] text-amber-200"
-              }`}
+              className="hidden items-center gap-1.5 font-mono text-[10px] text-zinc-500 xl:inline-flex"
               title="Active provider chain"
             >
-              <ShieldCheck className="h-3 w-3" aria-hidden />
+              <span
+                className={`h-1.5 w-1.5 rounded-full ${providerPillOk ? "bg-emerald-400" : "bg-amber-400"}`}
+                aria-hidden
+              />
               <span className="max-w-[240px] truncate">{providerPillText}</span>
             </span>
             {activeChat ? (
@@ -1309,33 +1342,40 @@ export default function AdminAssistantPage() {
           </div>
         ) : null}
 
-        <div className="min-h-0 flex-1 overflow-y-auto">
-          <MessageList
-            messages={messages}
-            {...(activeChat?.summary ? { summary: activeChat.summary } : {})}
-            {...(activeChat?.summaryCoveredCount !== undefined
-              ? { summaryCoveredCount: activeChat.summaryCoveredCount }
-              : {})}
-            sending={sending}
-            statusIndex={statusIndex}
-            elapsed={elapsed}
-            compacting={compacting}
-            loadingChat={chatLoading}
+        <div className="relative min-h-0 flex-1">
+          <div ref={scrollRef} className="h-full overflow-y-auto pr-7 sm:pr-0">
+            <MessageList
+              messages={messages}
+              {...(activeChat?.summary ? { summary: activeChat.summary } : {})}
+              {...(activeChat?.summaryCoveredCount !== undefined
+                ? { summaryCoveredCount: activeChat.summaryCoveredCount }
+                : {})}
+              sending={sending}
+              statusIndex={statusIndex}
+              elapsed={elapsed}
+              compacting={compacting}
+              loadingChat={chatLoading}
+              reduceMotion={Boolean(reduceMotion)}
+              copiedId={copiedId}
+              context={context}
+              onCopyMessage={(message) => void copyMessage(message)}
+              onProposalUpdate={(messageId, proposal) => {
+                if (activeChat) handleProposalUpdate(activeChat.id, messageId, proposal);
+              }}
+              onToast={(text, tone) => showToast(text, tone)}
+              onOpenImage={(image) => setLightbox(image)}
+              onPickStarter={(prompt) => {
+                setInput(prompt);
+                textareaRef.current?.focus();
+              }}
+              startersDisabled={sending || noProviderReady}
+              bottomRef={bottomRef}
+            />
+          </div>
+          <ConversationTimeline
+            items={timelineItems}
+            scrollRef={scrollRef}
             reduceMotion={Boolean(reduceMotion)}
-            copiedId={copiedId}
-            context={context}
-            onCopyMessage={(message) => void copyMessage(message)}
-            onProposalUpdate={(messageId, proposal) => {
-              if (activeChat) handleProposalUpdate(activeChat.id, messageId, proposal);
-            }}
-            onToast={(text, tone) => showToast(text, tone)}
-            onOpenImage={(image) => setLightbox(image)}
-            onPickStarter={(prompt) => {
-              setInput(prompt);
-              textareaRef.current?.focus();
-            }}
-            startersDisabled={sending || noProviderReady}
-            bottomRef={bottomRef}
           />
         </div>
 

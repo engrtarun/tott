@@ -19,6 +19,8 @@ import { fetchPublicPage, runWebSearch } from "./web";
 import { kohinoorHealth, kohinoorPrompt } from "./kohinoor";
 import { ytdlpHealth, ytdlpInfo, ytdlpSearch } from "./ytdlp";
 import { readLiveFile } from "./github-code";
+import { loadUpcomingState } from "@/lib/upcoming-store";
+import { buildUpcomingDigest } from "./upcoming-digest";
 import {
   buildCodeChangeProposal,
   buildDeleteMovieProposal,
@@ -165,6 +167,20 @@ export const TOOL_SPECS: ToolSpec[] = [
     description: "Recent trailer-automation / health runs with status and summary counts.",
     args: `{ "limit"?: number }`,
     parameters: schema({ limit: { type: "number", minimum: 1, maximum: 20 } }),
+  },
+  {
+    name: "list_upcoming",
+    className: "read",
+    description:
+      "Live 'Next on ToTT' queue (scheduled + published) with IST publish times. Filter by IST day (today/aaj, tomorrow/kal, day_after/parso, yesterday, all or YYYY-MM-DD). Use this before answering any upcoming/schedule question.",
+    args: `{ "day"?: "today" | "aaj" | "tomorrow" | "kal" | "day_after" | "parso" | "yesterday" | "all" | "YYYY-MM-DD" }`,
+    parameters: schema({
+      day: {
+        type: "string",
+        description:
+          "IST calendar day: today, aaj, tomorrow, kal, day_after, parso, yesterday, all or YYYY-MM-DD. Omit/all for the whole queue.",
+      },
+    }),
   },
   {
     name: "search_skills",
@@ -415,6 +431,8 @@ const COMPACT_TOOL_DESCRIPTIONS: Record<string, string> = {
   get_catalog_stats: "Catalogue size, year distribution, top tags and quality badges.",
   get_settings: "Sanitized admin settings, active provider, models and prompt overrides. Never keys.",
   get_health: "Dead-link health counts and entries, filtered by status or decision.",
+  list_upcoming:
+    "Live 'Next on ToTT' queue for an IST day (today/aaj, tomorrow/kal, day_after, all, YYYY-MM-DD): scheduled + published titles with IST publish times.",
   get_activity: "Recent trailer-automation and health runs with summaries.",
   search_skills: "Search the bundled skill vault by task, keyword or category.",
   load_skill: "Load instructions for one vault skill by name (progressive disclosure).",
@@ -1136,6 +1154,26 @@ const PROPOSAL_RUNNERS: Record<
 
 const WEB_TOOLS = new Set(["web_search", "fetch_page"]);
 
+async function listUpcomingTool(args: Record<string, unknown>): Promise<ToolOutcome> {
+  const day = argString(args, "day");
+  const state = await loadUpcomingState();
+  let digest;
+  try {
+    digest = buildUpcomingDigest(state.items, { ...(day !== undefined ? { day } : {}) });
+  } catch (error) {
+    throw new Error((error as Error).message);
+  }
+  const next = digest.nextPublishAtIst ? ` · next ${digest.nextPublishAtIst}` : "";
+  return {
+    summary: `list_upcoming · ${digest.summary.slice(0, 160)}${next}`,
+    data: {
+      ...digest,
+      queueUpdatedAt: state.updatedAt,
+      settings: state.settings,
+    },
+  };
+}
+
 const RUNNERS: Record<string, (args: Record<string, unknown>) => Promise<ToolOutcome>> = {
   project_map: projectMap,
   list_files: listFiles,
@@ -1147,6 +1185,7 @@ const RUNNERS: Record<string, (args: Record<string, unknown>) => Promise<ToolOut
   get_catalog_stats: getCatalogStats,
   get_settings: getSettings,
   get_health: getHealth,
+  list_upcoming: listUpcomingTool,
   get_activity: getActivity,
   search_skills: searchSkillsTool,
   load_skill: loadSkillTool,

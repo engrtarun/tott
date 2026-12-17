@@ -12,6 +12,12 @@ import { listModels, resolveProviderKey } from "@/lib/settings-store";
 import type { ProviderAttempt } from "./types";
 import { errorClassFor } from "./protocol";
 import {
+  budgetForProvider,
+  resolveBudgetProvider,
+  type ChatProviderId,
+  type ContextBudget,
+} from "./budgets";
+import {
   DEFAULT_RATE_LIMIT_COOLDOWN_MS,
   cooldownMsFor,
   formatProviderError,
@@ -53,7 +59,7 @@ export type ChatMessage = {
   name?: string;
 };
 
-export type ProviderName = "groq" | "openrouter" | "qwen";
+export type ProviderName = ChatProviderId;
 
 export type ProviderResult = {
   ok: boolean;
@@ -68,9 +74,12 @@ export type ProviderResult = {
 const DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b";
 const DEFAULT_OPENROUTER_MODEL = "openrouter/auto";
 const DEFAULT_QWEN_MODEL = "qwen3.8-max";
+const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
 
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
 const OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";
+const GEMINI_OPENAI_URL =
+  "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions";
 
 type RawCall = {
   ok: boolean;
@@ -283,14 +292,75 @@ async function callQwen(
   }
 }
 
+/**
+ * Gemini via its OpenAI-compatible endpoint. Auth must be `Authorization:
+ * Bearer <key>` (the native `x-goog-api-key` header is rejected there).
+ */
+async function callGemini(
+  apiKey: string,
+  model: string,
+  messages: ChatMessage[],
+  maxTokens: number,
+  temperature: number,
+  tools?: ToolDefinition[],
+): Promise<RawCall> {
+  try {
+    const response = await fetch(GEMINI_OPENAI_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        Authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({
+        model,
+        messages,
+        temperature,
+        max_tokens: maxTokens,
+        ...toolPayload(tools),
+      }),
+      signal: AbortSignal.timeout(60_000),
+    });
+    return readCompletion(response, model);
+  } catch (error) {
+    return { ok: false, status: 0, text: "", error: (error as Error).message, model };
+  }
+}
+
+function geminiModelFor(source: "admin" | "env", resolvedModel?: string): string {
+  if (source === "admin" && resolvedModel) return resolvedModel;
+  return process.env.GEMINI_MODEL?.trim() || DEFAULT_GEMINI_MODEL;
+}
+
 function providerOrder(override?: string): ProviderName[] {
-  const allowed: ProviderName[] = ["groq", "openrouter", "qwen"];
+  const allowed: ProviderName[] = ["groq", "openrouter", "qwen", "gemini"];
   if (override && allowed.includes(override as ProviderName)) return [override as ProviderName];
-  const configured = (process.env.ASSISTANT_PROVIDER_ORDER ?? "groq,openrouter,qwen")
+  const configured = (process.env.ASSISTANT_PROVIDER_ORDER ?? "groq,openrouter,qwen,gemini")
     .split(",")
     .map((name) => name.trim().toLowerCase())
     .filter((name): name is ProviderName => allowed.includes(name as ProviderName));
   return configured.length > 0 ? configured : allowed;
+}
+
+/**
+ * Resolve which provider's context budget applies to a request using the same
+ * readiness checks and chain order as `chatComplete`.
+ */
+export async function resolveChatBudget(requestedProvider = "auto"): Promise<ContextBudget> {
+  const [groq, gemini] = await Promise.all([
+    resolveProviderKey("groq").catch(() => null),
+    resolveProviderKey("gemini").catch(() => null),
+  ]);
+  const qwenBridge = Boolean(
+    process.env.QWEN_IMAGE_URL || process.env.QWEN_BRIDGE_URL || process.env.QWEN_BRIDGE_TOKEN,
+  );
+  const provider = resolveBudgetProvider(requestedProvider, {
+    groq: Boolean(groq?.apiKey || process.env.GROQ_API_KEY),
+    openrouter: Boolean(process.env.OPENROUTER_API_KEY),
+    qwen: qwenBridge && process.env.QWEN_CHAT_ENABLED === "true",
+    gemini: Boolean(gemini?.apiKey || process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY),
+  });
+  return budgetForProvider(provider);
 }
 
 export type ChatOptions = {
@@ -451,6 +521,60 @@ export async function chatComplete({
       continue;
     }
 
+    if (name === "gemini") {
+      const resolved = await resolveProviderKey("gemini").catch(() => null);
+      const apiKey =
+        resolved?.apiKey ?? process.env.GEMINI_API_KEY ?? process.env.GOOGLE_API_KEY;
+      if (!apiKey) {
+        const model = geminiModelFor("env");
+        attempts.push({ provider: "gemini", model, ok: false, ms: 0, errorClass: "config" });
+        failures.push("Gemini: GEMINI_API_KEY is not configured");
+        continue;
+      }
+      const source = resolved?.source === "admin" ? "admin" : "env";
+      const preferred = geminiModelFor(source, resolved?.model);
+      const models = [preferred, DEFAULT_GEMINI_MODEL].filter(
+        (value, index, list) => Boolean(value) && list.indexOf(value) === index,
+      );
+      let lastGeminiError = "";
+      for (const model of models) {
+        const cooldown = modelCooldownRemainingMs("gemini", model);
+        if (cooldown > 0) {
+          lastGeminiError = cooldownFailure("Gemini", model, cooldown);
+          continue;
+        }
+        const callStarted = Date.now();
+        const call = await callGemini(apiKey, model, messages, maxTokens, temperature, tools);
+        const errorClass = call.ok ? undefined : errorClassFor(call.status, call.error ?? "");
+        attempts.push({
+          provider: "gemini",
+          model,
+          ok: call.ok,
+          ms: Date.now() - callStarted,
+          ...(errorClass ? { errorClass } : {}),
+        });
+        if (call.ok) {
+          return {
+            ok: true,
+            text: call.text,
+            provider: "gemini",
+            model,
+            attempts,
+            ...(call.toolCalls ? { toolCalls: call.toolCalls } : {}),
+          };
+        }
+        lastGeminiError = call.error ?? "Gemini failed";
+        if (call.status === 429) {
+          markModelCooldown("gemini", model, call.retryAfterMs ?? DEFAULT_RATE_LIMIT_COOLDOWN_MS);
+        }
+        // Auth errors will not improve on a fallback model; timeouts, 5xx and
+        // model errors may, so they try the next candidate.
+        if (errorClass === "auth") break;
+      }
+      failures.push(`Gemini: ${lastGeminiError || "failed"}`);
+      continue;
+    }
+
     const model = process.env.QWEN_CHAT_MODEL || DEFAULT_QWEN_MODEL;
     if (!qwenBridgeUrl() || !qwenChatEnabled()) {
       attempts.push({ provider: "qwen", model, ok: false, ms: 0, errorClass: "config" });
@@ -500,4 +624,5 @@ export const PROVIDER_DEFAULTS = {
   groq: DEFAULT_GROQ_MODEL,
   openrouter: DEFAULT_OPENROUTER_MODEL,
   qwen: DEFAULT_QWEN_MODEL,
+  gemini: DEFAULT_GEMINI_MODEL,
 };

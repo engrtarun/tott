@@ -1,13 +1,23 @@
 "use client";
 
-import { useEffect, useRef, useState, type ClipboardEvent, type DragEvent, type KeyboardEvent } from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ClipboardEvent,
+  type DragEvent,
+  type KeyboardEvent,
+} from "react";
 import {
   AlertTriangle,
+  ArrowUp,
+  Check,
+  ChevronDown,
   Globe,
-  ImagePlus,
   Loader2,
   Minimize2,
-  Send,
+  Plus,
   X,
 } from "lucide-react";
 import type { AssistantContextSnapshot } from "@/lib/admin-assistant/types";
@@ -40,39 +50,288 @@ type Props = {
   textareaRef: React.RefObject<HTMLTextAreaElement | null>;
 };
 
-function ProviderSelect({
+type ProviderId = "auto" | "groq" | "openrouter" | "qwen" | "gemini";
+type IconProps = { className?: string };
+
+function SparkIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden className={className}>
+      <path d="M8 1.1c.58 3.34 1.96 4.72 5.3 5.3-3.34.58-4.72 1.96-5.3 5.3-.58-3.34-1.96-4.72-5.3-5.3 3.34-.58 4.72-1.96 5.3-5.3Z" />
+    </svg>
+  );
+}
+
+function GroqIcon({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.4"
+      strokeLinecap="round"
+      aria-hidden
+      className={className}
+    >
+      <path d="M12.9 5.5A5.1 5.1 0 1 0 13.1 9.8H8.7" />
+      <circle cx="12.9" cy="9.8" r="0.95" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function RouterIcon({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+      className={className}
+    >
+      <circle cx="3.1" cy="4" r="1.35" />
+      <circle cx="3.1" cy="12" r="1.35" />
+      <path d="M4.45 4h2.2c1 0 1.7.55 2.25 1.45l1.1 1.8c.5.85 1.2 1.35 2.2 1.35h1.55" />
+      <path d="M4.45 12h2.2c1 0 1.7-.5 2.2-1.35l1.1-1.8C10.5 7.95 11.2 7.4 12.2 7.4h1.55" />
+    </svg>
+  );
+}
+
+function QwenIcon({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      aria-hidden
+      className={className}
+    >
+      <circle cx="7.4" cy="7.4" r="4.9" />
+      <path d="m10.9 10.9 3 3" />
+    </svg>
+  );
+}
+
+function GeminiIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden className={className}>
+      <path d="M8 .8c.7 3.9 2.3 5.5 6.2 6.2-3.9.7-5.5 2.3-6.2 6.2-.7-3.9-2.3-5.5-6.2-6.2C5.7 6.3 7.3 4.7 8 .8Z" />
+    </svg>
+  );
+}
+
+const PROVIDERS: Array<{
+  id: ProviderId;
+  label: string;
+  Icon: (props: IconProps) => React.ReactElement;
+}> = [
+  { id: "auto", label: "Auto", Icon: SparkIcon },
+  { id: "groq", label: "Groq", Icon: GroqIcon },
+  { id: "openrouter", label: "OpenRouter", Icon: RouterIcon },
+  { id: "qwen", label: "Qwen", Icon: QwenIcon },
+  { id: "gemini", label: "Gemini", Icon: GeminiIcon },
+];
+
+function providerReady(id: ProviderId, context: AssistantContextSnapshot | null): boolean {
+  if (!context) return true;
+  switch (id) {
+    case "auto":
+      return true;
+    case "groq":
+      return context.providers.groq.configured;
+    case "openrouter":
+      return context.providers.openrouter.configured;
+    case "qwen":
+      return context.providers.qwen.configured && context.providers.qwen.chatEnabled;
+    case "gemini":
+      return context.providers.gemini.configured;
+  }
+}
+
+function providerDetail(id: ProviderId, context: AssistantContextSnapshot | null): string {
+  switch (id) {
+    case "auto":
+      return "Groq → OpenRouter → Qwen → Gemini";
+    case "groq":
+      return context?.providers.groq.model ?? "Llama on Groq";
+    case "openrouter":
+      return context?.providers.openrouter.model ?? "OpenRouter auto";
+    case "qwen":
+      return context?.providers.qwen.model ?? "Qwen bridge";
+    case "gemini":
+      return context?.providers.gemini.model ?? "Gemini Flash";
+  }
+}
+
+function providerReason(id: ProviderId): string {
+  return id === "qwen" ? "bridge chat is off" : "not configured";
+}
+
+function ProviderMenu({
   value,
   onChange,
-  disabled,
   context,
+  disabled,
 }: {
   value: string;
   onChange: (value: string) => void;
-  disabled: boolean;
   context: AssistantContextSnapshot | null;
+  disabled: boolean;
 }) {
-  const openRouterReady = Boolean(context?.providers.openrouter.configured);
-  const qwenReady = Boolean(context?.providers.qwen.configured && context.providers.qwen.chatEnabled);
+  const current = (PROVIDERS.some((entry) => entry.id === value) ? value : "auto") as ProviderId;
+  const currentMeta = PROVIDERS.find((entry) => entry.id === current) ?? PROVIDERS[0];
+  const [open, setOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const listRef = useRef<HTMLDivElement | null>(null);
+  const menuId = useId();
+  const optionId = (index: number) => `${menuId}-option-${index}`;
+
+  useEffect(() => {
+    if (open) listRef.current?.focus();
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    function handlePointerDown(event: PointerEvent) {
+      const target = event.target as Node;
+      if (listRef.current?.contains(target) || triggerRef.current?.contains(target)) return;
+      setOpen(false);
+    }
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => document.removeEventListener("pointerdown", handlePointerDown);
+  }, [open]);
+
+  function openMenu() {
+    const index = PROVIDERS.findIndex((entry) => entry.id === current);
+    setActiveIndex(index >= 0 ? index : 0);
+    setOpen(true);
+  }
+
+  function closeMenu(returnFocus = false) {
+    setOpen(false);
+    if (returnFocus) triggerRef.current?.focus();
+  }
+
+  function choose(id: ProviderId) {
+    if (!providerReady(id, context)) return;
+    onChange(id);
+    closeMenu(true);
+  }
+
+  function handleListKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    const last = PROVIDERS.length - 1;
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      setActiveIndex((index) => Math.min(last, index + 1));
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      setActiveIndex((index) => Math.max(0, index - 1));
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      setActiveIndex(0);
+    } else if (event.key === "End") {
+      event.preventDefault();
+      setActiveIndex(last);
+    } else if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      choose(PROVIDERS[activeIndex].id);
+    } else if (event.key === "Escape") {
+      event.preventDefault();
+      closeMenu(true);
+    } else if (event.key === "Tab") {
+      setOpen(false);
+    }
+  }
+
+  const CurrentIcon = currentMeta.Icon;
+
   return (
-    <label className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-zinc-500">
-      <span className="sr-only">Provider</span>
-      <select
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
+    <div className="relative">
+      <button
+        ref={triggerRef}
+        type="button"
+        onClick={() => (open ? closeMenu() : openMenu())}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+            event.preventDefault();
+            openMenu();
+          }
+        }}
         disabled={disabled}
-        aria-label="Assistant provider"
-        className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2 py-1.5 font-mono text-[11px] normal-case tracking-normal text-zinc-300 focus:border-[#ff9800]/50 focus:outline-none disabled:opacity-50"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={open ? `${menuId}-list` : undefined}
+        aria-label={`Provider: ${currentMeta.label}. ${providerDetail(current, context)}`}
+        title={`Provider · ${providerDetail(current, context)}`}
+        className="inline-flex h-8 items-center gap-1.5 rounded-full px-2 text-[11.5px] font-medium text-zinc-400 transition-colors hover:bg-white/[0.05] hover:text-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800]/60 disabled:cursor-not-allowed disabled:opacity-40"
       >
-        <option value="auto">Auto · Groq first</option>
-        <option value="groq">Groq only</option>
-        <option value="openrouter" disabled={!openRouterReady}>
-          OpenRouter {openRouterReady ? "" : "(not set)"}
-        </option>
-        <option value="qwen" disabled={!qwenReady}>
-          Qwen {qwenReady ? "via bridge" : "(bridge off)"}
-        </option>
-      </select>
-    </label>
+        <CurrentIcon className="h-3.5 w-3.5" />
+        <span>{currentMeta.label}</span>
+        <ChevronDown
+          className={`h-3 w-3 text-zinc-600 transition-transform ${open ? "rotate-180" : ""}`}
+          aria-hidden
+        />
+      </button>
+
+      {open ? (
+        <div className="absolute bottom-full left-0 z-50 mb-2 w-[276px] overflow-hidden rounded-2xl border border-white/[0.08] bg-[#1c1c1f] p-1.5 shadow-2xl shadow-black/60">
+          <p className="px-2.5 pb-1.5 pt-1 font-mono text-[9.5px] uppercase tracking-[0.16em] text-zinc-500">
+            Provider
+          </p>
+          <div
+            ref={listRef}
+            id={`${menuId}-list`}
+            role="listbox"
+            aria-label="Assistant provider"
+            tabIndex={-1}
+            aria-activedescendant={optionId(activeIndex)}
+            onKeyDown={handleListKeyDown}
+            className="space-y-0.5 focus:outline-none"
+          >
+            {PROVIDERS.map((entry, index) => {
+              const selected = entry.id === current;
+              const ready = providerReady(entry.id, context);
+              const active = index === activeIndex;
+              const Icon = entry.Icon;
+              return (
+                <div
+                  key={entry.id}
+                  id={optionId(index)}
+                  role="option"
+                  aria-selected={selected}
+                  aria-disabled={!ready}
+                  onClick={() => choose(entry.id)}
+                  onMouseEnter={() => setActiveIndex(index)}
+                  className={`flex items-center gap-2.5 rounded-lg px-2.5 py-2 transition-colors ${
+                    active ? "bg-white/[0.06]" : ""
+                  } ${ready ? "cursor-pointer" : "cursor-not-allowed opacity-45"}`}
+                >
+                  <Icon className="h-4 w-4 shrink-0 text-zinc-400" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[13px] leading-tight text-zinc-100">
+                      {entry.label}
+                    </span>
+                    <span className="mt-0.5 block truncate font-mono text-[10px] leading-tight text-zinc-500">
+                      {ready ? providerDetail(entry.id, context) : providerReason(entry.id)}
+                    </span>
+                  </span>
+                  {selected ? (
+                    <Check className="h-3.5 w-3.5 shrink-0 text-[#ff9800]" aria-hidden />
+                  ) : null}
+                </div>
+              );
+            })}
+          </div>
+          <p className="mt-1 border-t border-white/[0.05] px-2.5 pb-1 pt-1.5 text-[10px] leading-snug text-zinc-600">
+            Auto falls through the chain when a provider fails.
+          </p>
+        </div>
+      ) : null}
+    </div>
   );
 }
 
@@ -113,6 +372,8 @@ export default function Composer({
   const busy = sending || compacting;
   const sendDisabled = sending || attaching || !input.trim() || providerBlocked || noProviderReady;
   const attachmentFull = attachments.length >= 2;
+  const currentLabel =
+    PROVIDERS.find((entry) => entry.id === provider)?.label ?? "This provider";
 
   function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
     if (event.key === "Enter" && !event.shiftKey) {
@@ -156,28 +417,26 @@ export default function Composer({
   }
 
   return (
-    <div className="shrink-0 border-t border-white/[0.08] bg-[#0b0b0e] px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 sm:px-4">
+    <div className="shrink-0 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2 sm:px-4">
       <div className="mx-auto w-full max-w-3xl">
         {noProviderReady ? (
-          <div className="mb-2 flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/[0.07] px-3 py-2 text-xs text-amber-200">
+          <div className="mb-2 flex items-start gap-2 rounded-xl border border-amber-500/25 bg-amber-500/[0.06] px-3 py-2 text-[11.5px] leading-relaxed text-amber-200/90">
             <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
             <span>
-              No AI provider is configured. Set <code className="font-mono text-amber-100">GROQ_API_KEY</code> or{" "}
-              <code className="font-mono text-amber-100">OPENROUTER_API_KEY</code> on the server (or save a Groq key in
-              Admin → Trailer Automation → Settings).
+              No provider configured. Set{" "}
+              <code className="font-mono text-amber-100">GROQ_API_KEY</code>,{" "}
+              <code className="font-mono text-amber-100">OPENROUTER_API_KEY</code> or{" "}
+              <code className="font-mono text-amber-100">GEMINI_API_KEY</code> on the server.
             </span>
           </div>
         ) : providerBlocked ? (
-          <div className="mb-2 flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/[0.07] px-3 py-2 text-xs text-amber-200">
+          <div className="mb-2 flex items-start gap-2 rounded-xl border border-amber-500/25 bg-amber-500/[0.06] px-3 py-2 text-[11.5px] leading-relaxed text-amber-200/90">
             <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
-            <span>
-              Groq is not configured. Pick Auto or another configured provider, or set{" "}
-              <code className="font-mono text-amber-100">GROQ_API_KEY</code>.
-            </span>
+            <span>{currentLabel} is not configured — pick Auto or another provider.</span>
           </div>
         ) : null}
         {lastError ? (
-          <div className="mb-2 flex items-center justify-between gap-2 rounded-lg border border-red-500/25 bg-red-500/[0.06] px-3 py-2 text-xs text-red-200">
+          <div className="mb-2 flex items-center justify-between gap-2 rounded-xl border border-red-500/25 bg-red-500/[0.06] px-3 py-2 text-[11.5px] text-red-200">
             <span className="min-w-0 break-words">{lastError}</span>
             <button
               type="button"
@@ -197,27 +456,33 @@ export default function Composer({
           onDragOver={handleDragOver}
           onDragLeave={handleDragLeave}
           onDrop={handleDrop}
-          className={`rounded-xl border bg-[#101014] transition-colors ${
+          className={`rounded-[24px] border bg-[#141416] p-2 transition-colors ${
             dragging
-              ? "border-[#ff9800]/70 bg-[#ff9800]/[0.045]"
-              : "border-white/[0.1] focus-within:border-[#ff9800]/45"
+              ? "border-[#ff9800]/60 bg-[#ff9800]/[0.04]"
+              : "border-white/[0.07] focus-within:border-white/[0.16]"
           }`}
         >
           {attachments.length > 0 || attaching ? (
-            <div className="flex flex-wrap items-center gap-2 px-3 pt-2.5">
+            <div className="flex flex-wrap items-center gap-2 px-1 pb-1 pt-0.5">
               {attachments.map((attachment) => (
                 <div
                   key={attachment.id}
-                  className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg border border-white/10 bg-black/40"
+                  className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-white/10 bg-black/40"
                 >
                   <button
                     type="button"
-                    onClick={() => onOpenAttachment({ dataUrl: attachment.dataUrl, name: attachment.name })}
+                    onClick={() =>
+                      onOpenAttachment({ dataUrl: attachment.dataUrl, name: attachment.name })
+                    }
                     aria-label={`Preview ${attachment.name}`}
                     className="block h-full w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800]/60"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={attachment.dataUrl} alt={attachment.name} className="h-full w-full object-cover" />
+                    <img
+                      src={attachment.dataUrl}
+                      alt={attachment.name}
+                      className="h-full w-full object-cover"
+                    />
                   </button>
                   <button
                     type="button"
@@ -231,7 +496,7 @@ export default function Composer({
                 </div>
               ))}
               {attaching ? (
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg border border-dashed border-white/15 text-zinc-500">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-dashed border-white/15 text-zinc-500">
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
                 </div>
               ) : null}
@@ -259,13 +524,13 @@ export default function Composer({
                 ? "Drop screenshots to attach…"
                 : providerBlocked || noProviderReady
                   ? "Configure a provider to start chatting…"
-                  : "Ask about code, database, health — or request a change…"
+                  : "Ask about code, catalogue or Next on ToTT…"
             }
-            className="block max-h-[180px] w-full resize-none bg-transparent px-3.5 pt-3 text-sm leading-relaxed text-zinc-100 placeholder:text-zinc-600 focus:outline-none disabled:opacity-60"
+            className="block max-h-[180px] w-full resize-none bg-transparent px-2.5 pb-1 pt-2 text-[14px] leading-6 text-zinc-100 placeholder:text-zinc-600 focus:outline-none disabled:opacity-60"
           />
 
-          <div className="flex flex-wrap items-center justify-between gap-2 px-3 pb-2.5 pt-1.5">
-            <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex min-w-0 items-center gap-0.5">
               <input
                 ref={fileInputRef}
                 type="file"
@@ -283,81 +548,85 @@ export default function Composer({
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 disabled={sending || attaching || attachmentFull}
-                aria-label="Attach screenshot (or paste / drop)"
+                aria-label="Attach screenshot"
                 title="Attach screenshot — paste or drop also works (max 2, ≤ 3 MB each)"
-                className="inline-flex items-center gap-1 rounded-md border border-white/[0.08] bg-white/[0.03] px-2 py-1.5 font-mono text-[11px] text-zinc-300 transition-colors hover:border-[#ff9800]/40 hover:text-[#ff9800] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800]/60 disabled:cursor-not-allowed disabled:opacity-40"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full text-zinc-400 transition-colors hover:bg-white/[0.06] hover:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800]/60 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {attaching ? (
-                  <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
                 ) : (
-                  <ImagePlus className="h-3.5 w-3.5" aria-hidden />
+                  <Plus className="h-4 w-4" aria-hidden />
                 )}
-                <span className="hidden sm:inline">Image</span>
               </button>
-              <ProviderSelect
+
+              <ProviderMenu
                 value={provider}
                 onChange={onProviderChange}
-                disabled={sending}
                 context={context}
+                disabled={sending}
               />
+
               <button
                 type="button"
                 onClick={onToggleWeb}
                 aria-pressed={allowWebSearch}
-                disabled={sending}
-                title="Allow web search and page fetch for this chat"
-                className={`inline-flex items-center gap-1 rounded-md border px-2 py-1.5 font-mono text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800]/60 disabled:opacity-50 ${
+                aria-label={`Web search ${allowWebSearch ? "on" : "off"}`}
+                title={`Web search ${allowWebSearch ? "on" : "off"} — allow page fetch for this chat`}
+                className={`relative inline-flex h-8 w-8 items-center justify-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800]/60 disabled:opacity-40 ${
                   allowWebSearch
-                    ? "border-emerald-400/25 bg-emerald-400/[0.07] text-emerald-200"
-                    : "border-white/[0.08] bg-white/[0.03] text-zinc-500"
+                    ? "text-zinc-200 hover:bg-white/[0.06]"
+                    : "text-zinc-600 hover:bg-white/[0.06] hover:text-zinc-400"
                 }`}
+                disabled={sending}
               >
-                <Globe className="h-3 w-3" aria-hidden />
-                Web {allowWebSearch ? "on" : "off"}
+                <Globe className="h-4 w-4" aria-hidden />
+                {allowWebSearch ? (
+                  <span
+                    className="absolute right-1.5 top-1.5 h-1 w-1 rounded-full bg-emerald-400"
+                    aria-hidden
+                  />
+                ) : null}
               </button>
+
               {messageCount > 6 ? (
                 <button
                   type="button"
                   onClick={onCompact}
                   disabled={busy}
+                  aria-label="Compact older turns"
                   title="Summarize older turns into a rolling summary now"
-                  className="inline-flex items-center gap-1 rounded-md border border-white/[0.08] bg-white/[0.03] px-2 py-1.5 font-mono text-[11px] text-zinc-400 transition-colors hover:border-[#ff9800]/40 hover:text-[#ff9800] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800]/60 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-full text-zinc-500 transition-colors hover:bg-white/[0.06] hover:text-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800]/60 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {compacting ? (
-                    <Loader2 className="h-3 w-3 animate-spin" aria-hidden />
+                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
                   ) : (
-                    <Minimize2 className="h-3 w-3" aria-hidden />
+                    <Minimize2 className="h-4 w-4" aria-hidden />
                   )}
-                  Compact
                 </button>
               ) : null}
             </div>
-            <div className="flex items-center gap-2">
+
+            <div className="flex shrink-0 items-center gap-2">
               {input.length > 3000 ? (
                 <span className="font-mono text-[10px] text-amber-400">{input.length}/4000</span>
               ) : null}
-              <span className="hidden font-mono text-[10px] text-zinc-600 lg:inline">
-                Enter ↵ send · Shift+Enter newline
-              </span>
               <button
                 type="submit"
                 disabled={sendDisabled}
-                className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold text-black transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0b0e] disabled:cursor-not-allowed disabled:opacity-40"
-                style={{ backgroundColor: BRAND }}
+                aria-label={sending ? "Sending" : "Send message"}
+                title={sending ? "Working…" : "Send · Enter"}
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-black transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#08080a] disabled:cursor-not-allowed disabled:bg-white/[0.06] disabled:text-zinc-600"
+                style={sendDisabled ? undefined : { backgroundColor: BRAND }}
               >
                 {sending ? (
-                  <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
                 ) : (
-                  <Send className="h-3.5 w-3.5" aria-hidden />
+                  <ArrowUp className="h-4 w-4" strokeWidth={2.4} aria-hidden />
                 )}
-                {sending ? "Working" : "Send"}
               </button>
             </div>
           </div>
         </form>
-        <p className="mt-2 text-center font-mono text-[10px] text-zinc-600">
-          Reads auto-run with traces · writes need your approval · /compact summarizes older turns
-        </p>
       </div>
     </div>
   );

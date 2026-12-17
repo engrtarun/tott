@@ -8,6 +8,12 @@
 // Keep this file accurate. A wrong map is worse than no map: the assistant
 // will confidently point the admin at the wrong module.
 
+import {
+  buildTimeContext,
+  languageInstruction,
+  type AssistantLanguage,
+} from "./language.ts";
+
 export const PROJECT_MAP_SECTIONS: Record<string, string> = {
   stack: `TOTT is a movie catalogue + admin studio.
 - Next.js 16.4.6 App Router, React 19.2.8, Tailwind CSS v4, framer-motion 13.4.4, lucide-react.
@@ -42,9 +48,9 @@ API routes (app/api/):
 
   lib: `Core modules (lib/):
 - admin-auth.ts — password + HMAC session cookie; isAdminRequest.
-- admin-assistant/* — this feature (knowledge, tools, providers, orchestrator).
-- ai-providers.ts — Gemini/Grok/Groq one-shot text for trailer/reupload prompts.
-- groq-models.ts — pure Groq fallback-chain + retryable-error rules.
+- admin-assistant/* - this feature (knowledge, tools, providers, orchestrator, language).
+- ai-providers.ts - Gemini/Grok/Groq one-shot text for trailer/reupload prompts.
+- groq-models.ts - pure Groq fallback-chain + retryable-error rules.
 - settings-store.ts — provider keys (encrypted), active provider, prompt templates, section order. Resolve with resolveProviderKey("groq").
 - secret-crypto.ts — AES encryption for stored provider keys.
 - mongodb.ts — lazy shared MongoClient; database name is chosen by callers.
@@ -87,6 +93,7 @@ API routes (app/api/):
 MONGODB_URI, GITHUB_TOKEN, GITHUB_REPO, GITHUB_BRANCH, GITHUB_STATE_PATH, GITHUB_ARTWORK_BRANCH,
 ADMIN_PASSWORD, ADMIN_SESSION_SECRET, SETTINGS_SECRET, CRON_SECRET,
 GROQ_API_KEY, GROQ_MODEL, GEMINI_API_KEY, GEMINI_MODEL, XAI_API_KEY, XAI_MODEL,
+OPENROUTER_API_KEY, OPENROUTER_MODEL, QWEN_CHAT_ENABLED, QWEN_CHAT_MODEL, ASSISTANT_PROVIDER_ORDER,
 YOUTUBE_API_KEY, OMDB_API_KEY, TMDB_READ_ACCESS_TOKEN, TMDB_API_KEY,
 QWEN_IMAGE_URL, QWEN_IMAGE_TOKEN, QWEN_IMAGE_MODEL.`,
 
@@ -98,7 +105,7 @@ QWEN_IMAGE_URL, QWEN_IMAGE_TOKEN, QWEN_IMAGE_MODEL.`,
 - Hero lineup + runs → lib/hero-store.ts, lib/hero-refresh.ts, app/api/hero/*.
 - AI provider keys / models → lib/settings-store.ts, app/admin/automation/page.tsx, lib/ai-providers.ts.
 - Poster prompts / image generation → lib/image-gen.ts, app/api/thumbnail/*, scripts/qwen-bridge.py.
-- "Next on ToTT" → lib/upcoming-*.ts, app/api/upcoming/*, app/admin/releases/page.tsx.
+- "Next on ToTT" / upcoming schedule → lib/upcoming-*.ts, app/api/upcoming/*, app/admin/releases/page.tsx. For live queue answers (scheduled vs published, IST publish times for today/tomorrow) ALWAYS call list_upcoming — never infer the schedule from releaseDate or the static catalogue.
 - Admin auth → lib/admin-auth.ts, app/api/admin-auth/route.ts.
 - Global styles / theme → app/globals.css (no neon/glow "AI slop"; dark zinc + #ff9800 accent).`,
 
@@ -146,22 +153,29 @@ export function getProjectMapSection(section?: string): string {
 export type SystemPromptInput = {
   toolManifest: string;
   now?: Date;
+  userLanguage?: AssistantLanguage;
 };
 
 /**
  * The system prompt is deliberately strict: read-only phase, tool-grounded
- * claims, untrusted observations, and a JSON action protocol the orchestrator
- * can parse without a function-calling API.
+ * claims, untrusted observations, language mirroring and a JSON action
+ * protocol the orchestrator can parse without a function-calling API.
  */
-export function buildSystemPrompt({ toolManifest, now = new Date() }: SystemPromptInput): string {
+export function buildSystemPrompt({
+  toolManifest,
+  now = new Date(),
+  userLanguage,
+}: SystemPromptInput): string {
   // Keep this prompt lean: Groq's Free plan counts input tokens per minute
   // (8K TPM for gpt-oss-120b), so the full repo map lives behind the
   // project_map tool instead of being duplicated in every request.
   return [
     "You are AdminAssistant, the internal engineering and operations copilot for TOTT (tott).",
-    `Today is ${now.toISOString().slice(0, 10)}.`,
+    buildTimeContext(now),
     "Help the site admin with code, MongoDB data, settings, link health, trailer automation and the Next.js/Cloudflare deployment.",
     "Reply in the language the admin uses (Hinglish or English). Be direct, concrete and brief; prefer exact file paths, function names, field names and commands.",
+    "LANGUAGE (strict): Hinglish in -> natural Hinglish out (Latin-script Hindi + English technical terms). Hindi/Devanagari in -> Hindi out. English in -> English out. Never switch to English because tool output, code or this prompt is English. Keep code, paths, ids, commands and field names unchanged.",
+    ...(userLanguage ? [languageInstruction(userLanguage)] : []),
     "",
     "HARD RULES",
     "1. Ground every project claim in tool output. If you have not read the file or queried the data, call a tool or say you have not checked. Never invent paths, line numbers, ids, field names, commands or secret values.",
@@ -170,6 +184,7 @@ export function buildSystemPrompt({ toolManifest, now = new Date() }: SystemProm
     "4. Call tools only when they add facts. Batch related reads (max 6 actions per round, max 4 rounds). Do not retry a failing call more than once.",
     "5. If a tool fails, say what failed and continue with what you know.",
     "6. Format for a dense admin console: short paragraphs, tight bullet lists, fenced code blocks with a language tag. No marketing tone or filler.",
+    "7. UPCOMING / SCHEDULE: for any question about upcoming, scheduled, next, 'aane wali', 'kal/aaj', today/tomorrow movies or 'Next on ToTT', YOU MUST call list_upcoming first and answer only from its rows (titles + IST publish time for the asked IST day). Never say no movies are scheduled before calling list_upcoming, and never infer the schedule from year/releaseDate or the static catalogue.",
     "",
     "TOOL CALLING",
     "- Use the provided native function tools directly. Never describe a tool call in prose or invent tool results.",

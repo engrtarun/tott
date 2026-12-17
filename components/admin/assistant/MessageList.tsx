@@ -3,13 +3,16 @@
 import { Fragment, useMemo } from "react";
 import { motion } from "framer-motion";
 import {
+  Activity,
   AlertTriangle,
+  Bot,
+  CalendarClock,
   Check,
+  Code2,
   Copy,
+  GraduationCap,
   Image as ImageIcon,
   Loader2,
-  Minimize2,
-  ShieldCheck,
   User,
 } from "lucide-react";
 import type {
@@ -18,6 +21,7 @@ import type {
   AssistantProposal,
 } from "@/lib/admin-assistant/types";
 import AssistantMarkdown from "./AssistantMarkdown";
+import BrandMark from "./BrandMark";
 import ToolTraceList from "./ToolTraceList";
 import ProposalCard from "./ProposalCard";
 import {
@@ -50,30 +54,26 @@ type Props = {
   bottomRef: React.RefObject<HTMLDivElement | null>;
 };
 
+const STARTER_ICONS = [Code2, CalendarClock, Activity, GraduationCap];
+
 function CompactionDivider({ covered, summary }: { covered: number; summary?: string }) {
-  const label = `Context compacted · ${covered} earlier message${covered === 1 ? "" : "s"} summarized`;
+  const label = `${covered} earlier message${covered === 1 ? "" : "s"} summarized`;
   return (
-    <div
-      className="flex items-center gap-3"
-      role="separator"
-      aria-label={label}
-    >
-      <div className="h-px flex-1 bg-white/[0.08]" />
+    <div className="flex items-center gap-3 py-1" role="separator" aria-label={label}>
+      <div className="h-px flex-1 bg-white/[0.06]" />
       {summary ? (
-        <details className="min-w-0 max-w-[94%] text-center">
-          <summary className="cursor-pointer list-none rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500 transition-colors hover:border-[#ff9800]/30 hover:text-zinc-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800]/60 [&::-webkit-details-marker]:hidden">
+        <details className="min-w-0 max-w-[92%] text-center">
+          <summary className="cursor-pointer list-none rounded-full px-2.5 py-1 text-[11px] text-zinc-500 transition-colors hover:text-zinc-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800]/60 [&::-webkit-details-marker]:hidden">
             {label}
           </summary>
-          <pre className="mt-2 max-h-56 overflow-auto whitespace-pre-wrap break-words rounded-lg border border-white/[0.06] bg-[#0c0c10] px-3 py-2 text-left font-mono text-[11px] leading-relaxed text-zinc-400">
+          <pre className="mt-2 max-h-56 overflow-auto whitespace-pre-wrap break-words rounded-xl border border-white/[0.06] bg-[#101012] px-3 py-2 text-left font-mono text-[11px] leading-relaxed text-zinc-400">
             {summary}
           </pre>
         </details>
       ) : (
-        <span className="rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">
-          {label}
-        </span>
+        <span className="px-2.5 py-1 text-[11px] text-zinc-500">{label}</span>
       )}
-      <div className="h-px flex-1 bg-white/[0.08]" />
+      <div className="h-px flex-1 bg-white/[0.06]" />
     </div>
   );
 }
@@ -102,7 +102,7 @@ function MessageAttachments({
             }
             aria-label={`Open image ${attachment.name}`}
             title={attachment.description ?? attachment.name}
-            className="relative h-20 w-20 overflow-hidden rounded-lg border border-white/10 bg-black/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800]/60"
+            className="relative h-20 w-20 overflow-hidden rounded-xl border border-white/10 bg-black/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800]/60"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -120,7 +120,7 @@ function MessageAttachments({
           <span
             key={attachment.id}
             title={attachment.description ?? attachment.name}
-            className="inline-flex max-w-full items-center gap-1.5 rounded-md border border-white/[0.08] bg-white/[0.03] px-2 py-1 font-mono text-[10px] text-zinc-400"
+            className="inline-flex max-w-full items-center gap-1.5 rounded-lg bg-white/[0.04] px-2 py-1 text-[11px] text-zinc-400"
           >
             <ImageIcon className="h-3 w-3 shrink-0 text-zinc-500" aria-hidden />
             <span className="truncate">{attachment.name}</span>
@@ -128,6 +128,14 @@ function MessageAttachments({
         ),
       )}
     </div>
+  );
+}
+
+function Avatar() {
+  return (
+    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#ff9800]/25 bg-[#ff9800]/10 text-[#ff9800]">
+      <Bot className="h-3.5 w-3.5" aria-hidden />
+    </span>
   );
 }
 
@@ -169,11 +177,11 @@ export default function MessageList({
 
   if (loadingChat) {
     return (
-      <div className="relative mx-auto w-full max-w-3xl space-y-4 px-4 py-8 sm:px-6">
-        <div className="h-4 w-40 animate-pulse rounded bg-white/[0.05]" />
-        <div className="ml-auto h-20 w-2/3 animate-pulse rounded-2xl bg-white/[0.04]" />
-        <div className="h-28 w-full animate-pulse rounded-2xl bg-white/[0.04]" />
-        <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-zinc-500">
+      <div className="relative mx-auto w-full max-w-3xl space-y-5 px-4 py-10 sm:px-6">
+        <div className="h-4 w-36 animate-pulse rounded bg-white/[0.05]" />
+        <div className="ml-auto h-16 w-2/3 animate-pulse rounded-2xl bg-white/[0.04]" />
+        <div className="h-24 w-full animate-pulse rounded-2xl bg-white/[0.04]" />
+        <p className="flex items-center gap-2 text-[11px] text-zinc-500">
           <Loader2 className="h-3 w-3 animate-spin" aria-hidden />
           Loading chat from GitHub…
         </p>
@@ -183,59 +191,56 @@ export default function MessageList({
 
   if (messages.length === 0 && !sending) {
     return (
-      <div className="relative mx-auto flex min-h-full w-full max-w-3xl flex-col justify-center px-4 py-10 sm:px-6">
-        <div className="mb-2 font-mono text-[10px] uppercase tracking-[0.24em] text-[#ff9800]/80">
-          TOTT · mission control
+      <div className="relative mx-auto flex min-h-full w-full max-w-2xl flex-col items-center justify-center px-5 py-14 text-center">
+        <div className="flex items-center gap-2.5">
+          <BrandMark className="h-6 w-6 shrink-0 text-[#ff9800] sm:h-7 sm:w-7" />
+          <h1 className="text-[26px] font-semibold tracking-[-0.03em] text-zinc-100 sm:text-[32px]">
+            What should we look into?
+          </h1>
         </div>
-        <h1 className="text-2xl font-semibold tracking-tight text-zinc-100 sm:text-3xl">
-          Ask the codebase.
-        </h1>
-        <p className="mt-3 max-w-xl text-sm leading-relaxed text-zinc-400">
-          Grounded answers about TOTT&apos;s code, MongoDB catalogue, link health, automation and
-          integrations. Reads run automatically with visible traces; every change becomes a proposal you
-          approve.
+        <p className="mt-2.5 max-w-sm text-[13px] leading-relaxed text-zinc-500">
+          Code, catalogue, link health or Next on ToTT — poochho kuch bhi.
         </p>
-        <div className="mt-4 flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-zinc-500">
-          <span className="inline-flex items-center gap-1 rounded border border-emerald-400/20 bg-emerald-400/[0.05] px-2 py-1 text-emerald-200/90">
-            <ShieldCheck className="h-3 w-3" aria-hidden />
-            Approvals gate writes
-          </span>
-          <span className="rounded border border-white/[0.08] bg-white/[0.02] px-2 py-1">
-            {context ? `${context.knowledge.files} files indexed` : "Loading snapshot…"}
-          </span>
-          <span className="rounded border border-white/[0.08] bg-white/[0.02] px-2 py-1">
-            {context ? `${context.knowledge.skills} skills` : "…"}
-          </span>
-          <span className="rounded border border-white/[0.08] bg-white/[0.02] px-2 py-1">
-            {context ? `${context.tools.length} tools` : "…"}
-          </span>
-          <span className="rounded border border-white/[0.08] bg-white/[0.02] px-2 py-1">
-            {context ? `web · ${context.web.provider}` : "…"}
-          </span>
+
+        <div className="mt-8 w-full max-w-sm space-y-0.5 text-left">
+          {STARTERS.map((starter, index) => {
+            const Icon = STARTER_ICONS[index] ?? Code2;
+            return (
+              <button
+                key={starter.label}
+                type="button"
+                onClick={() => onPickStarter(starter.prompt)}
+                disabled={startersDisabled}
+                title={starter.prompt}
+                className="group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[13.5px] text-zinc-400 transition-colors hover:bg-white/[0.04] hover:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800]/60 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <Icon
+                  className="h-4 w-4 shrink-0 text-zinc-500 transition-colors group-hover:text-zinc-300"
+                  aria-hidden
+                />
+                <span className="min-w-0 flex-1 truncate">{starter.label}</span>
+                <span
+                  className="shrink-0 text-[10px] text-zinc-700 opacity-0 transition-opacity group-hover:opacity-100"
+                  aria-hidden
+                >
+                  ↵
+                </span>
+              </button>
+            );
+          })}
         </div>
 
-        <div className="mt-8 grid gap-2 sm:grid-cols-2">
-          {STARTERS.map((starter) => (
-            <button
-              key={starter.label}
-              type="button"
-              onClick={() => onPickStarter(starter.prompt)}
-              disabled={startersDisabled}
-              className="group rounded-xl border border-white/[0.08] bg-[#0e0e11]/80 p-3.5 text-left transition-colors hover:border-[#ff9800]/35 hover:bg-white/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800]/60 disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500 transition-colors group-hover:text-[#ff9800]">
-                {starter.label}
-              </div>
-              <div className="mt-1.5 text-[13px] leading-snug text-zinc-300">{starter.prompt}</div>
-            </button>
-          ))}
-        </div>
+        <p className="mt-8 text-[11px] text-zinc-600">
+          {context
+            ? `${context.tools.length} tools · ${context.knowledge.skills} skills · approvals gate writes`
+            : "Approvals gate writes"}
+        </p>
       </div>
     );
   }
 
   return (
-    <div className="relative mx-auto w-full max-w-3xl space-y-6 px-4 py-6 sm:px-6">
+    <div className="relative mx-auto w-full max-w-3xl space-y-7 px-4 py-6 pb-10 sm:px-6">
       {messages.map((message) => {
         const isUser = message.role === "user";
         const diagnostic = decodeProviderAttempts(message.attempts);
@@ -246,92 +251,98 @@ export default function MessageList({
               <CompactionDivider covered={coveredCount} summary={summary} />
             ) : null}
             <motion.div
-              initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+              data-message-id={message.id}
+              initial={reduceMotion ? false : { opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.18, ease: "easeOut" }}
-              className={isUser ? "flex justify-end" : ""}
+              transition={{ duration: 0.16, ease: "easeOut" }}
+              className={isUser ? "flex scroll-mt-6 justify-end" : "scroll-mt-6"}
             >
               {isUser ? (
-                <div className="max-w-[92%] rounded-2xl rounded-br-md border border-white/[0.08] bg-white/[0.055] px-4 py-3">
-                  <div className="mb-1 flex items-center justify-end gap-1.5 font-mono text-[10px] uppercase tracking-widest text-zinc-500">
-                    You · {formatClock(message.at)}
-                    <User className="h-3 w-3" aria-hidden />
+                <div className="max-w-[88%] sm:max-w-[78%]">
+                  <div className="rounded-2xl rounded-br-md bg-white/[0.07] px-4 py-2.5">
+                    <MessageAttachments message={message} onOpenImage={onOpenImage} />
+                    <div className="whitespace-pre-wrap break-words text-[14px] leading-relaxed text-zinc-100">
+                      {message.text}
+                    </div>
                   </div>
-                  <MessageAttachments message={message} onOpenImage={onOpenImage} />
-                  <div className="whitespace-pre-wrap break-words text-sm leading-relaxed text-zinc-100">
-                    {message.text}
+                  <div className="mt-1 flex items-center justify-end gap-1.5 pr-1 text-[10.5px] text-zinc-600">
+                    <User className="h-2.5 w-2.5" aria-hidden />
+                    <span title={new Date(message.at).toLocaleString("en-IN")}>
+                      {formatClock(message.at)}
+                    </span>
                   </div>
                 </div>
               ) : (
-                <div className="group">
-                  <div className="mb-1.5 flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#ff9800]/90">
-                      Assistant
-                    </span>
-                    {message.provider ? (
-                      <span
-                        className="max-w-[200px] truncate rounded border border-white/[0.08] bg-white/[0.02] px-1.5 py-0.5 font-mono text-[10px] text-zinc-500"
-                        title={`${message.provider}/${message.model ?? ""}`}
-                      >
-                        {message.provider}/{message.model}
+                <div className="group flex gap-3">
+                  <Avatar />
+                  <div className="min-w-0 flex-1">
+                    <div className="mb-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-zinc-500">
+                      <span className="font-medium text-zinc-300">AdminAssistant</span>
+                      {message.provider ? (
+                        <span
+                          className="max-w-[220px] truncate text-zinc-600"
+                          title={`${message.provider}/${message.model ?? ""}`}
+                        >
+                          {message.provider}/{message.model}
+                        </span>
+                      ) : null}
+                      <span className="text-zinc-600" title={new Date(message.at).toLocaleString("en-IN")}>
+                        {formatClock(message.at)}
                       </span>
-                    ) : null}
-                    <span className="font-mono text-[10px] text-zinc-600">{formatClock(message.at)}</span>
-                    {!message.error ? (
-                      <button
-                        type="button"
-                        onClick={() => onCopyMessage(message)}
-                        aria-label="Copy reply"
-                        className="rounded p-1 text-zinc-600 transition-opacity hover:bg-white/[0.06] hover:text-zinc-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800]/60 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
+                      {!message.error ? (
+                        <button
+                          type="button"
+                          onClick={() => onCopyMessage(message)}
+                          aria-label="Copy reply"
+                          className="rounded p-0.5 text-zinc-600 transition-opacity hover:text-zinc-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800]/60 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
+                        >
+                          {copiedId === message.id ? (
+                            <Check className="h-3 w-3 text-emerald-400" aria-hidden />
+                          ) : (
+                            <Copy className="h-3 w-3" aria-hidden />
+                          )}
+                        </button>
+                      ) : null}
+                    </div>
+
+                    {message.error ? (
+                      <div
+                        className="flex items-start gap-2.5 rounded-xl border border-red-500/20 bg-red-500/[0.06] px-4 py-3 text-[13.5px] text-red-200"
+                        role="alert"
                       >
-                        {copiedId === message.id ? (
-                          <Check className="h-3 w-3 text-emerald-400" aria-hidden />
-                        ) : (
-                          <Copy className="h-3 w-3" aria-hidden />
-                        )}
-                      </button>
+                        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" aria-hidden />
+                        <div className="min-w-0 space-y-1">
+                          <p className="font-medium text-red-100">Assistant could not answer</p>
+                          <p className="break-words text-red-200/90">{message.text}</p>
+                        </div>
+                      </div>
+                    ) : (
+                      <AssistantMarkdown text={message.text} />
+                    )}
+
+                    {diagnostic.length > 0 ? (
+                      <div className="mt-1.5 break-words text-[10px] text-zinc-600">
+                        attempts · {diagnostic.join(" → ")}
+                      </div>
+                    ) : null}
+
+                    {message.traces && message.traces.length > 0 ? (
+                      <ToolTraceList traces={message.traces} />
+                    ) : null}
+
+                    {message.proposals && message.proposals.length > 0 ? (
+                      <div>
+                        {message.proposals.map((proposal) => (
+                          <ProposalCard
+                            key={proposal.id}
+                            proposal={proposal}
+                            onUpdate={(updated) => onProposalUpdate(message.id, updated)}
+                            onToast={onToast}
+                          />
+                        ))}
+                      </div>
                     ) : null}
                   </div>
-
-                  {message.error ? (
-                    <div
-                      className="flex items-start gap-2.5 rounded-xl border border-red-500/25 bg-red-500/[0.07] px-4 py-3 text-sm text-red-200"
-                      role="alert"
-                    >
-                      <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" aria-hidden />
-                      <div className="min-w-0 space-y-1">
-                        <p className="font-medium text-red-100">Assistant could not answer</p>
-                        <p className="break-words text-[13px] text-red-200/90">{message.text}</p>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="rounded-2xl rounded-tl-md border border-white/[0.08] bg-[#0e0e11]/85 px-4 py-3">
-                      <AssistantMarkdown text={message.text} />
-                    </div>
-                  )}
-
-                  {diagnostic.length > 0 ? (
-                    <div className="mt-1.5 break-words font-mono text-[10px] text-zinc-600">
-                      attempts · {diagnostic.join(" → ")}
-                    </div>
-                  ) : null}
-
-                  {message.traces && message.traces.length > 0 ? (
-                    <ToolTraceList traces={message.traces} />
-                  ) : null}
-
-                  {message.proposals && message.proposals.length > 0 ? (
-                    <div>
-                      {message.proposals.map((proposal) => (
-                        <ProposalCard
-                          key={proposal.id}
-                          proposal={proposal}
-                          onUpdate={(updated) => onProposalUpdate(message.id, updated)}
-                          onToast={onToast}
-                        />
-                      ))}
-                    </div>
-                  ) : null}
                 </div>
               )}
             </motion.div>
@@ -345,13 +356,11 @@ export default function MessageList({
 
       {compacting && !sending ? (
         <div className="flex items-start gap-3" aria-live="polite">
-          <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[#ff9800]/30 bg-[#ff9800]/10 text-[#ff9800]">
-            <Minimize2 className="h-3.5 w-3.5" aria-hidden />
-          </span>
+          <Avatar />
           <div className="min-w-0">
-            <div className="flex items-center gap-2 font-mono text-xs text-zinc-300">
+            <div className="flex items-center gap-2 text-[12.5px] text-zinc-300">
               <Loader2 className="h-3 w-3 animate-spin" aria-hidden />
-              Summarizing older turns into a rolling summary…
+              Summarizing older turns…
             </div>
             <p className="mt-1 text-[11px] text-zinc-500">
               Falls back to a compact heuristic summary if the provider is unavailable.
@@ -362,11 +371,9 @@ export default function MessageList({
 
       {sending ? (
         <div className="flex items-start gap-3" aria-live="polite">
-          <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[#ff9800]/30 bg-[#ff9800]/10 text-[#ff9800]">
-            <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />
-          </span>
+          <Avatar />
           <div className="min-w-0">
-            <div className="flex items-center gap-2 font-mono text-xs text-zinc-300">
+            <div className="flex items-center gap-2 text-[12.5px] text-zinc-300">
               <span>{STATUS_LABELS[statusIndex % STATUS_LABELS.length]}</span>
               <motion.span
                 className="inline-flex gap-0.5"
@@ -381,7 +388,7 @@ export default function MessageList({
               <span className="text-zinc-600">{elapsed}s</span>
             </div>
             <p className="mt-1 text-[11px] text-zinc-500">
-              Tools run server-side; observations and any proposals appear with the reply.
+              Tools run server-side; traces and proposals appear with the reply.
             </p>
           </div>
         </div>
