@@ -21,6 +21,7 @@ import {
   X,
 } from "lucide-react";
 import type { AssistantContextSnapshot } from "@/lib/admin-assistant/types";
+import ProviderIcon, { providerIconSrc } from "./ProviderIcon";
 import { BRAND } from "./page-helpers";
 import type { LocalAttachment } from "./client-image";
 import type { LightboxImage } from "./ImageLightbox";
@@ -51,88 +52,13 @@ type Props = {
 };
 
 type ProviderId = "auto" | "groq" | "openrouter" | "qwen" | "gemini";
-type IconProps = { className?: string };
 
-function SparkIcon({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden className={className}>
-      <path d="M8 1.1c.58 3.34 1.96 4.72 5.3 5.3-3.34.58-4.72 1.96-5.3 5.3-.58-3.34-1.96-4.72-5.3-5.3 3.34-.58 4.72-1.96 5.3-5.3Z" />
-    </svg>
-  );
-}
-
-function GroqIcon({ className }: IconProps) {
-  return (
-    <svg
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.4"
-      strokeLinecap="round"
-      aria-hidden
-      className={className}
-    >
-      <path d="M12.9 5.5A5.1 5.1 0 1 0 13.1 9.8H8.7" />
-      <circle cx="12.9" cy="9.8" r="0.95" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
-
-function RouterIcon({ className }: IconProps) {
-  return (
-    <svg
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
-      className={className}
-    >
-      <circle cx="3.1" cy="4" r="1.35" />
-      <circle cx="3.1" cy="12" r="1.35" />
-      <path d="M4.45 4h2.2c1 0 1.7.55 2.25 1.45l1.1 1.8c.5.85 1.2 1.35 2.2 1.35h1.55" />
-      <path d="M4.45 12h2.2c1 0 1.7-.5 2.2-1.35l1.1-1.8C10.5 7.95 11.2 7.4 12.2 7.4h1.55" />
-    </svg>
-  );
-}
-
-function QwenIcon({ className }: IconProps) {
-  return (
-    <svg
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      aria-hidden
-      className={className}
-    >
-      <circle cx="7.4" cy="7.4" r="4.9" />
-      <path d="m10.9 10.9 3 3" />
-    </svg>
-  );
-}
-
-function GeminiIcon({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden className={className}>
-      <path d="M8 .8c.7 3.9 2.3 5.5 6.2 6.2-3.9.7-5.5 2.3-6.2 6.2-.7-3.9-2.3-5.5-6.2-6.2C5.7 6.3 7.3 4.7 8 .8Z" />
-    </svg>
-  );
-}
-
-const PROVIDERS: Array<{
-  id: ProviderId;
-  label: string;
-  Icon: (props: IconProps) => React.ReactElement;
-}> = [
-  { id: "auto", label: "Auto", Icon: SparkIcon },
-  { id: "groq", label: "Groq", Icon: GroqIcon },
-  { id: "openrouter", label: "OpenRouter", Icon: RouterIcon },
-  { id: "qwen", label: "Qwen", Icon: QwenIcon },
-  { id: "gemini", label: "Gemini", Icon: GeminiIcon },
+const PROVIDERS: Array<{ id: ProviderId; label: string }> = [
+  { id: "auto", label: "Auto" },
+  { id: "groq", label: "Groq" },
+  { id: "openrouter", label: "OpenRouter" },
+  { id: "qwen", label: "Qwen" },
+  { id: "gemini", label: "Gemini" },
 ];
 
 function providerReady(id: ProviderId, context: AssistantContextSnapshot | null): boolean {
@@ -247,8 +173,6 @@ function ProviderMenu({
     }
   }
 
-  const CurrentIcon = currentMeta.Icon;
-
   return (
     <div className="relative">
       <button
@@ -269,7 +193,7 @@ function ProviderMenu({
         title={`Provider · ${providerDetail(current, context)}`}
         className="inline-flex h-8 items-center gap-1.5 rounded-full px-2 text-[11.5px] font-medium text-zinc-400 transition-colors hover:bg-white/[0.05] hover:text-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800]/60 disabled:cursor-not-allowed disabled:opacity-40"
       >
-        <CurrentIcon className="h-3.5 w-3.5" />
+        <ProviderIcon provider={current} className="h-[18px] w-[18px] rounded-full" />
         <span>{currentMeta.label}</span>
         <ChevronDown
           className={`h-3 w-3 text-zinc-600 transition-transform ${open ? "rotate-180" : ""}`}
@@ -296,7 +220,7 @@ function ProviderMenu({
               const selected = entry.id === current;
               const ready = providerReady(entry.id, context);
               const active = index === activeIndex;
-              const Icon = entry.Icon;
+              const iconSrc = providerIconSrc(entry.id);
               return (
                 <div
                   key={entry.id}
@@ -310,7 +234,12 @@ function ProviderMenu({
                     active ? "bg-white/[0.06]" : ""
                   } ${ready ? "cursor-pointer" : "cursor-not-allowed opacity-45"}`}
                 >
-                  <Icon className="h-4 w-4 shrink-0 text-zinc-400" />
+                  <ProviderIcon
+                    provider={entry.id}
+                    className={`h-[18px] w-[18px] shrink-0 rounded-full text-zinc-400 ${
+                      iconSrc ? "ring-1 ring-white/10" : ""
+                    }`}
+                  />
                   <span className="min-w-0 flex-1">
                     <span className="block text-[13px] leading-tight text-zinc-100">
                       {entry.label}

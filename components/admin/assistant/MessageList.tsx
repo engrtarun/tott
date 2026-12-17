@@ -5,7 +5,6 @@ import { motion } from "framer-motion";
 import {
   Activity,
   AlertTriangle,
-  Bot,
   CalendarClock,
   Check,
   Code2,
@@ -22,6 +21,7 @@ import type {
 } from "@/lib/admin-assistant/types";
 import AssistantMarkdown from "./AssistantMarkdown";
 import BrandMark from "./BrandMark";
+import ProviderIcon, { providerIconSrc } from "./ProviderIcon";
 import ToolTraceList from "./ToolTraceList";
 import ProposalCard from "./ProposalCard";
 import {
@@ -131,10 +131,19 @@ function MessageAttachments({
   );
 }
 
-function Avatar() {
+function Avatar({ provider }: { provider?: string }) {
+  const key = (provider ?? "").trim().toLowerCase();
+  const identity = key || "admin";
+  const raster = Boolean(providerIconSrc(identity));
   return (
-    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#ff9800]/25 bg-[#ff9800]/10 text-[#ff9800]">
-      <Bot className="h-3.5 w-3.5" aria-hidden />
+    <span
+      className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full ${
+        raster
+          ? "bg-black ring-1 ring-white/10"
+          : "border border-white/10 bg-white/[0.05] text-zinc-200"
+      }`}
+    >
+      <ProviderIcon provider={identity} className="h-full w-full" />
     </span>
   );
 }
@@ -274,7 +283,7 @@ export default function MessageList({
                 </div>
               ) : (
                 <div className="group flex gap-3">
-                  <Avatar />
+                  <Avatar provider={message.provider} />
                   <div className="min-w-0 flex-1">
                     <div className="mb-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-zinc-500">
                       <span className="font-medium text-zinc-300">AdminAssistant</span>
