@@ -1,80 +1,107 @@
-import { NextResponse } from "next/server";
-import { isAdminRequest } from "@/lib/admin-auth";
 import { resolveProviderKey } from "@/lib/settings-store";
 import { CODE_SNAPSHOT } from "@/lib/admin-assistant/code-snapshot.generated";
 import {
+  COMPACT_AT_TOKENS,
   MAX_ACTIONS_PER_ROUND,
+  MAX_ATTACHMENTS,
   MAX_HISTORY_MESSAGES,
   MAX_MESSAGE_CHARS,
   MAX_OBSERVATION_CHARS,
   MAX_TOOL_ROUNDS,
-  type AssistantChatMessage,
   type AssistantContextSnapshot,
 } from "@/lib/admin-assistant/types";
 import { TOOL_SPECS, runTool } from "@/lib/admin-assistant/tools";
 import { PROVIDER_DEFAULTS } from "@/lib/admin-assistant/providers";
 import { AssistantTurnError, runAssistantTurn } from "@/lib/admin-assistant/orchestrator";
+import { skillStats } from "@/lib/admin-assistant/skills";
+import { webSearchStatus } from "@/lib/admin-assistant/web";
+import { chatStoreStatus, type ChatStoreStatus } from "@/lib/admin-assistant/chats";
+import { kohinoorHealth, type KohinoorHealth } from "@/lib/admin-assistant/kohinoor";
+import { ytdlpHealth, type YtdlpHealth } from "@/lib/admin-assistant/ytdlp";
+import { countPendingProposals, proposalsPersistent } from "@/lib/admin-assistant/proposals";
+import { validateAttachments } from "@/lib/admin-assistant/vision-rules";
+import { compactHistory } from "@/lib/admin-assistant/compact";
+import { historyTokens } from "@/lib/admin-assistant/compact-rules";
+import {
+  errorJson,
+  json,
+  normalizeHistory,
+  rateLimited,
+  readJsonBody,
+  requireAdmin,
+} from "@/lib/admin-assistant/http";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const NO_STORE = { "Cache-Control": "no-store" };
-
-function json(body: unknown, status = 200) {
-  return NextResponse.json(body, { status, headers: NO_STORE });
-}
-
-function errorJson(code: string, message: string, status: number, details?: string) {
-  return json({ error: { code, message, ...(details ? { details } : {}) } }, status);
-}
-
-// Tiny in-isolate rate limiter. Single-admin app; this only stops runaway
-// loops or double-clicks from burning the Groq quota.
-const WINDOW_MS = 60_000;
-const MAX_REQUESTS_PER_WINDOW = 20;
-const hits = new Map<string, number[]>();
-
-function rateLimited(key: string): boolean {
-  const now = Date.now();
-  const recent = (hits.get(key) ?? []).filter((time) => now - time < WINDOW_MS);
-  if (recent.length >= MAX_REQUESTS_PER_WINDOW) {
-    hits.set(key, recent);
-    return true;
-  }
-  recent.push(now);
-  hits.set(key, recent);
-  return false;
-}
-
 async function buildContext(): Promise<AssistantContextSnapshot> {
-  const groq = await resolveProviderKey("groq").catch(() => null);
-  const dbOutcome = await runTool("db_overview", {}).catch(() => null);
+  const [groq, chats, qwen, ytdlp, persistent, pending, dbOutcome] = await Promise.all([
+    resolveProviderKey("groq").catch(() => null),
+    chatStoreStatus().catch(
+      (): ChatStoreStatus => ({
+        available: false,
+        mode: "local",
+        reason: "Could not check GitHub chat storage.",
+      }),
+    ),
+    kohinoorHealth().catch(
+      (): KohinoorHealth => ({
+        configured: Boolean(process.env.QWEN_IMAGE_URL || process.env.QWEN_BRIDGE_URL),
+        online: false,
+        error: "Qwen bridge health check failed.",
+      }),
+    ),
+    ytdlpHealth().catch(
+      (): YtdlpHealth => ({
+        configured: Boolean(process.env.ASSISTANT_TOOL_RUNNER_URL),
+        online: false,
+        error: "yt-dlp runner health check failed.",
+      }),
+    ),
+    proposalsPersistent().catch(() => false),
+    countPendingProposals().catch(() => 0),
+    runTool("db_overview", {}).catch(() => null),
+  ]);
+
   const dbData = (dbOutcome?.data ?? {}) as {
     configured?: boolean;
     collections?: Array<{ name: string; count: number }>;
+    error?: string;
   };
+  const skills = skillStats();
+  const web = webSearchStatus();
+  const qwenConfigured = Boolean(process.env.QWEN_IMAGE_URL || process.env.QWEN_BRIDGE_URL);
+  const qwenChatEnabled = qwenConfigured && process.env.QWEN_CHAT_ENABLED === "true";
 
   return {
-    phase: 1,
+    phase: 2,
     storage: {
       mongodb: Boolean(process.env.MONGODB_URI),
       github: Boolean(process.env.GITHUB_TOKEN && process.env.GITHUB_REPO),
       devFile: process.env.NODE_ENV !== "production",
+      chats,
     },
     providers: {
       groq: {
         configured: Boolean(groq?.apiKey),
         model: groq?.model ?? process.env.GROQ_MODEL ?? PROVIDER_DEFAULTS.groq,
         source: groq ? groq.source : "none",
+        visionModel:
+          process.env.GROQ_VISION_MODEL || "meta-llama/llama-4-scout-17b-16e-instruct",
       },
       openrouter: {
         configured: Boolean(process.env.OPENROUTER_API_KEY),
         model: process.env.OPENROUTER_MODEL ?? PROVIDER_DEFAULTS.openrouter,
       },
       qwen: {
-        configured: Boolean(process.env.QWEN_IMAGE_URL || process.env.QWEN_BRIDGE_URL),
+        configured: qwenConfigured,
+        chatEnabled: qwenChatEnabled,
         model: process.env.QWEN_CHAT_MODEL ?? PROVIDER_DEFAULTS.qwen,
-        note: "Chat endpoint lands in Phase 2. Text answers use Groq for now.",
+        note: qwenChatEnabled
+          ? "Qwen chat is enabled through the bridge (/v1/chat/completions). Images need an authenticated Qwen session."
+          : qwenConfigured
+            ? "Qwen bridge is set, but chat is opt-in (set QWEN_CHAT_ENABLED=true). Image generation works when the Qwen session is authenticated."
+            : "Qwen bridge URL is not configured; Qwen chat and Kohinoor image generation are unavailable.",
       },
     },
     knowledge: {
@@ -82,6 +109,31 @@ async function buildContext(): Promise<AssistantContextSnapshot> {
       files: CODE_SNAPSHOT.fileCount,
       bytes: CODE_SNAPSHOT.totalBytes,
       skipped: CODE_SNAPSHOT.skipped.length,
+      skills: skills.total,
+      skillsGeneratedAt: skills.generatedAt,
+    },
+    web,
+    integrations: {
+      qwen: {
+        configured: qwen.configured,
+        online: qwen.online,
+        ...(qwen.qwenAuthenticated !== undefined
+          ? { qwenAuthenticated: qwen.qwenAuthenticated }
+          : {}),
+        ...(qwen.supportsImage !== undefined ? { supportsImage: qwen.supportsImage } : {}),
+        ...(qwen.model ? { model: qwen.model } : {}),
+        ...(qwen.error ? { error: qwen.error } : {}),
+      },
+      ytdlp: {
+        configured: ytdlp.configured,
+        online: ytdlp.online,
+        ...(ytdlp.downloadEnabled !== undefined
+          ? { downloadEnabled: ytdlp.downloadEnabled }
+          : {}),
+        ...(ytdlp.ytdlpVersion ? { ytdlpVersion: ytdlp.ytdlpVersion } : {}),
+        ...(ytdlp.error ? { error: ytdlp.error } : {}),
+      },
+      proposals: { persistent, pending },
     },
     tools: TOOL_SPECS.map((spec) => ({
       name: spec.name,
@@ -91,6 +143,7 @@ async function buildContext(): Promise<AssistantContextSnapshot> {
     database: {
       configured: Boolean(dbData.configured),
       ...(dbData.collections ? { collections: dbData.collections } : {}),
+      ...(dbData.error ? { error: dbData.error } : {}),
     },
     limits: {
       maxRounds: MAX_TOOL_ROUNDS,
@@ -98,12 +151,15 @@ async function buildContext(): Promise<AssistantContextSnapshot> {
       maxMessageChars: MAX_MESSAGE_CHARS,
       maxHistoryMessages: MAX_HISTORY_MESSAGES,
       maxObservationChars: MAX_OBSERVATION_CHARS,
+      maxAttachments: MAX_ATTACHMENTS,
+      compactAtTokens: COMPACT_AT_TOKENS,
     },
   };
 }
 
 export async function GET(request: Request) {
-  if (!isAdminRequest(request)) return errorJson("unauthorized", "Unauthorized", 401);
+  const denied = requireAdmin(request);
+  if (denied) return denied;
   try {
     const context = await buildContext();
     return json({ context });
@@ -113,58 +169,103 @@ export async function GET(request: Request) {
   }
 }
 
-type IncomingHistory = Array<{ role?: unknown; text?: unknown; at?: unknown }>;
-
-function normalizeHistory(value: unknown): AssistantChatMessage[] {
-  if (!Array.isArray(value)) return [];
-  const out: AssistantChatMessage[] = [];
-  for (const entry of value as IncomingHistory) {
-    if (!entry || typeof entry !== "object") continue;
-    if (entry.role !== "user" && entry.role !== "assistant") continue;
-    if (typeof entry.text !== "string") continue;
-    const text = entry.text.trim().slice(0, MAX_MESSAGE_CHARS);
-    if (!text) continue;
-    out.push({
-      id: "hist",
-      role: entry.role,
-      text,
-      at: typeof entry.at === "string" ? entry.at : new Date().toISOString(),
-    });
-  }
-  return out.slice(-MAX_HISTORY_MESSAGES * 2);
-}
+const MAX_BODY_BYTES = 9 * 1024 * 1024; // 2 compressed images + text
+const DEFAULT_WEB_SEARCH = process.env.ASSISTANT_WEB_SEARCH_DEFAULT !== "false";
 
 export async function POST(request: Request) {
-  if (!isAdminRequest(request)) return errorJson("unauthorized", "Unauthorized", 401);
-  if (rateLimited("admin")) {
+  const denied = requireAdmin(request);
+  if (denied) return denied;
+  if (rateLimited("admin-turn", 20)) {
     return errorJson("rate_limited", "Too many assistant requests. Wait a minute and retry.", 429);
   }
 
-  const contentLength = Number(request.headers.get("content-length") ?? "0");
-  if (Number.isFinite(contentLength) && contentLength > 200_000) {
-    return errorJson("too_large", "Request body is too large", 413);
-  }
-
-  let body: Record<string, unknown>;
-  try {
-    body = (await request.json()) as Record<string, unknown>;
-  } catch {
-    return errorJson("invalid_body", "Invalid JSON body", 400);
-  }
+  const parsedBody = await readJsonBody(request, MAX_BODY_BYTES);
+  if (!parsedBody.ok) return parsedBody.response;
+  const body = parsedBody.body;
 
   const message = typeof body.message === "string" ? body.message.trim() : "";
   if (!message) return errorJson("invalid_message", "Message is required", 400);
   if (message.length > MAX_MESSAGE_CHARS) {
-    return errorJson("invalid_message", `Message is longer than ${MAX_MESSAGE_CHARS} characters`, 400);
+    return errorJson(
+      "invalid_message",
+      `Message is longer than ${MAX_MESSAGE_CHARS} characters`,
+      400,
+    );
+  }
+  if (message === "/compact") {
+    return errorJson("use_compact_route", "Use /api/admin/assistant/compact for /compact", 400);
   }
 
   const rawProvider = typeof body.provider === "string" ? body.provider.trim().toLowerCase() : "auto";
   const provider = ["auto", "groq", "openrouter", "qwen"].includes(rawProvider) ? rawProvider : "auto";
+  const chatId =
+    typeof body.chatId === "string" && /^chat_[a-z0-9_]{6,40}$/.test(body.chatId)
+      ? body.chatId
+      : undefined;
+  const allowWebSearch =
+    typeof body.allowWebSearch === "boolean" ? body.allowWebSearch : DEFAULT_WEB_SEARCH;
+
+  let attachments;
+  try {
+    attachments = validateAttachments(body.attachments);
+  } catch (error) {
+    return errorJson("invalid_attachment", (error as Error).message, 400);
+  }
+
   const history = normalizeHistory(body.history);
+  let summary = typeof body.summary === "string" ? body.summary.trim().slice(0, 6000) : "";
+  let summaryCoveredCount =
+    typeof body.summaryCoveredCount === "number" && Number.isFinite(body.summaryCoveredCount)
+      ? Math.max(0, Math.min(history.length, Math.floor(body.summaryCoveredCount)))
+      : 0;
+  let compacted = false;
+  let compactedDegraded = false;
+
+  // Automatic rolling compaction before the provider loop when the verbatim
+  // window grew past the threshold (or 10+ messages since the last summary).
+  const sinceSummary = history.slice(summaryCoveredCount);
+  const shouldCompact =
+    sinceSummary.length > 10 ||
+    (sinceSummary.length > 6 && historyTokens(sinceSummary) > COMPACT_AT_TOKENS);
+  if (shouldCompact && sinceSummary.length > 6) {
+    try {
+      const compact = await compactHistory({
+        history,
+        ...(summary ? { previousSummary: summary } : {}),
+        alreadyCovered: summaryCoveredCount,
+      });
+      if (compact.compactedMessages > 0) {
+        summary = compact.summary;
+        summaryCoveredCount = compact.coveredCount;
+        compacted = true;
+        compactedDegraded = compact.degraded;
+      }
+    } catch {
+      // Compaction is best-effort; the turn still runs with selectHistory.
+    }
+  }
 
   try {
-    const result = await runAssistantTurn({ history, message, provider });
-    return json(result);
+    const result = await runAssistantTurn({
+      history,
+      message,
+      provider,
+      ...(chatId ? { chatId } : {}),
+      allowWebSearch,
+      ...(attachments.length > 0 ? { attachments } : {}),
+      ...(summary ? { summary } : {}),
+      ...(summaryCoveredCount ? { summaryCoveredCount } : {}),
+    });
+    return json({
+      ...result,
+      context: {
+        ...result.context,
+        ...(compacted
+          ? { compacted: true, compactedDegraded }
+          : { compacted: false }),
+      },
+      ...(compacted ? { summary: { text: summary, coveredCount: summaryCoveredCount } } : {}),
+    });
   } catch (error) {
     if (error instanceof AssistantTurnError) {
       return json(

@@ -1,0 +1,202 @@
+// Build the AdminAssistant skill catalogue from the local skill vault.
+//
+// The deployed Worker cannot read `C:\Users\pocot\.opencode\vault`, so the
+// skills are compiled into the bundle as a compact, deduped manifest with the
+// SKILL.md instructions (capped). Run: npm run assistant:skills
+//
+// Source layout:
+//   items/skill/<name>/SKILL.md
+//   packs/<pack>/skills/<name>/SKILL.md
+//
+// Progressive disclosure: search_skills returns only name/description/category;
+// load_skill returns the instructions on demand.
+
+import { readFile, readdir, stat, writeFile } from "node:fs/promises";
+import path from "node:path";
+
+const ROOT = process.cwd();
+const OUT = path.join(ROOT, "lib", "admin-assistant", "skills.generated.ts");
+const VAULT = process.env.SKILLS_VAULT_PATH || "C:\\Users\\pocot\\.opencode\\vault";
+const MAX_INSTRUCTIONS = 12_000;
+const MAX_TOTAL_BYTES = 6 * 1024 * 1024;
+
+/** @param {string} value */
+function toPosix(value) {
+  return value.split(path.sep).join("/");
+}
+
+/** @param {string} dir */
+async function findSkillFiles(dir) {
+  const out = [];
+  let entries;
+  try {
+    entries = await readdir(dir, { withFileTypes: true });
+  } catch {
+    return out;
+  }
+  for (const entry of entries) {
+    if (entry.name.startsWith(".") && entry.name !== ".curated") continue;
+    const abs = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      out.push(...(await findSkillFiles(abs)));
+      continue;
+    }
+    if (entry.isFile() && entry.name === "SKILL.md") out.push(abs);
+  }
+  return out;
+}
+
+function parseFrontmatter(raw) {
+  const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/.exec(raw);
+  if (!match) return { data: {}, body: raw };
+  const data = {};
+  const lines = match[1].split(/\r?\n/);
+  let currentKey = null;
+  for (const line of lines) {
+    const pair = /^([A-Za-z0-9_-]+):\s*(.*)$/.exec(line);
+    if (pair) {
+      currentKey = pair[1];
+      data[currentKey] = pair[2].trim().replace(/^["']|["']$/g, "");
+      continue;
+    }
+    if (currentKey && /^\s+/.test(line) && !/^\s*-\s+/.test(line)) {
+      data[currentKey] = `${data[currentKey]} ${line.trim()}`.trim();
+    }
+  }
+  return { data, body: raw.slice(match[0].length) };
+}
+
+function listFrom(value) {
+  if (!value) return [];
+  const trimmed = value.trim();
+  if (trimmed.startsWith("[") && trimmed.endsWith("]")) {
+    return trimmed
+      .slice(1, -1)
+      .split(",")
+      .map((entry) => entry.trim().replace(/^["']|["']$/g, ""))
+      .filter(Boolean);
+  }
+  return trimmed
+    .split(",")
+    .map((entry) => entry.trim())
+    .filter(Boolean);
+}
+
+async function main() {
+  const candidates = [];
+  for (const base of ["items", "packs"]) {
+    const abs = path.join(VAULT, base);
+    try {
+      const info = await stat(abs);
+      if (!info.isDirectory()) continue;
+    } catch {
+      continue;
+    }
+    for (const file of await findSkillFiles(abs)) {
+      candidates.push(file);
+    }
+  }
+
+  candidates.sort((a, b) => {
+    const aRel = toPosix(path.relative(VAULT, a));
+    const bRel = toPosix(path.relative(VAULT, b));
+    // items/skill wins over packs on a name clash; .prev folders lose.
+    const rank = (rel) => (rel.startsWith("items/") ? 0 : 1) + (rel.includes(".prev/") ? 2 : 0);
+    const byRank = rank(aRel) - rank(bRel);
+    return byRank !== 0 ? byRank : aRel.localeCompare(bRel);
+  });
+
+  const byName = new Map();
+  const skipped = [];
+  for (const file of candidates) {
+    const rel = toPosix(path.relative(VAULT, file));
+    if (rel.includes(".prev/")) {
+      skipped.push(`${rel} (previous copy)`);
+      continue;
+    }
+    let raw;
+    try {
+      raw = await readFile(file, "utf8");
+    } catch {
+      skipped.push(`${rel} (unreadable)`);
+      continue;
+    }
+    const { data, body } = parseFrontmatter(raw);
+    const folder = path.basename(path.dirname(file));
+    const name = (data.name || folder).trim();
+    if (!name) continue;
+    const key = name.toLowerCase();
+    if (byName.has(key)) continue;
+
+    const parts = rel.split("/");
+    const category = parts[0] === "packs" ? parts[1] || "packs" : "vault";
+    const description = (data.description || "").trim() || `Skill: ${name}`;
+    const instructions = body.trim().slice(0, MAX_INSTRUCTIONS);
+    const tags = [
+      ...listFrom(data.tags),
+      ...listFrom(data.read_when),
+      ...listFrom(data.keywords),
+    ].slice(0, 12);
+
+    byName.set(key, {
+      name,
+      description: description.slice(0, 500),
+      category,
+      tags,
+      path: rel,
+      instructions,
+      bytes: Buffer.byteLength(instructions, "utf8"),
+    });
+  }
+
+  const skills = [...byName.values()].sort((a, b) => a.name.localeCompare(b.name));
+  const totalBytes = skills.reduce((sum, skill) => sum + skill.bytes, 0);
+  const snapshot = {
+    generatedAt: new Date().toISOString(),
+    vaultPath: VAULT,
+    total: skills.length,
+    skills,
+  };
+
+  const banner = [
+    "// AUTO-GENERATED by scripts/build-skills-index.mjs — do not edit by hand.",
+    "// Regenerate with: npm run assistant:skills",
+    "",
+    "export type SkillRecord = {",
+    "  name: string;",
+    "  description: string;",
+    "  category: string;",
+    "  tags: string[];",
+    "  path: string;",
+    "  instructions: string;",
+    "  bytes: number;",
+    "};",
+    "",
+    "export type SkillsIndex = {",
+    "  generatedAt: string;",
+    "  vaultPath: string;",
+    "  total: number;",
+    "  skills: SkillRecord[];",
+    "};",
+    "",
+    `export const SKILLS_INDEX: SkillsIndex = ${JSON.stringify(snapshot)};`,
+    "",
+  ].join("\n");
+
+  if (Buffer.byteLength(banner, "utf8") > MAX_TOTAL_BYTES) {
+    throw new Error(
+      `skills index is ${(Buffer.byteLength(banner, "utf8") / 1024 / 1024).toFixed(2)} MB, over the 6 MB cap`,
+    );
+  }
+
+  await writeFile(OUT, banner, "utf8");
+  console.log(
+    `assistant:skills — ${skills.length} skills, ${(totalBytes / 1024 / 1024).toFixed(2)} MB instructions → ${toPosix(path.relative(ROOT, OUT))}`,
+  );
+  if (skipped.length > 0) console.log(`skipped ${skipped.length} duplicate/previous skill file(s)`);
+}
+
+main().catch((error) => {
+  console.error("assistant:skills failed:", error);
+  process.exitCode = 1;
+});

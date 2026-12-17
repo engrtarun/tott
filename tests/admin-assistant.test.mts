@@ -10,6 +10,7 @@ import {
 import {
   buildTurnPrompt,
   estimateTokens,
+  fitRequestMessages,
   formatObservation,
   formatToolError,
   selectHistory,
@@ -180,10 +181,38 @@ test("system prompt embeds the tool manifest, protocol and hard rules", () => {
     now: new Date("2026-12-16T10:00:00.000Z"),
   });
   assert.ok(prompt.includes("2026-12-16"));
-  assert.ok(prompt.includes("READ-ONLY"));
+  assert.ok(prompt.includes("approval"));
   assert.ok(prompt.includes("action"));
   assert.ok(prompt.includes("- project_map"));
-  assert.ok(prompt.includes(PROJECT_MAP_INDEX));
+  assert.ok(prompt.includes("project_map"));
+  assert.ok(!prompt.includes("## Stack"));
+  assert.ok(prompt.length < 4000);
+});
+
+test("fitRequestMessages clamps accumulated tool observations without dropping messages", () => {
+  const messages = [
+    { role: "system" as const, content: "SYS" },
+    { role: "user" as const, content: "question" },
+    {
+      role: "assistant" as const,
+      content: "",
+      tool_calls: [
+        { id: "c1", type: "function" as const, function: { name: "read_file", arguments: '{"path":"a.ts"}' } },
+        { id: "c2", type: "function" as const, function: { name: "read_file", arguments: '{"path":"b.ts"}' } },
+      ],
+    },
+    { role: "tool" as const, tool_call_id: "c1", name: "read_file", content: "A".repeat(5000) },
+    { role: "tool" as const, tool_call_id: "c2", name: "read_file", content: "B".repeat(5000) },
+  ];
+  const fitted = fitRequestMessages(messages);
+  assert.equal(fitted.length, messages.length);
+  assert.equal(fitted[2].tool_calls?.length, 2);
+  const toolContents = fitted.filter((message) => message.role === "tool").map((message) => message.content);
+  assert.equal(toolContents.length, 2);
+  for (const content of toolContents) {
+    assert.ok(content.includes("truncated"));
+    assert.ok(content.length < 2700);
+  }
 });
 
 test("phase 1 limits are sane", () => {

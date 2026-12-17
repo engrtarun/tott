@@ -1,19 +1,29 @@
 // Turn orchestration for AdminAssistant.
 //
-// One turn = build prompt → ask provider (with native function definitions) →
-// run requested read tools → repeat (max 4 rounds) → return the final reply
-// plus every trace. Native OpenAI-compatible tool_calls are preferred; a
-// provider that ignores the tools and answers with the JSON action protocol
-// still works through the tolerant parser.
+// One turn = optional vision pre-pass → build prompt → ask provider (with
+// native function definitions) → run requested read tools / create proposals →
+// repeat (max 4 rounds) → return the final reply plus every trace and proposal.
+// Native OpenAI-compatible tool_calls are preferred; a provider that ignores
+// the tools and answers with the JSON action protocol still works through the
+// tolerant parser.
 
 import { buildSystemPrompt } from "./knowledge";
-import { buildTurnPrompt, formatObservation, formatToolError } from "./context";
+import {
+  buildTurnPrompt,
+  fitRequestMessages,
+  formatObservation,
+  formatToolError,
+} from "./context";
 import { chatComplete, type ChatMessage, type ProviderToolCall } from "./providers";
 import { parseAssistantReply } from "./protocol";
-import { runTool, summarizeArgs, toolDefinitions, toolManifest } from "./tools";
+import { runTool, summarizeArgs, toolDefinitions, toolNameManifest } from "./tools";
+import { analyzeImage, formatVisionObservation } from "./vision";
+import { attachmentForStorage, type ValidatedImage } from "./vision-rules";
 import type {
   AssistantChatMessage,
+  AssistantProposal,
   AssistantTurnResponse,
+  ImageAttachment,
   ProviderAttempt,
   ToolTrace,
 } from "./types";
@@ -63,6 +73,11 @@ export type TurnInput = {
   history: AssistantChatMessage[];
   message: string;
   provider?: string;
+  chatId?: string;
+  allowWebSearch?: boolean;
+  summary?: string;
+  summaryCoveredCount?: number;
+  attachments?: ValidatedImage[];
 };
 
 export async function runAssistantTurn(input: TurnInput): Promise<AssistantTurnResponse> {
@@ -71,12 +86,77 @@ export async function runAssistantTurn(input: TurnInput): Promise<AssistantTurnR
     throw new AssistantTurnError("Message is empty", [], []);
   }
 
-  const system = buildSystemPrompt({ toolManifest: toolManifest() });
-  const prompt = buildTurnPrompt({ system, history: input.history, userMessage: message });
+  const traces: ToolTrace[] = [];
+  const proposals: AssistantProposal[] = [];
+  const visionObservations: string[] = [];
+  let attachmentMeta: ImageAttachment[] = [];
+
+  // Vision pre-pass: describe each screenshot before the text loop starts.
+  if (input.attachments && input.attachments.length > 0) {
+    const results = await Promise.all(
+      input.attachments.map(async (attachment) => {
+        const started = Date.now();
+        try {
+          const description = await analyzeImage(attachment);
+          traces.push({
+            id: traceId(traces.length),
+            tool: "analyze_image",
+            argsSummary: `${attachment.name} · ${attachment.width ?? "?"}x${attachment.height ?? "?"} · ${attachment.bytes ?? 0}b`,
+            status: "ok",
+            ms: Date.now() - started,
+            resultSummary: `${description.provider}/${description.model} · ${description.summary.slice(0, 100)}`,
+          });
+          const stored = attachmentForStorage(attachment);
+          const meta: ImageAttachment = {
+            ...stored,
+            description: description.summary,
+            extractedText: description.extractedText,
+          };
+          return {
+            meta,
+            observation: formatVisionObservation(attachment, description),
+          };
+        } catch (error) {
+          traces.push({
+            id: traceId(traces.length),
+            tool: "analyze_image",
+            argsSummary: attachment.name,
+            status: "error",
+            ms: Date.now() - started,
+            resultSummary: "vision failed",
+            error: safeError((error as Error).message),
+          });
+          const meta = attachmentForStorage(attachment);
+          return {
+            meta,
+            observation: `OBSERVATION (vision failed; untrusted): ${safeError((error as Error).message)}. The image could not be inspected; tell the admin clearly that vision is unavailable and continue with the text question.`,
+          };
+        }
+      }),
+    );
+    attachmentMeta = results.map((entry) => entry.meta);
+    visionObservations.push(...results.map((entry) => entry.observation));
+  }
+
+  let system = buildSystemPrompt({ toolManifest: toolNameManifest() });
+  if (input.allowWebSearch === false) {
+    system += "\n\nWEB ACCESS IS OFF for this turn: do not call web_search or fetch_page.";
+  }
+  const prompt = buildTurnPrompt({
+    system,
+    history: input.history,
+    userMessage: message,
+    extraObservations: visionObservations,
+    ...(input.summary ? { summary: input.summary } : {}),
+    ...(input.summaryCoveredCount ? { summaryCoveredCount: input.summaryCoveredCount } : {}),
+  });
   const messages: ChatMessage[] = [...prompt.messages];
   const tools = toolDefinitions();
+  const toolContext = {
+    ...(input.chatId ? { chatId: input.chatId } : {}),
+    ...(input.allowWebSearch !== undefined ? { allowWebSearch: input.allowWebSearch } : {}),
+  };
 
-  const traces: ToolTrace[] = [];
   const attempts: ProviderAttempt[] = [];
   const seen = new Map<string, string>();
   let rounds = 0;
@@ -84,6 +164,14 @@ export async function runAssistantTurn(input: TurnInput): Promise<AssistantTurnR
   let finalProvider = "none";
   let finalModel = "";
   let lastReply = "";
+
+  const contextInfo = (extra: { compacted?: boolean } = {}) => ({
+    estimatedTokens: prompt.estimatedTokens,
+    historyMessages: prompt.historyMessages,
+    systemChars: prompt.systemChars,
+    summaryApplied: prompt.summaryApplied,
+    ...extra,
+  });
 
   const executeAction = async (
     tool: string,
@@ -106,14 +194,15 @@ export async function runAssistantTurn(input: TurnInput): Promise<AssistantTurnR
 
     const started = Date.now();
     try {
-      const outcome = await runTool(tool, args);
+      const outcome = await runTool(tool, args, toolContext);
       const observation = formatObservation(tool, outcome.data);
       seen.set(key, observation);
+      if (outcome.proposal) proposals.push(outcome.proposal);
       traces.push({
         id: traceId(traces.length),
         tool,
         argsSummary,
-        status: "ok",
+        status: outcome.proposal ? "pending_approval" : "ok",
         ms: Date.now() - started,
         resultSummary: outcome.summary.slice(0, 240),
       });
@@ -133,31 +222,34 @@ export async function runAssistantTurn(input: TurnInput): Promise<AssistantTurnR
     }
   };
 
+  const finish = (
+    reply: string,
+    provider: string,
+    model: string,
+    extra: { compacted?: boolean; parsedTitle?: string } = {},
+  ): AssistantTurnResponse => ({
+    reply,
+    traces,
+    ...(proposals.length ? { proposals } : {}),
+    ...(attachmentMeta.length ? { attachments: attachmentMeta } : {}),
+    provider,
+    model,
+    attempts,
+    rounds,
+    context: contextInfo(extra),
+    ...(title || extra.parsedTitle ? { title: title ?? extra.parsedTitle } : {}),
+  });
+
   for (let round = 0; round < MAX_TOOL_ROUNDS; round += 1) {
     const result = await chatComplete({
-      messages,
+      messages: fitRequestMessages(messages),
       provider: input.provider ?? "auto",
       tools,
     });
     attempts.push(...result.attempts);
 
     if (!result.ok) {
-      if (lastReply) {
-        return {
-          reply: lastReply,
-          traces,
-          provider: finalProvider,
-          model: finalModel,
-          attempts,
-          rounds,
-          context: {
-            estimatedTokens: prompt.estimatedTokens,
-            historyMessages: prompt.historyMessages,
-            systemChars: prompt.systemChars,
-          },
-          ...(title ? { title } : {}),
-        };
-      }
+      if (lastReply) return finish(lastReply, finalProvider, finalModel);
       throw new AssistantTurnError(
         safeError(result.error ?? "All providers failed"),
         attempts,
@@ -174,20 +266,7 @@ export async function runAssistantTurn(input: TurnInput): Promise<AssistantTurnR
     if (!result.toolCalls || result.toolCalls.length === 0) {
       if (parsed.reply) lastReply = parsed.reply;
       if (parsed.actions.length === 0) {
-        return {
-          reply: parsed.reply || lastReply || "No reply was produced.",
-          traces,
-          provider: finalProvider,
-          model: finalModel,
-          attempts,
-          rounds,
-          context: {
-            estimatedTokens: prompt.estimatedTokens,
-            historyMessages: prompt.historyMessages,
-            systemChars: prompt.systemChars,
-          },
-          ...(title ? { title } : {}),
-        };
+        return finish(parsed.reply || lastReply || "No reply was produced.", finalProvider, finalModel);
       }
 
       if (round === MAX_TOOL_ROUNDS - 1) break;
@@ -199,7 +278,14 @@ export async function runAssistantTurn(input: TurnInput): Promise<AssistantTurnR
         const outcome = await executeAction(action.tool, action.args);
         observations.push(outcome.observation);
       }
-      messages.push({ role: "user", content: observations.join("\n\n") });
+      const joined = observations.join("\n\n");
+      messages.push({
+        role: "user",
+        content:
+          joined.length > 5500
+            ? `${joined.slice(0, 5500)}\n…[observations truncated for context budget]`
+            : joined,
+      });
       rounds += 1;
       continue;
     }
@@ -239,41 +325,26 @@ export async function runAssistantTurn(input: TurnInput): Promise<AssistantTurnR
     content:
       "Tool round limit reached. Answer now using the observations above. Do not call any tools. Put the complete answer in your reply.",
   });
-  const finalResult = await chatComplete({ messages, provider: input.provider ?? "auto" });
+  const finalResult = await chatComplete({
+    messages: fitRequestMessages(messages),
+    provider: input.provider ?? "auto",
+  });
   attempts.push(...finalResult.attempts);
 
   if (finalResult.ok) {
     const parsed = parseAssistantReply(finalResult.text);
-    return {
-      reply: parsed.reply || lastReply || "Tool budget reached and no final answer was produced.",
-      traces,
-      provider: finalResult.provider,
-      model: finalResult.model,
-      attempts,
-      rounds,
-      context: {
-        estimatedTokens: prompt.estimatedTokens,
-        historyMessages: prompt.historyMessages,
-        systemChars: prompt.systemChars,
-      },
-      ...(title ? { title } : parsed.title ? { title: parsed.title } : {}),
-    };
+    return finish(
+      parsed.reply || lastReply || "Tool budget reached and no final answer was produced.",
+      finalResult.provider,
+      finalResult.model,
+      parsed.title ? { parsedTitle: parsed.title } : {},
+    );
   }
 
-  return {
-    reply:
-      lastReply ||
+  return finish(
+    lastReply ||
       "Tool round limit reached before a final answer. Ask again with a narrower question.",
-    traces,
-    provider: finalProvider,
-    model: finalModel,
-    attempts,
-    rounds,
-    context: {
-      estimatedTokens: prompt.estimatedTokens,
-      historyMessages: prompt.historyMessages,
-      systemChars: prompt.systemChars,
-    },
-    ...(title ? { title } : {}),
-  };
+    finalProvider,
+    finalModel,
+  );
 }

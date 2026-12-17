@@ -1,13 +1,11 @@
 // Shared types for the admin-only AI assistant.
 //
-// Phase 1 is read-only: the assistant can inspect code, MongoDB, settings,
-// health and activity, but it cannot mutate anything. Write proposals and
-// background jobs arrive in a later phase, so the shapes here stay small and
-// honest about what actually exists today.
+// Phase 2 keeps reads automatic and makes every mutation a proposal that only
+// runs after the admin explicitly approves it. Nothing here stores API keys.
 
 export type AssistantRole = "user" | "assistant";
 
-export type ToolTraceStatus = "ok" | "error" | "skipped";
+export type ToolTraceStatus = "ok" | "error" | "skipped" | "pending_approval" | "running";
 
 export type ToolTrace = {
   id: string;
@@ -27,16 +25,57 @@ export type ProviderAttempt = {
   errorClass?: string;
 };
 
+export type ImageAttachment = {
+  id: string;
+  kind: "image";
+  name: string;
+  mime: "image/jpeg" | "image/png" | "image/webp";
+  width?: number;
+  height?: number;
+  bytes?: number;
+  sha256?: string;
+  /** Present only during the request / in browser memory; never sent to GitHub. */
+  dataUrl?: string;
+  description?: string;
+  extractedText?: string;
+};
+
+export type ProposalRisk = "low" | "medium" | "high";
+export type ProposalStatus = "pending" | "applied" | "rejected" | "failed" | "expired";
+
+export type AssistantProposal = {
+  id: string;
+  chatId: string;
+  tool: string;
+  args: Record<string, unknown>;
+  title: string;
+  summary: string;
+  risk: ProposalRisk;
+  before?: unknown;
+  after?: unknown;
+  preview?: { kind: "diff" | "image" | "fields" | "job"; data?: unknown };
+  status: ProposalStatus;
+  createdAt: string;
+  updatedAt: string;
+  expiresAt: string;
+  appliedAt?: string;
+  error?: string;
+  result?: unknown;
+};
+
 export type AssistantChatMessage = {
   id: string;
   role: AssistantRole;
   text: string;
   at: string;
   traces?: ToolTrace[];
+  proposals?: AssistantProposal[];
+  attachments?: ImageAttachment[];
   provider?: string;
   model?: string;
   attempts?: ProviderAttempt[];
   error?: string;
+  usage?: { estimatedTokens: number };
 };
 
 export type AssistantChat = {
@@ -45,27 +84,79 @@ export type AssistantChat = {
   createdAt: string;
   updatedAt: string;
   messages: AssistantChatMessage[];
+  pinned?: boolean;
+  archived?: boolean;
+  /** Rolling summary of older turns (kept outside the verbatim window). */
+  summary?: string;
+  summaryCoveredCount?: number;
+  tags?: string[];
+};
+
+export type AssistantChatMeta = {
+  id: string;
+  title: string;
+  createdAt: string;
+  updatedAt: string;
+  messageCount: number;
+  pinned: boolean;
+  archived: boolean;
+  summaryPreview?: string;
+};
+
+export type AssistantIntegrationStatus = {
+  qwen: {
+    configured: boolean;
+    online: boolean;
+    qwenAuthenticated?: boolean;
+    supportsImage?: boolean;
+    model?: string;
+    error?: string;
+  };
+  ytdlp: {
+    configured: boolean;
+    online: boolean;
+    downloadEnabled?: boolean;
+    ytdlpVersion?: string;
+    error?: string;
+  };
+  proposals: {
+    persistent: boolean;
+    pending: number;
+  };
 };
 
 export type AssistantContextSnapshot = {
-  phase: 1;
+  phase: 2;
   storage: {
     mongodb: boolean;
     github: boolean;
     devFile: boolean;
+    chats: {
+      available: boolean;
+      mode: "github" | "local";
+      repo?: string;
+      path?: string;
+      branch?: string;
+      reason?: string;
+      publicWarning?: boolean;
+    };
   };
   providers: {
-    groq: { configured: boolean; model: string; source: "admin" | "env" | "none" };
+    groq: { configured: boolean; model: string; source: "admin" | "env" | "none"; visionModel: string };
     openrouter: { configured: boolean; model: string };
-    qwen: { configured: boolean; model: string; note: string };
+    qwen: { configured: boolean; chatEnabled: boolean; model: string; note: string };
   };
   knowledge: {
     generatedAt: string;
     files: number;
     bytes: number;
     skipped: number;
+    skills: number;
+    skillsGeneratedAt: string;
   };
-  tools: Array<{ name: string; class: "read"; description: string }>;
+  web: { provider: string; configured: boolean; keyed: boolean };
+  integrations: AssistantIntegrationStatus;
+  tools: Array<{ name: string; class: "read" | "proposal"; description: string }>;
   database: {
     configured: boolean;
     collections?: Array<{ name: string; count: number }>;
@@ -77,12 +168,15 @@ export type AssistantContextSnapshot = {
     maxMessageChars: number;
     maxHistoryMessages: number;
     maxObservationChars: number;
+    maxAttachments: number;
+    compactAtTokens: number;
   };
 };
 
 export type AssistantTurnResponse = {
   reply: string;
   traces: ToolTrace[];
+  proposals?: AssistantProposal[];
   provider: string;
   model: string;
   attempts: ProviderAttempt[];
@@ -91,8 +185,12 @@ export type AssistantTurnResponse = {
     estimatedTokens: number;
     historyMessages: number;
     systemChars: number;
+    compacted?: boolean;
+    summaryApplied?: boolean;
   };
   title?: string;
+  summary?: { text: string; coveredCount: number };
+  attachments?: ImageAttachment[];
 };
 
 export type AssistantErrorBody = {
@@ -112,4 +210,12 @@ export const MAX_MESSAGE_CHARS = 4000;
 /** Recent messages kept verbatim and sent back to the provider. */
 export const MAX_HISTORY_MESSAGES = 12;
 /** Tool observations are capped before they enter the prompt. */
-export const MAX_OBSERVATION_CHARS = 7000;
+export const MAX_OBSERVATION_CHARS = 3000;
+/** Images accepted per message. */
+export const MAX_ATTACHMENTS = 2;
+/** Image size cap accepted by the API (compressed client-side first). */
+export const MAX_ATTACHMENT_BYTES = 3 * 1024 * 1024;
+/** History token estimate that triggers automatic compaction (fits Groq Free 8K TPM). */
+export const COMPACT_AT_TOKENS = 3500;
+/** Recent messages kept verbatim after compaction. */
+export const COMPACT_KEEP_MESSAGES = 6;

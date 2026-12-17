@@ -12,6 +12,7 @@
     "trailers:update": "node scripts/update-trailers.mjs",
     "trailers:check": "node scripts/update-trailers.mjs --dry-run",
     "assistant:index": "node scripts/build-assistant-index.mjs",
+    "assistant:skills": "node scripts/build-skills-index.mjs",
     "test": "node --test tests/*.test.mts",
     "cf-typegen": "wrangler types -c wrangler.worker.jsonc",
     "lint": "eslint",

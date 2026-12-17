@@ -1,219 +1,71 @@
 "use client";
 
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type FormEvent,
-  type KeyboardEvent,
-} from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   AlertTriangle,
   ArrowLeft,
   Bot,
+  Braces,
   Check,
-  Copy,
+  Cloud,
   Eye,
   EyeOff,
+  FileText,
+  HardDrive,
   Info,
   Loader2,
   Lock,
   Menu,
-  Plus,
-  Send,
   ShieldCheck,
-  User,
+  X,
 } from "lucide-react";
-import type {
-  AssistantChat,
-  AssistantChatMessage,
-  AssistantContextSnapshot,
-  AssistantTurnResponse,
-  ProviderAttempt,
+import {
+  COMPACT_AT_TOKENS,
+  type AssistantChat,
+  type AssistantChatMessage,
+  type AssistantChatMeta,
+  type AssistantContextSnapshot,
+  type AssistantProposal,
+  type AssistantTurnResponse,
+  type ProviderAttempt,
 } from "@/lib/admin-assistant/types";
-import AssistantMarkdown from "@/components/admin/assistant/AssistantMarkdown";
-import ToolTraceList from "@/components/admin/assistant/ToolTraceList";
-import ContextRail from "@/components/admin/assistant/ContextRail";
-import ChatSidebar from "@/components/admin/assistant/ChatSidebar";
-
-const BRAND = "#ff9800";
-const CHATS_KEY = "tott_admin_assistant_chats_v1";
-const ACTIVE_KEY = "tott_admin_assistant_active_v1";
-const PROVIDER_KEY = "tott_admin_assistant_provider_v1";
-const MAX_CHATS = 60;
-
-const STARTERS: Array<{ label: string; prompt: string }> = [
-  {
-    label: "Architecture",
-    prompt: "Poore project ka architecture samjhao — kya kya modules hain aur kaise connect hote hain?",
-  },
-  {
-    label: "Database",
-    prompt: "MongoDB me kaunsi collections hain, kitni movies hain, aur latest 5 movies dikhao.",
-  },
-  {
-    label: "Link health",
-    prompt: "Dead links ka health status batao — counts aur koi pending decisions.",
-  },
-  {
-    label: "Trailer runs",
-    prompt: "Trailer automation ke last runs kaisa raha — status aur summary batao.",
-  },
-  {
-    label: "Providers",
-    prompt: "Admin settings me kaun sa AI provider active hai aur kaun configured hai?",
-  },
-  {
-    label: "Code logic",
-    prompt: "lib/dead-link.ts ka logic samjhao aur batao kaunse functions kya karte hain.",
-  },
-];
-
-const STATUS_LABELS = [
-  "Reading project context",
-  "Planning tool calls",
-  "Gathering evidence",
-  "Writing the answer",
-];
-
-function newId(prefix: string): string {
-  const random =
-    typeof crypto !== "undefined" && "getRandomValues" in crypto
-      ? Array.from(crypto.getRandomValues(new Uint8Array(4)))
-          .map((byte) => byte.toString(16).padStart(2, "0"))
-          .join("")
-      : Math.random().toString(36).slice(2, 10);
-  return `${prefix}_${Date.now().toString(36)}_${random}`;
-}
-
-function deriveTitle(text: string): string {
-  const cleaned = text.replace(/\s+/g, " ").trim();
-  if (!cleaned) return "New chat";
-  return cleaned.length > 48 ? `${cleaned.slice(0, 45).trim()}…` : cleaned;
-}
-
-function formatClock(iso: string): string {
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return "";
-  return date.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
-}
-
-function sanitizeChats(raw: unknown): AssistantChat[] {
-  if (!Array.isArray(raw)) return [];
-  const chats: AssistantChat[] = [];
-  for (const entry of raw) {
-    if (!entry || typeof entry !== "object") continue;
-    const record = entry as Record<string, unknown>;
-    if (typeof record.id !== "string" || typeof record.title !== "string") continue;
-    const messages: AssistantChatMessage[] = [];
-    if (Array.isArray(record.messages)) {
-      for (const message of record.messages) {
-        if (!message || typeof message !== "object") continue;
-        const item = message as Record<string, unknown>;
-        if (item.role !== "user" && item.role !== "assistant") continue;
-        if (typeof item.text !== "string") continue;
-        messages.push({
-          id: typeof item.id === "string" ? item.id : newId("msg"),
-          role: item.role,
-          text: item.text,
-          at: typeof item.at === "string" ? item.at : new Date().toISOString(),
-          ...(Array.isArray(item.traces) ? { traces: item.traces } : {}),
-          ...(typeof item.provider === "string" ? { provider: item.provider } : {}),
-          ...(typeof item.model === "string" ? { model: item.model } : {}),
-          ...(Array.isArray(item.attempts) ? { attempts: item.attempts } : {}),
-          ...(typeof item.error === "string" ? { error: item.error } : {}),
-        });
-      }
-    }
-    chats.push({
-      id: record.id,
-      title: record.title,
-      createdAt: typeof record.createdAt === "string" ? record.createdAt : new Date().toISOString(),
-      updatedAt: typeof record.updatedAt === "string" ? record.updatedAt : new Date().toISOString(),
-      messages: messages.slice(-200),
-    });
-    if (chats.length >= MAX_CHATS) break;
-  }
-  return chats;
-}
-
-function loadInitialChats(): AssistantChat[] {
-  if (typeof window === "undefined") return [];
-  try {
-    const raw = localStorage.getItem(CHATS_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw) as { chats?: unknown };
-    return sanitizeChats(parsed?.chats);
-  } catch {
-    return [];
-  }
-}
-
-function loadInitialActiveId(): string | null {
-  if (typeof window === "undefined") return null;
-  try {
-    return localStorage.getItem(ACTIVE_KEY);
-  } catch {
-    return null;
-  }
-}
-
-function loadInitialProvider(): string {
-  if (typeof window === "undefined") return "auto";
-  try {
-    const saved = localStorage.getItem(PROVIDER_KEY);
-    return saved && ["auto", "groq", "openrouter", "qwen"].includes(saved) ? saved : "auto";
-  } catch {
-    return "auto";
-  }
-}
-
-function decodeProviderAttempts(attempts?: ProviderAttempt[]): string[] {
-  if (!attempts || attempts.length <= 1) return [];
-  return attempts.map(
-    (attempt) =>
-      `${attempt.provider}/${attempt.model}: ${attempt.ok ? `ok ${attempt.ms}ms` : (attempt.errorClass ?? "failed")}`,
-  );
-}
-
-function ProviderSelect({
-  value,
-  onChange,
-  disabled,
-  context,
-}: {
-  value: string;
-  onChange: (value: string) => void;
-  disabled: boolean;
-  context: AssistantContextSnapshot | null;
-}) {
-  const openRouterReady = Boolean(context?.providers.openrouter.configured);
-  return (
-    <label className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-zinc-500">
-      <span className="sr-only">Provider</span>
-      <select
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        disabled={disabled}
-        aria-label="Assistant provider"
-        className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2 py-1 font-mono text-[11px] normal-case tracking-normal text-zinc-300 focus:border-[#ff9800]/50 focus:outline-none disabled:opacity-50"
-      >
-        <option value="auto">Auto · Groq first</option>
-        <option value="groq">Groq only</option>
-        <option value="openrouter" disabled={!openRouterReady}>
-          OpenRouter {openRouterReady ? "" : "(later)"}
-        </option>
-        <option value="qwen" disabled>
-          Qwen (later)
-        </option>
-      </select>
-    </label>
-  );
-}
+import { estimateCompactedHistoryTokens } from "@/lib/admin-assistant/compact-rules";
+import ChatSidebar, {
+  type SidebarChat,
+  type SidebarSync,
+} from "@/components/admin/assistant/ChatSidebar";
+import ContextRail, { type ContextUsage } from "@/components/admin/assistant/ContextRail";
+import MessageList from "@/components/admin/assistant/MessageList";
+import Composer from "@/components/admin/assistant/Composer";
+import ImageLightbox, { type LightboxImage } from "@/components/admin/assistant/ImageLightbox";
+import {
+  MAX_LOCAL_ATTACHMENTS,
+  prepareImageAttachment,
+  type LocalAttachment,
+} from "@/components/admin/assistant/client-image";
+import {
+  ACTIVE_KEY,
+  BRAND,
+  CHATS_KEY,
+  ICON_BTN,
+  MAX_CHATS,
+  PROVIDER_KEY,
+  WEB_KEY,
+  chatForTransfer,
+  chatToMarkdown,
+  deriveTitle,
+  downloadText,
+  loadInitialActiveId,
+  loadInitialChats,
+  loadInitialProvider,
+  loadInitialWeb,
+  newId,
+  type LastTurnInfo,
+  type ToastItem,
+  type ToastTone,
+} from "@/components/admin/assistant/page-helpers";
 
 export default function AdminAssistantPage() {
   const reduceMotion = useReducedMotion();
@@ -228,32 +80,143 @@ export default function AdminAssistantPage() {
   // Context
   const [context, setContext] = useState<AssistantContextSnapshot | null>(null);
   const [contextLoading, setContextLoading] = useState(false);
+  const [lastTurn, setLastTurn] = useState<LastTurnInfo | null>(null);
 
-  // Chats (hydrated from localStorage in the state initializers; the page
-  // renders the auth screen first, so server and client HTML still match)
+  // Chats (localStorage hydrated; page renders the auth screen first so SSR/CSR match)
   const [chats, setChats] = useState<AssistantChat[]>(loadInitialChats);
+  const [metas, setMetas] = useState<AssistantChatMeta[] | null>(null);
   const [activeId, setActiveId] = useState<string | null>(loadInitialActiveId);
-  const [provider, setProvider] = useState(loadInitialProvider);
+  const [sync, setSync] = useState<SidebarSync>({ mode: "checking" });
+  const [metasLoading, setMetasLoading] = useState(false);
+  const [failedLoadIds, setFailedLoadIds] = useState<string[]>([]);
+  const [pendingCount, setPendingCount] = useState(0);
 
   // Composer / turn
+  const [provider, setProvider] = useState(loadInitialProvider);
+  const [allowWebSearch, setAllowWebSearch] = useState(loadInitialWeb);
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
+  const [compacting, setCompacting] = useState(false);
   const [statusIndex, setStatusIndex] = useState(0);
   const [elapsed, setElapsed] = useState(0);
   const [lastError, setLastError] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [attachments, setAttachments] = useState<LocalAttachment[]>([]);
+  const [attaching, setAttaching] = useState(false);
 
-  // Layout
+  // Layout / overlays
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [inspectorOpen, setInspectorOpen] = useState(false);
+  const [lightbox, setLightbox] = useState<LightboxImage | null>(null);
+  const [toast, setToast] = useState<ToastItem | null>(null);
 
   const bottomRef = useRef<HTMLDivElement | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const saveTimersRef = useRef<Map<string, number>>(new Map());
+  const savingRef = useRef<Set<string>>(new Set());
+  const dirtyRef = useRef<Set<string>>(new Set());
+  const pendingRef = useRef<Set<string>>(new Set());
+  const saveFnRef = useRef<(chatId: string) => Promise<void>>(async () => {});
+  const activeIdRef = useRef<string | null>(activeId);
+  const chatsRef = useRef(chats);
+  const metasRef = useRef(metas);
+  const syncRef = useRef(sync);
+  const attachmentsRef = useRef(attachments);
 
   const activeChat = useMemo(
     () => chats.find((chat) => chat.id === activeId) ?? null,
     [chats, activeId],
   );
+  const messages = useMemo(() => activeChat?.messages ?? [], [activeChat]);
+  const chatLoading = Boolean(
+    sync.mode === "github" &&
+      activeId &&
+      !activeChat &&
+      metas?.some((meta) => meta.id === activeId) &&
+      !failedLoadIds.includes(activeId),
+  );
+
+  const openRouterReady = Boolean(context?.providers.openrouter.configured);
+  const qwenChatReady = Boolean(context?.providers.qwen.configured && context.providers.qwen.chatEnabled);
+  const providerBlocked = provider === "groq" && context !== null && !context.providers.groq.configured;
+  const noProviderReady =
+    context !== null && !context.providers.groq.configured && !openRouterReady && !qwenChatReady;
+  const providerPillText = context
+    ? context.providers.groq.configured
+      ? `Groq · ${context.providers.groq.model}`
+      : openRouterReady
+        ? `OpenRouter · ${context.providers.openrouter.model}`
+        : qwenChatReady
+          ? `Qwen · ${context.providers.qwen.model}`
+          : "No provider configured"
+    : "Checking provider…";
+  const providerPillOk = Boolean(
+    context && (context.providers.groq.configured || openRouterReady || qwenChatReady),
+  );
+
+  const sidebarItems = useMemo<SidebarChat[]>(() => {
+    const map = new Map<string, SidebarChat>();
+    if (sync.mode === "github" && metas) {
+      for (const meta of metas) {
+        const cached = chats.find((chat) => chat.id === meta.id);
+        map.set(meta.id, {
+          id: meta.id,
+          title: meta.title,
+          updatedAt: cached?.updatedAt ?? meta.updatedAt,
+          messageCount: cached ? cached.messages.length : meta.messageCount,
+          pinned: meta.pinned,
+          archived: meta.archived,
+          summaryPreview: meta.summaryPreview ?? cached?.summary,
+        });
+      }
+    }
+    for (const chat of chats) {
+      if (map.has(chat.id)) continue;
+      map.set(chat.id, {
+        id: chat.id,
+        title: chat.title,
+        updatedAt: chat.updatedAt,
+        messageCount: chat.messages.length,
+        pinned: chat.pinned,
+        archived: chat.archived,
+        summaryPreview: chat.summary,
+      });
+    }
+    return Array.from(map.values());
+  }, [chats, metas, sync.mode]);
+
+  const syncForSidebar = useMemo<SidebarSync>(
+    () => ({
+      mode: sync.mode,
+      repo: sync.repo,
+      path: sync.path,
+      branch: sync.branch,
+      reason: sync.reason,
+      publicWarning: sync.publicWarning,
+      pending: pendingCount,
+    }),
+    [sync, pendingCount],
+  );
+
+  const usage = useMemo<ContextUsage>(() => {
+    const nonError = messages.filter((message) => !message.error);
+    const covered = Math.max(0, Math.min(activeChat?.summaryCoveredCount ?? 0, nonError.length));
+    const tokens = estimateCompactedHistoryTokens(activeChat?.summary, nonError.slice(covered));
+    return {
+      tokens: Math.round(tokens),
+      compactAt: context?.limits.compactAtTokens ?? COMPACT_AT_TOKENS,
+      messages: messages.length,
+      covered,
+      summaryChars: (activeChat?.summary ?? "").length,
+      lastTurn,
+    };
+  }, [activeChat?.summary, activeChat?.summaryCoveredCount, context?.limits.compactAtTokens, lastTurn, messages]);
+
+  const showToast = useCallback((text: string, tone: ToastTone = "info") => {
+    setToast({ id: Date.now() + Math.random(), text: text.slice(0, 260), tone });
+  }, []);
+
+  const closeLightbox = useCallback(() => setLightbox(null), []);
 
   const loadContext = useCallback(async () => {
     setContextLoading(true);
@@ -261,15 +224,676 @@ export default function AdminAssistantPage() {
       const response = await fetch("/api/admin/assistant", { cache: "no-store" });
       if (!response.ok) return;
       const data = (await response.json()) as { context?: AssistantContextSnapshot };
-      if (data.context) setContext(data.context);
+      if (data.context) {
+        const nextContext = data.context;
+        setContext(nextContext);
+        setProvider((current) => {
+          if (current === "openrouter" && !nextContext.providers.openrouter.configured) return "auto";
+          if (
+            current === "qwen" &&
+            !(nextContext.providers.qwen.configured && nextContext.providers.qwen.chatEnabled)
+          ) {
+            return "auto";
+          }
+          return current;
+        });
+      }
     } catch {
-      // Context rail keeps its skeleton and the chat still works.
+      // Inspector keeps its skeleton; chat still works.
     } finally {
       setContextLoading(false);
     }
   }, []);
 
-  // Session check
+  const refreshChats = useCallback(async (initial = false) => {
+    setMetasLoading(true);
+    try {
+      const response = await fetch("/api/admin/assistant/chats?includeArchived=1", {
+        cache: "no-store",
+      });
+      if (!response.ok) throw new Error(`Chat list failed (${response.status})`);
+      const data = (await response.json()) as {
+        storage?: string;
+        chats?: AssistantChatMeta[];
+        repo?: string;
+        path?: string;
+        branch?: string;
+        reason?: string;
+        publicWarning?: boolean;
+      };
+      if (data.storage === "github") {
+        const list = Array.isArray(data.chats) ? data.chats : [];
+        setSync({
+          mode: "github",
+          repo: data.repo,
+          path: data.path,
+          branch: data.branch,
+          publicWarning: data.publicWarning,
+        });
+        setMetas(list);
+        if (initial) {
+          const stored = activeIdRef.current;
+          const candidate =
+            stored && list.some((meta) => meta.id === stored)
+              ? stored
+              : (list.find((meta) => !meta.archived)?.id ?? null);
+          setActiveId(candidate);
+        }
+      } else {
+        setSync({
+          mode: "local",
+          repo: data.repo,
+          path: data.path,
+          reason: data.reason ?? "GitHub chat storage is not configured; chats stay in this browser.",
+          publicWarning: data.publicWarning,
+        });
+        setMetas(null);
+      }
+    } catch {
+      setSync({ mode: "local", reason: "Could not reach chat sync — chats stay in this browser." });
+      setMetas(null);
+    } finally {
+      setMetasLoading(false);
+    }
+  }, []);
+
+  function refreshPendingCount() {
+    setPendingCount(pendingRef.current.size);
+  }
+
+  function scheduleSave(chatId: string, delay = 900) {
+    if (syncRef.current.mode !== "github") return;
+    const existing = saveTimersRef.current.get(chatId);
+    if (existing) window.clearTimeout(existing);
+    const timer = window.setTimeout(() => {
+      saveTimersRef.current.delete(chatId);
+      void saveFnRef.current(chatId);
+    }, delay);
+    saveTimersRef.current.set(chatId, timer);
+  }
+
+  async function saveChatToServer(chatId: string): Promise<void> {
+    if (syncRef.current.mode !== "github") return;
+    const chat = chatsRef.current.find((entry) => entry.id === chatId);
+    if (!chat) return;
+    if (savingRef.current.has(chatId)) {
+      dirtyRef.current.add(chatId);
+      return;
+    }
+    savingRef.current.add(chatId);
+    dirtyRef.current.delete(chatId);
+    try {
+      const response = await fetch("/api/admin/assistant/chats", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chat: chatForTransfer(chat) }),
+      });
+      const data = (await response.json().catch(() => ({}))) as {
+        saved?: boolean;
+        chat?: AssistantChatMeta;
+        meta?: AssistantChatMeta;
+        reason?: string;
+        error?: { message?: string };
+      };
+      if (!response.ok) {
+        throw new Error(data.error?.message ?? `Save failed (${response.status})`);
+      }
+      if (!data.saved) {
+        pendingRef.current.delete(chatId);
+        refreshPendingCount();
+        if (data.reason) setLastError(`Chat kept locally: ${data.reason}`);
+        return;
+      }
+      const meta = data.chat ?? data.meta;
+      if (meta) {
+        setMetas((prev) => {
+          if (!prev) return prev;
+          return prev.some((entry) => entry.id === meta.id)
+            ? prev.map((entry) => (entry.id === meta.id ? meta : entry))
+            : [meta, ...prev];
+        });
+        setChats((prev) =>
+          prev.map((entry) =>
+            entry.id === chatId && meta.updatedAt > entry.updatedAt
+              ? { ...entry, updatedAt: meta.updatedAt }
+              : entry,
+          ),
+        );
+      }
+      pendingRef.current.delete(chatId);
+      refreshPendingCount();
+    } catch (error) {
+      pendingRef.current.add(chatId);
+      refreshPendingCount();
+      setLastError(
+        `Chat sync failed — saved in this browser and will retry. (${(error as Error).message.slice(0, 100)})`,
+      );
+    } finally {
+      savingRef.current.delete(chatId);
+      if (dirtyRef.current.has(chatId)) {
+        dirtyRef.current.delete(chatId);
+        scheduleSave(chatId, 500);
+      }
+    }
+  }
+  // Keep latest state visible to timers / async callbacks without re-subscribing.
+  useEffect(() => {
+    activeIdRef.current = activeId;
+    chatsRef.current = chats;
+    metasRef.current = metas;
+    syncRef.current = sync;
+    attachmentsRef.current = attachments;
+    saveFnRef.current = saveChatToServer;
+  });
+
+  async function compactChat(chat: AssistantChat) {
+    if (compacting || sending) return;
+    const history = chat.messages
+      .filter((message) => !message.error)
+      .map((message) => ({ id: message.id, role: message.role, text: message.text, at: message.at }));
+    if (history.length <= 6) {
+      showToast("Nothing to compact yet — at least 7 messages are needed.", "info");
+      return;
+    }
+    setCompacting(true);
+    try {
+      const response = await fetch("/api/admin/assistant/compact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          history,
+          ...(chat.summary ? { summary: chat.summary } : {}),
+          summaryCoveredCount: chat.summaryCoveredCount ?? 0,
+        }),
+      });
+      const data = (await response.json().catch(() => ({}))) as {
+        summary?: string;
+        coveredCount?: number;
+        compactedMessages?: number;
+        degraded?: boolean;
+        error?: { message?: string } | string;
+      };
+      if (!response.ok) {
+        const message =
+          typeof data.error === "string"
+            ? data.error
+            : (data.error?.message ?? `Compact failed (${response.status})`);
+        showToast(message, "error");
+        return;
+      }
+      const compactedCount = data.compactedMessages ?? 0;
+      if (compactedCount === 0) {
+        showToast("Already compact — nothing new to summarize.", "info");
+        return;
+      }
+      const nextSummary = data.summary ?? chat.summary ?? "";
+      const coveredCount = data.coveredCount ?? chat.summaryCoveredCount ?? 0;
+      setChats((prev) =>
+        prev.map((entry) =>
+          entry.id === chat.id
+            ? {
+                ...entry,
+                updatedAt: new Date().toISOString(),
+                summary: nextSummary,
+                summaryCoveredCount: coveredCount,
+              }
+            : entry,
+        ),
+      );
+      showToast(
+        `Compacted ${compactedCount} message${compactedCount === 1 ? "" : "s"}${
+          data.degraded ? " (heuristic fallback)" : ""
+        }`,
+        data.degraded ? "info" : "ok",
+      );
+      scheduleSave(chat.id);
+    } catch {
+      showToast("Network error while compacting the chat.", "error");
+    } finally {
+      setCompacting(false);
+    }
+  }
+
+  async function sendMessage(override?: string) {
+    const text = (override ?? input).trim();
+    if (!text || sending || attaching) return;
+
+    if (text === "/compact") {
+      setInput("");
+      if (activeChat) await compactChat(activeChat);
+      else showToast("Open a chat with at least 7 messages to compact.", "info");
+      return;
+    }
+
+    setLastError(null);
+    const nowIso = new Date().toISOString();
+    const localAttachments = attachments;
+    let chatId = activeId;
+    let chatSnapshot: AssistantChat | null = activeChat;
+
+    if (!chatId) {
+      const fresh: AssistantChat = {
+        id: newId("chat"),
+        title: deriveTitle(text),
+        createdAt: nowIso,
+        updatedAt: nowIso,
+        messages: [],
+      };
+      chatId = fresh.id;
+      chatSnapshot = fresh;
+      setChats((prev) => [fresh, ...prev]);
+      setActiveId(fresh.id);
+    }
+    if (!chatId || !chatSnapshot) {
+      showToast("That chat is still loading — try again in a moment.", "info");
+      return;
+    }
+    const targetChatId: string = chatId;
+    const snapshot: AssistantChat = chatSnapshot;
+
+    const historyPayload = snapshot.messages
+      .filter((message) => !message.error)
+      .map((message) => ({
+        id: message.id,
+        role: message.role,
+        text: message.text,
+        at: message.at,
+      }));
+
+    const userMessage: AssistantChatMessage = {
+      id: newId("msg"),
+      role: "user",
+      text,
+      at: nowIso,
+      ...(localAttachments.length ? { attachments: localAttachments } : {}),
+    };
+
+    setChats((prev) =>
+      prev.map((chat) =>
+        chat.id === targetChatId
+          ? { ...chat, updatedAt: nowIso, messages: [...chat.messages, userMessage] }
+          : chat,
+      ),
+    );
+    setInput("");
+    setAttachments([]);
+    setSending(true);
+    setStatusIndex(0);
+    setElapsed(0);
+
+    const body: Record<string, unknown> = {
+      chatId: targetChatId,
+      message: text,
+      history: historyPayload,
+      provider,
+      allowWebSearch,
+    };
+    if (snapshot.summary) {
+      body.summary = snapshot.summary;
+      body.summaryCoveredCount = snapshot.summaryCoveredCount ?? 0;
+    }
+    if (localAttachments.length > 0) {
+      body.attachments = localAttachments.map((attachment) => ({
+        id: attachment.id,
+        name: attachment.name,
+        dataUrl: attachment.dataUrl,
+        width: attachment.width,
+        height: attachment.height,
+      }));
+    }
+
+    const appendAssistant = (message: AssistantChatMessage) => {
+      setChats((prev) =>
+        prev.map((chat) =>
+          chat.id === targetChatId
+            ? { ...chat, updatedAt: new Date().toISOString(), messages: [...chat.messages, message] }
+            : chat,
+        ),
+      );
+    };
+
+    try {
+      const response = await fetch("/api/admin/assistant", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const data = (await response.json().catch(() => ({}))) as
+        | AssistantTurnResponse
+        | {
+            error?: {
+              code?: string;
+              message?: string;
+              attempts?: ProviderAttempt[];
+              traces?: AssistantChatMessage["traces"];
+            };
+          };
+
+      if (!response.ok) {
+        const failure = (data as { error?: { message?: string; attempts?: ProviderAttempt[]; traces?: AssistantChatMessage["traces"] } }).error;
+        const messageText = failure?.message ?? `Request failed (${response.status})`;
+        setLastError(messageText);
+        appendAssistant({
+          id: newId("msg"),
+          role: "assistant",
+          text: messageText,
+          at: new Date().toISOString(),
+          error: "provider",
+          ...(failure?.traces ? { traces: failure.traces } : {}),
+          ...(failure?.attempts ? { attempts: failure.attempts } : {}),
+        });
+        scheduleSave(targetChatId);
+        return;
+      }
+
+      const reply = data as AssistantTurnResponse;
+      const now = new Date().toISOString();
+      const attachmentMeta = new Map((reply.attachments ?? []).map((entry) => [entry.id, entry]));
+      const assistantMessage: AssistantChatMessage = {
+        id: newId("msg"),
+        role: "assistant",
+        text: reply.reply,
+        at: now,
+        ...(reply.traces?.length ? { traces: reply.traces } : {}),
+        ...(reply.proposals?.length ? { proposals: reply.proposals } : {}),
+        provider: reply.provider,
+        model: reply.model,
+        ...(reply.attempts?.length ? { attempts: reply.attempts } : {}),
+        ...(reply.context?.estimatedTokens !== undefined
+          ? { usage: { estimatedTokens: reply.context.estimatedTokens } }
+          : {}),
+      };
+      const autoSummary = reply.summary ?? null;
+
+      setChats((prev) =>
+        prev.map((chat) => {
+          if (chat.id !== targetChatId) return chat;
+          const withDescriptions = chat.messages.map((message) => {
+            if (message.id !== userMessage.id || !message.attachments?.length) return message;
+            return {
+              ...message,
+              attachments: message.attachments.map((attachment) => {
+                const meta = attachmentMeta.get(attachment.id);
+                return meta?.description
+                  ? {
+                      ...attachment,
+                      description: meta.description,
+                      ...(meta.extractedText ? { extractedText: meta.extractedText } : {}),
+                    }
+                  : attachment;
+              }),
+            };
+          });
+          const isFirstTurn =
+            withDescriptions.filter((message) => message.role === "user").length <= 1;
+          const nextSummary = autoSummary?.text ?? chat.summary;
+          const nextCovered = autoSummary?.coveredCount ?? chat.summaryCoveredCount;
+          return {
+            ...chat,
+            updatedAt: now,
+            messages: [...withDescriptions, assistantMessage],
+            ...(reply.title && isFirstTurn ? { title: reply.title.slice(0, 120) } : {}),
+            ...(nextSummary ? { summary: nextSummary } : {}),
+            ...(nextCovered !== undefined ? { summaryCoveredCount: nextCovered } : {}),
+          };
+        }),
+      );
+
+      if (reply.context) {
+        setLastTurn({
+          estimatedTokens: reply.context.estimatedTokens,
+          historyMessages: reply.context.historyMessages,
+          systemChars: reply.context.systemChars,
+          compacted: reply.context.compacted,
+          summaryApplied: reply.context.summaryApplied,
+        });
+      }
+      if (autoSummary) {
+        showToast(
+          `Context auto-compacted · ${autoSummary.coveredCount} messages summarized`,
+          "info",
+        );
+      }
+      scheduleSave(targetChatId);
+    } catch {
+      const messageText =
+        "Network error — the assistant could not be reached. Check your connection and retry.";
+      setLastError(messageText);
+      appendAssistant({
+        id: newId("msg"),
+        role: "assistant",
+        text: messageText,
+        at: new Date().toISOString(),
+        error: "network",
+      });
+      scheduleSave(targetChatId);
+    } finally {
+      setSending(false);
+    }
+  }
+
+  async function addFiles(files: File[]) {
+    if (files.length === 0) return;
+    const images = files.filter((file) => /^image\/(png|jpeg|webp)$/i.test(file.type || ""));
+    if (images.length === 0) {
+      showToast("Only PNG, JPEG or WebP images are supported.", "error");
+      return;
+    }
+    const room = MAX_LOCAL_ATTACHMENTS - attachmentsRef.current.length;
+    if (room <= 0) {
+      showToast(`At most ${MAX_LOCAL_ATTACHMENTS} images per message.`, "error");
+      return;
+    }
+    if (images.length > room) {
+      showToast(
+        `Only ${room} more image${room === 1 ? "" : "s"} allowed (max ${MAX_LOCAL_ATTACHMENTS} per message).`,
+        "info",
+      );
+    }
+    setAttaching(true);
+    try {
+      const chosen = images.slice(0, room);
+      const prepared: LocalAttachment[] = [];
+      for (let index = 0; index < chosen.length; index += 1) {
+        try {
+          prepared.push(await prepareImageAttachment(chosen[index], index));
+        } catch (error) {
+          showToast((error as Error).message, "error");
+        }
+      }
+      if (prepared.length > 0) {
+        setAttachments((prev) => [...prev, ...prepared].slice(0, MAX_LOCAL_ATTACHMENTS));
+      }
+    } finally {
+      setAttaching(false);
+    }
+  }
+
+  function removeAttachment(id: string) {
+    setAttachments((prev) => prev.filter((attachment) => attachment.id !== id));
+  }
+
+  function handleProposalUpdate(chatId: string, messageId: string, updated: AssistantProposal) {
+    setChats((prev) =>
+      prev.map((chat) => {
+        if (chat.id !== chatId) return chat;
+        return {
+          ...chat,
+          updatedAt: new Date().toISOString(),
+          messages: chat.messages.map((message) =>
+            message.id === messageId
+              ? {
+                  ...message,
+                  proposals: (message.proposals ?? []).map((proposal) =>
+                    proposal.id === updated.id ? updated : proposal,
+                  ),
+                }
+              : message,
+          ),
+        };
+      }),
+    );
+    scheduleSave(chatId);
+    if (updated.status !== "pending") void loadContext();
+  }
+
+  function patchChat(id: string, patch: { title?: string; pinned?: boolean; archived?: boolean }) {
+    const updatedAt = new Date().toISOString();
+    setChats((prev) =>
+      prev.map((chat) => (chat.id === id ? { ...chat, ...patch, updatedAt } : chat)),
+    );
+    setMetas((prev) =>
+      prev
+        ? prev.map((meta) =>
+            meta.id === id
+              ? {
+                  ...meta,
+                  ...(patch.title !== undefined ? { title: patch.title.slice(0, 120) } : {}),
+                  ...(patch.pinned !== undefined ? { pinned: patch.pinned } : {}),
+                  ...(patch.archived !== undefined ? { archived: patch.archived } : {}),
+                  updatedAt,
+                }
+              : meta,
+          )
+        : prev,
+    );
+    if (syncRef.current.mode !== "github") return;
+    const onServer = metasRef.current?.some((meta) => meta.id === id) ?? false;
+    if (!onServer) {
+      scheduleSave(id, 300);
+      return;
+    }
+    void (async () => {
+      try {
+        const response = await fetch(`/api/admin/assistant/chats/${encodeURIComponent(id)}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(patch),
+        });
+        const data = (await response.json().catch(() => ({}))) as {
+          saved?: boolean;
+          meta?: AssistantChatMeta;
+          reason?: string;
+          error?: { message?: string };
+        };
+        if (!response.ok) throw new Error(data.error?.message ?? `Update failed (${response.status})`);
+        if (data.saved && data.meta) {
+          const updatedMeta = data.meta;
+          setMetas((prev) =>
+            prev ? prev.map((meta) => (meta.id === id ? updatedMeta : meta)) : prev,
+          );
+        } else if (data.reason) {
+          setLastError(`Chat metadata saved locally only: ${data.reason}`);
+        }
+      } catch (error) {
+        showToast(`Could not update chat: ${(error as Error).message.slice(0, 120)}`, "error");
+      }
+    })();
+  }
+
+  function deleteChat(id: string) {
+    setChats((prev) => prev.filter((chat) => chat.id !== id));
+    setMetas((prev) => (prev ? prev.filter((meta) => meta.id !== id) : prev));
+    if (activeId === id) setActiveId(null);
+    const timer = saveTimersRef.current.get(id);
+    if (timer) {
+      window.clearTimeout(timer);
+      saveTimersRef.current.delete(id);
+    }
+    pendingRef.current.delete(id);
+    dirtyRef.current.delete(id);
+    refreshPendingCount();
+    if (syncRef.current.mode !== "github") return;
+    void (async () => {
+      try {
+        const response = await fetch(`/api/admin/assistant/chats/${encodeURIComponent(id)}`, {
+          method: "DELETE",
+        });
+        const data = (await response.json().catch(() => ({}))) as {
+          deleted?: boolean;
+          reason?: string;
+          error?: { message?: string };
+        };
+        if (!response.ok) throw new Error(data.error?.message ?? `Delete failed (${response.status})`);
+        if (!data.deleted && data.reason) setLastError(`Chat removed here only: ${data.reason}`);
+      } catch (error) {
+        showToast(
+          `Removed locally — GitHub delete failed: ${(error as Error).message.slice(0, 100)}`,
+          "error",
+        );
+      }
+    })();
+  }
+
+  function startNewChat() {
+    setActiveId(null);
+    setLastError(null);
+    setAttachments([]);
+    setLastTurn(null);
+    setSidebarOpen(false);
+    textareaRef.current?.focus();
+  }
+
+  function selectChat(id: string) {
+    setActiveId(id);
+    setLastError(null);
+  }
+
+  async function copyMessage(message: AssistantChatMessage) {
+    try {
+      await navigator.clipboard.writeText(message.text);
+      setCopiedId(message.id);
+      window.setTimeout(
+        () => setCopiedId((current) => (current === message.id ? null : current)),
+        1500,
+      );
+    } catch {
+      showToast("Could not copy to clipboard", "error");
+    }
+  }
+
+  function exportChat(format: "md" | "json") {
+    if (!activeChat) return;
+    const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
+    if (format === "md") {
+      downloadText(`${activeChat.id}-${stamp}.md`, chatToMarkdown(activeChat), "text/markdown;charset=utf-8");
+    } else {
+      downloadText(
+        `${activeChat.id}-${stamp}.json`,
+        JSON.stringify(chatForTransfer(activeChat), null, 2),
+        "application/json;charset=utf-8",
+      );
+    }
+    showToast(`Chat exported as ${format === "md" ? "Markdown" : "JSON"}`, "ok");
+  }
+
+  async function handleLogin(event: FormEvent) {
+    event.preventDefault();
+    setLoggingIn(true);
+    setLoginError("");
+    try {
+      const response = await fetch("/api/admin-auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password }),
+      });
+      const data = (await response.json().catch(() => ({}))) as { error?: string };
+      if (!response.ok) {
+        setLoginError(data.error ?? `Login failed (${response.status})`);
+        return;
+      }
+      setPassword("");
+      setAuth("in");
+      void loadContext();
+      void refreshChats(true);
+    } catch {
+      setLoginError("Network error — check your connection.");
+    } finally {
+      setLoggingIn(false);
+    }
+  }
+
+  // Session check + initial sync
   useEffect(() => {
     let cancelled = false;
     fetch("/api/admin-auth", { cache: "no-store" })
@@ -279,6 +903,7 @@ export default function AdminAssistantPage() {
         if (data.authenticated) {
           setAuth("in");
           void loadContext();
+          void refreshChats(true);
         } else {
           setAuth("out");
         }
@@ -289,12 +914,15 @@ export default function AdminAssistantPage() {
     return () => {
       cancelled = true;
     };
-  }, [loadContext]);
+  }, [loadContext, refreshChats]);
 
-  // Persist local chats
+  // Persist local cache (data URLs stripped)
   useEffect(() => {
     try {
-      localStorage.setItem(CHATS_KEY, JSON.stringify({ chats: chats.slice(0, MAX_CHATS) }));
+      localStorage.setItem(
+        CHATS_KEY,
+        JSON.stringify({ chats: chats.slice(0, MAX_CHATS).map(chatForTransfer) }),
+      );
     } catch {
       // ignore quota errors
     }
@@ -317,13 +945,21 @@ export default function AdminAssistantPage() {
     }
   }, [provider]);
 
+  useEffect(() => {
+    try {
+      localStorage.setItem(WEB_KEY, allowWebSearch ? "1" : "0");
+    } catch {
+      // ignore
+    }
+  }, [allowWebSearch]);
+
   // Staged status while the server runs tools
   useEffect(() => {
     if (!sending) return;
     const started = Date.now();
     const tick = window.setInterval(() => setElapsed(Math.floor((Date.now() - started) / 1000)), 500);
     const rotate = window.setInterval(
-      () => setStatusIndex((index) => (index + 1) % STATUS_LABELS.length),
+      () => setStatusIndex((index) => (index + 1) % 4),
       2400,
     );
     return () => {
@@ -332,213 +968,79 @@ export default function AdminAssistantPage() {
     };
   }, [sending]);
 
-  // Auto scroll
+  // Auto-scroll to the newest message
   useEffect(() => {
     bottomRef.current?.scrollIntoView({
       behavior: reduceMotion ? "auto" : "smooth",
       block: "end",
     });
-  }, [activeChat?.messages.length, sending, reduceMotion]);
+  }, [activeChat?.messages.length, sending, reduceMotion, activeId]);
 
-  // Auto-grow textarea
+  // Lazily load a selected chat from GitHub
   useEffect(() => {
-    const element = textareaRef.current;
-    if (!element) return;
-    element.style.height = "auto";
-    element.style.height = `${Math.min(element.scrollHeight, 180)}px`;
-  }, [input]);
-
-  const handleLogin = async (event: FormEvent) => {
-    event.preventDefault();
-    setLoggingIn(true);
-    setLoginError("");
-    try {
-      const response = await fetch("/api/admin-auth", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password }),
-      });
-      const data = (await response.json().catch(() => ({}))) as { error?: string };
-      if (!response.ok) {
-        setLoginError(data.error ?? `Login failed (${response.status})`);
-        return;
-      }
-      setPassword("");
-      setAuth("in");
-      void loadContext();
-    } catch {
-      setLoginError("Network error — check your connection.");
-    } finally {
-      setLoggingIn(false);
-    }
-  };
-
-  const sendMessage = useCallback(
-    async (override?: string) => {
-      const text = (override ?? input).trim();
-      if (!text || sending) return;
-      setLastError(null);
-
-      let chatId = activeId;
-      let createdNew = false;
-      const nowIso = new Date().toISOString();
-
-      if (!chatId) {
-        const fresh: AssistantChat = {
-          id: newId("chat"),
-          title: deriveTitle(text),
-          createdAt: nowIso,
-          updatedAt: nowIso,
-          messages: [],
-        };
-        chatId = fresh.id;
-        createdNew = true;
-        setChats((previous) => [fresh, ...previous]);
-        setActiveId(fresh.id);
-      }
-
-      const history = (activeChat?.messages ?? [])
-        .filter((message) => !message.error)
-        .map((message) => ({ role: message.role, text: message.text, at: message.at }));
-
-      const userMessage: AssistantChatMessage = {
-        id: newId("msg"),
-        role: "user",
-        text,
-        at: nowIso,
-      };
-
-      setChats((previous) =>
-        previous.map((chat) =>
-          chat.id === chatId
-            ? {
-                ...chat,
-                updatedAt: nowIso,
-                messages: [...chat.messages, userMessage],
-              }
-            : chat,
-        ),
-      );
-      setInput("");
-      setSending(true);
-      setStatusIndex(0);
-      setElapsed(0);
-
-      const appendAssistant = (message: AssistantChatMessage) => {
-        setChats((previous) =>
-          previous.map((chat) =>
-            chat.id === chatId
-              ? { ...chat, updatedAt: new Date().toISOString(), messages: [...chat.messages, message] }
-              : chat,
-          ),
-        );
-      };
-
+    if (sync.mode !== "github" || !activeId) return;
+    if (chatsRef.current.some((chat) => chat.id === activeId)) return;
+    if (failedLoadIds.includes(activeId)) return;
+    if (!metasRef.current?.some((meta) => meta.id === activeId)) return;
+    let cancelled = false;
+    (async () => {
       try {
-        const response = await fetch("/api/admin/assistant", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: text, history, provider }),
+        const response = await fetch(`/api/admin/assistant/chats/${encodeURIComponent(activeId)}`, {
+          cache: "no-store",
         });
-        const data = (await response.json().catch(() => ({}))) as
-          | AssistantTurnResponse
-          | {
-              error?: {
-                code?: string;
-                message?: string;
-                attempts?: ProviderAttempt[];
-                traces?: AssistantChatMessage["traces"];
-              };
-            };
-
-        if (!response.ok) {
-          const failure = (data as { error?: { message?: string; attempts?: ProviderAttempt[]; traces?: AssistantChatMessage["traces"] } }).error;
-          const messageText = failure?.message ?? `Request failed (${response.status})`;
-          setLastError(messageText);
-          appendAssistant({
-            id: newId("msg"),
-            role: "assistant",
-            text: messageText,
-            at: new Date().toISOString(),
-            error: "provider",
-            ...(failure?.traces ? { traces: failure.traces } : {}),
-            ...(failure?.attempts ? { attempts: failure.attempts } : {}),
-          });
+        const data = (await response.json().catch(() => ({}))) as {
+          chat?: AssistantChat | null;
+          error?: { message?: string };
+        };
+        if (cancelled) return;
+        if (!response.ok || !data.chat) {
+          setFailedLoadIds((prev) => (prev.includes(activeId) ? prev : [...prev, activeId]));
+          showToast(data.error?.message ?? "Could not load that chat from GitHub.", "error");
           return;
         }
-
-        const reply = data as AssistantTurnResponse;
-        appendAssistant({
-          id: newId("msg"),
-          role: "assistant",
-          text: reply.reply,
-          at: new Date().toISOString(),
-          traces: reply.traces,
-          provider: reply.provider,
-          model: reply.model,
-          attempts: reply.attempts,
-        });
-
-        if (reply.title) {
-          setChats((previous) =>
-            previous.map((chat) => {
-              if (chat.id !== chatId) return chat;
-              const userCount = chat.messages.filter((message) => message.role === "user").length;
-              return createdNew || userCount <= 1 ? { ...chat, title: reply.title! } : chat;
-            }),
-          );
-        }
+        const loaded = data.chat;
+        setChats((prev) =>
+          prev.some((chat) => chat.id === loaded.id) ? prev : [...prev, loaded],
+        );
       } catch {
-        const messageText = "Network error — the assistant could not be reached. Check your connection and retry.";
-        setLastError(messageText);
-        appendAssistant({
-          id: newId("msg"),
-          role: "assistant",
-          text: messageText,
-          at: new Date().toISOString(),
-          error: "network",
-        });
-      } finally {
-        setSending(false);
+        if (!cancelled) {
+          setFailedLoadIds((prev) => (prev.includes(activeId) ? prev : [...prev, activeId]));
+          showToast("Network error while loading chat.", "error");
+        }
       }
-    },
-    [activeChat, activeId, input, provider, sending],
-  );
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [activeId, chats, failedLoadIds, metas, showToast, sync.mode]);
 
-  const handleComposerKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
-    if (event.key === "Enter" && !event.shiftKey) {
-      event.preventDefault();
-      void sendMessage();
-    }
-  };
+  // Retry pending GitHub chat saves
+  useEffect(() => {
+    if (sync.mode !== "github" || pendingCount === 0) return;
+    const timer = window.setInterval(() => {
+      for (const id of Array.from(pendingRef.current)) void saveFnRef.current(id);
+    }, 15_000);
+    return () => window.clearInterval(timer);
+  }, [pendingCount, sync.mode]);
 
-  const startNewChat = () => {
-    setActiveId(null);
-    setLastError(null);
-    setSidebarOpen(false);
-    textareaRef.current?.focus();
-  };
-
-  const deleteChat = (id: string) => {
-    setChats((previous) => previous.filter((chat) => chat.id !== id));
-    if (activeId === id) setActiveId(null);
-  };
-
-  const renameChat = (id: string, title: string) => {
-    setChats((previous) =>
-      previous.map((chat) => (chat.id === id ? { ...chat, title } : chat)),
+  // Toast auto-dismiss
+  useEffect(() => {
+    if (!toast) return;
+    const timer = window.setTimeout(
+      () => setToast((current) => (current?.id === toast.id ? null : current)),
+      toast.tone === "error" ? 5200 : 3200,
     );
-  };
+    return () => window.clearTimeout(timer);
+  }, [toast]);
 
-  const copyMessage = async (message: AssistantChatMessage) => {
-    try {
-      await navigator.clipboard.writeText(message.text);
-      setCopiedId(message.id);
-      window.setTimeout(() => setCopiedId((current) => (current === message.id ? null : current)), 1500);
-    } catch {
-      // Clipboard can be blocked; silently ignore.
-    }
-  };
+  // Clear pending save timers on unmount
+  useEffect(
+    () => () => {
+      for (const timer of saveTimersRef.current.values()) window.clearTimeout(timer);
+      saveTimersRef.current.clear();
+    },
+    [],
+  );
 
   if (auth === "checking") {
     return (
@@ -610,7 +1112,10 @@ export default function AdminAssistantPage() {
           </form>
           <p className="mt-4 text-center text-[11px] text-zinc-500">
             Same admin session as{" "}
-            <Link href="/admin" className="text-zinc-300 underline underline-offset-2 hover:text-[#ff9800]">
+            <Link
+              href="/admin"
+              className="text-zinc-300 underline underline-offset-2 hover:text-[#ff9800]"
+            >
               Admin Studio
             </Link>
             .
@@ -620,432 +1125,320 @@ export default function AdminAssistantPage() {
     );
   }
 
-  const messages = activeChat?.messages ?? [];
-  const providerBlocked =
-    provider === "groq" && context !== null && !context.providers.groq.configured;
+  const sidebar = (
+    <ChatSidebar
+      chats={sidebarItems}
+      activeId={activeId}
+      sync={syncForSidebar}
+      refreshing={metasLoading}
+      onRefresh={() => void refreshChats(false)}
+      onSelect={selectChat}
+      onNew={startNewChat}
+      onDelete={deleteChat}
+      onRename={(id, title) => patchChat(id, { title })}
+      onTogglePin={(id, pinned) => patchChat(id, { pinned })}
+      onToggleArchive={(id, archived) => patchChat(id, { archived })}
+      onClose={() => setSidebarOpen(false)}
+    />
+  );
+
+  const inspector = (
+    <ContextRail
+      context={context}
+      loading={contextLoading}
+      usage={usage}
+      onRefresh={() => void loadContext()}
+      onClose={() => setInspectorOpen(false)}
+    />
+  );
+
+  const storagePill = sync.mode === "github" ? (
+    <span className="hidden items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-400/[0.07] px-2.5 py-1 font-mono text-[10px] text-emerald-200 md:inline-flex">
+      <Cloud className="h-3 w-3" aria-hidden />
+      GitHub sync
+      {pendingCount > 0 ? (
+        <span className="text-amber-300">· {pendingCount} pending</span>
+      ) : null}
+    </span>
+  ) : sync.mode === "local" ? (
+    <span
+      className="hidden items-center gap-1.5 rounded-full border border-amber-400/25 bg-amber-400/[0.07] px-2.5 py-1 font-mono text-[10px] text-amber-200 md:inline-flex"
+      title={sync.reason}
+    >
+      <HardDrive className="h-3 w-3" aria-hidden />
+      Local only
+    </span>
+  ) : null;
 
   return (
-    <div className="flex h-dvh flex-col overflow-hidden bg-[#08080a] text-zinc-100">
-      {/* Header */}
-      <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-white/[0.08] bg-[#0b0b0e] px-3 sm:px-4">
-        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-          <button
-            type="button"
-            onClick={() => setSidebarOpen(true)}
-            aria-label="Open chat list"
-            className="rounded-md p-2 text-zinc-400 hover:bg-white/[0.06] hover:text-zinc-100 lg:hidden"
-          >
-            <Menu className="h-4 w-4" />
-          </button>
-          <Link
-            href="/admin"
-            className="hidden items-center gap-1.5 rounded-md px-2 py-1.5 text-xs text-zinc-400 transition-colors hover:bg-white/[0.06] hover:text-zinc-100 sm:inline-flex"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Admin Studio
-          </Link>
-          <div className="hidden h-5 w-px bg-white/10 sm:block" />
-          <div className="flex min-w-0 items-center gap-2">
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[#ff9800]/30 bg-[#ff9800]/10 text-[#ff9800]">
-              <Bot className="h-3.5 w-3.5" />
-            </span>
-            <span className="truncate text-sm font-semibold tracking-tight text-zinc-100">
-              AdminAssistant
-            </span>
-            <span className="hidden rounded border border-white/10 bg-white/[0.03] px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.16em] text-zinc-500 md:inline">
-              Phase 1 · read-only
-            </span>
-          </div>
-        </div>
+    <div className="flex h-dvh overflow-hidden bg-[#08080a] text-zinc-100">
+      {/* Desktop sidebar */}
+      <aside className="hidden w-72 shrink-0 border-r border-white/[0.08] lg:block">{sidebar}</aside>
 
-        <div className="flex items-center gap-1.5 sm:gap-2">
-          <span className="hidden items-center gap-1.5 rounded-md border border-white/[0.08] bg-white/[0.03] px-2 py-1 font-mono text-[10px] text-zinc-400 sm:inline-flex">
-            <span
-              className={`h-1.5 w-1.5 rounded-full ${
-                context?.providers.groq.configured ? "bg-emerald-400" : "bg-amber-400"
-              }`}
-            />
-            {context?.providers.groq.configured
-              ? `Groq · ${context.providers.groq.model}`
-              : context
-                ? "Groq not configured"
-                : "Checking provider…"}
-          </span>
-          <button
-            type="button"
-            onClick={startNewChat}
-            className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1.5 text-xs text-zinc-300 transition-colors hover:border-[#ff9800]/40 hover:text-[#ff9800] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800]/60"
+      {/* Mobile sidebar drawer */}
+      <AnimatePresence>
+        {sidebarOpen ? (
+          <motion.div
+            key="sidebar-drawer"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.15 }}
+            className="fixed inset-0 z-50 flex lg:hidden"
           >
-            <Plus className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">New chat</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setInspectorOpen(true)}
-            aria-label="Open context inspector"
-            className="rounded-md p-2 text-zinc-400 hover:bg-white/[0.06] hover:text-zinc-100 xl:hidden"
-          >
-            <Info className="h-4 w-4" />
-          </button>
-        </div>
-      </header>
-
-      <div className="flex min-h-0 flex-1">
-        {/* Desktop sidebar */}
-        <aside className="hidden w-64 shrink-0 border-r border-white/[0.08] lg:block">
-          <ChatSidebar
-            chats={chats}
-            activeId={activeId}
-            onSelect={setActiveId}
-            onNew={startNewChat}
-            onDelete={deleteChat}
-            onRename={renameChat}
-          />
-        </aside>
-
-        {/* Thread + composer */}
-        <main className="flex min-h-0 min-w-0 flex-1 flex-col">
-          <div
-            className="relative min-h-0 flex-1 overflow-y-auto"
-            role="log"
-            aria-live="polite"
-            aria-label="Conversation"
-          >
-            {/* subtle grid backdrop, no glow */}
             <div
+              className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+              onClick={() => setSidebarOpen(false)}
               aria-hidden
-              className="pointer-events-none absolute inset-0 opacity-[0.35]"
-              style={{
-                backgroundImage:
-                  "linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px)",
-                backgroundSize: "44px 44px",
-                maskImage: "linear-gradient(to bottom, black, transparent 70%)",
-                WebkitMaskImage: "linear-gradient(to bottom, black, transparent 70%)",
-              }}
             />
+            <motion.aside
+              initial={reduceMotion ? false : { x: -280 }}
+              animate={{ x: 0 }}
+              exit={reduceMotion ? { opacity: 0 } : { x: -280 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              className="relative z-10 h-full w-[82vw] max-w-xs border-r border-white/[0.08] shadow-2xl"
+              aria-label="Chat history"
+            >
+              {sidebar}
+            </motion.aside>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
 
-            {messages.length === 0 && !sending ? (
-              <div className="relative mx-auto flex min-h-full w-full max-w-3xl flex-col justify-center px-4 py-10 sm:px-6">
-                <div className="mb-2 font-mono text-[10px] uppercase tracking-[0.24em] text-[#ff9800]/80">
-                  TOTT · mission control
-                </div>
-                <h1 className="text-2xl font-semibold tracking-tight text-zinc-100 sm:text-3xl">
-                  Ask the codebase.
+      {/* Main column */}
+      <main className="flex min-w-0 flex-1 flex-col">
+        <header className="flex shrink-0 items-center justify-between gap-2 border-b border-white/[0.08] bg-[#0b0b0e]/90 px-3 py-2.5 backdrop-blur sm:px-4">
+          <div className="flex min-w-0 items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setSidebarOpen(true)}
+              aria-label="Open chat history"
+              className={`${ICON_BTN} lg:hidden`}
+            >
+              <Menu className="h-4 w-4" aria-hidden />
+            </button>
+            <Link
+              href="/admin"
+              aria-label="Back to Admin Studio"
+              className={`${ICON_BTN} hidden sm:inline-flex`}
+              title="Back to Admin Studio"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden />
+            </Link>
+            <span
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#ff9800]/30 bg-[#ff9800]/10 text-[#ff9800]"
+              aria-hidden
+            >
+              <Bot className="h-4 w-4" />
+            </span>
+            <div className="min-w-0 leading-tight">
+              <div className="flex items-center gap-1.5">
+                <h1 className="truncate text-sm font-semibold tracking-tight text-zinc-100">
+                  AdminAssistant
                 </h1>
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-zinc-400">
-                  Grounded answers about TOTT&apos;s code, MongoDB catalogue, link health and trailer
-                  automation. Every claim runs through read-only tools with a visible trace.
-                </p>
-                <div className="mt-4 flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-zinc-500">
-                  <span className="inline-flex items-center gap-1 rounded border border-white/[0.08] bg-white/[0.02] px-2 py-1">
-                    <ShieldCheck className="h-3 w-3 text-emerald-400" />
-                    Read-only
-                  </span>
-                  <span className="rounded border border-white/[0.08] bg-white/[0.02] px-2 py-1">
-                    {context ? `${context.knowledge.files} files indexed` : "Loading snapshot…"}
-                  </span>
-                  <span className="rounded border border-white/[0.08] bg-white/[0.02] px-2 py-1">
-                    {context ? `${context.tools.length} tools` : "…"}
-                  </span>
-                </div>
-
-                <div className="mt-8 grid gap-2 sm:grid-cols-2">
-                  {STARTERS.map((starter) => (
-                    <button
-                      key={starter.label}
-                      type="button"
-                      onClick={() => void sendMessage(starter.prompt)}
-                      disabled={sending || providerBlocked}
-                      className="group rounded-xl border border-white/[0.08] bg-[#0e0e11]/80 p-3.5 text-left transition-colors hover:border-[#ff9800]/35 hover:bg-white/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800]/60 disabled:opacity-50"
-                    >
-                      <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500 transition-colors group-hover:text-[#ff9800]">
-                        {starter.label}
-                      </div>
-                      <div className="mt-1.5 text-[13px] leading-snug text-zinc-300">
-                        {starter.prompt}
-                      </div>
-                    </button>
-                  ))}
-                </div>
+                <span className="hidden rounded border border-[#ff9800]/30 bg-[#ff9800]/10 px-1.5 py-px font-mono text-[9px] uppercase tracking-widest text-[#ff9800] sm:inline">
+                  Phase 2
+                </span>
               </div>
-            ) : (
-              <div className="relative mx-auto w-full max-w-3xl space-y-6 px-4 py-6 sm:px-6">
-                {messages.map((message) => {
-                  const isUser = message.role === "user";
-                  const diagnostic = decodeProviderAttempts(message.attempts);
-                  return (
-                    <motion.div
-                      key={message.id}
-                      initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.18, ease: "easeOut" }}
-                      className={isUser ? "flex justify-end" : ""}
-                    >
-                      {isUser ? (
-                        <div className="max-w-[92%] rounded-2xl rounded-br-md border border-white/[0.08] bg-white/[0.055] px-4 py-3">
-                          <div className="mb-1 flex items-center justify-end gap-1.5 font-mono text-[10px] uppercase tracking-widest text-zinc-500">
-                            You · {formatClock(message.at)}
-                            <User className="h-3 w-3" />
-                          </div>
-                          <div className="whitespace-pre-wrap text-sm leading-relaxed text-zinc-100">
-                            {message.text}
-                          </div>
-                        </div>
-                      ) : (
-                        <div className="group">
-                          <div className="mb-1.5 flex flex-wrap items-center gap-2">
-                            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#ff9800]/90">
-                              Assistant
-                            </span>
-                            {message.provider ? (
-                              <span className="rounded border border-white/[0.08] bg-white/[0.02] px-1.5 py-0.5 font-mono text-[10px] text-zinc-500">
-                                {message.provider}/{message.model}
-                              </span>
-                            ) : null}
-                            <span className="font-mono text-[10px] text-zinc-600">
-                              {formatClock(message.at)}
-                            </span>
-                            {!message.error ? (
-                              <button
-                                type="button"
-                                onClick={() => void copyMessage(message)}
-                                aria-label="Copy reply"
-                                className="rounded p-1 text-zinc-600 opacity-0 transition-opacity hover:bg-white/[0.06] hover:text-zinc-300 focus-visible:opacity-100 group-hover:opacity-100"
-                              >
-                                {copiedId === message.id ? (
-                                  <Check className="h-3 w-3 text-emerald-400" />
-                                ) : (
-                                  <Copy className="h-3 w-3" />
-                                )}
-                              </button>
-                            ) : null}
-                          </div>
-
-                          {message.error ? (
-                            <div
-                              className="flex items-start gap-2.5 rounded-xl border border-red-500/25 bg-red-500/[0.07] px-4 py-3 text-sm text-red-200"
-                              role="alert"
-                            >
-                              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
-                              <div className="min-w-0 space-y-1">
-                                <p className="font-medium text-red-100">Assistant could not answer</p>
-                                <p className="break-words text-[13px] text-red-200/90">{message.text}</p>
-                              </div>
-                            </div>
-                          ) : (
-                            <div className="rounded-2xl rounded-tl-md border border-white/[0.08] bg-[#0e0e11]/85 px-4 py-3">
-                              <AssistantMarkdown text={message.text} />
-                            </div>
-                          )}
-
-                          {diagnostic.length > 0 ? (
-                            <div className="mt-1.5 font-mono text-[10px] text-zinc-600">
-                              attempts · {diagnostic.join(" → ")}
-                            </div>
-                          ) : null}
-
-                          {message.traces && message.traces.length > 0 ? (
-                            <ToolTraceList traces={message.traces} />
-                          ) : null}
-                        </div>
-                      )}
-                    </motion.div>
-                  );
-                })}
-
-                {sending ? (
-                  <div className="flex items-start gap-3" aria-live="polite">
-                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[#ff9800]/30 bg-[#ff9800]/10 text-[#ff9800]">
-                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                    </span>
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2 font-mono text-xs text-zinc-300">
-                        <span>{STATUS_LABELS[statusIndex]}</span>
-                        <motion.span
-                          className="inline-flex gap-0.5"
-                          aria-hidden
-                          animate={reduceMotion ? undefined : { opacity: [0.35, 1, 0.35] }}
-                          transition={{ duration: 1.2, repeat: Infinity }}
-                        >
-                          <span>.</span>
-                          <span>.</span>
-                          <span>.</span>
-                        </motion.span>
-                        <span className="text-zinc-600">{elapsed}s</span>
-                      </div>
-                      <p className="mt-1 text-[11px] text-zinc-500">
-                        Tools run server-side; the trace appears with the reply.
-                      </p>
-                    </div>
-                  </div>
-                ) : null}
-
-                <div ref={bottomRef} />
-              </div>
-            )}
-          </div>
-
-          {/* Composer */}
-          <div className="shrink-0 border-t border-white/[0.08] bg-[#0b0b0e] px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 sm:px-4">
-            <div className="mx-auto w-full max-w-3xl">
-              {context && !context.providers.groq.configured ? (
-                <div className="mb-2 flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/[0.07] px-3 py-2 text-xs text-amber-200">
-                  <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                  <span>
-                    Groq is not configured. Set <code className="font-mono text-amber-100">GROQ_API_KEY</code> on the
-                    server or save a Groq key in Admin → Trailer Automation → Settings.
-                  </span>
-                </div>
-              ) : null}
-              {lastError ? (
-                <div className="mb-2 flex items-center justify-between gap-2 rounded-lg border border-red-500/25 bg-red-500/[0.06] px-3 py-2 text-xs text-red-200">
-                  <span className="min-w-0 break-words">{lastError}</span>
-                  <button
-                    type="button"
-                    onClick={() => setLastError(null)}
-                    className="shrink-0 font-mono text-[10px] uppercase tracking-widest text-red-300 hover:text-red-100"
-                  >
-                    Dismiss
-                  </button>
-                </div>
-              ) : null}
-
-              <form
-                onSubmit={(event) => {
-                  event.preventDefault();
-                  void sendMessage();
-                }}
-                className="rounded-xl border border-white/[0.1] bg-[#101014] transition-colors focus-within:border-[#ff9800]/45"
-              >
-                <label htmlFor="assistant-input" className="sr-only">
-                  Message AdminAssistant
-                </label>
-                <textarea
-                  id="assistant-input"
-                  ref={textareaRef}
-                  value={input}
-                  onChange={(event) => setInput(event.target.value)}
-                  onKeyDown={handleComposerKeyDown}
-                  rows={1}
-                  maxLength={4000}
-                  disabled={sending}
-                  placeholder={
-                    providerBlocked
-                      ? "Configure Groq to start chatting…"
-                      : "Ask about code, database, health, settings…"
-                  }
-                  className="block max-h-[180px] w-full resize-none bg-transparent px-3.5 pt-3 text-sm leading-relaxed text-zinc-100 placeholder:text-zinc-600 focus:outline-none disabled:opacity-60"
-                />
-                <div className="flex flex-wrap items-center justify-between gap-2 px-3 pb-2.5 pt-1.5">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <ProviderSelect
-                      value={provider}
-                      onChange={setProvider}
-                      disabled={sending}
-                      context={context}
-                    />
-                    {input.length > 3000 ? (
-                      <span className="font-mono text-[10px] text-amber-400">
-                        {input.length}/4000
-                      </span>
-                    ) : null}
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="hidden font-mono text-[10px] text-zinc-600 sm:inline">
-                      Enter ↵ send · Shift+Enter newline
-                    </span>
-                    <button
-                      type="submit"
-                      disabled={sending || !input.trim() || providerBlocked}
-                      className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold text-black transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0b0e] disabled:cursor-not-allowed disabled:opacity-40"
-                      style={{ backgroundColor: BRAND }}
-                    >
-                      {sending ? (
-                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                      ) : (
-                        <Send className="h-3.5 w-3.5" />
-                      )}
-                      {sending ? "Working" : "Send"}
-                    </button>
-                  </div>
-                </div>
-              </form>
-              <p className="mt-2 text-center font-mono text-[10px] text-zinc-600">
-                Read-only phase · no database or file changes can be made from chat
+              <p className="hidden truncate text-[11px] text-zinc-500 sm:block">
+                {activeChat ? activeChat.title : "New conversation"}
               </p>
             </div>
           </div>
-        </main>
 
-        {/* Desktop inspector */}
-        <aside className="hidden w-80 shrink-0 border-l border-white/[0.08] xl:block">
-          <ContextRail context={context} loading={contextLoading} onRefresh={() => void loadContext()} />
-        </aside>
-      </div>
-
-      {/* Mobile chat drawer */}
-      <AnimatePresence>
-        {sidebarOpen ? (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.18 }}
-              className="fixed inset-0 z-40 bg-black/60 lg:hidden"
-              onClick={() => setSidebarOpen(false)}
-            />
-            <motion.aside
-              initial={reduceMotion ? false : { x: -290 }}
-              animate={{ x: 0 }}
-              exit={reduceMotion ? { opacity: 0 } : { x: -290 }}
-              transition={{ type: "spring", stiffness: 340, damping: 34 }}
-              className="fixed inset-y-0 left-0 z-50 w-[280px] max-w-[85vw] border-r border-white/[0.08] shadow-2xl lg:hidden"
+          <div className="flex shrink-0 items-center gap-1.5">
+            {storagePill}
+            <span
+              className={`hidden items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] xl:inline-flex ${
+                providerPillOk
+                  ? "border-white/[0.08] bg-white/[0.03] text-zinc-300"
+                  : "border-amber-400/25 bg-amber-400/[0.06] text-amber-200"
+              }`}
+              title="Active provider chain"
             >
-              <ChatSidebar
-                chats={chats}
-                activeId={activeId}
-                onSelect={(id) => {
-                  setActiveId(id);
-                  setSidebarOpen(false);
-                }}
-                onNew={startNewChat}
-                onDelete={deleteChat}
-                onRename={renameChat}
-                onClose={() => setSidebarOpen(false)}
-              />
-            </motion.aside>
-          </>
+              <ShieldCheck className="h-3 w-3" aria-hidden />
+              <span className="max-w-[240px] truncate">{providerPillText}</span>
+            </span>
+            {activeChat ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => exportChat("md")}
+                  className={`${ICON_BTN} hidden sm:inline-flex`}
+                  aria-label="Export chat as Markdown"
+                  title="Export chat as Markdown"
+                >
+                  <FileText className="h-4 w-4" aria-hidden />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => exportChat("json")}
+                  className={`${ICON_BTN} hidden sm:inline-flex`}
+                  aria-label="Export chat as JSON"
+                  title="Export chat as JSON"
+                >
+                  <Braces className="h-4 w-4" aria-hidden />
+                </button>
+              </>
+            ) : null}
+            <button
+              type="button"
+              onClick={() => setInspectorOpen(true)}
+              aria-label="Open context inspector"
+              title="Context inspector"
+              className={`${ICON_BTN} xl:hidden`}
+            >
+              <Info className="h-4 w-4" aria-hidden />
+            </button>
+          </div>
+        </header>
+
+        {lastError ? (
+          <div
+            className="flex shrink-0 items-center justify-between gap-2 border-b border-amber-500/20 bg-amber-500/[0.06] px-3 py-1.5 text-[11px] text-amber-200 sm:px-4"
+            role="status"
+          >
+            <span className="min-w-0 break-words">{lastError}</span>
+            <button
+              type="button"
+              onClick={() => setLastError(null)}
+              className="shrink-0 font-mono text-[10px] uppercase tracking-widest text-amber-300 hover:text-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800]/60"
+            >
+              Dismiss
+            </button>
+          </div>
         ) : null}
-      </AnimatePresence>
+
+        <div className="min-h-0 flex-1 overflow-y-auto">
+          <MessageList
+            messages={messages}
+            {...(activeChat?.summary ? { summary: activeChat.summary } : {})}
+            {...(activeChat?.summaryCoveredCount !== undefined
+              ? { summaryCoveredCount: activeChat.summaryCoveredCount }
+              : {})}
+            sending={sending}
+            statusIndex={statusIndex}
+            elapsed={elapsed}
+            compacting={compacting}
+            loadingChat={chatLoading}
+            reduceMotion={Boolean(reduceMotion)}
+            copiedId={copiedId}
+            context={context}
+            onCopyMessage={(message) => void copyMessage(message)}
+            onProposalUpdate={(messageId, proposal) => {
+              if (activeChat) handleProposalUpdate(activeChat.id, messageId, proposal);
+            }}
+            onToast={(text, tone) => showToast(text, tone)}
+            onOpenImage={(image) => setLightbox(image)}
+            onPickStarter={(prompt) => {
+              setInput(prompt);
+              textareaRef.current?.focus();
+            }}
+            startersDisabled={sending || noProviderReady}
+            bottomRef={bottomRef}
+          />
+        </div>
+
+        <Composer
+          input={input}
+          onInputChange={setInput}
+          onSend={() => void sendMessage()}
+          onCompact={() => {
+            if (activeChat) void compactChat(activeChat);
+            else showToast("No active chat to compact.", "info");
+          }}
+          sending={sending}
+          compacting={compacting}
+          provider={provider}
+          onProviderChange={setProvider}
+          context={context}
+          allowWebSearch={allowWebSearch}
+          onToggleWeb={() => setAllowWebSearch((value) => !value)}
+          attachments={attachments}
+          attaching={attaching}
+          onAddFiles={(files) => void addFiles(files)}
+          onRemoveAttachment={removeAttachment}
+          onOpenAttachment={(image) => setLightbox(image)}
+          messageCount={messages.length}
+          lastError={null}
+          onDismissError={() => setLastError(null)}
+          providerBlocked={providerBlocked}
+          noProviderReady={noProviderReady}
+          textareaRef={textareaRef}
+        />
+      </main>
+
+      {/* Desktop inspector */}
+      <aside className="hidden w-80 shrink-0 border-l border-white/[0.08] xl:block">{inspector}</aside>
 
       {/* Mobile inspector drawer */}
       <AnimatePresence>
         {inspectorOpen ? (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.18 }}
-              className="fixed inset-0 z-40 bg-black/60 xl:hidden"
+          <motion.div
+            key="inspector-drawer"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.15 }}
+            className="fixed inset-0 z-50 flex justify-end xl:hidden"
+          >
+            <div
+              className="absolute inset-0 bg-black/70 backdrop-blur-sm"
               onClick={() => setInspectorOpen(false)}
+              aria-hidden
             />
             <motion.aside
-              initial={reduceMotion ? false : { x: 330 }}
+              initial={reduceMotion ? false : { x: 320 }}
               animate={{ x: 0 }}
-              exit={reduceMotion ? { opacity: 0 } : { x: 330 }}
-              transition={{ type: "spring", stiffness: 340, damping: 34 }}
-              className="fixed inset-y-0 right-0 z-50 w-[320px] max-w-[90vw] border-l border-white/[0.08] shadow-2xl xl:hidden"
+              exit={reduceMotion ? { opacity: 0 } : { x: 320 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              className="relative z-10 h-full w-[86vw] max-w-sm border-l border-white/[0.08] shadow-2xl"
+              aria-label="Context inspector"
             >
-              <ContextRail
-                context={context}
-                loading={contextLoading}
-                onRefresh={() => void loadContext()}
-                onClose={() => setInspectorOpen(false)}
-              />
+              {inspector}
             </motion.aside>
-          </>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+
+      <ImageLightbox image={lightbox} onClose={closeLightbox} />
+
+      {/* Toast */}
+      <AnimatePresence>
+        {toast ? (
+          <motion.div
+            key={toast.id}
+            initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
+            transition={{ duration: 0.18 }}
+            role={toast.tone === "error" ? "alert" : "status"}
+            aria-live={toast.tone === "error" ? "assertive" : "polite"}
+            className={`fixed bottom-4 left-1/2 z-[80] flex max-w-[92vw] -translate-x-1/2 items-center gap-2 rounded-lg border px-3 py-2 text-xs shadow-2xl ${
+              toast.tone === "ok"
+                ? "border-emerald-400/30 bg-[#0e1a14] text-emerald-100"
+                : toast.tone === "error"
+                  ? "border-red-400/35 bg-[#1a0e0e] text-red-100"
+                  : "border-white/[0.12] bg-[#141418] text-zinc-200"
+            }`}
+          >
+            {toast.tone === "ok" ? (
+              <Check className="h-3.5 w-3.5 shrink-0 text-emerald-300" aria-hidden />
+            ) : toast.tone === "error" ? (
+              <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-red-300" aria-hidden />
+            ) : (
+              <Info className="h-3.5 w-3.5 shrink-0 text-zinc-400" aria-hidden />
+            )}
+            <span className="min-w-0 break-words">{toast.text}</span>
+            <button
+              type="button"
+              onClick={() => setToast(null)}
+              aria-label="Dismiss notification"
+              className="ml-1 shrink-0 rounded p-0.5 text-current opacity-60 hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800]/60"
+            >
+              <X className="h-3 w-3" aria-hidden />
+            </button>
+          </motion.div>
         ) : null}
       </AnimatePresence>
     </div>

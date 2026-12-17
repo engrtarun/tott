@@ -11,6 +11,13 @@ import { groqFallbackChain, isGroqModelRetryableError } from "@/lib/groq-models"
 import { listModels, resolveProviderKey } from "@/lib/settings-store";
 import type { ProviderAttempt } from "./types";
 import { errorClassFor } from "./protocol";
+import {
+  DEFAULT_RATE_LIMIT_COOLDOWN_MS,
+  cooldownMsFor,
+  formatProviderError,
+  markModelCooldown,
+  modelCooldownRemainingMs,
+} from "./rate-limit";
 
 export {
   deriveTitle,
@@ -72,6 +79,8 @@ type RawCall = {
   error?: string;
   model: string;
   toolCalls?: ProviderToolCall[];
+  /** Cooldown suggested by a 429 (`retry-after` header or error body hint). */
+  retryAfterMs?: number;
 };
 
 function normalizeToolCalls(raw: unknown): ProviderToolCall[] {
@@ -112,12 +121,17 @@ async function readCompletion(
     } catch {
       // keep the raw prefix
     }
+    const retryAfterMs =
+      response.status === 429
+        ? cooldownMsFor(response.status, response.headers?.get("retry-after"), detail)
+        : undefined;
     return {
       ok: false,
       status: response.status,
       text: "",
-      error: `${response.status}: ${detail}`,
+      error: formatProviderError(response.status, detail, retryAfterMs),
       model,
+      ...(retryAfterMs ? { retryAfterMs } : {}),
     };
   }
 
@@ -293,9 +307,13 @@ function isToolLoopRetryable(error: string): boolean {
   return /tool choice|tool call|tool_calls|tool use/i.test(error);
 }
 
+function cooldownFailure(provider: string, model: string, remainingMs: number): string {
+  return `${provider}: 429: rate limit — ${model} cooling down, retry in ~${Math.max(1, Math.ceil(remainingMs / 1000))}s`;
+}
+
 export async function chatComplete({
   messages,
-  maxTokens = 2400,
+  maxTokens = 1200,
   temperature = 0.2,
   provider = "auto",
   tools,
@@ -317,54 +335,74 @@ export async function chatComplete({
         continue;
       }
 
-      let call = await callGroq(apiKey, model, messages, maxTokens, temperature, tools);
-      attempts.push({
-        provider: "groq",
-        model,
-        ok: call.ok,
-        ms: Date.now() - started,
-        ...(call.ok ? {} : { errorClass: errorClassFor(call.status, call.error ?? "") }),
-      });
-      if (call.ok) {
-        return {
-          ok: true,
-          text: call.text,
-          provider: "groq",
-          model,
-          attempts,
-          ...(call.toolCalls ? { toolCalls: call.toolCalls } : {}),
-        };
-      }
-      let lastGroqError = call.error ?? "Groq failed";
+      // Groq rate limits are per model (Free plan: 8K TPM / 10 RPM), so when
+      // one model is rate limited we try a small fallback slice. Models with
+      // a live cooldown are skipped entirely instead of being hammered.
+      const available = await listModels("groq", apiKey).catch(() => []);
+      const chain = groqFallbackChain(model, available).slice(0, 3);
+      let lastGroqError = "";
+      let lastCooldown = 0;
+      let rateLimited = 0;
+      let tried = 0;
 
-      // Groq rate limits are per model, and gpt-oss tool-call glitches are
-      // model-specific. A second model usually keeps the turn alive; auth
-      // errors are never retried.
-      if (isGroqModelRetryableError(lastGroqError) || isToolLoopRetryable(lastGroqError)) {
-        const available = await listModels("groq", apiKey).catch(() => []);
-        const chain = groqFallbackChain(model, available).filter((name) => name !== model).slice(0, 2);
-        for (const fallbackModel of chain) {
-          const fallbackStarted = Date.now();
-          call = await callGroq(apiKey, fallbackModel, messages, maxTokens, temperature, tools);
-          attempts.push({
+      for (const candidate of chain) {
+        const remaining = modelCooldownRemainingMs("groq", candidate);
+        if (remaining > 0) {
+          lastCooldown = Math.max(lastCooldown, remaining);
+          continue;
+        }
+        if (rateLimited >= 2) break;
+        tried += 1;
+        const callStarted = Date.now();
+        const call = await callGroq(apiKey, candidate, messages, maxTokens, temperature, tools);
+        attempts.push({
+          provider: "groq",
+          model: candidate,
+          ok: call.ok,
+          ms: Date.now() - callStarted,
+          ...(call.ok ? {} : { errorClass: errorClassFor(call.status, call.error ?? "") }),
+        });
+        if (call.ok) {
+          return {
+            ok: true,
+            text: call.text,
             provider: "groq",
-            model: fallbackModel,
-            ok: call.ok,
-            ms: Date.now() - fallbackStarted,
-            ...(call.ok ? {} : { errorClass: errorClassFor(call.status, call.error ?? "") }),
-          });
-          if (call.ok) {
-            return {
-              ok: true,
-              text: call.text,
-              provider: "groq",
-              model: fallbackModel,
-              attempts,
-              ...(call.toolCalls ? { toolCalls: call.toolCalls } : {}),
-            };
-          }
-          lastGroqError = call.error ?? lastGroqError;
-          if (!isGroqModelRetryableError(lastGroqError) && !isToolLoopRetryable(lastGroqError)) break;
+            model: candidate,
+            attempts,
+            ...(call.toolCalls ? { toolCalls: call.toolCalls } : {}),
+          };
+        }
+        lastGroqError = call.error ?? "Groq failed";
+        if (call.status === 429) {
+          rateLimited += 1;
+          lastCooldown = Math.max(
+            lastCooldown,
+            markModelCooldown(
+              "groq",
+              candidate,
+              call.retryAfterMs ?? DEFAULT_RATE_LIMIT_COOLDOWN_MS,
+            ),
+          );
+        }
+        // Auth/validation errors are never retried on another model. Tool
+        // loop glitches and model/quota errors may try the next candidate.
+        if (!isGroqModelRetryableError(lastGroqError) && !isToolLoopRetryable(lastGroqError)) {
+          break;
+        }
+      }
+
+      if (!lastGroqError) {
+        lastGroqError =
+          lastCooldown > 0
+            ? cooldownFailure("Groq", model, lastCooldown).replace(/^Groq:\s*/, "")
+            : tried === 0
+              ? "no Groq model available"
+              : "Groq failed";
+      } else if (rateLimited > 0 && lastCooldown > 0) {
+        // Make sure the surfaced error carries the cooldown hint even when the
+        // final error came from a different failure mode.
+        if (!/retry in/i.test(lastGroqError)) {
+          lastGroqError = `${lastGroqError} (retry in ~${Math.max(1, Math.ceil(lastCooldown / 1000))}s)`;
         }
       }
       failures.push(`Groq: ${lastGroqError}`);
@@ -377,6 +415,11 @@ export async function chatComplete({
       if (!apiKey) {
         attempts.push({ provider: "openrouter", model, ok: false, ms: 0, errorClass: "config" });
         failures.push("OpenRouter: OPENROUTER_API_KEY is not configured");
+        continue;
+      }
+      const cooldown = modelCooldownRemainingMs("openrouter", model);
+      if (cooldown > 0) {
+        failures.push(cooldownFailure("OpenRouter", model, cooldown));
         continue;
       }
       const call = await callOpenRouter(apiKey, model, messages, maxTokens, temperature, tools);
@@ -397,6 +440,13 @@ export async function chatComplete({
           ...(call.toolCalls ? { toolCalls: call.toolCalls } : {}),
         };
       }
+      if (call.status === 429) {
+        markModelCooldown(
+          "openrouter",
+          model,
+          call.retryAfterMs ?? DEFAULT_RATE_LIMIT_COOLDOWN_MS,
+        );
+      }
       failures.push(`OpenRouter: ${call.error ?? "failed"}`);
       continue;
     }
@@ -405,6 +455,11 @@ export async function chatComplete({
     if (!qwenBridgeUrl() || !qwenChatEnabled()) {
       attempts.push({ provider: "qwen", model, ok: false, ms: 0, errorClass: "config" });
       failures.push("Qwen: chat not enabled (set QWEN_CHAT_ENABLED=true after the bridge exposes /v1/chat/completions)");
+      continue;
+    }
+    const cooldown = modelCooldownRemainingMs("qwen", model);
+    if (cooldown > 0) {
+      failures.push(cooldownFailure("Qwen", model, cooldown));
       continue;
     }
     const call = await callQwen(model, messages, maxTokens, temperature, tools);
@@ -425,6 +480,9 @@ export async function chatComplete({
         ...(call.toolCalls ? { toolCalls: call.toolCalls } : {}),
       };
     }
+    if (call.status === 429) {
+      markModelCooldown("qwen", model, call.retryAfterMs ?? DEFAULT_RATE_LIMIT_COOLDOWN_MS);
+    }
     failures.push(`Qwen: ${call.error ?? "failed"}`);
   }
 
@@ -434,7 +492,7 @@ export async function chatComplete({
     provider: "none",
     model: "",
     attempts,
-    error: failures.join(" · ").slice(0, 600) || "No provider configured",
+    error: failures.join(" · ").slice(0, 700) || "No provider configured",
   };
 }
 
