@@ -55,6 +55,7 @@ jobs:
         env:
           TOTT_SITE_URL: ${{ vars.TOTT_SITE_URL }}
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          FORCE_PREPARE: ${{ github.event_name == 'workflow_dispatch' && 'true' || 'false' }}
         run: |
           if [ -z "$TOTT_SITE_URL" ]; then
             echo "Set the TOTT_SITE_URL repository variable (for example https://tottorignal.pages.dev)."
@@ -72,4 +73,4 @@ jobs:
             -X POST "${TOTT_SITE_URL%/}/api/upcoming/prepare" \
             -H "Authorization: Bearer $CRON_SECRET" \
             -H "Content-Type: application/json" \
-            -d '{"trigger":"cron"}'
+            -d "{\"trigger\":\"cron\",\"force\":${FORCE_PREPARE}}"

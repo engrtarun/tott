@@ -36,6 +36,10 @@ export async function POST(request: Request) {
 
   const dryRun = role.admin && body.dryRun === true;
   const trigger = role.cron && !role.admin ? "cron" : "admin";
+  // Manual "Run workflow" dispatches send force:true so an operator can verify
+  // or refill the slate immediately instead of waiting for the planner window
+  // and failure backoff. Scheduled hourly ticks never send it and stay gated.
+  const force = role.cron && !role.admin && body.force === true;
   // Local-only fixture slate so the planner pipeline can be exercised without
   // a Groq key during `npm run dev` (never honored in production).
   const devSlate =
@@ -45,7 +49,7 @@ export async function POST(request: Request) {
 
   try {
     const outcome = await runUpcomingPrepare({
-      trigger,
+      trigger: force ? "workflow-dispatch" : trigger,
       dryRun,
       ...(devSlate !== undefined ? { devSlate } : {}),
     });

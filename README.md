@@ -195,11 +195,15 @@ the queue.
   (same value as the Pages secret). `.github/workflows/next-on-tott.yml` runs
   hourly at `:30` UTC (on the IST hour): every tick publishes due titles, and
   from 9:00 AM IST (default) prepares tomorrow's slate for the 8:00 AM IST
-  drop. A good slate is not re-planned for 18 hours; an empty failed run
-  retries after 1 hour and a partial slate tops up after 2 hours.
+  drop. A good slate is not re-planned for 18 hours; a failed run retries on
+  the next hourly tick (45-minute backoff) and a partial slate tops up after
+  2 hours.
 - Manual check: GitHub Actions → **Next on ToTT schedule** → Run workflow with
-  `mode: prepare` or `publish`, or use **Dry-run preview** / **Run planner now**
-  in `/admin/releases`.
+  `mode: prepare` or `publish`. A manual dispatch sends `force: true`, which
+  bypasses the planner window/backoff once (while still respecting batch size
+  and already-scheduled counts) so you can test the planner immediately; use
+  **Dry-run preview** / **Run planner now** in `/admin/releases` for the same
+  from the studio.
 
 ### Artwork and 2:3 posters (Workers AI)
 
