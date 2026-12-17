@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T15:35:23.729Z",
+  "updatedAt": "2026-12-17T16:35:43.263Z",
   "settings": {
     "autoPrepare": true,
     "autoPublish": true,
@@ -244,6 +244,126 @@
     }
   ],
   "runs": [
+    {
+      "id": "mxrs5qjw-5s6rdc",
+      "kind": "prepare",
+      "startedAt": "2026-12-17T16:35:10.892Z",
+      "finishedAt": "2026-12-17T16:35:27.188Z",
+      "trigger": "workflow-dispatch",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "targetPublishAt": "2026-12-18T02:30:00.000Z",
+      "status": "error",
+      "summary": {
+        "requested": 3,
+        "proposed": 7,
+        "accepted": 0,
+        "rejected": 7,
+        "published": 0,
+        "failed": 0
+      },
+      "providerError": "No proposed title passed free/embeddable trailer + movie + 9:16 poster verification.",
+      "items": [
+        {
+          "title": "Anari",
+          "year": "1959",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer I3_DYnuHjtI: published in 2015, outside the 1958–1960 release window",
+          "failures": [
+            "trailer I3_DYnuHjtI: published in 2015, outside the 1958–1960 release window",
+            "trailer O23FlrsMSgg: published in 2022, outside the 1958–1960 release window",
+            "trailer LYcUV7Ude9o: published in 2017, outside the 1958–1960 release window",
+            "trailer luyxdtbnw0g: published in 2026, outside the 1958–1960 release window",
+            "trailer 41yxYBnsnLg: video does not allow embedding; published in 2023, outside the 1958–1960 release window",
+            "trailer Wt8JP6XiTFU: published in 2023, outside the 1958–1960 release window",
+            "trailer r6v5uIEwypM: duration is too short to be a trailer; published in 2026, outside the 1958–1960 release window",
+            "trailer 6SsJmFUeGTU: title does not identify a trailer; published in 2012, outside the 1958–1960 release window"
+          ]
+        },
+        {
+          "title": "Chandrawal",
+          "year": "1984",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer 4yKrLzft5HM: title does not identify a trailer; duration is too short to be a trailer; published in 2025, outside the 1983–1985 release window",
+          "failures": [
+            "trailer 4yKrLzft5HM: title does not identify a trailer; duration is too short to be a trailer; published in 2025, outside the 1983–1985 release window",
+            "trailer imuI6K_VqB4: title does not identify a trailer; published in 2019, outside the 1983–1985 release window",
+            "trailer _sB6be7GFi4: published in 2012, outside the 1983–1985 release window",
+            "trailer g0W46uMc0RQ: title does not identify a trailer; published in 2012, outside the 1983–1985 release window"
+          ]
+        },
+        {
+          "title": "The Way Home",
+          "year": "2002",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer QHZHdgXIl2E: published in 2009, outside the 2001–2003 release window",
+          "failures": [
+            "trailer QHZHdgXIl2E: published in 2009, outside the 2001–2003 release window",
+            "trailer C-DkzeMO584: duration is too short to be a trailer; published in 2025, outside the 2001–2003 release window",
+            "trailer iCnw_L-s3S8: title does not identify a trailer; duration is too long to be a trailer; published in 2013, outside the 2001–2003 release window",
+            "trailer kJlXUl9o5Bg: duration is too short to be a trailer; published in 2023, outside the 2001–2003 release window",
+            "trailer BaJzRyQSHJQ: duration is too short to be a trailer; published in 2022, outside the 2001–2003 release window",
+            "trailer 0wwfGnmyFQo: published in 2021, outside the 2001–2003 release window",
+            "trailer p3FeekFJsiQ: duration is too short to be a trailer; published in 2026, outside the 2001–2003 release window",
+            "trailer p8KdBgny0k4: title does not identify a trailer; published in 2023, outside the 2001–2003 release window"
+          ]
+        },
+        {
+          "title": "Night of the Living Dead",
+          "year": "1968",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer o7xO_ciIEeA: published in 2018, outside the 1967–1969 release window",
+          "failures": [
+            "trailer o7xO_ciIEeA: published in 2018, outside the 1967–1969 release window",
+            "trailer pd5a0gs-UCQ: published in 2018, outside the 1967–1969 release window",
+            "trailer V5XwrRFP7Zw: published in 2018, outside the 1967–1969 release window",
+            "trailer 6OyMC_EYPnU: published in 2026, outside the 1967–1969 release window",
+            "trailer QatjnHgAK0g: published in 2026, outside the 1967–1969 release window",
+            "trailer bZw-7qdFJe8: published in 2026, outside the 1967–1969 release window",
+            "trailer fVsbPBAWCGY: published in 2019, outside the 1967–1969 release window",
+            "trailer 0UQKwTCZlwg: published in 2022, outside the 1967–1969 release window"
+          ]
+        },
+        {
+          "title": "Muthal Mariyathai",
+          "year": "1981",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer Z6qisput4wI: published in 2017, outside the 1980–1982 release window",
+          "failures": [
+            "trailer Z6qisput4wI: published in 2017, outside the 1980–1982 release window",
+            "trailer f0cutfGERag: title does not identify a trailer; published in 2024, outside the 1980–1982 release window",
+            "trailer ItGkJGo1_D0: title does not identify a trailer; published in 2022, outside the 1980–1982 release window",
+            "trailer nyJQKjTeDKY: title does not identify a trailer; published in 2024, outside the 1980–1982 release window",
+            "trailer 2bcDq3oFVdQ: title does not identify a trailer; published in 2020, outside the 1980–1982 release window"
+          ]
+        },
+        {
+          "title": "Jab Pyar Kisi Se Hota Hai",
+          "year": "1961",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer MLUWt4l1RaY: title does not identify a trailer; published in 2022, outside the 1960–1962 release window",
+          "failures": [
+            "trailer MLUWt4l1RaY: title does not identify a trailer; published in 2022, outside the 1960–1962 release window",
+            "trailer W7YO1I2woKE: title does not identify a trailer; published in 2026, outside the 1960–1962 release window"
+          ]
+        },
+        {
+          "title": "Nadodikkattu",
+          "year": "1987",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer oyCq726sVdI: published in 2022, outside the 1986–1988 release window",
+          "failures": [
+            "trailer oyCq726sVdI: published in 2022, outside the 1986–1988 release window",
+            "trailer pUeu-dwgmhw: title does not identify a trailer; published in 2026, outside the 1986–1988 release window",
+            "trailer 72sSCySxObU: title does not identify a trailer; published in 2026, outside the 1986–1988 release window",
+            "trailer NU2hFYfixXU: title does not identify a trailer; duration is too short to be a trailer; published in 2026, outside the 1986–1988 release window",
+            "trailer KmAndOUenMA: published in 2024, outside the 1986–1988 release window",
+            "trailer 0hwaU2Fi5QQ: published in 2018, outside the 1986–1988 release window",
+            "trailer M6c5brnH9-E: video does not allow embedding; title does not identify a trailer; duration is too short to be a trailer"
+          ]
+        }
+      ]
+    },
     {
       "id": "mxrq0lg9-2rfcic",
       "kind": "prepare",
