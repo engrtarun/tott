@@ -718,11 +718,145 @@ async function refresh(session) {
 
   await writeAtomic(SESSION_FILE, JSON.stringify(next, null, 2));
   await writeAtomic(TOKEN_FILE, access);
+  // Persist the rotation everywhere BEFORE returning: Render's env is what the
+  // next boot reads, and a running bridge keeps its own copy on disk. Without
+  // this, a deploy or spin-down after any rotation boots a revoked token and
+  // the only cure is a fresh browser login.
+  await syncAfterRotate(next);
   return { token: access, expiresAt };
+}
+
+// ------------------------------------------------- session sync (both sides)
+// One refresh_token chain, three holders: this machine, the Render container's
+// disk, and Render's QWEN_SESSION_JSON (what every future boot starts from).
+// A rotation revokes the previous link, so the holders must converge:
+//   local refresh  -> PUT the running bridge's disk + Render env (save-only)
+//   bridge refresh -> same code path runs here on Render and pushes the env
+//   local ensure   -> pull the bridge first and adopt anything newer
+// Render's env PUT is save-only (verified against the official API reference
+// and live deploys on 2026-12-17), so none of this restarts the bridge.
+
+const ON_RENDER = process.env.RENDER === "true";
+
+async function tempRead(name) {
+  const dir = process.env.TEMP || process.env.TMP || "";
+  if (!dir) return "";
+  try {
+    return (await readFile(path.join(dir, name), "utf8")).trim();
+  } catch {
+    return "";
+  }
+}
+
+function stripSlash(url) {
+  return String(url || "").trim().replace(/\/+$/, "");
+}
+
+/** Live bridge base URL: env first, then the local staging file. */
+async function bridgeBase() {
+  const fromEnv = stripSlash(process.env.QWEN_IMAGE_URL || process.env.QWEN_BRIDGE_URL);
+  if (fromEnv) return fromEnv;
+  return stripSlash(await tempRead("tott_bridge_url.txt"));
+}
+
+async function bridgeBearer() {
+  const fromEnv = (process.env.QWEN_IMAGE_TOKEN || process.env.QWEN_BRIDGE_TOKEN || "").trim();
+  if (fromEnv) return fromEnv;
+  return tempRead("tott_bridge_token.txt");
+}
+
+/** Adopt a newer session from the running bridge (it rotates on its own). */
+async function pullFromBridge() {
+  if (ON_RENDER) return false;
+  const base = await bridgeBase();
+  const token = await bridgeBearer();
+  if (!base || !token) return false;
+  try {
+    const res = await fetch(`${base}/v1/session`, {
+      headers: { authorization: `Bearer ${token}` },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) return false; // old bridge without the endpoint, asleep, ...
+    const body = await res.json().catch(() => null);
+    const remote = body?.session;
+    if (!remote || typeof remote !== "object" || !remote.token) return false;
+    const local = await readJson(SESSION_FILE, {});
+    const remoteAt = Number(remote.refreshed_at || 0);
+    if (remoteAt <= Number(local?.refreshed_at || 0)) return false;
+    await writeAtomic(SESSION_FILE, JSON.stringify(remote, null, 2));
+    await writeAtomic(TOKEN_FILE, String(remote.token));
+    log(`  sync: adopted bridge session (refreshed ${new Date(remoteAt * 1000).toISOString()})`);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Persist a rotated session everywhere it has to survive:
+ *   1. Render's QWEN_SESSION_JSON — the only copy a future boot can read.
+ *      Skipped once env_pushed_at >= refreshed_at (no redundant PUTs).
+ *   2. The running bridge's disk via PUT /v1/session (local pushes only).
+ * Non-fatal everywhere: a failed sync costs a later retry, never the refresh.
+ */
+async function syncAfterRotate(next) {
+  try {
+    if (Number(next.env_pushed_at || 0) < Number(next.refreshed_at || 0)) {
+      const key = await renderApiKey();
+      if (key) {
+        const stamped = { ...next, env_pushed_at: next.refreshed_at };
+        const res = await fetch(
+          `${RENDER_API_BASE}/services/${RENDER_SERVICE}/env-vars/QWEN_SESSION_JSON`,
+          {
+            method: "PUT",
+            headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
+            body: JSON.stringify({ value: JSON.stringify(stamped) }),
+            signal: AbortSignal.timeout(15_000),
+          },
+        );
+        if (res.ok) {
+          next.env_pushed_at = stamped.env_pushed_at;
+          await writeAtomic(SESSION_FILE, JSON.stringify(next, null, 2));
+          log("  sync: Render env updated (save-only, no redeploy).");
+        } else if (res.status === 429) {
+          log(
+            `  sync: Render env rate-limited (Retry-After ${res.headers.get("retry-after") ?? "?"}s) — next refresh retries.`,
+          );
+        } else {
+          log(`  sync: Render env PUT HTTP ${res.status} — next refresh retries.`);
+        }
+      }
+    }
+  } catch (error) {
+    log(`  sync: Render env failed: ${String(error?.message || error).slice(0, 140)}`);
+  }
+
+  try {
+    if (!ON_RENDER) {
+      const base = await bridgeBase();
+      const token = await bridgeBearer();
+      if (base && token) {
+        const res = await fetch(`${base}/v1/session`, {
+          method: "PUT",
+          headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
+          body: JSON.stringify(next),
+          signal: AbortSignal.timeout(10_000),
+        });
+        if (res.ok) log("  sync: running bridge session updated.");
+        else if (res.status !== 404) log(`  sync: bridge PUT HTTP ${res.status}`);
+      }
+    }
+  } catch (error) {
+    log(`  sync: bridge PUT failed: ${String(error?.message || error).slice(0, 140)}`);
+  }
 }
 
 /** Idempotent: returns immediately when the token still has >3 minutes. */
 async function ensure({ force = false, json = false } = {}) {
+  // The bridge rotates the same chain on its side; adopt its newest link
+  // BEFORE deciding whether a refresh is needed (local machine only — on
+  // Render this would be the bridge pulling itself).
+  await pullFromBridge();
   const session = await readJson(SESSION_FILE);
   if (!session) {
     throw new Error("No .qwen/session.json yet. Run `npm run qwen:session` first.");
@@ -854,9 +988,14 @@ try {
     const result = await pushSessionToRender();
     if (json) log(JSON.stringify(result));
   } else if (command === "ensure") await ensure({ force: argv.includes("--force"), json });
-  else if (command === "status") await status({ json });
+  else if (command === "sync") {
+    // Pull the bridge's newest rotation, refresh locally if still needed, and
+    // push both directions. Safe to run from a cron: idempotent, non-fatal.
+    await pullFromBridge();
+    await ensure({ force: false, json });
+  } else if (command === "status") await status({ json });
   else {
-    log("usage: node scripts/qwen-session.mjs [capture|push|status|ensure] [--json] [--force]");
+    log("usage: node scripts/qwen-session.mjs [capture|push|sync|status|ensure] [--json] [--force]");
     process.exitCode = 2;
   }
 } catch (error) {

@@ -438,6 +438,23 @@ def _reference_input(image: str):
 # the effort level pick Fast/Auto.
 QWEN_THINKING_KWARGS = {"reasoning_effort": "medium", "thinking_mode": "Thinking"}
 
+# Text chat for the AdminAssistant (OpenAI-compatible, POST /v1/chat/completions).
+# The mode argument mirrors the web UI's Auto/Thinking/Fast dropdown and maps
+# onto the two knobs qwen-reverse exposes: reasoning_effort gates thinking
+# entirely at "none", and thinking_mode pins the flavour (client.py:
+# `_thinking_mode = thinking_mode or ("Fast" if effort == "low" else "Auto")`).
+# Default stays Thinking — every Qwen call in this project runs in Thinking.
+QWEN_CHAT_MODEL = os.environ.get("QWEN_CHAT_MODEL", "qwen3.8-max").strip() or "qwen3.8-max"
+CHAT_MODE_KWARGS = {
+    "thinking": {"reasoning_effort": "medium", "thinking_mode": "Thinking"},
+    "auto": {"reasoning_effort": "medium", "thinking_mode": "Auto"},
+    "fast": {"reasoning_effort": "low", "thinking_mode": "Fast"},
+}
+DEFAULT_CHAT_MODE = "thinking"
+# Thinking answers can run long; the assistant's own fetch aborts at 60s, so
+# the bridge must answer inside that window or the turn dies client-side.
+CHAT_TIMEOUT_S = 55
+
 
 async def generate_qwen(prompt: str, ratio: str, image: Optional[str]) -> list[dict]:
     from qwen_reverse import Image, ImageEdit
@@ -581,6 +598,59 @@ async def save_session(body: SessionPayload) -> JSONResponse:
     )
 
 
+# ------------------------------------------------------------- session sync
+# One refresh_token chain, three holders: the local machine, this container's
+# disk, and Render's QWEN_SESSION_JSON (what a future boot reads). A rotation
+# revokes the previous link, so scripts/qwen-session.mjs converges them:
+# GET adopts this container's newest rotation locally; PUT pushes a newer link
+# into a running container without a redeploy. Both are bearer-protected by
+# the standard middleware (not in PUBLIC_PATHS). Values are never logged.
+
+@app.get("/v1/session")
+async def get_session() -> JSONResponse:
+    session = _read_session()
+    return JSONResponse(
+        {"ok": True, "session": dict(session), "server_time": int(time.time())}
+    )
+
+
+@app.put("/v1/session")
+async def put_session(request: Request) -> JSONResponse:
+    bad = {"error": {"type": "invalid_request_error"}}
+    try:
+        payload = await request.json()
+    except Exception:  # noqa: BLE001 - malformed body, not a secret
+        return JSONResponse({**bad, "error": {**bad["error"], "message": "Body must be JSON"}}, status_code=400)
+    if not isinstance(payload, dict) or not (
+        payload.get("cookie") or payload.get("refresh_token")
+    ):
+        return JSONResponse(
+            {**bad, "error": {**bad["error"], "message": "Session must carry cookie or refresh_token"}},
+            status_code=400,
+        )
+    raw = json.dumps(payload)
+    if len(raw) > 512_000:
+        return JSONResponse(
+            {**bad, "error": {**bad["error"], "message": "Session payload too large"}},
+            status_code=413,
+        )
+    os.makedirs(os.path.dirname(SESSION_FILE), exist_ok=True)
+    tmp = f"{SESSION_FILE}.{os.getpid()}.tmp"
+    with open(tmp, "w", encoding="utf-8") as handle:
+        handle.write(raw)
+    os.replace(tmp, SESSION_FILE)  # atomic: a generation never reads a half file
+    try:
+        os.chmod(SESSION_FILE, 0o600)
+    except OSError:
+        pass
+    token = str(payload.get("token") or "").strip()
+    if token:
+        with open(os.path.join(REPO_ROOT, ".qwen", "token.txt"), "w", encoding="utf-8") as handle:
+            handle.write(token)
+    _session_cache["mtime"] = None  # mtime changed anyway; be explicit
+    return JSONResponse({"ok": True, "refreshed_at": payload.get("refreshed_at")})
+
+
 @app.get("/health")
 async def health() -> dict:
     session = _read_session()
@@ -605,6 +675,11 @@ async def health() -> dict:
         "model": QWEN_MODEL if active_provider() == "qwen" else POLLINATIONS_MODEL,
         # Only qwen-reverse can take a reference image, and only with a live token.
         "supports_image": active_provider() == "qwen" and authenticated,
+        # Text chat via /v1/chat/completions (AdminAssistant provider #3).
+        "chat_supported": True,
+        "qwen_chat_model": QWEN_CHAT_MODEL,
+        "chat_modes": sorted(CHAT_MODE_KWARGS),
+        "default_chat_mode": DEFAULT_CHAT_MODE,
     }
 
 
@@ -621,6 +696,185 @@ async def models() -> dict:
             }
         ],
     }
+
+
+# ------------------------------------------------------------------ chat
+class ChatMessageModel(BaseModel):
+    role: str
+    content: Optional[str] = None
+    tool_calls: Optional[list] = None
+    tool_call_id: Optional[str] = None
+    name: Optional[str] = None
+
+
+class ChatRequest(BaseModel):
+    model: Optional[str] = None
+    messages: list[ChatMessageModel]
+    stream: bool = False
+    max_tokens: Optional[int] = None
+    temperature: Optional[float] = None
+    tools: Optional[list] = None
+    # "fast" | "auto" | "thinking" (case-insensitive); `thinking_mode` accepted
+    # as an alias so callers copied from other Qwen clients keep working.
+    mode: Optional[str] = None
+    thinking_mode: Optional[str] = None
+
+
+def _chat_error(message: str, err_type: str, status: int) -> JSONResponse:
+    return JSONResponse({"error": {"message": message, "type": err_type}}, status_code=status)
+
+
+@app.post("/v1/chat/completions")
+async def chat_completions(body: ChatRequest) -> JSONResponse:
+    """OpenAI-compatible text chat over the Qwen web session.
+
+    Non-stream only (the assistant always sends stream=false); returns the
+    standard choices/usage envelope plus `provider`, `mode`, and — when the
+    model produced them — `reasoning` and `images` so the UI can render a
+    thinking trace or an inline picture without a second endpoint.
+    """
+    raw_mode = (body.mode or body.thinking_mode or DEFAULT_CHAT_MODE).strip().lower()
+    if raw_mode not in CHAT_MODE_KWARGS:
+        return _chat_error(
+            f"mode must be one of: {', '.join(sorted(CHAT_MODE_KWARGS))}",
+            "invalid_request_error",
+            400,
+        )
+    if body.stream:
+        return _chat_error(
+            "stream=true is not supported yet — call with stream=false",
+            "invalid_request_error",
+            400,
+        )
+    messages = []
+    for entry in body.messages:
+        item = {"role": entry.role, "content": entry.content or ""}
+        if entry.tool_calls:
+            item["tool_calls"] = entry.tool_calls
+        if entry.tool_call_id:
+            item["tool_call_id"] = entry.tool_call_id
+        if entry.name:
+            item["name"] = entry.name
+        messages.append(item)
+    if not messages:
+        return _chat_error("messages must not be empty", "invalid_request_error", 400)
+
+    token = current_token()
+    if not token:
+        return _chat_error(
+            "The qwen provider needs a live session. Run `npm run qwen:session`.",
+            "authentication_error",
+            401,
+        )
+
+    model = (body.model or QWEN_CHAT_MODEL).strip() or QWEN_CHAT_MODEL
+    mode = raw_mode
+    tools = body.tools if body.tools else None
+    print(
+        f"[bridge] chat {model} mode={mode} "
+        f"messages={len(messages)} tools={len(tools or [])}",
+        flush=True,
+    )
+
+    try:
+        from qwen_reverse.baxia import QwenCaptchaError
+        from qwen_reverse.client import (
+            QwenAuthError,
+            QwenError,
+            QwenRateLimitError,
+            create_chat,
+        )
+    except ImportError:
+        return _chat_error(
+            "qwen-reverse is not installed on the bridge",
+            "server_error",
+            503,
+        )
+
+    content_parts: list[str] = []
+    reasoning_parts: list[str] = []
+    images: list[str] = []
+    tool_calls: Optional[list] = None
+    usage: dict = {}
+
+    try:
+        # emit_tool_calls=True returns the calls to the caller (the assistant
+        # runs its own tool loop) instead of qwen-reverse executing them here.
+        async with asyncio.timeout(CHAT_TIMEOUT_S):
+            async for event in create_chat(
+                model,
+                messages,
+                token=token,
+                chat_type="t2t",
+                stream=True,
+                tools=tools,
+                emit_tool_calls=True,
+                timeout=CHAT_TIMEOUT_S - 5,
+                **CHAT_MODE_KWARGS[mode],
+            ):
+                kind = event.get("type")
+                if kind == "content":
+                    content_parts.append(str(event.get("data") or ""))
+                elif kind == "reasoning":
+                    reasoning_parts.append(str(event.get("data") or ""))
+                elif kind == "tool_calls":
+                    data = event.get("data")
+                    if isinstance(data, list) and data:
+                        tool_calls = data
+                elif kind == "usage":
+                    if isinstance(event.get("data"), dict):
+                        usage = event["data"]
+                elif kind == "image":
+                    data = event.get("data")
+                    url = data.get("url") if isinstance(data, dict) else None
+                    if url:
+                        images.append(str(url))
+    except QwenAuthError as error:
+        return _chat_error(f"Qwen auth failed: {error}", "authentication_error", 401)
+    except QwenCaptchaError:
+        return _chat_error(
+            "Qwen risk control answered with a captcha — refresh the session",
+            "authentication_error",
+            403,
+        )
+    except QwenRateLimitError as error:
+        return _chat_error(f"Qwen rate limit: {error}", "rate_limit_error", 429)
+    except TimeoutError:
+        return _chat_error("Qwen chat timed out", "server_error", 504)
+    except QwenError as error:
+        return _chat_error(f"qwen: {error}", "server_error", 502)
+    except Exception as error:  # noqa: BLE001 - surfaced, never contains secrets
+        return _chat_error(f"{type(error).__name__}: {error}", "server_error", 502)
+
+    text = "".join(content_parts)
+    message: dict = {"role": "assistant", "content": text}
+    if tool_calls:
+        message["tool_calls"] = tool_calls
+    response: dict = {
+        "id": f"chatcmpl-{int(time.time() * 1000)}",
+        "object": "chat.completion",
+        "created": int(time.time()),
+        "model": model,
+        "choices": [
+            {
+                "index": 0,
+                "message": message,
+                "finish_reason": "tool_calls" if tool_calls else "stop",
+            }
+        ],
+        "usage": {
+            "prompt_tokens": usage.get("prompt_tokens") or usage.get("input_tokens") or 0,
+            "completion_tokens": usage.get("completion_tokens") or usage.get("output_tokens") or 0,
+            "total_tokens": usage.get("total_tokens") or 0,
+        },
+        "provider": "qwen",
+        "mode": mode,
+    }
+    if reasoning_parts:
+        response["reasoning"] = "".join(reasoning_parts)[:8000]
+    if images:
+        response["images"] = images
+    return JSONResponse(response)
 
 
 @app.post("/v1/images/generations")
