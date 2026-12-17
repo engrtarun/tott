@@ -993,6 +993,14 @@ try {
     // push both directions. Safe to run from a cron: idempotent, non-fatal.
     await pullFromBridge();
     await ensure({ force: false, json });
+    // ensure() only pushes the env when IT rotates. After adopting the
+    // bridge's rotation the env can still be stale (the bridge's own env push
+    // may have failed), so push explicitly here — syncAfterRotate debounces on
+    // env_pushed_at >= refreshed_at, so this is a no-op when the env is current.
+    const adopted = await readJson(SESSION_FILE);
+    if (adopted && Number(adopted.env_pushed_at || 0) < Number(adopted.refreshed_at || 0)) {
+      await syncAfterRotate(adopted);
+    }
   } else if (command === "status") await status({ json });
   else {
     log("usage: node scripts/qwen-session.mjs [capture|push|sync|status|ensure] [--json] [--force]");
