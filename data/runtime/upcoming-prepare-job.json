@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:52:29.857Z",
-  "expiresAt": "2026-12-18T17:12:29.857Z",
+  "updatedAt": "2026-12-18T16:52:34.328Z",
+  "expiresAt": "2026-12-18T17:12:34.328Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 56,
       "accepted": 0,
-      "rejected": 33,
+      "rejected": 34,
       "published": 0,
       "failed": 0
     },
@@ -372,6 +372,18 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Aliyan\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Licence (",
+        "year": "1989",
+        "action": "rejected",
+        "reason": "Asset gate rejected: youtube: poster URL returned HTTP 404; youtube 480x360: landscape 16:9 still needs vertical generation; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "youtube: poster URL returned HTTP 404; youtube 480x360: landscape 16:9 still needs vertical generation; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "quHQAuO0lkg",
+        "movieVideoId": "l6MpBBSncMc"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1358,64 +1370,6 @@
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Licence (",
-      "year": "",
-      "description": "",
-      "language": "Haryanvi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Haryanvi"
-      ]
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Licence (",
-      "year": "1989",
-      "description": "Licence to Kill is a 1989 spy film, the sixteenth in the James Bond series produced by Eon Productions, and the second and final film to star Timothy Dalton as the MI6 agent James Bond. In the film, Bond resigns from MI6 in order to take revenge against the drug lord Franz Sanchez who ordered an attack against Bond's…",
-      "language": "Haryanvi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Haryanvi"
-      ],
-      "director": "John Glen"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Licence to Kill",
-      "year": "1989",
-      "runtimeMinutes": 133,
-      "director": "John Glen",
-      "overview": "Licence to Kill is a 1989 spy film, the sixteenth in the James Bond series produced by Eon Productions, and the second and final film to star Timothy Dalton as the MI6 agent James Bond. In the film, Bond resigns from MI6 in order to take revenge against the drug lord Franz Sanchez who ordered an attack against Bond's…",
-      "language": "English",
-      "url": "https://en.wikipedia.org/wiki/Licence_to_Kill"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "quHQAuO0lkg",
-        "title": "Licence to Kill (1989) Official Trailer - Timothy Dalton James Bond Movie Hd",
-        "channel": "Rotten Tomatoes Classic Trailers",
-        "durationSeconds": 114,
-        "score": 110
-      },
-      "description": "Subscribe to TRAILERS: http://bit.ly/sxaw6h\nSubscribe to COMING SOON: http://bit.ly/H2vZUn\nSubscribe to CLASSIC TRAILERS: http://bit.ly/1u43jDe\nLike us on FACEBOOK: http://goo.gl/dHs73\nFollow us on TWITTER: http://bit.ly/1ghOWmt\nLicence to Kill (1989) Official Trailer - Timothy Dalton James Bond Movie Hd\n\nA vengeful British spy goes rogue and sets off to unleash vengeance on a drug lord who tortured his best friend, a CIA agent, and left him for dead and murdered his bride after he helped captur"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "l6MpBBSncMc",
-        "title": "License full movie massom sharma #massomsharma #licence #movie  #viral #trending @tseries ",
-        "channel": "cartoon style ",
-        "durationSeconds": 7741,
-        "score": 75
-      },
-      "minutes": 129
-    },
-    "itemId": "up-mxt7zopcini8qq-licence"
-  },
+  "pending": null,
   "phase": "candidates"
 }
