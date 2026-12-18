@@ -42,6 +42,10 @@ writeFileSync(
       // as a mid-segment, so these two wildcards cannot shadow /movie/[id].
       "/*-movie-*", "/*-series-*",
       "/sw.js", "/manifest.webmanifest",
+      // Document Picture-in-Picture helper page. Pages redirects *.html to the
+      // clean URL, so the extensionless path must reach static assets too (and
+      // stay out of the Worker, which would answer with the Next 404 page).
+      "/player-pip", "/player-pip.html",
       // Root files listed explicitly. Cloudflare matches an extension
       // wildcard (/*.jpg) at ANY depth, so the old rule also excluded
       // /api/artwork/*.jpg and the poster API answered with a static 404.
