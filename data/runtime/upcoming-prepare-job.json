@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T18:16:37.706Z",
   "now": "2026-12-18T18:16:37.706Z",
-  "updatedAt": "2026-12-18T18:19:10.784Z",
-  "expiresAt": "2026-12-18T18:39:10.784Z",
+  "updatedAt": "2026-12-18T18:19:13.511Z",
+  "expiresAt": "2026-12-18T18:39:13.511Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -23,7 +23,7 @@
     "status": "error",
     "summary": {
       "requested": 8,
-      "proposed": 35,
+      "proposed": 43,
       "accepted": 0,
       "rejected": 35,
       "published": 0,
@@ -376,8 +376,81 @@
     ],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [],
-  "proposedCount": 35,
+  "candidates": [
+    {
+      "title": "Welcome to the Jungle Latest",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "The India Story",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Immortal Hindi",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Ramayana",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Drishyam 3",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Bellamkonda Sreenivas&#39;s RANVEERAM",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Dacoit",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Babli Bouncer",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    }
+  ],
+  "proposedCount": 43,
   "historyKeys": [
     "murder2",
     "jannat",
@@ -1095,7 +1168,16 @@
     "dragonnewsouthhindi",
     "superhitactionhindi",
     "2026newreleasedsouthhindidubbedaction",
-    "extraordinarymanhindi"
+    "extraordinarymanhindi",
+    "welcometothejunglelatest",
+    "theindiastory",
+    "indiastory",
+    "immortalhindi",
+    "ramayana",
+    "drishyam3",
+    "bellamkondasreenivasand39sranveeram",
+    "dacoit",
+    "bablibouncer"
   ],
   "processedKeys": [
     "3idiots",
@@ -1147,9 +1229,9 @@
     "Lm8p5rlrSkY",
     "VSuF_hK3qMI"
   ],
-  "discoveryRounds": 1,
+  "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
   "pending": null,
-  "phase": "discover"
+  "phase": "candidates"
 }
