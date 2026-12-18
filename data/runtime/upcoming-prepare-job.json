@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:48:41.802Z",
-  "expiresAt": "2026-12-18T17:08:41.802Z",
+  "updatedAt": "2026-12-18T16:48:45.417Z",
+  "expiresAt": "2026-12-18T17:08:45.417Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 32,
       "accepted": 0,
-      "rejected": 10,
+      "rejected": 11,
       "published": 0,
       "failed": 0
     },
@@ -150,6 +150,18 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"SPIDER-MAN &quot; New Hollywood\" (2026) on Wikipedia"
         ]
+      },
+      {
+        "title": "Bhooth Bangla",
+        "year": "2026",
+        "action": "rejected",
+        "reason": "Asset gate rejected: youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "XW1RkKiRnsg",
+        "movieVideoId": "cYMCfaAH3GM"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1049,61 +1061,6 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Bhooth Bangla",
-      "year": "2026",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Bhooth Bangla",
-      "year": "2026",
-      "description": "Bhooth Bangla (transl. Haunted Mansion) is a 2026 Indian Hindi-language horror comedy film directed by Priyadarshan and produced by Akshay Kumar, Ekta Kapoor and Shobha Kapoor under Balaji Motion Pictures and Cape of Good Films. The film stars Akshay Kumar, Paresh Rawal, Jisshu Sengupta, Mithila Palkar, Rajpal Yadav…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Priyadarshan"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Bhooth Bangla",
-      "year": "2026",
-      "runtimeMinutes": 164,
-      "director": "Priyadarshan",
-      "overview": "Bhooth Bangla (transl. Haunted Mansion) is a 2026 Indian Hindi-language horror comedy film directed by Priyadarshan and produced by Akshay Kumar, Ekta Kapoor and Shobha Kapoor under Balaji Motion Pictures and Cape of Good Films. The film stars Akshay Kumar, Paresh Rawal, Jisshu Sengupta, Mithila Palkar, Rajpal Yadav…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Bhooth_Bangla"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "XW1RkKiRnsg",
-        "title": "Bhooth Bangla -Official Trailer| Akshay Kumar, Tabu, Paresh, Wamiqa, Priyadarshan |In Cinemas 16 Apr",
-        "channel": "Balaji Motion Pictures",
-        "durationSeconds": 184,
-        "score": 110
-      },
-      "description": "Welcome to Bhooth Bangla. Yahan na toh log normal hain... Aur upar se Bangla bhi paranormal hai. \nEnter at your own risk 🧟‍♀️\n\n#BhoothBanglaTrailer out now\n\n#BhoothBangla, paid previews begin in theatres 16th April 2026, 9 PM onwards 👻\n\nWhen London-returned Arjun Acharya arrives in the sleepy town of Mangalpur to host his sister’s wedding at his newly inherited ancestral palace, he finds himself caught in a whirlwind of terrified locals, bizarre ghostly happenings, and hilarious chaos—until he"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "cYMCfaAH3GM",
-        "title": "Bhooth Bangla (2026) Full Movie | Akshay Kumar, Wamiqa Gabbi, Tabu | Horror Comedy Hindi Movie",
-        "channel": "47 ENTERTAINMENT STUDIO",
-        "durationSeconds": 9054,
-        "score": 100
-      },
-      "minutes": 151
-    },
-    "itemId": "up-mxt7zopcini8qq-bhooth-bangla"
-  },
+  "pending": null,
   "phase": "candidates"
 }
