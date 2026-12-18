@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:55:33.421Z",
-  "expiresAt": "2026-12-18T17:15:33.421Z",
+  "updatedAt": "2026-12-18T16:55:38.310Z",
+  "expiresAt": "2026-12-18T17:15:38.310Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 56,
       "accepted": 0,
-      "rejected": 55,
+      "rejected": 56,
       "published": 0,
       "failed": 0
     },
@@ -583,21 +583,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Dhakad Bahu - धाकड़ बहु (\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Sachi Mohabbat (सच्ची मोहब्बत) Dhanush New Hindi",
+        "year": "2026",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Sachi Mohabbat (सच्ची मोहब्बत) Dhanush New Hindi\" (2026) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Sachi Mohabbat (सच्ची मोहब्बत) Dhanush New Hindi\" (2026) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [
-    {
-      "title": "Sachi Mohabbat (सच्ची मोहब्बत) Dhanush New Hindi",
-      "year": "2026",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    }
-  ],
+  "candidates": [],
   "proposedCount": 56,
   "historyKeys": [
     "murder2",
@@ -1353,7 +1352,8 @@
     "2026newhindi",
     "ghamand",
     "theone",
-    "dhakadbahuधाकड़बहु"
+    "dhakadbahuधाकड़बहु",
+    "sachimohabbatसच्चीमोहब्बतdhanushnewhindi"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1372,5 +1372,5 @@
   "discoveryExhausted": false,
   "upgradedIds": [],
   "pending": null,
-  "phase": "candidates"
+  "phase": "upgrades"
 }
