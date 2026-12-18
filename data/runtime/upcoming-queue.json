@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T16:55:49.924Z",
+  "updatedAt": "2026-12-18T18:19:44.931Z",
   "settings": {
     "autoPrepare": true,
     "autoPublish": true,
@@ -254,6 +254,235 @@
     }
   ],
   "runs": [
+    {
+      "id": "mxtb81u2-wjeehs",
+      "kind": "prepare",
+      "startedAt": "2026-12-18T18:16:37.706Z",
+      "finishedAt": "2026-12-18T18:19:43.508Z",
+      "trigger": "cron",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "targetPublishAt": "2026-12-19T02:30:00.000Z",
+      "status": "error",
+      "summary": {
+        "requested": 8,
+        "proposed": 43,
+        "accepted": 0,
+        "rejected": 43,
+        "published": 0,
+        "failed": 0
+      },
+      "providerError": "No proposed title passed free/embeddable trailer + movie + 9:16 poster verification.",
+      "items": [
+        {
+          "title": "3 Idiots",
+          "year": "2009",
+          "action": "rejected",
+          "reason": "Asset gate rejected: youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>502</title>\n    <style>@font-face {\n  font-family: \"Roobert\";\n  font-w; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=",
+          "trailerVideoId": "K0eDlFX9GMc",
+          "movieVideoId": "3O8fRVOnx9k",
+          "failures": [
+            "youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>502</title>\n    <style>@font-face {\n  font-family: \"Roobert\";\n  font-w; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>502</title>\n    <style>@font-face {\n  font-family: \"Roobert\";\n  font-w",
+            "poster URL is missing or not a safe https/local path"
+          ]
+        },
+        {
+          "title": "Chhoriyan Chhoron Se Kam Nahi Hoti",
+          "year": "2023",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Chhoriyan Chhoron Se Kam Nahi Hoti\" (2023) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Chhoriyan Chhoron Se Kam Nahi Hoti\" (2023) on Wikipedia"
+          ]
+        },
+        {
+          "title": "Parasite",
+          "year": "2019",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie Yrb8zGYF8DU: no Hindi title/description/audio signal for Korean pick",
+          "trailerVideoId": "5xH0HfJHsaY",
+          "failures": [
+            "movie Yrb8zGYF8DU: no Hindi title/description/audio signal for Korean pick",
+            "movie Ql3hHyD6fTc: upload title has no explicit Full Movie marker; runtime 0m is too short for a feature film (>=45m required); runtime 0m is 0% of the verified 132m film runtime; too short to be a full movie",
+            "movie QNGHCx33-fU: runtime 112m is 85% of the verified 132m film runtime",
+            "movie zOkfBRksIaw: upload title has no explicit Full Movie marker; upload title looks like a \"Explain\" clip, not the full movie; upload description contains review/explainer/commentary markers; runtime 18m is too short for a feature film (>=45m required)",
+            "movie rjENksGJDVs: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for Korean pick",
+            "movie AUsmZpMVcQw: upload title has no explicit Full Movie marker; runtime 11m is too short for a feature film (>=45m required); runtime 11m is 9% of the verified 132m film runtime; no Hindi title/description/audio signal for Korean pick"
+          ]
+        },
+        {
+          "title": "The Shawshank Redemption",
+          "year": "1994",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie W8llP6fKyxs: runtime 1m is too short for a feature film (>=45m required); runtime 1m is 1% of the verified 142m film runtime; too short to be a full movie; title is missing \"The Shawshank Redemption\"",
+          "trailerVideoId": "PLl99DlL6b4",
+          "failures": [
+            "movie W8llP6fKyxs: runtime 1m is too short for a feature film (>=45m required); runtime 1m is 1% of the verified 142m film runtime; too short to be a full movie; title is missing \"The Shawshank Redemption\"",
+            "movie gs-6VC-My0Y: upload title has no explicit Full Movie marker; runtime 16m is too short for a feature film (>=45m required); runtime 16m is 11% of the verified 142m film runtime; no Hindi title/description/audio signal for English pick",
+            "movie VrRr3sUmC18: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for English pick",
+            "movie accOHNw_qX8: upload title has no explicit Full Movie marker; runtime 55m is 39% of the verified 142m film runtime; no Hindi title/description/audio signal for English pick; match score 60 is below the 65 threshold",
+            "movie CF4V91cFesM: runtime 79m is 56% of the verified 142m film runtime; no Hindi title/description/audio signal for English pick; title is missing \"The Shawshank Redemption\"",
+            "movie 19THOH_dvxg: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for English pick"
+          ]
+        },
+        {
+          "title": "Super Deluxe",
+          "year": "2019",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer search failed: YouTube search API returned 429",
+          "failures": [
+            "trailer search failed: YouTube search API returned 429",
+            "trailer search failed: YouTube search API returned 429"
+          ]
+        },
+        {
+          "title": "Dangal",
+          "year": "2016",
+          "action": "rejected",
+          "reason": "Asset gate rejected: youtube: poster URL returned HTTP 404; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>502</title>\n    <style>@font-face {\n  font-family: \"Roobert\";\n  font-w; youtube 480x360 ref (quality 32): Qwen poster failed: Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n   ",
+          "trailerVideoId": "x_7YlGv9u1g",
+          "movieVideoId": "J9tyr3Op-eA",
+          "failures": [
+            "youtube: poster URL returned HTTP 404; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>502</title>\n    <style>@font-face {\n  font-family: \"Roobert\";\n  font-w; youtube 480x360 ref (quality 32): Qwen poster failed: Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>502</title>\n    <style>@font-face {\n  font-family: \"Roobert\";\n  font-w",
+            "poster URL is missing or not a safe https/local path"
+          ]
+        },
+        {
+          "title": "Satrangi Re",
+          "year": "2022",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Satrangi Re\" (2022) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Satrangi Re\" (2022) on Wikipedia"
+          ]
+        },
+        {
+          "title": "Train to Busan Presents: Peninsula",
+          "year": "2020",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer search failed: YouTube search API returned 429",
+          "failures": [
+            "trailer search failed: YouTube search API returned 429",
+            "trailer search failed: YouTube search API returned 429"
+          ]
+        },
+        {
+          "title": "Forrest Gump",
+          "year": "1994",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer search failed: YouTube search API returned 429",
+          "failures": [
+            "trailer search failed: YouTube search API returned 429",
+            "trailer search failed: YouTube search API returned 429"
+          ]
+        },
+        {
+          "title": "Baahubali: The Beginning",
+          "year": "2015",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer search failed: YouTube search API returned 429",
+          "failures": [
+            "trailer search failed: YouTube search API returned 429",
+            "trailer search failed: YouTube search API returned 429"
+          ]
+        },
+        {
+          "title": "Barfi!",
+          "year": "2012",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer search failed: YouTube search API returned 429",
+          "failures": [
+            "trailer search failed: YouTube search API returned 429",
+            "trailer search failed: YouTube search API returned 429"
+          ]
+        },
+        {
+          "title": "Jatt & Juliet 2",
+          "year": "2013",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer search failed: YouTube search API returned 429",
+          "failures": [
+            "trailer search failed: YouTube search API returned 429",
+            "trailer search failed: YouTube search API returned 429"
+          ]
+        },
+        {
+          "title": "Sangarsh(संघर्ष)",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Sangarsh(संघर्ष)\" on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Sangarsh(संघर्ष)\" on Wikipedia"
+          ]
+        },
+        {
+          "title": "घर क्लेश",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"घर क्लेश\" on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"घर क्लेश\" on Wikipedia"
+          ]
+        },
+        {
+          "title": "The Extraction",
+          "year": "2026",
+          "action": "rejected",
+          "reason": "Web check failed: release year mismatch: planner said 2026, web says 2015 (wikipedia-en)",
+          "failures": [
+            "release year mismatch: planner said 2026, web says 2015 (wikipedia-en)"
+          ]
+        },
+        {
+          "title": "Krishnamma Latest Telugu Action Drama",
+          "year": "2024",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer search failed: YouTube search API returned 429",
+          "failures": [
+            "trailer search failed: YouTube search API returned 429",
+            "trailer search failed: YouTube search API returned 429"
+          ]
+        },
+        {
+          "title": "Hindi Dubbed Action Thriller",
+          "year": "2019",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer search failed: YouTube search API returned 429",
+          "failures": [
+            "trailer search failed: YouTube search API returned 429",
+            "trailer search failed: YouTube search API returned 429"
+          ]
+        },
+        {
+          "title": "Hollywood Sci-Fi Thriller",
+          "year": "2016",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Hollywood Sci-Fi Thriller\" (2016) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Hollywood Sci-Fi Thriller\" (2016) on Wikipedia"
+          ]
+        },
+        {
+          "title": "Avatar 3",
+          "year": "2025",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Avatar 3\" (2025) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Avatar 3\" (2025) on Wikipedia"
+          ]
+        },
+        {
+          "title": "Troll",
+          "year": "1986",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie search failed: YouTube search API returned 429",
+          "trailerVideoId": "AiohkY_XQYQ",
+          "failures": [
+            "movie search failed: YouTube search API returned 429",
+            "movie search failed: YouTube search API returned 429",
+            "movie search failed: YouTube search API returned 429"
+          ]
+        }
+      ]
+    },
     {
       "id": "mxt7zopc-rm0hnw",
       "kind": "prepare",
