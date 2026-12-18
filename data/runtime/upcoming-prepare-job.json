@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:50:44.305Z",
-  "expiresAt": "2026-12-18T17:10:44.305Z",
+  "updatedAt": "2026-12-18T16:50:49.025Z",
+  "expiresAt": "2026-12-18T17:10:49.025Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 32,
       "accepted": 0,
-      "rejected": 23,
+      "rejected": 24,
       "published": 0,
       "failed": 0
     },
@@ -278,20 +278,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Dahaad The Lion (Hindi Dubbed) Action\" on Wikipedia"
         ]
+      },
+      {
+        "title": "New South In",
+        "year": "2025",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"New South In\" (2025) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"New South In\" (2025) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "New South In",
-      "year": "2025",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Raththam",
       "year": "",
@@ -1061,7 +1061,8 @@
     "luckybaskharhindi",
     "deva",
     "fauji",
-    "dahaadthelionhindidubbedaction"
+    "dahaadthelionhindidubbedaction",
+    "newsouthin"
   ],
   "accepted": [],
   "usedVideoIds": [
