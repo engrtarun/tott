@@ -18,6 +18,7 @@ test("default order is the registry order, Latest Releases last", () => {
     "christmas",
     "hollywood",
     "apna-haryana",
+    "bold-animated-movies",
     "korean",
     "next-on-tott",
     "latest",
@@ -30,6 +31,7 @@ test("an admin-saved order wins over the registry order", () => {
     "korean",
     "christmas",
     "apna-haryana",
+    "bold-animated-movies",
     "next-on-tott",
     "latest",
     "hollywood",
@@ -44,6 +46,7 @@ test("sections removed from the registry are dropped from a saved order", () => 
     "christmas",
     "hollywood",
     "apna-haryana",
+    "bold-animated-movies",
     "next-on-tott",
     "latest",
   ]);
@@ -57,6 +60,7 @@ test("a section added after the save joins above the Latest strip", () => {
     "christmas",
     "hollywood",
     "apna-haryana",
+    "bold-animated-movies",
     "next-on-tott",
     "latest",
   ]);
@@ -69,6 +73,7 @@ test("a saved order without 'latest' still ends with the Latest strip", () => {
     "hollywood",
     "christmas",
     "apna-haryana",
+    "bold-animated-movies",
     "next-on-tott",
     "latest",
   ]);
@@ -79,6 +84,7 @@ test("duplicates collapse to the first occurrence", () => {
     "christmas",
     "hollywood",
     "apna-haryana",
+    "bold-animated-movies",
     "next-on-tott",
     "latest",
     "korean",
@@ -93,6 +99,6 @@ test("garbage input falls back to the default order", () => {
 });
 
 test("sectionTags lists only tag-backed sections", () => {
-  assert.deepEqual(sectionTags(), ["Christmas", "Hollywood", "Haryanvi", "Korean"]);
+  assert.deepEqual(sectionTags(), ["Christmas", "Hollywood", "Haryanvi", "Bold Animated", "Korean"]);
   assert.ok(!sectionTags().includes("latest"), "latest has no tag");
 });

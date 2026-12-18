@@ -60,6 +60,7 @@ export default function Header() {
               <li><Link href="/#korean" className="block px-4 py-2 text-sm text-gray-200 hover:bg-[#ff9800] hover:text-black transition-colors">Korean Movies</Link></li>
               <li><Link href="/#hollywood" className="block px-4 py-2 text-sm text-gray-200 hover:bg-[#ff9800] hover:text-black transition-colors">Hollywood Movies</Link></li>
               <li><Link href="/#apna-haryana" className="block px-4 py-2 text-sm text-gray-200 hover:bg-[#ff9800] hover:text-black transition-colors">Apna Haryana</Link></li>
+              <li><Link href="/#bold-animated-movies" className="block px-4 py-2 text-sm text-gray-200 hover:bg-[#ff9800] hover:text-black transition-colors">Bold Animated Movies</Link></li>
             </ul>
           </div>
           
