@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:54:46.696Z",
-  "expiresAt": "2026-12-18T17:14:46.696Z",
+  "updatedAt": "2026-12-18T16:54:53.292Z",
+  "expiresAt": "2026-12-18T17:14:53.292Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 56,
       "accepted": 0,
-      "rejected": 49,
+      "rejected": 50,
       "published": 0,
       "failed": 0
     },
@@ -521,22 +521,20 @@
         ],
         "trailerVideoId": "ZsZWRXF8XFA",
         "movieVideoId": "FFys05BTfIQ"
+      },
+      {
+        "title": "Banjh Ka Dard",
+        "year": "2026",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Banjh Ka Dard\" (2026) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Banjh Ka Dard\" (2026) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Banjh Ka Dard",
-      "year": "2026",
-      "description": "",
-      "language": "Haryanvi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Haryanvi"
-      ]
-    },
     {
       "title": "American Mummy",
       "year": "",
@@ -1347,7 +1345,8 @@
     "anjaliraghav",
     "koreanthrillermovie",
     "aaroneckhart",
-    "drishyam3"
+    "drishyam3",
+    "banjhkadard"
   ],
   "accepted": [],
   "usedVideoIds": [
