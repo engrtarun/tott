@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:51:06.619Z",
-  "expiresAt": "2026-12-18T17:11:06.619Z",
+  "updatedAt": "2026-12-18T16:51:11.132Z",
+  "expiresAt": "2026-12-18T17:11:11.132Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 32,
       "accepted": 0,
-      "rejected": 25,
+      "rejected": 26,
       "published": 0,
       "failed": 0
     },
@@ -300,20 +300,20 @@
           "movie vqgllRQANC4: upload title has no explicit Full Movie marker"
         ],
         "trailerVideoId": "_zARWeIBSRY"
+      },
+      {
+        "title": "Ram Charan New Release Action",
+        "year": "2025",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Ram Charan New Release Action\" (2025) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Ram Charan New Release Action\" (2025) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Ram Charan New Release Action",
-      "year": "2025",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "#AK65",
       "year": "",
@@ -1067,7 +1067,8 @@
     "fauji",
     "dahaadthelionhindidubbedaction",
     "newsouthin",
-    "raththam"
+    "raththam",
+    "ramcharannewreleaseaction"
   ],
   "accepted": [],
   "usedVideoIds": [
