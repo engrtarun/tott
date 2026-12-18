@@ -36,6 +36,7 @@ type GrokResponse = {
 
 type GroqResponse = {
   choices?: Array<{
+    finish_reason?: string;
     message?: {
       content?: string | Array<{ type?: string; text?: string }>;
     };
@@ -408,7 +409,9 @@ async function groqRequest(
   model: string,
   prompt: string,
   useSearch: boolean,
+  options?: { maxCompletionTokens?: number; lowReasoning?: boolean },
 ): Promise<{ ok: boolean; status: number; text: string; error?: string }> {
+  const isGptOss = /gpt-oss/i.test(model);
   const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
     method: "POST",
     headers: {
@@ -420,7 +423,12 @@ async function groqRequest(
       model,
       messages: [{ role: "user", content: prompt }],
       temperature: 0.1,
-      max_completion_tokens: 4096,
+      max_completion_tokens: options?.maxCompletionTokens ?? 4096,
+      // GPT-OSS spends reasoning tokens out of max_completion_tokens. A long
+      // planner prompt used to burn the whole budget on reasoning and return
+      // empty/truncated content, so plain structured calls ask for low effort
+      // and extra headroom before falling back to another model.
+      ...(options?.lowReasoning && isGptOss ? { reasoning_effort: "low" } : {}),
       // GPT-OSS models can browse the web on Groq. The validator still checks
       // every proposed id, so a bad search result can never go live. Plain JSON
       // parsing on the way out keeps this compatible with every Groq model.
@@ -452,8 +460,24 @@ async function groqRequest(
     return { ok: false, status: response.status, text: "", error: body.error.message };
   }
 
+  const finishReason = body.choices?.[0]?.finish_reason;
   const text = groqText(body);
-  if (!text) return { ok: false, status: response.status, text: "", error: "Groq returned no text" };
+  if (finishReason === "length") {
+    return {
+      ok: false,
+      status: response.status,
+      text: "",
+      error: `Groq response was truncated (finish_reason=length)${text ? "" : " with no text"}`,
+    };
+  }
+  if (!text) {
+    return {
+      ok: false,
+      status: response.status,
+      text: "",
+      error: `Groq returned no text${finishReason ? ` (finish_reason=${finishReason})` : ""}`,
+    };
+  }
   return { ok: true, status: response.status, text };
 }
 
@@ -511,7 +535,10 @@ async function proposeWithGroqPlain(
   const failures: string[] = [];
 
   for (const model of chain) {
-    const attempt = await groqRequest(resolved.apiKey, model, prompt, false);
+    const attempt = await groqRequest(resolved.apiKey, model, prompt, false, {
+      maxCompletionTokens: 6144,
+      lowReasoning: true,
+    });
     if (attempt.ok) return { text: attempt.text, model };
     lastError = attempt.error || `Groq model ${model} failed`;
     failures.push(`${model}: ${lastError.slice(0, 140)}`);

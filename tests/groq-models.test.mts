@@ -34,6 +34,14 @@ test("groq retryable errors cover quotas and missing models but not bad keys", (
     true,
   );
   assert.equal(isGroqModelRetryableError("Groq 404: model_not_found"), true);
+  assert.equal(
+    isGroqModelRetryableError("Groq returned no text (finish_reason=length)"),
+    true,
+  );
+  assert.equal(
+    isGroqModelRetryableError("Groq response was truncated (finish_reason=length)"),
+    true,
+  );
   assert.equal(isGroqModelRetryableError("Groq 401: Invalid API Key"), false);
   assert.equal(isGroqModelRetryableError("Groq 400: bad request"), false);
 });

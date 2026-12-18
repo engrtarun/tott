@@ -158,6 +158,7 @@ export function buildSlatePrompt(input: {
     `Pick ${only} real feature films for the "Next on ToTT" slate that premieres on ${dateLabel} at ${clock} IST.`,
     "",
     "Rules:",
+    "- Do not refuse or return an error object. Always return your best-effort JSON slate of real feature films that are likely to have a free full-movie upload on YouTube; the server verifies every title and link and rejects anything that fails, so a guess that fails verification is harmless while a refusal leaves the slate empty.",
     "- Only real, already-released feature films that exist and match the stated release year. The server cross-checks every title against Wikipedia/OMDb and rejects unverifiable or wrong-year entries.",
     "- The COMPLETE movie must be available to watch for FREE on YouTube right now, on a public upload with embedding enabled - not a rent/buy YouTube Movies title, not premium/members-only, not a trailer, scene, song, clip, review, reaction, explainer, recap or commentary video. The upload must be the actual full feature film, in Hindi audio or Hindi-dubbed/subtitled for non-Hindi films. TOTT embeds the full movie, so paid, non-embeddable, fake or commentary uploads are useless.",
     "- Build a MIXED slate across film industries - never return only Hindi/Bollywood films. Across the slate aim for roughly: " +

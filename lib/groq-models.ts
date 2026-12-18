@@ -58,6 +58,9 @@ export function isGroqModelRetryableError(error: string): boolean {
     ) ||
     /\b404\b|model[_ ]?(not[_ ]?found|decommissioned|unavailable)|does not exist|no longer available|unknown model|decommissioned/i.test(
       error,
+    ) ||
+    /returned no text|response was truncated|finish_reason=length|empty (?:response|completion)/i.test(
+      error,
     )
   );
 }
