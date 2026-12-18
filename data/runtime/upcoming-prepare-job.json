@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:55:28.890Z",
-  "expiresAt": "2026-12-18T17:15:28.890Z",
+  "updatedAt": "2026-12-18T16:55:33.421Z",
+  "expiresAt": "2026-12-18T17:15:33.421Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 56,
       "accepted": 0,
-      "rejected": 54,
+      "rejected": 55,
       "published": 0,
       "failed": 0
     },
@@ -575,22 +575,19 @@
           "movie xX9QVcMEzLg: upload title has no explicit Full Movie marker; runtime 137m is 158% of the verified 87m film runtime; title is missing \"THE ONE\""
         ],
         "trailerVideoId": "LfeIezSuRj4"
+      },
+      {
+        "title": "Dhakad Bahu - धाकड़ बहु (",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Dhakad Bahu - धाकड़ बहु (\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Dhakad Bahu - धाकड़ बहु (\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Dhakad Bahu - धाकड़ बहु (",
-      "year": "",
-      "description": "",
-      "language": "Haryanvi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Haryanvi"
-      ]
-    },
     {
       "title": "Sachi Mohabbat (सच्ची मोहब्बत) Dhanush New Hindi",
       "year": "2026",
@@ -1355,7 +1352,8 @@
     "americanmummy",
     "2026newhindi",
     "ghamand",
-    "theone"
+    "theone",
+    "dhakadbahuधाकड़बहु"
   ],
   "accepted": [],
   "usedVideoIds": [
