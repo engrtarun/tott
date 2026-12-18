@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T18:16:37.706Z",
   "now": "2026-12-18T18:16:37.706Z",
-  "updatedAt": "2026-12-18T18:17:15.685Z",
-  "expiresAt": "2026-12-18T18:37:15.685Z",
+  "updatedAt": "2026-12-18T18:17:19.649Z",
+  "expiresAt": "2026-12-18T18:37:19.649Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 12,
       "accepted": 0,
-      "rejected": 4,
+      "rejected": 5,
       "published": 0,
       "failed": 0
     },
@@ -80,22 +80,21 @@
           "movie 19THOH_dvxg: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for English pick"
         ],
         "trailerVideoId": "PLl99DlL6b4"
+      },
+      {
+        "title": "Super Deluxe",
+        "year": "2019",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer search failed: YouTube search API returned 429",
+        "failures": [
+          "trailer search failed: YouTube search API returned 429",
+          "trailer search failed: YouTube search API returned 429"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Super Deluxe",
-      "year": "2019",
-      "description": "Interwoven stories of a former porn star, a corrupt cop, and a mysterious stranger collide in Chennai.",
-      "language": "Tamil",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Thiagarajan Kumararaja",
-      "stars": "Sathyaraj, Vijay Sethupathi"
-    },
     {
       "title": "Dangal",
       "year": "2016",
@@ -880,7 +879,8 @@
     "3idiots",
     "chhoriyanchhoronsekamnahihoti",
     "parasite",
-    "theshawshankredemption"
+    "theshawshankredemption",
+    "superdeluxe"
   ],
   "accepted": [],
   "usedVideoIds": [
