@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T18:16:37.706Z",
   "now": "2026-12-18T18:16:37.706Z",
-  "updatedAt": "2026-12-18T18:16:42.716Z",
-  "expiresAt": "2026-12-18T18:36:42.716Z",
+  "updatedAt": "2026-12-18T18:16:46.887Z",
+  "expiresAt": "2026-12-18T18:36:46.887Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -33,17 +33,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "3 Idiots",
-      "year": "2009",
-      "description": "Two friends embark on a journey to find their long‑lost college buddy, discovering the true meaning of success.",
-      "language": "Hindi",
-      "genre": "Comedy",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Rajkumar Hirani",
-      "stars": "Aamir Khan, Kareena Kapoor"
-    },
     {
       "title": "Chhoriyan Chhoron Se Kam Nahi Hoti",
       "year": "2023",
@@ -874,7 +863,9 @@
     "baahubalithebeginning",
     "jattandjuliet2"
   ],
-  "processedKeys": [],
+  "processedKeys": [
+    "3idiots"
+  ],
   "accepted": [],
   "usedVideoIds": [
     "Kz-ymKdSMTQ",
@@ -891,6 +882,51 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "3 Idiots",
+      "year": "2009",
+      "description": "Two friends embark on a journey to find their long‑lost college buddy, discovering the true meaning of success.",
+      "language": "Hindi",
+      "genre": "Comedy",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Rajkumar Hirani",
+      "stars": "Aamir Khan, Kareena Kapoor"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "3 Idiots",
+      "year": "2009",
+      "description": "3 Idiots is a 2009 Indian Hindi-language coming-of-age comedy-drama film written, edited and directed by Rajkumar Hirani, co-written by Abhijat Joshi and produced by Vidhu Vinod Chopra. The film stars Aamir Khan, R. Madhavan and Sharman Joshi in the title roles, while Kareena Kapoor, Boman Irani, Mona Singh and Omi…",
+      "language": "Hindi",
+      "genre": "Comedy",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Rajkumar Hirani",
+      "stars": "Aamir Khan, Kareena Kapoor"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "3 Idiots",
+      "year": "2009",
+      "runtimeMinutes": 171,
+      "director": "Rajkumar Hirani",
+      "overview": "3 Idiots is a 2009 Indian Hindi-language coming-of-age comedy-drama film written, edited and directed by Rajkumar Hirani, co-written by Abhijat Joshi and produced by Vidhu Vinod Chopra. The film stars Aamir Khan, R. Madhavan and Sharman Joshi in the title roles, while Kareena Kapoor, Boman Irani, Mona Singh and Omi…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/3_Idiots"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "K0eDlFX9GMc",
+        "title": "3 Idiots | OFFICIAL trailer #1 US/indian (2009)",
+        "channel": "moviemaniacsDE",
+        "durationSeconds": 178,
+        "score": 110
+      },
+      "description": "US-indian Trailer \"Three idiots\"\r\nGenre: Bollywood / musical\r\nRegie / directed by: Rajkumar Hirani\r\nDarsteller / cast: Aamir Khan, Kareena Kapoor, Boman Irani, Madhavan, Sharman Joshi, Omi Vaidya, Javed Jaffrey, Akhil Mishra, Mona Singh\r\n\r\nKinostart Deutschland: 2010\r\nKinostart USA: December 25th, 2009\r\noffizielle Filmsite: http://idiotsacademy.zapak.com/idiotsmain.php\r\n\r\nVerwendung mit freundlicher Genehmigung von Reliance Big Pictures\r\nused with authorization"
+    }
+  },
   "phase": "candidates"
 }
