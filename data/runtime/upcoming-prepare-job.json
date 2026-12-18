@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:54:29.903Z",
-  "expiresAt": "2026-12-18T17:14:29.903Z",
+  "updatedAt": "2026-12-18T16:54:36.826Z",
+  "expiresAt": "2026-12-18T17:14:36.826Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -514,15 +514,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Drishyam 3",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Banjh Ka Dard",
       "year": "2026",
@@ -1343,7 +1334,8 @@
     "extraordinarymanhindi",
     "anjaliraghav",
     "koreanthrillermovie",
-    "aaroneckhart"
+    "aaroneckhart",
+    "drishyam3"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1361,6 +1353,48 @@
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Drishyam 3",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Drishyam 3",
+      "year": "2026",
+      "description": "Drishyam 3: The Past Never Stays Silent, or simply Drishyam 3, is a 2026 Indian Malayalam-language crime drama film written and directed by Jeethu Joseph. Produced by Antony Perumbavoor for Aashirvad Cinemas, it is a sequel to Drishyam 2 (2021) and the third installment in the Drishyam film series. The film stars…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Jeethu Joseph"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Drishyam 3",
+      "year": "2026",
+      "runtimeMinutes": 160,
+      "director": "Jeethu Joseph",
+      "overview": "Drishyam 3: The Past Never Stays Silent, or simply Drishyam 3, is a 2026 Indian Malayalam-language crime drama film written and directed by Jeethu Joseph. Produced by Antony Perumbavoor for Aashirvad Cinemas, it is a sequel to Drishyam 2 (2021) and the third installment in the Drishyam film series. The film stars…",
+      "language": "Malayalam",
+      "url": "https://en.wikipedia.org/wiki/Drishyam_3"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "ZsZWRXF8XFA",
+        "title": "Drishyam 3 - Final Trailer | Ajay Devgn, Tabu, Jaideep Ahlawat | Abhishek Pathak | Shriya S | 2 Oct",
+        "channel": "Uncut Cinema",
+        "durationSeconds": 122,
+        "score": 125
+      },
+      "description": "#drishyam3 #ajaydevgan #tabu #jaideepahlawat #DrishyamTheConclusion\n\nWe are Presenting Fan-Made Trailer For Drishyam 3 - Final Trailer | Ajay Devgn, Tabu, Jaideep Ahlawat | Abhishek Pathak | Shriya S | 2 Oct\n\nTopic Covered \ndrishyam 3 official trailer\ndrishyam 3 songs\ndrishyam 3 release date\ndrishyam 3 announcement\ndrishyam 3 ajay devgan\ndirhsyam 3 tabu\ndrishyam 4 announcement\ntabu new movies\nnew hindi movie trailer 2026\ndrishyam 3 full movie\ndrishyam final chapter\nnew hindi movie trailer\ndrishy"
+    }
+  },
   "phase": "candidates"
 }
