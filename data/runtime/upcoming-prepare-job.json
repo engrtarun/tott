@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:46:19.704Z",
-  "expiresAt": "2026-12-18T17:06:19.704Z",
+  "updatedAt": "2026-12-18T16:46:24.744Z",
+  "expiresAt": "2026-12-18T17:06:24.744Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,25 +25,26 @@
       "requested": 8,
       "proposed": 8,
       "accepted": 0,
-      "rejected": 0,
+      "rejected": 1,
       "published": 0,
       "failed": 0
     },
-    "items": [],
+    "items": [
+      {
+        "title": "Khosla Ka Ghosla!",
+        "year": "2006",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer gz00gYCzkMU: title does not identify a trailer",
+        "failures": [
+          "trailer gz00gYCzkMU: title does not identify a trailer",
+          "trailer K-hKGz73hBI: title does not identify a trailer; duration is too long to be a trailer",
+          "trailer gHnOE-33SC0: title does not identify a trailer"
+        ]
+      }
+    ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Khosla Ka Ghosla!",
-      "year": "2006",
-      "description": "A middle‑class man teams up with his friends to reclaim his land from a corrupt developer.",
-      "language": "Hindi",
-      "genre": "Comedy",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Anees Bazmee",
-      "stars": "Anupam Kher, Boman Irani"
-    },
     {
       "title": "The Man from Nowhere",
       "year": "2010",
@@ -777,7 +778,9 @@
     "thesecretofkells",
     "secretofkells"
   ],
-  "processedKeys": [],
+  "processedKeys": [
+    "khoslakaghosla"
+  ],
   "accepted": [],
   "usedVideoIds": [
     "Kz-ymKdSMTQ",
