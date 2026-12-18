@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:50:49.025Z",
-  "expiresAt": "2026-12-18T17:10:49.025Z",
+  "updatedAt": "2026-12-18T16:50:58.239Z",
+  "expiresAt": "2026-12-18T17:10:58.239Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -292,15 +292,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Raththam",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Ram Charan New Release Action",
       "year": "2025",
@@ -1062,7 +1053,8 @@
     "deva",
     "fauji",
     "dahaadthelionhindidubbedaction",
-    "newsouthin"
+    "newsouthin",
+    "raththam"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1080,6 +1072,49 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Raththam",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Raththam",
+      "year": "2023",
+      "description": "Raththam (transl. Blood) is a 2023 Indian Tamil-language action drama film written and directed by C. S. Amudhan. The film stars Vijay Antony, Mahima Nambiar, Nandita Swetha and Remya Nambessan. The film was released on 6 October 2023, and received mixed reviews from critics.",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "C. S. Amudhan"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Raththam",
+      "year": "2023",
+      "runtimeMinutes": 149,
+      "director": "C. S. Amudhan",
+      "overview": "Raththam (transl. Blood) is a 2023 Indian Tamil-language action drama film written and directed by C. S. Amudhan. The film stars Vijay Antony, Mahima Nambiar, Nandita Swetha and Remya Nambessan. The film was released on 6 October 2023, and received mixed reviews from critics.",
+      "language": "Tamil",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Raththam"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "_zARWeIBSRY",
+        "title": "Raththam - HDR Trailer | Vijay Antony | Mahima Nambiar | Nandita | Ramya Nambeesan | CS Amudhan",
+        "channel": "Saregama Tamil",
+        "durationSeconds": 123,
+        "score": 105
+      },
+      "description": "Presenting the official HDR trailer of #RATHAM #RATHTHAM  Starring Vijay Antony, Mahima Nambiar, Nandita Swetha, Ramya Nambeesan.   \nWritten & Directed by C.S. Amudhan. Music composed by Kannan Narayaan.\n\nProduced by INFINITI FILM VENTURES \nWritten & Directed by : C.S. Amudhan \n\nMusic Director  :  Kannan Narayanan \nD O P: Gopi Amarnath \nEditor: T.S. Suresh  \nStunts: Dhilip Subbarayan \nSound Designer: Vijay Rathinam MPSE \nSound Mix: A M Rahmathulla\nArt: Senthil Raghavan\nWriting Team : Athisha, Ka"
+    }
+  },
   "phase": "candidates"
 }
