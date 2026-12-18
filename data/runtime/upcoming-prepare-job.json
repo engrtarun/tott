@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T18:16:37.706Z",
   "now": "2026-12-18T18:16:37.706Z",
-  "updatedAt": "2026-12-18T18:19:13.511Z",
-  "expiresAt": "2026-12-18T18:39:13.511Z",
+  "updatedAt": "2026-12-18T18:19:18.025Z",
+  "expiresAt": "2026-12-18T18:39:18.025Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 43,
       "accepted": 0,
-      "rejected": 35,
+      "rejected": 36,
       "published": 0,
       "failed": 0
     },
@@ -372,20 +372,21 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Extra Ordinary Man Hindi\" (2025) on Wikipedia"
         ]
+      },
+      {
+        "title": "Welcome to the Jungle Latest",
+        "year": "2026",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer search failed: YouTube search API returned 429",
+        "failures": [
+          "trailer search failed: YouTube search API returned 429",
+          "trailer search failed: YouTube search API returned 429"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Welcome to the Jungle Latest",
-      "year": "2026",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "The India Story",
       "year": "2026",
@@ -1214,7 +1215,8 @@
     "dragonnewsouthhindi",
     "superhitactionhindi",
     "2026newreleasedsouthhindidubbedaction",
-    "extraordinarymanhindi"
+    "extraordinarymanhindi",
+    "welcometothejunglelatest"
   ],
   "accepted": [],
   "usedVideoIds": [
