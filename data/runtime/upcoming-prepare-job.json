@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:54:58.286Z",
-  "expiresAt": "2026-12-18T17:14:58.286Z",
+  "updatedAt": "2026-12-18T16:55:04.137Z",
+  "expiresAt": "2026-12-18T17:15:04.137Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 56,
       "accepted": 0,
-      "rejected": 50,
+      "rejected": 51,
       "published": 0,
       "failed": 0
     },
@@ -530,6 +530,21 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Banjh Ka Dard\" (2026) on Wikipedia"
         ]
+      },
+      {
+        "title": "American Mummy",
+        "year": "1999",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie BOUdEkCZjrc: runtime 82m is 66% of the verified 125m film runtime",
+        "failures": [
+          "movie BOUdEkCZjrc: runtime 82m is 66% of the verified 125m film runtime",
+          "movie Bk6XQ6F_PuY: runtime 79m is 63% of the verified 125m film runtime",
+          "movie e5MAAru1GWU: upload title has no explicit Full Movie marker; runtime 82m is 66% of the verified 125m film runtime",
+          "movie 0MElzVACZWI: upload title has no explicit Full Movie marker; runtime 1m is too short for a feature film (>=45m required); runtime 1m is 0% of the verified 125m film runtime; too short to be a full movie",
+          "movie Y6b-c67VqeQ: runtime 81m is 65% of the verified 125m film runtime",
+          "movie 6tp6KA4QbWw: runtime 81m is 65% of the verified 125m film runtime; no Hindi title/description/audio signal for English pick"
+        ],
+        "trailerVideoId": "_jMYXZN1VZc"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1354,54 +1369,6 @@
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "American Mummy",
-      "year": "",
-      "description": "",
-      "language": "English",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Hollywood"
-      ]
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "American Mummy",
-      "year": "1999",
-      "description": "The Mummy is a 1999 American action-adventure film written and directed by Stephen Sommers, and starring Brendan Fraser, Rachel Weisz, John Hannah, and Arnold Vosloo. A loose remake of the 1932 film of the same name, The Mummy follows adventurer and treasure hunter Rick O'Connell (Fraser) as he travels to Hamunaptra…",
-      "language": "English",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Stephen Sommers",
-      "stars": "Brendan Fraser * Rachel Weisz * John Hannah (actor), Kevin J. O'Connor"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "The Mummy",
-      "year": "1999",
-      "runtimeMinutes": 125,
-      "director": "Stephen Sommers",
-      "stars": "Brendan Fraser * Rachel Weisz * John Hannah (actor), Kevin J. O'Connor",
-      "overview": "The Mummy is a 1999 American action-adventure film written and directed by Stephen Sommers, and starring Brendan Fraser, Rachel Weisz, John Hannah, and Arnold Vosloo. A loose remake of the 1932 film of the same name, The Mummy follows adventurer and treasure hunter Rick O'Connell (Fraser) as he travels to Hamunaptra…",
-      "language": "English Arabic Egyptian",
-      "url": "https://en.wikipedia.org/wiki/The_Mummy_(1999_film)"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "_jMYXZN1VZc",
-        "title": "AMERICAN MUMMY - Official Movie Trailer",
-        "channel": "Wild Eye Releasing",
-        "durationSeconds": 69,
-        "score": 110
-      },
-      "description": "AVAILABLE NOW ON VOD, DVD and 3D BLU RAY: http://amzn.to/2rLw28t \n\nA group of university students in the New Mexico desert unearth an ancient mummy, on which one of the students performs a secret blood ritual, awaking the death-hungry spirit of an Aztec king. This lord of the dead soon possesses each of the students, in his bid to spread evil to the world."
-    }
-  },
+  "pending": null,
   "phase": "candidates"
 }
