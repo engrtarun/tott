@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:53:20.328Z",
-  "expiresAt": "2026-12-18T17:13:20.328Z",
+  "updatedAt": "2026-12-18T16:53:28.847Z",
+  "expiresAt": "2026-12-18T17:13:28.847Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -1363,7 +1363,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Vishwanath and Sons",
       "year": "2026",
@@ -1396,7 +1396,19 @@
         "score": 125
       },
       "description": "Vishwanath and Sons Hindi Dubbed Trailer | Suriya | Mamitha Baiju | Raveena Tandon | Bvs Studio\n\n\n#vishwanathandsons #suriya #mamithabaiju #hindidubbed #hindidubbedmovie #southmovietrailer #hinditrailer #teaser #trailer2026 #latestsouthmovies #vishwanath #southmovie"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "2iI7_zFHSkE",
+        "title": "VISHWANATH AND SONS FULL MOVIE IN HINDI DUBBED  | ROMANTIC HINDI MOVIE | NEW MOVIE ",
+        "channel": "PRINCExMLBB",
+        "durationSeconds": 9480,
+        "score": 90
+      },
+      "minutes": 158
+    },
+    "itemId": "up-mxt7zopcini8qq-vishwanath-and-sons"
   },
   "phase": "candidates"
 }
