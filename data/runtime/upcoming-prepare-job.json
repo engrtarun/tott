@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:54:08.762Z",
-  "expiresAt": "2026-12-18T17:14:08.762Z",
+  "updatedAt": "2026-12-18T16:54:16.221Z",
+  "expiresAt": "2026-12-18T17:14:16.221Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 56,
       "accepted": 0,
-      "rejected": 45,
+      "rejected": 46,
       "published": 0,
       "failed": 0
     },
@@ -483,22 +483,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Extra Ordinary Man Hindi\" (2025) on Wikipedia"
         ]
+      },
+      {
+        "title": "Anjali Raghav",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Anjali Raghav\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Anjali Raghav\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Anjali Raghav",
-      "year": "",
-      "description": "",
-      "language": "Haryanvi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Haryanvi"
-      ]
-    },
     {
       "title": "Korean Thriller Movie",
       "year": "2022",
@@ -1347,7 +1344,8 @@
     "saathसाथ",
     "secretmission",
     "americansophomore",
-    "extraordinarymanhindi"
+    "extraordinarymanhindi",
+    "anjaliraghav"
   ],
   "accepted": [],
   "usedVideoIds": [
