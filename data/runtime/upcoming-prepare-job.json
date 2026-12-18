@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T18:16:37.706Z",
   "now": "2026-12-18T18:16:37.706Z",
-  "updatedAt": "2026-12-18T18:17:28.931Z",
-  "expiresAt": "2026-12-18T18:37:28.931Z",
+  "updatedAt": "2026-12-18T18:17:33.788Z",
+  "expiresAt": "2026-12-18T18:37:33.788Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 12,
       "accepted": 0,
-      "rejected": 6,
+      "rejected": 7,
       "published": 0,
       "failed": 0
     },
@@ -102,24 +102,20 @@
         ],
         "trailerVideoId": "x_7YlGv9u1g",
         "movieVideoId": "J9tyr3Op-eA"
+      },
+      {
+        "title": "Satrangi Re",
+        "year": "2022",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Satrangi Re\" (2022) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Satrangi Re\" (2022) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Satrangi Re",
-      "year": "2022",
-      "description": "A young Haryanvi farmer’s love story faces family opposition and cultural clashes.",
-      "language": "Haryanvi",
-      "genre": "Romance",
-      "quality": "720p",
-      "tags": [
-        "Haryanvi"
-      ],
-      "director": "Rohit Chaudhary",
-      "stars": "Ankit Sharma, Neha Kakkar"
-    },
     {
       "title": "Train to Busan Presents: Peninsula",
       "year": "2020",
@@ -882,7 +878,8 @@
     "parasite",
     "theshawshankredemption",
     "superdeluxe",
-    "dangal"
+    "dangal",
+    "satrangire"
   ],
   "accepted": [],
   "usedVideoIds": [
