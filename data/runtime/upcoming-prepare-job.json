@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:53:07.721Z",
-  "expiresAt": "2026-12-18T17:13:07.721Z",
+  "updatedAt": "2026-12-18T16:53:13.925Z",
+  "expiresAt": "2026-12-18T17:13:13.925Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 56,
       "accepted": 0,
-      "rejected": 39,
+      "rejected": 40,
       "published": 0,
       "failed": 0
     },
@@ -425,22 +425,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"The Roundup: Punishment Hindi\" on Wikipedia"
         ]
+      },
+      {
+        "title": "HEERE KI TALWAR - Hindi DUB",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"HEERE KI TALWAR - Hindi DUB\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"HEERE KI TALWAR - Hindi DUB\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "HEERE KI TALWAR - Hindi DUB",
-      "year": "",
-      "description": "",
-      "language": "English",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Hollywood"
-      ]
-    },
     {
       "title": "Vishwanath and Sons",
       "year": "",
@@ -1345,7 +1342,8 @@
     "hindidubbedthriller",
     "avatar3",
     "bajhinkadard",
-    "therounduppunishmenthindi"
+    "therounduppunishmenthindi",
+    "heerekitalwarhindidub"
   ],
   "accepted": [],
   "usedVideoIds": [
