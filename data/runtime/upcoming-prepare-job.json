@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:51:18.416Z",
-  "expiresAt": "2026-12-18T17:11:18.416Z",
+  "updatedAt": "2026-12-18T16:51:22.309Z",
+  "expiresAt": "2026-12-18T17:11:22.309Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -322,15 +322,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Satyam",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Bellamkonda Sreenivas&#39;s RANVEERAM",
       "year": "",
@@ -1068,7 +1059,8 @@
     "newsouthin",
     "raththam",
     "ramcharannewreleaseaction",
-    "ak65"
+    "ak65",
+    "satyam"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1086,6 +1078,51 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Satyam",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Satyam",
+      "year": "2003",
+      "description": "Satyam is a 2003 Indian Telugu-language romantic drama film directed by debutant Surya Kiran and produced by actor Nagarjuna under Annapurna Studios banner. The film stars Nagarjuna's nephew Sumanth as the titular character alongside Genelia, marking her debut in Telugu cinema. The film was released on 19 December…",
+      "language": "Hindi",
+      "genre": "Soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Surya Kiran",
+      "stars": "Sumanth Genelia Kota Srinivasa Rao"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Satyam",
+      "year": "2003",
+      "runtimeMinutes": 144,
+      "director": "Surya Kiran",
+      "stars": "Sumanth Genelia Kota Srinivasa Rao",
+      "overview": "Satyam is a 2003 Indian Telugu-language romantic drama film directed by debutant Surya Kiran and produced by actor Nagarjuna under Annapurna Studios banner. The film stars Nagarjuna's nephew Sumanth as the titular character alongside Genelia, marking her debut in Telugu cinema. The film was released on 19 December 2003…",
+      "language": "Telugu",
+      "genre": "Soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Satyam_(2003_film)"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "ADmHDhJuZQM",
+        "title": "Nirontor (The Prologue) | Official Trailer | Prosenjit | Satyam | Ankita | Chandrasish Ray | Nideas",
+        "channel": "Nideas Productions",
+        "durationSeconds": 121,
+        "score": 110
+      },
+      "description": "Life has ways of making us cross paths with people we are destined to meet.\r\r\nPresenting the trailer of Nirontor by debutant director Chandrasish Ray, starring Prosenjit Chatterjee, Satyam Bhattacharya, Ankita Majhi, Ekavali Khanna, and others. \r\r\n\nFilm: NIRONTOR (THE PROLOGUE)\r\nCast: Prosenjit Chatterjee, Satyam Bhattacharya, Ankita Majhi, Ekavali Khanna, Pranay Narayan, Poonam Gurung, and others.\r\nStory, Screenplay and Direction: Chandrasish Ray\r\nPresenter: Prosenjit Chatterjee\r\nProducer: Nide"
+    }
+  },
   "phase": "candidates"
 }
