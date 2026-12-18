@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:51:28.447Z",
-  "expiresAt": "2026-12-18T17:11:28.447Z",
+  "updatedAt": "2026-12-18T16:51:32.177Z",
+  "expiresAt": "2026-12-18T17:11:32.177Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 32,
       "accepted": 0,
-      "rejected": 27,
+      "rejected": 28,
       "published": 0,
       "failed": 0
     },
@@ -317,6 +317,18 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"#AK65\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Satyam",
+        "year": "2003",
+        "action": "rejected",
+        "reason": "Asset gate rejected: youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "ADmHDhJuZQM",
+        "movieVideoId": "Ivq1iiJx0XU"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1078,63 +1090,6 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Satyam",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Satyam",
-      "year": "2003",
-      "description": "Satyam is a 2003 Indian Telugu-language romantic drama film directed by debutant Surya Kiran and produced by actor Nagarjuna under Annapurna Studios banner. The film stars Nagarjuna's nephew Sumanth as the titular character alongside Genelia, marking her debut in Telugu cinema. The film was released on 19 December…",
-      "language": "Hindi",
-      "genre": "Soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Surya Kiran",
-      "stars": "Sumanth Genelia Kota Srinivasa Rao"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Satyam",
-      "year": "2003",
-      "runtimeMinutes": 144,
-      "director": "Surya Kiran",
-      "stars": "Sumanth Genelia Kota Srinivasa Rao",
-      "overview": "Satyam is a 2003 Indian Telugu-language romantic drama film directed by debutant Surya Kiran and produced by actor Nagarjuna under Annapurna Studios banner. The film stars Nagarjuna's nephew Sumanth as the titular character alongside Genelia, marking her debut in Telugu cinema. The film was released on 19 December 2003…",
-      "language": "Telugu",
-      "genre": "Soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Satyam_(2003_film)"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "ADmHDhJuZQM",
-        "title": "Nirontor (The Prologue) | Official Trailer | Prosenjit | Satyam | Ankita | Chandrasish Ray | Nideas",
-        "channel": "Nideas Productions",
-        "durationSeconds": 121,
-        "score": 110
-      },
-      "description": "Life has ways of making us cross paths with people we are destined to meet.\r\r\nPresenting the trailer of Nirontor by debutant director Chandrasish Ray, starring Prosenjit Chatterjee, Satyam Bhattacharya, Ankita Majhi, Ekavali Khanna, and others. \r\r\n\nFilm: NIRONTOR (THE PROLOGUE)\r\nCast: Prosenjit Chatterjee, Satyam Bhattacharya, Ankita Majhi, Ekavali Khanna, Pranay Narayan, Poonam Gurung, and others.\r\nStory, Screenplay and Direction: Chandrasish Ray\r\nPresenter: Prosenjit Chatterjee\r\nProducer: Nide"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "Ivq1iiJx0XU",
-        "title": "Satyam Telugu Full Movie || Sumanth, Genelia",
-        "channel": "Annapurna Studios",
-        "durationSeconds": 8382,
-        "score": 95
-      },
-      "minutes": 140
-    },
-    "itemId": "up-mxt7zopcini8qq-satyam"
-  },
+  "pending": null,
   "phase": "candidates"
 }
