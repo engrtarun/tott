@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:52:17.510Z",
-  "expiresAt": "2026-12-18T17:12:17.510Z",
+  "updatedAt": "2026-12-18T16:52:23.930Z",
+  "expiresAt": "2026-12-18T17:12:23.930Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -377,17 +377,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Licence (",
-      "year": "",
-      "description": "",
-      "language": "Haryanvi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Haryanvi"
-      ]
-    },
     {
       "title": "THE ASSASSIN - Hollywood Hindi",
       "year": "",
@@ -1350,7 +1339,8 @@
     "karuppuhindi",
     "salaar2",
     "southaction",
-    "aliyan"
+    "aliyan",
+    "licence"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1368,6 +1358,52 @@
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Licence (",
+      "year": "",
+      "description": "",
+      "language": "Haryanvi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Haryanvi"
+      ]
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Licence (",
+      "year": "1989",
+      "description": "Licence to Kill is a 1989 spy film, the sixteenth in the James Bond series produced by Eon Productions, and the second and final film to star Timothy Dalton as the MI6 agent James Bond. In the film, Bond resigns from MI6 in order to take revenge against the drug lord Franz Sanchez who ordered an attack against Bond's…",
+      "language": "Haryanvi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Haryanvi"
+      ],
+      "director": "John Glen"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Licence to Kill",
+      "year": "1989",
+      "runtimeMinutes": 133,
+      "director": "John Glen",
+      "overview": "Licence to Kill is a 1989 spy film, the sixteenth in the James Bond series produced by Eon Productions, and the second and final film to star Timothy Dalton as the MI6 agent James Bond. In the film, Bond resigns from MI6 in order to take revenge against the drug lord Franz Sanchez who ordered an attack against Bond's…",
+      "language": "English",
+      "url": "https://en.wikipedia.org/wiki/Licence_to_Kill"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "quHQAuO0lkg",
+        "title": "Licence to Kill (1989) Official Trailer - Timothy Dalton James Bond Movie Hd",
+        "channel": "Rotten Tomatoes Classic Trailers",
+        "durationSeconds": 114,
+        "score": 110
+      },
+      "description": "Subscribe to TRAILERS: http://bit.ly/sxaw6h\nSubscribe to COMING SOON: http://bit.ly/H2vZUn\nSubscribe to CLASSIC TRAILERS: http://bit.ly/1u43jDe\nLike us on FACEBOOK: http://goo.gl/dHs73\nFollow us on TWITTER: http://bit.ly/1ghOWmt\nLicence to Kill (1989) Official Trailer - Timothy Dalton James Bond Movie Hd\n\nA vengeful British spy goes rogue and sets off to unleash vengeance on a drug lord who tortured his best friend, a CIA agent, and left him for dead and murdered his bride after he helped captur"
+    }
+  },
   "phase": "candidates"
 }
