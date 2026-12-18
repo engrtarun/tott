@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:46:51.553Z",
-  "expiresAt": "2026-12-18T17:06:51.553Z",
+  "updatedAt": "2026-12-18T16:47:14.361Z",
+  "expiresAt": "2026-12-18T17:07:14.361Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -72,17 +72,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Pather Panchali",
-      "year": "1955",
-      "description": "A young boy and his family struggle to survive in a rural Bengali village.",
-      "language": "Bengali",
-      "genre": "Drama",
-      "quality": "720p",
-      "tags": [],
-      "director": "Satyajit Ray",
-      "stars": "Subir Banerjee, Karuna Banerjee"
-    },
     {
       "title": "Bhaag Milkha Bhaag",
       "year": "2013",
@@ -782,7 +771,8 @@
   "processedKeys": [
     "khoslakaghosla",
     "themanfromnowhere",
-    "memento"
+    "memento",
+    "patherpanchali"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -800,6 +790,52 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Pather Panchali",
+      "year": "1955",
+      "description": "A young boy and his family struggle to survive in a rural Bengali village.",
+      "language": "Bengali",
+      "genre": "Drama",
+      "quality": "720p",
+      "tags": [],
+      "director": "Satyajit Ray",
+      "stars": "Subir Banerjee, Karuna Banerjee"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Pather Panchali",
+      "year": "1955",
+      "description": "Pather Panchali (Bengali pronunciation: [pɔtʰer pãtʃali] , transl. Song Of The Little Road) is a 1955 Indian drama film written and directed by Satyajit Ray in his directorial debut. It is an adaptation of Bibhutibhushan Bandyopadhyay's 1929 Bengali novel of the same name. The film stars Subir Banerjee, Kanu Banerjee…",
+      "language": "Bengali",
+      "genre": "Drama",
+      "quality": "720p",
+      "tags": [],
+      "director": "Satyajit Ray",
+      "stars": "Subir Banerjee, Kanu Banerjee, Karuna Banerjee, Uma Dasgupta (Sen), Uma Dasgupta"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Pather Panchali",
+      "year": "1955",
+      "runtimeMinutes": 126,
+      "director": "Satyajit Ray",
+      "stars": "Subir Banerjee, Kanu Banerjee, Karuna Banerjee, Uma Dasgupta (Sen), Uma Dasgupta",
+      "overview": "Pather Panchali (Bengali pronunciation: [pɔtʰer pãtʃali] , transl. Song Of The Little Road) is a 1955 Indian drama film written and directed by Satyajit Ray in his directorial debut. It is an adaptation of Bibhutibhushan Bandyopadhyay's 1929 Bengali novel of the same name. The film stars Subir Banerjee, Kanu Banerjee…",
+      "language": "Bengali",
+      "url": "https://en.wikipedia.org/wiki/Pather_Panchali"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "KNvVucYbSHE",
+        "title": "Pather Panchali Official trailer(1955)HD",
+        "channel": "WORLD OF TRAILERS",
+        "durationSeconds": 116,
+        "score": 110
+      },
+      "description": "Pather Panchali is described as a turning point in Indian cinema, as it was among the films that pioneered the Parallel Cinema movement, which espoused authenticity and social realism. The first film from independent India to attract major international critical attention, it won India's National Film Award for Best Feature Film in 1955, the Best Human Document award at the 1956 Cannes Film Festival, and several other awards, establishing Ray as one of the country's most distinguished filmmakers"
+    }
+  },
   "phase": "candidates"
 }
