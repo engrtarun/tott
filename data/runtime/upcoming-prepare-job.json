@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:48:20.951Z",
-  "expiresAt": "2026-12-18T17:08:20.951Z",
+  "updatedAt": "2026-12-18T16:48:24.660Z",
+  "expiresAt": "2026-12-18T17:08:24.660Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 32,
       "accepted": 0,
-      "rejected": 8,
+      "rejected": 9,
       "published": 0,
       "failed": 0
     },
@@ -129,6 +129,18 @@
           "movie klPZXABLIAg: upload title has no explicit Full Movie marker; runtime 1m is too short for a feature film (>=45m required); runtime 1m is 1% of the verified 122m film runtime; too short to be a full movie"
         ],
         "trailerVideoId": "rsjamVgPoI8"
+      },
+      {
+        "title": "Bagheera",
+        "year": "2023",
+        "action": "rejected",
+        "reason": "Asset gate rejected: youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "CEfYokG1SF8",
+        "movieVideoId": "0EnewzqSDnU"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1046,61 +1058,6 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Bagheera",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Bagheera",
-      "year": "2023",
-      "description": "Bagheera is a 2023 Indian Tamil-language psychological romantic thriller film written and directed by Adhik Ravichandran. The film stars Prabhu Deva, Srikanth, Amyra Dastur, and Gayathrie. It revolves around a man who becomes a serial killer targeting women due to their cheating mens. Bagheera was released…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Adhik Ravichandran"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Bagheera",
-      "year": "2023",
-      "runtimeMinutes": 160,
-      "director": "Adhik Ravichandran",
-      "overview": "Bagheera is a 2023 Indian Tamil-language psychological romantic thriller film written and directed by Adhik Ravichandran. The film stars Prabhu Deva, Srikanth, Amyra Dastur, and Gayathrie. It revolves around a man who becomes a serial killer targeting women due to their cheating mens. Bagheera was released theatrically…",
-      "language": "Tamil",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Bagheera_(2023_film)"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "CEfYokG1SF8",
-        "title": "Bagheera Kannada Official Trailer | Sriimurali & Rukmini | Dr Suri | Prashanth Neel | Hombale Films",
-        "channel": "Hombale Films",
-        "durationSeconds": 156,
-        "score": 110
-      },
-      "description": "ROAR WITH EXCITEMENT!\n\nGet ready for the ultimate action-packed ride! Watch the explosive trailer of #Bagheera, produced by Hombale Films, the makers of KGF, Kantara, and Salaar! \nDirected by Dr. Suri,  created by visionary director Prashanth Neel, Music by B. Ajaneesh Loknath and Produced by Vijay Kiragandur.\n\nThe countdown begins! Bagheera hits theaters on Oct 31st!\n\nMOVIE CREDITS: \nSTARRING - SRIIMURALI, RUKMINI VASANTH, PRAKASH RAJ, RANGAYANA RAGHU, ACHYUTH KUMAR, GARUDA RAM\nPRODUCTION HOUSE"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "0EnewzqSDnU",
-        "title": "BAGHEERA Full Movie Hindi Dubbed | Sriimurali, Rukmini Vasanth | South Movie |Superhero Action Movie",
-        "channel": "ADMD South Flix",
-        "durationSeconds": 8856,
-        "score": 82
-      },
-      "minutes": 148
-    },
-    "itemId": "up-mxt7zopcini8qq-bagheera"
-  },
+  "pending": null,
   "phase": "candidates"
 }
