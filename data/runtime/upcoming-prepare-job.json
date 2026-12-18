@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:53:40.637Z",
-  "expiresAt": "2026-12-18T17:13:40.637Z",
+  "updatedAt": "2026-12-18T16:53:48.262Z",
+  "expiresAt": "2026-12-18T17:13:48.262Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -458,17 +458,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Secret Mission",
-      "year": "",
-      "description": "",
-      "language": "Korean",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Korean"
-      ]
-    },
     {
       "title": "American Sophomore",
       "year": "",
@@ -1345,7 +1334,8 @@
     "therounduppunishmenthindi",
     "heerekitalwarhindidub",
     "vishwanathandsons",
-    "saathसाथ"
+    "saathसाथ",
+    "secretmission"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1363,6 +1353,54 @@
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Secret Mission",
+      "year": "",
+      "description": "",
+      "language": "Korean",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Korean"
+      ]
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Secret Mission",
+      "year": "1942",
+      "description": "Secret Mission is a 1942 British war film directed by Harold French and starring Hugh Williams, James Mason, Nancy Price, Carla Lehmann and Roland Culver. It was written by Anatole de Grunwald and Basil Bartlett from a story by Terence Young.",
+      "language": "Korean",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Korean"
+      ],
+      "director": "Harold French",
+      "stars": "James Mason Hugh Williams Carla Lehmann Roland Culver"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Secret Mission",
+      "year": "1942",
+      "runtimeMinutes": 94,
+      "director": "Harold French",
+      "stars": "James Mason Hugh Williams Carla Lehmann Roland Culver",
+      "overview": "Secret Mission is a 1942 British war film directed by Harold French and starring Hugh Williams, James Mason, Nancy Price, Carla Lehmann and Roland Culver. It was written by Anatole de Grunwald and Basil Bartlett from a story by Terence Young.",
+      "language": "English",
+      "url": "https://en.wikipedia.org/wiki/Secret_Mission"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "G79lVdP01Fs",
+        "title": "MALMOE: The Secret Mission | Official Main Trailer | INTL",
+        "channel": "Lotte Entertainment (International)",
+        "durationSeconds": 110,
+        "score": 110
+      },
+      "description": "In 1941, when the use of the Japanese language in Joseon was forced during the colonial rule era, Kim Pan-su gets a job running errands at the Korean Language Society despite being illiterate. After learning to read and write Korean by chance, Pan-su sees the dedication and passion of Jung-hwan and the other members in writing the 16,000+ Korean-language manuscripts. Gradually, Pan-su realizes that recording and preserving the Korean language is a crucial means to obtaining independence. Later, "
+    }
+  },
   "phase": "candidates"
 }
