@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:48:35.264Z",
-  "expiresAt": "2026-12-18T17:08:35.264Z",
+  "updatedAt": "2026-12-18T16:48:41.802Z",
+  "expiresAt": "2026-12-18T17:08:41.802Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -1059,7 +1059,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Bhooth Bangla",
       "year": "2026",
@@ -1091,7 +1091,19 @@
         "score": 110
       },
       "description": "Welcome to Bhooth Bangla. Yahan na toh log normal hain... Aur upar se Bangla bhi paranormal hai. \nEnter at your own risk 🧟‍♀️\n\n#BhoothBanglaTrailer out now\n\n#BhoothBangla, paid previews begin in theatres 16th April 2026, 9 PM onwards 👻\n\nWhen London-returned Arjun Acharya arrives in the sleepy town of Mangalpur to host his sister’s wedding at his newly inherited ancestral palace, he finds himself caught in a whirlwind of terrified locals, bizarre ghostly happenings, and hilarious chaos—until he"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "cYMCfaAH3GM",
+        "title": "Bhooth Bangla (2026) Full Movie | Akshay Kumar, Wamiqa Gabbi, Tabu | Horror Comedy Hindi Movie",
+        "channel": "47 ENTERTAINMENT STUDIO",
+        "durationSeconds": 9054,
+        "score": 100
+      },
+      "minutes": 151
+    },
+    "itemId": "up-mxt7zopcini8qq-bhooth-bangla"
   },
   "phase": "candidates"
 }
