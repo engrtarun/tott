@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:53:13.925Z",
-  "expiresAt": "2026-12-18T17:13:13.925Z",
+  "updatedAt": "2026-12-18T16:53:20.328Z",
+  "expiresAt": "2026-12-18T17:13:20.328Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -438,15 +438,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Vishwanath and Sons",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Saath साथ",
       "year": "",
@@ -1343,7 +1334,8 @@
     "avatar3",
     "bajhinkadard",
     "therounduppunishmenthindi",
-    "heerekitalwarhindidub"
+    "heerekitalwarhindidub",
+    "vishwanathandsons"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1361,6 +1353,50 @@
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Vishwanath and Sons",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Vishwanath and Sons",
+      "year": "2026",
+      "description": "Vishwanath & Sons is a 2026 Indian Tamil-language romantic comedy-drama film written and directed by Venky Atluri. Produced by Sithara Entertainments and Fortune Four Cinemas, the film stars Suriya, alongside Mamitha Baiju, Radhika Sarathkumar, and Raveena Tandon. In the film, an industrialist reconnects with his…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Venky Atluri",
+      "stars": "{{plainlist| *Suriya *Mamitha Baiju"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Vishwanath & Sons",
+      "year": "2026",
+      "runtimeMinutes": 161,
+      "director": "Venky Atluri",
+      "stars": "{{plainlist| *Suriya *Mamitha Baiju",
+      "overview": "Vishwanath & Sons is a 2026 Indian Tamil-language romantic comedy-drama film written and directed by Venky Atluri. Produced by Sithara Entertainments and Fortune Four Cinemas, the film stars Suriya, alongside Mamitha Baiju, Radhika Sarathkumar, and Raveena Tandon. In the film, an industrialist reconnects with his…",
+      "language": "Tamil",
+      "url": "https://en.wikipedia.org/wiki/Vishwanath_%26_Sons"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "-9_oWiDlsEc",
+        "title": "Vishwanath and Sons Hindi Dubbed Trailer | Suriya | Mamitha Baiju | Raveena Tandon | Bvs Studio",
+        "channel": "Bvs Studio",
+        "durationSeconds": 142,
+        "score": 125
+      },
+      "description": "Vishwanath and Sons Hindi Dubbed Trailer | Suriya | Mamitha Baiju | Raveena Tandon | Bvs Studio\n\n\n#vishwanathandsons #suriya #mamithabaiju #hindidubbed #hindidubbedmovie #southmovietrailer #hinditrailer #teaser #trailer2026 #latestsouthmovies #vishwanath #southmovie"
+    }
+  },
   "phase": "candidates"
 }
