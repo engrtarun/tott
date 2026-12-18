@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:47:14.361Z",
-  "expiresAt": "2026-12-18T17:07:14.361Z",
+  "updatedAt": "2026-12-18T16:47:20.437Z",
+  "expiresAt": "2026-12-18T17:07:20.437Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 8,
       "accepted": 0,
-      "rejected": 3,
+      "rejected": 4,
       "published": 0,
       "failed": 0
     },
@@ -67,6 +67,21 @@
         ],
         "trailerVideoId": "Iyulw47FngE",
         "movieVideoId": "z6dZsYAKPqw"
+      },
+      {
+        "title": "Pather Panchali",
+        "year": "1955",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie f2B7dpPFuiY: no Hindi title/description/audio signal for Bengali pick",
+        "failures": [
+          "movie f2B7dpPFuiY: no Hindi title/description/audio signal for Bengali pick",
+          "movie 7s67L5HGw3I: no Hindi title/description/audio signal for Bengali pick",
+          "movie 5p3DYBU817I: upload title has no explicit Full Movie marker; runtime 101m is 80% of the verified 126m film runtime; no Hindi title/description/audio signal for Bengali pick",
+          "movie TMKENd6_JY8: upload title has no explicit Full Movie marker",
+          "movie MaXwGl0saPE: no Hindi title/description/audio signal for Bengali pick",
+          "movie D41F3hWiAI0: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for Bengali pick"
+        ],
+        "trailerVideoId": "KNvVucYbSHE"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -790,52 +805,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Pather Panchali",
-      "year": "1955",
-      "description": "A young boy and his family struggle to survive in a rural Bengali village.",
-      "language": "Bengali",
-      "genre": "Drama",
-      "quality": "720p",
-      "tags": [],
-      "director": "Satyajit Ray",
-      "stars": "Subir Banerjee, Karuna Banerjee"
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "Pather Panchali",
-      "year": "1955",
-      "description": "Pather Panchali (Bengali pronunciation: [pɔtʰer pãtʃali] , transl. Song Of The Little Road) is a 1955 Indian drama film written and directed by Satyajit Ray in his directorial debut. It is an adaptation of Bibhutibhushan Bandyopadhyay's 1929 Bengali novel of the same name. The film stars Subir Banerjee, Kanu Banerjee…",
-      "language": "Bengali",
-      "genre": "Drama",
-      "quality": "720p",
-      "tags": [],
-      "director": "Satyajit Ray",
-      "stars": "Subir Banerjee, Kanu Banerjee, Karuna Banerjee, Uma Dasgupta (Sen), Uma Dasgupta"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Pather Panchali",
-      "year": "1955",
-      "runtimeMinutes": 126,
-      "director": "Satyajit Ray",
-      "stars": "Subir Banerjee, Kanu Banerjee, Karuna Banerjee, Uma Dasgupta (Sen), Uma Dasgupta",
-      "overview": "Pather Panchali (Bengali pronunciation: [pɔtʰer pãtʃali] , transl. Song Of The Little Road) is a 1955 Indian drama film written and directed by Satyajit Ray in his directorial debut. It is an adaptation of Bibhutibhushan Bandyopadhyay's 1929 Bengali novel of the same name. The film stars Subir Banerjee, Kanu Banerjee…",
-      "language": "Bengali",
-      "url": "https://en.wikipedia.org/wiki/Pather_Panchali"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "KNvVucYbSHE",
-        "title": "Pather Panchali Official trailer(1955)HD",
-        "channel": "WORLD OF TRAILERS",
-        "durationSeconds": 116,
-        "score": 110
-      },
-      "description": "Pather Panchali is described as a turning point in Indian cinema, as it was among the films that pioneered the Parallel Cinema movement, which espoused authenticity and social realism. The first film from independent India to attract major international critical attention, it won India's National Film Award for Best Feature Film in 1955, the Best Human Document award at the 1956 Cannes Film Festival, and several other awards, establishing Ray as one of the country's most distinguished filmmakers"
-    }
-  },
+  "pending": null,
   "phase": "candidates"
 }
