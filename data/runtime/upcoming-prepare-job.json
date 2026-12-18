@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:51:50.916Z",
-  "expiresAt": "2026-12-18T17:11:50.916Z",
+  "updatedAt": "2026-12-18T16:51:55.038Z",
+  "expiresAt": "2026-12-18T17:11:55.038Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 32,
       "accepted": 0,
-      "rejected": 30,
+      "rejected": 31,
       "published": 0,
       "failed": 0
     },
@@ -347,20 +347,19 @@
           "movie ueu6i3PtzDs: runtime 1m is too short for a feature film (>=45m required); runtime 1m is 1% of the verified 152m film runtime; too short to be a full movie"
         ],
         "trailerVideoId": "6q5gKtnznIg"
+      },
+      {
+        "title": "Salaar 2",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Salaar 2\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Salaar 2\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Salaar 2",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "South Action",
       "year": "2027",
@@ -1074,7 +1073,8 @@
     "ak65",
     "satyam",
     "bellamkondasreenivasand39sranveeram",
-    "karuppuhindi"
+    "karuppuhindi",
+    "salaar2"
   ],
   "accepted": [],
   "usedVideoIds": [
