@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T16:35:35.017Z",
+  "updatedAt": "2026-12-18T16:55:49.924Z",
   "settings": {
     "autoPrepare": true,
     "autoPublish": true,
@@ -254,6 +254,248 @@
     }
   ],
   "runs": [
+    {
+      "id": "mxt7zopc-rm0hnw",
+      "kind": "prepare",
+      "startedAt": "2026-12-18T16:46:08.592Z",
+      "finishedAt": "2026-12-18T16:55:47.737Z",
+      "trigger": "workflow-dispatch",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "targetPublishAt": "2026-12-19T02:30:00.000Z",
+      "status": "error",
+      "summary": {
+        "requested": 8,
+        "proposed": 56,
+        "accepted": 0,
+        "rejected": 56,
+        "published": 0,
+        "failed": 0
+      },
+      "providerError": "No proposed title passed free/embeddable trailer + movie + 9:16 poster verification.",
+      "items": [
+        {
+          "title": "Khosla Ka Ghosla!",
+          "year": "2006",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer gz00gYCzkMU: title does not identify a trailer",
+          "failures": [
+            "trailer gz00gYCzkMU: title does not identify a trailer",
+            "trailer K-hKGz73hBI: title does not identify a trailer; duration is too long to be a trailer",
+            "trailer gHnOE-33SC0: title does not identify a trailer"
+          ]
+        },
+        {
+          "title": "The Man from Nowhere",
+          "year": "2010",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie 6XRW3rp18Ek: upload title has no explicit Full Movie marker; runtime 84m is 70% of the verified 119m film runtime",
+          "trailerVideoId": "38rPoGSr19U",
+          "failures": [
+            "movie 6XRW3rp18Ek: upload title has no explicit Full Movie marker; runtime 84m is 70% of the verified 119m film runtime",
+            "movie eDL7LO9meHw: upload title has no explicit Full Movie marker; runtime 0m is too short for a feature film (>=45m required); runtime 0m is 0% of the verified 119m film runtime; no Hindi title/description/audio signal for Korean pick",
+            "movie sy_-I-BjE28: upload title has no explicit Full Movie marker; runtime 80m is 67% of the verified 119m film runtime; no Hindi title/description/audio signal for Korean pick",
+            "movie EtshSgOGvng: upload title has no explicit Full Movie marker; runtime 1m is too short for a feature film (>=45m required); runtime 1m is 1% of the verified 119m film runtime; no Hindi title/description/audio signal for Korean pick",
+            "movie Z43b_lSnxWg: upload title has no explicit Full Movie marker; runtime 80m is 67% of the verified 119m film runtime; no Hindi title/description/audio signal for Korean pick",
+            "movie PioZh6-2E1s: upload title has no explicit Full Movie marker; runtime 80m is 67% of the verified 119m film runtime; no Hindi title/description/audio signal for Korean pick"
+          ]
+        },
+        {
+          "title": "Memento",
+          "year": "2000",
+          "action": "rejected",
+          "reason": "Asset gate rejected: youtube: poster URL returned HTTP 404; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 480x360 ref (quality 32): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; pos",
+          "trailerVideoId": "Iyulw47FngE",
+          "movieVideoId": "z6dZsYAKPqw",
+          "failures": [
+            "youtube: poster URL returned HTTP 404; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 480x360 ref (quality 32): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}",
+            "poster URL is missing or not a safe https/local path"
+          ]
+        },
+        {
+          "title": "Pather Panchali",
+          "year": "1955",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie f2B7dpPFuiY: no Hindi title/description/audio signal for Bengali pick",
+          "trailerVideoId": "KNvVucYbSHE",
+          "failures": [
+            "movie f2B7dpPFuiY: no Hindi title/description/audio signal for Bengali pick",
+            "movie 7s67L5HGw3I: no Hindi title/description/audio signal for Bengali pick",
+            "movie 5p3DYBU817I: upload title has no explicit Full Movie marker; runtime 101m is 80% of the verified 126m film runtime; no Hindi title/description/audio signal for Bengali pick",
+            "movie TMKENd6_JY8: upload title has no explicit Full Movie marker",
+            "movie MaXwGl0saPE: no Hindi title/description/audio signal for Bengali pick",
+            "movie D41F3hWiAI0: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for Bengali pick"
+          ]
+        },
+        {
+          "title": "Bhaag Milkha Bhaag",
+          "year": "2013",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Bhaag Milkha Bhaag\" (2013) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Bhaag Milkha Bhaag\" (2013) on Wikipedia"
+          ]
+        },
+        {
+          "title": "The Secret of Kells",
+          "year": "2009",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie Q7m1E0l-SZg: upload title has no explicit Full Movie marker; runtime 1m is too short for a feature film (>=45m required); runtime 1m is 1% of the verified 79m film runtime; no Hindi title/description/audio signal for English pick",
+          "trailerVideoId": "tMPhHTtKZ8Q",
+          "failures": [
+            "movie Q7m1E0l-SZg: upload title has no explicit Full Movie marker; runtime 1m is too short for a feature film (>=45m required); runtime 1m is 1% of the verified 79m film runtime; no Hindi title/description/audio signal for English pick",
+            "movie Gmt_taKOMwg: no Hindi title/description/audio signal for English pick",
+            "movie z5ZZHY0M2nc: upload title has no explicit Full Movie marker; runtime 0m is too short for a feature film (>=45m required); runtime 0m is 0% of the verified 79m film runtime; no Hindi title/description/audio signal for English pick",
+            "movie X-LEh3h8y78: no Hindi title/description/audio signal for English pick",
+            "movie uij1NkvLgm0: no Hindi title/description/audio signal for English pick"
+          ]
+        },
+        {
+          "title": "Sairat",
+          "year": "2016",
+          "action": "rejected",
+          "reason": "Asset gate rejected: youtube: poster URL returned HTTP 404; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 480x360 ref (quality 32): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; pos",
+          "trailerVideoId": "iShPI_JF524",
+          "movieVideoId": "1L0fecLWCg8",
+          "failures": [
+            "youtube: poster URL returned HTTP 404; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 480x360 ref (quality 32): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}",
+            "poster URL is missing or not a safe https/local path"
+          ]
+        },
+        {
+          "title": "Kahaani",
+          "year": "2012",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie 24ncnM_darE: upload title looks like a \"Explanation\" clip, not the full movie; upload description admits it is not the full movie (\"movie review\"); runtime 164m is 134% of the verified 122m film runtime",
+          "trailerVideoId": "rsjamVgPoI8",
+          "failures": [
+            "movie 24ncnM_darE: upload title looks like a \"Explanation\" clip, not the full movie; upload description admits it is not the full movie (\"movie review\"); runtime 164m is 134% of the verified 122m film runtime",
+            "movie NL2Nt4EldsY: upload title has no explicit Full Movie marker; runtime 7m is too short for a feature film (>=45m required); runtime 7m is 6% of the verified 122m film runtime; too short to be a full movie",
+            "movie klPZXABLIAg: upload title has no explicit Full Movie marker; runtime 1m is too short for a feature film (>=45m required); runtime 1m is 1% of the verified 122m film runtime; too short to be a full movie"
+          ]
+        },
+        {
+          "title": "Bagheera",
+          "year": "2023",
+          "action": "rejected",
+          "reason": "Asset gate rejected: youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; poster URL is missing or not a safe https",
+          "trailerVideoId": "CEfYokG1SF8",
+          "movieVideoId": "0EnewzqSDnU",
+          "failures": [
+            "youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}",
+            "poster URL is missing or not a safe https/local path"
+          ]
+        },
+        {
+          "title": "SPIDER-MAN &quot; New Hollywood",
+          "year": "2026",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"SPIDER-MAN &quot; New Hollywood\" (2026) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"SPIDER-MAN &quot; New Hollywood\" (2026) on Wikipedia"
+          ]
+        },
+        {
+          "title": "Bhooth Bangla",
+          "year": "2026",
+          "action": "rejected",
+          "reason": "Asset gate rejected: youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; poster URL is missing or not a safe https",
+          "trailerVideoId": "XW1RkKiRnsg",
+          "movieVideoId": "cYMCfaAH3GM",
+          "failures": [
+            "youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}",
+            "poster URL is missing or not a safe https/local path"
+          ]
+        },
+        {
+          "title": "Black Adam",
+          "year": "2026",
+          "action": "rejected",
+          "reason": "Web check failed: release year mismatch: planner said 2026, web says 2022 (wikipedia-en)",
+          "failures": [
+            "release year mismatch: planner said 2026, web says 2022 (wikipedia-en)"
+          ]
+        },
+        {
+          "title": "Mehmaan",
+          "year": "1973",
+          "action": "rejected",
+          "reason": "Asset gate rejected: youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; poster URL is missing or not a safe https",
+          "trailerVideoId": "UQ7tA0Ethn8",
+          "movieVideoId": "ygTk7LfBlvI",
+          "failures": [
+            "youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}",
+            "poster URL is missing or not a safe https/local path"
+          ]
+        },
+        {
+          "title": "New Released Hindi",
+          "year": "2026",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"New Released Hindi\" (2026) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"New Released Hindi\" (2026) on Wikipedia"
+          ]
+        },
+        {
+          "title": "Valley No.1",
+          "year": "2026",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Valley No.1\" (2026) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Valley No.1\" (2026) on Wikipedia"
+          ]
+        },
+        {
+          "title": "New Hindi Movie : Scam",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"New Hindi Movie : Scam\" on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"New Hindi Movie : Scam\" on Wikipedia"
+          ]
+        },
+        {
+          "title": "Fighter",
+          "year": "2010",
+          "action": "rejected",
+          "reason": "Asset gate rejected: youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; poster URL is missing or not a safe https",
+          "trailerVideoId": "VhpX41osHLU",
+          "movieVideoId": "WdHGqLnAqCk",
+          "failures": [
+            "youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}",
+            "poster URL is missing or not a safe https/local path"
+          ]
+        },
+        {
+          "title": "Pawan Kalyan&#39;s New South Indian Action Movie 2026",
+          "year": "2026",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Pawan Kalyan&#39;s New South Indian Action Movie 2026\" (2026) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Pawan Kalyan&#39;s New South Indian Action Movie 2026\" (2026) on Wikipedia"
+          ]
+        },
+        {
+          "title": "Magadheera 2",
+          "year": "2025",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Magadheera 2\" (2025) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Magadheera 2\" (2025) on Wikipedia"
+          ]
+        },
+        {
+          "title": "Lucky Baskhar Hindi",
+          "year": "2024",
+          "action": "rejected",
+          "reason": "Full movie not verified: no matching full movie found on YouTube",
+          "trailerVideoId": "w8EDX5KqFLg",
+          "failures": [
+            "no matching full movie found on YouTube"
+          ]
+        }
+      ]
+    },
     {
       "id": "mxt7lsf1-7wr7yo",
       "kind": "prepare",
