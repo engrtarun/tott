@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:54:36.826Z",
-  "expiresAt": "2026-12-18T17:14:36.826Z",
+  "updatedAt": "2026-12-18T16:54:42.669Z",
+  "expiresAt": "2026-12-18T17:14:42.669Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -1363,7 +1363,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Drishyam 3",
       "year": "2026",
@@ -1394,7 +1394,19 @@
         "score": 125
       },
       "description": "#drishyam3 #ajaydevgan #tabu #jaideepahlawat #DrishyamTheConclusion\n\nWe are Presenting Fan-Made Trailer For Drishyam 3 - Final Trailer | Ajay Devgn, Tabu, Jaideep Ahlawat | Abhishek Pathak | Shriya S | 2 Oct\n\nTopic Covered \ndrishyam 3 official trailer\ndrishyam 3 songs\ndrishyam 3 release date\ndrishyam 3 announcement\ndrishyam 3 ajay devgan\ndirhsyam 3 tabu\ndrishyam 4 announcement\ntabu new movies\nnew hindi movie trailer 2026\ndrishyam 3 full movie\ndrishyam final chapter\nnew hindi movie trailer\ndrishy"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "FFys05BTfIQ",
+        "title": "Drishyam 3 - The Conclusion | Drishyam 3 Full Movie | Drishyam Movie HD ",
+        "channel": "Bollywood din bhar",
+        "durationSeconds": 9386,
+        "score": 85
+      },
+      "minutes": 156
+    },
+    "itemId": "up-mxt7zopcini8qq-drishyam-3"
   },
   "phase": "candidates"
 }
