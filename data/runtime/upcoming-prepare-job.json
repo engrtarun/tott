@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T18:16:37.706Z",
   "now": "2026-12-18T18:16:37.706Z",
-  "updatedAt": "2026-12-18T18:17:44.558Z",
-  "expiresAt": "2026-12-18T18:37:44.558Z",
+  "updatedAt": "2026-12-18T18:17:47.803Z",
+  "expiresAt": "2026-12-18T18:37:47.803Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 12,
       "accepted": 0,
-      "rejected": 10,
+      "rejected": 11,
       "published": 0,
       "failed": 0
     },
@@ -141,22 +141,21 @@
           "trailer search failed: YouTube search API returned 429",
           "trailer search failed: YouTube search API returned 429"
         ]
+      },
+      {
+        "title": "Barfi!",
+        "year": "2012",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer search failed: YouTube search API returned 429",
+        "failures": [
+          "trailer search failed: YouTube search API returned 429",
+          "trailer search failed: YouTube search API returned 429"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Barfi!",
-      "year": "2012",
-      "description": "A mute and deaf man’s charming antics lead to a heartfelt love triangle.",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Anurag Basu",
-      "stars": "Ranbir Kapoor, Priyanka Chopra"
-    },
     {
       "title": "Jatt & Juliet 2",
       "year": "2013",
@@ -875,7 +874,8 @@
     "satrangire",
     "traintobusanpresentspeninsula",
     "forrestgump",
-    "baahubalithebeginning"
+    "baahubalithebeginning",
+    "barfi"
   ],
   "accepted": [],
   "usedVideoIds": [
