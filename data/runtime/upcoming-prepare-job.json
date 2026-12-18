@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:53:53.659Z",
-  "expiresAt": "2026-12-18T17:13:53.659Z",
+  "updatedAt": "2026-12-18T16:53:58.804Z",
+  "expiresAt": "2026-12-18T17:13:58.804Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 56,
       "accepted": 0,
-      "rejected": 42,
+      "rejected": 43,
       "published": 0,
       "failed": 0
     },
@@ -453,6 +453,18 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Saath साथ\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Secret Mission",
+        "year": "1942",
+        "action": "rejected",
+        "reason": "Asset gate rejected: youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "G79lVdP01Fs",
+        "movieVideoId": "L8sw_JW-1vY"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1353,66 +1365,6 @@
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Secret Mission",
-      "year": "",
-      "description": "",
-      "language": "Korean",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Korean"
-      ]
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Secret Mission",
-      "year": "1942",
-      "description": "Secret Mission is a 1942 British war film directed by Harold French and starring Hugh Williams, James Mason, Nancy Price, Carla Lehmann and Roland Culver. It was written by Anatole de Grunwald and Basil Bartlett from a story by Terence Young.",
-      "language": "Korean",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Korean"
-      ],
-      "director": "Harold French",
-      "stars": "James Mason Hugh Williams Carla Lehmann Roland Culver"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Secret Mission",
-      "year": "1942",
-      "runtimeMinutes": 94,
-      "director": "Harold French",
-      "stars": "James Mason Hugh Williams Carla Lehmann Roland Culver",
-      "overview": "Secret Mission is a 1942 British war film directed by Harold French and starring Hugh Williams, James Mason, Nancy Price, Carla Lehmann and Roland Culver. It was written by Anatole de Grunwald and Basil Bartlett from a story by Terence Young.",
-      "language": "English",
-      "url": "https://en.wikipedia.org/wiki/Secret_Mission"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "G79lVdP01Fs",
-        "title": "MALMOE: The Secret Mission | Official Main Trailer | INTL",
-        "channel": "Lotte Entertainment (International)",
-        "durationSeconds": 110,
-        "score": 110
-      },
-      "description": "In 1941, when the use of the Japanese language in Joseon was forced during the colonial rule era, Kim Pan-su gets a job running errands at the Korean Language Society despite being illiterate. After learning to read and write Korean by chance, Pan-su sees the dedication and passion of Jung-hwan and the other members in writing the 16,000+ Korean-language manuscripts. Gradually, Pan-su realizes that recording and preserving the Korean language is a crucial means to obtaining independence. Later, "
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "L8sw_JW-1vY",
-        "title": "SECRET MISSION Full Movie | Akshay Kumar, Esha Gupta | New Blockbuster Hindi Action Patriotic Movie",
-        "channel": "Tiny Baby Toons • 9.7M views • 1 days ago\n\n\n...",
-        "durationSeconds": 6118,
-        "score": 82
-      },
-      "minutes": 102
-    },
-    "itemId": "up-mxt7zopcini8qq-secret-mission"
-  },
+  "pending": null,
   "phase": "candidates"
 }
