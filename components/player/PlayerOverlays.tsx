@@ -8,9 +8,8 @@ import {
   ExternalLink,
   FastForward,
   Info,
-  LockOpen,
+  Lock,
   MessageSquare,
-  Play,
   RefreshCw,
   RotateCcw,
   RotateCw,
@@ -28,24 +27,9 @@ export function LoadingOverlay({ label = 'Loading YouTube...' }: { label?: strin
     <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-black">
       <span
         aria-hidden="true"
-        className="h-11 w-11 animate-spin rounded-full border-2 border-white/15 border-t-[#ff9800]"
+        className="h-10 w-10 animate-spin rounded-full border-2 border-white/15 border-t-white/85"
       />
-      <p className="text-xs font-semibold tracking-wide text-white/65">{label}</p>
-    </div>
-  );
-}
-
-export function BufferingOverlay({ visible }: { visible: boolean }) {
-  if (!visible) return null;
-  return (
-    <div className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center gap-2 bg-black/20">
-      <span
-        aria-hidden="true"
-        className="h-10 w-10 animate-spin rounded-full border-2 border-white/25 border-t-[#ff9800]"
-      />
-      <span className="rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-semibold text-white/85">
-        Buffering...
-      </span>
+      <p className="text-[11px] font-medium tracking-wide text-white/55">{label}</p>
     </div>
   );
 }
@@ -174,7 +158,7 @@ export function UnlockOverlay({
 }) {
   return (
     <div
-      className="absolute inset-0 z-30"
+      className="absolute inset-0 z-30 bg-black"
       onPointerDown={(event) => {
         event.stopPropagation();
         onTap();
@@ -189,11 +173,11 @@ export function UnlockOverlay({
           event.stopPropagation();
           onUnlock();
         }}
-        className={`absolute left-4 top-1/2 inline-flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/60 text-white shadow-xl backdrop-blur transition-all duration-200 hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800]/80 ${
+        className={`absolute bottom-5 left-4 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/10 text-white shadow-xl backdrop-blur transition-all duration-200 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800]/80 sm:bottom-6 sm:left-6 sm:h-12 sm:w-12 ${
           buttonVisible ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
       >
-        <LockOpen className="h-5 w-5" />
+        <Lock className="h-5 w-5" />
       </button>
     </div>
   );
@@ -285,21 +269,6 @@ export function PlaybackStatusOverlay({
           {Math.round(battery.level * 100)}%
         </span>
       ) : null}
-    </div>
-  );
-}
-
-export function BigCenterPlay({ onClick }: { onClick: () => void }) {
-  return (
-    <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
-      <button
-        type="button"
-        onClick={onClick}
-        aria-label="Play"
-        className="pointer-events-auto inline-flex h-20 w-20 items-center justify-center rounded-full bg-[#ff9800]/95 text-black shadow-[0_10px_40px_rgba(0,0,0,0.6)] transition-transform hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
-      >
-        <Play className="h-9 w-9 translate-x-[2px] fill-black" />
-      </button>
     </div>
   );
 }

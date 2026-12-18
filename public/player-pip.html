@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Picture in Picture</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        background: #000;
+        overflow: hidden;
+      }
+      #yt,
+      #yt iframe {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="yt"></div>
+    <script>
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var rawId = params.get('v') || '';
+        var videoId = /^[\w-]{11}$/.test(rawId) ? rawId : '';
+        var start = Math.max(0, Math.floor(Number(params.get('t') || '0')) || 0);
+        var title = params.get('title') || 'Video';
+        var muted = params.get('mute') === '1';
+        document.title = title;
+        var debug = { state: 'boot', error: null, ytState: null, events: [], fallbackMuted: false };
+        window.__tottPip = debug;
+        if (!videoId) {
+          document.body.textContent = 'Invalid video id';
+          debug.state = 'invalid';
+          return;
+        }
+        var player = null;
+        window.onYouTubeIframeAPIReady = function () {
+          debug.state = 'creating';
+          try {
+            player = new window.YT.Player('yt', {
+              host: 'https://www.youtube-nocookie.com',
+              videoId: videoId,
+              width: '100%',
+              height: '100%',
+              playerVars: {
+                autoplay: 1,
+                start: start,
+                mute: muted ? 1 : 0,
+                rel: 0,
+                modestbranding: 1,
+                playsinline: 1,
+                iv_load_policy: 3,
+                enablejsapi: 1,
+                controls: 1,
+                origin: window.location.origin,
+                widget_referrer: window.location.href,
+              },
+              events: {
+                onReady: function (event) {
+                  debug.state = 'ready';
+                  try {
+                    event.target.playVideo();
+                  } catch (error) {
+                    /* ignore */
+                  }
+                  // Some browsers block unmuted autoplay inside a PiP popup.
+                  // Fall back to muted playback (native controls stay usable).
+                  window.setTimeout(function () {
+                    try {
+                      var state = event.target.getPlayerState();
+                      var time = event.target.getCurrentTime();
+                      if ((state === -1 || state === 5 || state === 2) && time < start + 0.25 && !muted) {
+                        debug.fallbackMuted = true;
+                        event.target.mute();
+                        event.target.playVideo();
+                      }
+                    } catch (error) {
+                      /* ignore */
+                    }
+                  }, 1600);
+                },
+                onStateChange: function (event) {
+                  debug.ytState = event.data;
+                  debug.events.push(event.data);
+                },
+                onError: function (event) {
+                  debug.error = event.data;
+                },
+              },
+            });
+          } catch (error) {
+            debug.state = 'create-error';
+            debug.error = String(error && error.message ? error.message : error);
+          }
+        };
+        var script = document.createElement('script');
+        script.src = 'https://www.youtube.com/iframe_api';
+        script.async = true;
+        script.onerror = function () {
+          debug.state = 'api-script-error';
+        };
+        document.head.appendChild(script);
+        window.addEventListener('pagehide', function () {
+          try {
+            if (window.parent && window.parent !== window) {
+              window.parent.postMessage({ type: 'tott-pip-closed' }, window.location.origin);
+            }
+          } catch (error) {
+            /* ignore */
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

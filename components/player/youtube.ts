@@ -14,6 +14,7 @@ export type YTPlayer = {
   getPlaybackRate?: () => number;
   getDuration: () => number;
   getCurrentTime: () => number;
+  getVideoLoadedFraction?: () => number;
   getPlayerState: () => number;
   setSize: (width: number, height: number) => void;
   getAvailableQualityLevels?: () => string[];
@@ -35,6 +36,8 @@ export type YTNamespace = {
     element: HTMLElement,
     options: {
       videoId: string;
+      /** Embed host, e.g. https://www.youtube-nocookie.com (privacy-enhanced mode). */
+      host?: string;
       playerVars?: Record<string, string | number>;
       events?: {
         onReady?: (event: YTPlayerEvent) => void;
@@ -101,4 +104,25 @@ export function youtubeWatchUrl(videoId: string): string {
 
 export function embedBaseUrl(videoId: string): string {
   return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}`;
+}
+
+/**
+ * Same-origin helper page embedded inside Document Picture-in-Picture. The PiP
+ * window starts as about:blank, which strips the HTTP Referer and triggers
+ * YouTube's "Error 153"; loading this page in an iframe inside the PiP window
+ * restores a real Referer and lets the embed play.
+ */
+export function pipEmbedPageUrl(params: {
+  videoId: string;
+  start: number;
+  title: string;
+  muted: boolean;
+}): string {
+  const search = new URLSearchParams({
+    v: params.videoId,
+    t: String(Math.max(0, Math.floor(params.start))),
+    title: params.title,
+    mute: params.muted ? '1' : '0',
+  });
+  return `${window.location.origin}/player-pip.html?${search.toString()}`;
 }

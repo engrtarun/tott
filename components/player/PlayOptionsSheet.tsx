@@ -10,6 +10,7 @@ import {
   MonitorPlay,
   Moon,
   Pencil,
+  PictureInPicture2,
   Radio,
   Repeat,
   Repeat1,
@@ -59,6 +60,7 @@ export default function PlayOptionsSheet({
   onToggleFavorite,
   onAddToPlaylist,
   onShare,
+  onPopOut,
   onUnavailable,
 }: {
   nightMode: boolean;
@@ -81,6 +83,7 @@ export default function PlayOptionsSheet({
   onToggleFavorite: () => void;
   onAddToPlaylist: () => void;
   onShare: () => void;
+  onPopOut: () => void;
   onUnavailable: (feature: string, reason: string) => void;
 }) {
   const unavailable = (label: string): (() => void) => {
@@ -88,6 +91,12 @@ export default function PlayOptionsSheet({
   };
 
   const chips: Chip[] = [
+    {
+      id: 'btn_popup_play',
+      label: 'Pop-up Play',
+      icon: <PictureInPicture2 className="h-4 w-4" />,
+      onClick: onPopOut,
+    },
     {
       id: 'btn_background_play',
       label: 'Background Play',

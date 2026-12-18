@@ -45,8 +45,6 @@ import {
   TimerSheet,
 } from './PlayerSheets';
 import {
-  BigCenterPlay,
-  BufferingOverlay,
   ErrorOverlay,
   GestureHudView,
   LoadingOverlay,
@@ -56,7 +54,13 @@ import {
   UnlockOverlay,
 } from './PlayerOverlays';
 import { useMediaSession } from './useMediaSession';
-import { embedBaseUrl, loadYouTubeApi, youtubeWatchUrl, type YTPlayer } from './youtube';
+import {
+  embedBaseUrl,
+  loadYouTubeApi,
+  pipEmbedPageUrl,
+  youtubeWatchUrl,
+  type YTPlayer,
+} from './youtube';
 import type {
   CaptionTrack,
   GestureHud,
@@ -200,9 +204,9 @@ export default function ArcPlayer({
 
   const [isReady, setIsReady] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [isBuffering, setIsBuffering] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
+  const [loadedFraction, setLoadedFraction] = useState(0);
   const [fullscreen, setFullscreen] = useState(false);
   const [pseudoFullscreen, setPseudoFullscreen] = useState(false);
   const [mini, setMini] = useState(false);
@@ -264,6 +268,8 @@ export default function ArcPlayer({
   const guideAutoPlayRef = useRef(true);
   const endedRef = useRef<() => void>(() => {});
   const pipEntryRef = useRef<PipEntry | null>(null);
+  const pipFinalizeRef = useRef<((resume: boolean) => void) | null>(null);
+  const pipPollRef = useRef<number | null>(null);
   const pipOpeningRef = useRef(false);
   const mountedRef = useRef(true);
 
@@ -315,6 +321,11 @@ export default function ArcPlayer({
       mountedRef.current = false;
       const entry = pipEntryRef.current;
       pipEntryRef.current = null;
+      pipFinalizeRef.current = null;
+      if (pipPollRef.current) {
+        window.clearInterval(pipPollRef.current);
+        pipPollRef.current = null;
+      }
       if (entry) {
         entry.resume = false;
         try {
@@ -977,14 +988,13 @@ export default function ArcPlayer({
       setPipActive(false);
       return;
     }
-    pipEntryRef.current = null;
     entry.resume = resume;
-    setPipActive(false);
     try {
       entry.win.close();
     } catch {
       // Already closed.
     }
+    pipFinalizeRef.current?.(resume);
   }, []);
 
   const togglePip = useCallback(async () => {
@@ -1038,63 +1048,72 @@ export default function ArcPlayer({
     const entry: PipEntry = { win, resume: true };
     pipEntryRef.current = entry;
     setPipActive(true);
+    const openedAt = Date.now();
+    let finalized = false;
+    const finalize = (shouldResume: boolean) => {
+      if (finalized) return;
+      finalized = true;
+      if (pipPollRef.current) {
+        window.clearInterval(pipPollRef.current);
+        pipPollRef.current = null;
+      }
+      if (pipFinalizeRef.current === finalize) pipFinalizeRef.current = null;
+      if (pipEntryRef.current === entry) {
+        pipEntryRef.current = null;
+        if (mountedRef.current) setPipActive(false);
+      }
+      if (!shouldResume || !mountedRef.current) return;
+      const p = playerRef.current;
+      const elapsed = Math.max(0, (Date.now() - openedAt) / 1000);
+      let liveDuration = knownDuration;
+      if (p) {
+        try {
+          const d = p.getDuration();
+          if (Number.isFinite(d) && d > 0) liveDuration = d;
+        } catch {
+          // Use duration from when PiP opened.
+        }
+      }
+      const target = clamp(startAt + elapsed, 0, liveDuration > 0 ? liveDuration : startAt + elapsed);
+      try {
+        p?.seekTo(target, true);
+        p?.playVideo();
+      } catch {
+        // Ignore.
+      }
+      setCurrentTime(target);
+    };
+    pipFinalizeRef.current = finalize;
+    // Navigation replaces the PiP window document, so poll win.closed instead
+    // of relying on a pagehide listener attached to the initial about:blank doc.
+    pipPollRef.current = window.setInterval(() => {
+      if (win.closed) finalize(entry.resume);
+    }, 350);
     try {
+      // Keep the PiP window's about:blank document (navigating it makes Chrome
+      // close the window) and mount a same-origin helper iframe inside it.
+      // YouTube then receives a real Referer instead of Error 153.
       const doc = win.document;
       doc.title = item.title;
       const style = doc.createElement('style');
       style.textContent =
-        'html,body{margin:0;height:100%;background:#000;overflow:hidden}iframe{display:block;width:100%;height:100%;border:0}';
-      doc.head.appendChild(style);
-      const start = Math.max(0, Math.floor(startAt));
-      const iframe = doc.createElement('iframe');
-      iframe.src = `${embedBaseUrl(item.youtubeId)}?autoplay=1&start=${start}&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3`;
-      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      iframe.allowFullscreen = true;
-      iframe.referrerPolicy = 'origin';
-      doc.body.appendChild(iframe);
-      const openedAt = Date.now();
-      win.addEventListener(
-        'pagehide',
-        () => {
-          if (pipEntryRef.current === entry) {
-            pipEntryRef.current = null;
-            if (mountedRef.current) setPipActive(false);
-          }
-          const shouldResume = entry.resume;
-          entry.resume = false;
-          if (!shouldResume || !mountedRef.current) return;
-          const p = playerRef.current;
-          const elapsed = Math.max(0, (Date.now() - openedAt) / 1000);
-          let liveDuration = knownDuration;
-          if (p) {
-            try {
-              const d = p.getDuration();
-              if (Number.isFinite(d) && d > 0) liveDuration = d;
-            } catch {
-              // Use duration from when PiP opened.
-            }
-          }
-          const target = clamp(startAt + elapsed, 0, liveDuration > 0 ? liveDuration : startAt + elapsed);
-          try {
-            p?.seekTo(target, true);
-            p?.playVideo();
-          } catch {
-            // Ignore.
-          }
-          setCurrentTime(target);
-        },
-        { once: true },
-      );
-      showToast('PiP window band karte hi yahin se playback resume hoga.');
+        'html,body{margin:0;padding:0;width:100%;height:100%;background:#000;overflow:hidden}iframe{display:block;width:100%;height:100%;border:0}';
+      (doc.head ?? doc.documentElement).appendChild(style);
+      const frame = doc.createElement('iframe');
+      frame.src = pipEmbedPageUrl({
+        videoId: item.youtubeId,
+        start: startAt,
+        title: item.title,
+        muted: stateRef.current.muted,
+      });
+      frame.title = item.title;
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      doc.body.appendChild(frame);
+      showToast('PiP window me chal raha hai — band karne par yahin se resume hoga.');
     } catch {
-      entry.resume = false;
-      try {
-        win.close();
-      } catch {
-        // Ignore.
-      }
-      pipEntryRef.current = null;
-      setPipActive(false);
+      finalize(false);
       try {
         player?.playVideo();
       } catch {
@@ -1133,8 +1152,8 @@ export default function ArcPlayer({
     setSheet(null);
     setCurrentTime(0);
     setDuration(0);
+    setLoadedFraction(0);
     setIsPlaying(false);
-    setIsBuffering(false);
     setIsReady(false);
     setErrorCode(null);
     setApiFailed(false);
@@ -1412,7 +1431,7 @@ export default function ArcPlayer({
   const lockScreen = useCallback(() => {
     setSheet(null);
     setLocked(true);
-    setUnlockButtonVisible(false);
+    setUnlockButtonVisible(true);
     setShowControls(false);
     if (hideTimerRef.current) {
       window.clearTimeout(hideTimerRef.current);
@@ -1422,6 +1441,10 @@ export default function ArcPlayer({
       window.clearTimeout(unlockTimerRef.current);
       unlockTimerRef.current = null;
     }
+    unlockTimerRef.current = window.setTimeout(() => {
+      setUnlockButtonVisible(false);
+      unlockTimerRef.current = null;
+    }, 3500);
     showToast('Screen locked — tap to unlock');
   }, [showToast]);
 
@@ -1449,10 +1472,10 @@ export default function ArcPlayer({
     setApiFailed(false);
     setIsReady(false);
     setIsPlaying(false);
-    setIsBuffering(false);
     setResumePrompt(null);
     setCurrentTime(0);
     setDuration(0);
+    setLoadedFraction(0);
     setQuality('auto');
     setQualityLevels([]);
     setCaptions([]);
@@ -1489,6 +1512,9 @@ export default function ArcPlayer({
       container.appendChild(host);
       try {
         playerRef.current = new window.YT.Player(host, {
+          // Privacy-enhanced host: also keeps youtube.com-targeted userscripts
+          // out of the embed frame.
+          host: 'https://www.youtube-nocookie.com',
           videoId: item.youtubeId,
           playerVars: {
             autoplay: 1,
@@ -1499,6 +1525,7 @@ export default function ArcPlayer({
             playsinline: 1,
             enablejsapi: 1,
             origin: window.location.origin,
+            widget_referrer: window.location.href,
             controls: 0,
             disablekb: 1,
             fs: 0,
@@ -1658,7 +1685,6 @@ export default function ArcPlayer({
               const state = event.data;
               if (state === 1) {
                 setIsPlaying(true);
-                setIsBuffering(false);
                 try {
                   const d = event.target.getDuration();
                   if (Number.isFinite(d) && d > 0) setDuration(d);
@@ -1667,19 +1693,16 @@ export default function ArcPlayer({
                 }
               } else if (state === 2) {
                 setIsPlaying(false);
-                setIsBuffering(false);
               } else if (state === 3) {
-                setIsBuffering(true);
+                // Native YouTube spinner handles its own buffering state.
               } else if (state === 0) {
                 setIsPlaying(false);
-                setIsBuffering(false);
                 endedRef.current();
               }
             },
             onError: (event) => {
               if (cancelled || playerRef.current !== event.target) return;
               setIsPlaying(false);
-              setIsBuffering(false);
               setErrorCode(event.data || -1);
             },
           },
@@ -1724,6 +1747,10 @@ export default function ArcPlayer({
         const nextDuration = player.getDuration() || 0;
         if (Number.isFinite(nextDuration) && nextDuration > 0) {
           setDuration((prev) => (Math.abs(prev - nextDuration) > 0.05 ? nextDuration : prev));
+        }
+        const loaded = player.getVideoLoadedFraction?.() ?? 0;
+        if (Number.isFinite(loaded) && loaded >= 0) {
+          setLoadedFraction((prev) => (Math.abs(prev - loaded) > 0.005 ? loaded : prev));
         }
       } catch {
         // Player is mid-destroy.
@@ -2050,6 +2077,11 @@ export default function ArcPlayer({
       if (low === 'l') {
         event.preventDefault();
         seekBy(settingsRef.current.seekTime);
+        return;
+      }
+      if (key === '0') {
+        event.preventDefault();
+        if (!event.repeat) resetZoom();
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -2062,6 +2094,7 @@ export default function ArcPlayer({
     finishGuide,
     locked,
     pseudoFullscreen,
+    resetZoom,
     seekBy,
     toggleFullscreen,
     toggleMute,
@@ -2098,19 +2131,6 @@ export default function ArcPlayer({
     },
   });
 
-  const activeSubtitle =
-    activeItem.subtitle ??
-    (activeItem.mode === 'trailer'
-      ? 'Trailer'
-      : activeItem.mode === 'movie'
-        ? 'Movie'
-        : 'Saved video');
-  const timerLabel =
-    timer.mode === 'duration'
-      ? formatRemaining(timer.remaining)
-      : timer.mode === 'end'
-        ? 'End'
-        : null;
   const aspectLabel = ASPECT_OPTIONS.find((option) => option.value === aspect)?.label ?? 'Fit';
   const abActive = ab.a !== null && ab.b !== null && ab.b > ab.a;
   const controlsVisible = showControls && !locked && !guideOpen;
@@ -2181,7 +2201,11 @@ export default function ArcPlayer({
                 }`}
                 src={`${embedBaseUrl(
                   activeItem.youtubeId,
-                )}?autoplay=1&mute=0&rel=0&iv_load_policy=3&modestbranding=1&playsinline=1`}
+                )}?autoplay=1&mute=0&rel=0&iv_load_policy=3&modestbranding=1&playsinline=1&enablejsapi=1${
+                  typeof window !== 'undefined'
+                    ? `&origin=${encodeURIComponent(window.location.origin)}`
+                    : ''
+                }`}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowFullScreen
                 referrerPolicy="origin"
@@ -2257,40 +2281,21 @@ export default function ArcPlayer({
           <LoadingOverlay label="Loading YouTube..." />
         ) : null}
 
-        {isBuffering && isReady && errorCode === null && !apiFailed ? (
-          <BufferingOverlay visible />
-        ) : null}
-
-        {isReady &&
-        !isPlaying &&
-        !isBuffering &&
-        !mini &&
-        !apiFailed &&
-        !locked &&
-        resumePrompt === null &&
-        !guideOpen &&
-        errorCode === null &&
-        sheet === null ? (
-          <BigCenterPlay onClick={togglePlay} />
-        ) : null}
-
         <PlayerTopBar
           title={activeItem.title}
-          subtitle={activeSubtitle}
-          visible={controlsVisible}
+          visible={mini || controlsVisible}
           compact={mini}
           pipActive={pipActive}
-          timerLabel={timerLabel}
-          abActive={abActive}
-          loopOn={settings.loop}
-          shuffleOn={settings.shuffle}
-          mirrorOn={settings.mirror}
+          muted={muted}
           onBack={closePlayer}
           onOpenPlaylist={() => openSheet('playlist')}
           onTogglePip={() => {
             void togglePip();
           }}
-          onMinimize={minimizePlayer}
+          onScreenshotUnavailable={() =>
+            showToast('Screenshot: web player me available nahi hai.')
+          }
+          onToggleMute={toggleMute}
           onOpenSettings={() => openSheet('settings')}
           onExpand={expandMini}
           onCloseMini={closePlayer}
@@ -2298,28 +2303,18 @@ export default function ArcPlayer({
 
         <PlayerBottomBar
           compact={mini}
-          visible={controlsVisible}
+          visible={mini || controlsVisible}
           isPlaying={isPlaying}
           currentTime={currentTime}
           duration={duration}
           rate={rate}
-          qualityText={qualityLabel(quality)}
           captionsOn={settings.captionsLanguage !== null}
-          timerActive={timer.mode !== 'off'}
-          timerLabel={timerLabel}
-          nightMode={settings.nightMode}
-          mirrorOn={settings.mirror}
-          loopOn={settings.loop}
-          shuffleOn={settings.shuffle}
-          ab={ab}
-          zoom={zoom}
-          volume={volume}
-          muted={muted}
-          aspectLabel={aspectLabel}
           fullscreen={fullscreen || pseudoFullscreen}
           seekTime={settings.seekTime}
           canPrev={canPrev}
           canNext={canNext}
+          ab={ab}
+          buffered={loadedFraction}
           onTogglePlay={togglePlay}
           onPrev={handlePrev}
           onNext={handleNext}
@@ -2331,18 +2326,14 @@ export default function ArcPlayer({
           onOpenAspect={() => openSheet('aspect')}
           onToggleFullscreen={toggleFullscreen}
           onOpenSpeed={() => openSheet('speed')}
-          onOpenQuality={() => openSheet('quality')}
           onOpenCaptions={() => openSheet('captions')}
-          onOpenTimer={() => openSheet('timer')}
-          onOpenAbRepeat={() => openSheet('abRepeat')}
-          onToggleNight={toggleNight}
-          onToggleMirror={toggleMirror}
-          onToggleLoop={toggleLoop}
-          onToggleShuffle={toggleShuffle}
-          onResetZoom={resetZoom}
           onOpenPlayOptions={() => openSheet('playOptions')}
-          onToggleMute={toggleMute}
-          onVolumeChange={(value) => applyVolume(value, true)}
+          onEqualizerUnavailable={() =>
+            showToast('Equalizer: YouTube embed me available nahi hai.')
+          }
+          onHeadphonesUnavailable={() =>
+            showToast('Background audio: web player me available nahi hai.')
+          }
           onKick={kickControls}
         />
 
@@ -2399,6 +2390,7 @@ export default function ArcPlayer({
             onShare={() => {
               void shareCurrent();
             }}
+            onPopOut={minimizePlayer}
             onUnavailable={(feature, reason) => showToast(`${feature}: ${reason}`)}
           />
         ) : null}
