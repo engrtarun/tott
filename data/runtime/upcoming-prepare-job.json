@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T18:16:37.706Z",
   "now": "2026-12-18T18:16:37.706Z",
-  "updatedAt": "2026-12-18T18:19:07.607Z",
-  "expiresAt": "2026-12-18T18:39:07.607Z",
+  "updatedAt": "2026-12-18T18:19:10.784Z",
+  "expiresAt": "2026-12-18T18:39:10.784Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 35,
       "accepted": 0,
-      "rejected": 34,
+      "rejected": 35,
       "published": 0,
       "failed": 0
     },
@@ -363,21 +363,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"2026 New Released South Hindi Dubbed Action\" (2026) on Wikipedia"
         ]
+      },
+      {
+        "title": "Extra Ordinary Man Hindi",
+        "year": "2025",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Extra Ordinary Man Hindi\" (2025) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Extra Ordinary Man Hindi\" (2025) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [
-    {
-      "title": "Extra Ordinary Man Hindi",
-      "year": "2025",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    }
-  ],
+  "candidates": [],
   "proposedCount": 35,
   "historyKeys": [
     "murder2",
@@ -1132,7 +1131,8 @@
     "secretguardhindidubbed",
     "dragonnewsouthhindi",
     "superhitactionhindi",
-    "2026newreleasedsouthhindidubbedaction"
+    "2026newreleasedsouthhindidubbedaction",
+    "extraordinarymanhindi"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1151,5 +1151,5 @@
   "discoveryExhausted": false,
   "upgradedIds": [],
   "pending": null,
-  "phase": "candidates"
+  "phase": "discover"
 }
