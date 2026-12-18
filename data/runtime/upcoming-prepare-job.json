@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T18:16:37.706Z",
   "now": "2026-12-18T18:16:37.706Z",
-  "updatedAt": "2026-12-18T18:17:19.649Z",
-  "expiresAt": "2026-12-18T18:37:19.649Z",
+  "updatedAt": "2026-12-18T18:17:22.383Z",
+  "expiresAt": "2026-12-18T18:37:22.383Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -95,17 +95,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Dangal",
-      "year": "2016",
-      "description": "A former wrestler trains his daughters to become world‑class wrestlers, challenging societal norms.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Nitesh Tiwari",
-      "stars": "Aamir Khan, Fatima Sana Shaikh"
-    },
     {
       "title": "Satrangi Re",
       "year": "2022",
@@ -880,7 +869,8 @@
     "chhoriyanchhoronsekamnahihoti",
     "parasite",
     "theshawshankredemption",
-    "superdeluxe"
+    "superdeluxe",
+    "dangal"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -898,6 +888,52 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Dangal",
+      "year": "2016",
+      "description": "A former wrestler trains his daughters to become world‑class wrestlers, challenging societal norms.",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Nitesh Tiwari",
+      "stars": "Aamir Khan, Fatima Sana Shaikh"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Dangal",
+      "year": "2016",
+      "description": "Dangal (transl. 'wrestling bout') is a 2016 Indian Hindi-language biographical sports drama film directed by Nitesh Tiwari and produced by Aamir Khan, Kiran Rao, and Siddharth Roy Kapur under Aamir Khan Productions and The Walt Disney Company India. The film stars Khan as Mahavir Singh Phogat, a pehlwani amateur…",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Nitesh Tiwari",
+      "stars": "Aamir Khan, Sakshi Tanwar, Fatima Sana Shaikh, Zaira Wasim, Sanya Malhotra"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Dangal",
+      "year": "2016",
+      "runtimeMinutes": 161,
+      "director": "Nitesh Tiwari",
+      "stars": "Aamir Khan, Sakshi Tanwar, Fatima Sana Shaikh, Zaira Wasim, Sanya Malhotra",
+      "overview": "Dangal (transl. 'wrestling bout') is a 2016 Indian Hindi-language biographical sports drama film directed by Nitesh Tiwari and produced by Aamir Khan, Kiran Rao, and Siddharth Roy Kapur under Aamir Khan Productions and The Walt Disney Company India. The film stars Khan as Mahavir Singh Phogat, a pehlwani amateur…",
+      "language": "HindiSpoken with/in a strong Haryanvi accent",
+      "url": "https://en.wikipedia.org/wiki/Dangal_(2016_film)"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "x_7YlGv9u1g",
+        "title": "Dangal | Official Trailer | Aamir Khan | In Cinemas Dec 23, 2016",
+        "channel": "UTV Motion Pictures",
+        "durationSeconds": 206,
+        "score": 110
+      },
+      "description": "Dangal is an extraordinary true story based on the life of Mahavir Singh and his two daughters, Geeta and Babita Phogat. The film traces the inspirational journey of a father who trains his daughters to become world class wrestlers. \n\nRelease Date: 23rd December 2016\n\nStarring: Aamir Khan, Sakshi Tanwar, Fatima Sana Shaikh, Sanya Malhotra, Zaira Wasim, Suhani Bhatnagar\nDirected By: Nitesh Tiwari\nWritten By: Nitesh Tiwari, Shreyas Jain, Piyush Gupta, Nikhil Mehrotra\nProduced By: Aamir Khan, Kiran"
+    }
+  },
   "phase": "candidates"
 }
