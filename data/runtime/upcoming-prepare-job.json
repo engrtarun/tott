@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:48:15.159Z",
-  "expiresAt": "2026-12-18T17:08:15.159Z",
+  "updatedAt": "2026-12-18T16:48:20.951Z",
+  "expiresAt": "2026-12-18T17:08:20.951Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -1056,7 +1056,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Bagheera",
       "year": "2023",
@@ -1088,7 +1088,19 @@
         "score": 110
       },
       "description": "ROAR WITH EXCITEMENT!\n\nGet ready for the ultimate action-packed ride! Watch the explosive trailer of #Bagheera, produced by Hombale Films, the makers of KGF, Kantara, and Salaar! \nDirected by Dr. Suri,  created by visionary director Prashanth Neel, Music by B. Ajaneesh Loknath and Produced by Vijay Kiragandur.\n\nThe countdown begins! Bagheera hits theaters on Oct 31st!\n\nMOVIE CREDITS: \nSTARRING - SRIIMURALI, RUKMINI VASANTH, PRAKASH RAJ, RANGAYANA RAGHU, ACHYUTH KUMAR, GARUDA RAM\nPRODUCTION HOUSE"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "0EnewzqSDnU",
+        "title": "BAGHEERA Full Movie Hindi Dubbed | Sriimurali, Rukmini Vasanth | South Movie |Superhero Action Movie",
+        "channel": "ADMD South Flix",
+        "durationSeconds": 8856,
+        "score": 82
+      },
+      "minutes": 148
+    },
+    "itemId": "up-mxt7zopcini8qq-bagheera"
   },
   "phase": "candidates"
 }
