@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T18:16:37.706Z",
   "now": "2026-12-18T18:16:37.706Z",
-  "updatedAt": "2026-12-18T18:18:42.175Z",
-  "expiresAt": "2026-12-18T18:38:42.175Z",
+  "updatedAt": "2026-12-18T18:18:44.791Z",
+  "expiresAt": "2026-12-18T18:38:44.791Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 35,
       "accepted": 0,
-      "rejected": 26,
+      "rejected": 27,
       "published": 0,
       "failed": 0
     },
@@ -291,20 +291,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Bellamkonda Sreenivas&#39;s BHAIRAVAM\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Superhit South Action Hindi",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Superhit South Action Hindi\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Superhit South Action Hindi\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Superhit South Action Hindi",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Kingdom",
       "year": "",
@@ -1124,7 +1123,8 @@
     "inkheart",
     "cityofzombie",
     "toxicnewreleasedhindi",
-    "bellamkondasreenivasand39sbhairavam"
+    "bellamkondasreenivasand39sbhairavam",
+    "superhitsouthactionhindi"
   ],
   "accepted": [],
   "usedVideoIds": [
