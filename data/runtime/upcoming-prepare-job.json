@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:46:24.744Z",
-  "expiresAt": "2026-12-18T17:06:24.744Z",
+  "updatedAt": "2026-12-18T16:46:31.984Z",
+  "expiresAt": "2026-12-18T17:06:31.984Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -45,19 +45,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "The Man from Nowhere",
-      "year": "2010",
-      "description": "A quiet pawnshop owner fights a drug ring to rescue a kidnapped girl.",
-      "language": "Korean",
-      "genre": "Action",
-      "quality": "1080p",
-      "tags": [
-        "Korean"
-      ],
-      "director": "Lee Je‑yong",
-      "stars": "Won Bin, Kim Sae‑ron"
-    },
     {
       "title": "Memento",
       "year": "2000",
@@ -779,7 +766,8 @@
     "secretofkells"
   ],
   "processedKeys": [
-    "khoslakaghosla"
+    "khoslakaghosla",
+    "themanfromnowhere"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -797,6 +785,57 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "The Man from Nowhere",
+      "year": "2010",
+      "description": "A quiet pawnshop owner fights a drug ring to rescue a kidnapped girl.",
+      "language": "Korean",
+      "genre": "Action",
+      "quality": "1080p",
+      "tags": [
+        "Korean"
+      ],
+      "director": "Lee Je‑yong",
+      "stars": "Won Bin, Kim Sae‑ron"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "The Man from Nowhere",
+      "year": "2010",
+      "description": "The Man from Nowhere (Korean: 아저씨; RR: Ajeossi; lit. Mister) is a 2010 South Korean neo-noir action-thriller film starring Won Bin and written and directed by Lee Jeong-beom. In the film, a mysterious man embarks on a bloody rampage when his young neighbor is kidnapped. The Man from Nowhere was the highest-grossing…",
+      "language": "Korean",
+      "genre": "Action",
+      "quality": "1080p",
+      "tags": [
+        "Korean"
+      ],
+      "director": "Lee Jeong-beom",
+      "stars": "{{plainlist| *Won Bin *Kim Sae-ron"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "The Man from Nowhere",
+      "year": "2010",
+      "runtimeMinutes": 119,
+      "director": "Lee Jeong-beom",
+      "stars": "{{plainlist| *Won Bin *Kim Sae-ron",
+      "overview": "The Man from Nowhere (Korean: 아저씨; RR: Ajeossi; lit. Mister) is a 2010 South Korean neo-noir action-thriller film starring Won Bin and written and directed by Lee Jeong-beom. In the film, a mysterious man embarks on a bloody rampage when his young neighbor is kidnapped. The Man from Nowhere was the highest-grossing…",
+      "language": "Korean",
+      "genre": "Soundtrack",
+      "url": "https://en.wikipedia.org/wiki/The_Man_from_Nowhere_(2010_film)"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "38rPoGSr19U",
+        "title": "The Man From Nowhere Trailer - Official US Trailer [HD] starring Won Bin",
+        "channel": "wbworld5",
+        "durationSeconds": 105,
+        "score": 110
+      },
+      "description": "US theatrical release date: October 1st, 2010\r\nhttp://www.youtube.com/playlist?list=PL7E47A93BD8B9CDD8 (The Man From Nowhere playlist 1)\r\nhttp://www.youtube.com/playlist?list=PLDECC940CC4CA83C1 (The Man From Nowhere playlist 2)\r\nhttp://www.won-bin.com/V2/b5 (The Man From Nowhere Video Gallery)\r\nFor videos about press conferences, premiere, behind-the-scenes and red carpet events on this movie, please check above links.\r\n\r\nKorean film The Man From Nowhere (2010) (Korean title: 아저씨)  \r\nDirector: L"
+    }
+  },
   "phase": "candidates"
 }
