@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:50:18.132Z",
-  "expiresAt": "2026-12-18T17:10:18.132Z",
+  "updatedAt": "2026-12-18T16:50:22.730Z",
+  "expiresAt": "2026-12-18T17:10:22.730Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -254,15 +254,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Deva",
-      "year": "2025",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Fauji",
       "year": "2025",
@@ -1056,7 +1047,8 @@
     "fighter",
     "pawankalyanand39snewsouthindianactionmovie2026",
     "magadheera2",
-    "luckybaskharhindi"
+    "luckybaskharhindi",
+    "deva"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1074,6 +1066,51 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Deva",
+      "year": "2025",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Deva",
+      "year": "2025",
+      "description": "Deva is a 2025 Indian Hindi-language action thriller film directed by Rosshan Andrrews, and produced by Siddharth Roy Kapur under Roy Kapur Films and Umesh KR Bansal under Zee Studios. The film stars Shahid Kapoor, Pooja Hegde and Pavail Gulati. It is remade from Andrrews's own 2013 Malayalam film Mumbai Police. The…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Rosshan Andrrews",
+      "stars": "{{plainlist| * Shahid Kapoor * Pooja Hegde * Pavail Gulati"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Deva",
+      "year": "2025",
+      "runtimeMinutes": 156,
+      "director": "Rosshan Andrrews",
+      "stars": "{{plainlist| * Shahid Kapoor * Pooja Hegde * Pavail Gulati",
+      "overview": "Deva is a 2025 Indian Hindi-language action thriller film directed by Rosshan Andrrews, and produced by Siddharth Roy Kapur under Roy Kapur Films and Umesh KR Bansal under Zee Studios. The film stars Shahid Kapoor, Pooja Hegde and Pavail Gulati. It is remade from Andrrews's own 2013 Malayalam film Mumbai Police. The…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Deva_(2025_film)"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "3x77q40hATw",
+        "title": "Deva | Official Trailer l Shahid Kapoor | Pooja Hegde | Rosshan Andrrews | In Cinemas 31stJanuary",
+        "channel": "Zee Studios",
+        "durationSeconds": 139,
+        "score": 110
+      },
+      "description": "3....2....1...BOOM! 💥\n\n#DevaTrailer out now.\n\nReleasing in cinemas on 31st January.\n\nZEE STUDIOS & ROY KAPUR FILMS PRESENT\n\nA ROY KAPUR FILMS PRODUCTION\n\nCast: Shahid Kapoor, Pooja Hegde, Pavail Gulatie, Pravessh Rana, Kubbra Sait\nDirected by Rosshan Andrrews\nProduced by Siddharth Roy Kapur &amp; Umesh KR Bansal\nWritten by Bobby Sanjay, Hussain Dalal &amp; Abbas Dalal, Arshad Syed, Sumit Arora\nCo-Producer - Malvika Khatri\nDOP - Amit Roy (ISC)\nEditor – A. Sreekar Prasad\nOriginal Score - Jakes Be"
+    }
+  },
   "phase": "candidates"
 }
