@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:54:21.720Z",
-  "expiresAt": "2026-12-18T17:14:21.720Z",
+  "updatedAt": "2026-12-18T16:54:29.903Z",
+  "expiresAt": "2026-12-18T17:14:29.903Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 56,
       "accepted": 0,
-      "rejected": 47,
+      "rejected": 48,
       "published": 0,
       "failed": 0
     },
@@ -500,22 +500,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Korean Thriller Movie\" (2022) on Wikipedia"
         ]
+      },
+      {
+        "title": "Aaron Eckhart",
+        "year": "2026",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Aaron Eckhart\" (2026) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Aaron Eckhart\" (2026) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Aaron Eckhart",
-      "year": "2026",
-      "description": "",
-      "language": "English",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Hollywood"
-      ]
-    },
     {
       "title": "Drishyam 3",
       "year": "",
@@ -1344,7 +1342,8 @@
     "americansophomore",
     "extraordinarymanhindi",
     "anjaliraghav",
-    "koreanthrillermovie"
+    "koreanthrillermovie",
+    "aaroneckhart"
   ],
   "accepted": [],
   "usedVideoIds": [
