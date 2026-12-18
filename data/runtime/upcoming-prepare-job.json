@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:50:27.766Z",
-  "expiresAt": "2026-12-18T17:10:27.766Z",
+  "updatedAt": "2026-12-18T16:50:31.831Z",
+  "expiresAt": "2026-12-18T17:10:31.831Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 32,
       "accepted": 0,
-      "rejected": 20,
+      "rejected": 21,
       "published": 0,
       "failed": 0
     },
@@ -249,6 +249,18 @@
           "no matching full movie found on YouTube"
         ],
         "trailerVideoId": "w8EDX5KqFLg"
+      },
+      {
+        "title": "Deva",
+        "year": "2025",
+        "action": "rejected",
+        "reason": "Asset gate rejected: youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "3x77q40hATw",
+        "movieVideoId": "gmrtsq7cc_g"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1066,63 +1078,6 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Deva",
-      "year": "2025",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Deva",
-      "year": "2025",
-      "description": "Deva is a 2025 Indian Hindi-language action thriller film directed by Rosshan Andrrews, and produced by Siddharth Roy Kapur under Roy Kapur Films and Umesh KR Bansal under Zee Studios. The film stars Shahid Kapoor, Pooja Hegde and Pavail Gulati. It is remade from Andrrews's own 2013 Malayalam film Mumbai Police. The…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Rosshan Andrrews",
-      "stars": "{{plainlist| * Shahid Kapoor * Pooja Hegde * Pavail Gulati"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Deva",
-      "year": "2025",
-      "runtimeMinutes": 156,
-      "director": "Rosshan Andrrews",
-      "stars": "{{plainlist| * Shahid Kapoor * Pooja Hegde * Pavail Gulati",
-      "overview": "Deva is a 2025 Indian Hindi-language action thriller film directed by Rosshan Andrrews, and produced by Siddharth Roy Kapur under Roy Kapur Films and Umesh KR Bansal under Zee Studios. The film stars Shahid Kapoor, Pooja Hegde and Pavail Gulati. It is remade from Andrrews's own 2013 Malayalam film Mumbai Police. The…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Deva_(2025_film)"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "3x77q40hATw",
-        "title": "Deva | Official Trailer l Shahid Kapoor | Pooja Hegde | Rosshan Andrrews | In Cinemas 31stJanuary",
-        "channel": "Zee Studios",
-        "durationSeconds": 139,
-        "score": 110
-      },
-      "description": "3....2....1...BOOM! 💥\n\n#DevaTrailer out now.\n\nReleasing in cinemas on 31st January.\n\nZEE STUDIOS & ROY KAPUR FILMS PRESENT\n\nA ROY KAPUR FILMS PRODUCTION\n\nCast: Shahid Kapoor, Pooja Hegde, Pavail Gulatie, Pravessh Rana, Kubbra Sait\nDirected by Rosshan Andrrews\nProduced by Siddharth Roy Kapur &amp; Umesh KR Bansal\nWritten by Bobby Sanjay, Hussain Dalal &amp; Abbas Dalal, Arshad Syed, Sumit Arora\nCo-Producer - Malvika Khatri\nDOP - Amit Roy (ISC)\nEditor – A. Sreekar Prasad\nOriginal Score - Jakes Be"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "gmrtsq7cc_g",
-        "title": "Devaa (2025) Full Movie | Shahid Kapoor, Pooja Hegde | Action Thriller Movie | Hindi",
-        "channel": "Filmyzone HD",
-        "durationSeconds": 9715,
-        "score": 100
-      },
-      "minutes": 162
-    },
-    "itemId": "up-mxt7zopcini8qq-deva"
-  },
+  "pending": null,
   "phase": "candidates"
 }
