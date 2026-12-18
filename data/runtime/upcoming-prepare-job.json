@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:52:41.083Z",
-  "expiresAt": "2026-12-18T17:12:41.083Z",
+  "updatedAt": "2026-12-18T16:52:47.435Z",
+  "expiresAt": "2026-12-18T17:12:47.435Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 56,
       "accepted": 0,
-      "rejected": 35,
+      "rejected": 36,
       "published": 0,
       "failed": 0
     },
@@ -392,22 +392,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"THE ASSASSIN - Hollywood Hindi\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Hindi Dubbed Thriller",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Hindi Dubbed Thriller\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Hindi Dubbed Thriller\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Hindi Dubbed Thriller",
-      "year": "",
-      "description": "",
-      "language": "English",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Hollywood"
-      ]
-    },
     {
       "title": "Avatar 3",
       "year": "2025",
@@ -1350,7 +1347,8 @@
     "southaction",
     "aliyan",
     "licence",
-    "theassassinhollywoodhindi"
+    "theassassinhollywoodhindi",
+    "hindidubbedthriller"
   ],
   "accepted": [],
   "usedVideoIds": [
