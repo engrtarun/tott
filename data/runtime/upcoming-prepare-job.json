@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T18:16:37.706Z",
   "now": "2026-12-18T18:16:37.706Z",
-  "updatedAt": "2026-12-18T18:18:48.091Z",
-  "expiresAt": "2026-12-18T18:38:48.091Z",
+  "updatedAt": "2026-12-18T18:18:51.451Z",
+  "expiresAt": "2026-12-18T18:38:51.451Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 35,
       "accepted": 0,
-      "rejected": 28,
+      "rejected": 29,
       "published": 0,
       "failed": 0
     },
@@ -309,20 +309,20 @@
           "trailer search failed: YouTube search API returned 429",
           "trailer search failed: YouTube search API returned 429"
         ]
+      },
+      {
+        "title": "TN 2026 - Hindi",
+        "year": "2026",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"TN 2026 - Hindi\" (2026) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"TN 2026 - Hindi\" (2026) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "TN 2026 - Hindi",
-      "year": "2026",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "2026 New Hindi",
       "year": "2026",
@@ -1126,7 +1126,8 @@
     "toxicnewreleasedhindi",
     "bellamkondasreenivasand39sbhairavam",
     "superhitsouthactionhindi",
-    "kingdom"
+    "kingdom",
+    "tn2026hindi"
   ],
   "accepted": [],
   "usedVideoIds": [
