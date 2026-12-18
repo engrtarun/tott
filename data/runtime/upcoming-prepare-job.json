@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:47:20.437Z",
-  "expiresAt": "2026-12-18T17:07:20.437Z",
+  "updatedAt": "2026-12-18T16:47:24.955Z",
+  "expiresAt": "2026-12-18T17:07:24.955Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 8,
       "accepted": 0,
-      "rejected": 4,
+      "rejected": 5,
       "published": 0,
       "failed": 0
     },
@@ -82,22 +82,20 @@
           "movie D41F3hWiAI0: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for Bengali pick"
         ],
         "trailerVideoId": "KNvVucYbSHE"
+      },
+      {
+        "title": "Bhaag Milkha Bhaag",
+        "year": "2013",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Bhaag Milkha Bhaag\" (2013) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Bhaag Milkha Bhaag\" (2013) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Bhaag Milkha Bhaag",
-      "year": "2013",
-      "description": "The inspiring true story of Indian sprinter Milkha Singh’s rise from tragedy to fame.",
-      "language": "Hindi",
-      "genre": "Biography",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Rakeysh Omprakash Mehra",
-      "stars": "Farhan Akhtar, Sonam Kapoor"
-    },
     {
       "title": "The Secret of Kells",
       "year": "2009",
@@ -787,7 +785,8 @@
     "khoslakaghosla",
     "themanfromnowhere",
     "memento",
-    "patherpanchali"
+    "patherpanchali",
+    "bhaagmilkhabhaag"
   ],
   "accepted": [],
   "usedVideoIds": [
