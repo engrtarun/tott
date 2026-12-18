@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T18:16:37.706Z",
   "now": "2026-12-18T18:16:37.706Z",
-  "updatedAt": "2026-12-18T18:17:38.097Z",
-  "expiresAt": "2026-12-18T18:37:38.097Z",
+  "updatedAt": "2026-12-18T18:17:41.566Z",
+  "expiresAt": "2026-12-18T18:37:41.566Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 12,
       "accepted": 0,
-      "rejected": 8,
+      "rejected": 9,
       "published": 0,
       "failed": 0
     },
@@ -121,24 +121,21 @@
           "trailer search failed: YouTube search API returned 429",
           "trailer search failed: YouTube search API returned 429"
         ]
+      },
+      {
+        "title": "Forrest Gump",
+        "year": "1994",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer search failed: YouTube search API returned 429",
+        "failures": [
+          "trailer search failed: YouTube search API returned 429",
+          "trailer search failed: YouTube search API returned 429"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Forrest Gump",
-      "year": "1994",
-      "description": "A simple man unwittingly influences historic events while searching for his true love.",
-      "language": "English",
-      "genre": "Drama",
-      "quality": "720p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Robert Zemeckis",
-      "stars": "Tom Hanks, Robin Wright"
-    },
     {
       "title": "Baahubali: The Beginning",
       "year": "2015",
@@ -877,7 +874,8 @@
     "superdeluxe",
     "dangal",
     "satrangire",
-    "traintobusanpresentspeninsula"
+    "traintobusanpresentspeninsula",
+    "forrestgump"
   ],
   "accepted": [],
   "usedVideoIds": [
