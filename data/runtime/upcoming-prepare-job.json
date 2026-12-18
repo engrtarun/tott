@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:53:48.262Z",
-  "expiresAt": "2026-12-18T17:13:48.262Z",
+  "updatedAt": "2026-12-18T16:53:53.659Z",
+  "expiresAt": "2026-12-18T17:13:53.659Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -1365,7 +1365,7 @@
         "Korean"
       ]
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Secret Mission",
       "year": "1942",
@@ -1400,7 +1400,19 @@
         "score": 110
       },
       "description": "In 1941, when the use of the Japanese language in Joseon was forced during the colonial rule era, Kim Pan-su gets a job running errands at the Korean Language Society despite being illiterate. After learning to read and write Korean by chance, Pan-su sees the dedication and passion of Jung-hwan and the other members in writing the 16,000+ Korean-language manuscripts. Gradually, Pan-su realizes that recording and preserving the Korean language is a crucial means to obtaining independence. Later, "
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "L8sw_JW-1vY",
+        "title": "SECRET MISSION Full Movie | Akshay Kumar, Esha Gupta | New Blockbuster Hindi Action Patriotic Movie",
+        "channel": "Tiny Baby Toons • 9.7M views • 1 days ago\n\n\n...",
+        "durationSeconds": 6118,
+        "score": 82
+      },
+      "minutes": 102
+    },
+    "itemId": "up-mxt7zopcini8qq-secret-mission"
   },
   "phase": "candidates"
 }
