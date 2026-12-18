@@ -203,6 +203,19 @@ body {
   height: 100vh;
 }
 
+/* Screenshot capture: hide the player chrome for the captured frame so the
+   download contains only the video (the YouTube iframe is inside .player-stage). */
+.player-shell.player-capturing > :not(.player-stage) {
+  visibility: hidden !important;
+}
+
+/* Arc-style mini popup: while dragging / resizing keep pointer capture smooth. */
+.player-shell[data-popup='mini'] {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
 /* Bottom-sheet + HUD motion for the player (reduced-motion aware). */
 @keyframes player-sheet-up {
   from {

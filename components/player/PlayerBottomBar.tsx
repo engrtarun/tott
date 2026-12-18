@@ -91,7 +91,7 @@ export default function PlayerBottomBar({
   onOpenSpeed,
   onOpenCaptions,
   onOpenPlayOptions,
-  onEqualizerUnavailable,
+  onOpenEqualizer,
   onHeadphonesUnavailable,
   onKick,
 }: {
@@ -121,7 +121,7 @@ export default function PlayerBottomBar({
   onOpenSpeed: () => void;
   onOpenCaptions: () => void;
   onOpenPlayOptions: () => void;
-  onEqualizerUnavailable: () => void;
+  onOpenEqualizer: () => void;
   onHeadphonesUnavailable: () => void;
   onKick: () => void;
 }) {
@@ -243,11 +243,7 @@ export default function PlayerBottomBar({
       {/* Arc-style contextual icon row, right aligned above the seekbar. */}
       <div className="-mr-1.5 mb-1 flex justify-end">
         <div className="flex items-center gap-0.5 rounded-full border border-white/[0.06] bg-black/80 px-2 py-0.5 backdrop-blur-md sm:gap-1">
-          <OptionIcon
-            label="Equalizer (web par available nahi)"
-            onClick={onEqualizerUnavailable}
-            dim
-          >
+          <OptionIcon label="Equalizer" onClick={onOpenEqualizer}>
             <Music className="h-[19px] w-[19px]" />
           </OptionIcon>
           <OptionIcon

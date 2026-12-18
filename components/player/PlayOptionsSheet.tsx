@@ -2,6 +2,7 @@
 
 import React from 'react';
 import {
+  AudioLines,
   FlipHorizontal2,
   Heart,
   Info,
@@ -33,7 +34,6 @@ type Chip = {
 
 const UNAVAILABLE_REASON: Record<string, string> = {
   'Background Play': 'Background play YouTube embed par reliable nahi hai — mobile browser tab hide karte hi video pause kar sakta hai.',
-  Equalizer: 'Equalizer YouTube ke cross-origin audio par available nahi hai.',
   Decoder: 'HW/SW decoder choice YouTube player ke andar hoti hai, embed se control nahi ho sakti.',
   Delete: 'Delete sirf local files ke liye hota hai — YouTube stream delete nahi hoti.',
   Rename: 'Rename sirf local files ke liye hota hai — YouTube stream ka title change nahi hota.',
@@ -53,6 +53,8 @@ export default function PlayOptionsSheet({
   onOpenAbRepeat,
   onOpenProperties,
   onOpenFeedback,
+  onOpenAudio,
+  onOpenEqualizer,
   onToggleNight,
   onToggleMirror,
   onToggleLoop,
@@ -76,6 +78,8 @@ export default function PlayOptionsSheet({
   onOpenAbRepeat: () => void;
   onOpenProperties: () => void;
   onOpenFeedback: () => void;
+  onOpenAudio: () => void;
+  onOpenEqualizer: () => void;
   onToggleNight: () => void;
   onToggleMirror: () => void;
   onToggleLoop: () => void;
@@ -105,11 +109,16 @@ export default function PlayOptionsSheet({
       onClick: unavailable('Background Play'),
     },
     {
+      id: 'btn_audio',
+      label: 'Audio',
+      icon: <AudioLines className="h-4 w-4" />,
+      onClick: onOpenAudio,
+    },
+    {
       id: 'btn_equalizer',
       label: 'Equalizer',
       icon: <SlidersVertical className="h-4 w-4" />,
-      unavailable: true,
-      onClick: unavailable('Equalizer'),
+      onClick: onOpenEqualizer,
     },
     {
       id: 'btn_night_mode',

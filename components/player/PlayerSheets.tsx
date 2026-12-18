@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Copy, ExternalLink, Timer, X } from 'lucide-react';
+import { AudioLines, Copy, ExternalLink, Lock, SlidersVertical, Timer, X } from 'lucide-react';
 import {
   ASPECT_OPTIONS,
   QUALITY_ORDER,
@@ -371,6 +371,147 @@ export function AspectSheet({
             onClick={() => onSelect(option.value)}
           />
         ))}
+      </div>
+    </PlayerSheet>
+  );
+}
+
+function NativeOnlySheetActions({
+  videoId,
+  onCopyLink,
+}: {
+  videoId: string;
+  onCopyLink: () => void;
+}) {
+  return (
+    <div className="grid gap-2">
+      <a
+        href={youtubeWatchUrl(videoId)}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#ff9800] text-sm font-bold text-black transition-colors hover:bg-[#ffb133] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+      >
+        <ExternalLink className="h-4 w-4" /> YouTube par kholein
+      </a>
+      <button
+        type="button"
+        onClick={onCopyLink}
+        className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-white/20 text-sm font-bold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+      >
+        <Copy className="h-4 w-4" /> Link copy karein
+      </button>
+    </div>
+  );
+}
+
+export function AudioSheet({
+  videoId,
+  onCopyLink,
+  onClose,
+}: {
+  videoId: string;
+  onCopyLink: () => void;
+  onClose: () => void;
+}) {
+  return (
+    <PlayerSheet
+      title="Audio"
+      subtitle="Multi-audio tracks (English, Hindi, etc.) aur sync offset sirf YouTube ke apne player me milte hain."
+      onClose={onClose}
+      footer={<NativeOnlySheetActions videoId={videoId} onCopyLink={onCopyLink} />}
+    >
+      <div className="flex items-start gap-3 rounded-2xl border border-dashed border-white/12 bg-white/[0.025] p-3.5">
+        <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white/45">
+          <Lock className="h-4 w-4" />
+        </span>
+        <div className="min-w-0">
+          <p className="flex items-center gap-1.5 text-sm font-semibold text-white/85">
+            <AudioLines className="h-4 w-4 text-[#ff9800]" /> Track switch web embed me locked hai
+          </p>
+          <p className="mt-1 text-xs leading-relaxed text-white/45">
+            YouTube IFrame API audio tracks ya synchronization offset control expose nahi karta.
+            Cross-origin embed ke andar audio track badalna Arc Player ke native decoder jaisa yahan
+            possible nahi hai - isliye hum fake radio buttons nahi dikhate.
+          </p>
+        </div>
+      </div>
+
+      <div className="mt-2 rounded-2xl border border-white/10 bg-white/[0.03] px-3.5 py-3">
+        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-white/40">
+          YouTube par aise badlein
+        </p>
+        <ol className="mt-2 space-y-2 text-xs leading-relaxed text-white/65">
+          <li>1. Neeche &ldquo;YouTube par kholein&rdquo; dabayein.</li>
+          <li>2. Player ke gear icon me Audio track option chunein.</li>
+          <li>3. Hindi / English jaise available track par switch karein.</li>
+        </ol>
+      </div>
+
+      <p className="mt-2.5 px-1 text-[11px] leading-relaxed text-white/35">
+        Captions, playback speed, quality aur seek controls is custom player me directly available
+        hain.
+      </p>
+    </PlayerSheet>
+  );
+}
+
+export function EqualizerSheet({
+  videoId,
+  onCopyLink,
+  onClose,
+}: {
+  videoId: string;
+  onCopyLink: () => void;
+  onClose: () => void;
+}) {
+  const nativeFeatures = [
+    'Presets (Normal, Rock, Jazz...)',
+    '5-band equalizer sliders',
+    'Reverb presets',
+    'Virtualizer surround',
+    'Bass boost',
+  ];
+  return (
+    <PlayerSheet
+      title="Equalizer"
+      subtitle="Equalizer sirf Arc ke native Android player (AudioFX) me chalta hai."
+      onClose={onClose}
+      footer={<NativeOnlySheetActions videoId={videoId} onCopyLink={onCopyLink} />}
+    >
+      <div className="flex items-start gap-3 rounded-2xl border border-dashed border-white/12 bg-white/[0.025] p-3.5">
+        <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white/45">
+          <Lock className="h-4 w-4" />
+        </span>
+        <div className="min-w-0">
+          <p className="flex items-center gap-1.5 text-sm font-semibold text-white/85">
+            <SlidersVertical className="h-4 w-4 text-[#ff9800]" /> Web Audio equalizer possible nahi
+          </p>
+          <p className="mt-1 text-xs leading-relaxed text-white/45">
+            YouTube embed cross-origin iframe me chalta hai, isliye browser uska audio stream Web
+            Audio API me nahi de sakta. Equalizer, bass boost ya virtualizer apply karne ke liye
+            native player ya device equalizer hi kaam karega.
+          </p>
+        </div>
+      </div>
+
+      <div className="mt-2 rounded-2xl border border-white/10 bg-white/[0.03] px-3.5 py-3">
+        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-white/40">
+          Native Arc Player me available
+        </p>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {nativeFeatures.map((feature) => (
+            <span
+              key={feature}
+              className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-white/12 px-2.5 py-1 text-[11px] font-semibold text-white/40"
+            >
+              <Lock className="h-3 w-3" /> {feature}
+            </span>
+          ))}
+        </div>
+        <p className="mt-2.5 text-xs leading-relaxed text-white/50">
+          Android/Windows system equalizer se device ka audio tune karein, ya YouTube app me native
+          playback use karein. Hum fake sliders dikha kar equalizer working hone ka dawa nahi karte.
+        </p>
       </div>
     </PlayerSheet>
   );

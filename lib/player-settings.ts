@@ -2,6 +2,8 @@
 // Everything lives in localStorage (best-effort) so a viewer's speed,
 // aspect ratio, brightness, gestures and display choices survive reloads.
 
+import type { ScreenshotFormat, ScreenshotNameMode } from './player-capture';
+
 export type AspectRatioMode = 'fit' | 'fill' | 'stretch' | 'original' | '16:9';
 export type ResumeMode = 'ask' | 'always' | 'off';
 
@@ -46,6 +48,15 @@ export interface PlayerSettings {
 
   // Captions preference (language code, null = off)
   captionsLanguage: string | null;
+
+  // Screenshot output (Arc-style filename + format)
+  screenshotNameMode: ScreenshotNameMode;
+  screenshotFormat: ScreenshotFormat;
+
+  // Floating pop-up (mini) geometry persisted after drag / resize.
+  popupWidth: number | null;
+  popupX: number | null;
+  popupY: number | null;
 }
 
 export const PLAYER_SETTINGS_KEY = 'tott-player-settings-v1';
@@ -84,6 +95,13 @@ export const DEFAULT_PLAYER_SETTINGS: PlayerSettings = {
   gestureGuideSeen: false,
 
   captionsLanguage: null,
+
+  screenshotNameMode: 'time',
+  screenshotFormat: 'jpg',
+
+  popupWidth: null,
+  popupX: null,
+  popupY: null,
 };
 
 export const SPEED_OPTIONS = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2] as const;
@@ -182,6 +200,10 @@ function asBool(value: unknown, fallback: boolean): boolean {
   return typeof value === 'boolean' ? value : fallback;
 }
 
+function asNullableNumber(value: unknown, min: number, max: number): number | null {
+  return typeof value === 'number' && Number.isFinite(value) ? clamp(value, min, max) : null;
+}
+
 function sanitize(raw: unknown): PlayerSettings {
   const base = DEFAULT_PLAYER_SETTINGS;
   if (!raw || typeof raw !== 'object') return base;
@@ -200,6 +222,10 @@ function sanitize(raw: unknown): PlayerSettings {
     typeof input.captionsLanguage === 'string' && input.captionsLanguage.length > 0
       ? input.captionsLanguage
       : null;
+  const screenshotNameMode: ScreenshotNameMode =
+    input.screenshotNameMode === 'video' ? 'video' : 'time';
+  const screenshotFormat: ScreenshotFormat =
+    input.screenshotFormat === 'png' ? 'png' : 'jpg';
 
   return {
     speed: asNumber(input.speed, base.speed, 0.25, 2),
@@ -234,6 +260,13 @@ function sanitize(raw: unknown): PlayerSettings {
 
     gestureGuideSeen: asBool(input.gestureGuideSeen, base.gestureGuideSeen),
     captionsLanguage,
+
+    screenshotNameMode,
+    screenshotFormat,
+
+    popupWidth: asNullableNumber(input.popupWidth, 120, 4000),
+    popupX: asNullableNumber(input.popupX, 0, 1),
+    popupY: asNullableNumber(input.popupY, 0, 1),
   };
 }
 

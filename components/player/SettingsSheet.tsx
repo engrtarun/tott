@@ -169,6 +169,57 @@ export default function SettingsSheet({
         />
       </div>
 
+      <SectionLabel>Screenshot</SectionLabel>
+      <div className="rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-1">
+        <OptionRow
+          label="System time"
+          hint="Screenshot_20261218-153045"
+          selected={settings.screenshotNameMode === 'time'}
+          onClick={() => onUpdate({ screenshotNameMode: 'time' })}
+        />
+        <div className="h-px bg-white/[0.06]" />
+        <OptionRow
+          label="Video name and playback time"
+          hint="Screenshot_Movie-000512"
+          selected={settings.screenshotNameMode === 'video'}
+          onClick={() => onUpdate({ screenshotNameMode: 'video' })}
+        />
+        <div className="h-px bg-white/[0.06]" />
+        <div className="flex items-center gap-2 px-3 py-3">
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm font-semibold text-white/95">Format</span>
+            <span className="mt-0.5 block text-xs text-white/45">
+              {settings.screenshotFormat === 'png'
+                ? 'Lossless PNG - badi file'
+                : 'JPG 90% quality - chhoti file'}
+            </span>
+          </span>
+          {(['jpg', 'png'] as const).map((format) => {
+            const selected = settings.screenshotFormat === format;
+            return (
+              <button
+                key={format}
+                type="button"
+                onClick={() => onUpdate({ screenshotFormat: format })}
+                aria-pressed={selected}
+                className={`h-9 rounded-xl border px-3.5 text-xs font-bold uppercase transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800]/70 ${
+                  selected
+                    ? 'border-[#ff9800] bg-[#ff9800] text-black'
+                    : 'border-white/10 bg-white/[0.05] text-white/85 hover:bg-white/10'
+                }`}
+              >
+                {format}
+              </button>
+            );
+          })}
+        </div>
+        <div className="h-px bg-white/[0.06]" />
+        <p className="px-3 py-2.5 text-[11px] leading-relaxed text-white/35">
+          Screenshot current tab ka video frame capture karke player area crop karta hai (desktop
+          Chrome/Edge). Camera icon dabane par tab share prompt aayega.
+        </p>
+      </div>
+
       <SectionLabel>Display during playback</SectionLabel>
       <div className="rounded-2xl border border-white/10 bg-white/[0.03] px-3">
         <ToggleRow

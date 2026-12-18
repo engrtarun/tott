@@ -55,7 +55,8 @@ export default function PlayerTopBar({
   onBack,
   onOpenPlaylist,
   onTogglePip,
-  onScreenshotUnavailable,
+  onScreenshot,
+  screenshotBusy,
   onToggleMute,
   onOpenSettings,
   onExpand,
@@ -69,7 +70,8 @@ export default function PlayerTopBar({
   onBack: () => void;
   onOpenPlaylist: () => void;
   onTogglePip: () => void;
-  onScreenshotUnavailable: () => void;
+  onScreenshot: () => void;
+  screenshotBusy?: boolean;
   onToggleMute: () => void;
   onOpenSettings: () => void;
   onExpand: () => void;
@@ -130,9 +132,9 @@ export default function PlayerTopBar({
             <Cast className="h-[19px] w-[19px]" />
           </TopIcon>
           <TopIcon
-            label="Screenshot (web par available nahi)"
-            onClick={onScreenshotUnavailable}
-            dim
+            label={screenshotBusy ? 'Screenshot le rahe hain...' : 'Screenshot'}
+            onClick={onScreenshot}
+            dim={screenshotBusy}
           >
             <Camera className="h-[19px] w-[19px]" />
           </TopIcon>

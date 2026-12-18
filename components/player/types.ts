@@ -20,6 +20,8 @@ export type PlayerSheetId =
   | 'speed'
   | 'quality'
   | 'captions'
+  | 'audio'
+  | 'equalizer'
   | 'timer'
   | 'abRepeat'
   | 'aspect'

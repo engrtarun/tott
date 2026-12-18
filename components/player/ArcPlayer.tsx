@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { MoveHorizontal } from 'lucide-react';
 import {
   ASPECT_OPTIONS,
   DEFAULT_PLAYER_SETTINGS,
@@ -27,6 +28,18 @@ import {
   type PlayerLibrary,
 } from '@/lib/player-library';
 import { getProgress, isResumable, saveProgress } from '@/lib/watch-history';
+import {
+  captureElementFrame,
+  downloadBlob,
+  screenshotFileName,
+} from '@/lib/player-capture';
+import {
+  computePopupRect,
+  movePopupRect,
+  popupPrefsFromRect,
+  resizePopupRect,
+  type PopupRect,
+} from '@/lib/player-popup';
 import PlayerTopBar from './PlayerTopBar';
 import PlayerBottomBar from './PlayerBottomBar';
 import PlayOptionsSheet from './PlayOptionsSheet';
@@ -37,7 +50,9 @@ import GestureGuide from './GestureGuide';
 import {
   AbRepeatSheet,
   AspectSheet,
+  AudioSheet,
   CaptionsSheet,
+  EqualizerSheet,
   FeedbackSheet,
   PropertiesSheet,
   QualitySheet,
@@ -234,6 +249,12 @@ export default function ArcPlayer({
   const [pipActive, setPipActive] = useState(false);
   const [clockMs, setClockMs] = useState(0);
   const [battery, setBattery] = useState<{ level: number; charging: boolean } | null>(null);
+  const [viewport, setViewport] = useState<{ width: number; height: number }>({
+    width: 1280,
+    height: 720,
+  });
+  const [miniRect, setMiniRect] = useState<PopupRect | null>(null);
+  const [screenshotBusy, setScreenshotBusy] = useState(false);
 
   const shellRef = useRef<HTMLDivElement | null>(null);
   const ytContainerRef = useRef<HTMLDivElement | null>(null);
@@ -272,6 +293,15 @@ export default function ArcPlayer({
   const pipPollRef = useRef<number | null>(null);
   const pipOpeningRef = useRef(false);
   const mountedRef = useRef(true);
+  const miniRectRef = useRef<PopupRect | null>(null);
+  const miniInteractionRef = useRef<{
+    mode: 'move' | 'resize';
+    pointerId: number;
+    startX: number;
+    startY: number;
+    startRect: PopupRect;
+  } | null>(null);
+  const screenshotBusyRef = useRef(false);
 
   useEffect(() => {
     activeItemRef.current = activeItem;
@@ -310,6 +340,47 @@ export default function ArcPlayer({
   useEffect(() => {
     savePlayerSettings(settings);
   }, [settings]);
+
+  useEffect(() => {
+    const updateViewport = () => {
+      setViewport({ width: window.innerWidth, height: window.innerHeight });
+    };
+    updateViewport();
+    window.addEventListener('resize', updateViewport);
+    window.addEventListener('orientationchange', updateViewport);
+    window.visualViewport?.addEventListener('resize', updateViewport);
+    return () => {
+      window.removeEventListener('resize', updateViewport);
+      window.removeEventListener('orientationchange', updateViewport);
+      window.visualViewport?.removeEventListener('resize', updateViewport);
+    };
+  }, []);
+
+  // Resolve the mini popup rect from persisted prefs (and re-clamp it when the
+  // viewport changes). Skipped mid-drag so pointer updates stay authoritative.
+  useEffect(() => {
+    if (!mini) {
+      miniInteractionRef.current = null;
+      return;
+    }
+    if (miniInteractionRef.current) return;
+    const next = computePopupRect({
+      viewportWidth: viewport.width,
+      viewportHeight: viewport.height,
+      width: settings.popupWidth,
+      x: settings.popupX,
+      y: settings.popupY,
+    });
+    miniRectRef.current = next;
+    setMiniRect(next);
+  }, [
+    mini,
+    viewport.width,
+    viewport.height,
+    settings.popupWidth,
+    settings.popupX,
+    settings.popupY,
+  ]);
 
   useEffect(() => {
     savePlayerLibrary(library);
@@ -766,6 +837,132 @@ export default function ArcPlayer({
     });
   }, []);
 
+  const beginMiniInteraction = useCallback(
+    (mode: 'move' | 'resize', event: React.PointerEvent<HTMLElement>, rect: PopupRect) => {
+      if (!miniRef.current) return;
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      const shell = shellRef.current;
+      if (!shell) return;
+      miniInteractionRef.current = {
+        mode,
+        pointerId: event.pointerId,
+        startX: event.clientX,
+        startY: event.clientY,
+        startRect: rect,
+      };
+      try {
+        shell.setPointerCapture(event.pointerId);
+      } catch {
+        // Pointer capture is best-effort.
+      }
+    },
+    [],
+  );
+
+  const currentMiniRect = useCallback((): PopupRect => {
+    return (
+      miniRectRef.current ??
+      computePopupRect({
+        viewportWidth: typeof window !== 'undefined' ? window.innerWidth : 1280,
+        viewportHeight: typeof window !== 'undefined' ? window.innerHeight : 720,
+        width: settingsRef.current.popupWidth,
+        x: settingsRef.current.popupX,
+        y: settingsRef.current.popupY,
+      })
+    );
+  }, []);
+
+  const handleShellPointerDown = useCallback(
+    (event: React.PointerEvent<HTMLDivElement>) => {
+      if (!miniRef.current) return;
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      const target = event.target as HTMLElement | null;
+      if (
+        target?.closest(
+          'button, a, input, textarea, select, [role="slider"], [data-popup-no-drag]',
+        )
+      ) {
+        return;
+      }
+      beginMiniInteraction('move', event, currentMiniRect());
+    },
+    [beginMiniInteraction, currentMiniRect],
+  );
+
+  const handleResizePointerDown = useCallback(
+    (event: React.PointerEvent<HTMLButtonElement>) => {
+      if (!miniRef.current) return;
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      event.preventDefault();
+      event.stopPropagation();
+      beginMiniInteraction('resize', event, currentMiniRect());
+    },
+    [beginMiniInteraction, currentMiniRect],
+  );
+
+  const handleResizeKeyDown = useCallback(
+    (event: React.KeyboardEvent<HTMLButtonElement>) => {
+      if (!miniRef.current) return;
+      const step = event.shiftKey ? 48 : 16;
+      let dx = 0;
+      let dy = 0;
+      if (event.key === 'ArrowLeft') dx = -step;
+      else if (event.key === 'ArrowRight') dx = step;
+      else if (event.key === 'ArrowUp') dy = -step;
+      else if (event.key === 'ArrowDown') dy = step;
+      else return;
+      event.preventDefault();
+      event.stopPropagation();
+      const next = resizePopupRect(
+        currentMiniRect(),
+        dx,
+        dy,
+        window.innerWidth,
+        window.innerHeight,
+      );
+      miniRectRef.current = next;
+      setMiniRect(next);
+      updateSettings(popupPrefsFromRect(next, window.innerWidth, window.innerHeight));
+    },
+    [currentMiniRect, updateSettings],
+  );
+
+  const handleShellPointerMove = useCallback((event: React.PointerEvent<HTMLDivElement>) => {
+    const interaction = miniInteractionRef.current;
+    if (!interaction || interaction.pointerId !== event.pointerId) return;
+    event.preventDefault();
+    const dx = event.clientX - interaction.startX;
+    const dy = event.clientY - interaction.startY;
+    const next =
+      interaction.mode === 'move'
+        ? movePopupRect(interaction.startRect, dx, dy, window.innerWidth, window.innerHeight)
+        : resizePopupRect(interaction.startRect, dx, dy, window.innerWidth, window.innerHeight);
+    miniRectRef.current = next;
+    setMiniRect(next);
+  }, []);
+
+  const finishMiniInteraction = useCallback(
+    (event: React.PointerEvent<HTMLDivElement>) => {
+      const interaction = miniInteractionRef.current;
+      if (!interaction || interaction.pointerId !== event.pointerId) return;
+      miniInteractionRef.current = null;
+      try {
+        if (event.currentTarget.hasPointerCapture?.(event.pointerId)) {
+          event.currentTarget.releasePointerCapture(event.pointerId);
+        }
+      } catch {
+        // Ignore.
+      }
+      const moved =
+        Math.abs(event.clientX - interaction.startX) > 2 ||
+        Math.abs(event.clientY - interaction.startY) > 2;
+      if (!moved) return;
+      const rect = miniRectRef.current ?? interaction.startRect;
+      updateSettings(popupPrefsFromRect(rect, window.innerWidth, window.innerHeight));
+    },
+    [updateSettings],
+  );
+
   const resetSettings = useCallback(() => {
     const defaults: PlayerSettings = { ...DEFAULT_PLAYER_SETTINGS, gestureGuideSeen: true };
     setSettings(defaults);
@@ -1123,6 +1320,43 @@ export default function ArcPlayer({
     }
   }, [closePipWindow, showToast]);
 
+  const handleScreenshot = useCallback(async () => {
+    if (screenshotBusyRef.current) return;
+    const shell = shellRef.current;
+    if (!shell) return;
+    screenshotBusyRef.current = true;
+    setScreenshotBusy(true);
+    kickControls();
+    try {
+      const result = await captureElementFrame(shell, settingsRef.current.screenshotFormat);
+      if (!result.ok) {
+        if (result.reason === 'unsupported') {
+          showToast(
+            'Screenshot is browser me available nahi - desktop Chrome/Edge par try karein.',
+          );
+        } else if (result.reason === 'cancelled') {
+          showToast('Screenshot cancel ho gaya.');
+        } else {
+          showToast(`${result.message} Dobara try karein.`);
+        }
+        return;
+      }
+      const filename = screenshotFileName({
+        title: activeItemRef.current.title,
+        mode: settingsRef.current.screenshotNameMode,
+        format: settingsRef.current.screenshotFormat,
+        now: new Date(),
+        positionSeconds: getLiveTime(),
+      });
+      downloadBlob(result.blob, filename);
+      showToast(`Screenshot saved: ${filename}`);
+    } finally {
+      screenshotBusyRef.current = false;
+      setScreenshotBusy(false);
+      kickControls();
+    }
+  }, [getLiveTime, kickControls, showToast]);
+
   const persistProgressFor = useCallback((item: PlayerItem, player: YTPlayer | null | undefined) => {
     if (!player || !item.watchId || (item.mode !== 'movie' && item.mode !== 'saved')) return;
     let pos = 0;
@@ -1418,9 +1652,11 @@ export default function ArcPlayer({
       hideTimerRef.current = null;
     }
     setSheet(null);
+    miniRectRef.current = null;
+    setMiniRect(null);
     setMini(true);
     setShowControls(true);
-    showToast('Popup mini player');
+    showToast('Popup mini player - drag karke move karein, <-> se resize.');
   }, [closePipWindow, showToast]);
 
   const expandMini = useCallback(() => {
@@ -2161,6 +2397,17 @@ export default function ArcPlayer({
     { label: 'Source', value: 'YouTube embed' },
   ];
 
+  const popupRect = mini
+    ? (miniRect ??
+      computePopupRect({
+        viewportWidth: viewport.width,
+        viewportHeight: viewport.height,
+        width: settings.popupWidth,
+        x: settings.popupX,
+        y: settings.popupY,
+      }))
+    : null;
+
   return (
     <div
       id="media-section"
@@ -2176,9 +2423,24 @@ export default function ArcPlayer({
       <div
         ref={shellRef}
         data-aspect={aspect}
+        data-popup={mini ? 'mini' : undefined}
+        style={
+          popupRect
+            ? {
+                left: Math.round(popupRect.left),
+                top: Math.round(popupRect.top),
+                width: Math.round(popupRect.width),
+                height: Math.round(popupRect.height),
+              }
+            : undefined
+        }
+        onPointerDown={mini ? handleShellPointerDown : undefined}
+        onPointerMove={mini ? handleShellPointerMove : undefined}
+        onPointerUp={mini ? finishMiniInteraction : undefined}
+        onPointerCancel={mini ? finishMiniInteraction : undefined}
         className={`player-shell group overflow-hidden bg-black shadow-2xl ${
           mini
-            ? 'pointer-events-auto fixed bottom-4 right-4 z-[110] aspect-video w-[min(380px,calc(100vw-2rem))] rounded-xl border border-white/10'
+            ? 'pointer-events-auto fixed z-[110] rounded-xl border border-white/10'
             : `relative aspect-video w-full max-w-6xl rounded-xl border border-white/10${
                 pseudoFullscreen ? ' player-pseudo-fullscreen' : ''
               }`
@@ -2292,9 +2554,10 @@ export default function ArcPlayer({
           onTogglePip={() => {
             void togglePip();
           }}
-          onScreenshotUnavailable={() =>
-            showToast('Screenshot: web player me available nahi hai.')
-          }
+          onScreenshot={() => {
+            void handleScreenshot();
+          }}
+          screenshotBusy={screenshotBusy}
           onToggleMute={toggleMute}
           onOpenSettings={() => openSheet('settings')}
           onExpand={expandMini}
@@ -2328,14 +2591,26 @@ export default function ArcPlayer({
           onOpenSpeed={() => openSheet('speed')}
           onOpenCaptions={() => openSheet('captions')}
           onOpenPlayOptions={() => openSheet('playOptions')}
-          onEqualizerUnavailable={() =>
-            showToast('Equalizer: YouTube embed me available nahi hai.')
-          }
+          onOpenEqualizer={() => openSheet('equalizer')}
           onHeadphonesUnavailable={() =>
             showToast('Background audio: web player me available nahi hai.')
           }
           onKick={kickControls}
         />
+
+        {mini ? (
+          <button
+            type="button"
+            data-popup-no-drag
+            aria-label="Popup resize karein"
+            title="Drag ya arrow keys se resize (<->)"
+            onPointerDown={handleResizePointerDown}
+            onKeyDown={handleResizeKeyDown}
+            className="absolute bottom-0 right-0 z-40 flex h-7 w-7 cursor-ew-resize touch-none items-center justify-center rounded-tl-xl bg-black/35 text-white/80 backdrop-blur-sm transition-colors hover:bg-black/60 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+          >
+            <MoveHorizontal className="h-3.5 w-3.5" />
+          </button>
+        ) : null}
 
         {resumePrompt !== null && errorCode === null ? (
           <ResumePromptOverlay
@@ -2381,6 +2656,8 @@ export default function ArcPlayer({
             onOpenAbRepeat={() => openSheet('abRepeat')}
             onOpenProperties={() => openSheet('properties')}
             onOpenFeedback={() => openSheet('feedback')}
+            onOpenAudio={() => openSheet('audio')}
+            onOpenEqualizer={() => openSheet('equalizer')}
             onToggleNight={toggleNight}
             onToggleMirror={toggleMirror}
             onToggleLoop={toggleLoop}
@@ -2420,6 +2697,26 @@ export default function ArcPlayer({
             tracks={captions}
             supported={captionsSupported}
             onSelect={selectCaption}
+            onClose={closeSheet}
+          />
+        ) : null}
+
+        {sheet === 'audio' ? (
+          <AudioSheet
+            videoId={activeItem.youtubeId}
+            onCopyLink={() => {
+              void copyVideoLink();
+            }}
+            onClose={closeSheet}
+          />
+        ) : null}
+
+        {sheet === 'equalizer' ? (
+          <EqualizerSheet
+            videoId={activeItem.youtubeId}
+            onCopyLink={() => {
+              void copyVideoLink();
+            }}
             onClose={closeSheet}
           />
         ) : null}
