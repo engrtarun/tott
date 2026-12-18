@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T18:16:37.706Z",
   "now": "2026-12-18T18:16:37.706Z",
-  "updatedAt": "2026-12-18T18:18:18.050Z",
-  "expiresAt": "2026-12-18T18:38:18.050Z",
+  "updatedAt": "2026-12-18T18:18:21.078Z",
+  "expiresAt": "2026-12-18T18:38:21.078Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -229,17 +229,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Troll",
-      "year": "",
-      "description": "",
-      "language": "English",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Hollywood"
-      ]
-    },
     {
       "title": "Raththam",
       "year": "",
@@ -1119,7 +1108,8 @@
     "krishnammalatestteluguactiondrama",
     "hindidubbedactionthriller",
     "hollywoodscifithriller",
-    "avatar3"
+    "avatar3",
+    "troll"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1137,6 +1127,52 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Troll",
+      "year": "",
+      "description": "",
+      "language": "English",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Hollywood"
+      ]
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Troll",
+      "year": "1986",
+      "description": "Troll is a 1986 American dark fantasy comedy film directed by John Carl Buechler and produced by Charles Band of Empire Pictures, starring Noah Hathaway, Michael Moriarty, Shelley Hack, Jenny Beck, Sonny Bono, Phil Fondacaro, Anne Lockhart, Julia Louis-Dreyfus (in her film debut), Gary Sandy and June Lockhart. It is…",
+      "language": "English",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "John Carl Buechler"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Troll",
+      "year": "1986",
+      "runtimeMinutes": 82,
+      "director": "John Carl Buechler",
+      "overview": "Troll is a 1986 American dark fantasy comedy film directed by John Carl Buechler and produced by Charles Band of Empire Pictures, starring Noah Hathaway, Michael Moriarty, Shelley Hack, Jenny Beck, Sonny Bono, Phil Fondacaro, Anne Lockhart, Julia Louis-Dreyfus (in her film debut), Gary Sandy and June Lockhart. It is…",
+      "language": "English",
+      "url": "https://en.wikipedia.org/wiki/Troll_(1986_film)"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "AiohkY_XQYQ",
+        "title": "TROLL | Official Trailer | Netflix",
+        "channel": "Netflix",
+        "durationSeconds": 166,
+        "score": 110
+      },
+      "description": "When an explosion in the Norwegian mountains awakens an ancient troll, officials appoint a fearless palaeontologist to stop it from wreaking deadly havoc. This fantasy-action film stars Ine Marie Wilmann (\"War Sailor\") and was directed by Roar Uthaug (\"Tomb Raider\" and “The Wave”).\n\nSUBSCRIBE: http://bit.ly/29qBUt7\n\nAbout Netflix:\nNetflix is the world's leading streaming entertainment service with 223 million paid memberships in over 190 countries enjoying TV series, documentaries, feature films"
+    }
+  },
   "phase": "candidates"
 }
