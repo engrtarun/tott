@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:46:37.160Z",
-  "expiresAt": "2026-12-18T17:06:37.160Z",
+  "updatedAt": "2026-12-18T16:46:41.835Z",
+  "expiresAt": "2026-12-18T17:06:41.835Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -60,19 +60,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Memento",
-      "year": "2000",
-      "description": "A man with short‑term memory loss uses notes and tattoos to hunt his wife's killer.",
-      "language": "English",
-      "genre": "Thriller",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Christopher Nolan",
-      "stars": "Guy Pearce, Carrie‑Anne Moss"
-    },
     {
       "title": "Pather Panchali",
       "year": "1955",
@@ -782,7 +769,8 @@
   ],
   "processedKeys": [
     "khoslakaghosla",
-    "themanfromnowhere"
+    "themanfromnowhere",
+    "memento"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -800,6 +788,55 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Memento",
+      "year": "2000",
+      "description": "A man with short‑term memory loss uses notes and tattoos to hunt his wife's killer.",
+      "language": "English",
+      "genre": "Thriller",
+      "quality": "1080p",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "Christopher Nolan",
+      "stars": "Guy Pearce, Carrie‑Anne Moss"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Memento",
+      "year": "2000",
+      "description": "Memento is a 2000 American neo-noir psychological thriller film written and directed by Christopher Nolan, based on the 2001 short story \"Memento Mori\" by his brother, Jonathan Nolan. Starring Guy Pearce, Carrie-Anne Moss, and Joe Pantoliano, the film follows Leonard Shelby (Pearce), a man who has anterograde amnesia…",
+      "language": "English",
+      "genre": "Thriller",
+      "quality": "1080p",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "Christopher Nolan",
+      "stars": "Guy Pearce, Carrie‑Anne Moss"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Memento",
+      "year": "2000",
+      "runtimeMinutes": 113,
+      "director": "Christopher Nolan",
+      "overview": "Memento is a 2000 American neo-noir psychological thriller film written and directed by Christopher Nolan, based on the 2001 short story \"Memento Mori\" by his brother, Jonathan Nolan. Starring Guy Pearce, Carrie-Anne Moss, and Joe Pantoliano, the film follows Leonard Shelby (Pearce), a man who has anterograde amnesia…",
+      "language": "English",
+      "url": "https://en.wikipedia.org/wiki/Memento_(film)"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "Iyulw47FngE",
+        "title": "MEMENTO | Official Hindi Trailer | Lionsgate Play ",
+        "channel": "Entertainment Reports",
+        "durationSeconds": 80,
+        "score": 120
+      },
+      "description": "📸 \"MEMENTO\" (2000) – An American Psychological Crime Thriller Mystery Drama Film 🤩\n\n💫 IMDb Rating :- 8.4/10\n🍅 Rotten Tomatoes :- 93% Fresh\n\n🌟 Now Streaming On #LionsgatePlay (🇮🇳) In #Hindi & #English Languages With AAC 2.0 Audio !!\n\n@Entertainment_Report_6"
+    }
+  },
   "phase": "candidates"
 }
