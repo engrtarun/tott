@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T18:16:37.706Z",
   "now": "2026-12-18T18:16:37.706Z",
-  "updatedAt": "2026-12-18T18:17:25.854Z",
-  "expiresAt": "2026-12-18T18:37:25.854Z",
+  "updatedAt": "2026-12-18T18:17:28.931Z",
+  "expiresAt": "2026-12-18T18:37:28.931Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 12,
       "accepted": 0,
-      "rejected": 5,
+      "rejected": 6,
       "published": 0,
       "failed": 0
     },
@@ -90,6 +90,18 @@
           "trailer search failed: YouTube search API returned 429",
           "trailer search failed: YouTube search API returned 429"
         ]
+      },
+      {
+        "title": "Dangal",
+        "year": "2016",
+        "action": "rejected",
+        "reason": "Asset gate rejected: youtube: poster URL returned HTTP 404; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>502</title>\n    <style>@font-face {\n  font-family: \"Roobert\";\n  font-w; youtube 480x360 ref (quality 32): Qwen poster failed: Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>502</title>\n    <style>@font-face {\n  font-family: \"Roobert\";\n  font-w; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "youtube: poster URL returned HTTP 404; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>502</title>\n    <style>@font-face {\n  font-family: \"Roobert\";\n  font-w; youtube 480x360 ref (quality 32): Qwen poster failed: Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>502</title>\n    <style>@font-face {\n  font-family: \"Roobert\";\n  font-w",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "x_7YlGv9u1g",
+        "movieVideoId": "J9tyr3Op-eA"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -888,64 +900,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Dangal",
-      "year": "2016",
-      "description": "A former wrestler trains his daughters to become world‑class wrestlers, challenging societal norms.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Nitesh Tiwari",
-      "stars": "Aamir Khan, Fatima Sana Shaikh"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Dangal",
-      "year": "2016",
-      "description": "Dangal (transl. 'wrestling bout') is a 2016 Indian Hindi-language biographical sports drama film directed by Nitesh Tiwari and produced by Aamir Khan, Kiran Rao, and Siddharth Roy Kapur under Aamir Khan Productions and The Walt Disney Company India. The film stars Khan as Mahavir Singh Phogat, a pehlwani amateur…",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Nitesh Tiwari",
-      "stars": "Aamir Khan, Sakshi Tanwar, Fatima Sana Shaikh, Zaira Wasim, Sanya Malhotra"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Dangal",
-      "year": "2016",
-      "runtimeMinutes": 161,
-      "director": "Nitesh Tiwari",
-      "stars": "Aamir Khan, Sakshi Tanwar, Fatima Sana Shaikh, Zaira Wasim, Sanya Malhotra",
-      "overview": "Dangal (transl. 'wrestling bout') is a 2016 Indian Hindi-language biographical sports drama film directed by Nitesh Tiwari and produced by Aamir Khan, Kiran Rao, and Siddharth Roy Kapur under Aamir Khan Productions and The Walt Disney Company India. The film stars Khan as Mahavir Singh Phogat, a pehlwani amateur…",
-      "language": "HindiSpoken with/in a strong Haryanvi accent",
-      "url": "https://en.wikipedia.org/wiki/Dangal_(2016_film)"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "x_7YlGv9u1g",
-        "title": "Dangal | Official Trailer | Aamir Khan | In Cinemas Dec 23, 2016",
-        "channel": "UTV Motion Pictures",
-        "durationSeconds": 206,
-        "score": 110
-      },
-      "description": "Dangal is an extraordinary true story based on the life of Mahavir Singh and his two daughters, Geeta and Babita Phogat. The film traces the inspirational journey of a father who trains his daughters to become world class wrestlers. \n\nRelease Date: 23rd December 2016\n\nStarring: Aamir Khan, Sakshi Tanwar, Fatima Sana Shaikh, Sanya Malhotra, Zaira Wasim, Suhani Bhatnagar\nDirected By: Nitesh Tiwari\nWritten By: Nitesh Tiwari, Shreyas Jain, Piyush Gupta, Nikhil Mehrotra\nProduced By: Aamir Khan, Kiran"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "J9tyr3Op-eA",
-        "title": "dangal full movie 2016 || Aamir Khan || fatima sana shaikh",
-        "channel": "best movies",
-        "durationSeconds": 9321,
-        "score": 100
-      },
-      "minutes": 155
-    },
-    "itemId": "up-mxtb81u28g3rga-dangal"
-  },
+  "pending": null,
   "phase": "candidates"
 }
