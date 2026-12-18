@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:47:24.955Z",
-  "expiresAt": "2026-12-18T17:07:24.955Z",
+  "updatedAt": "2026-12-18T16:47:32.515Z",
+  "expiresAt": "2026-12-18T17:07:32.515Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -96,19 +96,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "The Secret of Kells",
-      "year": "2009",
-      "description": "A young monk helps complete a magical illuminated manuscript while facing Viking threats.",
-      "language": "English",
-      "genre": "Animation",
-      "quality": "720p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Tomm Moore, Nora Twomey",
-      "stars": "Evan McGuire, Brendan Gleeson"
-    },
     {
       "title": "Sairat",
       "year": "2016",
@@ -786,7 +773,8 @@
     "themanfromnowhere",
     "memento",
     "patherpanchali",
-    "bhaagmilkhabhaag"
+    "bhaagmilkhabhaag",
+    "thesecretofkells"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -804,6 +792,56 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "The Secret of Kells",
+      "year": "2009",
+      "description": "A young monk helps complete a magical illuminated manuscript while facing Viking threats.",
+      "language": "English",
+      "genre": "Animation",
+      "quality": "720p",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "Tomm Moore, Nora Twomey",
+      "stars": "Evan McGuire, Brendan Gleeson"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "The Secret of Kells",
+      "year": "2009",
+      "description": "The Secret of Kells is a 2009 animated epic fantasy film directed by Tomm Moore and Nora Twomey, produced by Paul Young, Didier Brunner and Viviane Vanfleteren, and written by Fabrice Ziolkowski. An Irish-French-Belgian co-production, led by the animation studio Cartoon Saloon, the film is about the making of the Book…",
+      "language": "English",
+      "genre": "Animation",
+      "quality": "720p",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "{{plainlist | * Tomm Moore * Nora Twomey",
+      "stars": "Evan McGuire, Brendan Gleeson, Christen Mooney, Mick Lally, Michael McGrath (actor)"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "The Secret of Kells",
+      "year": "2009",
+      "runtimeMinutes": 79,
+      "director": "{{plainlist | * Tomm Moore * Nora Twomey",
+      "stars": "Evan McGuire, Brendan Gleeson, Christen Mooney, Mick Lally, Michael McGrath (actor)",
+      "overview": "The Secret of Kells is a 2009 animated epic fantasy film directed by Tomm Moore and Nora Twomey, produced by Paul Young, Didier Brunner and Viviane Vanfleteren, and written by Fabrice Ziolkowski. An Irish-French-Belgian co-production, led by the animation studio Cartoon Saloon, the film is about the making of the Book…",
+      "language": "English",
+      "url": "https://en.wikipedia.org/wiki/The_Secret_of_Kells"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "tMPhHTtKZ8Q",
+        "title": "The Secret of Kells [Official Trailer, GKIDS] - Out now on Blu-ray, DVD & Digital!",
+        "channel": "GKIDS Films",
+        "durationSeconds": 116,
+        "score": 110
+      },
+      "description": "Available NOW on Blu-ray/DVD & Digital!\nhttps://bit.ly/3v8iJfw\nFollow @GKIDSFilms for the latest updates\n\nTHE SECRET OF KELLS from Tomm Moore, Nora Twomey and Cartoon Saloon\n\nDon’t miss the critically-acclaimed, Oscar®-nominated debut feature from director Tomm Moore (Song of the Sea) and animation studio Cartoon Saloon. Magic, fantasy and Celtic mythology come together in a riot of color and detail that dazzle the eyes in this sweeping story about the power of imagination and faith to carry hum"
+    }
+  },
   "phase": "candidates"
 }
