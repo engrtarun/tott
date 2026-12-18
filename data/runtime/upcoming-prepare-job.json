@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:49:52.974Z",
-  "expiresAt": "2026-12-18T17:09:52.974Z",
+  "updatedAt": "2026-12-18T16:50:01.348Z",
+  "expiresAt": "2026-12-18T17:10:01.348Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 32,
       "accepted": 0,
-      "rejected": 18,
+      "rejected": 19,
       "published": 0,
       "failed": 0
     },
@@ -230,20 +230,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Pawan Kalyan&#39;s New South Indian Action Movie 2026\" (2026) on Wikipedia"
         ]
+      },
+      {
+        "title": "Magadheera 2",
+        "year": "2025",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Magadheera 2\" (2025) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Magadheera 2\" (2025) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Magadheera 2",
-      "year": "2025",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Lucky Baskhar Hindi",
       "year": "2025",
@@ -1053,7 +1053,8 @@
     "valleyno1",
     "newhindimoviescam",
     "fighter",
-    "pawankalyanand39snewsouthindianactionmovie2026"
+    "pawankalyanand39snewsouthindianactionmovie2026",
+    "magadheera2"
   ],
   "accepted": [],
   "usedVideoIds": [
