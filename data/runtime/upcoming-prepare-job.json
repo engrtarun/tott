@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:51:22.309Z",
-  "expiresAt": "2026-12-18T17:11:22.309Z",
+  "updatedAt": "2026-12-18T16:51:28.447Z",
+  "expiresAt": "2026-12-18T17:11:28.447Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -1088,7 +1088,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Satyam",
       "year": "2003",
@@ -1122,7 +1122,19 @@
         "score": 110
       },
       "description": "Life has ways of making us cross paths with people we are destined to meet.\r\r\nPresenting the trailer of Nirontor by debutant director Chandrasish Ray, starring Prosenjit Chatterjee, Satyam Bhattacharya, Ankita Majhi, Ekavali Khanna, and others. \r\r\n\nFilm: NIRONTOR (THE PROLOGUE)\r\nCast: Prosenjit Chatterjee, Satyam Bhattacharya, Ankita Majhi, Ekavali Khanna, Pranay Narayan, Poonam Gurung, and others.\r\nStory, Screenplay and Direction: Chandrasish Ray\r\nPresenter: Prosenjit Chatterjee\r\nProducer: Nide"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "Ivq1iiJx0XU",
+        "title": "Satyam Telugu Full Movie || Sumanth, Genelia",
+        "channel": "Annapurna Studios",
+        "durationSeconds": 8382,
+        "score": 95
+      },
+      "minutes": 140
+    },
+    "itemId": "up-mxt7zopcini8qq-satyam"
   },
   "phase": "candidates"
 }
