@@ -242,6 +242,29 @@ test("parseSlate accepts code-fenced JSON, dedupes, drops bad entries, ignores m
   assert.ok(!JSON.stringify(items).includes("evil.example"));
 });
 
+test("parseSlate drops review/upload junk titles, strips trailing years, validates year range", () => {
+  const items = parseSlate(
+    JSON.stringify({
+      items: [
+        { title: "Jannat [review]", year: 2008 },
+        { title: "Jannat Full Movie", year: 2008 },
+        { title: "Sholay | Review", year: 1975 },
+        { title: "Jannat (2008)", year: 2008 },
+        { title: "Sholay 1975", year: 1975 },
+        { title: "Old Film", year: 1850 },
+        { title: "Far Future", year: 2040 },
+        { title: "Valid Movie", year: 2025 },
+      ],
+    }),
+    10,
+  );
+  assert.deepEqual(
+    items.map((item) => item.title),
+    ["Jannat", "Sholay", "Valid Movie"],
+  );
+  assert.equal(items[1].year, "1975");
+});
+
 test("parseSlate handles bare arrays, non-JSON, and maxItems", () => {
   const arr = JSON.stringify([
     { title: "One", year: 2025 },
@@ -254,16 +277,18 @@ test("parseSlate handles bare arrays, non-JSON, and maxItems", () => {
   assert.deepEqual(parseSlate('{"items": "wrong"}'), []);
 });
 
-test("filterNewCandidates strips titles already cataloged", () => {
-  const keys = existingTitleKeySet(["Alpha Movie", "Beta"]);
+test("filterNewCandidates strips titles already cataloged and keeps sequels distinct", () => {
+  const keys = existingTitleKeySet(["Alpha Movie", "Beta", "Jannat", "The Godfather"]);
   const left = filterNewCandidates(
     [
       { title: "Alpha Movie!", year: "2025", description: "", language: "Hindi", genre: "", quality: "HD", tags: [] },
+      { title: "Jannat 2", year: "2012", description: "", language: "Hindi", genre: "", quality: "HD", tags: [] },
+      { title: "Godfather", year: "1972", description: "", language: "English", genre: "", quality: "HD", tags: [] },
       { title: "Gamma", year: "2025", description: "", language: "Hindi", genre: "", quality: "HD", tags: [] },
     ],
     keys,
   );
-  assert.deepEqual(left.map((c) => c.title), ["Gamma"]);
+  assert.deepEqual(left.map((c) => c.title), ["Jannat 2", "Gamma"]);
 });
 
 /* ----------------------------- asset gate -------------------------------- */

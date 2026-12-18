@@ -8,19 +8,37 @@
 // An item is only queued when all three pass lib/upcoming-schedule.ts's gate.
 
 import { generateStructuredText } from "./ai-providers";
+import { judgePosterImage } from "./admin-assistant/vision";
 import { loadArchiveMovies } from "./archive-movies";
 import { storeMoviePoster } from "./artwork-store";
 import { verifyReupload } from "./dead-link";
 import { generateImage, posterPrompt } from "./image-gen";
 import { imageMimeType, readImageDimensions } from "./image-meta";
+import { lookupMovieFacts, type FactsLookupResult } from "./movie-facts";
 import { resolveGroqFirstProvider } from "./settings-store";
 import {
   DEFAULT_EXCLUDE,
-  normalizeText,
   verifyCandidate,
   type VideoMeta,
 } from "./trailer-verifier";
 import type { HeroItem } from "./hero-types";
+import {
+  buildHistoryExclusionKeys,
+  candidateExclusionVariants,
+  collectPromptExclusionTitles,
+  decidePosterAction,
+  enrichCandidateWithFacts,
+  evaluateGeneratedPoster,
+  evaluatePlannerMovieUpload,
+  evaluatePosterSource,
+  isTitleExcluded,
+  matchCandidateToFacts,
+  parseDiscoveryUploadTitle,
+  uploadTitleMatchesMovie,
+  type PosterAssessment,
+  type PosterVisionVerdict,
+  type QualityFacts,
+} from "./upcoming-quality";
 import {
   checkEmbeddable,
   fetchVideoMeta,
@@ -34,11 +52,9 @@ import {
   emptyRunSummary,
   evaluateEmbeddability,
   evaluateUpcomingAssets,
-  existingTitleKeySet,
   filterNewCandidates,
   formatHourIst,
   formatIstDate,
-  isNineSixteenPoster,
   isPaidStorefrontChannel,
   istParts,
   nextDropAt,
@@ -84,7 +100,6 @@ const NOT_FULL_MOVIE_HINTS = [
   "breakdown",
   "scene",
   "clip",
-  "song",
   "lyrical",
   "interview",
   "making of",
@@ -107,6 +122,9 @@ export function buildSlatePrompt(input: {
   count: number;
   targetPublishAt: string;
   existingTitles: string[];
+  recentRejected?: string[];
+  /** 2nd ask after a stale/duplicate slate; pushes the model off its repeats. */
+  retryAttempt?: number;
 }): string {
   const p = istParts(input.targetPublishAt);
   const dateLabel = `${formatIstDate(input.targetPublishAt)} ${p.year}`;
@@ -114,7 +132,12 @@ export function buildSlatePrompt(input: {
   const existing = input.existingTitles
     .map((title) => title.trim())
     .filter(Boolean)
-    .slice(0, 400)
+    .slice(0, 500)
+    .join(" | ");
+  const rejected = (input.recentRejected ?? [])
+    .map((title) => title.trim())
+    .filter(Boolean)
+    .slice(0, 160)
     .join(" | ");
   const only = Math.max(1, Math.trunc(input.count));
   const bollywoodQuota = Math.max(2, Math.round(only * 0.28));
@@ -126,22 +149,30 @@ export function buildSlatePrompt(input: {
     `Pick ${only} real feature films for the "Next on ToTT" slate that premieres on ${dateLabel} at ${clock} IST.`,
     "",
     "Rules:",
-    "- Only real, already-released feature films. No web series, TV shows, documentaries or unreleased films without a trailer.",
-    "- The COMPLETE movie must be available to watch for FREE on YouTube right now, on a public upload with embedding enabled — not a rent/buy YouTube Movies title, not premium/members-only, not a trailer, scene, song or clip. TOTT embeds the full movie, so paid or non-embeddable uploads are useless.",
-    "- Build a MIXED slate across film industries — never return only Hindi/Bollywood films. Across the slate aim for roughly: " +
+    "- Only real, already-released feature films that exist and match the stated release year. The server cross-checks every title against Wikipedia/OMDb and rejects unverifiable or wrong-year entries.",
+    "- The COMPLETE movie must be available to watch for FREE on YouTube right now, on a public upload with embedding enabled - not a rent/buy YouTube Movies title, not premium/members-only, not a trailer, scene, song, clip, review, reaction, explainer, recap or commentary video. The upload must be the actual full feature film, in Hindi audio or Hindi-dubbed/subtitled for non-Hindi films. TOTT embeds the full movie, so paid, non-embeddable, fake or commentary uploads are useless.",
+    "- Build a MIXED slate across film industries - never return only Hindi/Bollywood films. Across the slate aim for roughly: " +
       `${bollywoodQuota} Bollywood/Hindi, ${hollywoodQuota} Hollywood/English, ${haryanviQuota} Haryanvi, ${koreanQuota} Korean (original or Hindi-dubbed), and the remaining picks from other Indian regional cinema (Tamil, Telugu, Punjabi, Malayalam, Bhojpuri, etc.). ` +
       "Only include a category when you know a real eligible film for it; if a category has no eligible free/embeddable film, substitute another category and still return the full count.",
     "- Every pick needs an official trailer AND a free, embeddable full-movie upload on YouTube (Hindi-dubbed or subtitled versions are fine when that is the free upload).",
-    "- Never repeat a title that is already on TOTT or already in the queue (list below).",
+    "- Never repeat a title that is already on TOTT, already in the queue, or was already tried/rejected in recent runs (both lists below) - not even with a different year, punctuation or sequel suffix.",
+    "- Use the exact, clean, real film title only. Never add upload words or tags such as 'Full Movie', 'Review', '[review]', 'HD', '(2024)', 'Explained', 'Trailer', brackets, pipe separators or URLs to the title field.",
+    "- description must be a realistic spoiler-free 1-2 sentence synopsis (max 220 chars) of the actual film, not a review/explainer/upload description, not clickbait and not invented awards/box-office claims.",
     "- Return titles + metadata only. Never invent URLs; the server resolves and verifies poster, trailer and movie links itself and rejects anything that is not free and embeddable on YouTube.",
     '- language must be accurate, e.g. "Hindi", "Haryanvi", "Korean", "English", "Tamil", "Telugu", "Punjabi", "Malayalam", "Bhojpuri".',
     '- tags may contain only: "Christmas", "Hollywood", "Haryanvi", "Korean" (use only when accurate; mark Korean films with "Korean", English/Hollywood films with "Hollywood", Haryanvi films with "Haryanvi").',
     '- quality must be one of: "4K", "1080p", "720p", "HD".',
+    ...(input.retryAttempt && input.retryAttempt > 0
+      ? [
+          "- Your previous response only repeated used/rejected titles or gave invalid entries. Return completely different, verifiable films this time.",
+        ]
+      : []),
     "",
     "Return ONLY strict JSON in this shape:",
     '{"items":[{"title":"Exact Movie Title","year":2024,"description":"1-2 sentence spoiler-free synopsis (max 220 chars)","language":"Hindi","genre":"Action","quality":"1080p","tags":["Hollywood"],"director":"Name","stars":"Lead Actor, Lead Actress"}]}',
     "",
     `Already on TOTT / queued (do NOT pick these): ${existing || "(none)"}`,
+    `Already tried and rejected recently (do NOT propose these again): ${rejected || "(none)"}`,
   ].join("\n");
 }
 
@@ -156,12 +187,6 @@ function parseLengthSeconds(length: string): number | null {
   if (parts.length === 2) return parts[0] * 60 + parts[1];
   if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
   return null;
-}
-
-function videoTitleMatches(videoTitle: string, movieTitle: string): boolean {
-  const wanted = normalizeText(movieTitle);
-  if (!wanted) return false;
-  return normalizeText(videoTitle).includes(wanted);
 }
 
 async function loadMetas(ids: string[]): Promise<Map<string, VideoMeta>> {
@@ -259,7 +284,7 @@ async function resolveTrailer(
       .filter((video) => {
         if (!/^[\w-]{11}$/.test(video.videoId)) return false;
         if (seen.has(video.videoId)) return false;
-        if (!videoTitleMatches(video.title, candidate.title)) return false;
+        if (!uploadTitleMatchesMovie(candidate.title, video.title)) return false;
         const lower = video.title.toLowerCase();
         if (DEFAULT_EXCLUDE.some((term) => lower.includes(term.toLowerCase()))) return false;
         if (/\b(full movie|full film|movie|film)\b/i.test(video.title) && !/trailer/i.test(video.title)) {
@@ -360,14 +385,23 @@ type MovieResolution =
 
 async function resolveMovie(
   candidate: UpcomingCandidate,
+  facts: QualityFacts | null,
   usedVideoIds: Set<string>,
   trailerVideoId: string,
 ): Promise<MovieResolution> {
-  const hindi = candidate.language.toLowerCase().includes("hindi");
-  const queries = [
-    `${candidate.title} ${candidate.year} full movie${hindi ? " hindi" : ""}`,
-    `${candidate.title} full movie hindi`,
-  ];
+  const hindiOrigin =
+    /^(hindi|haryanvi|bhojpuri|urdu)\b/i.test(candidate.language || "") ||
+    /hindi/i.test(facts?.language ?? "");
+  const queries = hindiOrigin
+    ? [
+        `${candidate.title} ${candidate.year} full movie`,
+        `${candidate.title} full movie hindi`,
+      ]
+    : [
+        `${candidate.title} ${candidate.year} full movie hindi dubbed`,
+        `${candidate.title} full movie hindi`,
+        `${candidate.title} full movie`,
+      ];
   const seen = new Set<string>();
   const failures: string[] = [];
 
@@ -384,19 +418,24 @@ async function resolveMovie(
       .filter((video) => {
         if (!/^[\w-]{11}$/.test(video.videoId)) return false;
         if (seen.has(video.videoId)) return false;
-        if (!videoTitleMatches(video.title, candidate.title)) return false;
+        if (!uploadTitleMatchesMovie(candidate.title, video.title)) return false;
         const lower = video.title.toLowerCase();
         if (NOT_FULL_MOVIE_HINTS.some((term) => lower.includes(term))) return false;
         if (/\bpart\s*[1-9]\b/i.test(video.title)) return false;
         const seconds = parseLengthSeconds(video.length);
-        if (seconds !== null && (seconds < 20 * 60 || seconds > 4 * 60 * 60)) return false;
+        if (seconds !== null && (seconds < 40 * 60 || seconds > 4 * 60 * 60)) return false;
         return true;
       })
-      .sort(
-        (a, b) =>
+      .sort((a, b) => {
+        const full =
           Number(/\bfull\s*(movie|film)\b/i.test(b.title)) -
-          Number(/\bfull\s*(movie|film)\b/i.test(a.title)),
-      )
+          Number(/\bfull\s*(movie|film)\b/i.test(a.title));
+        if (full !== 0) return full;
+        if (!hindiOrigin) {
+          return Number(/\bhindi\b/i.test(b.title)) - Number(/\bhindi\b/i.test(a.title));
+        }
+        return 0;
+      })
       .slice(0, MAX_MOVIE_CANDIDATES);
 
     if (shortlist.length === 0) continue;
@@ -423,7 +462,7 @@ async function resolveMovie(
         failures.push(`movie ${meta.videoId}: live stream, not a movie upload`);
         continue;
       }
-      const verdict = verifyReupload(
+      const legacy = verifyReupload(
         { id: `up-${slugifyTitle(candidate.title)}`, title: candidate.title, year: candidate.year },
         {
           videoId: meta.videoId,
@@ -435,8 +474,36 @@ async function resolveMovie(
           error: meta.error,
         },
       );
-      if (!verdict.accepted) {
-        failures.push(`movie ${meta.videoId}: ${verdict.failures.slice(0, 3).join("; ")}`);
+      const planner = evaluatePlannerMovieUpload({
+        candidate: {
+          title: candidate.title,
+          year: candidate.year,
+          language: candidate.language,
+          description: candidate.description,
+          genre: candidate.genre,
+        },
+        facts,
+        upload: {
+          videoId: meta.videoId,
+          title: meta.title,
+          description: meta.description,
+          channel: meta.channel,
+          durationSeconds: meta.durationSeconds,
+          playable: meta.playable,
+          embeddable: meta.embeddable,
+          live: meta.live,
+          defaultAudioLanguage: meta.defaultAudioLanguage,
+          error: meta.error,
+        },
+      });
+      const mergedFailures = [
+        ...planner.failures,
+        ...legacy.failures.filter((failure) => !planner.failures.includes(failure)),
+      ];
+      if (mergedFailures.length > 0) {
+        failures.push(
+          `movie ${meta.videoId}: ${mergedFailures.slice(0, 4).join("; ")}`,
+        );
         continue;
       }
       const embed = await verifyEmbeddable(meta);
@@ -444,7 +511,9 @@ async function resolveMovie(
         failures.push(`movie ${meta.videoId}: ${embed.note ?? "embedding not verified"}`);
         continue;
       }
-      if (!best || verdict.score > best.score) best = { meta, score: verdict.score };
+      if (!best || planner.score > best.score) {
+        best = { meta, score: planner.score };
+      }
     }
 
     if (best) {
@@ -479,6 +548,8 @@ type PosterReference = {
   dataUrl: string;
   width: number;
   height: number;
+  bytes: number;
+  format: "png" | "jpeg" | "webp" | "gif";
 };
 
 async function fetchPosterReference(
@@ -520,6 +591,8 @@ async function fetchPosterReference(
         dataUrl,
         width: dims.width,
         height: dims.height,
+        bytes: bytes.length,
+        format: dims.format,
       },
     };
   } catch (error) {
@@ -534,16 +607,67 @@ function dataUrlImageBytes(dataUrl: string): Uint8Array | null {
   return bytes.length > 0 ? new Uint8Array(bytes) : null;
 }
 
+function posterVisionMime(
+  format: "png" | "jpeg" | "webp" | "gif",
+): "image/jpeg" | "image/png" | "image/webp" {
+  if (format === "png") return "image/png";
+  if (format === "webp") return "image/webp";
+  return "image/jpeg";
+}
+
+/**
+ * Art-direction judgement (Groq vision -> OpenRouter -> Qwen chat). Returns
+ * null when vision is not configured/unavailable so the deterministic poster
+ * checks alone decide; poster generation never depends on a vision key.
+ */
+async function judgePosterDataUrl(
+  dataUrl: string,
+  input: {
+    name: string;
+    width: number;
+    height: number;
+    bytes: number;
+    format: "png" | "jpeg" | "webp" | "gif";
+  },
+): Promise<PosterVisionVerdict | null> {
+  try {
+    const result = await judgePosterImage({
+      id: `poster-${Date.now().toString(36)}`,
+      kind: "image",
+      name: input.name.slice(0, 80),
+      mime: posterVisionMime(input.format),
+      width: input.width,
+      height: input.height,
+      bytes: input.bytes,
+      dataUrl,
+    });
+    if (!result.ok) return null;
+    return {
+      ok: true,
+      verdict: result.verdict,
+      score: result.score,
+      reason: result.reason,
+    };
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Qwen generates a 9:16 poster from an official poster / thumbnail reference.
- * The returned bytes are verified to actually be 9:16 before they are stored;
- * a non-9:16 or failed render never reaches the queue.
+ * The returned bytes are verified to actually be 9:16 and large enough before
+ * they are stored, and when poster vision is available an ugly output is
+ * rejected so the caller can retry another reference instead of pinning bad
+ * art to the homepage.
  */
 async function generateNineSixteenPosterFromReference(input: {
   item: { title: string; year?: string | number };
   reference: PosterReference;
   itemId: string;
-}): Promise<{ ok: true; check: PosterCheck } | { ok: false; note: string }> {
+}): Promise<
+  | { ok: true; check: PosterCheck }
+  | { ok: false; note: string; rejectedByVision?: boolean }
+> {
   try {
     const generated = await generateImage({
       prompt: posterPrompt(input.item, "clean", "9:16"),
@@ -553,13 +677,36 @@ async function generateNineSixteenPosterFromReference(input: {
     const bytes = dataUrlImageBytes(generated.dataUrl);
     if (!bytes) return { ok: false, note: "Qwen returned an unusable image" };
     const dims = readImageDimensions(bytes);
-    if (!dims || !isNineSixteenPoster(dims.width, dims.height)) {
+    if (!dims) return { ok: false, note: "Qwen returned an image with unreadable dimensions" };
+    const dimensionCheck = evaluateGeneratedPoster({
+      width: dims.width,
+      height: dims.height,
+      bytes: bytes.length,
+    });
+    if (!dimensionCheck.ok) {
       return {
         ok: false,
-        note: `Qwen output ${dims ? `${dims.width}x${dims.height}` : "unknown size"} is not 9:16 vertical`,
+        note: dimensionCheck.reason || `Qwen output ${dims.width}x${dims.height} failed 9:16 checks`,
+      };
+    }
+    const vision = await judgePosterDataUrl(generated.dataUrl, {
+      name: `${typeof input.item.title === "string" ? input.item.title : "poster"}-qwen`,
+      width: dims.width,
+      height: dims.height,
+      bytes: bytes.length,
+      format: dims.format,
+    });
+    if (vision?.ok && vision.verdict === "regenerate") {
+      return {
+        ok: false,
+        rejectedByVision: true,
+        note: `poster vision rejected generated image (score ${vision.score}/100: ${vision.reason || "low quality"})`,
       };
     }
     const storedUrl = await storeMoviePoster(input.itemId, generated);
+    const visionNote = vision?.ok
+      ? `; art-direction score ${vision.score}/100${vision.reason ? ` (${vision.reason.slice(0, 120)})` : ""}`
+      : "";
     return {
       ok: true,
       check: {
@@ -570,7 +717,7 @@ async function generateNineSixteenPosterFromReference(input: {
         width: dims.width,
         height: dims.height,
         reference: input.reference.url,
-        note: `9:16 poster generated via Qwen from ${input.reference.source} reference (${input.reference.width}x${input.reference.height})`,
+        note: `9:16 poster generated from ${input.reference.source} reference (${input.reference.width}x${input.reference.height})${visionNote}`,
       },
     };
   } catch (error) {
@@ -663,18 +810,60 @@ async function resolvePoster(
     }
   }
 
+  // Hybrid poster decision:
+  //  1. Fetch/assess every reference (resolution, ratio, file size).
+  //  2. A native 9:16 source is kept only when it is sharp enough and the
+  //     art-direction check (when vision is configured) agrees.
+  //  3. Otherwise the highest quality official/thumbnail reference becomes the
+  //     Qwen outpainting input; the generated 9:16 result is dimension-checked
+  //     and art-direction-checked before it can enter the queue.
   const seen = new Set<string>();
-  let generationAttempts = 0;
+  const generationPool: Array<{
+    reference: PosterReference;
+    assessment: PosterAssessment;
+  }> = [];
+  let fetchedCount = 0;
+
   for (const entry of sources) {
     if (seen.has(entry.url)) continue;
     seen.add(entry.url);
+    if (fetchedCount >= 6) break;
+    fetchedCount += 1;
     const fetched = await fetchPosterReference(entry.url, entry.source);
     if (!fetched.ok) {
       notes.push(`${entry.source}: ${fetched.note}`);
       continue;
     }
     const reference = fetched.reference;
-    if (isNineSixteenPoster(reference.width, reference.height)) {
+    const assessment = evaluatePosterSource({
+      source: entry.source,
+      width: reference.width,
+      height: reference.height,
+      bytes: reference.bytes,
+    });
+    if (!assessment.usableAsReference && !assessment.canKeepDirectly) {
+      notes.push(
+        `${entry.source} ${reference.width}x${reference.height}: ${assessment.reasons[0] ?? "below quality threshold"}`,
+      );
+      continue;
+    }
+    let vision: PosterVisionVerdict | null = null;
+    if (assessment.canKeepDirectly) {
+      vision = await judgePosterDataUrl(reference.dataUrl, {
+        name: `${candidate.title}-${entry.source}`,
+        width: reference.width,
+        height: reference.height,
+        bytes: reference.bytes,
+        format: reference.format,
+      });
+      if (vision?.ok && vision.verdict === "regenerate") {
+        notes.push(
+          `${entry.source} 9:16 poster flagged by vision (${vision.score}/100: ${vision.reason || "low quality"})`,
+        );
+      }
+    }
+    const action = decidePosterAction({ assessment, vision });
+    if (action === "keep") {
       return {
         ok: true,
         url: reference.url,
@@ -682,24 +871,49 @@ async function resolvePoster(
         aspectRatio: "9:16",
         width: reference.width,
         height: reference.height,
+        note: `kept native 9:16 ${entry.source} poster (${reference.width}x${reference.height}, quality ${assessment.score}/100${
+          vision?.ok ? `, vision ${vision.score}/100` : ""
+        })`,
       };
     }
-    if (generationAttempts >= MAX_POSTER_GENERATION_ATTEMPTS) break;
-    generationAttempts += 1;
+    if (action === "generate") {
+      generationPool.push({ reference, assessment });
+    } else {
+      notes.push(
+        `${entry.source} ${reference.width}x${reference.height}: ${assessment.reasons.join(", ") || "unusable poster"}`,
+      );
+    }
+  }
+
+  generationPool.sort((a, b) => b.assessment.score - a.assessment.score);
+  const attempts = generationPool.slice(0, MAX_POSTER_GENERATION_ATTEMPTS);
+  if (attempts.length === 0) {
+    return {
+      ok: false,
+      url: "",
+      source: "none",
+      note: notes.slice(0, 3).join("; ") || "no usable poster reference found",
+    };
+  }
+
+  const item = { title: candidate.title, year: candidate.year };
+  for (const { reference, assessment } of attempts) {
     const generated = await generateNineSixteenPosterFromReference({
-      item: { title: candidate.title, year: candidate.year },
+      item,
       reference,
       itemId,
     });
     if (generated.ok) return generated.check;
-    notes.push(`${entry.source} ${reference.width}x${reference.height}: ${generated.note}`);
+    notes.push(
+      `${reference.source} ${reference.width}x${reference.height} ref (quality ${assessment.score}): ${generated.note}`,
+    );
   }
 
   return {
     ok: false,
     url: "",
     source: "none",
-    note: notes.slice(0, 3).join("; ") || "no verified 9:16 poster found",
+    note: notes.slice(0, 3).join("; ") || "no verified 9:16 poster generated",
   };
 }
 
@@ -726,7 +940,24 @@ async function upgradeScheduledPosters(
       next.push(item);
       continue;
     }
-    if (isNineSixteenPoster(fetched.reference.width, fetched.reference.height)) {
+    const assessment = evaluatePosterSource({
+      source: "existing",
+      width: fetched.reference.width,
+      height: fetched.reference.height,
+      bytes: fetched.reference.bytes,
+    });
+    let action: "keep" | "generate" | "skip" = decidePosterAction({ assessment });
+    if (assessment.canKeepDirectly) {
+      const vision = await judgePosterDataUrl(fetched.reference.dataUrl, {
+        name: `${item.title}-existing`,
+        width: fetched.reference.width,
+        height: fetched.reference.height,
+        bytes: fetched.reference.bytes,
+        format: fetched.reference.format,
+      });
+      action = decidePosterAction({ assessment, vision });
+    }
+    if (action === "keep") {
       changed = true;
       next.push({
         ...item,
@@ -739,9 +970,17 @@ async function upgradeScheduledPosters(
             aspectRatio: "9:16",
             width: fetched.reference.width,
             height: fetched.reference.height,
+            note: `kept existing 9:16 poster (quality ${assessment.score}/100)`,
           },
         },
       });
+      continue;
+    }
+    if (action === "skip") {
+      console.warn(
+        `Legacy poster upgrade skipped for ${item.title}: ${assessment.reasons.join(", ") || "unusable poster"}`,
+      );
+      next.push(item);
       continue;
     }
     const generated = await generateNineSixteenPosterFromReference({
@@ -765,6 +1004,103 @@ async function upgradeScheduledPosters(
 }
 
 /* -------------------------------------------------------------------------- */
+/* Web verification + hybrid discovery                                         */
+/* -------------------------------------------------------------------------- */
+
+type FactsOutcome =
+  | { ok: true; candidate: UpcomingCandidate; facts: QualityFacts }
+  | { ok: false; failures: string[] };
+
+/**
+ * Confirm the proposed title against real film records (Wikipedia, OMDb when
+ * keyed) before spending YouTube/vision calls on it. Also replaces the model's
+ * description/director/stars with verified facts so a hallucinated synopsis
+ * cannot reach the queue.
+ */
+async function verifyCandidateFacts(candidate: UpcomingCandidate): Promise<FactsOutcome> {
+  const lookup: FactsLookupResult = await lookupMovieFacts(candidate.title, candidate.year);
+  if (lookup.status !== "ok") {
+    return {
+      ok: false,
+      failures: [
+        lookup.status === "not_found"
+          ? `not verified on Wikipedia/OMDb: ${lookup.detail}`
+          : `web verification failed: ${lookup.detail}`,
+      ],
+    };
+  }
+  const matched = matchCandidateToFacts(candidate, lookup.facts);
+  if (!matched.ok) return { ok: false, failures: matched.failures };
+  const enriched = enrichCandidateWithFacts(candidate, lookup.facts);
+  if (!/^(19|20)\d{2}$/.test(enriched.year)) {
+    return {
+      ok: false,
+      failures: [`web facts for "${lookup.facts.title}" did not include a release year`],
+    };
+  }
+  return { ok: true, candidate: enriched, facts: lookup.facts };
+}
+
+/**
+ * Hybrid fallback: when Groq only repeats used/rejected titles (or returns too
+ * few fresh ones), discover real "Full Movie" uploads on YouTube directly and
+ * turn the upload titles into clean film candidates. Those still go through
+ * the same web-fact verification, trailer search and strict movie gate.
+ */
+async function discoverFullMovieCandidates(input: {
+  now: Date;
+  historyKeys: Set<string>;
+  existingTitleKeys: Set<string>;
+  maxCandidates: number;
+}): Promise<UpcomingCandidate[]> {
+  const year = input.now.getUTCFullYear();
+  const queries = [
+    `hindi full movie ${year}`,
+    `hindi full movie ${year - 1}`,
+    "new hindi full movie",
+    "haryanvi full movie",
+    "hollywood movie hindi dubbed full movie",
+    "korean movie hindi dubbed full movie",
+    "south indian movie hindi dubbed full movie",
+    `tamil full movie hindi dubbed ${year}`,
+    `telugu full movie hindi dubbed ${year}`,
+    `punjabi full movie ${year}`,
+  ];
+  const seen = new Set<string>(input.historyKeys);
+  for (const key of input.existingTitleKeys) seen.add(key);
+  const discovered: UpcomingCandidate[] = [];
+
+  for (const query of queries) {
+    if (discovered.length >= input.maxCandidates) break;
+    let videos: SearchVideo[];
+    try {
+      videos = await searchYouTube(query, 20);
+    } catch {
+      continue;
+    }
+    for (const video of videos) {
+      if (discovered.length >= input.maxCandidates) break;
+      const parsed = parseDiscoveryUploadTitle(video.title, year);
+      if (!parsed) continue;
+      if (isTitleExcluded(parsed.title, input.historyKeys)) continue;
+      const key = titleKey(parsed.title);
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      discovered.push({
+        title: parsed.title,
+        year: parsed.year ?? "",
+        description: "",
+        language: parsed.language,
+        genre: "",
+        quality: "HD",
+        tags: parsed.tags,
+      });
+    }
+  }
+  return discovered;
+}
+
+/* -------------------------------------------------------------------------- */
 /* One candidate end-to-end                                                    */
 /* -------------------------------------------------------------------------- */
 
@@ -783,6 +1119,7 @@ async function verifyCandidateAssets(
     provider: string;
     model?: string;
     trigger: string;
+    facts?: QualityFacts | null;
   },
 ): Promise<CandidateOutcome> {
   const trailer = await resolveTrailer(candidate, context.now);
@@ -800,7 +1137,12 @@ async function verifyCandidateAssets(
     };
   }
 
-  const movie = await resolveMovie(candidate, context.usedVideoIds, trailer.check.videoId);
+  const movie = await resolveMovie(
+    candidate,
+    context.facts ?? null,
+    context.usedVideoIds,
+    trailer.check.videoId,
+  );
   if (!movie.ok) {
     return {
       item: null,
@@ -1032,10 +1374,22 @@ export async function runUpcomingPrepare(
       };
 
       const archive = await loadArchiveMovies();
-      const existingKeys = existingTitleKeySet([
-        ...archive.map((movie) => movie.title),
-        ...state.items.map((item) => item.title),
-      ]);
+      const catalogTitles = archive.map((movie) => movie.title);
+      // Cross-run exclusion: everything already on TOTT, queued/published,
+      // or tried in a recent prepare run (including rejected titles). This is
+      // what stops Groq from re-proposing the same rejected film every hour.
+      const existingKeys = buildHistoryExclusionKeys({
+        catalogTitles,
+        items: state.items,
+        runs: state.runs,
+        nowMs,
+      });
+      const promptTitles = collectPromptExclusionTitles({
+        catalogTitles,
+        items: state.items,
+        runs: state.runs,
+        nowMs,
+      });
       const usedVideoIds = new Set<string>();
       for (const item of state.items) {
         if (item.status === "cancelled") continue;
@@ -1054,6 +1408,7 @@ export async function runUpcomingPrepare(
       let rawText = "";
       let provider = "groq";
       let model = "";
+      let resolvedProvider: Awaited<ReturnType<typeof resolveGroqFirstProvider>> = null;
 
       if (devFixture !== undefined) {
         provider = "dev-fixture";
@@ -1062,13 +1417,12 @@ export async function runUpcomingPrepare(
           Array.isArray(devFixture) ? { items: devFixture } : devFixture,
         );
       } else {
-        let resolved: Awaited<ReturnType<typeof resolveGroqFirstProvider>> = null;
         try {
-          resolved = await resolveGroqFirstProvider();
+          resolvedProvider = await resolveGroqFirstProvider();
         } catch (error) {
           run.providerError = (error as Error).message.slice(0, 500);
         }
-        if (!resolved) {
+        if (!resolvedProvider) {
           run.providerError =
             run.providerError ||
             "No AI provider key is configured. Add a Groq key in Admin → Settings or set GROQ_API_KEY.";
@@ -1078,22 +1432,20 @@ export async function runUpcomingPrepare(
           );
           return { run, queued: 0, items: [], targetPublishAt };
         }
-        provider = resolved.provider;
-        model = resolved.model;
+        provider = resolvedProvider.provider;
+        model = resolvedProvider.model;
         const prompt = buildSlatePrompt({
           count: wantFromModel,
           targetPublishAt,
-          existingTitles: [
-            ...archive.map((movie) => movie.title),
-            ...state.items.map((item) => item.title),
-          ],
+          existingTitles: promptTitles.existing,
+          recentRejected: promptTitles.recentRejected,
         });
         try {
-          const result = await generateStructuredText(resolved, prompt);
+          const result = await generateStructuredText(resolvedProvider, prompt);
           rawText = result.text;
           model = result.model || model;
         } catch (error) {
-          run.provider = resolved.provider;
+          run.provider = resolvedProvider.provider;
           run.model = model;
           run.providerError = (error as Error).message.slice(0, 500);
           run.finishedAt = new Date().toISOString();
@@ -1108,12 +1460,78 @@ export async function runUpcomingPrepare(
       if (model) run.model = model;
 
       // 2) Parse + filter the model's titles (the model never supplies URLs).
-      const parsed = parseSlate(rawText, wantFromModel);
-      const fresh = filterNewCandidates(parsed, existingKeys);
+      let parsed = parseSlate(rawText, wantFromModel);
+      let fresh = filterNewCandidates(parsed, existingKeys).filter(
+        (candidate) => !isTitleExcluded(candidate.title, existingKeys),
+      );
+
+      // Stale/duplicate slate: push the model once more with every title it
+      // just proposed listed as rejected before falling back to discovery.
+      if (fresh.length === 0 && devFixture === undefined && resolvedProvider) {
+        try {
+          const retry = await generateStructuredText(
+            resolvedProvider,
+            buildSlatePrompt({
+              count: wantFromModel,
+              targetPublishAt,
+              existingTitles: [
+                ...promptTitles.existing,
+                ...parsed.map((candidate) => candidate.title),
+              ],
+              recentRejected: [
+                ...promptTitles.recentRejected,
+                ...parsed.map((candidate) => candidate.title),
+              ],
+              retryAttempt: 1,
+            }),
+          );
+          model = retry.model || model;
+          const retryParsed = parseSlate(retry.text, wantFromModel);
+          const retryFresh = filterNewCandidates(retryParsed, existingKeys).filter(
+            (candidate) => !isTitleExcluded(candidate.title, existingKeys),
+          );
+          parsed = [...parsed, ...retryParsed];
+          if (retryFresh.length > 0) {
+            fresh = retryFresh;
+            rawText = retry.text;
+          }
+        } catch (error) {
+          console.warn("Upcoming slate retry failed:", (error as Error).message);
+        }
+      }
+
+      // Hybrid fallback: discover genuine full-movie uploads on YouTube when
+      // Groq only repeated used/rejected titles, returned fakes that fail web
+      // checks, or did not leave enough candidates for a full slate.
+      let discoveryExhausted = false;
+      const tryDiscovery = async (): Promise<number> => {
+        if (discoveryExhausted) return 0;
+        try {
+          const freshKeys = new Set<string>();
+          for (const candidate of fresh) {
+            for (const key of candidateExclusionVariants(candidate.title)) freshKeys.add(key);
+          }
+          const discovered = await discoverFullMovieCandidates({
+            now,
+            historyKeys: existingKeys,
+            existingTitleKeys: freshKeys,
+            maxCandidates: Math.max(12, wantFromModel * 2),
+          });
+          if (discovered.length === 0) discoveryExhausted = true;
+          if (discovered.length > 0) fresh = [...fresh, ...discovered];
+          return discovered.length;
+        } catch (error) {
+          discoveryExhausted = true;
+          console.warn("Hybrid full-movie discovery failed:", (error as Error).message);
+          return 0;
+        }
+      };
+
+      if (fresh.length === 0 && devFixture === undefined) await tryDiscovery();
       run.summary.proposed = fresh.length;
 
       if (fresh.length === 0) {
-        run.providerError = "Planner returned no new usable titles.";
+        run.providerError = "Planner and YouTube discovery returned no new usable titles.";
         run.status = "error";
         run.finishedAt = new Date().toISOString();
         await finishRun(run, state, [], dryRun, "chore(upcoming): record empty prepare run").catch(
@@ -1126,25 +1544,66 @@ export async function runUpcomingPrepare(
       // interleaving language/industry buckets so the slate stays mixed.
       const accepted: UpcomingMovie[] = [];
       const target = targetCount;
-      const orderedFresh = orderCandidatesForMix(fresh);
-      const queuedKeys = new Set<string>();
-      for (const candidate of orderedFresh) {
-        if (accepted.length >= target) break;
+      const processedKeys = new Set<string>();
+      let queue = orderCandidatesForMix(fresh);
+      let discoveryAfterExhaustion = false;
+      while (accepted.length < target) {
+        if (queue.length === 0) {
+          if (discoveryAfterExhaustion || devFixture !== undefined) break;
+          discoveryAfterExhaustion = true;
+          const added = await tryDiscovery();
+          if (added === 0) break;
+          queue = orderCandidatesForMix(
+            fresh.filter((candidate) => {
+              const candidateKey = titleKey(candidate.title);
+              return candidateKey.length > 0 && !processedKeys.has(candidateKey);
+            }),
+          );
+          continue;
+        }
+        const candidate = queue.shift()!;
         const key = titleKey(candidate.title);
-        if (!key || queuedKeys.has(key)) {
+        if (!key || processedKeys.has(key)) continue;
+        processedKeys.add(key);
+        let verifiedCandidate = candidate;
+        let verifiedFacts: QualityFacts | null = null;
+        try {
+          const factsResult = await verifyCandidateFacts(candidate);
+          if (!factsResult.ok) {
+            run.items.push({
+              title: candidate.title,
+              ...(candidate.year ? { year: candidate.year } : {}),
+              action: "rejected",
+              reason: `Web check failed: ${factsResult.failures[0] ?? "film not verified"}`,
+              failures: factsResult.failures,
+            });
+            run.summary.rejected += 1;
+            continue;
+          }
+          verifiedCandidate = factsResult.candidate;
+          verifiedFacts = factsResult.facts;
+        } catch (error) {
+          const failures = [`web facts lookup failed: ${(error as Error).message}`];
+          run.items.push({
+            title: candidate.title,
+            ...(candidate.year ? { year: candidate.year } : {}),
+            action: "rejected",
+            reason: failures[0],
+            failures,
+          });
           run.summary.rejected += 1;
           continue;
         }
-        queuedKeys.add(key);
         let outcomeItem: CandidateOutcome;
         try {
-          outcomeItem = await verifyCandidateAssets(candidate, {
+          outcomeItem = await verifyCandidateAssets(verifiedCandidate, {
             now,
             publishAt: targetPublishAt,
             usedVideoIds,
             provider,
             model: model || undefined,
             trigger: run.trigger,
+            facts: verifiedFacts,
           });
         } catch (error) {
           const failures = [`asset verification failed: ${(error as Error).message}`];
@@ -1152,8 +1611,8 @@ export async function runUpcomingPrepare(
             item: null,
             failures,
             runItem: {
-              title: candidate.title,
-              year: candidate.year,
+              title: verifiedCandidate.title,
+              year: verifiedCandidate.year,
               action: "rejected",
               reason: failures[0],
               failures,

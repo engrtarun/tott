@@ -363,8 +363,41 @@ function extractJsonPayload(text: string): unknown {
   return null;
 }
 
+const SUSPICIOUS_CANDIDATE_TITLE =
+  /\b(review|reviews|reaction|reacts|explained|explanation|explain|recap|summary|breakdown|trailer|teaser|promo|full\s*movie|full\s*film|watch\s*online|download|downloads|facts|commentary|analysis|spoiler|spoilers|public\s*review|video\s*essay|audio\s*launch|press\s*meet|behind\s*the\s*scenes|making\s*of|lyrical|jukebox)\b|समीक्षा|रिव्यू|ट्रेलर|टीज़र|टीजर|फुल\s*मूवी|पूरी\s*फिल्म/i;
+
 /**
- * Parse the slate Groq returns. Only metadata + titles are accepted here —
+ * Groq sometimes returns upload-style junk ("Film [review]", "Film Full
+ * Movie", "Film | Review") instead of a film name. Candidate titles must look
+ * like real movie titles; the section tags/year are added by code.
+ */
+function cleanCandidateTitle(raw: string): { ok: boolean; title: string } {
+  const title = raw
+    .replace(/[\u0000-\u001f\u007f]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/^["'“”‘’]+|["'“”‘’]+$/g, "")
+    .replace(/\s*\(\s*(?:19|20)\d{2}\s*\)\s*$/i, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+  if (title.length < 2 || title.length > 80) return { ok: false, title };
+  if (/[\[\]|]|https?:\/\/|www\./i.test(title)) return { ok: false, title };
+  if (SUSPICIOUS_CANDIDATE_TITLE.test(title)) return { ok: false, title };
+  if (!/[\p{L}]/u.test(title)) return { ok: false, title };
+  return { ok: true, title };
+}
+
+/** "Jannat 2008" with year 2008 -> "Jannat"; a different trailing number stays. */
+function stripTrailingYear(title: string, year: string): string {
+  const match = title.match(/\s+((?:19|20)\d{2})$/);
+  if (!match) return title;
+  if (year && match[1] !== year) return title;
+  const stripped = title.slice(0, match.index).replace(/[\s\-:–—]+$/g, "").trim();
+  return stripped.length >= 2 ? stripped : title;
+}
+
+/**
+ * Parse the slate Groq returns. Only metadata + titles are accepted here -
  * URLs from the model are never trusted; the deterministic asset pipeline
  * resolves and verifies poster/trailer/movie links afterwards.
  */
@@ -377,6 +410,7 @@ export function parseSlate(text: string, maxItems = 12): UpcomingCandidate[] {
       ? (payload as { items: unknown[] }).items
       : [];
   const limit = Math.max(1, Math.min(20, Math.trunc(maxItems) || 12));
+  const maxYear = new Date().getUTCFullYear() + 2;
   const seen = new Set<string>();
   const result: UpcomingCandidate[] = [];
 
@@ -384,9 +418,13 @@ export function parseSlate(text: string, maxItems = 12): UpcomingCandidate[] {
     if (result.length >= limit) break;
     if (!raw || typeof raw !== "object") continue;
     const record = raw as Record<string, unknown>;
-    const title = typeof record.title === "string" ? record.title.trim().slice(0, 120) : "";
+    const rawTitle = typeof record.title === "string" ? record.title.trim().slice(0, 120) : "";
     const year = parseYearString(record.year ?? record.releaseYear ?? record.release_year);
-    if (title.length < 2 || !year) continue;
+    const yearNumber = Number(year);
+    if (!year || !Number.isFinite(yearNumber) || yearNumber < 1930 || yearNumber > maxYear) continue;
+    const cleaned = cleanCandidateTitle(rawTitle);
+    if (!cleaned.ok) continue;
+    const title = stripTrailingYear(cleaned.title, year);
     const key = titleKey(title);
     if (!key || seen.has(key)) continue;
     seen.add(key);
@@ -422,22 +460,29 @@ export function parseSlate(text: string, maxItems = 12): UpcomingCandidate[] {
   return result;
 }
 
+function titleVariants(title: string): string[] {
+  const base = titleKey(title);
+  if (!base) return [];
+  const variants = [base];
+  if (base.startsWith("the") && base.length > 4) variants.push(base.slice(3));
+  return variants;
+}
+
 /** Drop titles already in the catalog / queue (normalized title match). */
 export function filterNewCandidates(
   candidates: UpcomingCandidate[],
   existingTitleKeys: Set<string>,
 ): UpcomingCandidate[] {
   return candidates.filter((candidate) => {
-    const key = titleKey(candidate.title);
-    return key.length > 0 && !existingTitleKeys.has(key);
+    const variants = titleVariants(candidate.title);
+    return variants.length > 0 && !variants.some((key) => existingTitleKeys.has(key));
   });
 }
 
 export function existingTitleKeySet(titles: string[]): Set<string> {
   const set = new Set<string>();
   for (const title of titles) {
-    const key = titleKey(title);
-    if (key) set.add(key);
+    for (const key of titleVariants(title)) set.add(key);
   }
   return set;
 }

@@ -62,6 +62,63 @@ test("rejects an old trailer from the wrong release window", () => {
   assert.match(result.failures.join(" "), /release window/);
 });
 
+test("accepts an old film's archive trailer uploaded years after release", () => {
+  const oldFilm: HeroItem = {
+    ...item,
+    id: "madhumati-movie",
+    title: "MADHUMATI",
+    year: 1958,
+    trailer: {
+      youtubeId: "BBBBBBBBBBB",
+      match: ["madhumati"],
+      channels: [],
+      requireHindi: false,
+    },
+  };
+  const result = verifyCandidate(
+    oldFilm,
+    meta({
+      title: "Madhumati Official Trailer | Dilip Kumar | Vyjayanthimala | Bimal Roy",
+      channel: "Shemaroo",
+      publishedAt: "2015-06-01T00:00:00.000Z",
+      durationSeconds: 150,
+      description: "Classic Hindi film trailer.",
+      defaultAudioLanguage: "hi",
+    }),
+    { now },
+  );
+  assert.equal(result.accepted, true, result.failures.join(", "));
+  assert.ok(result.warnings.some((warning) => /archive upload/.test(warning)));
+});
+
+test("still rejects a pre-release trailer for an old film", () => {
+  const oldFilm: HeroItem = {
+    ...item,
+    id: "madhumati-movie",
+    title: "MADHUMATI",
+    year: 1958,
+    trailer: {
+      youtubeId: "BBBBBBBBBBB",
+      match: ["madhumati"],
+      channels: [],
+      requireHindi: false,
+    },
+  };
+  const result = verifyCandidate(
+    oldFilm,
+    meta({
+      title: "Madhumati Official Trailer",
+      channel: "Shemaroo",
+      publishedAt: "1950-01-01T00:00:00.000Z",
+      durationSeconds: 150,
+      defaultAudioLanguage: "hi",
+    }),
+    { now },
+  );
+  assert.equal(result.accepted, false);
+  assert.match(result.failures.join(" "), /release window/);
+});
+
 test("rejects an English-only trailer when Hindi is required", () => {
   const result = verifyCandidate(
     item,

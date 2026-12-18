@@ -201,10 +201,22 @@ export function verifyCandidate(
 
   if (!publishYear) {
     failures.push("publish date is missing or invalid");
-  } else if (itemYear && (publishYear < itemYear - 1 || publishYear > itemYear + 1)) {
-    failures.push(
-      `published in ${publishYear}, outside the ${itemYear - 1}\u2013${itemYear + 1} release window`,
-    );
+  } else if (itemYear) {
+    // Recent/upcoming releases keep the strict ±1 year window so a fake or
+    // recycled old upload cannot pass as a new film's trailer. Older catalogue
+    // films are often re-uploaded years after release (an official channel's
+    // archive upload in 2015 for a 1958 film is legitimate), so for them only
+    // a pre-release upload is rejected.
+    const recentRelease = itemYear >= now.getUTCFullYear() - 1;
+    if (publishYear < itemYear - 1 || (recentRelease && publishYear > itemYear + 1)) {
+      failures.push(
+        `published in ${publishYear}, outside the ${itemYear - 1}\u2013${itemYear + 1} release window`,
+      );
+    } else if (!recentRelease && publishYear > itemYear + 1) {
+      warnings.push(
+        `archive upload from ${publishYear} for a ${itemYear} film accepted`,
+      );
+    }
   }
 
   if (item.trailer.minPublishedAt) {
