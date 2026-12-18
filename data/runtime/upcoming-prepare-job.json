@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T18:16:37.706Z",
   "now": "2026-12-18T18:16:37.706Z",
-  "updatedAt": "2026-12-18T18:19:04.512Z",
-  "expiresAt": "2026-12-18T18:39:04.512Z",
+  "updatedAt": "2026-12-18T18:19:07.607Z",
+  "expiresAt": "2026-12-18T18:39:07.607Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 35,
       "accepted": 0,
-      "rejected": 33,
+      "rejected": 34,
       "published": 0,
       "failed": 0
     },
@@ -354,20 +354,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Superhit Action Hindi\" (2025) on Wikipedia"
         ]
+      },
+      {
+        "title": "2026 New Released South Hindi Dubbed Action",
+        "year": "2026",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"2026 New Released South Hindi Dubbed Action\" (2026) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"2026 New Released South Hindi Dubbed Action\" (2026) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "2026 New Released South Hindi Dubbed Action",
-      "year": "2026",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Extra Ordinary Man Hindi",
       "year": "2025",
@@ -1131,7 +1131,8 @@
     "2026newhindi",
     "secretguardhindidubbed",
     "dragonnewsouthhindi",
-    "superhitactionhindi"
+    "superhitactionhindi",
+    "2026newreleasedsouthhindidubbedaction"
   ],
   "accepted": [],
   "usedVideoIds": [
