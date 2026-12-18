@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:52:10.416Z",
-  "expiresAt": "2026-12-18T17:12:10.416Z",
+  "updatedAt": "2026-12-18T16:52:17.510Z",
+  "expiresAt": "2026-12-18T17:12:17.510Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 56,
       "accepted": 0,
-      "rejected": 32,
+      "rejected": 33,
       "published": 0,
       "failed": 0
     },
@@ -364,20 +364,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"South Action\" (2027) on Wikipedia"
         ]
+      },
+      {
+        "title": "Aliyan",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Aliyan\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Aliyan\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Aliyan",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Licence (",
       "year": "",
@@ -1350,7 +1349,8 @@
     "bellamkondasreenivasand39sranveeram",
     "karuppuhindi",
     "salaar2",
-    "southaction"
+    "southaction",
+    "aliyan"
   ],
   "accepted": [],
   "usedVideoIds": [
