@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:47:53.811Z",
-  "expiresAt": "2026-12-18T17:07:53.811Z",
+  "updatedAt": "2026-12-18T16:48:00.711Z",
+  "expiresAt": "2026-12-18T17:08:00.711Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -121,19 +121,7 @@
     ],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [
-    {
-      "title": "Kahaani",
-      "year": "2012",
-      "description": "A pregnant woman searches for her missing husband in Kolkata, uncovering a conspiracy.",
-      "language": "Hindi",
-      "genre": "Mystery",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Sujoy Ghosh",
-      "stars": "Vidya Balan, Parambrata Chatterjee"
-    }
-  ],
+  "candidates": [],
   "proposedCount": 8,
   "historyKeys": [
     "murder2",
@@ -790,7 +778,8 @@
     "patherpanchali",
     "bhaagmilkhabhaag",
     "thesecretofkells",
-    "sairat"
+    "sairat",
+    "kahaani"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -808,6 +797,52 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Kahaani",
+      "year": "2012",
+      "description": "A pregnant woman searches for her missing husband in Kolkata, uncovering a conspiracy.",
+      "language": "Hindi",
+      "genre": "Mystery",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Sujoy Ghosh",
+      "stars": "Vidya Balan, Parambrata Chatterjee"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Kahaani",
+      "year": "2012",
+      "description": "Kahaani (IPA: [kəˈɦaːni]; transl. 'Story') is a 2012 Indian Hindi-language thriller film co-written, co-produced, and directed by Sujoy Ghosh. It stars Vidya Balan as Vidya Bagchi, a pregnant woman looking for her missing husband in Kolkata during the festival of Durga Puja, assisted by Assist Sub-Inspector Satyoki…",
+      "language": "Hindi",
+      "genre": "Mystery",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Sujoy Ghosh",
+      "stars": "Vidya Balan, Parambrata Chatterjee, Nawazuddin Siddiqui, Indraneil Sengupta, Saswata Chatterjee"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Kahaani",
+      "year": "2012",
+      "runtimeMinutes": 122,
+      "director": "Sujoy Ghosh",
+      "stars": "Vidya Balan, Parambrata Chatterjee, Nawazuddin Siddiqui, Indraneil Sengupta, Saswata Chatterjee",
+      "overview": "Kahaani (IPA: [kəˈɦaːni]; transl. 'Story') is a 2012 Indian Hindi-language thriller film co-written, co-produced, and directed by Sujoy Ghosh. It stars Vidya Balan as Vidya Bagchi, a pregnant woman looking for her missing husband in Kolkata during the festival of Durga Puja, assisted by Assist Sub-Inspector Satyoki…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Kahaani"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "rsjamVgPoI8",
+        "title": "Kahaani Theatrical Trailer | Vidya Balan",
+        "channel": "T-Series",
+        "durationSeconds": 136,
+        "score": 105
+      },
+      "description": "SUBSCRIBE FOR LATEST VIDEOS ► http://bit.ly/XmG9s6\n\n\nPresenting the theatrical trailer for the upcoming movie Kahaani featuring Vidya Balan in the lead role. \n\n\nThe Dirty Picture actress Vidya Balan is back with her another much awaited movie \"Kahaani\". Vidya balan is playing the character of a pregnant woman in search of her husband and the father of the child which takes her all the way to Kolkata from London.\n\nWatch this upcoming bollywood thriller movie trailer & pour in your thoughts with u"
+    }
+  },
   "phase": "candidates"
 }
