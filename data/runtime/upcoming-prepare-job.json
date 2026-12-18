@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:55:16.973Z",
-  "expiresAt": "2026-12-18T17:15:16.973Z",
+  "updatedAt": "2026-12-18T16:55:22.838Z",
+  "expiresAt": "2026-12-18T17:15:22.838Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -567,15 +567,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "THE ONE",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Dhakad Bahu - धाकड़ बहु (",
       "year": "",
@@ -1350,7 +1341,8 @@
     "banjhkadard",
     "americanmummy",
     "2026newhindi",
-    "ghamand"
+    "ghamand",
+    "theone"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1368,6 +1360,48 @@
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "THE ONE",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "THE ONE",
+      "year": "2001",
+      "description": "The One is a 2001 American science fiction action film directed by James Wong, and written by Wong and Glen Morgan. It stars Jet Li, Delroy Lindo, Carla Gugino, and Jason Statham, with action choreography by Corey Yuen. The film, which deals with the concept of the multiverse and interdimensional travel, follows…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "James Wong"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "The One",
+      "year": "2001",
+      "runtimeMinutes": 87,
+      "director": "James Wong",
+      "overview": "The One is a 2001 American science fiction action film directed by James Wong, and written by Wong and Glen Morgan. It stars Jet Li, Delroy Lindo, Carla Gugino, and Jason Statham, with action choreography by Corey Yuen. The film, which deals with the concept of the multiverse and interdimensional travel, follows…",
+      "language": "English",
+      "url": "https://en.wikipedia.org/wiki/The_One_(2001_film)"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "LfeIezSuRj4",
+        "title": "The One (2001) - Movie Trailer | Far East Films",
+        "channel": "Far East Films",
+        "durationSeconds": 154,
+        "score": 105
+      },
+      "description": "Starring: Jet Li (李连杰), Jason Statham, Delroy Lindo, Carla Gugino, and James Morrison.\nDirector: James Wong.\n\nFOLLOW US:\n► Website: https://www.fareastfilms.com\n► Merch: https://far-east-films-shop.fourthwall.com/\n► Twitter: https://twitter.com/FarEastFilms\n► Discord: https://discord.gg/Dd73JeZ\n► Facebook: https://www.facebook.com/fareastfilms\n► Instagram: https://www.instagram.com/fareastfilms1/\n\nIntro/Outro created by Phil Mills (footage from Eastern Condors)\nLogo & Content © Far East Films\n\nD"
+    }
+  },
   "phase": "candidates"
 }
