@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:48:50.769Z",
-  "expiresAt": "2026-12-18T17:08:50.769Z",
+  "updatedAt": "2026-12-18T16:48:56.871Z",
+  "expiresAt": "2026-12-18T17:08:56.871Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -176,15 +176,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Mehmaan",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "New Released Hindi",
       "year": "2026",
@@ -1042,7 +1033,8 @@
     "bagheera",
     "spidermanandquotnewhollywood",
     "bhoothbangla",
-    "blackadam"
+    "blackadam",
+    "mehmaan"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1060,6 +1052,49 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Mehmaan",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Mehmaan",
+      "year": "1973",
+      "description": "Mehmaan is a 1973 Bollywood crime film directed by Kotayya Pratyagatma. The film stars Biswajeet and Rekha in lead roles.",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Kotayya Pratyagatma",
+      "stars": "Biswajeet, Rekha"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Mehmaan",
+      "year": "1973",
+      "director": "Kotayya Pratyagatma",
+      "stars": "Biswajeet, Rekha",
+      "overview": "Mehmaan is a 1973 Bollywood crime film directed by Kotayya Pratyagatma. The film stars Biswajeet and Rekha in lead roles.",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Mehmaan_(film)"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "UQ7tA0Ethn8",
+        "title": "Mehmaan - मेहमान | OFFICIAL TRAILER | Arvind Akela Kallu, Darshana Banik, Puja Thaakur | SRK Music",
+        "channel": "SRK MUSIC",
+        "durationSeconds": 224,
+        "score": 120
+      },
+      "description": "SRK MUSIC PRIVATE LIMITED Presents\nMovie : MEHMAAN - मेहमान\nCast : Arvind Akela Kallu, Darshana Banik, Puja Thaakur, Samarth Chaturvedi, Sanjay Pandey, Vinod Mishra, Shraddha Naval, Ramsujan Singh, Bina Pandey, Sanjiv Mishra, Sonu Pandey, Swastika, Anu Pandey, Rinku Ayushi, Akhilesh Verma, Madhvi Shree, Vishnu Kumar etc.\nProducer : Roshan Singh\nDirector : Lal Babu Pandit \nCo - Producer : Sharmila R Singh \nWriter : Rakesh Tripathi\nMusic : Rajnish Mishra, Chhote Baba, Priyanshu Singh, R. R. Pankaj"
+    }
+  },
   "phase": "candidates"
 }
