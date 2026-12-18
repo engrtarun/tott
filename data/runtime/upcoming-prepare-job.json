@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:50:22.730Z",
-  "expiresAt": "2026-12-18T17:10:22.730Z",
+  "updatedAt": "2026-12-18T16:50:27.766Z",
+  "expiresAt": "2026-12-18T17:10:27.766Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -1076,7 +1076,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Deva",
       "year": "2025",
@@ -1110,7 +1110,19 @@
         "score": 110
       },
       "description": "3....2....1...BOOM! 💥\n\n#DevaTrailer out now.\n\nReleasing in cinemas on 31st January.\n\nZEE STUDIOS & ROY KAPUR FILMS PRESENT\n\nA ROY KAPUR FILMS PRODUCTION\n\nCast: Shahid Kapoor, Pooja Hegde, Pavail Gulatie, Pravessh Rana, Kubbra Sait\nDirected by Rosshan Andrrews\nProduced by Siddharth Roy Kapur &amp; Umesh KR Bansal\nWritten by Bobby Sanjay, Hussain Dalal &amp; Abbas Dalal, Arshad Syed, Sumit Arora\nCo-Producer - Malvika Khatri\nDOP - Amit Roy (ISC)\nEditor – A. Sreekar Prasad\nOriginal Score - Jakes Be"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "gmrtsq7cc_g",
+        "title": "Devaa (2025) Full Movie | Shahid Kapoor, Pooja Hegde | Action Thriller Movie | Hindi",
+        "channel": "Filmyzone HD",
+        "durationSeconds": 9715,
+        "score": 100
+      },
+      "minutes": 162
+    },
+    "itemId": "up-mxt7zopcini8qq-deva"
   },
   "phase": "candidates"
 }
