@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T18:16:37.706Z",
   "now": "2026-12-18T18:16:37.706Z",
-  "updatedAt": "2026-12-18T18:18:24.146Z",
-  "expiresAt": "2026-12-18T18:38:24.146Z",
+  "updatedAt": "2026-12-18T18:18:26.573Z",
+  "expiresAt": "2026-12-18T18:38:26.573Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 35,
       "accepted": 0,
-      "rejected": 20,
+      "rejected": 21,
       "published": 0,
       "failed": 0
     },
@@ -236,20 +236,21 @@
           "movie search failed: YouTube search API returned 429"
         ],
         "trailerVideoId": "AiohkY_XQYQ"
+      },
+      {
+        "title": "Raththam",
+        "year": "2023",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer search failed: YouTube search API returned 429",
+        "failures": [
+          "trailer search failed: YouTube search API returned 429",
+          "trailer search failed: YouTube search API returned 429"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Raththam",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Hollywood",
       "year": "2026",
@@ -1121,7 +1122,8 @@
     "hindidubbedactionthriller",
     "hollywoodscifithriller",
     "avatar3",
-    "troll"
+    "troll",
+    "raththam"
   ],
   "accepted": [],
   "usedVideoIds": [
