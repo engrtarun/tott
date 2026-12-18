@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T18:16:37.706Z",
   "now": "2026-12-18T18:16:37.706Z",
-  "updatedAt": "2026-12-18T18:17:54.443Z",
-  "expiresAt": "2026-12-18T18:37:54.443Z",
+  "updatedAt": "2026-12-18T18:17:58.713Z",
+  "expiresAt": "2026-12-18T18:37:58.713Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 35,
       "accepted": 0,
-      "rejected": 12,
+      "rejected": 13,
       "published": 0,
       "failed": 0
     },
@@ -161,20 +161,19 @@
           "trailer search failed: YouTube search API returned 429",
           "trailer search failed: YouTube search API returned 429"
         ]
+      },
+      {
+        "title": "Sangarsh(संघर्ष)",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Sangarsh(संघर्ष)\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Sangarsh(संघर्ष)\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Sangarsh(संघर्ष)",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "घर क्लेश",
       "year": "",
@@ -1118,7 +1117,8 @@
     "forrestgump",
     "baahubalithebeginning",
     "barfi",
-    "jattandjuliet2"
+    "jattandjuliet2",
+    "sangarshसंघर्ष"
   ],
   "accepted": [],
   "usedVideoIds": [
