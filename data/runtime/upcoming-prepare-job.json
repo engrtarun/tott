@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:46:41.835Z",
-  "expiresAt": "2026-12-18T17:06:41.835Z",
+  "updatedAt": "2026-12-18T16:46:46.791Z",
+  "expiresAt": "2026-12-18T17:06:46.791Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -802,7 +802,7 @@
       "director": "Christopher Nolan",
       "stars": "Guy Pearce, Carrie‑Anne Moss"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Memento",
       "year": "2000",
@@ -836,7 +836,19 @@
         "score": 120
       },
       "description": "📸 \"MEMENTO\" (2000) – An American Psychological Crime Thriller Mystery Drama Film 🤩\n\n💫 IMDb Rating :- 8.4/10\n🍅 Rotten Tomatoes :- 93% Fresh\n\n🌟 Now Streaming On #LionsgatePlay (🇮🇳) In #Hindi & #English Languages With AAC 2.0 Audio !!\n\n@Entertainment_Report_6"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "z6dZsYAKPqw",
+        "title": "Memento | Full Movie In Hindi Dubbed",
+        "channel": "Amir Khan",
+        "durationSeconds": 6808,
+        "score": 90
+      },
+      "minutes": 113
+    },
+    "itemId": "up-mxt7zopcini8qq-memento"
   },
   "phase": "candidates"
 }
