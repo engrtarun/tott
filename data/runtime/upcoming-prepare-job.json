@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:53:33.411Z",
-  "expiresAt": "2026-12-18T17:13:33.411Z",
+  "updatedAt": "2026-12-18T16:53:40.637Z",
+  "expiresAt": "2026-12-18T17:13:40.637Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 56,
       "accepted": 0,
-      "rejected": 41,
+      "rejected": 42,
       "published": 0,
       "failed": 0
     },
@@ -445,22 +445,19 @@
         ],
         "trailerVideoId": "-9_oWiDlsEc",
         "movieVideoId": "2iI7_zFHSkE"
+      },
+      {
+        "title": "Saath साथ",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Saath साथ\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Saath साथ\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Saath साथ",
-      "year": "",
-      "description": "",
-      "language": "Haryanvi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Haryanvi"
-      ]
-    },
     {
       "title": "Secret Mission",
       "year": "",
@@ -1347,7 +1344,8 @@
     "bajhinkadard",
     "therounduppunishmenthindi",
     "heerekitalwarhindidub",
-    "vishwanathandsons"
+    "vishwanathandsons",
+    "saathसाथ"
   ],
   "accepted": [],
   "usedVideoIds": [
