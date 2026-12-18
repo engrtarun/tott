@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T18:16:37.706Z",
   "now": "2026-12-18T18:16:37.706Z",
-  "updatedAt": "2026-12-18T18:16:51.639Z",
-  "expiresAt": "2026-12-18T18:36:51.639Z",
+  "updatedAt": "2026-12-18T18:16:54.597Z",
+  "expiresAt": "2026-12-18T18:36:54.597Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,11 +25,24 @@
       "requested": 8,
       "proposed": 12,
       "accepted": 0,
-      "rejected": 0,
+      "rejected": 1,
       "published": 0,
       "failed": 0
     },
-    "items": [],
+    "items": [
+      {
+        "title": "3 Idiots",
+        "year": "2009",
+        "action": "rejected",
+        "reason": "Asset gate rejected: youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>502</title>\n    <style>@font-face {\n  font-family: \"Roobert\";\n  font-w; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>502</title>\n    <style>@font-face {\n  font-family: \"Roobert\";\n  font-w; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>502</title>\n    <style>@font-face {\n  font-family: \"Roobert\";\n  font-w; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>502</title>\n    <style>@font-face {\n  font-family: \"Roobert\";\n  font-w",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "K0eDlFX9GMc",
+        "movieVideoId": "3O8fRVOnx9k"
+      }
+    ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
@@ -882,63 +895,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "3 Idiots",
-      "year": "2009",
-      "description": "Two friends embark on a journey to find their long‑lost college buddy, discovering the true meaning of success.",
-      "language": "Hindi",
-      "genre": "Comedy",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Rajkumar Hirani",
-      "stars": "Aamir Khan, Kareena Kapoor"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "3 Idiots",
-      "year": "2009",
-      "description": "3 Idiots is a 2009 Indian Hindi-language coming-of-age comedy-drama film written, edited and directed by Rajkumar Hirani, co-written by Abhijat Joshi and produced by Vidhu Vinod Chopra. The film stars Aamir Khan, R. Madhavan and Sharman Joshi in the title roles, while Kareena Kapoor, Boman Irani, Mona Singh and Omi…",
-      "language": "Hindi",
-      "genre": "Comedy",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Rajkumar Hirani",
-      "stars": "Aamir Khan, Kareena Kapoor"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "3 Idiots",
-      "year": "2009",
-      "runtimeMinutes": 171,
-      "director": "Rajkumar Hirani",
-      "overview": "3 Idiots is a 2009 Indian Hindi-language coming-of-age comedy-drama film written, edited and directed by Rajkumar Hirani, co-written by Abhijat Joshi and produced by Vidhu Vinod Chopra. The film stars Aamir Khan, R. Madhavan and Sharman Joshi in the title roles, while Kareena Kapoor, Boman Irani, Mona Singh and Omi…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/3_Idiots"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "K0eDlFX9GMc",
-        "title": "3 Idiots | OFFICIAL trailer #1 US/indian (2009)",
-        "channel": "moviemaniacsDE",
-        "durationSeconds": 178,
-        "score": 110
-      },
-      "description": "US-indian Trailer \"Three idiots\"\r\nGenre: Bollywood / musical\r\nRegie / directed by: Rajkumar Hirani\r\nDarsteller / cast: Aamir Khan, Kareena Kapoor, Boman Irani, Madhavan, Sharman Joshi, Omi Vaidya, Javed Jaffrey, Akhil Mishra, Mona Singh\r\n\r\nKinostart Deutschland: 2010\r\nKinostart USA: December 25th, 2009\r\noffizielle Filmsite: http://idiotsacademy.zapak.com/idiotsmain.php\r\n\r\nVerwendung mit freundlicher Genehmigung von Reliance Big Pictures\r\nused with authorization"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "3O8fRVOnx9k",
-        "title": "3 Idiots Full Movie | Aamir Khan | Kareena Kapoor | Hindi Movie | 3 Idiots | #comedy & inspiration.",
-        "channel": "op__khilu_143..",
-        "durationSeconds": 10268,
-        "score": 90
-      },
-      "minutes": 171
-    },
-    "itemId": "up-mxtb81u28g3rga-3-idiots"
-  },
+  "pending": null,
   "phase": "candidates"
 }
