@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:51:44.376Z",
-  "expiresAt": "2026-12-18T17:11:44.376Z",
+  "updatedAt": "2026-12-18T16:51:50.916Z",
+  "expiresAt": "2026-12-18T17:11:50.916Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 32,
       "accepted": 0,
-      "rejected": 29,
+      "rejected": 30,
       "published": 0,
       "failed": 0
     },
@@ -337,6 +337,16 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Bellamkonda Sreenivas&#39;s RANVEERAM\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Karuppu Hindi",
+        "year": "2026",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie ueu6i3PtzDs: runtime 1m is too short for a feature film (>=45m required); runtime 1m is 1% of the verified 152m film runtime; too short to be a full movie",
+        "failures": [
+          "movie ueu6i3PtzDs: runtime 1m is too short for a feature film (>=45m required); runtime 1m is 1% of the verified 152m film runtime; too short to be a full movie"
+        ],
+        "trailerVideoId": "6q5gKtnznIg"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1082,50 +1092,6 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Karuppu Hindi",
-      "year": "2026",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "Karuppu Hindi",
-      "year": "2026",
-      "description": "Karuppu (transl. Black) is a 2026 Indian Tamil-language fantasy action drama film directed by RJ Balaji from a screenplay he co-wrote with Ashwin Ravichandran, Rahul Raj, T. S. Gopi Krishnan and Karan Aravind Kumar. Produced by Dream Warrior Pictures, the film stars Suriya, Balaji and Trisha, alongside Indrans, Anagha…",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "RJ Balaji",
-      "stars": "{{Plainlist| * Suriya * RJ Balaji * Trisha"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Karuppu",
-      "year": "2026",
-      "runtimeMinutes": 152,
-      "director": "RJ Balaji",
-      "stars": "{{Plainlist| * Suriya * RJ Balaji * Trisha",
-      "overview": "Karuppu (transl. Black) is a 2026 Indian Tamil-language fantasy action drama film directed by RJ Balaji from a screenplay he co-wrote with Ashwin Ravichandran, Rahul Raj, T. S. Gopi Krishnan and Karan Aravind Kumar. Produced by Dream Warrior Pictures, the film stars Suriya, Balaji and Trisha, alongside Indrans, Anagha…",
-      "language": "Tamil",
-      "url": "https://en.wikipedia.org/wiki/Karuppu_(film)"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "6q5gKtnznIg",
-        "title": "Karuppu Trailer | Suriya Movies In Hindi Dubbed |  South Movie Trailer Hindi | Karuppu Hindi Trailer",
-        "channel": "DVR Studioz",
-        "durationSeconds": 201,
-        "score": 115
-      },
-      "description": "Karuppu Trailer | Suriya Movies In Hindi Dubbed |  South Movie Trailer Hindi | Karuppu Hindi Trailer\n\n\n\n\nKaalidas 2 Trailer Hindi - https://youtu.be/N3JN1FgnTmY?si=oldetu3RGyWdMbJR\n\n\n\n\nyour queries:\nkaruppu \nkaruppu teaser hindi \nkaruppu teaser \nkaruppu trailer hindi \nkaruppu trailer \nkaruppu movie trailer hindi \nkaruppu release date \nkaruppu hindi release date \nkaruppu full movie in hindi dubbed \nkaruppu movie in hindi dubbed \n\n\n\n#karupputrailer #karupputrailerhindi #karuppuhinditrailer #suriya"
-    }
-  },
+  "pending": null,
   "phase": "candidates"
 }
