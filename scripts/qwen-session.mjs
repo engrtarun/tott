@@ -522,6 +522,18 @@ async function capture() {
       log(`  [net] ${res.status()}: ${url.slice(0, 140)}`);
     });
 
+    // The persistent profile still holds the OLD refresh_token after a
+    // server-side revocation, and the wait loop below only checks cookie
+    // PRESENCE — so capture "succeeds" instantly with dead cookies, the login
+    // screen never appears, and the refresh proof fails every time (seen
+    // 2026-12-18: local + bridge + Render env copies all revoked). Drop stale
+    // auth cookies before loading the site: a live web session re-mints
+    // refresh_token on its own, otherwise the real login form shows and the
+    // user signs in once.
+    for (const name of ["refresh_token", "access_token"]) {
+      await context.clearCookies({ name }).catch(() => {});
+    }
+
     await page.goto(`${CHAT}/`, { waitUntil: "domcontentloaded", timeout: 60_000 }).catch(() => {});
 
     const deadline = Date.now() + CAPTURE_TIMEOUT_MS;
@@ -774,7 +786,12 @@ async function pullFromBridge() {
   try {
     const res = await fetch(`${base}/v1/session`, {
       headers: { authorization: `Bearer ${token}` },
-      signal: AbortSignal.timeout(8000),
+      // Render free tier cold-starts in ~60-90s (measured 85s on
+      // 2026-12-18). An 8s budget made every cold pull fail silently, so
+      // ensure() fell through to a refresh with a possibly-rotated local
+      // copy — the adoption path that exists to prevent stale refreshes
+      // never actually ran. One long wait beats a lost rotation.
+      signal: AbortSignal.timeout(90_000),
     });
     if (!res.ok) return false; // old bridge without the endpoint, asleep, ...
     const body = await res.json().catch(() => null);
