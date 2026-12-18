@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:49:05.674Z",
-  "expiresAt": "2026-12-18T17:09:05.674Z",
+  "updatedAt": "2026-12-18T16:49:11.875Z",
+  "expiresAt": "2026-12-18T17:09:11.875Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 32,
       "accepted": 0,
-      "rejected": 13,
+      "rejected": 14,
       "published": 0,
       "failed": 0
     },
@@ -183,20 +183,20 @@
         ],
         "trailerVideoId": "UQ7tA0Ethn8",
         "movieVideoId": "ygTk7LfBlvI"
+      },
+      {
+        "title": "New Released Hindi",
+        "year": "2026",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"New Released Hindi\" (2026) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"New Released Hindi\" (2026) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "New Released Hindi",
-      "year": "2026",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Valley No.1",
       "year": "2026",
@@ -1046,7 +1046,8 @@
     "spidermanandquotnewhollywood",
     "bhoothbangla",
     "blackadam",
-    "mehmaan"
+    "mehmaan",
+    "newreleasedhindi"
   ],
   "accepted": [],
   "usedVideoIds": [
