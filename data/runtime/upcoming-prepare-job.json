@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:47:49.342Z",
-  "expiresAt": "2026-12-18T17:07:49.342Z",
+  "updatedAt": "2026-12-18T16:47:53.811Z",
+  "expiresAt": "2026-12-18T17:07:53.811Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 8,
       "accepted": 0,
-      "rejected": 6,
+      "rejected": 7,
       "published": 0,
       "failed": 0
     },
@@ -105,6 +105,18 @@
           "movie uij1NkvLgm0: no Hindi title/description/audio signal for English pick"
         ],
         "trailerVideoId": "tMPhHTtKZ8Q"
+      },
+      {
+        "title": "Sairat",
+        "year": "2016",
+        "action": "rejected",
+        "reason": "Asset gate rejected: youtube: poster URL returned HTTP 404; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 480x360 ref (quality 32): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "youtube: poster URL returned HTTP 404; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 480x360 ref (quality 32): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "iShPI_JF524",
+        "movieVideoId": "1L0fecLWCg8"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -796,64 +808,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Sairat",
-      "year": "2016",
-      "description": "A love story between a lower‑caste boy and an upper‑caste girl in rural Maharashtra.",
-      "language": "Marathi",
-      "genre": "Romance",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Nagraj Manjule",
-      "stars": "Rinku Rajguru, Akash Thosar"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Sairat",
-      "year": "2016",
-      "description": "Sairat (transl. Wild) is a 2016 Indian Marathi-language social romantic tragedy film directed and co-produced by Nagraj Manjule under his banner Aatpat Production, along with Nitin Keni and Nikhil Sane under Essel Vision Productions and Zee Studios. Starring Rinku Rajguru and Akash Thosar in their debuts, it tells the…",
-      "language": "Marathi",
-      "genre": "Romance",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Nagraj Manjule",
-      "stars": "Rinku Rajguru Akash Thosar"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Sairat",
-      "year": "2016",
-      "runtimeMinutes": 174,
-      "director": "Nagraj Manjule",
-      "stars": "Rinku Rajguru Akash Thosar",
-      "overview": "Sairat (transl. Wild) is a 2016 Indian Marathi-language social romantic tragedy film directed and co-produced by Nagraj Manjule under his banner Aatpat Production, along with Nitin Keni and Nikhil Sane under Essel Vision Productions and Zee Studios. Starring Rinku Rajguru and Akash Thosar in their debuts, it tells the…",
-      "language": "Marathi",
-      "url": "https://en.wikipedia.org/wiki/Sairat"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "iShPI_JF524",
-        "title": "Sairat Official Trailer | Nagraj Manjule | Ajay Atul",
-        "channel": "Zee Studios Marathi",
-        "durationSeconds": 170,
-        "score": 110
-      },
-      "description": "Presenting you with the Official Trailer of Sairat. \nOfficial selection at 66th Berlin International Film Festival.\nDirected by Nagraj Manjule.\nProduced by Zee Studios & Aatpat Production\nMusic by Ajay - Atul\nReleasing on 29th April 2016\n\nFacebook.com/sairatmovie\nFacebook.com/EsselVisionPvtLtd\nTwitter/TheZeeStudios\nInstagram/zeestudios"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "1L0fecLWCg8",
-        "title": "Sairat Full HD Movie In Marathi |सैराट मराठी चित्रपट | Marathi Love Story | Marathi Superhit Movies|",
-        "channel": "GOLD MOVIES",
-        "durationSeconds": 10412,
-        "score": 100
-      },
-      "minutes": 174
-    },
-    "itemId": "up-mxt7zopcini8qq-sairat"
-  },
+  "pending": null,
   "phase": "candidates"
 }
