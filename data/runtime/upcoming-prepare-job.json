@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:49:41.706Z",
-  "expiresAt": "2026-12-18T17:09:41.706Z",
+  "updatedAt": "2026-12-18T16:49:46.059Z",
+  "expiresAt": "2026-12-18T17:09:46.059Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 32,
       "accepted": 0,
-      "rejected": 16,
+      "rejected": 17,
       "published": 0,
       "failed": 0
     },
@@ -209,6 +209,18 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"New Hindi Movie : Scam\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Fighter",
+        "year": "2010",
+        "action": "rejected",
+        "reason": "Asset gate rejected: youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "VhpX41osHLU",
+        "movieVideoId": "WdHGqLnAqCk"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1058,60 +1070,6 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Fighter",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Fighter",
-      "year": "2010",
-      "description": "The Fighter is a 2010 American biographical sports drama film directed by David O. Russell, and stars Mark Wahlberg (who also produced), Christian Bale, Amy Adams, and Melissa Leo. The film centers on the lives of professional boxer Micky Ward (Wahlberg) and his older half-brother and former boxer Dicky Eklund (Bale).…",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "David O. Russell"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "The Fighter",
-      "year": "2010",
-      "runtimeMinutes": 116,
-      "director": "David O. Russell",
-      "overview": "The Fighter is a 2010 American biographical sports drama film directed by David O. Russell, and stars Mark Wahlberg (who also produced), Christian Bale, Amy Adams, and Melissa Leo. The film centers on the lives of professional boxer Micky Ward (Wahlberg) and his older half-brother and former boxer Dicky Eklund (Bale).…",
-      "language": "English",
-      "url": "https://en.wikipedia.org/wiki/The_Fighter"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "VhpX41osHLU",
-        "title": "The Fighter (2010) Trailer #1 | Movieclips Classic Trailers",
-        "channel": "Rotten Tomatoes Classic Trailers",
-        "durationSeconds": 155,
-        "score": 105
-      },
-      "description": "Check out the official The Fighter (2010) trailer starring [Actor]! Let us know what you think in the comments below.\n► Buy or Rent on FandangoNOW: https://www.fandangonow.com/details/movie/the-fighter-2010/1MVfe06467c5ab3e414ebbf70350e1d80b8?ele=searchresult&elc=the%20fighter&eli=0&eci=movies?cmp=MCYT_YouTube_Desc \n\nStarring: Mark Wahlberg, Christian Bale, Amy Adams\nDirected By: David O. Russell\nSynopsis: Based on the story of Micky Ward, a fledgling boxer who tries to escape the shadow of his "
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "WdHGqLnAqCk",
-        "title": "The Fighter (2026) Full Movie (Hindi Dubbed) | Ram Charan, Rakul Preet Singh | Action Thriller Movie",
-        "channel": "Movie Time",
-        "durationSeconds": 7782,
-        "score": 82
-      },
-      "minutes": 130
-    },
-    "itemId": "up-mxt7zopcini8qq-fighter"
-  },
+  "pending": null,
   "phase": "candidates"
 }
