@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T13:11:59.578Z",
+  "updatedAt": "2026-12-18T16:35:35.017Z",
   "settings": {
     "autoPrepare": true,
     "autoPublish": true,
@@ -254,6 +254,27 @@
     }
   ],
   "runs": [
+    {
+      "id": "mxt7lsf1-7wr7yo",
+      "kind": "prepare",
+      "startedAt": "2026-12-18T16:35:20.221Z",
+      "finishedAt": "2026-12-18T16:35:35.017Z",
+      "trigger": "workflow-dispatch",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "targetPublishAt": "2026-12-19T02:30:00.000Z",
+      "status": "error",
+      "summary": {
+        "requested": 8,
+        "proposed": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "published": 0,
+        "failed": 0
+      },
+      "providerError": "Groq returned no text",
+      "items": []
+    },
     {
       "id": "mxt0c0y4-xgihnl",
       "kind": "prepare",
