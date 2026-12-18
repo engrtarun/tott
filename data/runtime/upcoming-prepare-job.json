@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:49:35.786Z",
-  "expiresAt": "2026-12-18T17:09:35.786Z",
+  "updatedAt": "2026-12-18T16:49:41.706Z",
+  "expiresAt": "2026-12-18T17:09:41.706Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -1068,7 +1068,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Fighter",
       "year": "2010",
@@ -1099,7 +1099,19 @@
         "score": 105
       },
       "description": "Check out the official The Fighter (2010) trailer starring [Actor]! Let us know what you think in the comments below.\n► Buy or Rent on FandangoNOW: https://www.fandangonow.com/details/movie/the-fighter-2010/1MVfe06467c5ab3e414ebbf70350e1d80b8?ele=searchresult&elc=the%20fighter&eli=0&eci=movies?cmp=MCYT_YouTube_Desc \n\nStarring: Mark Wahlberg, Christian Bale, Amy Adams\nDirected By: David O. Russell\nSynopsis: Based on the story of Micky Ward, a fledgling boxer who tries to escape the shadow of his "
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "WdHGqLnAqCk",
+        "title": "The Fighter (2026) Full Movie (Hindi Dubbed) | Ram Charan, Rakul Preet Singh | Action Thriller Movie",
+        "channel": "Movie Time",
+        "durationSeconds": 7782,
+        "score": 82
+      },
+      "minutes": 130
+    },
+    "itemId": "up-mxt7zopcini8qq-fighter"
   },
   "phase": "candidates"
 }
