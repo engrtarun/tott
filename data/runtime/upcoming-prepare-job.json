@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:49:01.290Z",
-  "expiresAt": "2026-12-18T17:09:01.290Z",
+  "updatedAt": "2026-12-18T16:49:05.674Z",
+  "expiresAt": "2026-12-18T17:09:05.674Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 32,
       "accepted": 0,
-      "rejected": 12,
+      "rejected": 13,
       "published": 0,
       "failed": 0
     },
@@ -171,6 +171,18 @@
         "failures": [
           "release year mismatch: planner said 2026, web says 2022 (wikipedia-en)"
         ]
+      },
+      {
+        "title": "Mehmaan",
+        "year": "1973",
+        "action": "rejected",
+        "reason": "Asset gate rejected: youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "UQ7tA0Ethn8",
+        "movieVideoId": "ygTk7LfBlvI"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1052,61 +1064,6 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Mehmaan",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Mehmaan",
-      "year": "1973",
-      "description": "Mehmaan is a 1973 Bollywood crime film directed by Kotayya Pratyagatma. The film stars Biswajeet and Rekha in lead roles.",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Kotayya Pratyagatma",
-      "stars": "Biswajeet, Rekha"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Mehmaan",
-      "year": "1973",
-      "director": "Kotayya Pratyagatma",
-      "stars": "Biswajeet, Rekha",
-      "overview": "Mehmaan is a 1973 Bollywood crime film directed by Kotayya Pratyagatma. The film stars Biswajeet and Rekha in lead roles.",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Mehmaan_(film)"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "UQ7tA0Ethn8",
-        "title": "Mehmaan - मेहमान | OFFICIAL TRAILER | Arvind Akela Kallu, Darshana Banik, Puja Thaakur | SRK Music",
-        "channel": "SRK MUSIC",
-        "durationSeconds": 224,
-        "score": 120
-      },
-      "description": "SRK MUSIC PRIVATE LIMITED Presents\nMovie : MEHMAAN - मेहमान\nCast : Arvind Akela Kallu, Darshana Banik, Puja Thaakur, Samarth Chaturvedi, Sanjay Pandey, Vinod Mishra, Shraddha Naval, Ramsujan Singh, Bina Pandey, Sanjiv Mishra, Sonu Pandey, Swastika, Anu Pandey, Rinku Ayushi, Akhilesh Verma, Madhvi Shree, Vishnu Kumar etc.\nProducer : Roshan Singh\nDirector : Lal Babu Pandit \nCo - Producer : Sharmila R Singh \nWriter : Rakesh Tripathi\nMusic : Rajnish Mishra, Chhote Baba, Priyanshu Singh, R. R. Pankaj"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "ygTk7LfBlvI",
-        "title": "Mehmaan Full Movie | Biswajit, Rekha, Helen, Abhi Bhattacharya | Hindi Action Film",
-        "channel": "Adbhut Cinema",
-        "durationSeconds": 8281,
-        "score": 95
-      },
-      "minutes": 138
-    },
-    "itemId": "up-mxt7zopcini8qq-mehmaan"
-  },
+  "pending": null,
   "phase": "candidates"
 }
