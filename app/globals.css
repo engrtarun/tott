@@ -177,3 +177,100 @@ body {
   inset: 0;
   z-index: 200;
 }
+
+/* Arc-style player: the stage is the positioned 16:9 video box. */
+.player-stage {
+  position: absolute;
+  inset: 0;
+}
+
+/* Aspect-ratio modes (effective whenever the stage has a viewport-sized
+   fullscreen box; in the windowed 16:9 card they all resolve to the card). */
+.player-shell:fullscreen[data-aspect='fill'] .player-stage,
+.player-shell:-webkit-full-screen[data-aspect='fill'] .player-stage,
+.player-pseudo-fullscreen[data-aspect='fill'] .player-stage {
+  width: max(100vw, 177.7778vh);
+  height: max(100vh, 56.25vw);
+}
+
+.player-shell:fullscreen[data-aspect='stretch'] .player-stage,
+.player-shell:-webkit-full-screen[data-aspect='stretch'] .player-stage,
+.player-pseudo-fullscreen[data-aspect='stretch'] .player-stage,
+.player-shell:fullscreen[data-aspect='original'] .player-stage,
+.player-shell:-webkit-full-screen[data-aspect='original'] .player-stage,
+.player-pseudo-fullscreen[data-aspect='original'] .player-stage {
+  width: 100vw;
+  height: 100vh;
+}
+
+/* Bottom-sheet + HUD motion for the player (reduced-motion aware). */
+@keyframes player-sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes player-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes player-hud-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes player-ripple {
+  from {
+    opacity: 0.55;
+    transform: scale(0.65);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+
+.player-sheet-backdrop {
+  background: rgba(0, 0, 0, 0.62);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  animation: player-fade-in 0.18s ease-out;
+}
+
+.player-sheet-panel {
+  animation: player-sheet-up 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.player-hud {
+  animation: player-hud-in 0.16s ease-out;
+}
+
+.player-ripple {
+  animation: player-ripple 0.55s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player-sheet-backdrop,
+  .player-sheet-panel,
+  .player-hud,
+  .player-ripple {
+    animation: none !important;
+    transition: none !important;
+  }
+}
