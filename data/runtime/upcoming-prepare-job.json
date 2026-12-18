@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:54:03.472Z",
-  "expiresAt": "2026-12-18T17:14:03.472Z",
+  "updatedAt": "2026-12-18T16:54:08.762Z",
+  "expiresAt": "2026-12-18T17:14:08.762Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 56,
       "accepted": 0,
-      "rejected": 44,
+      "rejected": 45,
       "published": 0,
       "failed": 0
     },
@@ -474,20 +474,20 @@
         "failures": [
           "no matching trailer found on YouTube"
         ]
+      },
+      {
+        "title": "Extra Ordinary Man Hindi",
+        "year": "2025",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Extra Ordinary Man Hindi\" (2025) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Extra Ordinary Man Hindi\" (2025) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Extra Ordinary Man Hindi",
-      "year": "2025",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Anjali Raghav",
       "year": "",
@@ -1346,7 +1346,8 @@
     "vishwanathandsons",
     "saathसाथ",
     "secretmission",
-    "americansophomore"
+    "americansophomore",
+    "extraordinarymanhindi"
   ],
   "accepted": [],
   "usedVideoIds": [
