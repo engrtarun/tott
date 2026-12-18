@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:46:46.791Z",
-  "expiresAt": "2026-12-18T17:06:46.791Z",
+  "updatedAt": "2026-12-18T16:46:51.553Z",
+  "expiresAt": "2026-12-18T17:06:51.553Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 8,
       "accepted": 0,
-      "rejected": 2,
+      "rejected": 3,
       "published": 0,
       "failed": 0
     },
@@ -55,6 +55,18 @@
           "movie PioZh6-2E1s: upload title has no explicit Full Movie marker; runtime 80m is 67% of the verified 119m film runtime; no Hindi title/description/audio signal for Korean pick"
         ],
         "trailerVideoId": "38rPoGSr19U"
+      },
+      {
+        "title": "Memento",
+        "year": "2000",
+        "action": "rejected",
+        "reason": "Asset gate rejected: youtube: poster URL returned HTTP 404; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 480x360 ref (quality 32): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "youtube: poster URL returned HTTP 404; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 480x360 ref (quality 32): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "Iyulw47FngE",
+        "movieVideoId": "z6dZsYAKPqw"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -788,67 +800,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Memento",
-      "year": "2000",
-      "description": "A man with short‑term memory loss uses notes and tattoos to hunt his wife's killer.",
-      "language": "English",
-      "genre": "Thriller",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Christopher Nolan",
-      "stars": "Guy Pearce, Carrie‑Anne Moss"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Memento",
-      "year": "2000",
-      "description": "Memento is a 2000 American neo-noir psychological thriller film written and directed by Christopher Nolan, based on the 2001 short story \"Memento Mori\" by his brother, Jonathan Nolan. Starring Guy Pearce, Carrie-Anne Moss, and Joe Pantoliano, the film follows Leonard Shelby (Pearce), a man who has anterograde amnesia…",
-      "language": "English",
-      "genre": "Thriller",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Christopher Nolan",
-      "stars": "Guy Pearce, Carrie‑Anne Moss"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Memento",
-      "year": "2000",
-      "runtimeMinutes": 113,
-      "director": "Christopher Nolan",
-      "overview": "Memento is a 2000 American neo-noir psychological thriller film written and directed by Christopher Nolan, based on the 2001 short story \"Memento Mori\" by his brother, Jonathan Nolan. Starring Guy Pearce, Carrie-Anne Moss, and Joe Pantoliano, the film follows Leonard Shelby (Pearce), a man who has anterograde amnesia…",
-      "language": "English",
-      "url": "https://en.wikipedia.org/wiki/Memento_(film)"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "Iyulw47FngE",
-        "title": "MEMENTO | Official Hindi Trailer | Lionsgate Play ",
-        "channel": "Entertainment Reports",
-        "durationSeconds": 80,
-        "score": 120
-      },
-      "description": "📸 \"MEMENTO\" (2000) – An American Psychological Crime Thriller Mystery Drama Film 🤩\n\n💫 IMDb Rating :- 8.4/10\n🍅 Rotten Tomatoes :- 93% Fresh\n\n🌟 Now Streaming On #LionsgatePlay (🇮🇳) In #Hindi & #English Languages With AAC 2.0 Audio !!\n\n@Entertainment_Report_6"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "z6dZsYAKPqw",
-        "title": "Memento | Full Movie In Hindi Dubbed",
-        "channel": "Amir Khan",
-        "durationSeconds": 6808,
-        "score": 90
-      },
-      "minutes": 113
-    },
-    "itemId": "up-mxt7zopcini8qq-memento"
-  },
+  "pending": null,
   "phase": "candidates"
 }
