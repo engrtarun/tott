@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T16:35:43.263Z",
+  "updatedAt": "2026-12-18T04:34:42.796Z",
   "settings": {
     "autoPrepare": true,
     "autoPublish": true,
@@ -24,7 +24,7 @@
       "movieVideoId": "EfNAOr9pg8Q",
       "publishAt": "2026-12-18T02:30:00.000Z",
       "preparedAt": "2026-12-17T02:31:13.241Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -52,7 +52,9 @@
           "durationSeconds": 6389,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-18T04:34:40.486Z",
+      "publishedMovieId": "up-mxqy0ngia862-murder-2"
     },
     {
       "id": "up-mxqy0q1eiir0-jannat",
@@ -70,7 +72,7 @@
       "movieVideoId": "GqBZsFEMVQM",
       "publishAt": "2026-12-18T02:30:00.000Z",
       "preparedAt": "2026-12-17T02:31:13.241Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -98,7 +100,9 @@
           "durationSeconds": 8336,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-18T04:34:40.486Z",
+      "publishedMovieId": "up-mxqy0q1eiir0-jannat"
     },
     {
       "id": "up-mxqy0qz6e0cp-jannat-2",
@@ -116,7 +120,7 @@
       "movieVideoId": "QI47JokEwuU",
       "publishAt": "2026-12-18T02:30:00.000Z",
       "preparedAt": "2026-12-17T02:31:13.241Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -144,7 +148,9 @@
           "durationSeconds": 8853,
           "score": 90
         }
-      }
+      },
+      "publishedAt": "2026-12-18T04:34:40.486Z",
+      "publishedMovieId": "up-mxqy0qz6e0cp-jannat-2"
     },
     {
       "id": "up-mxr4fb7zrql6-inception",
@@ -164,7 +170,7 @@
       "movieVideoId": "uecADKc-th0",
       "publishAt": "2026-12-18T02:30:00.000Z",
       "preparedAt": "2026-12-17T05:30:33.448Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -192,7 +198,9 @@
           "durationSeconds": 7650,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-18T04:34:40.486Z",
+      "publishedMovieId": "up-mxr4fb7zrql6-inception"
     },
     {
       "id": "up-mxr4fc6icmsf-interstellar",
@@ -212,7 +220,7 @@
       "movieVideoId": "VSuF_hK3qMI",
       "publishAt": "2026-12-18T02:30:00.000Z",
       "preparedAt": "2026-12-17T05:30:33.448Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -240,10 +248,76 @@
           "durationSeconds": 2093,
           "score": 65
         }
-      }
+      },
+      "publishedAt": "2026-12-18T04:34:40.486Z",
+      "publishedMovieId": "up-mxr4fc6icmsf-interstellar"
     }
   ],
   "runs": [
+    {
+      "id": "mxshv0fa-3xclwr",
+      "kind": "publish",
+      "startedAt": "2026-12-18T04:34:40.486Z",
+      "finishedAt": "2026-12-18T04:34:42.796Z",
+      "trigger": "lazy",
+      "provider": "queue",
+      "status": "ok",
+      "summary": {
+        "requested": 5,
+        "proposed": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "published": 5,
+        "failed": 0
+      },
+      "items": [
+        {
+          "title": "Inception",
+          "year": "2010",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "https://i.ytimg.com/vi/8hP9D6kZseM/maxresdefault.jpg",
+          "trailerVideoId": "8hP9D6kZseM",
+          "movieVideoId": "uecADKc-th0"
+        },
+        {
+          "title": "Interstellar",
+          "year": "2014",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "https://i.ytimg.com/vi/Lm8p5rlrSkY/maxresdefault.jpg",
+          "trailerVideoId": "Lm8p5rlrSkY",
+          "movieVideoId": "VSuF_hK3qMI"
+        },
+        {
+          "title": "Jannat",
+          "year": "2008",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "https://i.ytimg.com/vi/K9n-aMlLJlo/hqdefault.jpg",
+          "trailerVideoId": "K9n-aMlLJlo",
+          "movieVideoId": "GqBZsFEMVQM"
+        },
+        {
+          "title": "Jannat 2",
+          "year": "2012",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "https://i.ytimg.com/vi/5n_4kIu6dcY/maxresdefault.jpg",
+          "trailerVideoId": "5n_4kIu6dcY",
+          "movieVideoId": "QI47JokEwuU"
+        },
+        {
+          "title": "Murder 2",
+          "year": "2011",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "https://i.ytimg.com/vi/Kz-ymKdSMTQ/maxresdefault.jpg",
+          "trailerVideoId": "Kz-ymKdSMTQ",
+          "movieVideoId": "EfNAOr9pg8Q"
+        }
+      ]
+    },
     {
       "id": "mxrs5qjw-5s6rdc",
       "kind": "prepare",
