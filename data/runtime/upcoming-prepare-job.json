@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:53:28.847Z",
-  "expiresAt": "2026-12-18T17:13:28.847Z",
+  "updatedAt": "2026-12-18T16:53:33.411Z",
+  "expiresAt": "2026-12-18T17:13:33.411Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 56,
       "accepted": 0,
-      "rejected": 40,
+      "rejected": 41,
       "published": 0,
       "failed": 0
     },
@@ -433,6 +433,18 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"HEERE KI TALWAR - Hindi DUB\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Vishwanath and Sons",
+        "year": "2026",
+        "action": "rejected",
+        "reason": "Asset gate rejected: youtube: poster URL returned HTTP 404; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 480x360 ref (quality 32): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "youtube: poster URL returned HTTP 404; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 480x360 ref (quality 32): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "-9_oWiDlsEc",
+        "movieVideoId": "2iI7_zFHSkE"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1353,62 +1365,6 @@
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Vishwanath and Sons",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Vishwanath and Sons",
-      "year": "2026",
-      "description": "Vishwanath & Sons is a 2026 Indian Tamil-language romantic comedy-drama film written and directed by Venky Atluri. Produced by Sithara Entertainments and Fortune Four Cinemas, the film stars Suriya, alongside Mamitha Baiju, Radhika Sarathkumar, and Raveena Tandon. In the film, an industrialist reconnects with his…",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Venky Atluri",
-      "stars": "{{plainlist| *Suriya *Mamitha Baiju"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Vishwanath & Sons",
-      "year": "2026",
-      "runtimeMinutes": 161,
-      "director": "Venky Atluri",
-      "stars": "{{plainlist| *Suriya *Mamitha Baiju",
-      "overview": "Vishwanath & Sons is a 2026 Indian Tamil-language romantic comedy-drama film written and directed by Venky Atluri. Produced by Sithara Entertainments and Fortune Four Cinemas, the film stars Suriya, alongside Mamitha Baiju, Radhika Sarathkumar, and Raveena Tandon. In the film, an industrialist reconnects with his…",
-      "language": "Tamil",
-      "url": "https://en.wikipedia.org/wiki/Vishwanath_%26_Sons"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "-9_oWiDlsEc",
-        "title": "Vishwanath and Sons Hindi Dubbed Trailer | Suriya | Mamitha Baiju | Raveena Tandon | Bvs Studio",
-        "channel": "Bvs Studio",
-        "durationSeconds": 142,
-        "score": 125
-      },
-      "description": "Vishwanath and Sons Hindi Dubbed Trailer | Suriya | Mamitha Baiju | Raveena Tandon | Bvs Studio\n\n\n#vishwanathandsons #suriya #mamithabaiju #hindidubbed #hindidubbedmovie #southmovietrailer #hinditrailer #teaser #trailer2026 #latestsouthmovies #vishwanath #southmovie"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "2iI7_zFHSkE",
-        "title": "VISHWANATH AND SONS FULL MOVIE IN HINDI DUBBED  | ROMANTIC HINDI MOVIE | NEW MOVIE ",
-        "channel": "PRINCExMLBB",
-        "durationSeconds": 9480,
-        "score": 90
-      },
-      "minutes": 158
-    },
-    "itemId": "up-mxt7zopcini8qq-vishwanath-and-sons"
-  },
+  "pending": null,
   "phase": "candidates"
 }
