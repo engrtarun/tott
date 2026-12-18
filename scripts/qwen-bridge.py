@@ -176,6 +176,35 @@ def current_token() -> str:
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SESSION_FILE = os.path.join(REPO_ROOT, ".qwen", "session.json")
+# Chat reuse (user, 2026-12-17: "60 sawaal = 60 chats ... not good"): the
+# AdminAssistant's turns all land in ONE qwen.ai conversation instead of
+# create_chat() making a new chat per question. State lives next to the
+# session file (gitignored); on Render the container filesystem resets on
+# redeploy, which only costs one fresh chat — bookkeeping, never a failure.
+CHAT_STATE_FILE = os.path.join(REPO_ROOT, ".qwen", "chat-state.json")
+CHAT_ROTATE_REQUESTS = 15       # requests per reused conversation
+CHAT_ROTATE_CHARS = 80_000      # cumulative merged-prompt characters
+CHAT_ROTATE_AGE_S = 12 * 3600   # never keep a reused conversation longer
+
+
+def _load_chat_state() -> dict:
+    try:
+        with open(CHAT_STATE_FILE, "r", encoding="utf-8") as handle:
+            data = json.load(handle)
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def _save_chat_state(state: dict) -> None:
+    try:
+        os.makedirs(os.path.dirname(CHAT_STATE_FILE), exist_ok=True)
+        tmp = CHAT_STATE_FILE + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as handle:
+            json.dump(state, handle)
+        os.replace(tmp, CHAT_STATE_FILE)
+    except OSError as error:  # bookkeeping must never fail a chat
+        print(f"[bridge] chat state save failed: {error}", flush=True)
 # Live /api/config answers 0.4.4 (checked 2026-12-16); a stale version header is
 # one of the reasons the WAF starts answering with a challenge.
 WEB_VERSION = os.environ.get("QWEN_WEB_VERSION", "0.4.4").strip() or "0.4.4"
@@ -782,6 +811,11 @@ async def chat_completions(body: ChatRequest) -> JSONResponse:
             QwenAuthError,
             QwenError,
             QwenRateLimitError,
+            # Private by name, stable by pin: the venv is ours, and reusing
+            # these keeps the reused-chat prompt identical to what create_chat
+            # builds itself on the fresh path.
+            _merge_messages_to_single_user,
+            _preprocess_tool_messages,
             create_chat,
         )
     except ImportError:
@@ -791,44 +825,102 @@ async def chat_completions(body: ChatRequest) -> JSONResponse:
             503,
         )
 
+    # --- one conversation per N turns, not one chat per question ----------
+    # (user, 2026-12-17: "60 sawaal = 60 chats ... not good"). Reuse the
+    # conversation id + parent id from .qwen/chat-state.json; rotate after
+    # CHAT_ROTATE_REQUESTS / CHAT_ROTATE_CHARS / CHAT_ROTATE_AGE_S.
+    chat_state = _load_chat_state()
+    conversation_id = chat_state.get("conversation_id") or None
+    parent_id = chat_state.get("parent_id") or None
+    now_ts = time.time()
+    reusing = bool(conversation_id) and (
+        int(chat_state.get("requests") or 0) < CHAT_ROTATE_REQUESTS
+        and int(chat_state.get("prompt_chars") or 0) < CHAT_ROTATE_CHARS
+        and now_ts - float(chat_state.get("created_at") or 0) < CHAT_ROTATE_AGE_S
+    )
+    if conversation_id and not reusing:
+        print(f"[bridge] chat rotate: {conversation_id} reached its limit", flush=True)
+        conversation_id = None
+        parent_id = None
+    # A reused turn must carry the same full context a fresh chat would get:
+    # preprocess folds system/tool turns into user text, merge flattens to the
+    # single prompt create_chat builds itself on the fresh path — so answers
+    # stay identical and only the chat count changes.
+    messages = _merge_messages_to_single_user(_preprocess_tool_messages(messages))
+    merged_chars = sum(len(str(m.get("content") or "")) for m in messages)
+
     content_parts: list[str] = []
     reasoning_parts: list[str] = []
     images: list[str] = []
     tool_calls: Optional[list] = None
     usage: dict = {}
+    done_conv = ""
+    done_parent = ""
 
     try:
         # emit_tool_calls=True returns the calls to the caller (the assistant
         # runs its own tool loop) instead of qwen-reverse executing them here.
-        async with asyncio.timeout(CHAT_TIMEOUT_S):
-            async for event in create_chat(
-                model,
-                messages,
-                token=token,
-                chat_type="t2t",
-                stream=True,
-                tools=tools,
-                emit_tool_calls=True,
-                timeout=CHAT_TIMEOUT_S - 5,
-                **CHAT_MODE_KWARGS[mode],
-            ):
-                kind = event.get("type")
-                if kind == "content":
-                    content_parts.append(str(event.get("data") or ""))
-                elif kind == "reasoning":
-                    reasoning_parts.append(str(event.get("data") or ""))
-                elif kind == "tool_calls":
-                    data = event.get("data")
-                    if isinstance(data, list) and data:
-                        tool_calls = data
-                elif kind == "usage":
-                    if isinstance(event.get("data"), dict):
-                        usage = event["data"]
-                elif kind == "image":
-                    data = event.get("data")
-                    url = data.get("url") if isinstance(data, dict) else None
-                    if url:
-                        images.append(str(url))
+        # Two attempts: a rejected reused conversation (deleted, expired, too
+        # long) falls back to one fresh chat — the pre-fix behaviour — instead
+        # of failing the request.
+        for attempt in (0, 1):
+            if attempt:
+                content_parts.clear()
+                reasoning_parts.clear()
+                images.clear()
+                tool_calls = None
+                usage = {}
+                done_conv = ""
+                done_parent = ""
+            try:
+                async with asyncio.timeout(CHAT_TIMEOUT_S):
+                    async for event in create_chat(
+                        model,
+                        messages,
+                        token=token,
+                        chat_type="t2t",
+                        stream=True,
+                        tools=tools,
+                        emit_tool_calls=True,
+                        timeout=CHAT_TIMEOUT_S - 5,
+                        conversation_id=conversation_id,
+                        parent_id=parent_id,
+                        **CHAT_MODE_KWARGS[mode],
+                    ):
+                        kind = event.get("type")
+                        if kind == "content":
+                            content_parts.append(str(event.get("data") or ""))
+                        elif kind == "reasoning":
+                            reasoning_parts.append(str(event.get("data") or ""))
+                        elif kind == "tool_calls":
+                            data = event.get("data")
+                            if isinstance(data, list) and data:
+                                tool_calls = data
+                        elif kind == "usage":
+                            if isinstance(event.get("data"), dict):
+                                usage = event["data"]
+                        elif kind == "image":
+                            data = event.get("data")
+                            url = data.get("url") if isinstance(data, dict) else None
+                            if url:
+                                images.append(str(url))
+                        elif kind == "done":
+                            done_conv = str(event.get("conversation_id") or "")
+                            done_parent = str(event.get("parent_id") or "")
+                break
+            except (QwenAuthError, QwenRateLimitError, QwenCaptchaError, TimeoutError):
+                raise
+            except QwenError as error:
+                if conversation_id and attempt == 0:
+                    print(
+                        f"[bridge] chat reuse {conversation_id} failed ({error}); "
+                        "starting a fresh chat",
+                        flush=True,
+                    )
+                    conversation_id = None
+                    parent_id = None
+                    continue
+                raise
     except QwenAuthError as error:
         return _chat_error(f"Qwen auth failed: {error}", "authentication_error", 401)
     except QwenCaptchaError:
@@ -845,6 +937,33 @@ async def chat_completions(body: ChatRequest) -> JSONResponse:
         return _chat_error(f"qwen: {error}", "server_error", 502)
     except Exception as error:  # noqa: BLE001 - surfaced, never contains secrets
         return _chat_error(f"{type(error).__name__}: {error}", "server_error", 502)
+
+    # Persist the chain so the next turn continues this same conversation.
+    # done_conv != conversation_id covers the library's own 429 rotation
+    # (it silently starts a new chat) — counters reset on any fresh chat.
+    if done_conv:
+        fresh_turn = not conversation_id or done_conv != conversation_id
+        if fresh_turn:
+            requests, chars, created = 1, merged_chars, now_ts
+        else:
+            requests = int(chat_state.get("requests") or 0) + 1
+            chars = int(chat_state.get("prompt_chars") or 0) + merged_chars
+            created = float(chat_state.get("created_at") or 0) or now_ts
+        _save_chat_state(
+            {
+                "conversation_id": done_conv,
+                "parent_id": done_parent,
+                "requests": requests,
+                "prompt_chars": chars,
+                "created_at": created,
+                "updated_at": now_ts,
+            }
+        )
+        print(
+            f"[bridge] chat {'reuse' if not fresh_turn else 'new'}: "
+            f"{done_conv} (turn {requests})",
+            flush=True,
+        )
 
     text = "".join(content_parts)
     message: dict = {"role": "assistant", "content": text}
