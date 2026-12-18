@@ -46,13 +46,24 @@ export async function POST(request: Request) {
     process.env.NODE_ENV === "development" && body.devSlate !== undefined
       ? body.devSlate
       : undefined;
+  // The planner is a persisted multi-step job (each step stays below the
+  // Workers Free 50-subrequest ceiling). The caller loops with the returned
+  // jobId until `done` is true.
+  const jobId =
+    typeof body.jobId === "string" && /^[a-z0-9-]{1,80}$/i.test(body.jobId)
+      ? body.jobId
+      : undefined;
 
   try {
-    const outcome = await runUpcomingPrepare({
-      trigger: force ? "workflow-dispatch" : trigger,
-      dryRun,
-      ...(devSlate !== undefined ? { devSlate } : {}),
-    });
+    const outcome = await runUpcomingPrepare(
+      jobId
+        ? { jobId }
+        : {
+            trigger: force ? "workflow-dispatch" : trigger,
+            dryRun,
+            ...(devSlate !== undefined ? { devSlate } : {}),
+          },
+    );
     if (outcome.locked) {
       return NextResponse.json(
         {
@@ -64,7 +75,14 @@ export async function POST(request: Request) {
     }
     return NextResponse.json(
       {
-        ok: outcome.run ? outcome.run.status !== "error" : true,
+        ok:
+          outcome.stale
+            ? false
+            : outcome.done === false
+              ? true
+              : outcome.run
+                ? outcome.run.status !== "error"
+                : true,
         ...outcome,
       },
       { headers: NO_STORE },

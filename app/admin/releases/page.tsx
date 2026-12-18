@@ -68,6 +68,11 @@ type PrepareResult = {
   targetPublishAt?: string;
   run?: UpcomingRun | null;
   items?: UpcomingMovie[];
+  jobId?: string;
+  done?: boolean;
+  phase?: string;
+  progress?: string;
+  stale?: boolean;
 };
 
 const BRAND = "#ff9800";
@@ -304,18 +309,46 @@ export default function ReleaseQueuePage() {
     setBusy(dryRun ? "preview" : "prepare");
     setMessage("");
     try {
-      const response = await fetch("/api/upcoming/prepare", {
+      let response = await fetch("/api/upcoming/prepare", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(dryRun ? { dryRun: true } : {}),
       });
-      const data = (await response.json()) as PrepareResult;
-      if (data.run) setPreview(data);
+      let data = (await response.json()) as PrepareResult;
       if (response.status === 409 || data.locked) {
         setMessage(data.error || "A planner run is already in progress. Try again shortly.");
         return;
       }
       if (!response.ok) throw new Error(data.error || "Planner run failed");
+
+      // The planner runs as small persisted steps so every Worker invocation
+      // stays below Cloudflare's subrequest limit; keep advancing until the
+      // job reports done.
+      let guard = 0;
+      while (data.done === false && data.jobId && guard < 240) {
+        if (data.run) setPreview(data);
+        guard += 1;
+        setMessage(data.progress ? `Planner running: ${data.progress}` : "Planner running...");
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        response = await fetch("/api/upcoming/prepare", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ jobId: data.jobId }),
+        });
+        data = (await response.json()) as PrepareResult;
+        if (response.status === 409 || data.locked) {
+          setMessage(data.error || "A planner run is already in progress. Try again shortly.");
+          return;
+        }
+        if (!response.ok) throw new Error(data.error || "Planner run failed");
+      }
+      if (data.done === false) {
+        throw new Error("Planner is still running in the background. Try Run planner now again shortly.");
+      }
+      if (data.stale) {
+        throw new Error("Planner job expired or was replaced. Start the planner again.");
+      }
+
       setPreview(data);
       if (data.skipped) {
         setMessage(data.skipped);

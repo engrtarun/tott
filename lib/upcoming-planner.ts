@@ -69,12 +69,14 @@ import {
   type UpcomingCandidate,
   type UpcomingMovie,
   type UpcomingRun,
-  type UpcomingRunItem,
   type UpcomingState,
   type VideoAssetCheck,
 } from "./upcoming-schedule";
 import {
+  clearUpcomingPrepareJob,
+  loadUpcomingPrepareJob,
   loadUpcomingState,
+  saveUpcomingPrepareJob,
   saveUpcomingState,
   withUpcomingLock,
 } from "./upcoming-store";
@@ -83,11 +85,18 @@ const USER_AGENT =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 " +
   "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 
-const MAX_TRAILER_CANDIDATES = 5;
-const MAX_MOVIE_CANDIDATES = 5;
-// Seven titles can take ~2 minutes each when Qwen generates 9:16 posters, so
-// the lock has to outlive the whole run instead of expiring mid-slate.
-const PREPARE_LOCK_TTL_MS = 50 * 60 * 1000;
+const MAX_TRAILER_CANDIDATES = 2;
+const MAX_MOVIE_CANDIDATES = 2;
+// Each HTTP invocation on the Workers Free plan is limited to 50 subrequests.
+// The planner therefore runs as small persisted job steps: each tick verifies
+// at most one candidate, and the GitHub Actions / admin UI loops the endpoint
+// until `done` is true. The lock only needs to cover the quick start/finish
+// writes now, not the whole slate.
+const PREPARE_LOCK_TTL_MS = 5 * 60 * 1000;
+const PREPARE_JOB_LEASE_MS = 20 * 60 * 1000;
+const MAX_DISCOVERY_ROUNDS = 2;
+const MAX_POSTER_SOURCES = 3;
+const MAX_POSTER_REFERENCES = 2;
 const MAX_POSTER_REFERENCE_BYTES = 3 * 1024 * 1024;
 const MAX_POSTER_GENERATION_ATTEMPTS = 2;
 
@@ -703,7 +712,7 @@ async function generateNineSixteenPosterFromReference(input: {
         note: `poster vision rejected generated image (score ${vision.score}/100: ${vision.reason || "low quality"})`,
       };
     }
-    const storedUrl = await storeMoviePoster(input.itemId, generated);
+    const storedUrl = await storeMoviePoster(input.itemId, generated, { unique: true });
     const visionNote = vision?.ok
       ? `; art-direction score ${vision.score}/100${vision.reason ? ` (${vision.reason.slice(0, 120)})` : ""}`
       : "";
@@ -802,21 +811,26 @@ async function resolvePoster(
     if (url) sources.push({ url, source });
   };
 
+  // Portrait artwork first, then the highest-resolution YouTube frames, then
+  // the smaller fallbacks. The loop stops as soon as two usable references are
+  // collected (or three probes were spent) so poster checking stays inside the
+  // per-invocation subrequest budget.
   push(await tmdbPosterUrl(candidate.title, candidate.year), "tmdb");
-  push(await omdbPosterUrl(candidate.title, candidate.year), "omdb");
+  const omdb = await omdbPosterUrl(candidate.title, candidate.year);
+  push(omdb, "omdb");
   for (const videoId of [trailerVideoId, movieVideoId]) {
-    for (const size of ["maxresdefault", "hqdefault"] as const) {
-      push(`https://i.ytimg.com/vi/${videoId}/${size}.jpg`, "youtube");
-    }
+    push(`https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`, "youtube");
+  }
+  for (const videoId of [trailerVideoId, movieVideoId]) {
+    push(`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`, "youtube");
   }
 
   // Hybrid poster decision:
-  //  1. Fetch/assess every reference (resolution, ratio, file size).
-  //  2. A native 9:16 source is kept only when it is sharp enough and the
+  //  1. A native 9:16 source is kept when it is sharp enough and the
   //     art-direction check (when vision is configured) agrees.
-  //  3. Otherwise the highest quality official/thumbnail reference becomes the
-  //     Qwen outpainting input; the generated 9:16 result is dimension-checked
-  //     and art-direction-checked before it can enter the queue.
+  //  2. Otherwise a sharp landscape/portrait reference becomes the Workers AI
+  //     generation input; the 9:16 result is dimension-checked and
+  //     art-direction-checked before it can enter the queue.
   const seen = new Set<string>();
   const generationPool: Array<{
     reference: PosterReference;
@@ -827,7 +841,9 @@ async function resolvePoster(
   for (const entry of sources) {
     if (seen.has(entry.url)) continue;
     seen.add(entry.url);
-    if (fetchedCount >= 6) break;
+    if (fetchedCount >= MAX_POSTER_SOURCES || generationPool.length >= MAX_POSTER_REFERENCES) {
+      break;
+    }
     fetchedCount += 1;
     const fetched = await fetchPosterReference(entry.url, entry.source);
     if (!fetched.ok) {
@@ -917,28 +933,24 @@ async function resolvePoster(
   };
 }
 
-/** Upgrade legacy scheduled rows whose stored poster was not verified 9:16. */
-async function upgradeScheduledPosters(
-  items: UpcomingMovie[],
-  targetPublishAt: string,
-): Promise<UpcomingMovie[]> {
-  let changed = false;
-  const next: UpcomingMovie[] = [];
-  for (const item of items) {
-    if (
-      item.status !== "scheduled" ||
-      item.publishAt !== targetPublishAt ||
-      !posterNeedsVerticalUpgrade(item.checks.poster) ||
-      !/^https:\/\//i.test(item.poster)
-    ) {
-      next.push(item);
-      continue;
-    }
+function shouldUpgradeScheduledPoster(item: UpcomingMovie, targetPublishAt: string): boolean {
+  return (
+    item.status === "scheduled" &&
+    item.publishAt === targetPublishAt &&
+    posterNeedsVerticalUpgrade(item.checks.poster) &&
+    /^https:\/\//i.test(item.poster)
+  );
+}
+
+/** Upgrade one legacy scheduled row whose stored poster was not verified 9:16. */
+async function upgradeScheduledPosterItem(
+  item: UpcomingMovie,
+): Promise<{ item: UpcomingMovie; changed: boolean }> {
+  try {
     const fetched = await fetchPosterReference(item.poster, "existing");
     if (!fetched.ok) {
       console.warn(`Legacy poster upgrade skipped for ${item.title}: ${fetched.note}`);
-      next.push(item);
-      continue;
+      return { item, changed: false };
     }
     const assessment = evaluatePosterSource({
       source: "existing",
@@ -958,30 +970,30 @@ async function upgradeScheduledPosters(
       action = decidePosterAction({ assessment, vision });
     }
     if (action === "keep") {
-      changed = true;
-      next.push({
-        ...item,
-        checks: {
-          ...item.checks,
-          poster: {
-            ...item.checks.poster,
-            ok: true,
-            url: item.poster,
-            aspectRatio: "9:16",
-            width: fetched.reference.width,
-            height: fetched.reference.height,
-            note: `kept existing 9:16 poster (quality ${assessment.score}/100)`,
+      return {
+        changed: true,
+        item: {
+          ...item,
+          checks: {
+            ...item.checks,
+            poster: {
+              ...item.checks.poster,
+              ok: true,
+              url: item.poster,
+              aspectRatio: "9:16",
+              width: fetched.reference.width,
+              height: fetched.reference.height,
+              note: `kept existing 9:16 poster (quality ${assessment.score}/100)`,
+            },
           },
         },
-      });
-      continue;
+      };
     }
     if (action === "skip") {
       console.warn(
         `Legacy poster upgrade skipped for ${item.title}: ${assessment.reasons.join(", ") || "unusable poster"}`,
       );
-      next.push(item);
-      continue;
+      return { item, changed: false };
     }
     const generated = await generateNineSixteenPosterFromReference({
       item: { title: item.title, year: item.year },
@@ -990,17 +1002,22 @@ async function upgradeScheduledPosters(
     });
     if (!generated.ok) {
       console.warn(`Legacy poster upgrade failed for ${item.title}: ${generated.note}`);
-      next.push(item);
-      continue;
+      return { item, changed: false };
     }
-    changed = true;
-    next.push({
-      ...item,
-      poster: generated.check.url,
-      checks: { ...item.checks, poster: generated.check },
-    });
+    return {
+      changed: true,
+      item: {
+        ...item,
+        poster: generated.check.url,
+        checks: { ...item.checks, poster: generated.check },
+      },
+    };
+  } catch (error) {
+    console.warn(
+      `Legacy poster upgrade failed for ${item.title}: ${(error as Error).message}`,
+    );
+    return { item, changed: false };
   }
-  return changed ? next : items;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -1101,170 +1118,6 @@ async function discoverFullMovieCandidates(input: {
 }
 
 /* -------------------------------------------------------------------------- */
-/* One candidate end-to-end                                                    */
-/* -------------------------------------------------------------------------- */
-
-type CandidateOutcome = {
-  item: UpcomingMovie | null;
-  runItem: UpcomingRunItem;
-  failures: string[];
-};
-
-async function verifyCandidateAssets(
-  candidate: UpcomingCandidate,
-  context: {
-    now: Date;
-    publishAt: string;
-    usedVideoIds: Set<string>;
-    provider: string;
-    model?: string;
-    trigger: string;
-    facts?: QualityFacts | null;
-  },
-): Promise<CandidateOutcome> {
-  const trailer = await resolveTrailer(candidate, context.now);
-  if (!trailer.ok) {
-    return {
-      item: null,
-      failures: trailer.failures,
-      runItem: {
-        title: candidate.title,
-        year: candidate.year,
-        action: "rejected",
-        reason: `Trailer not verified: ${trailer.failures[0] ?? "no official trailer found"}`,
-        failures: trailer.failures,
-      },
-    };
-  }
-
-  const movie = await resolveMovie(
-    candidate,
-    context.facts ?? null,
-    context.usedVideoIds,
-    trailer.check.videoId,
-  );
-  if (!movie.ok) {
-    return {
-      item: null,
-      failures: movie.failures,
-      runItem: {
-        title: candidate.title,
-        year: candidate.year,
-        action: "rejected",
-        reason: `Full movie not verified: ${movie.failures[0] ?? "no upload passed the guard"}`,
-        trailerVideoId: trailer.check.videoId,
-        failures: movie.failures,
-      },
-    };
-  }
-
-  const nowIso = context.now.toISOString();
-  const stamp = Date.now().toString(36);
-  const random = Math.random().toString(36).slice(2, 6);
-  const slug = slugifyTitle(candidate.title).slice(0, 24) || "movie";
-  const itemId = `up-${stamp}${random}-${slug}`;
-
-  const poster = await resolvePoster(
-    candidate,
-    trailer.check.videoId,
-    movie.check.videoId,
-    itemId,
-  );
-  const gate = evaluateUpcomingAssets({
-    poster,
-    trailer: trailer.check,
-    movie: movie.check,
-  });
-  if (!gate.accepted) {
-    return {
-      item: null,
-      failures: gate.failures,
-      runItem: {
-        title: candidate.title,
-        year: candidate.year,
-        action: "rejected",
-        reason: `Asset gate rejected: ${gate.failures.join("; ")}`,
-        trailerVideoId: trailer.check.videoId,
-        movieVideoId: movie.check.videoId,
-        failures: gate.failures,
-      },
-    };
-  }
-
-  const description =
-    candidate.description ||
-    (trailer.meta.description ?? "").trim().slice(0, 500) ||
-    `${candidate.title} (${candidate.year}) premieres on TOTT.`;
-
-  const item = normalizeUpcomingItem({
-    id: itemId,
-    title: candidate.title,
-    year: candidate.year,
-    description,
-    language: candidate.language,
-    genre: candidate.genre,
-    quality: candidate.quality,
-    tags: candidate.tags,
-    ...(candidate.director ? { director: candidate.director } : {}),
-    ...(candidate.stars ? { stars: candidate.stars } : {}),
-    poster: poster.url,
-    trailerVideoId: trailer.check.videoId,
-    movieVideoId: movie.check.videoId,
-    publishAt: context.publishAt,
-    preparedAt: nowIso,
-    status: "scheduled",
-    source: {
-      provider: context.provider,
-      ...(context.model ? { model: context.model } : {}),
-      trigger: context.trigger,
-    },
-    checks: { poster, trailer: trailer.check, movie: movie.check },
-  });
-
-  if (!item || item.status !== "scheduled") {
-    const failures = item?.error ? [item.error] : ["normalized queue item was invalid"];
-    return {
-      item: null,
-      failures,
-      runItem: {
-        title: candidate.title,
-        year: candidate.year,
-        action: "rejected",
-        reason: failures[0],
-        trailerVideoId: trailer.check.videoId,
-        movieVideoId: movie.check.videoId,
-        failures,
-      },
-    };
-  }
-
-  context.usedVideoIds.add(trailer.check.videoId);
-  context.usedVideoIds.add(movie.check.videoId);
-
-  const posterSource = poster.source;
-  const posterSize =
-    typeof poster.width === "number" && typeof poster.height === "number"
-      ? ` ${poster.width}x${poster.height}`
-      : "";
-  const trailerScore = trailer.check.score ?? 0;
-  const movieScore = movie.check.score ?? 0;
-  const minutes = Math.round((movie.meta.durationSeconds || 0) / 60);
-  return {
-    item,
-    failures: [],
-    runItem: {
-      title: item.title,
-      year: item.year,
-      action: "scheduled",
-      reason: `Verified 9:16 poster (${posterSource}${posterSize}), trailer (score ${trailerScore}) and free/embeddable full movie (${minutes}m, score ${movieScore})`,
-      poster: poster.url,
-      trailerVideoId: trailer.check.videoId,
-      movieVideoId: movie.check.videoId,
-    },
-  };
-}
-
-/* -------------------------------------------------------------------------- */
 /* Run orchestration                                                           */
 /* -------------------------------------------------------------------------- */
 
@@ -1275,6 +1128,8 @@ export type UpcomingPrepareOptions = {
   count?: number;
   /** Local development only: a fixture slate instead of calling Groq. */
   devSlate?: unknown;
+  /** Resume an in-flight multi-step prepare job. */
+  jobId?: string;
 };
 
 export type UpcomingPrepareOutcome = {
@@ -1283,32 +1138,781 @@ export type UpcomingPrepareOutcome = {
   items: UpcomingMovie[];
   skipped?: string;
   locked?: boolean;
+  stale?: boolean;
   dryRun?: boolean;
   targetPublishAt?: string;
+  jobId?: string;
+  done?: boolean;
+  phase?: PrepareJobPhase;
+  progress?: string;
+};
+
+type PrepareJobPhase = "candidates" | "discover" | "upgrades" | "finish";
+
+/**
+ * One candidate is verified across three small Worker invocations:
+ *   1. facts (Wikipedia/OMDb) + official trailer search
+ *   2. full-movie search + authenticity gate
+ *   3. poster quality / 9:16 generation
+ * That keeps even the no-YouTube-API (scraping) path comfortably below
+ * Cloudflare's 50 external subrequests per invocation.
+ */
+type PendingStage = "facts_trailer" | "movie" | "poster";
+
+type PendingCandidate = {
+  candidate: UpcomingCandidate;
+  stage: PendingStage;
+  enriched?: UpcomingCandidate;
+  facts?: QualityFacts | null;
+  trailer?: { check: VideoAssetCheck; description?: string };
+  movie?: { check: VideoAssetCheck; minutes: number };
+  itemId?: string;
+};
+
+type PrepareJob = {
+  id: string;
+  owner: string;
+  trigger: string;
+  dryRun: boolean;
+  startedAt: string;
+  /** Fixed planner clock so every tick sees the same day/drop window. */
+  now: string;
+  updatedAt: string;
+  expiresAt: string;
+  targetPublishAt: string;
+  targetCount: number;
+  wantFromModel: number;
+  provider: string;
+  model: string;
+  run: UpcomingRun;
+  candidates: UpcomingCandidate[];
+  proposedCount: number;
+  historyKeys: string[];
+  knownKeys: string[];
+  processedKeys: string[];
+  accepted: UpcomingMovie[];
+  usedVideoIds: string[];
+  discoveryRounds: number;
+  discoveryExhausted: boolean;
+  upgradedIds: string[];
+  pending: PendingCandidate | null;
+  phase: PrepareJobPhase;
 };
 
 function lastPrepareRun(state: UpcomingState): UpcomingRun | null {
   return state.runs.find((run) => run.kind === "prepare") ?? null;
 }
 
-function finishRun(
+/** Stable, storage-safe queue id with enough of the job's random suffix. */
+function prepareItemId(jobId: string, title: string): string {
+  const jobPart = jobId.replace(/[^a-z0-9]/gi, "").slice(0, 14) || "job";
+  const slug = slugifyTitle(title).slice(0, 24) || "movie";
+  return `up-${jobPart}-${slug}`;
+}
+
+/**
+ * Records the finished run and accepted items. Idempotent: a retried finish
+ * tick after a partial save must not duplicate the run or the queue rows.
+ */
+async function saveFinishedRun(
   run: UpcomingRun,
   state: UpcomingState,
   acceptedItems: UpcomingMovie[],
   dryRun: boolean,
   message: string,
 ): Promise<UpcomingState> {
+  const runExists = state.runs.some((entry) => entry.id === run.id);
+  const itemIds = new Set(state.items.map((item) => item.id));
   const next: UpcomingState = {
     ...state,
-    runs: [run, ...state.runs],
-    items: dryRun ? state.items : [...state.items, ...acceptedItems],
+    runs: runExists ? state.runs : [run, ...state.runs],
+    items: dryRun
+      ? state.items
+      : [...state.items, ...acceptedItems.filter((item) => !itemIds.has(item.id))],
   };
   return saveUpcomingState(next, message);
+}
+
+function jobInProgress(job: PrepareJob): UpcomingPrepareOutcome {
+  const pending = job.pending;
+  const progress = pending
+    ? `${job.accepted.length}/${job.targetCount} verified, checking ${pending.enriched?.title ?? pending.candidate.title} (${pending.stage})`
+    : `${job.accepted.length}/${job.targetCount} verified, ${job.candidates.length} candidate(s) left`;
+  return {
+    run: job.run,
+    queued: 0,
+    items: [],
+    dryRun: job.dryRun,
+    targetPublishAt: job.targetPublishAt,
+    jobId: job.id,
+    done: false,
+    phase: job.phase,
+    progress,
+  };
+}
+
+function nextPhaseAfterCandidates(job: PrepareJob): PrepareJobPhase {
+  if (job.accepted.length >= job.targetCount) return "upgrades";
+  if (job.candidates.length > 0) return "candidates";
+  if (job.discoveryRounds < MAX_DISCOVERY_ROUNDS && !job.discoveryExhausted) return "discover";
+  return "upgrades";
+}
+
+function rejectPending(
+  job: PrepareJob,
+  title: string,
+  year: string | undefined,
+  reason: string,
+  failures: string[],
+  extra: { trailerVideoId?: string; movieVideoId?: string } = {},
+): void {
+  job.run.items.push({
+    title,
+    ...(year ? { year } : {}),
+    action: "rejected",
+    reason,
+    failures,
+    ...extra,
+  });
+  job.run.summary.rejected += 1;
+  job.pending = null;
+  job.phase = nextPhaseAfterCandidates(job);
+}
+
+async function startPrepareJob(input: {
+  options: UpcomingPrepareOptions;
+  now: Date;
+  nowMs: number;
+  startedAt: string;
+  dryRun: boolean;
+  initialTrigger: string;
+  owner: string;
+}): Promise<UpcomingPrepareOutcome> {
+  const { options, now, nowMs, startedAt, dryRun, initialTrigger, owner } = input;
+
+  const existingJob = await loadUpcomingPrepareJob<PrepareJob>();
+  if (existingJob && Date.parse(existingJob.expiresAt) > nowMs) {
+    if (existingJob.dryRun !== dryRun) {
+      return { run: existingJob.run, queued: 0, items: [], locked: true, done: true };
+    }
+    // Resume an interrupted sequence (for example a cancelled workflow run).
+    return jobInProgress(existingJob);
+  }
+
+  const state = await loadUpcomingState({ fresh: true });
+  const settings = state.settings;
+  const targetPublishAt = nextDropAt(nowMs, settings.dropHourIst).toISOString();
+  const scheduledForTarget = targetScheduledCount(state.items, targetPublishAt);
+
+  // Cron runs respect the planner window, the batch cap, the autoPrepare
+  // switch and the "already prepared" backoff. Admin runs go straight in.
+  if (initialTrigger === "cron" && !dryRun) {
+    const decision = autoPrepareDecision({
+      now: nowMs,
+      settings,
+      lastPrepare: lastPrepareRun(state),
+      scheduledForTarget,
+    });
+    if (decision.skip) {
+      return {
+        run: null,
+        queued: 0,
+        items: [],
+        skipped: decision.skip,
+        targetPublishAt: decision.targetPublishAt,
+        done: true,
+      };
+    }
+  }
+
+  const requested = Math.max(
+    MIN_BATCH_SIZE,
+    Math.min(20, Number.isFinite(options.count) ? Math.trunc(options.count as number) : settings.batchSize),
+  );
+  const needed = Math.max(0, requested - scheduledForTarget);
+  const targetCount = dryRun ? Math.max(1, needed || requested) : needed;
+  if (needed === 0 && !dryRun) {
+    return {
+      run: null,
+      queued: 0,
+      items: [],
+      skipped: `${formatIstDate(targetPublishAt)} ${istParts(targetPublishAt).year} already has ${scheduledForTarget} title(s) scheduled.`,
+      targetPublishAt,
+      done: true,
+    };
+  }
+
+  const run: UpcomingRun = {
+    id: `${nowMs.toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
+    kind: "prepare",
+    startedAt,
+    finishedAt: startedAt,
+    trigger: dryRun ? "dry-run" : initialTrigger,
+    provider: "none",
+    targetPublishAt,
+    status: "error",
+    summary: { ...emptyRunSummary(), requested: targetCount },
+    items: [],
+  };
+
+  const archive = await loadArchiveMovies();
+  const catalogTitles = archive.map((movie) => movie.title);
+  // Cross-run exclusion: everything already on TOTT, queued/published,
+  // or tried in a recent prepare run (including rejected titles). This is
+  // what stops Groq from re-proposing the same rejected film every hour.
+  const existingKeys = buildHistoryExclusionKeys({
+    catalogTitles,
+    items: state.items,
+    runs: state.runs,
+    nowMs,
+  });
+  const promptTitles = collectPromptExclusionTitles({
+    catalogTitles,
+    items: state.items,
+    runs: state.runs,
+    nowMs,
+  });
+  const usedVideoIds = new Set<string>();
+  for (const item of state.items) {
+    if (item.status === "cancelled") continue;
+    if (item.trailerVideoId) usedVideoIds.add(item.trailerVideoId);
+    if (item.movieVideoId) usedVideoIds.add(item.movieVideoId);
+  }
+
+  // 1) Slate from Groq (or the local dev fixture). Ask for headroom above
+  // the target so rejected/unembeddable picks do not leave the slate short.
+  const wantFromModel = Math.min(20, Math.max(targetCount, 1) + 4);
+  const devFixture =
+    process.env.NODE_ENV === "development" && options.devSlate !== undefined
+      ? options.devSlate
+      : undefined;
+
+  let rawText = "";
+  let provider = "groq";
+  let model = "";
+  let resolvedProvider: Awaited<ReturnType<typeof resolveGroqFirstProvider>> = null;
+
+  const recordImmediateFailure = async (message: string): Promise<UpcomingPrepareOutcome> => {
+    run.finishedAt = new Date().toISOString();
+    await saveFinishedRun(run, state, [], dryRun, message).catch((error) =>
+      console.warn("Upcoming run could not be recorded:", (error as Error).message),
+    );
+    return { run, queued: 0, items: [], targetPublishAt, done: true };
+  };
+
+  if (devFixture !== undefined) {
+    provider = "dev-fixture";
+    model = "fixture";
+    rawText = JSON.stringify(
+      Array.isArray(devFixture) ? { items: devFixture } : devFixture,
+    );
+  } else {
+    try {
+      resolvedProvider = await resolveGroqFirstProvider();
+    } catch (error) {
+      run.providerError = (error as Error).message.slice(0, 500);
+    }
+    if (!resolvedProvider) {
+      run.providerError =
+        run.providerError ||
+        "No AI provider key is configured. Add a Groq key in Admin settings or set GROQ_API_KEY.";
+      return recordImmediateFailure("chore(upcoming): record failed prepare run");
+    }
+    provider = resolvedProvider.provider;
+    model = resolvedProvider.model;
+    const prompt = buildSlatePrompt({
+      count: wantFromModel,
+      targetPublishAt,
+      existingTitles: promptTitles.existing,
+      recentRejected: promptTitles.recentRejected,
+    });
+    try {
+      const result = await generateStructuredText(resolvedProvider, prompt);
+      rawText = result.text;
+      model = result.model || model;
+    } catch (error) {
+      run.provider = resolvedProvider.provider;
+      run.model = model;
+      run.providerError = (error as Error).message.slice(0, 500);
+      return recordImmediateFailure("chore(upcoming): record failed prepare run");
+    }
+  }
+
+  run.provider = provider;
+  if (model) run.model = model;
+
+  // 2) Parse + filter the model's titles (the model never supplies URLs).
+  let parsed = parseSlate(rawText, wantFromModel);
+  let fresh = filterNewCandidates(parsed, existingKeys).filter(
+    (candidate) => !isTitleExcluded(candidate.title, existingKeys),
+  );
+
+  // Stale/duplicate slate: push the model once more with every title it
+  // just proposed listed as rejected before falling back to discovery.
+  if (fresh.length === 0 && devFixture === undefined && resolvedProvider) {
+    try {
+      const retry = await generateStructuredText(
+        resolvedProvider,
+        buildSlatePrompt({
+          count: wantFromModel,
+          targetPublishAt,
+          existingTitles: [
+            ...promptTitles.existing,
+            ...parsed.map((candidate) => candidate.title),
+          ],
+          recentRejected: [
+            ...promptTitles.recentRejected,
+            ...parsed.map((candidate) => candidate.title),
+          ],
+          retryAttempt: 1,
+        }),
+      );
+      model = retry.model || model;
+      const retryParsed = parseSlate(retry.text, wantFromModel);
+      const retryFresh = filterNewCandidates(retryParsed, existingKeys).filter(
+        (candidate) => !isTitleExcluded(candidate.title, existingKeys),
+      );
+      parsed = [...parsed, ...retryParsed];
+      if (retryFresh.length > 0) {
+        fresh = retryFresh;
+        rawText = retry.text;
+      }
+    } catch (error) {
+      console.warn("Upcoming slate retry failed:", (error as Error).message);
+    }
+  }
+
+  if (model) run.model = model;
+  run.summary.proposed = fresh.length;
+
+  const historyKeys = [...existingKeys];
+  const knownKeys = new Set<string>(existingKeys);
+  for (const candidate of fresh) {
+    for (const key of candidateExclusionVariants(candidate.title)) knownKeys.add(key);
+  }
+
+  const job: PrepareJob = {
+    id: `${nowMs.toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
+    owner,
+    trigger: run.trigger,
+    dryRun,
+    startedAt,
+    now: now.toISOString(),
+    updatedAt: new Date().toISOString(),
+    expiresAt: new Date(Date.now() + PREPARE_JOB_LEASE_MS).toISOString(),
+    targetPublishAt,
+    targetCount,
+    wantFromModel,
+    provider,
+    model: model || "",
+    run,
+    candidates: orderCandidatesForMix(fresh),
+    proposedCount: fresh.length,
+    historyKeys,
+    knownKeys: [...knownKeys],
+    processedKeys: [],
+    accepted: [],
+    usedVideoIds: [...usedVideoIds],
+    discoveryRounds: 0,
+    discoveryExhausted: false,
+    upgradedIds: [],
+    pending: null,
+    phase: fresh.length > 0 ? "candidates" : devFixture !== undefined ? "upgrades" : "discover",
+  };
+
+  await saveUpcomingPrepareJob(job);
+  return jobInProgress(job);
+}
+
+async function advancePrepareJob(jobId: string): Promise<UpcomingPrepareOutcome> {
+  const job = await loadUpcomingPrepareJob<PrepareJob>();
+  const nowMs = Date.now();
+  if (!job || job.id !== jobId) {
+    return { run: null, queued: 0, items: [], stale: true, done: true };
+  }
+  if (Date.parse(job.expiresAt) <= nowMs) {
+    await clearUpcomingPrepareJob().catch(() => {});
+    return { run: job.run, queued: 0, items: [], stale: true, done: true };
+  }
+
+  job.updatedAt = new Date(nowMs).toISOString();
+  job.expiresAt = new Date(nowMs + PREPARE_JOB_LEASE_MS).toISOString();
+  if (!Array.isArray(job.processedKeys)) job.processedKeys = [];
+  if (!Array.isArray(job.usedVideoIds)) job.usedVideoIds = [];
+  if (job.pending === undefined) job.pending = null;
+
+  if (job.phase === "candidates") {
+    if (job.accepted.length >= job.targetCount) {
+      job.pending = null;
+      job.phase = nextPhaseAfterCandidates(job);
+      await saveUpcomingPrepareJob(job);
+      return jobInProgress(job);
+    }
+
+    if (!job.pending) {
+      let nextCandidate: UpcomingCandidate | null = null;
+      while (job.candidates.length > 0) {
+        const candidate = job.candidates.shift()!;
+        const key = titleKey(candidate.title);
+        if (!key || job.processedKeys.includes(key)) continue;
+        job.processedKeys.push(key);
+        nextCandidate = candidate;
+        break;
+      }
+      if (!nextCandidate) {
+        job.pending = null;
+        job.phase = nextPhaseAfterCandidates(job);
+        await saveUpcomingPrepareJob(job);
+        return jobInProgress(job);
+      }
+      job.pending = { candidate: nextCandidate, stage: "facts_trailer" };
+    }
+
+    const pending = job.pending;
+    const rawCandidate = pending.candidate;
+    const plannerNow = new Date(job.now);
+
+    if (pending.stage === "facts_trailer") {
+      try {
+        const factsResult = await verifyCandidateFacts(rawCandidate);
+        if (!factsResult.ok) {
+          rejectPending(
+            job,
+            rawCandidate.title,
+            rawCandidate.year,
+            `Web check failed: ${factsResult.failures[0] ?? "film not verified"}`,
+            factsResult.failures,
+          );
+          await saveUpcomingPrepareJob(job);
+          return jobInProgress(job);
+        }
+        pending.enriched = factsResult.candidate;
+        pending.facts = factsResult.facts;
+        const trailer = await resolveTrailer(factsResult.candidate, plannerNow);
+        if (!trailer.ok) {
+          rejectPending(
+            job,
+            factsResult.candidate.title,
+            factsResult.candidate.year,
+            `Trailer not verified: ${trailer.failures[0] ?? "no official trailer found"}`,
+            trailer.failures,
+          );
+          await saveUpcomingPrepareJob(job);
+          return jobInProgress(job);
+        }
+        pending.trailer = {
+          check: trailer.check,
+          description: (trailer.meta.description ?? "").trim().slice(0, 500),
+        };
+        pending.stage = "movie";
+      } catch (error) {
+        const failures = [`verification failed: ${(error as Error).message}`];
+        rejectPending(job, rawCandidate.title, rawCandidate.year, failures[0], failures);
+      }
+      await saveUpcomingPrepareJob(job);
+      return jobInProgress(job);
+    }
+
+    if (pending.stage === "movie") {
+      const enriched = pending.enriched ?? rawCandidate;
+      if (!pending.trailer) {
+        pending.stage = "facts_trailer";
+        await saveUpcomingPrepareJob(job);
+        return jobInProgress(job);
+      }
+      try {
+        const movie = await resolveMovie(
+          enriched,
+          pending.facts ?? null,
+          new Set(job.usedVideoIds),
+          pending.trailer.check.videoId,
+        );
+        if (!movie.ok) {
+          rejectPending(
+            job,
+            enriched.title,
+            enriched.year,
+            `Full movie not verified: ${movie.failures[0] ?? "no upload passed the guard"}`,
+            movie.failures,
+            { trailerVideoId: pending.trailer.check.videoId },
+          );
+        } else {
+          pending.movie = {
+            check: movie.check,
+            minutes: Math.round((movie.meta.durationSeconds || 0) / 60),
+          };
+          pending.itemId = prepareItemId(job.id, enriched.title);
+          pending.stage = "poster";
+        }
+      } catch (error) {
+        const failures = [`movie verification failed: ${(error as Error).message}`];
+        rejectPending(job, enriched.title, enriched.year, failures[0], failures, {
+          trailerVideoId: pending.trailer.check.videoId,
+        });
+      }
+      await saveUpcomingPrepareJob(job);
+      return jobInProgress(job);
+    }
+
+    // pending.stage === "poster"
+    const enriched = pending.enriched ?? rawCandidate;
+    const trailerCheck = pending.trailer?.check;
+    const movieCheck = pending.movie?.check;
+    const minutes = pending.movie?.minutes ?? 0;
+    if (!trailerCheck || !movieCheck) {
+      pending.stage = "facts_trailer";
+      pending.trailer = undefined;
+      pending.movie = undefined;
+      pending.itemId = undefined;
+      await saveUpcomingPrepareJob(job);
+      return jobInProgress(job);
+    }
+    try {
+      const itemId = pending.itemId || prepareItemId(job.id, enriched.title);
+      const poster = await resolvePoster(
+        enriched,
+        trailerCheck.videoId,
+        movieCheck.videoId,
+        itemId,
+      );
+      const gate = evaluateUpcomingAssets({
+        poster,
+        trailer: trailerCheck,
+        movie: movieCheck,
+      });
+      if (!gate.accepted) {
+        rejectPending(
+          job,
+          enriched.title,
+          enriched.year,
+          `Asset gate rejected: ${gate.failures.join("; ")}`,
+          gate.failures,
+          { trailerVideoId: trailerCheck.videoId, movieVideoId: movieCheck.videoId },
+        );
+        await saveUpcomingPrepareJob(job);
+        return jobInProgress(job);
+      }
+
+      const description =
+        enriched.description ||
+        pending.trailer?.description ||
+        (trailerCheck.title ?? "").trim().slice(0, 500) ||
+        `${enriched.title} (${enriched.year}) premieres on TOTT.`;
+
+      const item = normalizeUpcomingItem({
+        id: itemId,
+        title: enriched.title,
+        year: enriched.year,
+        description,
+        language: enriched.language,
+        genre: enriched.genre,
+        quality: enriched.quality,
+        tags: enriched.tags,
+        ...(enriched.director ? { director: enriched.director } : {}),
+        ...(enriched.stars ? { stars: enriched.stars } : {}),
+        poster: poster.url,
+        trailerVideoId: trailerCheck.videoId,
+        movieVideoId: movieCheck.videoId,
+        publishAt: job.targetPublishAt,
+        preparedAt: plannerNow.toISOString(),
+        status: "scheduled",
+        source: {
+          provider: job.provider,
+          ...(job.model ? { model: job.model } : {}),
+          trigger: job.trigger,
+        },
+        checks: { poster, trailer: trailerCheck, movie: movieCheck },
+      });
+
+      if (!item || item.status !== "scheduled") {
+        const failures = item?.error ? [item.error] : ["normalized queue item was invalid"];
+        rejectPending(job, enriched.title, enriched.year, failures[0], failures, {
+          trailerVideoId: trailerCheck.videoId,
+          movieVideoId: movieCheck.videoId,
+        });
+        await saveUpcomingPrepareJob(job);
+        return jobInProgress(job);
+      }
+
+      for (const videoId of [trailerCheck.videoId, movieCheck.videoId]) {
+        if (videoId && !job.usedVideoIds.includes(videoId)) job.usedVideoIds.push(videoId);
+      }
+      job.accepted.push(item);
+      job.run.summary.accepted = job.accepted.length;
+
+      const posterSize =
+        typeof poster.width === "number" && typeof poster.height === "number"
+          ? ` ${poster.width}x${poster.height}`
+          : "";
+      const trailerScore = trailerCheck.score ?? 0;
+      const movieScore = movieCheck.score ?? 0;
+      job.run.items.push({
+        title: item.title,
+        year: item.year,
+        action: "scheduled",
+        reason: `Verified 9:16 poster (${poster.source}${posterSize}), trailer (score ${trailerScore}) and free/embeddable full movie (${minutes}m, score ${movieScore})`,
+        poster: poster.url,
+        trailerVideoId: trailerCheck.videoId,
+        movieVideoId: movieCheck.videoId,
+      });
+      job.pending = null;
+      job.phase = nextPhaseAfterCandidates(job);
+    } catch (error) {
+      const failures = [`poster verification failed: ${(error as Error).message}`];
+      rejectPending(job, enriched.title, enriched.year, failures[0], failures, {
+        trailerVideoId: trailerCheck.videoId,
+        movieVideoId: movieCheck.videoId,
+      });
+    }
+    await saveUpcomingPrepareJob(job);
+    return jobInProgress(job);
+  }
+
+  if (job.phase === "discover") {
+    if (job.discoveryRounds >= MAX_DISCOVERY_ROUNDS || job.discoveryExhausted) {
+      job.phase = nextPhaseAfterCandidates(job);
+      await saveUpcomingPrepareJob(job);
+      return jobInProgress(job);
+    }
+    try {
+      const discovered = await discoverFullMovieCandidates({
+        now: new Date(job.now),
+        historyKeys: new Set(job.historyKeys),
+        existingTitleKeys: new Set(job.knownKeys),
+        maxCandidates: Math.max(12, job.wantFromModel * 2),
+      });
+      job.discoveryRounds += 1;
+      if (discovered.length === 0) {
+        job.discoveryExhausted = true;
+        if (job.candidates.length === 0 && job.accepted.length === 0 && !job.run.providerError) {
+          job.run.providerError = "Planner and YouTube discovery returned no new usable titles.";
+        }
+      } else {
+        job.candidates = orderCandidatesForMix([...job.candidates, ...discovered]);
+        job.proposedCount += discovered.length;
+        job.run.summary.proposed = job.proposedCount;
+        for (const candidate of discovered) {
+          for (const key of candidateExclusionVariants(candidate.title)) job.knownKeys.push(key);
+        }
+        job.knownKeys = [...new Set(job.knownKeys)];
+      }
+    } catch (error) {
+      job.discoveryRounds += 1;
+      job.discoveryExhausted = true;
+      console.warn("Hybrid full-movie discovery failed:", (error as Error).message);
+    }
+    job.phase = nextPhaseAfterCandidates(job);
+    await saveUpcomingPrepareJob(job);
+    return jobInProgress(job);
+  }
+
+  if (job.phase === "upgrades") {
+    if (job.dryRun) {
+      job.phase = "finish";
+      await saveUpcomingPrepareJob(job);
+      return jobInProgress(job);
+    }
+    const state = await loadUpcomingState({ fresh: true });
+    const nextItem = state.items.find(
+      (item) => shouldUpgradeScheduledPoster(item, job.targetPublishAt) && !job.upgradedIds.includes(item.id),
+    );
+    if (!nextItem) {
+      job.phase = "finish";
+      await saveUpcomingPrepareJob(job);
+      return jobInProgress(job);
+    }
+    const upgraded = await upgradeScheduledPosterItem(nextItem);
+    if (upgraded.changed) {
+      const saved = await withUpcomingLock(
+        job.owner,
+        async (): Promise<boolean> => {
+          const latest = await loadUpcomingState({ fresh: true });
+          const items = latest.items.map((item) =>
+            item.id === nextItem.id ? upgraded.item : item,
+          );
+          await saveUpcomingState(
+            { ...latest, items },
+            "chore(upcoming): upgrade scheduled poster",
+          );
+          return true;
+        },
+        PREPARE_LOCK_TTL_MS,
+      );
+      if (saved === null) {
+        await saveUpcomingPrepareJob(job);
+        return {
+          ...jobInProgress(job),
+          progress: "Waiting for the queue lock to save the upgraded poster",
+        };
+      }
+    }
+    job.upgradedIds.push(nextItem.id);
+    await saveUpcomingPrepareJob(job);
+    return jobInProgress(job);
+  }
+
+  // finish
+  const run: UpcomingRun = {
+    ...job.run,
+    finishedAt: new Date().toISOString(),
+    summary: {
+      ...job.run.summary,
+      requested: job.targetCount,
+      proposed: job.proposedCount,
+      accepted: job.accepted.length,
+    },
+  };
+  run.status =
+    job.accepted.length === 0
+      ? "error"
+      : job.accepted.length >= Math.max(1, job.targetCount)
+        ? "ok"
+        : "partial";
+  if (job.accepted.length === 0 && !run.providerError) {
+    run.providerError =
+      "No proposed title passed free/embeddable trailer + movie + 9:16 poster verification.";
+  }
+  const message =
+    job.accepted.length > 0
+      ? `chore(upcoming): schedule ${job.accepted.length} title(s) for ${formatIstDate(job.targetPublishAt)}`
+      : "chore(upcoming): record prepare run";
+
+  const saved = await withUpcomingLock(
+    job.owner,
+    async (): Promise<boolean> => {
+      const state = await loadUpcomingState({ fresh: true });
+      await saveFinishedRun(run, state, job.accepted, job.dryRun, message);
+      await clearUpcomingPrepareJob();
+      return true;
+    },
+    PREPARE_LOCK_TTL_MS,
+  );
+  if (saved === null) {
+    await saveUpcomingPrepareJob(job).catch(() => {});
+    return {
+      ...jobInProgress(job),
+      progress: "Waiting for the queue lock to record the finished slate",
+    };
+  }
+
+  return {
+    run,
+    queued: job.dryRun ? 0 : job.accepted.length,
+    items: job.accepted,
+    dryRun: job.dryRun,
+    targetPublishAt: job.targetPublishAt,
+    jobId: job.id,
+    done: true,
+  };
 }
 
 export async function runUpcomingPrepare(
   options: UpcomingPrepareOptions = {},
 ): Promise<UpcomingPrepareOutcome> {
+  if (options.jobId) {
+    return advancePrepareJob(options.jobId);
+  }
+
   const now = options.now ?? new Date();
   const nowMs = now.getTime();
   const startedAt = new Date(nowMs).toISOString();
@@ -1318,355 +1922,16 @@ export async function runUpcomingPrepare(
 
   const outcome = await withUpcomingLock(
     owner,
-    async (): Promise<UpcomingPrepareOutcome> => {
-      const state = await loadUpcomingState();
-      const settings = state.settings;
-      const targetPublishAt = nextDropAt(nowMs, settings.dropHourIst).toISOString();
-      const scheduledForTarget = targetScheduledCount(state.items, targetPublishAt);
-
-      // Cron runs respect the planner window, the batch cap, the autoPrepare
-      // switch and the "already prepared" backoff. Admin runs go straight in.
-      if (initialTrigger === "cron" && !dryRun) {
-        const decision = autoPrepareDecision({
-          now: nowMs,
-          settings,
-          lastPrepare: lastPrepareRun(state),
-          scheduledForTarget,
-        });
-        if (decision.skip) {
-          return {
-            run: null,
-            queued: 0,
-            items: [],
-            skipped: decision.skip,
-            targetPublishAt: decision.targetPublishAt,
-          };
-        }
-      }
-
-      const requested = Math.max(
-        MIN_BATCH_SIZE,
-        Math.min(20, Number.isFinite(options.count) ? Math.trunc(options.count as number) : settings.batchSize),
-      );
-      const needed = Math.max(0, requested - scheduledForTarget);
-      const targetCount = dryRun ? Math.max(1, needed || requested) : needed;
-      if (needed === 0 && !dryRun) {
-        return {
-          run: null,
-          queued: 0,
-          items: [],
-          skipped: `${formatIstDate(targetPublishAt)} ${istParts(targetPublishAt).year} already has ${scheduledForTarget} title(s) scheduled.`,
-          targetPublishAt,
-        };
-      }
-
-      const run: UpcomingRun = {
-        id: `${nowMs.toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
-        kind: "prepare",
+    () =>
+      startPrepareJob({
+        options,
+        now,
+        nowMs,
         startedAt,
-        finishedAt: startedAt,
-        trigger: dryRun ? "dry-run" : initialTrigger,
-        provider: "none",
-        targetPublishAt,
-        status: "error",
-        summary: { ...emptyRunSummary(), requested: targetCount },
-        items: [],
-      };
-
-      const archive = await loadArchiveMovies();
-      const catalogTitles = archive.map((movie) => movie.title);
-      // Cross-run exclusion: everything already on TOTT, queued/published,
-      // or tried in a recent prepare run (including rejected titles). This is
-      // what stops Groq from re-proposing the same rejected film every hour.
-      const existingKeys = buildHistoryExclusionKeys({
-        catalogTitles,
-        items: state.items,
-        runs: state.runs,
-        nowMs,
-      });
-      const promptTitles = collectPromptExclusionTitles({
-        catalogTitles,
-        items: state.items,
-        runs: state.runs,
-        nowMs,
-      });
-      const usedVideoIds = new Set<string>();
-      for (const item of state.items) {
-        if (item.status === "cancelled") continue;
-        if (item.trailerVideoId) usedVideoIds.add(item.trailerVideoId);
-        if (item.movieVideoId) usedVideoIds.add(item.movieVideoId);
-      }
-
-      // 1) Slate from Groq (or the local dev fixture). Ask for headroom above
-      // the target so rejected/unembeddable picks do not leave the slate short.
-      const wantFromModel = Math.min(20, Math.max(targetCount, 1) + 4);
-      const devFixture =
-        process.env.NODE_ENV === "development" && options.devSlate !== undefined
-          ? options.devSlate
-          : undefined;
-
-      let rawText = "";
-      let provider = "groq";
-      let model = "";
-      let resolvedProvider: Awaited<ReturnType<typeof resolveGroqFirstProvider>> = null;
-
-      if (devFixture !== undefined) {
-        provider = "dev-fixture";
-        model = "fixture";
-        rawText = JSON.stringify(
-          Array.isArray(devFixture) ? { items: devFixture } : devFixture,
-        );
-      } else {
-        try {
-          resolvedProvider = await resolveGroqFirstProvider();
-        } catch (error) {
-          run.providerError = (error as Error).message.slice(0, 500);
-        }
-        if (!resolvedProvider) {
-          run.providerError =
-            run.providerError ||
-            "No AI provider key is configured. Add a Groq key in Admin → Settings or set GROQ_API_KEY.";
-          run.finishedAt = new Date().toISOString();
-          await finishRun(run, state, [], dryRun, "chore(upcoming): record failed prepare run").catch(
-            (error) => console.warn("Upcoming run could not be recorded:", (error as Error).message),
-          );
-          return { run, queued: 0, items: [], targetPublishAt };
-        }
-        provider = resolvedProvider.provider;
-        model = resolvedProvider.model;
-        const prompt = buildSlatePrompt({
-          count: wantFromModel,
-          targetPublishAt,
-          existingTitles: promptTitles.existing,
-          recentRejected: promptTitles.recentRejected,
-        });
-        try {
-          const result = await generateStructuredText(resolvedProvider, prompt);
-          rawText = result.text;
-          model = result.model || model;
-        } catch (error) {
-          run.provider = resolvedProvider.provider;
-          run.model = model;
-          run.providerError = (error as Error).message.slice(0, 500);
-          run.finishedAt = new Date().toISOString();
-          await finishRun(run, state, [], dryRun, "chore(upcoming): record failed prepare run").catch(
-            (error) => console.warn("Upcoming run could not be recorded:", (error as Error).message),
-          );
-          return { run, queued: 0, items: [], targetPublishAt };
-        }
-      }
-
-      run.provider = provider;
-      if (model) run.model = model;
-
-      // 2) Parse + filter the model's titles (the model never supplies URLs).
-      let parsed = parseSlate(rawText, wantFromModel);
-      let fresh = filterNewCandidates(parsed, existingKeys).filter(
-        (candidate) => !isTitleExcluded(candidate.title, existingKeys),
-      );
-
-      // Stale/duplicate slate: push the model once more with every title it
-      // just proposed listed as rejected before falling back to discovery.
-      if (fresh.length === 0 && devFixture === undefined && resolvedProvider) {
-        try {
-          const retry = await generateStructuredText(
-            resolvedProvider,
-            buildSlatePrompt({
-              count: wantFromModel,
-              targetPublishAt,
-              existingTitles: [
-                ...promptTitles.existing,
-                ...parsed.map((candidate) => candidate.title),
-              ],
-              recentRejected: [
-                ...promptTitles.recentRejected,
-                ...parsed.map((candidate) => candidate.title),
-              ],
-              retryAttempt: 1,
-            }),
-          );
-          model = retry.model || model;
-          const retryParsed = parseSlate(retry.text, wantFromModel);
-          const retryFresh = filterNewCandidates(retryParsed, existingKeys).filter(
-            (candidate) => !isTitleExcluded(candidate.title, existingKeys),
-          );
-          parsed = [...parsed, ...retryParsed];
-          if (retryFresh.length > 0) {
-            fresh = retryFresh;
-            rawText = retry.text;
-          }
-        } catch (error) {
-          console.warn("Upcoming slate retry failed:", (error as Error).message);
-        }
-      }
-
-      // Hybrid fallback: discover genuine full-movie uploads on YouTube when
-      // Groq only repeated used/rejected titles, returned fakes that fail web
-      // checks, or did not leave enough candidates for a full slate.
-      let discoveryExhausted = false;
-      const tryDiscovery = async (): Promise<number> => {
-        if (discoveryExhausted) return 0;
-        try {
-          const freshKeys = new Set<string>();
-          for (const candidate of fresh) {
-            for (const key of candidateExclusionVariants(candidate.title)) freshKeys.add(key);
-          }
-          const discovered = await discoverFullMovieCandidates({
-            now,
-            historyKeys: existingKeys,
-            existingTitleKeys: freshKeys,
-            maxCandidates: Math.max(12, wantFromModel * 2),
-          });
-          if (discovered.length === 0) discoveryExhausted = true;
-          if (discovered.length > 0) fresh = [...fresh, ...discovered];
-          return discovered.length;
-        } catch (error) {
-          discoveryExhausted = true;
-          console.warn("Hybrid full-movie discovery failed:", (error as Error).message);
-          return 0;
-        }
-      };
-
-      if (fresh.length === 0 && devFixture === undefined) await tryDiscovery();
-      run.summary.proposed = fresh.length;
-
-      if (fresh.length === 0) {
-        run.providerError = "Planner and YouTube discovery returned no new usable titles.";
-        run.status = "error";
-        run.finishedAt = new Date().toISOString();
-        await finishRun(run, state, [], dryRun, "chore(upcoming): record empty prepare run").catch(
-          (error) => console.warn("Upcoming run could not be recorded:", (error as Error).message),
-        );
-        return { run, queued: 0, items: [], targetPublishAt };
-      }
-
-      // 3) Deterministically verify assets and queue the accepted titles,
-      // interleaving language/industry buckets so the slate stays mixed.
-      const accepted: UpcomingMovie[] = [];
-      const target = targetCount;
-      const processedKeys = new Set<string>();
-      let queue = orderCandidatesForMix(fresh);
-      let discoveryAfterExhaustion = false;
-      while (accepted.length < target) {
-        if (queue.length === 0) {
-          if (discoveryAfterExhaustion || devFixture !== undefined) break;
-          discoveryAfterExhaustion = true;
-          const added = await tryDiscovery();
-          if (added === 0) break;
-          queue = orderCandidatesForMix(
-            fresh.filter((candidate) => {
-              const candidateKey = titleKey(candidate.title);
-              return candidateKey.length > 0 && !processedKeys.has(candidateKey);
-            }),
-          );
-          continue;
-        }
-        const candidate = queue.shift()!;
-        const key = titleKey(candidate.title);
-        if (!key || processedKeys.has(key)) continue;
-        processedKeys.add(key);
-        let verifiedCandidate = candidate;
-        let verifiedFacts: QualityFacts | null = null;
-        try {
-          const factsResult = await verifyCandidateFacts(candidate);
-          if (!factsResult.ok) {
-            run.items.push({
-              title: candidate.title,
-              ...(candidate.year ? { year: candidate.year } : {}),
-              action: "rejected",
-              reason: `Web check failed: ${factsResult.failures[0] ?? "film not verified"}`,
-              failures: factsResult.failures,
-            });
-            run.summary.rejected += 1;
-            continue;
-          }
-          verifiedCandidate = factsResult.candidate;
-          verifiedFacts = factsResult.facts;
-        } catch (error) {
-          const failures = [`web facts lookup failed: ${(error as Error).message}`];
-          run.items.push({
-            title: candidate.title,
-            ...(candidate.year ? { year: candidate.year } : {}),
-            action: "rejected",
-            reason: failures[0],
-            failures,
-          });
-          run.summary.rejected += 1;
-          continue;
-        }
-        let outcomeItem: CandidateOutcome;
-        try {
-          outcomeItem = await verifyCandidateAssets(verifiedCandidate, {
-            now,
-            publishAt: targetPublishAt,
-            usedVideoIds,
-            provider,
-            model: model || undefined,
-            trigger: run.trigger,
-            facts: verifiedFacts,
-          });
-        } catch (error) {
-          const failures = [`asset verification failed: ${(error as Error).message}`];
-          outcomeItem = {
-            item: null,
-            failures,
-            runItem: {
-              title: verifiedCandidate.title,
-              year: verifiedCandidate.year,
-              action: "rejected",
-              reason: failures[0],
-              failures,
-            },
-          };
-        }
-        run.items.push(outcomeItem.runItem);
-        if (outcomeItem.item) {
-          accepted.push(outcomeItem.item);
-        } else {
-          run.summary.rejected += 1;
-        }
-      }
-
-      run.summary.accepted = accepted.length;
-      run.status =
-        accepted.length === 0
-          ? "error"
-          : accepted.length >= Math.max(1, target)
-            ? "ok"
-            : "partial";
-      if (accepted.length === 0) {
-        run.providerError = "No proposed title passed free/embeddable trailer + movie + 9:16 poster verification.";
-      }
-      run.finishedAt = new Date().toISOString();
-
-      // Existing scheduled rows created before the 9:16 rule keep their queue
-      // slot; upgrade their posters in place so deploying this rule never
-      // wipes or hides titles already scheduled for the next drop.
-      let stateForSave = state;
-      if (!dryRun) {
-        try {
-          const upgraded = await upgradeScheduledPosters(state.items, targetPublishAt);
-          if (upgraded !== state.items) stateForSave = { ...state, items: upgraded };
-        } catch (error) {
-          console.warn("Legacy poster upgrade pass failed:", (error as Error).message);
-        }
-      }
-
-      await finishRun(
-        run,
-        stateForSave,
-        accepted,
         dryRun,
-        accepted.length > 0
-          ? `chore(upcoming): schedule ${accepted.length} title(s) for ${formatIstDate(targetPublishAt)}`
-          : "chore(upcoming): record prepare run",
-      );
-      if (dryRun) {
-        // Keep the run history, drop the fixture items.
-        return { run, queued: 0, items: accepted, dryRun: true, targetPublishAt };
-      }
-      return { run, queued: accepted.length, items: accepted, targetPublishAt };
-    },
+        initialTrigger,
+        owner,
+      }),
     PREPARE_LOCK_TTL_MS,
   );
 
@@ -1676,6 +1941,7 @@ export async function runUpcomingPrepare(
       queued: 0,
       items: [],
       locked: true,
+      done: true,
     };
   }
   return outcome;

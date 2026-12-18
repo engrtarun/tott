@@ -142,12 +142,44 @@ export async function readGitHubJson<T>(name: string, fallback: T): Promise<T> {
   }
 }
 
+/**
+ * Same as readGitHubJson but always hits GitHub. Used by the multi-step
+ * prepare job, where each Worker invocation must see the previous step's
+ * write even if an isolate still has a 30-second read-cache entry.
+ */
+export async function readGitHubJsonFresh<T>(name: string, fallback: T): Promise<T> {
+  const config = githubConfig();
+  if (!config) return fallback;
+
+  const content = await readContent(config, name);
+  if (!content) {
+    cacheSet(name, fallback);
+    return fallback;
+  }
+  try {
+    const value = JSON.parse(content.value) as T;
+    cacheSet(name, value);
+    return value;
+  } catch {
+    cacheSet(name, fallback);
+    return fallback;
+  }
+}
+
 export async function writeGitHubBinary(
   path: string,
   bytes: Uint8Array,
   message: string,
   /** Branch override; defaults to the configured state branch. */
   branch?: string,
+  options: {
+    /**
+     * The caller knows this path is new (for example a poster named after a
+     * fresh queue id). Skip the existence probe and try a direct create,
+     * falling back to a sha lookup only when GitHub says the file exists.
+     */
+    createOnly?: boolean;
+  } = {},
 ): Promise<void> {
   const config = githubConfig();
   if (!config) {
@@ -162,14 +194,18 @@ export async function writeGitHubBinary(
 
   for (let attempt = 0; attempt < 2; attempt += 1) {
     let sha: string | undefined;
-    try {
-      const existing = await fetch(
-        `${url}${target ? `?ref=${encodeURIComponent(target)}` : ""}`,
-        { headers: githubHeaders(config.token), signal: AbortSignal.timeout(20_000) },
-      );
-      if (existing.ok) sha = ((await existing.json()) as GitHubContent).sha;
-    } catch {
-      // Treat an unreadable existing file as a new one.
+    if (options.createOnly && attempt === 0) {
+      // Optimistic create: no GET, so a fresh poster costs one subrequest.
+    } else {
+      try {
+        const existing = await fetch(
+          `${url}${target ? `?ref=${encodeURIComponent(target)}` : ""}`,
+          { headers: githubHeaders(config.token), signal: AbortSignal.timeout(20_000) },
+        );
+        if (existing.ok) sha = ((await existing.json()) as GitHubContent).sha;
+      } catch {
+        // Treat an unreadable existing file as a new one.
+      }
     }
 
     const response = await fetch(url, {

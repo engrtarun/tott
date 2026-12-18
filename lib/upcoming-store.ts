@@ -3,7 +3,12 @@
 // here is server-only; pure rules live in lib/upcoming-schedule.ts.
 
 import { devStorageAvailable, readDevJson, writeDevJson } from "./dev-store";
-import { githubStorageAvailable, readGitHubJson, writeGitHubJson } from "./github-store";
+import {
+  githubStorageAvailable,
+  readGitHubJson,
+  readGitHubJsonFresh,
+  writeGitHubJson,
+} from "./github-store";
 import { getMongoClient } from "./mongodb";
 import type { StorageKind } from "./settings-store";
 import {
@@ -17,11 +22,14 @@ import {
 const DB_NAME = "tott_movies";
 const QUEUE_COLLECTION = "upcoming_queue";
 const LOCK_COLLECTION = "upcoming_locks";
+const JOB_COLLECTION = "upcoming_jobs";
 const QUEUE_ID = "current";
 const LOCK_ID = "queue";
+const JOB_ID = "prepare";
 
 const DEV_QUEUE = "upcoming-queue.json";
 const DEV_LOCK = "upcoming-lock.json";
+const DEV_JOB = "upcoming-prepare-job.json";
 
 export type PublishedQueueMovie = {
   id: string;
@@ -56,6 +64,7 @@ export function upcomingCatalogPersists(): boolean {
 
 type QueueDoc = UpcomingState & { _id?: string };
 type LockDoc = { _id: string; owner: string; expiresAt: Date; startedAt: Date };
+type JobDoc = Record<string, unknown> & { _id?: string };
 
 function cleanup(state: UpcomingState, now = Date.now()): UpcomingState {
   return {
@@ -75,7 +84,9 @@ async function mongoLocks() {
   return client.db(DB_NAME).collection<LockDoc>(LOCK_COLLECTION);
 }
 
-export async function loadUpcomingState(): Promise<UpcomingState> {
+export async function loadUpcomingState(
+  options: { fresh?: boolean } = {},
+): Promise<UpcomingState> {
   if (process.env.MONGODB_URI) {
     try {
       const collection = await mongoQueue();
@@ -88,7 +99,9 @@ export async function loadUpcomingState(): Promise<UpcomingState> {
 
   if (githubStorageAvailable()) {
     try {
-      const stored = await readGitHubJson<unknown>(DEV_QUEUE, null);
+      const stored = options.fresh
+        ? await readGitHubJsonFresh<unknown>(DEV_QUEUE, null)
+        : await readGitHubJson<unknown>(DEV_QUEUE, null);
       if (stored) return cleanup(normalizeUpcomingState(stored));
     } catch (error) {
       console.warn("GitHub upcoming queue could not be read:", (error as Error).message);
@@ -137,6 +150,118 @@ export async function saveUpcomingState(
   throw new Error(
     "No writable storage. Next on ToTT needs MONGODB_URI or GITHUB_TOKEN + GITHUB_REPO to save its queue.",
   );
+}
+
+/* -------------------------------------------------------------------------- */
+/* Multi-step prepare job                                                      */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * The planner now runs as a sequence of small Worker invocations (one
+ * candidate per call) so every step stays well under Cloudflare's subrequest
+ * limit. The in-flight job is persisted here between calls; the queue itself
+ * is only written when the job finishes.
+ */
+export async function loadUpcomingPrepareJob<T>(): Promise<T | null> {
+  if (process.env.MONGODB_URI) {
+    try {
+      const client = await getMongoClient();
+      const doc = await client
+        .db(DB_NAME)
+        .collection<JobDoc>(JOB_COLLECTION)
+        .findOne({ _id: JOB_ID });
+      if (doc) {
+        const job = { ...doc } as Record<string, unknown>;
+        delete job._id;
+        return normalizePrepareJob(job) as T;
+      }
+      return null;
+    } catch (error) {
+      console.warn("Upcoming prepare job could not be read from MongoDB:", (error as Error).message);
+      return null;
+    }
+  }
+
+  if (githubStorageAvailable()) {
+    try {
+      const stored = await readGitHubJsonFresh<unknown>(DEV_JOB, null);
+      return stored ? (normalizePrepareJob(stored) as T) : null;
+    } catch (error) {
+      console.warn("Upcoming prepare job could not be read from GitHub:", (error as Error).message);
+      return null;
+    }
+  }
+
+  if (devStorageAvailable()) {
+    try {
+      const stored = await readDevJson<unknown>(DEV_JOB, null);
+      return stored ? (normalizePrepareJob(stored) as T) : null;
+    } catch (error) {
+      console.warn("Upcoming prepare job could not be read locally:", (error as Error).message);
+      return null;
+    }
+  }
+
+  return null;
+}
+
+export async function saveUpcomingPrepareJob(job: unknown): Promise<void> {
+  if (process.env.MONGODB_URI) {
+    const client = await getMongoClient();
+    await client
+      .db(DB_NAME)
+      .collection<JobDoc>(JOB_COLLECTION)
+      .updateOne({ _id: JOB_ID }, { $set: job as Record<string, unknown> }, { upsert: true });
+    return;
+  }
+
+  if (githubStorageAvailable()) {
+    await writeGitHubJson(DEV_JOB, job, "chore(upcoming): prepare job progress");
+    return;
+  }
+
+  if (devStorageAvailable()) {
+    await writeDevJson(DEV_JOB, job);
+    return;
+  }
+
+  throw new Error("No writable storage for the Next on ToTT prepare job.");
+}
+
+export async function clearUpcomingPrepareJob(): Promise<void> {
+  if (process.env.MONGODB_URI) {
+    try {
+      const client = await getMongoClient();
+      await client.db(DB_NAME).collection<JobDoc>(JOB_COLLECTION).deleteOne({ _id: JOB_ID });
+    } catch {
+      // best effort
+    }
+    return;
+  }
+
+  if (githubStorageAvailable()) {
+    try {
+      await writeGitHubJson(DEV_JOB, null, "chore(upcoming): clear prepare job");
+    } catch {
+      // best effort; the next finish tick is idempotent and retries the clear
+    }
+    return;
+  }
+
+  if (devStorageAvailable()) {
+    try {
+      await writeDevJson(DEV_JOB, null);
+    } catch {
+      // best effort
+    }
+  }
+}
+
+function normalizePrepareJob(value: unknown): unknown {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+  const raw = value as { id?: unknown; phase?: unknown };
+  if (typeof raw.id !== "string" || typeof raw.phase !== "string") return null;
+  return value;
 }
 
 /* -------------------------------------------------------------------------- */

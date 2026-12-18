@@ -68,9 +68,37 @@ jobs:
           # The endpoint gates itself: it only prepares inside the planner
           # window, respects autoPrepare / batch size, and backs off for
           # 45 minutes after a failed run or 18 hours after a completed slate.
-          curl --fail-with-body --silent --show-error \
-            --max-time 2700 \
+          #
+          # A full slate is verified across many small Worker invocations
+          # (persisted prepare job) so each request stays under Cloudflare's
+          # subrequest limit. Advance the job until it reports done.
+          payload="{\"trigger\":\"cron\",\"force\":${FORCE_PREPARE}}"
+          response=$(curl --fail-with-body --silent --show-error \
+            --max-time 300 \
             -X POST "${TOTT_SITE_URL%/}/api/upcoming/prepare" \
             -H "Authorization: Bearer $CRON_SECRET" \
             -H "Content-Type: application/json" \
-            -d "{\"trigger\":\"cron\",\"force\":${FORCE_PREPARE}}"
+            -d "$payload")
+          echo "$response"
+          job_id=$(printf '%s' "$response" | jq -r '.jobId // empty')
+          done_flag=$(printf '%s' "$response" | jq -r 'if .done == false then "false" else "true" end')
+          attempt=0
+          while [ "$done_flag" = "false" ] && [ -n "$job_id" ] && [ "$attempt" -lt 160 ]; do
+            attempt=$((attempt + 1))
+            sleep 1
+            response=$(curl --fail-with-body --silent --show-error \
+              --max-time 300 \
+              -X POST "${TOTT_SITE_URL%/}/api/upcoming/prepare" \
+              -H "Authorization: Bearer $CRON_SECRET" \
+              -H "Content-Type: application/json" \
+              -d "{\"jobId\":\"${job_id}\"}")
+            echo "$response"
+            next_job_id=$(printf '%s' "$response" | jq -r '.jobId // empty')
+            if [ -n "$next_job_id" ]; then job_id="$next_job_id"; fi
+            done_flag=$(printf '%s' "$response" | jq -r 'if .done == false then "false" else "true" end')
+          done
+          if [ "$done_flag" != "true" ]; then
+            echo "Prepare job did not finish within ${attempt} steps."
+            exit 1
+          fi
+          printf '%s' "$response" | jq -e 'if .ok == false or .stale == true or .locked == true or (.run and .run.status == "error") then false else true end' > /dev/null

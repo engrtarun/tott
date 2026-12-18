@@ -33,8 +33,12 @@ export async function storeHeroArtwork(id: string, image: GeneratedImage): Promi
 }
 
 /** Persists a 2:3 card poster generated from a YouTube thumbnail. */
-export async function storeMoviePoster(id: string, image: GeneratedImage): Promise<string> {
-  return storeImage("posters", id, image);
+export async function storeMoviePoster(
+  id: string,
+  image: GeneratedImage,
+  options: { unique?: boolean } = {},
+): Promise<string> {
+  return storeImage("posters", id, image, options);
 }
 
 /** Local-only fallback: the repo checkout itself is the storage. */
@@ -63,6 +67,7 @@ async function storeImage(
   kind: "hero" | "posters",
   id: string,
   image: GeneratedImage,
+  options: { unique?: boolean } = {},
 ): Promise<string> {
   const decoded = decodeDataUrl(image.dataUrl);
   if (!decoded || decoded.bytes.length === 0) {
@@ -74,12 +79,16 @@ async function storeImage(
   if (githubConfig()) {
     const branch = artworkBranch();
     const dir = `public/artwork/${kind}`;
+    // Planner queue ids include a timestamp + random suffix, so the path is
+    // guaranteed new: one optimistic PUT instead of GET + PUT + directory list.
     await writeGitHubBinary(
       `${dir}/${file}`,
       decoded.bytes,
       `artwork: ${kind} image for ${id}`,
       branch,
+      { createOnly: options.unique === true },
     );
+    if (options.unique) return `/api/artwork/${kind}/${file}`;
     // Prune: regenerating the same id in another format must not leave the
     // old bytes behind. Rejected candidates never reach this function at all
     // (persist runs only when the admin accepts a render), so this is the
