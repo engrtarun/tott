@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:50:10.523Z",
-  "expiresAt": "2026-12-18T17:10:10.523Z",
+  "updatedAt": "2026-12-18T16:50:18.132Z",
+  "expiresAt": "2026-12-18T17:10:18.132Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 32,
       "accepted": 0,
-      "rejected": 19,
+      "rejected": 20,
       "published": 0,
       "failed": 0
     },
@@ -239,6 +239,16 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Magadheera 2\" (2025) on Wikipedia"
         ]
+      },
+      {
+        "title": "Lucky Baskhar Hindi",
+        "year": "2024",
+        "action": "rejected",
+        "reason": "Full movie not verified: no matching full movie found on YouTube",
+        "failures": [
+          "no matching full movie found on YouTube"
+        ],
+        "trailerVideoId": "w8EDX5KqFLg"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1064,50 +1074,6 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Lucky Baskhar Hindi",
-      "year": "2025",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "Lucky Baskhar Hindi",
-      "year": "2024",
-      "description": "Lucky Baskhar (stylised as LUCKY BASKHA₹) is a 2024 Indian Telugu-language black comedy heist drama film written and directed by Venky Atluri. Produced by Sithara Entertainments, Fortune Four Cinema and Srikara Studios, the film stars Dulquer Salmaan in the titular role, alongside Meenakshi Chaudhary, Tinnu Anand, P.…",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Venky Atluri",
-      "stars": "{{Plain list| * Dulquer Salmaan * Meenakshi Chaudhary"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Lucky Baskhar",
-      "year": "2024",
-      "runtimeMinutes": 151,
-      "director": "Venky Atluri",
-      "stars": "{{Plain list| * Dulquer Salmaan * Meenakshi Chaudhary",
-      "overview": "Lucky Baskhar (stylised as LUCKY BASKHA₹) is a 2024 Indian Telugu-language black comedy heist drama film written and directed by Venky Atluri. Produced by Sithara Entertainments, Fortune Four Cinema and Srikara Studios, the film stars Dulquer Salmaan in the titular role, alongside Meenakshi Chaudhary, Tinnu Anand, P.…",
-      "language": "Telugu",
-      "url": "https://en.wikipedia.org/wiki/Lucky_Baskhar"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "w8EDX5KqFLg",
-        "title": "LUCKY BASKHAR (Hindi) - Trailer | Dulquer Salmaan, Meenakshi | VenkyAtluri | GVPrakash | NagaVamsi",
-        "channel": "Haarika & Hassine Creations",
-        "durationSeconds": 151,
-        "score": 115
-      },
-      "description": "#LuckyBaskhar is our upcoming film Starring Dulquer Salmaan, Meenakshi Chaudhary in Lead Roles. Written & Directed by Venky Atluri. Music by GV Prakash Kumar. Cinematography by Nimish Ravi. Editing by Navin Nooli. Produced by Naga Vamsi S & Sai Soujanya Under Sithara Entertainments & Fortune Four Cinemas. Presented by Srikara Studios. Releasing this October 31st in Telugu, Malayalam, Hindi, Tamil & Kannada Languages.\n\nCast & Crew Details:\n\nMovie: Lucky Baskhar \nStars: Dulquer Salmaan, Meenakshi "
-    }
-  },
+  "pending": null,
   "phase": "candidates"
 }
