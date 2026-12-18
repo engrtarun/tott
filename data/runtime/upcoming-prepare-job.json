@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:52:23.930Z",
-  "expiresAt": "2026-12-18T17:12:23.930Z",
+  "updatedAt": "2026-12-18T16:52:29.857Z",
+  "expiresAt": "2026-12-18T17:12:29.857Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -1370,7 +1370,7 @@
         "Haryanvi"
       ]
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Licence (",
       "year": "1989",
@@ -1403,7 +1403,19 @@
         "score": 110
       },
       "description": "Subscribe to TRAILERS: http://bit.ly/sxaw6h\nSubscribe to COMING SOON: http://bit.ly/H2vZUn\nSubscribe to CLASSIC TRAILERS: http://bit.ly/1u43jDe\nLike us on FACEBOOK: http://goo.gl/dHs73\nFollow us on TWITTER: http://bit.ly/1ghOWmt\nLicence to Kill (1989) Official Trailer - Timothy Dalton James Bond Movie Hd\n\nA vengeful British spy goes rogue and sets off to unleash vengeance on a drug lord who tortured his best friend, a CIA agent, and left him for dead and murdered his bride after he helped captur"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "l6MpBBSncMc",
+        "title": "License full movie massom sharma #massomsharma #licence #movie  #viral #trending @tseries ",
+        "channel": "cartoon style ",
+        "durationSeconds": 7741,
+        "score": 75
+      },
+      "minutes": 129
+    },
+    "itemId": "up-mxt7zopcini8qq-licence"
   },
   "phase": "candidates"
 }
