@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:49:18.978Z",
-  "expiresAt": "2026-12-18T17:09:18.978Z",
+  "updatedAt": "2026-12-18T16:49:28.570Z",
+  "expiresAt": "2026-12-18T17:09:28.570Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 32,
       "accepted": 0,
-      "rejected": 15,
+      "rejected": 16,
       "published": 0,
       "failed": 0
     },
@@ -201,20 +201,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Valley No.1\" (2026) on Wikipedia"
         ]
+      },
+      {
+        "title": "New Hindi Movie : Scam",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"New Hindi Movie : Scam\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"New Hindi Movie : Scam\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "New Hindi Movie : Scam",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Fighter",
       "year": "",
@@ -1048,7 +1047,8 @@
     "blackadam",
     "mehmaan",
     "newreleasedhindi",
-    "valleyno1"
+    "valleyno1",
+    "newhindimoviescam"
   ],
   "accepted": [],
   "usedVideoIds": [
