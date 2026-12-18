@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T18:16:37.706Z",
   "now": "2026-12-18T18:16:37.706Z",
-  "updatedAt": "2026-12-18T18:17:50.883Z",
-  "expiresAt": "2026-12-18T18:37:50.883Z",
+  "updatedAt": "2026-12-18T18:17:54.443Z",
+  "expiresAt": "2026-12-18T18:37:54.443Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -23,7 +23,7 @@
     "status": "error",
     "summary": {
       "requested": 8,
-      "proposed": 12,
+      "proposed": 35,
       "accepted": 0,
       "rejected": 12,
       "published": 0,
@@ -165,8 +165,228 @@
     ],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [],
-  "proposedCount": 12,
+  "candidates": [
+    {
+      "title": "Sangarsh(संघर्ष)",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "घर क्लेश",
+      "year": "",
+      "description": "",
+      "language": "Haryanvi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Haryanvi"
+      ]
+    },
+    {
+      "title": "The Extraction",
+      "year": "2026",
+      "description": "",
+      "language": "English",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Hollywood"
+      ]
+    },
+    {
+      "title": "Krishnamma Latest Telugu Action Drama",
+      "year": "",
+      "description": "",
+      "language": "Telugu",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Hindi Dubbed Action Thriller",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Hollywood Sci-Fi Thriller",
+      "year": "2016",
+      "description": "",
+      "language": "English",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Hollywood"
+      ]
+    },
+    {
+      "title": "Avatar 3",
+      "year": "2025",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Troll",
+      "year": "",
+      "description": "",
+      "language": "English",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Hollywood"
+      ]
+    },
+    {
+      "title": "Raththam",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Hollywood",
+      "year": "2026",
+      "description": "",
+      "language": "English",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Hollywood"
+      ]
+    },
+    {
+      "title": "Inkheart",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "City of Zombie",
+      "year": "2026",
+      "description": "",
+      "language": "English",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Hollywood"
+      ]
+    },
+    {
+      "title": "Toxic New Released Hindi",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Bellamkonda Sreenivas&#39;s BHAIRAVAM",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Superhit South Action Hindi",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Kingdom",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "TN 2026 - Hindi",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "2026 New Hindi",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "SECRET GUARD (Hindi Dubbed)",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "DRAGON New South Hindi",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Superhit Action Hindi",
+      "year": "2025",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "2026 New Released South Hindi Dubbed Action",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Extra Ordinary Man Hindi",
+      "year": "2025",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    }
+  ],
+  "proposedCount": 35,
   "historyKeys": [
     "murder2",
     "jannat",
@@ -860,7 +1080,31 @@
     "traintobusanpresentspeninsula",
     "superdeluxe",
     "baahubalithebeginning",
-    "jattandjuliet2"
+    "jattandjuliet2",
+    "sangarshसंघर्ष",
+    "घरक्लेश",
+    "hindidubbedactionthriller",
+    "theextraction",
+    "extraction",
+    "avatar3",
+    "raththam",
+    "hollywoodscifithriller",
+    "troll",
+    "hollywood",
+    "inkheart",
+    "cityofzombie",
+    "krishnammalatestteluguactiondrama",
+    "toxicnewreleasedhindi",
+    "bellamkondasreenivasand39sbhairavam",
+    "superhitsouthactionhindi",
+    "kingdom",
+    "tn2026hindi",
+    "2026newhindi",
+    "secretguardhindidubbed",
+    "dragonnewsouthhindi",
+    "superhitactionhindi",
+    "2026newreleasedsouthhindidubbedaction",
+    "extraordinarymanhindi"
   ],
   "processedKeys": [
     "3idiots",
@@ -889,9 +1133,9 @@
     "Lm8p5rlrSkY",
     "VSuF_hK3qMI"
   ],
-  "discoveryRounds": 0,
+  "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
   "pending": null,
-  "phase": "discover"
+  "phase": "candidates"
 }
