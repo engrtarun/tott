@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:52:02.985Z",
-  "expiresAt": "2026-12-18T17:12:02.985Z",
+  "updatedAt": "2026-12-18T16:52:10.416Z",
+  "expiresAt": "2026-12-18T17:12:10.416Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -23,7 +23,7 @@
     "status": "error",
     "summary": {
       "requested": 8,
-      "proposed": 32,
+      "proposed": 56,
       "accepted": 0,
       "rejected": 32,
       "published": 0,
@@ -368,8 +368,257 @@
     ],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [],
-  "proposedCount": 32,
+  "candidates": [
+    {
+      "title": "Aliyan",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Licence (",
+      "year": "",
+      "description": "",
+      "language": "Haryanvi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Haryanvi"
+      ]
+    },
+    {
+      "title": "THE ASSASSIN - Hollywood Hindi",
+      "year": "",
+      "description": "",
+      "language": "Korean",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Korean"
+      ]
+    },
+    {
+      "title": "Hindi Dubbed Thriller",
+      "year": "",
+      "description": "",
+      "language": "English",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Hollywood"
+      ]
+    },
+    {
+      "title": "Avatar 3",
+      "year": "2025",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Bajhin Ka Dard",
+      "year": "",
+      "description": "",
+      "language": "Haryanvi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Haryanvi"
+      ]
+    },
+    {
+      "title": "The Roundup: Punishment Hindi",
+      "year": "",
+      "description": "",
+      "language": "Korean",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Korean"
+      ]
+    },
+    {
+      "title": "HEERE KI TALWAR - Hindi DUB",
+      "year": "",
+      "description": "",
+      "language": "English",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Hollywood"
+      ]
+    },
+    {
+      "title": "Vishwanath and Sons",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Saath साथ",
+      "year": "",
+      "description": "",
+      "language": "Haryanvi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Haryanvi"
+      ]
+    },
+    {
+      "title": "Secret Mission",
+      "year": "",
+      "description": "",
+      "language": "Korean",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Korean"
+      ]
+    },
+    {
+      "title": "American Sophomore",
+      "year": "",
+      "description": "",
+      "language": "English",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Hollywood"
+      ]
+    },
+    {
+      "title": "Extra Ordinary Man Hindi",
+      "year": "2025",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Anjali Raghav",
+      "year": "",
+      "description": "",
+      "language": "Haryanvi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Haryanvi"
+      ]
+    },
+    {
+      "title": "Korean Thriller Movie",
+      "year": "2022",
+      "description": "",
+      "language": "Korean",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Korean"
+      ]
+    },
+    {
+      "title": "Aaron Eckhart",
+      "year": "2026",
+      "description": "",
+      "language": "English",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Hollywood"
+      ]
+    },
+    {
+      "title": "Drishyam 3",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Banjh Ka Dard",
+      "year": "2026",
+      "description": "",
+      "language": "Haryanvi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Haryanvi"
+      ]
+    },
+    {
+      "title": "American Mummy",
+      "year": "",
+      "description": "",
+      "language": "English",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Hollywood"
+      ]
+    },
+    {
+      "title": "2026 New Hindi",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Ghamand",
+      "year": "",
+      "description": "",
+      "language": "Haryanvi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Haryanvi"
+      ]
+    },
+    {
+      "title": "THE ONE",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Dhakad Bahu - धाकड़ बहु (",
+      "year": "",
+      "description": "",
+      "language": "Haryanvi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Haryanvi"
+      ]
+    },
+    {
+      "title": "Sachi Mohabbat (सच्ची मोहब्बत) Dhanush New Hindi",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    }
+  ],
+  "proposedCount": 56,
   "historyKeys": [
     "murder2",
     "jannat",
@@ -1040,7 +1289,34 @@
     "bellamkondasreenivasand39sranveeram",
     "karuppuhindi",
     "salaar2",
-    "southaction"
+    "southaction",
+    "aliyan",
+    "avatar3",
+    "vishwanathandsons",
+    "extraordinarymanhindi",
+    "drishyam3",
+    "2026newhindi",
+    "licence",
+    "bajhinkadard",
+    "saathसाथ",
+    "anjaliraghav",
+    "banjhkadard",
+    "ghamand",
+    "dhakadbahuधाकड़बहु",
+    "hindidubbedthriller",
+    "theone",
+    "one",
+    "heerekitalwarhindidub",
+    "americansophomore",
+    "theassassinhollywoodhindi",
+    "assassinhollywoodhindi",
+    "sachimohabbatसच्चीमोहब्बतdhanushnewhindi",
+    "therounduppunishmenthindi",
+    "rounduppunishmenthindi",
+    "aaroneckhart",
+    "americanmummy",
+    "secretmission",
+    "koreanthrillermovie"
   ],
   "processedKeys": [
     "khoslakaghosla",
@@ -1089,9 +1365,9 @@
     "Lm8p5rlrSkY",
     "VSuF_hK3qMI"
   ],
-  "discoveryRounds": 1,
+  "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
   "pending": null,
-  "phase": "discover"
+  "phase": "candidates"
 }
