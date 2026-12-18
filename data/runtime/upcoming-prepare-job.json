@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:53:03.127Z",
-  "expiresAt": "2026-12-18T17:13:03.127Z",
+  "updatedAt": "2026-12-18T16:53:07.721Z",
+  "expiresAt": "2026-12-18T17:13:07.721Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 56,
       "accepted": 0,
-      "rejected": 38,
+      "rejected": 39,
       "published": 0,
       "failed": 0
     },
@@ -417,22 +417,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Bajhin Ka Dard\" on Wikipedia"
         ]
+      },
+      {
+        "title": "The Roundup: Punishment Hindi",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"The Roundup: Punishment Hindi\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"The Roundup: Punishment Hindi\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "The Roundup: Punishment Hindi",
-      "year": "",
-      "description": "",
-      "language": "Korean",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Korean"
-      ]
-    },
     {
       "title": "HEERE KI TALWAR - Hindi DUB",
       "year": "",
@@ -1347,7 +1344,8 @@
     "theassassinhollywoodhindi",
     "hindidubbedthriller",
     "avatar3",
-    "bajhinkadard"
+    "bajhinkadard",
+    "therounduppunishmenthindi"
   ],
   "accepted": [],
   "usedVideoIds": [
