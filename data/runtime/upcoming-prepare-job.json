@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T18:16:37.706Z",
   "now": "2026-12-18T18:16:37.706Z",
-  "updatedAt": "2026-12-18T18:18:01.556Z",
-  "expiresAt": "2026-12-18T18:38:01.556Z",
+  "updatedAt": "2026-12-18T18:18:05.574Z",
+  "expiresAt": "2026-12-18T18:38:05.574Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 35,
       "accepted": 0,
-      "rejected": 14,
+      "rejected": 15,
       "published": 0,
       "failed": 0
     },
@@ -177,22 +177,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"घर क्लेश\" on Wikipedia"
         ]
+      },
+      {
+        "title": "The Extraction",
+        "year": "2026",
+        "action": "rejected",
+        "reason": "Web check failed: release year mismatch: planner said 2026, web says 2015 (wikipedia-en)",
+        "failures": [
+          "release year mismatch: planner said 2026, web says 2015 (wikipedia-en)"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "The Extraction",
-      "year": "2026",
-      "description": "",
-      "language": "English",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Hollywood"
-      ]
-    },
     {
       "title": "Krishnamma Latest Telugu Action Drama",
       "year": "",
@@ -1116,7 +1114,8 @@
     "barfi",
     "jattandjuliet2",
     "sangarshसंघर्ष",
-    "घरक्लेश"
+    "घरक्लेश",
+    "theextraction"
   ],
   "accepted": [],
   "usedVideoIds": [
