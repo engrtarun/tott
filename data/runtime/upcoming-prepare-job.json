@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:51:32.177Z",
-  "expiresAt": "2026-12-18T17:11:32.177Z",
+  "updatedAt": "2026-12-18T16:51:40.097Z",
+  "expiresAt": "2026-12-18T17:11:40.097Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 32,
       "accepted": 0,
-      "rejected": 28,
+      "rejected": 29,
       "published": 0,
       "failed": 0
     },
@@ -329,20 +329,19 @@
         ],
         "trailerVideoId": "ADmHDhJuZQM",
         "movieVideoId": "Ivq1iiJx0XU"
+      },
+      {
+        "title": "Bellamkonda Sreenivas&#39;s RANVEERAM",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Bellamkonda Sreenivas&#39;s RANVEERAM\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Bellamkonda Sreenivas&#39;s RANVEERAM\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Bellamkonda Sreenivas&#39;s RANVEERAM",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Karuppu Hindi",
       "year": "2026",
@@ -1072,7 +1071,8 @@
     "raththam",
     "ramcharannewreleaseaction",
     "ak65",
-    "satyam"
+    "satyam",
+    "bellamkondasreenivasand39sranveeram"
   ],
   "accepted": [],
   "usedVideoIds": [
