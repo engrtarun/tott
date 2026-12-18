@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-18T16:46:08.592Z",
   "now": "2026-12-18T16:46:08.592Z",
-  "updatedAt": "2026-12-18T16:53:58.804Z",
-  "expiresAt": "2026-12-18T17:13:58.804Z",
+  "updatedAt": "2026-12-18T16:54:03.472Z",
+  "expiresAt": "2026-12-18T17:14:03.472Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 56,
       "accepted": 0,
-      "rejected": 43,
+      "rejected": 44,
       "published": 0,
       "failed": 0
     },
@@ -465,22 +465,20 @@
         ],
         "trailerVideoId": "G79lVdP01Fs",
         "movieVideoId": "L8sw_JW-1vY"
+      },
+      {
+        "title": "American Sophomore",
+        "year": "1929",
+        "action": "rejected",
+        "reason": "Trailer not verified: no matching trailer found on YouTube",
+        "failures": [
+          "no matching trailer found on YouTube"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "American Sophomore",
-      "year": "",
-      "description": "",
-      "language": "English",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Hollywood"
-      ]
-    },
     {
       "title": "Extra Ordinary Man Hindi",
       "year": "2025",
@@ -1347,7 +1345,8 @@
     "heerekitalwarhindidub",
     "vishwanathandsons",
     "saathसाथ",
-    "secretmission"
+    "secretmission",
+    "americansophomore"
   ],
   "accepted": [],
   "usedVideoIds": [
