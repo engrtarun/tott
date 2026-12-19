@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:41:00.614Z",
   "now": "2026-12-19T02:41:00.614Z",
-  "updatedAt": "2026-12-19T02:45:39.967Z",
-  "expiresAt": "2026-12-19T03:05:39.967Z",
+  "updatedAt": "2026-12-19T02:45:49.591Z",
+  "expiresAt": "2026-12-19T03:05:49.591Z",
   "targetPublishAt": "2026-12-20T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 16,
       "accepted": 2,
-      "rejected": 10,
+      "rejected": 11,
       "published": 0,
       "failed": 0
     },
@@ -179,6 +179,23 @@
         "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-3-idiots.jpg",
         "trailerVideoId": "K0eDlFX9GMc",
         "movieVideoId": "lWvqPZeL8Lw"
+      },
+      {
+        "title": "Arjun Reddy",
+        "year": "2017",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie d_gWr0r0fGE: upload title has no explicit Full Movie marker; runtime 160m is 88% of the verified 182m film runtime",
+        "failures": [
+          "movie d_gWr0r0fGE: upload title has no explicit Full Movie marker; runtime 160m is 88% of the verified 182m film runtime",
+          "movie USmoJKk48zM: upload title has no explicit Full Movie marker; runtime 158m is 87% of the verified 182m film runtime",
+          "movie 8LEtgxEcGpI: upload title has no explicit Full Movie marker; runtime 146m is 80% of the verified 182m film runtime",
+          "movie hL217DreSno: runtime 143m is 78% of the verified 182m film runtime",
+          "movie _LlvK0PsULI: runtime 139m is 76% of the verified 182m film runtime",
+          "movie 2J2RojAXVto: runtime 158m is 87% of the verified 182m film runtime; match score 55 is below the 65 threshold",
+          "movie VgGqmD1MMgI: upload title has no explicit Full Movie marker",
+          "movie UyYAe0DPViI: upload title has no explicit Full Movie marker; runtime 134m is 74% of the verified 182m film runtime"
+        ],
+        "trailerVideoId": "aozErj9NqeE"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1099,53 +1116,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Arjun Reddy",
-      "year": "2017",
-      "description": "A brilliant but self‑destructive medical student spirals after a breakup.",
-      "language": "Telugu",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Sandeep Reddy Vanga",
-      "stars": "Vijay Deverakonda, Shalini Pandey"
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "Arjun Reddy",
-      "year": "2017",
-      "description": "Arjun Reddy is a 2017 Indian Telugu-language romantic drama film written and directed by Sandeep Reddy Vanga (in his directorial debut), and produced by his brother Pranay Reddy Vanga's company Bhadrakali Pictures. The film stars Vijay Deverakonda and Shalini Pandey while Rahul Ramakrishna, Jia Sharma, Sanjay Swaroop…",
-      "language": "Telugu",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Sandeep Reddy Vanga",
-      "stars": "{{plainlist| *Vijay Deverakonda *Shalini Pandey"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Arjun Reddy",
-      "year": "2017",
-      "runtimeMinutes": 182,
-      "director": "Sandeep Reddy Vanga",
-      "stars": "{{plainlist| *Vijay Deverakonda *Shalini Pandey",
-      "overview": "Arjun Reddy is a 2017 Indian Telugu-language romantic drama film written and directed by Sandeep Reddy Vanga (in his directorial debut), and produced by his brother Pranay Reddy Vanga's company Bhadrakali Pictures. The film stars Vijay Deverakonda and Shalini Pandey while Rahul Ramakrishna, Jia Sharma, Sanjay Swaroop…",
-      "language": "Telugu",
-      "url": "https://en.wikipedia.org/wiki/Arjun_Reddy",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/4/46/Arjun_Reddy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "aozErj9NqeE",
-        "title": "Arjun Reddy Movie Theatrical Trailer | Vijay Deverakonda | Shalini | Radhan | Bhadrakali Pictures",
-        "channel": "Bhadrakali Pictures",
-        "durationSeconds": 195,
-        "score": 105
-      },
-      "description": "Arjun Reddy Telugu Movie Theatrical Trailer on Bhadrakali Pictures. Arjun Reddy Telugu Movie ft. Vijay Devarakonda and Shalini Pandey. Music by Radhan. Directed by Sandeep Vanga & Produced by Pranay Reddy Vanga on Bhadrakali Pictures banner. #ArjunReddy #VijayDevarakonda #Shalini #Radhan #ArjunReddyTheatricalTrailer\n\nArjun Reddy movie also stars Kanchana, Sanjay Swaroop, Kamal Kamaraju, Gopinath Bhat, Jia Sharma, Amit Sharma, Priyadarshi and others.\n\nMovie Details :\nMovie: Arjun Reddy\nCast: Vija"
-    }
-  },
+  "pending": null,
   "phase": "candidates"
 }
