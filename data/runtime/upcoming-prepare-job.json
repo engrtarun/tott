@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:41:00.614Z",
   "now": "2026-12-19T02:41:00.614Z",
-  "updatedAt": "2026-12-19T02:48:36.364Z",
-  "expiresAt": "2026-12-19T03:08:36.364Z",
+  "updatedAt": "2026-12-19T02:48:42.512Z",
+  "expiresAt": "2026-12-19T03:08:42.512Z",
   "targetPublishAt": "2026-12-20T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1552,7 +1552,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Tanu Weds Manu Returns",
       "year": "2015",
@@ -1586,7 +1586,19 @@
         "score": 110
       },
       "description": "Stream & watch back to back Full Movies only on Eros Now - https://goo.gl/GfuYux\n\nClick here for Full Movie ☛ http://bit.ly/TanuWedsManuReturnsFullMovie\n\nGet ready for the biggest and funniest family comedy of this summer! \nEver wondered what happened to your favourite mismatched couple of 2011? Find out in the Exclusive First Trailer of Tanu Weds Manu Returns starring Kangna Ranaut, R Madhavan, Jimmy Shergill & Deepak Dobriyal.\n\nDirected By: Aanand L Rai\nCast: Kangana Ranaut, R. Madhavan\nProduc"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "jdMtwXfAYP8",
+        "title": "Tanu Weds Manu Returns (2015) | Kangana Ranaut, R. Madhavan | Comedy | Full Movie | 8K/4K",
+        "channel": "Eros Universe Cineplex",
+        "durationSeconds": 7653,
+        "score": 100
+      },
+      "minutes": 128
+    },
+    "itemId": "up-mxtt8ouemgzm0x-tanu-weds-manu-returns"
   },
   "phase": "candidates"
 }
