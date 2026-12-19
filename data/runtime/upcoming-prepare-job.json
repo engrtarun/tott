@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T01:25:37.384Z",
   "now": "2026-12-19T01:25:37.384Z",
-  "updatedAt": "2026-12-19T01:27:05.820Z",
-  "expiresAt": "2026-12-19T01:47:05.820Z",
+  "updatedAt": "2026-12-19T01:27:11.460Z",
+  "expiresAt": "2026-12-19T01:47:11.460Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 12,
       "accepted": 0,
-      "rejected": 11,
+      "rejected": 12,
       "published": 0,
       "failed": 0
     },
@@ -139,21 +139,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Ishq Ruhani\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Ishqnama",
+        "year": "2026",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Ishqnama\" (2026) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Ishqnama\" (2026) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [
-    {
-      "title": "Ishqnama",
-      "year": "2026",
-      "description": "",
-      "language": "Punjabi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    }
-  ],
+  "candidates": [],
   "proposedCount": 12,
   "historyKeys": [
     "murder2",
@@ -904,7 +903,8 @@
     "pistol",
     "cycle2",
     "jayyrandhawanew",
-    "ishqruhani"
+    "ishqruhani",
+    "ishqnama"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -923,5 +923,5 @@
   "discoveryExhausted": false,
   "upgradedIds": [],
   "pending": null,
-  "phase": "candidates"
+  "phase": "discover"
 }
