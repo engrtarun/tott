@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:41:00.614Z",
   "now": "2026-12-19T02:41:00.614Z",
-  "updatedAt": "2026-12-19T02:41:13.914Z",
-  "expiresAt": "2026-12-19T03:01:13.914Z",
+  "updatedAt": "2026-12-19T02:41:20.788Z",
+  "expiresAt": "2026-12-19T03:01:20.788Z",
   "targetPublishAt": "2026-12-20T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -983,7 +983,7 @@
       "director": "Ramesh Sippy",
       "stars": "Amitabh Bachchan, Dharmendra"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Sholay",
       "year": "1975",
@@ -1017,7 +1017,19 @@
         "score": 115
       },
       "description": "Presenting the trailer of Sholay: The Final Cut.\nRestored in 4K & Dolby 5.1, and releasing on 12th December 2025, this is the first-ever theatrical presentation of the original uncut version. As we celebrate 50 years of Sholay, we are honoured to bring this timeless classic back to cinemas for audiences old and new.\n\nProduced by Sippy Films · Directed by Ramesh Sippy · Restored by Film Heritage Foundation\nReleasing theatrically via PEN Marudhar.\n\n#SholayTheFinalCut #SholayOn12Dec #SholayTrailer\n"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "ruz-3qV6Sb4",
+        "title": "SHOLAY (1975) FULL MOVIE | Amitabh Bachchan, Dharmendra, Hema Malini, Sanjeev Kumar",
+        "channel": "NH Studioz",
+        "durationSeconds": 11740,
+        "score": 100
+      },
+      "minutes": 196
+    },
+    "itemId": "up-mxtt8ouemgzm0x-sholay"
   },
   "phase": "candidates"
 }
