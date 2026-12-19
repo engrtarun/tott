@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:41:00.614Z",
   "now": "2026-12-19T02:41:00.614Z",
-  "updatedAt": "2026-12-19T02:56:07.766Z",
-  "expiresAt": "2026-12-19T03:16:07.766Z",
+  "updatedAt": "2026-12-19T03:08:02.723Z",
+  "expiresAt": "2026-12-19T03:28:02.723Z",
   "targetPublishAt": "2026-12-20T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -309,15 +309,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Jazba",
-      "year": "2015",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Nandamuri Balakrishna",
       "year": "",
@@ -1325,7 +1316,8 @@
     "phantom",
     "tanuwedsmanureturns",
     "guzaarish",
-    "tevar"
+    "tevar",
+    "jazba"
   ],
   "accepted": [
     {
@@ -1662,6 +1654,50 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Jazba",
+      "year": "2015",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Jazba",
+      "year": "2015",
+      "description": "Jazbaa (transl. Passion/Emotion) is a 2015 Indian Hindi-language action thriller film directed by Sanjay Gupta. The film's narrative revolves around an attorney forced to defend an unsavory criminal after her daughter is kidnapped. It stars Aishwarya Rai Bachchan and Irrfan Khan, with Shabana Azmi, Jackie Shroff, Atul…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Sanjay Gupta"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Jazbaa",
+      "year": "2015",
+      "runtimeMinutes": 123,
+      "director": "Sanjay Gupta",
+      "overview": "Jazbaa (transl. Passion/Emotion) is a 2015 Indian Hindi-language action thriller film directed by Sanjay Gupta. The film's narrative revolves around an attorney forced to defend an unsavory criminal after her daughter is kidnapped. It stars Aishwarya Rai Bachchan and Irrfan Khan, with Shabana Azmi, Jackie Shroff, Atul…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Jazbaa",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/b/bc/Jazbaa_theatrical_release_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "bSwS9CFggJY",
+        "title": "Jazbaa Official Trailer 2015 Releases | Aishwarya Rai Bachchan, Irrfan Khan",
+        "channel": "Desimad - Funny Jokes and More!",
+        "durationSeconds": 101,
+        "score": 110
+      },
+      "description": "The trailer of Aishwarya Rai Bachchan's much awaited comeback film Jazbaa has finally released. The trailer looks promising and Aishwarya Rai looks beautiful as ever. Directed by Sanjay Gupta, Jazbaa is an action drama film and it is a remake of South Korean film Seven Days\n\n\nSUBSCRIBE HERE \nhttp://www.youtube.com/subscription_center?add_user=desimad"
+    }
+  },
   "phase": "candidates"
 }
