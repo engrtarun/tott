@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:41:00.614Z",
   "now": "2026-12-19T02:41:00.614Z",
-  "updatedAt": "2026-12-19T02:43:32.301Z",
-  "expiresAt": "2026-12-19T03:03:32.301Z",
+  "updatedAt": "2026-12-19T02:43:38.197Z",
+  "expiresAt": "2026-12-19T03:03:38.197Z",
   "targetPublishAt": "2026-12-20T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 16,
       "accepted": 1,
-      "rejected": 4,
+      "rejected": 5,
       "published": 0,
       "failed": 0
     },
@@ -91,6 +91,18 @@
           "movie ha2Hne6uTug: runtime 160m is 85% of the verified 189m film runtime"
         ],
         "trailerVideoId": "cmax1C1p660"
+      },
+      {
+        "title": "My Sassy Girl",
+        "year": "2001",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie urJWYUI2e6w: upload description admits it is not the full movie (\"story explained\")",
+        "failures": [
+          "movie urJWYUI2e6w: upload description admits it is not the full movie (\"story explained\")",
+          "movie mUlLJERYTH0: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for Korean pick",
+          "movie eCnUc8HhGeA: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for Korean pick; match score 55 is below the 65 threshold"
+        ],
+        "trailerVideoId": "4lnyW3vIGvI"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1032,58 +1044,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "My Sassy Girl",
-      "year": "2001",
-      "description": "A college student’s life is turned upside down by an eccentric, unpredictable girl.",
-      "language": "Korean",
-      "genre": "Romance",
-      "quality": "1080p",
-      "tags": [
-        "Korean"
-      ],
-      "director": "Kwak Jae-yong",
-      "stars": "Cha Tae-hyun, Jun Ji-hyun"
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "My Sassy Girl",
-      "year": "2001",
-      "description": "My Sassy Girl (Korean: 엽기적인 그녀; RR: Yeopgijeogin geunyeo; lit. 'That Bizarre Girl') is a 2001 South Korean romantic comedy film directed by Kwak Jae-yong, starring Jun Ji-hyun and Cha Tae-hyun. The film is based on a true story told in a series of blog posts written by Kim Ho-sik, who later adapted them into a novel.…",
-      "language": "Korean",
-      "genre": "Romance",
-      "quality": "1080p",
-      "tags": [
-        "Korean"
-      ],
-      "director": "Kwak Jae-yong",
-      "stars": "Jun Ji-hyun Cha Tae-hyun"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "My Sassy Girl",
-      "year": "2001",
-      "runtimeMinutes": 123,
-      "director": "Kwak Jae-yong",
-      "stars": "Jun Ji-hyun Cha Tae-hyun",
-      "overview": "My Sassy Girl (Korean: 엽기적인 그녀; RR: Yeopgijeogin geunyeo; lit. 'That Bizarre Girl') is a 2001 South Korean romantic comedy film directed by Kwak Jae-yong, starring Jun Ji-hyun and Cha Tae-hyun. The film is based on a true story told in a series of blog posts written by Kim Ho-sik, who later adapted them into a novel.…",
-      "language": "Korean",
-      "genre": "Soundtrack",
-      "url": "https://en.wikipedia.org/wiki/My_Sassy_Girl",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/88/My_Sassy_Girl_Movie_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "4lnyW3vIGvI",
-        "title": "My Sassy Girl - OFFICIAL TRAILER - Jun Ji-hyun Korean Rom-Com - Sentimental",
-        "channel": "AsianCrush",
-        "durationSeconds": 60,
-        "score": 110
-      },
-      "description": "Watch FULL MOVIE: https://www.asiancrush.com/movie/my-sassy-girl/\nSubscribe for FREE Asian films: http://goo.gl/hnFMUc\nLike us on FACEBOOK: http://goo.gl/gZEdYl\n\nSynopsis:\nIn this romantic (and hilarious!) modern classic, a chance meeting with a drunk girl on the train puts Gyun-woo in a masochistic relationship he never wanted. But despite her bullying ways he finds himself falling in love.\n\nCast:\nGianna Jun Ji-hyun\nCha Tae-hyun\n\nDirector:\nKwak Jae-yong"
-    }
-  },
+  "pending": null,
   "phase": "candidates"
 }
