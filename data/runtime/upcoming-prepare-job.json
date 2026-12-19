@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:41:00.614Z",
   "now": "2026-12-19T02:41:00.614Z",
-  "updatedAt": "2026-12-19T02:47:24.251Z",
-  "expiresAt": "2026-12-19T03:07:24.251Z",
+  "updatedAt": "2026-12-19T02:47:28.884Z",
+  "expiresAt": "2026-12-19T03:07:28.884Z",
   "targetPublishAt": "2026-12-20T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 48,
       "accepted": 3,
-      "rejected": 16,
+      "rejected": 17,
       "published": 0,
       "failed": 0
     },
@@ -253,6 +253,18 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Chiyaan Vikram - I\" (2015) on Wikipedia"
         ]
+      },
+      {
+        "title": "Hamari Adhuri Kahani",
+        "year": "2015",
+        "action": "rejected",
+        "reason": "Asset gate rejected: youtube: poster URL returned HTTP 404; wikipedia 264x379 ref (quality 53): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; youtube 1280x720 ref (quality 55): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "youtube: poster URL returned HTTP 404; wikipedia 264x379 ref (quality 53): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; youtube 1280x720 ref (quality 55): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "h4u-tOc4pAY",
+        "movieVideoId": "jV5trh1aYI0"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1484,64 +1496,6 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Hamari Adhuri Kahani",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Hamari Adhuri Kahani",
-      "year": "2015",
-      "description": "Hamari Adhuri Kahani (transl. 'Our incomplete story') is a 2015 Indian Hindi-language musical romantic drama film directed by Mohit Suri and produced by Mahesh Bhatt under the banners of Vishesh Films and Fox Star Studios. The film stars Emraan Hashmi, Vidya Balan and Rajkummar Rao in lead roles. The film is inspired…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Mohit Suri",
-      "stars": "Emraan Hashmi * Vidya Balan * Rajkummar Rao *Madhurima Tuli"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Hamari Adhuri Kahani",
-      "year": "2015",
-      "runtimeMinutes": 129,
-      "director": "Mohit Suri",
-      "stars": "Emraan Hashmi * Vidya Balan * Rajkummar Rao *Madhurima Tuli",
-      "overview": "Hamari Adhuri Kahani (transl. 'Our incomplete story') is a 2015 Indian Hindi-language musical romantic drama film directed by Mohit Suri and produced by Mahesh Bhatt under the banners of Vishesh Films and Fox Star Studios. The film stars Emraan Hashmi, Vidya Balan and Rajkummar Rao in lead roles. The film is inspired…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Hamari_Adhuri_Kahani",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/9a/Hamari_Adhuri_Kahani_official_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "h4u-tOc4pAY",
-        "title": "Hamari Adhuri Kahani - Official Trailer - Vidya Balan - Emraan Hashmi - Rajkummar Rao",
-        "channel": "Hindi Movie Trailer",
-        "durationSeconds": 116,
-        "score": 110
-      },
-      "description": "Hamari Adhuri Kahani - Official Trailer - Vidya Balan - Emraan Hashmi - Rajkummar Rao"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "jV5trh1aYI0",
-        "title": "Hamari Adhuri Kahani Full Hindi Movie | Emraan Hashmi | Vidya Balan | Bollywood Love Story",
-        "channel": "Star Studios Premiere",
-        "durationSeconds": 7726,
-        "score": 100
-      },
-      "minutes": 129
-    },
-    "itemId": "up-mxtt8ouemgzm0x-hamari-adhuri-kahani"
-  },
+  "pending": null,
   "phase": "candidates"
 }
