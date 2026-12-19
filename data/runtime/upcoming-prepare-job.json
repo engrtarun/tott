@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:41:00.614Z",
   "now": "2026-12-19T02:41:00.614Z",
-  "updatedAt": "2026-12-19T02:41:26.196Z",
-  "expiresAt": "2026-12-19T03:01:26.196Z",
+  "updatedAt": "2026-12-19T02:42:08.882Z",
+  "expiresAt": "2026-12-19T03:02:08.882Z",
   "targetPublishAt": "2026-12-20T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -46,19 +46,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Oldboy",
-      "year": "2003",
-      "description": "A man imprisoned for 15 years seeks vengeance after his sudden release.",
-      "language": "Korean",
-      "genre": "Thriller",
-      "quality": "1080p",
-      "tags": [
-        "Korean"
-      ],
-      "director": "Park Chan-wook",
-      "stars": "Choi Min-sik, Yoo Ji-tae"
-    },
     {
       "title": "The Matrix",
       "year": "1999",
@@ -966,7 +953,8 @@
     "crouchingtigerhiddendragon"
   ],
   "processedKeys": [
-    "sholay"
+    "sholay",
+    "oldboy"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -984,6 +972,58 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Oldboy",
+      "year": "2003",
+      "description": "A man imprisoned for 15 years seeks vengeance after his sudden release.",
+      "language": "Korean",
+      "genre": "Thriller",
+      "quality": "1080p",
+      "tags": [
+        "Korean"
+      ],
+      "director": "Park Chan-wook",
+      "stars": "Choi Min-sik, Yoo Ji-tae"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Oldboy",
+      "year": "2003",
+      "description": "Oldboy (Korean: 올드보이) is a 2003 South Korean action thriller film directed and co-written by Park Chan-wook. A loose adaptation of the Japanese manga Old Boy by Garon Tsuchiya and Nobuaki Minegishi, the film follows Oh Dae-su (Choi Min-sik), who is imprisoned for 15 years without knowing the identity of his captor or…",
+      "language": "Korean",
+      "genre": "Thriller",
+      "quality": "1080p",
+      "tags": [
+        "Korean"
+      ],
+      "director": "Park Chan-wook",
+      "stars": "{{Plainlist| * Choi Min-sik * Yoo Ji-tae * Kang Hye-jung"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Oldboy",
+      "year": "2003",
+      "runtimeMinutes": 120,
+      "director": "Park Chan-wook",
+      "stars": "{{Plainlist| * Choi Min-sik * Yoo Ji-tae * Kang Hye-jung",
+      "overview": "Oldboy (Korean: 올드보이) is a 2003 South Korean action thriller film directed and co-written by Park Chan-wook. A loose adaptation of the Japanese manga Old Boy by Garon Tsuchiya and Nobuaki Minegishi, the film follows Oh Dae-su (Choi Min-sik), who is imprisoned for 15 years without knowing the identity of his captor or…",
+      "language": "Korean",
+      "genre": "Contemporary classical",
+      "url": "https://en.wikipedia.org/wiki/Oldboy_(2003_film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/67/Oldboykoreanposter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "tAaBkFChaRg",
+        "title": "OLDBOY - Official Trailer",
+        "channel": "NEON",
+        "durationSeconds": 117,
+        "score": 110
+      },
+      "description": "After being kidnapped and imprisoned for fifteen years, Oh Dae-su (Choi Min-sik) is released, only to find that he must find his captor in five days.\n\nIn Theaters August 16\nRestored and Remastered\n\nA Film by Park Chan-wook\nStarring Choi Min-sik, Yoo Ji-tae, Kang Hye-jeong\n\n--\n\nA NEON Release\nVisit the NEON WEBSITE: https://neonrated.com/\nLike the NEON FACEBOOK: https://www.facebook.com/neonrated/\nFollow the NEON TWITTER: https://twitter.com/neonrated\nFollow the NEON INSTAGRAM: https://www.instag"
+    }
+  },
   "phase": "candidates"
 }
