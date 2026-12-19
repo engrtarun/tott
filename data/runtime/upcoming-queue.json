@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T18:19:44.931Z",
+  "updatedAt": "2026-12-19T01:27:27.379Z",
   "settings": {
     "autoPrepare": true,
     "autoPublish": true,
@@ -254,6 +254,147 @@
     }
   ],
   "runs": [
+    {
+      "id": "mxtqjqp4-qnus16",
+      "kind": "prepare",
+      "startedAt": "2026-12-19T01:25:37.384Z",
+      "finishedAt": "2026-12-19T01:27:25.010Z",
+      "trigger": "workflow-dispatch",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "targetPublishAt": "2026-12-19T02:30:00.000Z",
+      "status": "error",
+      "summary": {
+        "requested": 8,
+        "proposed": 12,
+        "accepted": 0,
+        "rejected": 12,
+        "published": 0,
+        "failed": 0
+      },
+      "providerError": "Planner and YouTube discovery returned no new usable titles.",
+      "items": [
+        {
+          "title": "Krrish",
+          "year": "2006",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie bxkGSKS9tI8: video does not allow embedding",
+          "trailerVideoId": "3qa3L9rTEG0",
+          "failures": [
+            "movie bxkGSKS9tI8: video does not allow embedding",
+            "movie zKr29vLaUm0: runtime 145m is 83% of the verified 175m film runtime",
+            "movie yj4bnTrqwvA: video does not allow embedding; upload title has no explicit Full Movie marker",
+            "movie kksJ8ICwBH4: upload title has no explicit Full Movie marker"
+          ]
+        },
+        {
+          "title": "Satrangi",
+          "year": "1995",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Satrangi\" (1995) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Satrangi\" (1995) on Wikipedia"
+          ]
+        },
+        {
+          "title": "K.G.F: Chapter 1",
+          "year": "2018",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie PTN0hfuPNg4: runtime 1m is too short for a feature film (>=45m required); runtime 1m is 1% of the verified 155m film runtime; too short to be a full movie",
+          "trailerVideoId": "fnGW4iQzVLw",
+          "failures": [
+            "movie PTN0hfuPNg4: runtime 1m is too short for a feature film (>=45m required); runtime 1m is 1% of the verified 155m film runtime; too short to be a full movie",
+            "movie euOlZqZk8hQ: runtime 0m is too short for a feature film (>=45m required); runtime 0m is 0% of the verified 155m film runtime; too short to be a full movie",
+            "movie ZihBin0_b6Q: runtime 1m is too short for a feature film (>=45m required); runtime 1m is 1% of the verified 155m film runtime; too short to be a full movie",
+            "movie 62b-0Nwc--I: upload title looks like a \"analysis\" clip, not the full movie; upload description admits it is not the full movie (\"movie review\"); runtime 208m is 134% of the verified 155m film runtime",
+            "movie search failed: YouTube search API returned 429"
+          ]
+        },
+        {
+          "title": "Dhoom 2",
+          "year": "2006",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie 3TyAzjdfPWM: runtime 129m is 85% of the verified 152m film runtime",
+          "trailerVideoId": "oRIIeyIa6nE",
+          "failures": [
+            "movie 3TyAzjdfPWM: runtime 129m is 85% of the verified 152m film runtime",
+            "movie W8SfsWygXFU: upload title has no explicit Full Movie marker; runtime 4m is too short for a feature film (>=45m required); runtime 4m is 3% of the verified 152m film runtime; too short to be a full movie",
+            "movie search failed: YouTube search API returned 429"
+          ]
+        },
+        {
+          "title": "Maine Pyar Kiya",
+          "year": "1989",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer search failed: YouTube search API returned 429",
+          "failures": [
+            "trailer search failed: YouTube search API returned 429",
+            "trailer search failed: YouTube search API returned 429"
+          ]
+        },
+        {
+          "title": "Fakira",
+          "year": "1976",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer search failed: YouTube search API returned 429",
+          "failures": [
+            "trailer search failed: YouTube search API returned 429",
+            "trailer search failed: YouTube search API returned 429"
+          ]
+        },
+        {
+          "title": "Manje Bistra 3",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Manje Bistra 3\" on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Manje Bistra 3\" on Wikipedia"
+          ]
+        },
+        {
+          "title": "Pistol",
+          "year": "2026",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Pistol\" (2026) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Pistol\" (2026) on Wikipedia"
+          ]
+        },
+        {
+          "title": "Cycle 2",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Cycle 2\" on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Cycle 2\" on Wikipedia"
+          ]
+        },
+        {
+          "title": "Jayy Randhawa New",
+          "year": "2026",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Jayy Randhawa New\" (2026) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Jayy Randhawa New\" (2026) on Wikipedia"
+          ]
+        },
+        {
+          "title": "Ishq Ruhani",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Ishq Ruhani\" on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Ishq Ruhani\" on Wikipedia"
+          ]
+        },
+        {
+          "title": "Ishqnama",
+          "year": "2026",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Ishqnama\" (2026) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Ishqnama\" (2026) on Wikipedia"
+          ]
+        }
+      ]
+    },
     {
       "id": "mxtb81u2-wjeehs",
       "kind": "prepare",
