@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:28:27.545Z",
   "now": "2026-12-19T02:28:27.545Z",
-  "updatedAt": "2026-12-19T02:29:13.464Z",
-  "expiresAt": "2026-12-19T02:49:13.464Z",
+  "updatedAt": "2026-12-19T02:29:20.582Z",
+  "expiresAt": "2026-12-19T02:49:20.582Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 15,
       "accepted": 0,
-      "rejected": 7,
+      "rejected": 8,
       "published": 0,
       "failed": 0
     },
@@ -101,22 +101,21 @@
           "trailer TcYIqlBihW4: metadata unavailable",
           "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
         ]
+      },
+      {
+        "title": "Baahubali 2: The Conclusion",
+        "year": "2017",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+        "failures": [
+          "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+          "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Baahubali 2: The Conclusion",
-      "year": "2017",
-      "description": "The saga continues as the truth behind the kingdom’s betrayal is revealed.",
-      "language": "Telugu",
-      "genre": "Epic",
-      "quality": "1080p",
-      "tags": [],
-      "director": "S. S. Rajamouli",
-      "stars": "Prabhas, Anushka Shetty"
-    },
     {
       "title": "Lagaan: Once Upon a Time in India",
       "year": "2001",
@@ -946,7 +945,8 @@
     "baahubalithebeginning",
     "dilwaledulhanialejayenge",
     "oldboy",
-    "gladiator"
+    "gladiator",
+    "baahubali2theconclusion"
   ],
   "accepted": [],
   "usedVideoIds": [
