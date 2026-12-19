@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T01:25:37.384Z",
   "now": "2026-12-19T01:25:37.384Z",
-  "updatedAt": "2026-12-19T01:26:35.903Z",
-  "expiresAt": "2026-12-19T01:46:35.903Z",
+  "updatedAt": "2026-12-19T01:26:39.936Z",
+  "expiresAt": "2026-12-19T01:46:39.936Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 12,
       "accepted": 0,
-      "rejected": 6,
+      "rejected": 7,
       "published": 0,
       "failed": 0
     },
@@ -97,20 +97,19 @@
           "trailer search failed: YouTube search API returned 429",
           "trailer search failed: YouTube search API returned 429"
         ]
+      },
+      {
+        "title": "Manje Bistra 3",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Manje Bistra 3\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Manje Bistra 3\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Manje Bistra 3",
-      "year": "",
-      "description": "",
-      "language": "Punjabi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Pistol",
       "year": "2026",
@@ -902,7 +901,8 @@
     "kgfchapter1",
     "dhoom2",
     "mainepyarkiya",
-    "fakira"
+    "fakira",
+    "manjebistra3"
   ],
   "accepted": [],
   "usedVideoIds": [
