@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:41:00.614Z",
   "now": "2026-12-19T02:41:00.614Z",
-  "updatedAt": "2026-12-19T03:17:45.254Z",
-  "expiresAt": "2026-12-19T03:37:45.254Z",
+  "updatedAt": "2026-12-19T03:19:34.660Z",
+  "expiresAt": "2026-12-19T03:39:34.660Z",
   "targetPublishAt": "2026-12-20T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 48,
       "accepted": 7,
-      "rejected": 18,
+      "rejected": 19,
       "published": 0,
       "failed": 0
     },
@@ -313,20 +313,19 @@
         "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-jazba.png",
         "trailerVideoId": "bSwS9CFggJY",
         "movieVideoId": "U515CMbOsY0"
+      },
+      {
+        "title": "Nandamuri Balakrishna",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Nandamuri Balakrishna\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Nandamuri Balakrishna\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Nandamuri Balakrishna",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Khoobsurat",
       "year": "",
@@ -1326,7 +1325,8 @@
     "tanuwedsmanureturns",
     "guzaarish",
     "tevar",
-    "jazba"
+    "jazba",
+    "nandamuribalakrishna"
   ],
   "accepted": [
     {
