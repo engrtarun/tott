@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:41:00.614Z",
   "now": "2026-12-19T02:41:00.614Z",
-  "updatedAt": "2026-12-19T02:43:55.552Z",
-  "expiresAt": "2026-12-19T03:03:55.552Z",
+  "updatedAt": "2026-12-19T02:44:06.807Z",
+  "expiresAt": "2026-12-19T03:04:06.807Z",
   "targetPublishAt": "2026-12-20T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 16,
       "accepted": 1,
-      "rejected": 6,
+      "rejected": 7,
       "published": 0,
       "failed": 0
     },
@@ -119,6 +119,20 @@
           "movie 1UiInpIJxA8: upload title has no explicit Full Movie marker; runtime 92m is 59% of the verified 155m film runtime; match score 55 is below the 65 threshold"
         ],
         "trailerVideoId": "P5ieIbInFpg"
+      },
+      {
+        "title": "Baahubali 2: The Conclusion",
+        "year": "2017",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie -TeKJRk4Rrc: upload title has no explicit Full Movie marker",
+        "failures": [
+          "movie -TeKJRk4Rrc: upload title has no explicit Full Movie marker",
+          "movie TtBElsan7NI: upload title has no explicit Full Movie marker",
+          "movie PuLhaQvfrY0: upload title has no explicit Full Movie marker",
+          "movie Tmvancge96M: upload title has no explicit Full Movie marker",
+          "movie NpCswGgc5ZM: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for Telugu pick"
+        ],
+        "trailerVideoId": "G62HrubdD6o"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1038,53 +1052,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Baahubali 2: The Conclusion",
-      "year": "2017",
-      "description": "The epic saga continues as the truth behind the kingdom’s betrayal is revealed.",
-      "language": "Telugu",
-      "genre": "Action",
-      "quality": "1080p",
-      "tags": [],
-      "director": "S. S. Rajamouli",
-      "stars": "Prabhas, Anushka Shetty"
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "Baahubali 2: The Conclusion",
-      "year": "2017",
-      "description": "Baahubali 2: The Conclusion is a 2017 Indian Telugu-language epic action drama film directed by S. S. Rajamouli, who co-wrote the script with V. Vijayendra Prasad. It was produced by Shobu Yarlagadda and Prasad Devineni under the banner Arka Media Works. The cast includes Prabhas in a dual and titular role, alongside…",
-      "language": "Telugu",
-      "genre": "Action",
-      "quality": "1080p",
-      "tags": [],
-      "director": "S. S. Rajamouli",
-      "stars": "Nassar * Subbaraju"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Baahubali 2: The Conclusion",
-      "year": "2017",
-      "runtimeMinutes": 171,
-      "director": "S. S. Rajamouli",
-      "stars": "Nassar * Subbaraju",
-      "overview": "Baahubali 2: The Conclusion is a 2017 Indian Telugu-language epic action drama film directed by S. S. Rajamouli, who co-wrote the script with V. Vijayendra Prasad. It was produced by Shobu Yarlagadda and Prasad Devineni under the banner Arka Media Works. The cast includes Prabhas in a dual and titular role, alongside…",
-      "language": "Telugu",
-      "url": "https://en.wikipedia.org/wiki/Baahubali_2%3A_The_Conclusion",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/93/Baahubali_2_The_Conclusion_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "G62HrubdD6o",
-        "title": "Baahubali 2 - The Conclusion | Official Trailer (Hindi) | S.S. Rajamouli | Prabhas | Rana Daggubati",
-        "channel": "Dharma Productions",
-        "durationSeconds": 145,
-        "score": 120
-      },
-      "description": "Book your tickets now - https://goo.gl/12LfwW & https://goo.gl/F20n59\n\nThe most awaited trailer of the year is finally here. After years of wait, the second instalment to the Baahubali series is ready to hit the theatres. It's bigger, better & grander. \n\nBaahubali 2 - The Conclusion in cinemas on 28th April, 2017.\n\nPresented by Karan Johar & AA Films\nDirected by S.S. Rajamouli\n\nBaahubali 2 stars Prabhas, Rana Daggubati & Anushka Shetty.\n\nJoin the conversation - #Baahubali2\n\nSubscribe for Regular"
-    }
-  },
+  "pending": null,
   "phase": "candidates"
 }
