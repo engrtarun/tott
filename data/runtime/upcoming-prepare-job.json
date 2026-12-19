@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:28:27.545Z",
   "now": "2026-12-19T02:28:27.545Z",
-  "updatedAt": "2026-12-19T02:29:35.259Z",
-  "expiresAt": "2026-12-19T02:49:35.259Z",
+  "updatedAt": "2026-12-19T02:29:39.824Z",
+  "expiresAt": "2026-12-19T02:49:39.824Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 15,
       "accepted": 0,
-      "rejected": 11,
+      "rejected": 12,
       "published": 0,
       "failed": 0
     },
@@ -141,22 +141,21 @@
           "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
           "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
         ]
+      },
+      {
+        "title": "3 Idiots",
+        "year": "2009",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+        "failures": [
+          "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+          "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "3 Idiots",
-      "year": "2009",
-      "description": "Three engineering students navigate college life, friendship, and societal pressure.",
-      "language": "Hindi",
-      "genre": "Comedy",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Rajkumar Hirani",
-      "stars": "Aamir Khan, R. Madhavan"
-    },
     {
       "title": "The Intouchables",
       "year": "2011",
@@ -944,7 +943,8 @@
     "baahubali2theconclusion",
     "lagaanonceuponatimeinindia",
     "forrestgump",
-    "kabali"
+    "kabali",
+    "3idiots"
   ],
   "accepted": [],
   "usedVideoIds": [
