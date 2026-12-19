@@ -89,7 +89,7 @@ function jpegSize(file: string): { width: number; height: number } {
   return { width: 0, height: 0 };
 }
 
-test("Bold Animated posters exist and are 2:3 artwork", () => {
+test("Bold Animated posters exist and are 9:16 artwork", () => {
   for (const movie of boldAnimated) {
     const poster = String(movie.poster || "");
     assert.match(
@@ -101,7 +101,7 @@ test("Bold Animated posters exist and are 2:3 artwork", () => {
     assert.ok(fs.existsSync(file), `missing poster for ${movie.title}: ${poster}`);
     assert.ok(fs.statSync(file).size > 5000, `poster too small for ${movie.title}: ${poster}`);
     const { width, height } = jpegSize(file);
-    assert.equal(width * 3, height * 2, `${movie.title} poster is ${width}x${height}, not 2:3`);
+    assert.equal(width * 16, height * 9, `${movie.title} poster is ${width}x${height}, not 9:16`);
   }
 });
 

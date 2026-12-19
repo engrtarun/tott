@@ -1227,7 +1227,7 @@ export function evaluatePosterSource(input: {
   }
 
   const trustedSource =
-    source === "tmdb" || source === "omdb" || source === "wikipedia"
+    source === "tmdb" || source === "omdb" || source === "wikipedia" || source === "imdb"
       ? 10
       : source === "qwen" || source === "workers-ai"
         ? 8
@@ -1235,25 +1235,77 @@ export function evaluatePosterSource(input: {
   score += trustedSource;
   score = Math.max(0, Math.min(100, Math.round(score)));
 
+  // YouTube thumbnails/backdrops are never posters: they are 16:9 video
+  // stills, often soft, and must not be kept directly or used as the
+  // reference for a generated poster. Only official/web poster artwork is
+  // allowed to become a poster (directly when it is a sharp 9:16 source, or
+  // as the reference for a 9:16 generation).
+  const isYoutube = source === "youtube";
+  const trustedPosterSource =
+    source === "tmdb" || source === "omdb" || source === "wikipedia" || source === "imdb";
   const canKeepDirectly =
     vertical &&
+    !isYoutube &&
     width >= 450 &&
     height >= 760 &&
     bytes >= 18000 &&
     score >= 65;
-  const trustedPosterSource =
-    source === "tmdb" || source === "omdb" || source === "wikipedia";
   if (vertical && !canKeepDirectly) reasons.push(`vertical source quality too low (score ${score})`);
-  // Official Wikipedia/TMDB/OMDb poster files are often small non-free
+  if (isYoutube) reasons.push("YouTube thumbnail/backdrop is not a poster");
+  // Official Wikipedia/TMDB/OMDb/IMDb poster files are often small non-free
   // thumbnails (~250x375); they are still the best portrait reference for a
   // 9:16 outpaint, so trusted sources may use a slightly smaller floor.
+  // Landscape references must be high-resolution, otherwise the outpaint
+  // turns soft.
   const usableAsReference =
+    !isYoutube &&
     bytes >= 8000 &&
     score >= 30 &&
+    (!isLandscape || width >= 1000) &&
     ((width >= 300 && height >= 300) ||
       (trustedPosterSource && width >= 220 && height >= 300));
 
   return { score, isVertical: vertical, canKeepDirectly, usableAsReference, reasons };
+}
+
+export type ImdbSuggestionPoster = {
+  id: string;
+  url: string;
+};
+
+/**
+ * Picks the official IMDb poster for the exact film from the public IMDb
+ * suggestion payload. Title and year must both match so a similarly named
+ * remake or an unrelated film can never donate its poster.
+ */
+export function pickImdbSuggestionPoster(
+  data: unknown,
+  input: { title: string; year?: string | number },
+): ImdbSuggestionPoster | null {
+  const entries = (data as { d?: unknown } | null)?.d;
+  if (!Array.isArray(entries)) return null;
+  const wantedTitle = normalizeTitleKey(input.title);
+  const wantedYear = String(input.year ?? "").trim();
+  if (!wantedTitle) return null;
+  for (const raw of entries) {
+    if (!raw || typeof raw !== "object") continue;
+    const entry = raw as {
+      id?: unknown;
+      l?: unknown;
+      y?: unknown;
+      qid?: unknown;
+      i?: { imageUrl?: unknown } | null;
+    };
+    const qid = typeof entry.qid === "string" ? entry.qid : "";
+    if (qid !== "movie" && qid !== "tvMovie") continue;
+    if (typeof entry.l !== "string" || normalizeTitleKey(entry.l) !== wantedTitle) continue;
+    if (wantedYear && String(entry.y ?? "") !== wantedYear) continue;
+    const id = typeof entry.id === "string" ? entry.id : "";
+    const url = typeof entry.i?.imageUrl === "string" ? entry.i.imageUrl : "";
+    if (!/^tt\d+$/.test(id) || !/^https:\/\/m\.media-amazon\.com\//i.test(url)) continue;
+    return { id, url };
+  }
+  return null;
 }
 
 export type PosterVisionVerdict = {

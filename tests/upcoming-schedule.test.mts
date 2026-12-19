@@ -584,7 +584,7 @@ test("dueScheduledItems returns only due scheduled rows in publishAt order", () 
   assert.equal(targetScheduledCount(items, new Date(ist(2026, 12, 17, 8, 0)).toISOString()), 2);
 });
 
-test("stripItems shows recently published first, then scheduled, hides stale and cancelled", () => {
+test("stripItems shows only upcoming scheduled titles, never already-published movies", () => {
   const now = ist(2026, 12, 17, 10, 0);
   const items = [
     makeItem({ id: "old-live", status: "published", publishedAt: new Date(now - 30 * 3600_000).toISOString() }),
@@ -592,13 +592,15 @@ test("stripItems shows recently published first, then scheduled, hides stale and
     makeItem({ id: "live-b", status: "published", publishedAt: new Date(now - 2 * 3600_000).toISOString() }),
     makeItem({ id: "today", publishAt: new Date(now + 3600_000).toISOString() }),
     makeItem({ id: "tomorrow", publishAt: new Date(now + 22 * 3600_000).toISOString() }),
+    makeItem({ id: "stale", publishAt: new Date(now - 10_000).toISOString() }),
     makeItem({ id: "cancelled", status: "cancelled", publishAt: new Date(now + 4000_000).toISOString() }),
     makeItem({ id: "failed", status: "failed", publishAt: new Date(now + 4000_000).toISOString() }),
   ];
   assert.deepEqual(
     stripItems(items, now).map((i) => i.id),
-    ["live-a", "live-b", "today", "tomorrow"],
+    ["today", "tomorrow"],
   );
+  assert.ok(stripItems(items, now).every((item) => item.status === "scheduled"));
   assert.equal(
     publishedWithinWindow(items[0], now),
     false,

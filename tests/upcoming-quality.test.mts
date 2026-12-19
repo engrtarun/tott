@@ -19,6 +19,7 @@ import {
   parseOmdbFacts,
   parseRuntimeMinutes,
   parseWikipediaFilmFacts,
+  pickImdbSuggestionPoster,
   rankWikipediaFilmPages,
   stripTrailingCandidateYear,
   uploadTitleMatchesMovie,
@@ -635,12 +636,22 @@ test("discovery rejects review/explainer/clip upload titles", () => {
 test("poster quality decides keep vs Qwen generate vs skip", () => {
   const landscape = evaluatePosterSource({ source: "youtube", width: 1280, height: 720, bytes: 90_000 });
   assert.equal(landscape.canKeepDirectly, false);
-  assert.equal(landscape.usableAsReference, true);
-  assert.equal(decidePosterAction({ assessment: landscape }), "generate");
+  assert.equal(landscape.usableAsReference, false);
+  assert.equal(decidePosterAction({ assessment: landscape }), "skip");
+
+  const youtubeVertical = evaluatePosterSource({ source: "youtube", width: 1080, height: 1920, bytes: 220_000 });
+  assert.equal(youtubeVertical.canKeepDirectly, false);
+  assert.equal(youtubeVertical.usableAsReference, false);
+  assert.equal(decidePosterAction({ assessment: youtubeVertical }), "skip");
 
   const tmdb23 = evaluatePosterSource({ source: "tmdb", width: 1000, height: 1500, bytes: 180_000 });
   assert.equal(tmdb23.canKeepDirectly, false);
+  assert.equal(tmdb23.usableAsReference, true);
   assert.equal(decidePosterAction({ assessment: tmdb23 }), "generate");
+
+  const imdbHighRes = evaluatePosterSource({ source: "imdb", width: 2000, height: 3000, bytes: 500_000 });
+  assert.equal(imdbHighRes.usableAsReference, true);
+  assert.equal(decidePosterAction({ assessment: imdbHighRes }), "generate");
 
   const vertical = evaluatePosterSource({ source: "tmdb", width: 1080, height: 1920, bytes: 220_000 });
   assert.equal(vertical.canKeepDirectly, true);
@@ -829,4 +840,51 @@ test("Wikipedia poster source is trusted like TMDB/OMDb for poster generation", 
   });
   assert.equal(smallWiki.usableAsReference, true);
   assert.equal(smallRandom.usableAsReference, false);
+});
+
+test("IMDb suggestion poster lookup only accepts the exact film title and year", () => {
+  const payload = {
+    d: [
+      {
+        id: "tt9999999",
+        l: "Phantom",
+        y: 2015,
+        qid: "videoGame",
+        i: { imageUrl: "https://m.media-amazon.com/images/M/wrong-game.jpg" },
+      },
+      {
+        id: "tt3469244",
+        l: "Phantom",
+        y: 2015,
+        qid: "movie",
+        i: { imageUrl: "https://m.media-amazon.com/images/M/MV5Bphantom@._V1_.jpg" },
+      },
+    ],
+  };
+  assert.deepEqual(pickImdbSuggestionPoster(payload, { title: "Phantom", year: "2015" }), {
+    id: "tt3469244",
+    url: "https://m.media-amazon.com/images/M/MV5Bphantom@._V1_.jpg",
+  });
+  assert.equal(pickImdbSuggestionPoster(payload, { title: "Phantom", year: "2022" }), null);
+  assert.equal(
+    pickImdbSuggestionPoster(payload, { title: "Motu Patlu & The Madness of Multiverse", year: "2025" }),
+    null,
+  );
+  assert.equal(
+    pickImdbSuggestionPoster(
+      {
+        d: [
+          {
+            id: "tt1234567",
+            l: "Example",
+            y: 2025,
+            qid: "movie",
+            i: { imageUrl: "https://evil.example/poster.jpg" },
+          },
+        ],
+      },
+      { title: "Example", year: "2025" },
+    ),
+    null,
+  );
 });

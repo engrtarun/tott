@@ -4,7 +4,6 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import type { KeyboardEvent as ReactKeyboardEvent } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   CalendarClock,
@@ -13,6 +12,8 @@ import {
   Play,
   X,
 } from "lucide-react";
+import ArcPlayer from "@/components/player/ArcPlayer";
+import { loadYouTubeApi } from "@/components/player/youtube";
 import {
   dropClockLabel,
   formatCountdownClock,
@@ -312,15 +313,16 @@ function StripTimer({
 function PreviewModal({
   item,
   serverNow,
+  onPlay,
   onClose,
 }: {
   item: UpcomingPublicItem;
   serverNow: string;
+  onPlay: () => void;
   onClose: () => void;
 }) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
-  const isLive = item.status === "published";
 
   useEffect(() => {
     closeRef.current?.focus();
@@ -363,7 +365,6 @@ function PreviewModal({
     };
   }, [onClose]);
 
-  const moviePage = `/movie/${item.publishedMovieId || item.id}`;
   const nowMs = Date.parse(serverNow);
   const metaLine = [item.year, item.language, item.genre].filter(Boolean).join(" · ");
 
@@ -380,70 +381,81 @@ function PreviewModal({
         aria-modal="true"
         aria-labelledby="next-on-tott-modal-title"
         tabIndex={-1}
-        className="relative z-10 max-h-[92vh] w-full overflow-y-auto rounded-t-2xl border border-white/10 bg-[#121116] text-white shadow-2xl outline-none sm:max-w-2xl sm:rounded-2xl"
+        className="relative z-10 max-h-[92vh] w-full overflow-y-auto rounded-t-2xl border border-white/10 bg-[#121116] text-white shadow-2xl outline-none sm:max-w-3xl sm:rounded-2xl"
       >
-        <div className="relative aspect-video w-full overflow-hidden bg-black sm:rounded-t-2xl">
-          <iframe
-            className="absolute inset-0 h-full w-full"
-            src={`https://www.youtube-nocookie.com/embed/${item.trailerVideoId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
-            title={`${item.title} official trailer`}
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowFullScreen
-            loading="lazy"
-            referrerPolicy="strict-origin-when-cross-origin"
-          />
-          <button
-            ref={closeRef}
-            type="button"
-            onClick={onClose}
-            aria-label="Close preview"
-            className="absolute right-3 top-3 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white transition-colors hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800] focus-visible:ring-offset-2 focus-visible:ring-offset-black motion-safe:transition"
-          >
-            <X className="h-4 w-4" aria-hidden="true" />
-          </button>
-        </div>
+        <button
+          ref={closeRef}
+          type="button"
+          onClick={onClose}
+          aria-label="Close preview"
+          className="absolute right-3 top-3 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white transition-colors hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800] focus-visible:ring-offset-2 focus-visible:ring-offset-[#121116] motion-safe:transition"
+        >
+          <X className="h-4 w-4" aria-hidden="true" />
+        </button>
 
-        <div className="space-y-3 p-5 sm:p-6">
-          <div className="flex flex-wrap items-center gap-2">
-            {isLive ? (
-              <span className="inline-flex items-center gap-1.5 rounded-md bg-[#ff9800] px-2 py-1 text-[10px] font-extrabold uppercase tracking-wider text-black">
-                <span className="h-1.5 w-1.5 rounded-full bg-black" aria-hidden="true" />
-                Now Live
-              </span>
-            ) : (
+        <div className="flex flex-col gap-5 p-5 sm:flex-row sm:items-start sm:gap-6 sm:p-6">
+          <button
+            type="button"
+            onClick={onPlay}
+            aria-label={`Watch ${item.title} trailer on ToTT`}
+            className="group relative mx-auto block aspect-[9/16] w-[190px] flex-none overflow-hidden rounded-xl border border-white/15 bg-black shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800] focus-visible:ring-offset-2 focus-visible:ring-offset-[#121116] sm:mx-0 sm:w-[220px]"
+          >
+            <Image
+              src={item.poster}
+              alt={`${item.title} poster`}
+              fill
+              unoptimized
+              sizes="220px"
+              className="object-cover"
+            />
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"
+            />
+            <span
+              aria-hidden="true"
+              className="absolute left-1/2 top-1/2 inline-flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#ff9800] text-black shadow-2xl transition-transform duration-200 group-hover:scale-110 motion-reduce:transition-none"
+            >
+              <Play className="h-6 w-6 fill-current" />
+            </span>
+            <span className="absolute inset-x-0 bottom-0 p-3 text-left text-[11px] font-bold uppercase tracking-[0.16em] text-white/90">
+              Watch trailer on ToTT
+            </span>
+          </button>
+
+          <div className="min-w-0 flex-1 space-y-3">
+            <div className="flex flex-wrap items-center gap-2 pr-10">
               <span className="inline-flex items-center gap-1.5 rounded-md border border-[#ff9800]/40 bg-[#ff9800]/10 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-[#ffb74d]">
                 <CalendarClock className="h-3 w-3" aria-hidden="true" />
                 {premiereLabel(item.publishAt, nowMs)}
               </span>
+              {metaLine && (
+                <span className="text-[11px] font-medium text-white/50">{metaLine}</span>
+              )}
+            </div>
+
+            <h3
+              id="next-on-tott-modal-title"
+              className="text-xl font-extrabold leading-tight text-white sm:text-2xl"
+            >
+              {item.title}
+            </h3>
+
+            {item.description && (
+              <p className="text-sm leading-relaxed text-white/70">{item.description}</p>
             )}
-            {metaLine && (
-              <span className="text-[11px] font-medium text-white/50">{metaLine}</span>
-            )}
-          </div>
 
-          <h3
-            id="next-on-tott-modal-title"
-            className="text-xl font-extrabold leading-tight text-white sm:text-2xl"
-          >
-            {item.title}
-          </h3>
-
-          {item.description && (
-            <p className="text-sm leading-relaxed text-white/70">{item.description}</p>
-          )}
-
-          {isLive ? (
             <div className="pt-1">
-              <Link
-                href={moviePage}
-                onClick={onClose}
+              <button
+                type="button"
+                onClick={onPlay}
                 className="inline-flex items-center gap-2 rounded-lg bg-[#ff9800] px-5 py-2.5 text-sm font-extrabold text-black transition-colors hover:bg-[#ffa726] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#121116]"
               >
                 <Play className="h-4 w-4 fill-current" aria-hidden="true" />
-                Watch now on ToTT
-              </Link>
+                Watch trailer on ToTT
+              </button>
             </div>
-          ) : (
+
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3">
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/50">
@@ -460,7 +472,7 @@ function PreviewModal({
                 {formatIstDateTime(item.publishAt)}
               </p>
             </div>
-          )}
+          </div>
         </div>
       </div>
     </div>
@@ -478,6 +490,7 @@ export default function NextOnTott({ initial }: NextOnTottProps) {
   const router = useRouter();
   const [live, setLive] = useState<NextOnTottPayload | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [playerId, setPlayerId] = useState<string | null>(null);
   const [canLeft, setCanLeft] = useState(false);
   const [canRight, setCanRight] = useState(false);
 
@@ -494,6 +507,9 @@ export default function NextOnTott({ initial }: NextOnTottProps) {
 
   const selected = selectedId
     ? (items.find((item) => item.id === selectedId) ?? null)
+    : null;
+  const playing = playerId
+    ? (items.find((item) => item.id === playerId) ?? null)
     : null;
 
   const refreshStrip = useCallback(async () => {
@@ -518,6 +534,15 @@ export default function NextOnTott({ initial }: NextOnTottProps) {
   }, [router]);
 
   const closeModal = useCallback(() => setSelectedId(null), []);
+  const closePlayer = useCallback(() => setPlayerId(null), []);
+
+  const playTrailer = useCallback((item: UpcomingPublicItem) => {
+    // Warm the YouTube IFrame API during the click gesture so the default
+    // ToTT player (ArcPlayer) can autoplay the trailer unmuted.
+    void loadYouTubeApi().catch(() => {});
+    setSelectedId(item.id);
+    setPlayerId(item.id);
+  }, []);
 
   // Return focus to the card that opened the preview once the dialog closes.
   useEffect(() => {
@@ -619,10 +644,7 @@ export default function NextOnTott({ initial }: NextOnTottProps) {
               className="hide-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto rounded-lg px-0.5 pb-1 pt-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800]/80 focus-visible:ring-offset-4 focus-visible:ring-offset-[#0b0a0f] md:gap-4"
             >
               {items.map((item) => {
-                const isLive = item.status === "published";
-                const ariaLabel = isLive
-                  ? `${item.title} (${item.year}) — Now live on ToTT. Open preview.`
-                  : `${item.title} (${item.year}) — ${premiereLabel(item.publishAt, nowMs)} at ${dropClockLabel(item.publishAt)}. Open preview.`;
+                const ariaLabel = `${item.title} (${item.year}) — ${premiereLabel(item.publishAt, nowMs)} at ${dropClockLabel(item.publishAt)}. Open preview.`;
 
                 return (
                   <button
@@ -644,16 +666,6 @@ export default function NextOnTott({ initial }: NextOnTottProps) {
                         sizes="(max-width: 640px) 132px, (max-width: 768px) 148px, (max-width: 1024px) 166px, (max-width: 1280px) 176px, 190px"
                         className="object-cover"
                       />
-
-                      {isLive && (
-                        <span className="absolute left-2 top-2 z-10 inline-flex items-center gap-1 rounded-md bg-[#ff9800] px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-black shadow-md">
-                          <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
-                            <span className="absolute inline-flex h-full w-full rounded-full bg-black/60 motion-safe:animate-ping" />
-                            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-black" />
-                          </span>
-                          Now Live
-                        </span>
-                      )}
 
                       <span
                         aria-hidden="true"
@@ -715,13 +727,29 @@ export default function NextOnTott({ initial }: NextOnTottProps) {
         </div>
       </div>
 
+      {playing && (
+        <ArcPlayer
+          key={`${playing.id}:${playing.trailerVideoId}`}
+          youtubeId={playing.movieVideoId}
+          trailerId={playing.trailerVideoId}
+          title={playing.title}
+          watchId={playing.id}
+          poster={playing.poster}
+          tags={playing.tags}
+          initialMode="trailer"
+          onClose={closePlayer}
+        />
+      )}
+
       {selected &&
+        !playing &&
         typeof document !== "undefined" &&
         createPortal(
           <PreviewModal
             key={selected.id}
             item={selected}
             serverNow={active.serverNow}
+            onPlay={() => playTrailer(selected)}
             onClose={closeModal}
           />,
           document.body,

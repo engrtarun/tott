@@ -102,7 +102,13 @@ export default async function YouTubeGoldmine({
     const movies = moviesByTag[definition.tag] ?? [];
     if (movies.length === 0) continue;
     sectionNodes.push(
-      <SectionRail key={id} id={id} label={definition.label} movies={movies} />,
+      <SectionRail
+        key={id}
+        id={id}
+        label={definition.label}
+        movies={movies}
+        posterAspect={id === "bold-animated-movies" ? "9/16" : "2/3"}
+      />,
     );
   }
 

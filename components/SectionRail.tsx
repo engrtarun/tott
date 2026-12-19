@@ -17,6 +17,8 @@ type SectionRailProps = {
   id: string;
   label: string;
   movies: SectionMovie[];
+  /** Poster frame aspect: 2:3 for regular catalog art, 9:16 for vertical posters. */
+  posterAspect?: "2/3" | "9/16";
 };
 
 /**
@@ -24,7 +26,8 @@ type SectionRailProps = {
  * Hollywood, ...). Rendered from the section registry in lib/home-sections.ts
  * so any registered list gets this markup without a new component.
  */
-export default function SectionRail({ id, label, movies }: SectionRailProps) {
+export default function SectionRail({ id, label, movies, posterAspect = "2/3" }: SectionRailProps) {
+  const frameClass = posterAspect === "9/16" ? "aspect-[9/16]" : "aspect-[2/3]";
   return (
     <section id={id} className="px-4 md:px-8 max-w-[1400px] mx-auto scroll-mt-20" data-reveal>
       <h3 className="text-[22px] font-extrabold text-[var(--foreground)] mb-6 border-l-[3px] border-[#ff9800] pl-3">
@@ -41,7 +44,7 @@ export default function SectionRail({ id, label, movies }: SectionRailProps) {
             href={`/movie/${movie.id}`}
             className="flex-none w-[150px] md:w-[180px] lg:w-[200px] group relative bg-transparent flex flex-col gap-2 cursor-pointer transition-transform duration-300 hover:-translate-y-1 snap-start"
           >
-            <div className="relative aspect-[2/3] w-full rounded shadow-sm overflow-hidden border border-[var(--border-color)]">
+            <div className={`relative ${frameClass} w-full rounded shadow-sm overflow-hidden border border-[var(--border-color)]`}>
               <Image
                 src={movie.poster || catalogPosterFallback(movie.id)}
                 alt={movie.title}

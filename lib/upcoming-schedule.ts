@@ -1001,18 +1001,15 @@ export function publishedWithinWindow(
 }
 
 /**
- * What the homepage strip shows: recently published movies (last 24h, "NOW
- * LIVE") first, then scheduled titles for the next drop. Everything else stays
- * out of the public strip.
+ * What the homepage strip serves: only upcoming scheduled titles whose drop
+ * time is still in the future. Already-published movies have their own rows
+ * on the homepage, so they never appear in "Next on ToTT"; stale, cancelled
+ * and failed entries stay hidden as well.
  */
 export function stripItems(items: UpcomingMovie[], now: number): UpcomingMovie[] {
-  const live = items
-    .filter((item) => publishedWithinWindow(item, now))
-    .sort((a, b) => Date.parse(b.publishedAt ?? "") - Date.parse(a.publishedAt ?? ""));
-  const upcoming = items
+  return items
     .filter((item) => item.status === "scheduled" && Date.parse(item.publishAt) > now)
     .sort((a, b) => Date.parse(a.publishAt) - Date.parse(b.publishAt) || a.title.localeCompare(b.title));
-  return [...live, ...upcoming];
 }
 
 export function nextUpcomingAt(items: UpcomingMovie[], now: number): string | null {

@@ -411,8 +411,9 @@ export type UpcomingPublicPayload = {
 };
 
 /**
- * What the homepage strip and GET /api/upcoming serve: recently published
- * titles (NOW LIVE, last 24h) + the next scheduled drop. Hidden when empty.
+ * What the homepage strip and GET /api/upcoming serve: only the upcoming
+ * scheduled titles for the next drop. Already-published titles are omitted,
+ * and the strip hides itself when nothing is scheduled.
  */
 export async function getUpcomingStrip(
   options: { lazy?: boolean } = {},

@@ -4,7 +4,9 @@
 // queue is then found and verified by deterministic code:
 //   trailer → YouTube search + verifyCandidate (lib/trailer-verifier.ts)
 //   movie   → YouTube search + verifyReupload (lib/dead-link.ts)
-//   poster  → TMDB / OMDb when configured, else the verified YouTube thumb
+//   poster  → official 9:16 poster (IMDb / Wikipedia / TMDB / OMDb) kept when
+//             sharp, otherwise a 9:16 generation from the official poster
+//             reference; YouTube thumbnails are never used as posters
 // An item is only queued when all three pass lib/upcoming-schedule.ts's gate.
 
 import { generateStructuredText } from "./ai-providers";
@@ -34,6 +36,7 @@ import {
   isTitleExcluded,
   matchCandidateToFacts,
   parseDiscoveryUploadTitle,
+  pickImdbSuggestionPoster,
   uploadTitleMatchesMovie,
   type PosterAssessment,
   type PosterVisionVerdict,
@@ -784,6 +787,22 @@ async function tmdbPosterUrl(title: string, year: string): Promise<string | null
   }
 }
 
+async function imdbPosterUrl(title: string, year: string): Promise<string | null> {
+  try {
+    const query = `${title} ${year}`.trim();
+    const url = `https://v2.sg.media-imdb.com/suggestion/x/${encodeURIComponent(query)}.json`;
+    const response = await fetch(url, {
+      headers: { Accept: "application/json", "User-Agent": USER_AGENT },
+      signal: AbortSignal.timeout(12_000),
+    });
+    if (!response.ok) return null;
+    const body = (await response.json()) as unknown;
+    return pickImdbSuggestionPoster(body, { title, year })?.url ?? null;
+  } catch {
+    return null;
+  }
+}
+
 async function omdbPosterUrl(title: string, year: string): Promise<string | null> {
   const apiKey = (process.env.OMDB_API_KEY || "").trim();
   if (!apiKey) return null;
@@ -808,8 +827,6 @@ async function omdbPosterUrl(title: string, year: string): Promise<string | null
 
 async function resolvePoster(
   candidate: Pick<UpcomingCandidate, "title" | "year">,
-  trailerVideoId: string,
-  movieVideoId: string,
   itemId: string,
   facts?: QualityFacts | null,
 ): Promise<PosterCheck> {
@@ -819,37 +836,35 @@ async function resolvePoster(
     if (url) sources.push({ url, source });
   };
 
-  // Portrait artwork first, then the highest-resolution YouTube frames, then
-  // the smaller fallbacks. The loop stops as soon as two usable references are
-  // collected (or three probes were spent) so poster checking stays inside the
-  // per-invocation subrequest budget.
+  // Official poster sources only (Wikipedia/OMDb facts poster, IMDb web
+  // lookup, TMDB/OMDb when configured). YouTube thumbnails are 16:9 video
+  // stills and are deliberately never used as poster references: a genuine
+  // 9:16 poster is kept directly, otherwise the sharpest official portrait
+  // poster becomes the reference for a 9:16 generation.
   //
   // The Wikipedia/OMDb record already verified during the facts stage carries
-  // the official poster URL (zero extra lookup). When present it is the first
-  // reference and the separate TMDB/OMDb poster lookups are skipped, saving
-  // two subrequests; otherwise fall back to the existing lookups.
+  // the official poster URL (zero extra lookup). IMDb web lookup adds a
+  // high-resolution official poster when available; TMDB/OMDb lookups only
+  // run when the facts record had no poster, keeping subrequests bounded.
   const factPosterSource =
     facts?.source === "omdb" ? "omdb" : /^wikipedia/i.test(facts?.source ?? "") ? "wikipedia" : "omdb";
   if (facts?.posterUrl) {
     push(facts.posterUrl, factPosterSource);
-  } else {
+  }
+  push(await imdbPosterUrl(candidate.title, candidate.year), "imdb");
+  if (!facts?.posterUrl) {
     push(await tmdbPosterUrl(candidate.title, candidate.year), "tmdb");
-    const omdb = await omdbPosterUrl(candidate.title, candidate.year);
-    push(omdb, "omdb");
-  }
-  for (const videoId of [trailerVideoId, movieVideoId]) {
-    push(`https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`, "youtube");
-  }
-  for (const videoId of [trailerVideoId, movieVideoId]) {
-    push(`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`, "youtube");
+    push(await omdbPosterUrl(candidate.title, candidate.year), "omdb");
   }
 
   // Hybrid poster decision:
-  //  1. A native 9:16 source is kept when it is sharp enough and the
+  //  1. A native 9:16 official poster is kept when it is sharp enough and the
   //     art-direction check (when vision is configured) agrees.
-  //  2. Otherwise a sharp landscape/portrait reference becomes the Workers AI
+  //  2. Otherwise a sharp official portrait reference becomes the image
   //     generation input; the 9:16 result is dimension-checked and
   //     art-direction-checked before it can enter the queue.
+  //  3. If no official poster can be found the candidate fails poster checks
+  //     instead of shipping a blurry 16:9 YouTube thumbnail.
   const seen = new Set<string>();
   const generationPool: Array<{
     reference: PosterReference;
@@ -921,7 +936,7 @@ async function resolvePoster(
   }
 
   const officialPoster = (source: string) =>
-    source === "wikipedia" || source === "tmdb" || source === "omdb" ? 1 : 0;
+    source === "wikipedia" || source === "imdb" || source === "tmdb" || source === "omdb" ? 1 : 0;
   generationPool.sort(
     (a, b) =>
       officialPoster(b.reference.source) - officialPoster(a.reference.source) ||
@@ -972,69 +987,17 @@ async function upgradeScheduledPosterItem(
   item: UpcomingMovie,
 ): Promise<{ item: UpcomingMovie; changed: boolean }> {
   try {
-    const fetched = await fetchPosterReference(item.poster, "existing");
-    if (!fetched.ok) {
-      console.warn(`Legacy poster upgrade skipped for ${item.title}: ${fetched.note}`);
-      return { item, changed: false };
-    }
-    const assessment = evaluatePosterSource({
-      source: "existing",
-      width: fetched.reference.width,
-      height: fetched.reference.height,
-      bytes: fetched.reference.bytes,
-    });
-    let action: "keep" | "generate" | "skip" = decidePosterAction({ assessment });
-    if (assessment.canKeepDirectly) {
-      const vision = await judgePosterDataUrl(fetched.reference.dataUrl, {
-        name: `${item.title}-existing`,
-        width: fetched.reference.width,
-        height: fetched.reference.height,
-        bytes: fetched.reference.bytes,
-        format: fetched.reference.format,
-      });
-      action = decidePosterAction({ assessment, vision });
-    }
-    if (action === "keep") {
-      return {
-        changed: true,
-        item: {
-          ...item,
-          checks: {
-            ...item.checks,
-            poster: {
-              ...item.checks.poster,
-              ok: true,
-              url: item.poster,
-              aspectRatio: "9:16",
-              width: fetched.reference.width,
-              height: fetched.reference.height,
-              note: `kept existing 9:16 poster (quality ${assessment.score}/100)`,
-            },
-          },
-        },
-      };
-    }
-    if (action === "skip") {
-      console.warn(
-        `Legacy poster upgrade skipped for ${item.title}: ${assessment.reasons.join(", ") || "unusable poster"}`,
-      );
-      return { item, changed: false };
-    }
-    const generated = await generateNineSixteenPosterFromReference({
-      item: { title: item.title, year: item.year },
-      reference: fetched.reference,
-      itemId: item.id,
-    });
-    if (!generated.ok) {
-      console.warn(`Legacy poster upgrade failed for ${item.title}: ${generated.note}`);
+    const poster = await resolvePoster({ title: item.title, year: item.year }, item.id, null);
+    if (!poster.ok) {
+      console.warn(`Legacy poster upgrade failed for ${item.title}: ${poster.note}`);
       return { item, changed: false };
     }
     return {
       changed: true,
       item: {
         ...item,
-        poster: generated.check.url,
-        checks: { ...item.checks, poster: generated.check },
+        poster: poster.url,
+        checks: { ...item.checks, poster },
       },
     };
   } catch (error) {
@@ -1700,8 +1663,6 @@ async function advancePrepareJob(jobId: string): Promise<UpcomingPrepareOutcome>
       const itemId = pending.itemId || prepareItemId(job.id, enriched.title);
       const poster = await resolvePoster(
         enriched,
-        trailerCheck.videoId,
-        movieCheck.videoId,
         itemId,
         pending.facts ?? null,
       );
