@@ -560,7 +560,7 @@
     },
     {
       "id": "up-mxtt8ouemgzm0x-jazba",
-      "title": "Jazba",
+      "title": "Jazbaa",
       "year": "2015",
       "description": "Jazbaa (transl. Passion/Emotion) is a 2015 Indian Hindi-language action thriller film directed by Sanjay Gupta. The film's narrative revolves around an attorney forced to defend an unsavory criminal after her daughter is kidnapped. It stars Aishwarya Rai Bachchan and Irrfan Khan, with Shabana Azmi, Jackie Shroff, Atul…",
       "language": "Hindi",
@@ -568,7 +568,7 @@
       "quality": "HD",
       "tags": [],
       "director": "Sanjay Gupta",
-      "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-jazba.png",
+      "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-jazba.jpg",
       "trailerVideoId": "bSwS9CFggJY",
       "movieVideoId": "U515CMbOsY0",
       "publishAt": "2026-12-20T02:30:00.000Z",
@@ -582,12 +582,12 @@
       "checks": {
         "poster": {
           "ok": true,
-          "url": "/api/artwork/posters/up-mxtt8ouemgzm0x-jazba.png",
+          "url": "/api/artwork/posters/up-mxtt8ouemgzm0x-jazba.jpg",
           "source": "qwen",
-          "note": "9:16 poster generated via qwen from wikipedia reference (266x374)",
+          "note": "9:16 poster generated via qwen from wikipedia reference (266x374); compressed 864x1536 JPEG",
           "aspectRatio": "9:16",
-          "width": 1536,
-          "height": 2752,
+          "width": 864,
+          "height": 1536,
           "reference": "https://upload.wikimedia.org/wikipedia/en/b/bc/Jazbaa_theatrical_release_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         "trailer": {
@@ -619,7 +619,7 @@
       "tags": [],
       "director": "Shashanka Ghosh",
       "stars": "Sonam Kapoor Fawad Khan",
-      "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-khoobsurat.png",
+      "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-khoobsurat.jpg",
       "trailerVideoId": "pOreDBy1YfI",
       "movieVideoId": "nBIW8V6pAZk",
       "publishAt": "2026-12-20T02:30:00.000Z",
@@ -633,12 +633,12 @@
       "checks": {
         "poster": {
           "ok": true,
-          "url": "/api/artwork/posters/up-mxtt8ouemgzm0x-khoobsurat.png",
+          "url": "/api/artwork/posters/up-mxtt8ouemgzm0x-khoobsurat.jpg",
           "source": "qwen",
-          "note": "9:16 poster generated via qwen from wikipedia reference (262x379)",
+          "note": "9:16 poster generated via qwen from wikipedia reference (262x379); compressed 864x1536 JPEG",
           "aspectRatio": "9:16",
-          "width": 1536,
-          "height": 2752,
+          "width": 864,
+          "height": 1536,
           "reference": "https://upload.wikimedia.org/wikipedia/en/7/79/Disney_Khoobsurat.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         "trailer": {
