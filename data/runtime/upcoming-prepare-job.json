@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T01:25:37.384Z",
   "now": "2026-12-19T01:25:37.384Z",
-  "updatedAt": "2026-12-19T01:26:39.936Z",
-  "expiresAt": "2026-12-19T01:46:39.936Z",
+  "updatedAt": "2026-12-19T01:26:45.187Z",
+  "expiresAt": "2026-12-19T01:46:45.187Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 12,
       "accepted": 0,
-      "rejected": 7,
+      "rejected": 8,
       "published": 0,
       "failed": 0
     },
@@ -105,20 +105,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Manje Bistra 3\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Pistol",
+        "year": "2026",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Pistol\" (2026) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Pistol\" (2026) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Pistol",
-      "year": "2026",
-      "description": "",
-      "language": "Punjabi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Cycle 2",
       "year": "",
@@ -902,7 +902,8 @@
     "dhoom2",
     "mainepyarkiya",
     "fakira",
-    "manjebistra3"
+    "manjebistra3",
+    "pistol"
   ],
   "accepted": [],
   "usedVideoIds": [
