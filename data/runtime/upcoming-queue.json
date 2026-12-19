@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T03:21:53.558Z",
+  "updatedAt": "2026-12-19T23:09:51.090Z",
   "settings": {
     "autoPrepare": true,
     "autoPublish": true,
@@ -278,12 +278,12 @@
         "poster": {
           "ok": true,
           "url": "/api/artwork/posters/up-mxtt8ouemgzm0x-baahubali-the-beginning.jpg",
-          "source": "workers-ai",
-          "note": "9:16 poster generated via workers-ai from youtube reference (1280x720)",
+          "source": "qwen",
           "aspectRatio": "9:16",
           "width": 864,
           "height": 1536,
-          "reference": "https://i.ytimg.com/vi/3NQRhE772b0/maxresdefault.jpg"
+          "reference": "https://m.media-amazon.com/images/M/MV5BM2YxZThhZmEtYzM0Yi00OWYxLWI4NGYtM2Y2ZDNmOGE0ZWQzXkEyXkFqcGc@._V1_.jpg",
+          "note": "9:16 poster outpainted via Qwen-Image-2.1 from official 1280x720 poster reference; compressed 132047 bytes as 864x1536 JPEG"
         },
         "trailer": {
           "ok": true,
@@ -329,12 +329,12 @@
         "poster": {
           "ok": true,
           "url": "/api/artwork/posters/up-mxtt8ouemgzm0x-3-idiots.jpg",
-          "source": "workers-ai",
-          "note": "9:16 poster generated via workers-ai from youtube reference (1280x720)",
+          "source": "qwen",
           "aspectRatio": "9:16",
           "width": 864,
           "height": 1536,
-          "reference": "https://i.ytimg.com/vi/K0eDlFX9GMc/maxresdefault.jpg"
+          "reference": "https://m.media-amazon.com/images/M/MV5BNzc4ZWQ3NmYtODE0Ny00YTQ4LTlkZWItNTBkMGQ0MmUwMmJlXkEyXkFqcGc@._V1_.jpg",
+          "note": "9:16 poster outpainted via Qwen-Image-2.1 from official 1280x720 poster reference; compressed 273413 bytes as 864x1536 JPEG"
         },
         "trailer": {
           "ok": true,
@@ -380,12 +380,12 @@
         "poster": {
           "ok": true,
           "url": "/api/artwork/posters/up-mxtt8ouemgzm0x-dangal.jpg",
-          "source": "workers-ai",
-          "note": "9:16 poster generated via workers-ai from wikipedia reference (262x379)",
+          "source": "qwen",
           "aspectRatio": "9:16",
           "width": 864,
           "height": 1536,
-          "reference": "https://upload.wikimedia.org/wikipedia/en/9/99/Dangal_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+          "reference": "https://m.media-amazon.com/images/M/MV5BMTQ4MzQzMzM2Nl5BMl5BanBnXkFtZTgwMTQ1NzU3MDI@._V1_.jpg",
+          "note": "9:16 poster outpainted via Qwen-Image-2.1 from official 262x379 poster reference; compressed 344769 bytes as 864x1536 JPEG"
         },
         "trailer": {
           "ok": true,
@@ -431,12 +431,12 @@
         "poster": {
           "ok": true,
           "url": "/api/artwork/posters/up-mxtt8ouemgzm0x-phantom.jpg",
-          "source": "workers-ai",
-          "note": "9:16 poster generated via workers-ai from wikipedia reference (263x380)",
+          "source": "qwen",
           "aspectRatio": "9:16",
           "width": 864,
           "height": 1536,
-          "reference": "https://upload.wikimedia.org/wikipedia/en/7/71/Phantom_Hindi_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+          "reference": "https://m.media-amazon.com/images/M/MV5BMTk5NDE2NDUxM15BMl5BanBnXkFtZTgwOTA3NzI1NjE@._V1_.jpg",
+          "note": "9:16 poster outpainted via Qwen-Image-2.1 from official 263x380 poster reference; compressed 342790 bytes as 864x1536 JPEG"
         },
         "trailer": {
           "ok": true,
@@ -482,12 +482,12 @@
         "poster": {
           "ok": true,
           "url": "/api/artwork/posters/up-mxtt8ouemgzm0x-tanu-weds-manu-returns.jpg",
-          "source": "workers-ai",
-          "note": "9:16 poster generated via workers-ai from youtube reference (1204x720)",
+          "source": "qwen",
           "aspectRatio": "9:16",
           "width": 864,
           "height": 1536,
-          "reference": "https://i.ytimg.com/vi/gRcXHUfa6Oo/maxresdefault.jpg"
+          "reference": "https://m.media-amazon.com/images/M/MV5BMjMwMTExMjA1OV5BMl5BanBnXkFtZTgwNDI5MTcyNjE@._V1_.jpg",
+          "note": "9:16 poster outpainted via Qwen-Image-2.1 from official 1204x720 poster reference; compressed 342526 bytes as 864x1536 JPEG"
         },
         "trailer": {
           "ok": true,
@@ -533,12 +533,12 @@
         "poster": {
           "ok": true,
           "url": "/api/artwork/posters/up-mxtt8ouemgzm0x-guzaarish.jpg",
-          "source": "workers-ai",
-          "note": "9:16 poster generated via workers-ai from wikipedia reference (220x319)",
+          "source": "qwen",
           "aspectRatio": "9:16",
           "width": 864,
           "height": 1536,
-          "reference": "https://upload.wikimedia.org/wikipedia/en/8/81/Guzaarish_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+          "reference": "https://m.media-amazon.com/images/M/MV5BMTMzMzIzOTQwOF5BMl5BanBnXkFtZTcwMTI2MTYxNA@@._V1_.jpg",
+          "note": "9:16 poster outpainted via Qwen-Image-2.1 from official 220x319 poster reference; compressed 146821 bytes as 864x1536 JPEG"
         },
         "trailer": {
           "ok": true,
@@ -584,11 +584,11 @@
           "ok": true,
           "url": "/api/artwork/posters/up-mxtt8ouemgzm0x-jazba.jpg",
           "source": "qwen",
-          "note": "9:16 poster generated via qwen from wikipedia reference (266x374); compressed 864x1536 JPEG",
           "aspectRatio": "9:16",
           "width": 864,
           "height": 1536,
-          "reference": "https://upload.wikimedia.org/wikipedia/en/b/bc/Jazbaa_theatrical_release_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+          "reference": "https://m.media-amazon.com/images/M/MV5BOTcwYjYxY2YtYTE3OC00OGI5LTllN2EtMDdkNzNhMzVhMWNhXkEyXkFqcGc@._V1_.jpg",
+          "note": "9:16 poster outpainted via Qwen-Image-2.1 from official 266x374 poster reference; compressed 254430 bytes as 864x1536 JPEG"
         },
         "trailer": {
           "ok": true,
@@ -635,11 +635,11 @@
           "ok": true,
           "url": "/api/artwork/posters/up-mxtt8ouemgzm0x-khoobsurat.jpg",
           "source": "qwen",
-          "note": "9:16 poster generated via qwen from wikipedia reference (262x379); compressed 864x1536 JPEG",
           "aspectRatio": "9:16",
           "width": 864,
           "height": 1536,
-          "reference": "https://upload.wikimedia.org/wikipedia/en/7/79/Disney_Khoobsurat.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+          "reference": "https://m.media-amazon.com/images/M/MV5BMTU0MzI0MzAxM15BMl5BanBnXkFtZTgwNzk0MTA2MjE@._V1_.jpg",
+          "note": "9:16 poster outpainted via Qwen-Image-2.1 from official 262x379 poster reference; compressed 251676 bytes as 864x1536 JPEG"
         },
         "trailer": {
           "ok": true,
