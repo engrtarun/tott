@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:41:00.614Z",
   "now": "2026-12-19T02:41:00.614Z",
-  "updatedAt": "2026-12-19T02:47:02.298Z",
-  "expiresAt": "2026-12-19T03:07:02.298Z",
+  "updatedAt": "2026-12-19T02:47:07.328Z",
+  "expiresAt": "2026-12-19T03:07:07.328Z",
   "targetPublishAt": "2026-12-20T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 48,
       "accepted": 3,
-      "rejected": 15,
+      "rejected": 16,
       "published": 0,
       "failed": 0
     },
@@ -244,20 +244,20 @@
         "failures": [
           "release year mismatch: planner said 2012, web says 2008 (wikipedia-en)"
         ]
+      },
+      {
+        "title": "Chiyaan Vikram - I",
+        "year": "2015",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Chiyaan Vikram - I\" (2015) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Chiyaan Vikram - I\" (2015) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Chiyaan Vikram - I",
-      "year": "2015",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Hamari Adhuri Kahani",
       "year": "",
@@ -1313,7 +1313,8 @@
     "theintouchables",
     "crouchingtigerhiddendragon",
     "ayushmannkhurranamithunchakraborty",
-    "2012doomsday"
+    "2012doomsday",
+    "chiyaanvikrami"
   ],
   "accepted": [
     {
