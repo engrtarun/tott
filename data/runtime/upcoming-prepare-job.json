@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:41:00.614Z",
   "now": "2026-12-19T02:41:00.614Z",
-  "updatedAt": "2026-12-19T02:46:24.971Z",
-  "expiresAt": "2026-12-19T03:06:24.971Z",
+  "updatedAt": "2026-12-19T02:46:31.300Z",
+  "expiresAt": "2026-12-19T03:06:31.300Z",
   "targetPublishAt": "2026-12-20T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 16,
       "accepted": 3,
-      "rejected": 11,
+      "rejected": 12,
       "published": 0,
       "failed": 0
     },
@@ -205,6 +205,17 @@
         "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-dangal.jpg",
         "trailerVideoId": "x_7YlGv9u1g",
         "movieVideoId": "J9tyr3Op-eA"
+      },
+      {
+        "title": "The Intouchables",
+        "year": "2011",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie Qsy-iGJs8hM: upload description admits it is not the full movie (\"movie explanation\"); runtime 89m is 79% of the verified 112m film runtime; no Hindi title/description/audio signal for French pick",
+        "failures": [
+          "movie Qsy-iGJs8hM: upload description admits it is not the full movie (\"movie explanation\"); runtime 89m is 79% of the verified 112m film runtime; no Hindi title/description/audio signal for French pick",
+          "movie joMswLOcaXE: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for French pick; title is missing \"The Intouchables\""
+        ],
+        "trailerVideoId": "34WIbmXkewU"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1158,53 +1169,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "The Intouchables",
-      "year": "2011",
-      "description": "A wealthy quadriplegic hires a young caregiver, forming an unlikely friendship.",
-      "language": "French",
-      "genre": "Comedy",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Olivier Nakache, Éric Toledano",
-      "stars": "François Cluzet, Omar Sy"
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "The Intouchables",
-      "year": "2011",
-      "description": "The Intouchables (French: Intouchables, pronounced [ɛ̃tuʃablə]), also known as Untouchable in the UK, Ireland, and Scandinavia, and 1+1 in Eastern Europe, is a 2011 French buddy comedy-drama film written and directed by Éric Toledano and Olivier Nakache. It stars François Cluzet and Omar Sy. The plot of the film is…",
-      "language": "French",
-      "genre": "Comedy",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Éric Toledano Olivier Nakache",
-      "stars": "François Cluzet Omar Sy"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "The Intouchables",
-      "year": "2011",
-      "runtimeMinutes": 112,
-      "director": "Éric Toledano Olivier Nakache",
-      "stars": "François Cluzet Omar Sy",
-      "overview": "The Intouchables (French: Intouchables, pronounced [ɛ̃tuʃablə]), also known as Untouchable in the UK, Ireland, and Scandinavia, and 1+1 in Eastern Europe, is a 2011 French buddy comedy-drama film written and directed by Éric Toledano and Olivier Nakache. It stars François Cluzet and Omar Sy. The plot of the film is…",
-      "language": "French",
-      "url": "https://en.wikipedia.org/wiki/The_Intouchables",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/93/The_Intouchables.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "34WIbmXkewU",
-        "title": "The Intouchables Official Trailer #1 (2012) HD Movie",
-        "channel": "Rotten Tomatoes Trailers",
-        "durationSeconds": 138,
-        "score": 110
-      },
-      "description": "Subscribe to TRAILERS: http://bit.ly/sxaw6h\nThe Intouchables Official Trailer #1 (2012) HD Movie\n\nA true story of two men who should never have met - a quadriplegic aristocrat who was injured in a paragliding accident and a young man from the projects."
-    }
-  },
+  "pending": null,
   "phase": "candidates"
 }
