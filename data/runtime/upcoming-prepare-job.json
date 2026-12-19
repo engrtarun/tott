@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:41:00.614Z",
   "now": "2026-12-19T02:41:00.614Z",
-  "updatedAt": "2026-12-19T02:47:59.807Z",
-  "expiresAt": "2026-12-19T03:07:59.807Z",
+  "updatedAt": "2026-12-19T02:48:05.947Z",
+  "expiresAt": "2026-12-19T03:08:05.947Z",
   "targetPublishAt": "2026-12-20T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1498,7 +1498,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Phantom",
       "year": "2015",
@@ -1533,7 +1533,19 @@
         "score": 110
       },
       "description": "A story you wish were true…\n\nPresenting the much awaited trailer of Phantom! The film, directed by Kabir Khan stars Saif Ali Khan and Katrina Kaif. In theatres Aug 28th 2015\n\nPhantom is a political thriller set in the volatile climate that exists in South Asia. Constant terror attacks against India have left the Indian people feeling vulnerable and angry. The Indian government and security agencies are helpless as the masterminds of the attacks are out of reach. When an infiltrator with plans to"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "2TvVZrSRPcU",
+        "title": "Phantom (2015) Full Movie 4K | Saif Ali Khan, Katrina Kaif | Hindi Action Thriller",
+        "channel": "Revere Records",
+        "durationSeconds": 7466,
+        "score": 92
+      },
+      "minutes": 124
+    },
+    "itemId": "up-mxtt8ouemgzm0x-phantom"
   },
   "phase": "candidates"
 }
