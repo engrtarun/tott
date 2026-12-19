@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:41:00.614Z",
   "now": "2026-12-19T02:41:00.614Z",
-  "updatedAt": "2026-12-19T03:17:39.119Z",
-  "expiresAt": "2026-12-19T03:37:39.119Z",
+  "updatedAt": "2026-12-19T03:17:45.254Z",
+  "expiresAt": "2026-12-19T03:37:45.254Z",
   "targetPublishAt": "2026-12-20T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 48,
-      "accepted": 6,
+      "accepted": 7,
       "rejected": 18,
       "published": 0,
       "failed": 0
@@ -304,6 +304,15 @@
         ],
         "trailerVideoId": "gqopwNJthh8",
         "movieVideoId": "wILgIhWgfDg"
+      },
+      {
+        "title": "Jazba",
+        "year": "2015",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (qwen 1536x2752), trailer (score 110) and free/embeddable full movie (119m, score 95)",
+        "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-jazba.png",
+        "trailerVideoId": "bSwS9CFggJY",
+        "movieVideoId": "U515CMbOsY0"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1625,6 +1634,56 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-mxtt8ouemgzm0x-jazba",
+      "title": "Jazba",
+      "year": "2015",
+      "description": "Jazbaa (transl. Passion/Emotion) is a 2015 Indian Hindi-language action thriller film directed by Sanjay Gupta. The film's narrative revolves around an attorney forced to defend an unsavory criminal after her daughter is kidnapped. It stars Aishwarya Rai Bachchan and Irrfan Khan, with Shabana Azmi, Jackie Shroff, Atul…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Sanjay Gupta",
+      "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-jazba.png",
+      "trailerVideoId": "bSwS9CFggJY",
+      "movieVideoId": "U515CMbOsY0",
+      "publishAt": "2026-12-20T02:30:00.000Z",
+      "preparedAt": "2026-12-19T02:41:00.614Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "workflow-dispatch"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxtt8ouemgzm0x-jazba.png",
+          "source": "qwen",
+          "note": "9:16 poster generated via qwen from wikipedia reference (266x374)",
+          "aspectRatio": "9:16",
+          "width": 1536,
+          "height": 2752,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/b/bc/Jazbaa_theatrical_release_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "bSwS9CFggJY",
+          "title": "Jazbaa Official Trailer 2015 Releases | Aishwarya Rai Bachchan, Irrfan Khan",
+          "channel": "Desimad - Funny Jokes and More!",
+          "durationSeconds": 101,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "U515CMbOsY0",
+          "title": "Jazba full movie @Southindimovieking subscribe my channel friend's for more movies update",
+          "channel": "southhindimovieking",
+          "durationSeconds": 7122,
+          "score": 95
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1649,67 +1708,13 @@
     "gRcXHUfa6Oo",
     "jdMtwXfAYP8",
     "7J8doeXYY8Y",
-    "5OmfPv662dM"
+    "5OmfPv662dM",
+    "bSwS9CFggJY",
+    "U515CMbOsY0"
   ],
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Jazba",
-      "year": "2015",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Jazba",
-      "year": "2015",
-      "description": "Jazbaa (transl. Passion/Emotion) is a 2015 Indian Hindi-language action thriller film directed by Sanjay Gupta. The film's narrative revolves around an attorney forced to defend an unsavory criminal after her daughter is kidnapped. It stars Aishwarya Rai Bachchan and Irrfan Khan, with Shabana Azmi, Jackie Shroff, Atul…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Sanjay Gupta"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Jazbaa",
-      "year": "2015",
-      "runtimeMinutes": 123,
-      "director": "Sanjay Gupta",
-      "overview": "Jazbaa (transl. Passion/Emotion) is a 2015 Indian Hindi-language action thriller film directed by Sanjay Gupta. The film's narrative revolves around an attorney forced to defend an unsavory criminal after her daughter is kidnapped. It stars Aishwarya Rai Bachchan and Irrfan Khan, with Shabana Azmi, Jackie Shroff, Atul…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Jazbaa",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/b/bc/Jazbaa_theatrical_release_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "bSwS9CFggJY",
-        "title": "Jazbaa Official Trailer 2015 Releases | Aishwarya Rai Bachchan, Irrfan Khan",
-        "channel": "Desimad - Funny Jokes and More!",
-        "durationSeconds": 101,
-        "score": 110
-      },
-      "description": "The trailer of Aishwarya Rai Bachchan's much awaited comeback film Jazbaa has finally released. The trailer looks promising and Aishwarya Rai looks beautiful as ever. Directed by Sanjay Gupta, Jazbaa is an action drama film and it is a remake of South Korean film Seven Days\n\n\nSUBSCRIBE HERE \nhttp://www.youtube.com/subscription_center?add_user=desimad"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "U515CMbOsY0",
-        "title": "Jazba full movie @Southindimovieking subscribe my channel friend's for more movies update",
-        "channel": "southhindimovieking",
-        "durationSeconds": 7122,
-        "score": 95
-      },
-      "minutes": 119
-    },
-    "itemId": "up-mxtt8ouemgzm0x-jazba"
-  },
+  "pending": null,
   "phase": "candidates"
 }
