@@ -77,8 +77,75 @@ export async function GET(
     return NextResponse.json({ error: "Artwork read failed" }, { status: 502 });
   }
 
-  const body = (await response.json()) as { content?: string; encoding?: string };
-  const bytes = Buffer.from((body.content ?? "").replace(/\n/g, ""), "base64");
+  const body = (await response.json()) as {
+    content?: string;
+    encoding?: string;
+    sha?: string;
+  };
+
+  // GitHub's Contents API omits `content` for files above 1 MB (large
+  // generated posters are 1-7 MB). Read those through the raw CDN instead of
+  // returning an empty image, streaming the bytes so base64 decoding is never
+  // charged to the Worker CPU budget.
+  if (!body.content || body.encoding !== "base64") {
+    if (!ref && body.sha) {
+      const blobResponse = await fetch(
+        `https://api.github.com/repos/${config.repo}/git/blobs/${body.sha}`,
+        {
+          headers: {
+            "User-Agent": "tott-artwork",
+            Accept: "application/vnd.github+json",
+            Authorization: `Bearer ${config.token}`,
+            "X-GitHub-Api-Version": "2022-11-28",
+          },
+          signal: AbortSignal.timeout(30_000),
+        },
+      );
+      const blob = blobResponse.ok
+        ? ((await blobResponse.json()) as { content?: string; encoding?: string })
+        : null;
+      if (!blob?.content || blob.encoding !== "base64") {
+        return NextResponse.json({ error: "Artwork read failed" }, { status: 502 });
+      }
+      const bytes = Buffer.from(blob.content.replace(/\n/g, ""), "base64");
+      return new NextResponse(new Uint8Array(bytes), {
+        headers: {
+          "Content-Type": contentType,
+          "Content-Length": String(bytes.length),
+          "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400",
+        },
+      });
+    }
+    if (!ref) {
+      return NextResponse.json({ error: "Artwork read failed" }, { status: 502 });
+    }
+    const rawBase = `https://raw.githubusercontent.com/${config.repo}/${ref
+      .split("/")
+      .map(encodeURIComponent)
+      .join("/")}`;
+    const rawResponse = await fetch(
+      `${rawBase}/${repoPath.split("/").map(encodeURIComponent).join("/")}`,
+      {
+        headers: {
+          "User-Agent": "tott-artwork",
+          Authorization: `Bearer ${config.token}`,
+        },
+        signal: AbortSignal.timeout(30_000),
+      },
+    );
+    if (!rawResponse.ok || !rawResponse.body) {
+      return NextResponse.json({ error: "Artwork read failed" }, { status: 502 });
+    }
+    const headers: Record<string, string> = {
+      "Content-Type": contentType,
+      "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400",
+    };
+    const length = rawResponse.headers.get("content-length");
+    if (length) headers["Content-Length"] = length;
+    return new NextResponse(rawResponse.body, { headers });
+  }
+
+  const bytes = Buffer.from(body.content.replace(/\n/g, ""), "base64");
   if (bytes.length === 0) {
     return NextResponse.json({ error: "Artwork is empty" }, { status: 404 });
   }

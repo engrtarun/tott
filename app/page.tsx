@@ -48,8 +48,22 @@ export default async function YouTubeGoldmine({
   const ownedTags = sectionTags();
   const moviesByTag: Record<string, typeof filteredMovies> = {};
   for (const tag of ownedTags) {
-    moviesByTag[tag] = filteredMovies.filter((m) => m.tags?.includes(tag));
+    // Homepage rails are horizontal previews: cap each rail so the Worker SSR
+    // payload stays small enough for the Free-plan CPU budget. Search and the
+    // Latest Releases pages still cover the full archive.
+    moviesByTag[tag] = filteredMovies.filter((m) => m.tags?.includes(tag)).slice(0, 20);
   }
+
+  // Client-side taste matching only needs compact card fields; avoid shipping
+  // director/stars/quality metadata for the whole archive in the RSC payload.
+  const railArchive = archive.map((movie) => ({
+    id: movie.id,
+    title: movie.title,
+    year: movie.year,
+    poster: movie.poster,
+    tags: movie.tags,
+    genre: movie.genre,
+  }));
 
   // Runtime hero data: MongoDB in production, local dev file while developing,
   // and data/hero-trailers.json as the seed/fallback.
@@ -103,7 +117,7 @@ export default async function YouTubeGoldmine({
       )}
 
       {/* History-driven rails: hidden until the viewer has watched something */}
-      {!searchQuery && <PersonalizedRails movies={archive} />}
+      {!searchQuery && <PersonalizedRails movies={railArchive} />}
 
       {searchQuery && (
         <section className="px-4 md:px-8 mt-10 max-w-[1400px] mx-auto">
