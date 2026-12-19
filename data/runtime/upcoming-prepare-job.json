@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:41:00.614Z",
   "now": "2026-12-19T02:41:00.614Z",
-  "updatedAt": "2026-12-19T03:08:02.723Z",
-  "expiresAt": "2026-12-19T03:28:02.723Z",
+  "updatedAt": "2026-12-19T03:17:39.119Z",
+  "expiresAt": "2026-12-19T03:37:39.119Z",
   "targetPublishAt": "2026-12-20T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1664,7 +1664,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Jazba",
       "year": "2015",
@@ -1697,7 +1697,19 @@
         "score": 110
       },
       "description": "The trailer of Aishwarya Rai Bachchan's much awaited comeback film Jazbaa has finally released. The trailer looks promising and Aishwarya Rai looks beautiful as ever. Directed by Sanjay Gupta, Jazbaa is an action drama film and it is a remake of South Korean film Seven Days\n\n\nSUBSCRIBE HERE \nhttp://www.youtube.com/subscription_center?add_user=desimad"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "U515CMbOsY0",
+        "title": "Jazba full movie @Southindimovieking subscribe my channel friend's for more movies update",
+        "channel": "southhindimovieking",
+        "durationSeconds": 7122,
+        "score": 95
+      },
+      "minutes": 119
+    },
+    "itemId": "up-mxtt8ouemgzm0x-jazba"
   },
   "phase": "candidates"
 }
