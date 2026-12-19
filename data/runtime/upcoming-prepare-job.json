@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:41:00.614Z",
   "now": "2026-12-19T02:41:00.614Z",
-  "updatedAt": "2026-12-19T02:47:28.884Z",
-  "expiresAt": "2026-12-19T03:07:28.884Z",
+  "updatedAt": "2026-12-19T02:47:59.807Z",
+  "expiresAt": "2026-12-19T03:07:59.807Z",
   "targetPublishAt": "2026-12-20T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -270,15 +270,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Phantom",
-      "year": "2015",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Tanu Weds Manu Returns",
       "year": "2015",
@@ -1318,7 +1309,8 @@
     "ayushmannkhurranamithunchakraborty",
     "2012doomsday",
     "chiyaanvikrami",
-    "hamariadhurikahani"
+    "hamariadhurikahani",
+    "phantom"
   ],
   "accepted": [
     {
@@ -1496,6 +1488,52 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Phantom",
+      "year": "2015",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Phantom",
+      "year": "2015",
+      "description": "Phantom is a 2015 Indian Hindi-language spy action thriller film directed by Kabir Khan and produced by Sajid Nadiadwala and Siddharth Roy Kapur. The film stars Saif Ali Khan and Katrina Kaif in leading roles. The screenplay of the film was written in coordination with author Hussain Zaidi's book Mumbai Avengers on…",
+      "language": "Hindi",
+      "genre": "Film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Kabir Khan",
+      "stars": "Saif Ali Khan Katrina Kaif"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Phantom",
+      "year": "2015",
+      "runtimeMinutes": 135,
+      "director": "Kabir Khan",
+      "stars": "Saif Ali Khan Katrina Kaif",
+      "overview": "Phantom is a 2015 Indian Hindi-language spy action thriller film directed by Kabir Khan and produced by Sajid Nadiadwala and Siddharth Roy Kapur. The film stars Saif Ali Khan and Katrina Kaif in leading roles. The screenplay of the film was written in coordination with author Hussain Zaidi's book Mumbai Avengers on the…",
+      "language": "Hindi",
+      "genre": "Film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Phantom_(2015_film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/71/Phantom_Hindi_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "sotrgeTvOIo",
+        "title": "Phantom Official Trailer | Saif Ali Khan and Katrina Kaif | Sajid Nadiadwala | Kabir Khan",
+        "channel": "NadiadwalaGrandson",
+        "durationSeconds": 157,
+        "score": 110
+      },
+      "description": "A story you wish were true…\n\nPresenting the much awaited trailer of Phantom! The film, directed by Kabir Khan stars Saif Ali Khan and Katrina Kaif. In theatres Aug 28th 2015\n\nPhantom is a political thriller set in the volatile climate that exists in South Asia. Constant terror attacks against India have left the Indian people feeling vulnerable and angry. The Indian government and security agencies are helpless as the masterminds of the attacks are out of reach. When an infiltrator with plans to"
+    }
+  },
   "phase": "candidates"
 }
