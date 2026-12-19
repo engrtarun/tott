@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:41:00.614Z",
   "now": "2026-12-19T02:41:00.614Z",
-  "updatedAt": "2026-12-19T02:49:43.388Z",
-  "expiresAt": "2026-12-19T03:09:43.388Z",
+  "updatedAt": "2026-12-19T02:51:59.555Z",
+  "expiresAt": "2026-12-19T03:11:59.555Z",
   "targetPublishAt": "2026-12-20T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -297,15 +297,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Tevar",
-      "year": "2015",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Jazba",
       "year": "2015",
@@ -1321,7 +1312,8 @@
     "hamariadhurikahani",
     "phantom",
     "tanuwedsmanureturns",
-    "guzaarish"
+    "guzaarish",
+    "tevar"
   ],
   "accepted": [
     {
@@ -1658,6 +1650,50 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Tevar",
+      "year": "2015",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Tevar",
+      "year": "2015",
+      "description": "Tevar (transl. Attitude) is a 2015 Indian Hindi-language action film directed by debutante Amit Ravindernath Sharma and produced by Boney Kapoor, Sanjay Kapoor, Sunil Lulla, Naresh Agarwal and Sunil Manchanda, based on an adapted script by Sharma and Shantanu Shrivastav. An official remake of the 2003 Telugu film…",
+      "language": "Hindi",
+      "genre": "Feature Film Soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Amit Ravindernath Sharma"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Tevar",
+      "year": "2015",
+      "runtimeMinutes": 159,
+      "director": "Amit Ravindernath Sharma",
+      "overview": "Tevar (transl. Attitude) is a 2015 Indian Hindi-language action film directed by debutante Amit Ravindernath Sharma and produced by Boney Kapoor, Sanjay Kapoor, Sunil Lulla, Naresh Agarwal and Sunil Manchanda, based on an adapted script by Sharma and Shantanu Shrivastav. An official remake of the 2003 Telugu film…",
+      "language": "Hindi",
+      "genre": "Feature Film Soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Tevar",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/6c/Tevar_Official_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "gqopwNJthh8",
+        "title": "The Real Tevar (Srimanthudu) Hindi Dubbed Movie Trailer |Mahesh Babu | Shruti Haasan | Avinash Singh",
+        "channel": "Avinash Singh Creations",
+        "durationSeconds": 114,
+        "score": 115
+      },
+      "description": "Here it is re-created hindi dubbed trailer for Industry Hit #Srimanthudu​ which was re-titled in hindi version as The Real Tiger. Film stars #Superstar​ #MaheshBabu​\n#ShrutiHaasan​ #JagapathiBabu​\n\nEdited by Avinash Singh under Avinash Singh Creations\n\n➤ We here bring the best Cinema related content for the Movie Lovers. \n\n     Content of channel:\n         ● Latest south Indian movie updates\n         ● South Indian hindi dubbed movies release dates\n         ● South Indian movie reviews in hindi "
+    }
+  },
   "phase": "candidates"
 }
