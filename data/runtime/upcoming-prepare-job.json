@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:41:00.614Z",
   "now": "2026-12-19T02:41:00.614Z",
-  "updatedAt": "2026-12-19T02:51:59.555Z",
-  "expiresAt": "2026-12-19T03:11:59.555Z",
+  "updatedAt": "2026-12-19T02:52:06.098Z",
+  "expiresAt": "2026-12-19T03:12:06.098Z",
   "targetPublishAt": "2026-12-20T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1660,7 +1660,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Tevar",
       "year": "2015",
@@ -1693,7 +1693,19 @@
         "score": 115
       },
       "description": "Here it is re-created hindi dubbed trailer for Industry Hit #Srimanthudu​ which was re-titled in hindi version as The Real Tiger. Film stars #Superstar​ #MaheshBabu​\n#ShrutiHaasan​ #JagapathiBabu​\n\nEdited by Avinash Singh under Avinash Singh Creations\n\n➤ We here bring the best Cinema related content for the Movie Lovers. \n\n     Content of channel:\n         ● Latest south Indian movie updates\n         ● South Indian hindi dubbed movies release dates\n         ● South Indian movie reviews in hindi "
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "wILgIhWgfDg",
+        "title": "Tevar (2015) Full Hindi Movie 4K/8K | Arjun Kapoor, Sonakshi Sinha, Manoj Bajpayee | Action | Comedy",
+        "channel": "Eros Universe Big Picture",
+        "durationSeconds": 9047,
+        "score": 100
+      },
+      "minutes": 151
+    },
+    "itemId": "up-mxtt8ouemgzm0x-tevar"
   },
   "phase": "candidates"
 }
