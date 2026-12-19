@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:41:00.614Z",
   "now": "2026-12-19T02:41:00.614Z",
-  "updatedAt": "2026-12-19T02:45:07.386Z",
-  "expiresAt": "2026-12-19T03:05:07.386Z",
+  "updatedAt": "2026-12-19T02:45:13.221Z",
+  "expiresAt": "2026-12-19T03:05:13.221Z",
   "targetPublishAt": "2026-12-20T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1059,7 +1059,7 @@
       "director": "Rajkumar Hirani",
       "stars": "Aamir Khan, R. Madhavan"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "3 Idiots",
       "year": "2009",
@@ -1092,7 +1092,19 @@
         "score": 110
       },
       "description": "US-indian Trailer \"Three idiots\"\r\nGenre: Bollywood / musical\r\nRegie / directed by: Rajkumar Hirani\r\nDarsteller / cast: Aamir Khan, Kareena Kapoor, Boman Irani, Madhavan, Sharman Joshi, Omi Vaidya, Javed Jaffrey, Akhil Mishra, Mona Singh\r\n\r\nKinostart Deutschland: 2010\r\nKinostart USA: December 25th, 2009\r\noffizielle Filmsite: http://idiotsacademy.zapak.com/idiotsmain.php\r\n\r\nVerwendung mit freundlicher Genehmigung von Reliance Big Pictures\r\nused with authorization"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "lWvqPZeL8Lw",
+        "title": "3 Idiots 2009[ HD  FULL MOVIE ]",
+        "channel": "CINEMA",
+        "durationSeconds": 10266,
+        "score": 100
+      },
+      "minutes": 171
+    },
+    "itemId": "up-mxtt8ouemgzm0x-3-idiots"
   },
   "phase": "candidates"
 }
