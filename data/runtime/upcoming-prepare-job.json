@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:41:00.614Z",
   "now": "2026-12-19T02:41:00.614Z",
-  "updatedAt": "2026-12-19T02:46:43.561Z",
-  "expiresAt": "2026-12-19T03:06:43.561Z",
+  "updatedAt": "2026-12-19T02:46:49.261Z",
+  "expiresAt": "2026-12-19T03:06:49.261Z",
   "targetPublishAt": "2026-12-20T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -23,7 +23,7 @@
     "status": "error",
     "summary": {
       "requested": 8,
-      "proposed": 16,
+      "proposed": 48,
       "accepted": 3,
       "rejected": 13,
       "published": 0,
@@ -230,8 +230,299 @@
     ],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [],
-  "proposedCount": 16,
+  "candidates": [
+    {
+      "title": "Ayushmann Khurrana, Mithun Chakraborty",
+      "year": "2015",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "2012 Doomsday",
+      "year": "2012",
+      "description": "",
+      "language": "English",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Hollywood"
+      ]
+    },
+    {
+      "title": "Chiyaan Vikram - I",
+      "year": "2015",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Hamari Adhuri Kahani",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Phantom",
+      "year": "2015",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Tanu Weds Manu Returns",
+      "year": "2015",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Guzaarish",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Tevar",
+      "year": "2015",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Jazba",
+      "year": "2015",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Nandamuri Balakrishna",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Khoobsurat",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Piku",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "PK",
+      "year": "2014",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "OMG 2012",
+      "year": "2012",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Rowdy Rathore",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Gangs of Wasseypur",
+      "year": "2012",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Shubh Mangal Saavdhan",
+      "year": "2017",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Tere Naal Love Ho Gaya 2012",
+      "year": "2012",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Chori Chori",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Beiimaan Love",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Elaan एलान",
+      "year": "1994",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Welcome to Sajjanpur",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Heroes",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Jodhaa Akbar",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "EMI",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Guzarish - Ghajini",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Bhoothnath",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Oye Lucky! Lucky Oye!",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Ziddi Khiladi ( )",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Sanam Teri Kasam",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "A Flying Jatt",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Rustom",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    }
+  ],
+  "proposedCount": 48,
   "historyKeys": [
     "murder2",
     "jannat",
@@ -972,7 +1263,39 @@
     "mysassygirl",
     "theintouchables",
     "intouchables",
-    "crouchingtigerhiddendragon"
+    "crouchingtigerhiddendragon",
+    "ayushmannkhurranamithunchakraborty",
+    "chiyaanvikrami",
+    "hamariadhurikahani",
+    "phantom",
+    "tanuwedsmanureturns",
+    "guzaarish",
+    "tevar",
+    "jazba",
+    "nandamuribalakrishna",
+    "khoobsurat",
+    "piku",
+    "pk",
+    "omg2012",
+    "2012doomsday",
+    "rowdyrathore",
+    "gangsofwasseypur",
+    "shubhmangalsaavdhan",
+    "terenaallovehogaya2012",
+    "chorichori",
+    "beiimaanlove",
+    "elaanएलान",
+    "welcometosajjanpur",
+    "heroes",
+    "jodhaaakbar",
+    "emi",
+    "guzarishghajini",
+    "bhoothnath",
+    "oyeluckyluckyoye",
+    "ziddikhiladi",
+    "sanamterikasam",
+    "aflyingjatt",
+    "rustom"
   ],
   "processedKeys": [
     "sholay",
@@ -1165,9 +1488,9 @@
     "x_7YlGv9u1g",
     "J9tyr3Op-eA"
   ],
-  "discoveryRounds": 0,
+  "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
   "pending": null,
-  "phase": "discover"
+  "phase": "candidates"
 }
