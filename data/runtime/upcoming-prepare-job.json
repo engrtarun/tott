@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T01:25:37.384Z",
   "now": "2026-12-19T01:25:37.384Z",
-  "updatedAt": "2026-12-19T01:26:16.764Z",
-  "expiresAt": "2026-12-19T01:46:16.764Z",
+  "updatedAt": "2026-12-19T01:26:21.697Z",
+  "expiresAt": "2026-12-19T01:46:21.697Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 5,
       "accepted": 0,
-      "rejected": 3,
+      "rejected": 4,
       "published": 0,
       "failed": 0
     },
@@ -65,6 +65,18 @@
           "movie search failed: YouTube search API returned 429"
         ],
         "trailerVideoId": "fnGW4iQzVLw"
+      },
+      {
+        "title": "Dhoom 2",
+        "year": "2006",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie 3TyAzjdfPWM: runtime 129m is 85% of the verified 152m film runtime",
+        "failures": [
+          "movie 3TyAzjdfPWM: runtime 129m is 85% of the verified 152m film runtime",
+          "movie W8SfsWygXFU: upload title has no explicit Full Movie marker; runtime 4m is too short for a feature film (>=45m required); runtime 4m is 3% of the verified 152m film runtime; too short to be a full movie",
+          "movie search failed: YouTube search API returned 429"
+        ],
+        "trailerVideoId": "oRIIeyIa6nE"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -836,53 +848,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Dhoom 2",
-      "year": "2006",
-      "description": "A charismatic thief pulls off daring heists across the globe while a determined cop pursues him.",
-      "language": "Hindi",
-      "genre": "Action",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Sanjay Gadhvi",
-      "stars": "Hrithik Roshan, Aishwarya Rai"
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "Dhoom 2",
-      "year": "2006",
-      "description": "Dhoom 2 (transl. Blast 2), also known as Dhoom 2: Back in Action, is a 2006 Indian Hindi-language action thriller film directed by Sanjay Gadhvi with script and dialogues written by Vijay Krishna Acharya from a story by Aditya Chopra, who produced the film under Yash Raj Films. The film, a sequel to Dhoom and the…",
-      "language": "Hindi",
-      "genre": "Action",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Sanjay Gadhvi",
-      "stars": "Hrithik Roshan, Abhishek Bachchan, Aishwarya Rai, Uday Chopra, Bipasha Basu"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Dhoom 2",
-      "year": "2006",
-      "runtimeMinutes": 152,
-      "director": "Sanjay Gadhvi",
-      "stars": "Hrithik Roshan, Abhishek Bachchan, Aishwarya Rai, Uday Chopra, Bipasha Basu",
-      "overview": "Dhoom 2 (transl. Blast 2), also known as Dhoom 2: Back in Action, is a 2006 Indian Hindi-language action thriller film directed by Sanjay Gadhvi with script and dialogues written by Vijay Krishna Acharya from a story by Aditya Chopra, who produced the film under Yash Raj Films. The film, a sequel to Dhoom and the…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Dhoom_2",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/1/13/Dhoom_2_%282006_film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "oRIIeyIa6nE",
-        "title": "DHOOM:2 | Official Trailer | Hrithik Roshan, Abhishek Bachchan, Aishwarya Rai, Uday Chopra, Bipasha",
-        "channel": "YRF",
-        "durationSeconds": 123,
-        "score": 110
-      },
-      "description": "‘Dhoom:2’ reinvents the action comedy genre. Ali (Uday Chopra) is now ACP Jai Dixit’s (Abhishek Bachchan) right hand man. Enter Mr.A (Hrithik Roshan),a high tech international thief whose next target is Mumbai. Once in Mumbai, Mr. A finds his match in Sunehri (Aishwarya Rai), a clever thief. She makes him an offer he finds hard to refuse. And so, the game begins. Watch the trailer of the film ‘Dhoom:2’.\n► Subscribe Now: https://goo.gl/xs3mrY 🔔 Stay updated! \n► YRF New Releases: https://www.yout"
-    }
-  },
+  "pending": null,
   "phase": "candidates"
 }
