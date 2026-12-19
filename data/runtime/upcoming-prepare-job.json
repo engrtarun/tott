@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T01:25:37.384Z",
   "now": "2026-12-19T01:25:37.384Z",
-  "updatedAt": "2026-12-19T01:26:52.991Z",
-  "expiresAt": "2026-12-19T01:46:52.991Z",
+  "updatedAt": "2026-12-19T01:27:00.596Z",
+  "expiresAt": "2026-12-19T01:47:00.596Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 12,
       "accepted": 0,
-      "rejected": 9,
+      "rejected": 10,
       "published": 0,
       "failed": 0
     },
@@ -122,20 +122,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Cycle 2\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Jayy Randhawa New",
+        "year": "2026",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Jayy Randhawa New\" (2026) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Jayy Randhawa New\" (2026) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Jayy Randhawa New",
-      "year": "2026",
-      "description": "",
-      "language": "Punjabi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Ishq Ruhani",
       "year": "",
@@ -903,7 +903,8 @@
     "fakira",
     "manjebistra3",
     "pistol",
-    "cycle2"
+    "cycle2",
+    "jayyrandhawanew"
   ],
   "accepted": [],
   "usedVideoIds": [
