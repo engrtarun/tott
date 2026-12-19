@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:41:00.614Z",
   "now": "2026-12-19T02:41:00.614Z",
-  "updatedAt": "2026-12-19T02:49:30.820Z",
-  "expiresAt": "2026-12-19T03:09:30.820Z",
+  "updatedAt": "2026-12-19T02:49:38.551Z",
+  "expiresAt": "2026-12-19T03:09:38.551Z",
   "targetPublishAt": "2026-12-20T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1606,7 +1606,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Guzaarish",
       "year": "2010",
@@ -1640,7 +1640,19 @@
         "score": 105
       },
       "description": "Guzaarish (2010), directed by Sanjay Leela Bhansali, is an emotional journey of love, resilience, and the right to live with dignity. Starring Hrithik Roshan and Aishwarya Rai, this critically acclaimed film tells the story of a magician-turned-paraplegic and his inspiring fight for his right to die.\n\nThis is a fan-made trailer for the timeless Bollywood masterpiece Guzaarish. It celebrates the film's breathtaking visuals, heartfelt performances, and inspiring story. Let me know your thoughts in"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "5OmfPv662dM",
+        "title": "Guzaarish 2010 Hindi  720p Full Movie| Guzarish Full Movie| Gujarish Full Movie|Hrithik Roshan Movie",
+        "channel": "The Movie Show!",
+        "durationSeconds": 7564,
+        "score": 100
+      },
+      "minutes": 126
+    },
+    "itemId": "up-mxtt8ouemgzm0x-guzaarish"
   },
   "phase": "candidates"
 }
