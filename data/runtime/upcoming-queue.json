@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T02:30:08.411Z",
+  "updatedAt": "2026-12-19T03:21:53.558Z",
   "settings": {
     "autoPrepare": true,
     "autoPublish": true,
@@ -251,9 +251,673 @@
       },
       "publishedAt": "2026-12-18T04:34:40.486Z",
       "publishedMovieId": "up-mxr4fc6icmsf-interstellar"
+    },
+    {
+      "id": "up-mxtt8ouemgzm0x-baahubali-the-beginning",
+      "title": "Baahubali: The Beginning",
+      "year": "2015",
+      "description": "Baahubali: The Beginning is a 2015 Indian epic action film co-written and directed by S. S. Rajamouli, and produced by Shobu Yarlagadda and Prasad Devineni under Arka Media Works. Produced in the Telugu film industry, the film was shot in both Telugu and Tamil languages. It features Prabhas in a dual role alongside…",
+      "language": "Telugu",
+      "genre": "Action",
+      "quality": "1080p",
+      "tags": [],
+      "director": "S. S. Rajamouli",
+      "stars": "Prabhas, Rana Daggubati",
+      "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-baahubali-the-beginning.jpg",
+      "trailerVideoId": "3NQRhE772b0",
+      "movieVideoId": "X22mQWTch2A",
+      "publishAt": "2026-12-20T02:30:00.000Z",
+      "preparedAt": "2026-12-19T02:41:00.614Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "workflow-dispatch"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxtt8ouemgzm0x-baahubali-the-beginning.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from youtube reference (1280x720)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://i.ytimg.com/vi/3NQRhE772b0/maxresdefault.jpg"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "3NQRhE772b0",
+          "title": "Baahubali - The Beginning | Official Trailer | Prabhas, Rana Daggubati, SS Rajamouli",
+          "channel": "Baahubali Movie",
+          "durationSeconds": 126,
+          "score": 120
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "X22mQWTch2A",
+          "title": "Baahubali: The Beginning Full Movie In Hindi Dubbed | Prabhas | Anushka | Tamanna",
+          "channel": "CGICinema",
+          "durationSeconds": 9563,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-mxtt8ouemgzm0x-3-idiots",
+      "title": "3 Idiots",
+      "year": "2009",
+      "description": "3 Idiots is a 2009 Indian Hindi-language coming-of-age comedy-drama film written, edited and directed by Rajkumar Hirani, co-written by Abhijat Joshi and produced by Vidhu Vinod Chopra. The film stars Aamir Khan, R. Madhavan and Sharman Joshi in the title roles, while Kareena Kapoor, Boman Irani, Mona Singh and Omi…",
+      "language": "Hindi",
+      "genre": "Comedy",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Rajkumar Hirani",
+      "stars": "Aamir Khan, R. Madhavan",
+      "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-3-idiots.jpg",
+      "trailerVideoId": "K0eDlFX9GMc",
+      "movieVideoId": "lWvqPZeL8Lw",
+      "publishAt": "2026-12-20T02:30:00.000Z",
+      "preparedAt": "2026-12-19T02:41:00.614Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "workflow-dispatch"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxtt8ouemgzm0x-3-idiots.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from youtube reference (1280x720)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://i.ytimg.com/vi/K0eDlFX9GMc/maxresdefault.jpg"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "K0eDlFX9GMc",
+          "title": "3 Idiots | OFFICIAL trailer #1 US/indian (2009)",
+          "channel": "moviemaniacsDE",
+          "durationSeconds": 177,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "lWvqPZeL8Lw",
+          "title": "3 Idiots 2009[ HD  FULL MOVIE ]",
+          "channel": "CINEMA",
+          "durationSeconds": 10266,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-mxtt8ouemgzm0x-dangal",
+      "title": "Dangal",
+      "year": "2016",
+      "description": "Dangal (transl. 'wrestling bout') is a 2016 Indian Hindi-language biographical sports drama film directed by Nitesh Tiwari and produced by Aamir Khan, Kiran Rao, and Siddharth Roy Kapur under Aamir Khan Productions and The Walt Disney Company India. The film stars Khan as Mahavir Singh Phogat, a pehlwani amateur…",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Nitesh Tiwari",
+      "stars": "Aamir Khan, Sakshi Tanwar, Fatima Sana Shaikh, Zaira Wasim, Sanya Malhotra",
+      "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-dangal.jpg",
+      "trailerVideoId": "x_7YlGv9u1g",
+      "movieVideoId": "J9tyr3Op-eA",
+      "publishAt": "2026-12-20T02:30:00.000Z",
+      "preparedAt": "2026-12-19T02:41:00.614Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "workflow-dispatch"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxtt8ouemgzm0x-dangal.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (262x379)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/9/99/Dangal_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "x_7YlGv9u1g",
+          "title": "Dangal | Official Trailer | Aamir Khan | In Cinemas Dec 23, 2016",
+          "channel": "UTV Motion Pictures",
+          "durationSeconds": 206,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "J9tyr3Op-eA",
+          "title": "dangal full movie 2016 || Aamir Khan || fatima sana shaikh",
+          "channel": "best movies",
+          "durationSeconds": 9320,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-mxtt8ouemgzm0x-phantom",
+      "title": "Phantom",
+      "year": "2015",
+      "description": "Phantom is a 2015 Indian Hindi-language spy action thriller film directed by Kabir Khan and produced by Sajid Nadiadwala and Siddharth Roy Kapur. The film stars Saif Ali Khan and Katrina Kaif in leading roles. The screenplay of the film was written in coordination with author Hussain Zaidi's book Mumbai Avengers on…",
+      "language": "Hindi",
+      "genre": "Film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Kabir Khan",
+      "stars": "Saif Ali Khan Katrina Kaif",
+      "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-phantom.jpg",
+      "trailerVideoId": "sotrgeTvOIo",
+      "movieVideoId": "2TvVZrSRPcU",
+      "publishAt": "2026-12-20T02:30:00.000Z",
+      "preparedAt": "2026-12-19T02:41:00.614Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "workflow-dispatch"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxtt8ouemgzm0x-phantom.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (263x380)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/7/71/Phantom_Hindi_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "sotrgeTvOIo",
+          "title": "Phantom Official Trailer | Saif Ali Khan and Katrina Kaif | Sajid Nadiadwala | Kabir Khan",
+          "channel": "NadiadwalaGrandson",
+          "durationSeconds": 157,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "2TvVZrSRPcU",
+          "title": "Phantom (2015) Full Movie 4K | Saif Ali Khan, Katrina Kaif | Hindi Action Thriller",
+          "channel": "Revere Records",
+          "durationSeconds": 7466,
+          "score": 92
+        }
+      }
+    },
+    {
+      "id": "up-mxtt8ouemgzm0x-tanu-weds-manu-returns",
+      "title": "Tanu Weds Manu Returns",
+      "year": "2015",
+      "description": "Tanu Weds Manu Returns is a 2015 Indian Hindi-language romantic comedy film directed by Aanand L. Rai and produced by Rai and Krishika Lulla under Eros International and Colour Yellow Productions. A sequel to the 2011 film Tanu Weds Manu, it stars R. Madhavan and Kangana Ranaut as the titular characters, reprising…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Aanand L. Rai",
+      "stars": "R. Madhavan, Kangana Ranaut, Jimmy Sheirgill, Swara Bhaskar, Deepak Dobriyal",
+      "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-tanu-weds-manu-returns.jpg",
+      "trailerVideoId": "gRcXHUfa6Oo",
+      "movieVideoId": "jdMtwXfAYP8",
+      "publishAt": "2026-12-20T02:30:00.000Z",
+      "preparedAt": "2026-12-19T02:41:00.614Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "workflow-dispatch"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxtt8ouemgzm0x-tanu-weds-manu-returns.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from youtube reference (1204x720)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://i.ytimg.com/vi/gRcXHUfa6Oo/maxresdefault.jpg"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "gRcXHUfa6Oo",
+          "title": "Tanu Weds Manu Returns | Official Trailer | Kangana Ranaut, R. Madhavan",
+          "channel": "Eros Universe Movie Preview",
+          "durationSeconds": 156,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "jdMtwXfAYP8",
+          "title": "Tanu Weds Manu Returns (2015) | Kangana Ranaut, R. Madhavan | Comedy | Full Movie | 8K/4K",
+          "channel": "Eros Universe Cineplex",
+          "durationSeconds": 7653,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-mxtt8ouemgzm0x-guzaarish",
+      "title": "Guzaarish",
+      "year": "2010",
+      "description": "Guzaarish (transl. Request) is a 2010 Indian Hindi-language romantic drama film written, composed, produced, and directed by Sanjay Leela Bhansali. The film stars Hrithik Roshan and Aishwarya Rai Bachchan in the lead roles, while Shernaz Patel, Aditya Roy Kapur, Monikangana Dutta, Suhel Seth, Swara Bhaskar, and…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Sanjay Leela Bhansali",
+      "stars": "Hrithik Roshan Aishwarya Rai Bachchan",
+      "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-guzaarish.jpg",
+      "trailerVideoId": "7J8doeXYY8Y",
+      "movieVideoId": "5OmfPv662dM",
+      "publishAt": "2026-12-20T02:30:00.000Z",
+      "preparedAt": "2026-12-19T02:41:00.614Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "workflow-dispatch"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxtt8ouemgzm0x-guzaarish.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (220x319)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/8/81/Guzaarish_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "7J8doeXYY8Y",
+          "title": "Guzaarish Trailer | Hrithik Roshan, Aishwarya Rai Bachchan, Aditya Roy Kapur | UTV Motion Pictures",
+          "channel": "Wonderlik Studios",
+          "durationSeconds": 97,
+          "score": 105
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "5OmfPv662dM",
+          "title": "Guzaarish 2010 Hindi  720p Full Movie| Guzarish Full Movie| Gujarish Full Movie|Hrithik Roshan Movie",
+          "channel": "The Movie Show!",
+          "durationSeconds": 7564,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-mxtt8ouemgzm0x-jazba",
+      "title": "Jazba",
+      "year": "2015",
+      "description": "Jazbaa (transl. Passion/Emotion) is a 2015 Indian Hindi-language action thriller film directed by Sanjay Gupta. The film's narrative revolves around an attorney forced to defend an unsavory criminal after her daughter is kidnapped. It stars Aishwarya Rai Bachchan and Irrfan Khan, with Shabana Azmi, Jackie Shroff, Atul…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Sanjay Gupta",
+      "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-jazba.png",
+      "trailerVideoId": "bSwS9CFggJY",
+      "movieVideoId": "U515CMbOsY0",
+      "publishAt": "2026-12-20T02:30:00.000Z",
+      "preparedAt": "2026-12-19T02:41:00.614Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "workflow-dispatch"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxtt8ouemgzm0x-jazba.png",
+          "source": "qwen",
+          "note": "9:16 poster generated via qwen from wikipedia reference (266x374)",
+          "aspectRatio": "9:16",
+          "width": 1536,
+          "height": 2752,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/b/bc/Jazbaa_theatrical_release_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "bSwS9CFggJY",
+          "title": "Jazbaa Official Trailer 2015 Releases | Aishwarya Rai Bachchan, Irrfan Khan",
+          "channel": "Desimad - Funny Jokes and More!",
+          "durationSeconds": 101,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "U515CMbOsY0",
+          "title": "Jazba full movie @Southindimovieking subscribe my channel friend's for more movies update",
+          "channel": "southhindimovieking",
+          "durationSeconds": 7122,
+          "score": 95
+        }
+      }
+    },
+    {
+      "id": "up-mxtt8ouemgzm0x-khoobsurat",
+      "title": "Khoobsurat",
+      "year": "2014",
+      "description": "Khoobsurat (transl. Beautiful) is a 2014 Indian Hindi-language romantic comedy-drama film. The film is directed by Shashanka Ghosh and produced by Rhea Kapoor, Anil Kapoor and Siddharth Roy Kapur. It stars Sonam Kapoor, Fawad Khan, Kirron Kher, Ratna Pathak, and Aamir Raza Hussain. The film is loosely based on the…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Shashanka Ghosh",
+      "stars": "Sonam Kapoor Fawad Khan",
+      "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-khoobsurat.png",
+      "trailerVideoId": "pOreDBy1YfI",
+      "movieVideoId": "nBIW8V6pAZk",
+      "publishAt": "2026-12-20T02:30:00.000Z",
+      "preparedAt": "2026-12-19T02:41:00.614Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "workflow-dispatch"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxtt8ouemgzm0x-khoobsurat.png",
+          "source": "qwen",
+          "note": "9:16 poster generated via qwen from wikipedia reference (262x379)",
+          "aspectRatio": "9:16",
+          "width": 1536,
+          "height": 2752,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/7/79/Disney_Khoobsurat.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "pOreDBy1YfI",
+          "title": "Khoobsurat Official Trailer 1 (2014) - Sonam Kapoor Romantic Comedy HD",
+          "channel": "Rotten Tomatoes Indie",
+          "durationSeconds": 141,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "nBIW8V6pAZk",
+          "title": "Khoobsurat Full Movie | Sonam Kapoor, Fawad Khan | Superhit Romantic Comedy | Bollywood Box Office",
+          "channel": "Star Studios Premiere",
+          "durationSeconds": 7372,
+          "score": 95
+        }
+      }
     }
   ],
   "runs": [
+    {
+      "id": "mxtt8oue-rig5dy",
+      "kind": "prepare",
+      "startedAt": "2026-12-19T02:41:00.614Z",
+      "finishedAt": "2026-12-19T03:21:51.101Z",
+      "trigger": "workflow-dispatch",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "targetPublishAt": "2026-12-20T02:30:00.000Z",
+      "status": "ok",
+      "summary": {
+        "requested": 8,
+        "proposed": 48,
+        "accepted": 8,
+        "rejected": 19,
+        "published": 0,
+        "failed": 0
+      },
+      "items": [
+        {
+          "title": "Sholay",
+          "year": "1975",
+          "action": "rejected",
+          "reason": "Asset gate rejected: wikipedia 276x361 ref (quality 41): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; youtube 1280x720 ref (quality 55): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "trailerVideoId": "qbdX6vFbXPw",
+          "movieVideoId": "ruz-3qV6Sb4",
+          "failures": [
+            "wikipedia 276x361 ref (quality 41): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; youtube 1280x720 ref (quality 55): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is",
+            "poster URL is missing or not a safe https/local path"
+          ]
+        },
+        {
+          "title": "Oldboy",
+          "year": "2003",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie DISLSLX9m7I: Sign in to confirm your age; video is not playable; upload title has no explicit Full Movie marker; runtime 104m is 86% of the verified 120m film runtime",
+          "trailerVideoId": "tAaBkFChaRg",
+          "failures": [
+            "movie DISLSLX9m7I: Sign in to confirm your age; video is not playable; upload title has no explicit Full Movie marker; runtime 104m is 86% of the verified 120m film runtime",
+            "movie z2VfbN2Asps: Video unavailable; video is not playable; upload title has no explicit Full Movie marker; runtime 101m is 84% of the verified 120m film runtime",
+            "movie YLKPwdD4BZE: Video unavailable; video is not playable; upload title has no explicit Full Movie marker; runtime 104m is 87% of the verified 120m film runtime"
+          ]
+        },
+        {
+          "title": "The Matrix",
+          "year": "1999",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie g_tPkPTRnOw: runtime 173m is 127% of the verified 136m film runtime",
+          "trailerVideoId": "vKQi3bBA1y8",
+          "failures": [
+            "movie g_tPkPTRnOw: runtime 173m is 127% of the verified 136m film runtime",
+            "movie wGrWBIdPn2o: runtime 67m is 49% of the verified 136m film runtime; title is missing \"The Matrix\"",
+            "movie Hx9U-N-7l1A: no Hindi title/description/audio signal for English pick",
+            "movie UCZx3uiAWeg: runtime 70m is 52% of the verified 136m film runtime; title is missing \"The Matrix\"",
+            "movie -5smQvFppgM: live stream, not a movie upload",
+            "movie f6Lg6pW9-24: no Hindi title/description/audio signal for English pick; title is missing \"The Matrix\"",
+            "movie LDKGOcIpjlo: upload description contains review/explainer/commentary markers; runtime 120m is 88% of the verified 136m film runtime; no Hindi title/description/audio signal for English pick",
+            "movie JpU9U08sA_M: upload title has no explicit Full Movie marker; runtime 81m is 60% of the verified 136m film runtime; no Hindi title/description/audio signal for English pick"
+          ]
+        },
+        {
+          "title": "Baahubali: The Beginning",
+          "year": "2015",
+          "action": "scheduled",
+          "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 120) and free/embeddable full movie (159m, score 100)",
+          "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-baahubali-the-beginning.jpg",
+          "trailerVideoId": "3NQRhE772b0",
+          "movieVideoId": "X22mQWTch2A"
+        },
+        {
+          "title": "Dilwale Dulhania Le Jayenge",
+          "year": "1995",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie dUfQPVlOCcU: upload description admits it is not the full movie (\"movie explanation\")",
+          "trailerVideoId": "cmax1C1p660",
+          "failures": [
+            "movie dUfQPVlOCcU: upload description admits it is not the full movie (\"movie explanation\")",
+            "movie Cn274_RqtVk: runtime 139m is 74% of the verified 189m film runtime",
+            "movie ha2Hne6uTug: runtime 160m is 85% of the verified 189m film runtime"
+          ]
+        },
+        {
+          "title": "My Sassy Girl",
+          "year": "2001",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie urJWYUI2e6w: upload description admits it is not the full movie (\"story explained\")",
+          "trailerVideoId": "4lnyW3vIGvI",
+          "failures": [
+            "movie urJWYUI2e6w: upload description admits it is not the full movie (\"story explained\")",
+            "movie mUlLJERYTH0: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for Korean pick",
+            "movie eCnUc8HhGeA: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for Korean pick; match score 55 is below the 65 threshold"
+          ]
+        },
+        {
+          "title": "Gladiator",
+          "year": "2000",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie hRbkdQbk77M: runtime 89m is 57% of the verified 155m film runtime",
+          "trailerVideoId": "P5ieIbInFpg",
+          "failures": [
+            "movie hRbkdQbk77M: runtime 89m is 57% of the verified 155m film runtime",
+            "movie nNvkXJ-R2Hc: upload description admits it is not the full movie (\"movie review\"); no Hindi title/description/audio signal for English pick",
+            "movie pteZi613nAE: runtime 89m is 57% of the verified 155m film runtime; no Hindi title/description/audio signal for English pick",
+            "movie qUjSr38GbQE: runtime 91m is 59% of the verified 155m film runtime",
+            "movie 60Xfh5EZ4UQ: runtime 44m is too short for a feature film (>=45m required); runtime 44m is 28% of the verified 155m film runtime; no Hindi title/description/audio signal for English pick",
+            "movie YRVrwrX9Yz8: upload title has no explicit Full Movie marker; runtime 92m is 59% of the verified 155m film runtime",
+            "movie 1UiInpIJxA8: upload title has no explicit Full Movie marker; runtime 92m is 59% of the verified 155m film runtime; match score 55 is below the 65 threshold"
+          ]
+        },
+        {
+          "title": "Baahubali 2: The Conclusion",
+          "year": "2017",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie -TeKJRk4Rrc: upload title has no explicit Full Movie marker",
+          "trailerVideoId": "G62HrubdD6o",
+          "failures": [
+            "movie -TeKJRk4Rrc: upload title has no explicit Full Movie marker",
+            "movie TtBElsan7NI: upload title has no explicit Full Movie marker",
+            "movie PuLhaQvfrY0: upload title has no explicit Full Movie marker",
+            "movie Tmvancge96M: upload title has no explicit Full Movie marker",
+            "movie NpCswGgc5ZM: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for Telugu pick"
+          ]
+        },
+        {
+          "title": "Lagaan",
+          "year": "2001",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie xRwCavQ4654: runtime 157m is 67% of the verified 233m film runtime",
+          "trailerVideoId": "Nhi4Azs2nEw",
+          "failures": [
+            "movie xRwCavQ4654: runtime 157m is 67% of the verified 233m film runtime",
+            "movie SC_2dWq-lmU: runtime 160m is 69% of the verified 233m film runtime",
+            "movie Fsa2bkc4xW8: runtime 160m is 69% of the verified 233m film runtime",
+            "movie to78D9thnGk: runtime 157m is 67% of the verified 233m film runtime; match score 55 is below the 65 threshold",
+            "movie NO1F85wrxyA: runtime 160m is 69% of the verified 233m film runtime",
+            "movie KTm1aNf4IuQ: runtime 160m is 69% of the verified 233m film runtime"
+          ]
+        },
+        {
+          "title": "Forrest Gump",
+          "year": "1994",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie E18TiWdvTss: upload title has no explicit Full Movie marker; runtime 67m is 47% of the verified 142m film runtime; no Hindi title/description/audio signal for English pick; match score 60 is below the 65 threshold",
+          "trailerVideoId": "Mj9IA9tTfio",
+          "failures": [
+            "movie E18TiWdvTss: upload title has no explicit Full Movie marker; runtime 67m is 47% of the verified 142m film runtime; no Hindi title/description/audio signal for English pick; match score 60 is below the 65 threshold"
+          ]
+        },
+        {
+          "title": "Mersal",
+          "year": "2017",
+          "action": "rejected",
+          "reason": "Asset gate rejected: youtube: poster URL returned HTTP 404; youtube: poster URL returned HTTP 404; wikipedia 220x300 ref (quality 58): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; poster URL is missing or not a safe https/local path",
+          "trailerVideoId": "kvvTIuoc8_g",
+          "movieVideoId": "0wMM2rH1uTs",
+          "failures": [
+            "youtube: poster URL returned HTTP 404; youtube: poster URL returned HTTP 404; wikipedia 220x300 ref (quality 58): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is",
+            "poster URL is missing or not a safe https/local path"
+          ]
+        },
+        {
+          "title": "3 Idiots",
+          "year": "2009",
+          "action": "scheduled",
+          "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 110) and free/embeddable full movie (171m, score 100)",
+          "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-3-idiots.jpg",
+          "trailerVideoId": "K0eDlFX9GMc",
+          "movieVideoId": "lWvqPZeL8Lw"
+        },
+        {
+          "title": "Arjun Reddy",
+          "year": "2017",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie d_gWr0r0fGE: upload title has no explicit Full Movie marker; runtime 160m is 88% of the verified 182m film runtime",
+          "trailerVideoId": "aozErj9NqeE",
+          "failures": [
+            "movie d_gWr0r0fGE: upload title has no explicit Full Movie marker; runtime 160m is 88% of the verified 182m film runtime",
+            "movie USmoJKk48zM: upload title has no explicit Full Movie marker; runtime 158m is 87% of the verified 182m film runtime",
+            "movie 8LEtgxEcGpI: upload title has no explicit Full Movie marker; runtime 146m is 80% of the verified 182m film runtime",
+            "movie hL217DreSno: runtime 143m is 78% of the verified 182m film runtime",
+            "movie _LlvK0PsULI: runtime 139m is 76% of the verified 182m film runtime",
+            "movie 2J2RojAXVto: runtime 158m is 87% of the verified 182m film runtime; match score 55 is below the 65 threshold",
+            "movie VgGqmD1MMgI: upload title has no explicit Full Movie marker",
+            "movie UyYAe0DPViI: upload title has no explicit Full Movie marker; runtime 134m is 74% of the verified 182m film runtime"
+          ]
+        },
+        {
+          "title": "Dangal",
+          "year": "2016",
+          "action": "scheduled",
+          "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 110) and free/embeddable full movie (155m, score 100)",
+          "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-dangal.jpg",
+          "trailerVideoId": "x_7YlGv9u1g",
+          "movieVideoId": "J9tyr3Op-eA"
+        },
+        {
+          "title": "The Intouchables",
+          "year": "2011",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie Qsy-iGJs8hM: upload description admits it is not the full movie (\"movie explanation\"); runtime 89m is 79% of the verified 112m film runtime; no Hindi title/description/audio signal for French pick",
+          "trailerVideoId": "34WIbmXkewU",
+          "failures": [
+            "movie Qsy-iGJs8hM: upload description admits it is not the full movie (\"movie explanation\"); runtime 89m is 79% of the verified 112m film runtime; no Hindi title/description/audio signal for French pick",
+            "movie joMswLOcaXE: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for French pick; title is missing \"The Intouchables\""
+          ]
+        },
+        {
+          "title": "Crouching Tiger, Hidden Dragon",
+          "year": "2000",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie 8xNzVm8CfRk: upload title has no explicit Full Movie marker; upload description contains review/explainer/commentary markers; no Hindi title/description/audio signal for Mandarin pick",
+          "trailerVideoId": "-jTdOdcMKoY",
+          "failures": [
+            "movie 8xNzVm8CfRk: upload title has no explicit Full Movie marker; upload description contains review/explainer/commentary markers; no Hindi title/description/audio signal for Mandarin pick"
+          ]
+        },
+        {
+          "title": "Ayushmann Khurrana, Mithun Chakraborty",
+          "year": "2015",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Ayushmann Khurrana, Mithun Chakraborty\" (2015) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Ayushmann Khurrana, Mithun Chakraborty\" (2015) on Wikipedia"
+          ]
+        },
+        {
+          "title": "2012 Doomsday",
+          "year": "2012",
+          "action": "rejected",
+          "reason": "Web check failed: release year mismatch: planner said 2012, web says 2008 (wikipedia-en)",
+          "failures": [
+            "release year mismatch: planner said 2012, web says 2008 (wikipedia-en)"
+          ]
+        },
+        {
+          "title": "Chiyaan Vikram - I",
+          "year": "2015",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Chiyaan Vikram - I\" (2015) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Chiyaan Vikram - I\" (2015) on Wikipedia"
+          ]
+        },
+        {
+          "title": "Hamari Adhuri Kahani",
+          "year": "2015",
+          "action": "rejected",
+          "reason": "Asset gate rejected: youtube: poster URL returned HTTP 404; wikipedia 264x379 ref (quality 53): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; youtube 1280x720 ref (quality 55): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose anothe",
+          "trailerVideoId": "h4u-tOc4pAY",
+          "movieVideoId": "jV5trh1aYI0",
+          "failures": [
+            "youtube: poster URL returned HTTP 404; wikipedia 264x379 ref (quality 53): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; youtube 1280x720 ref (quality 55): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is",
+            "poster URL is missing or not a safe https/local path"
+          ]
+        }
+      ]
+    },
     {
       "id": "mxtssjrt-zfhpjp",
       "kind": "prepare",
