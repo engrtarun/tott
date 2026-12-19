@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:41:00.614Z",
   "now": "2026-12-19T02:41:00.614Z",
-  "updatedAt": "2026-12-19T02:44:43.434Z",
-  "expiresAt": "2026-12-19T03:04:43.434Z",
+  "updatedAt": "2026-12-19T02:44:48.157Z",
+  "expiresAt": "2026-12-19T03:04:48.157Z",
   "targetPublishAt": "2026-12-20T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 16,
       "accepted": 1,
-      "rejected": 9,
+      "rejected": 10,
       "published": 0,
       "failed": 0
     },
@@ -158,6 +158,18 @@
           "movie E18TiWdvTss: upload title has no explicit Full Movie marker; runtime 67m is 47% of the verified 142m film runtime; no Hindi title/description/audio signal for English pick; match score 60 is below the 65 threshold"
         ],
         "trailerVideoId": "Mj9IA9tTfio"
+      },
+      {
+        "title": "Mersal",
+        "year": "2017",
+        "action": "rejected",
+        "reason": "Asset gate rejected: youtube: poster URL returned HTTP 404; youtube: poster URL returned HTTP 404; wikipedia 220x300 ref (quality 58): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "youtube: poster URL returned HTTP 404; youtube: poster URL returned HTTP 404; wikipedia 220x300 ref (quality 58): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "kvvTIuoc8_g",
+        "movieVideoId": "0wMM2rH1uTs"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1045,64 +1057,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Mersal",
-      "year": "2017",
-      "description": "A doctor returns to expose corruption in the medical system while seeking revenge.",
-      "language": "Tamil",
-      "genre": "Action",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Atlee",
-      "stars": "Vijay, Samantha Ruth Prabhu"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Mersal",
-      "year": "2017",
-      "description": "Mersal (transl. Zapped) is a 2017 Indian Tamil-language action thriller film directed by Atlee and produced by Thenandal Studio Limited, in the studio's hundredth film production. The film stars Vijay in triple roles (father and twin sons), alongside S. J. Suryah, Kajal Aggarwal, Samantha Ruth Prabhu, Nithya Menen…",
-      "language": "Tamil",
-      "genre": "Action",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Atlee",
-      "stars": "Vijay, Samantha Ruth Prabhu"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Mersal",
-      "year": "2017",
-      "runtimeMinutes": 163,
-      "director": "Atlee",
-      "overview": "Mersal (transl. Zapped) is a 2017 Indian Tamil-language action thriller film directed by Atlee and produced by Thenandal Studio Limited, in the studio's hundredth film production. The film stars Vijay in triple roles (father and twin sons), alongside S. J. Suryah, Kajal Aggarwal, Samantha Ruth Prabhu, Nithya Menen…",
-      "language": "Tamil",
-      "url": "https://en.wikipedia.org/wiki/Mersal",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/3/3c/Mersal_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "kvvTIuoc8_g",
-        "title": "Mersal Trailer In Hindi",
-        "channel": "Taalish Voice Over",
-        "durationSeconds": 108,
-        "score": 115
-      },
-      "description": "Mersal Trailer In Hindi, Mersal Full Movie In Hindi Dubbed Release Date, Vijay New Movie Hindi Dubbed\n\nmersal, mersal teaser, mersal trailer, mersal trailer in hindi, mersal movie mersal movie trailer, mersal songs, mersal movie hindi dubbed, mersal full movie hindi dubbed, mersal full movie in hindi,mersal full movie in hindi dubbed 2019, Mersal Full Movie Hindi Dubbed Release Date | mersal Movie In Hindi Dubbed Release Date | mersal Full Movie Hindi Dubbed 2018 | mersal full movie hindi dubbed"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "0wMM2rH1uTs",
-        "title": "Mersal Full Movie in Hindi Dubbed | Thalapathy Vijay Triple Role | Blockbuster South Indian Movie",
-        "channel": "EverGreen Cinema",
-        "durationSeconds": 9704,
-        "score": 100
-      },
-      "minutes": 162
-    },
-    "itemId": "up-mxtt8ouemgzm0x-mersal"
-  },
+  "pending": null,
   "phase": "candidates"
 }
