@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:28:27.545Z",
   "now": "2026-12-19T02:28:27.545Z",
-  "updatedAt": "2026-12-19T02:28:52.735Z",
-  "expiresAt": "2026-12-19T02:48:52.735Z",
+  "updatedAt": "2026-12-19T02:28:57.604Z",
+  "expiresAt": "2026-12-19T02:48:57.604Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 15,
       "accepted": 0,
-      "rejected": 3,
+      "rejected": 4,
       "published": 0,
       "failed": 0
     },
@@ -60,22 +60,21 @@
           "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
           "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
         ]
+      },
+      {
+        "title": "Baahubali: The Beginning",
+        "year": "2015",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+        "failures": [
+          "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+          "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Baahubali: The Beginning",
-      "year": "2015",
-      "description": "A young man discovers his royal heritage and battles to reclaim his kingdom.",
-      "language": "Telugu",
-      "genre": "Epic",
-      "quality": "1080p",
-      "tags": [],
-      "director": "S. S. Rajamouli",
-      "stars": "Prabhas, Rana Daggubati"
-    },
     {
       "title": "Dilwale Dulhania Le Jayenge",
       "year": "1995",
@@ -949,7 +948,8 @@
   "processedKeys": [
     "sholay",
     "mysassygirl",
-    "thematrix"
+    "thematrix",
+    "baahubalithebeginning"
   ],
   "accepted": [],
   "usedVideoIds": [
