@@ -81,7 +81,7 @@ export type HistoryExclusionInput = {
  * blacklist perfectly good movies for a week.
  */
 const TRANSIENT_REJECTION_PATTERN =
-  /\b(?:429|403|500|502|503|504|timeout|timed\s*out|aborted|network|fetch\s*failed|econnreset|etimedout|rate[\s-]*limit|quota|too\s+many\s+requests|service\s+unavailable|temporarily\s+unavailable|metadata\s+unavailable|scrape\s+blocked|sign[\s-]*in\s+to\s+confirm)\b/i;
+  /\b(?:429|403|500|502|503|504|timeout|timed\s*out|aborted|network|fetch\s*failed|econnreset|etimedout|rate[\s-]*limit|quota|too\s+many\s+requests|service\s+unavailable|temporarily\s+unavailable|metadata\s+unavailable|metadata\s+blocked|inner\s*tuple|innertube|page\s+scrape|scrape\s+blocked|bot[\s-]*verification|sign[\s-]*in|sign[\s-]*to[\s-]*confirm)\b/i;
 
 export function isTransientRejectionReason(reason: unknown): boolean {
   return typeof reason === "string" && TRANSIENT_REJECTION_PATTERN.test(reason);

@@ -39,12 +39,7 @@ import {
   type PosterVisionVerdict,
   type QualityFacts,
 } from "./upcoming-quality";
-import {
-  checkEmbeddable,
-  fetchVideoMeta,
-  fetchVideoMetas,
-  usesYouTubeApi,
-} from "./youtube-meta";
+import { checkEmbeddable, fetchVideoMetas } from "./youtube-meta";
 import { searchYouTube, type SearchVideo } from "./youtube-search";
 import {
   MIN_BATCH_SIZE,
@@ -203,26 +198,13 @@ function parseLengthSeconds(length: string): number | null {
 
 async function loadMetas(ids: string[]): Promise<Map<string, VideoMeta>> {
   const unique = [...new Set(ids)].filter((id) => /^[\w-]{11}$/.test(id));
-  const result = new Map<string, VideoMeta>();
-  if (unique.length === 0) return result;
-
-  if (usesYouTubeApi()) {
-    try {
-      return await fetchVideoMetas(unique);
-    } catch (error) {
-      console.warn("YouTube metadata batch failed:", (error as Error).message);
-      return result;
-    }
+  if (unique.length === 0) return new Map<string, VideoMeta>();
+  try {
+    return await fetchVideoMetas(unique);
+  } catch (error) {
+    console.warn("YouTube metadata lookup failed:", (error as Error).message);
+    return new Map<string, VideoMeta>();
   }
-
-  for (const id of unique) {
-    try {
-      result.set(id, await fetchVideoMeta(id));
-    } catch {
-      // Unavailable or unreadable upload: skip it, the guard would reject it.
-    }
-  }
-  return result;
 }
 
 /**

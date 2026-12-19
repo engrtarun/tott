@@ -1,4 +1,5 @@
 import type { VideoMeta } from "./trailer-verifier";
+import { fetchInnerTubeVideoMeta } from "./youtube-innertube.ts";
 
 const USER_AGENT =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 " +
@@ -257,13 +258,31 @@ async function fetchVideoMetasViaApi(
   return result;
 }
 
-async function fetchVideoMetasByScrape(ids: string[]): Promise<Map<string, VideoMeta>> {
+async function fetchVideoMetaWithFallback(videoId: string): Promise<VideoMeta> {
+  let innerTubeError: Error | null = null;
+  try {
+    return await fetchInnerTubeVideoMeta(videoId);
+  } catch (error) {
+    innerTubeError = error as Error;
+  }
+  try {
+    return await fetchVideoMetaFromWatchPage(videoId);
+  } catch (error) {
+    throw new Error(
+      `${(error as Error).message}; InnerTube: ${innerTubeError.message}`,
+    );
+  }
+}
+
+async function fetchVideoMetasByFallback(
+  ids: string[],
+): Promise<Map<string, VideoMeta>> {
   const result = new Map<string, VideoMeta>();
   for (const id of ids) {
     try {
-      result.set(id, await fetchVideoMetaFromWatchPage(id));
+      result.set(id, await fetchVideoMetaWithFallback(id));
     } catch (error) {
-      // A blocked/network-failed watch page means "could not check", not
+      // A blocked/network-failed lookup means "could not check", not
       // "video unavailable" (removed videos return a playability ERROR meta).
       throw new Error(`${id}: ${(error as Error).message}`);
     }
@@ -273,11 +292,11 @@ async function fetchVideoMetasByScrape(ids: string[]): Promise<Map<string, Video
 
 /**
  * Batch metadata lookup. Prefers the Data API (one videos.list per 50 ids);
- * if the API is unavailable or out of quota, falls back to sequential public
- * watch-page scrapes. A platform/network failure on the scrape fallback throws
+ * if the API is unavailable or out of quota, falls back to InnerTube JSON and
+ * then the public watch page. A platform/network failure on the fallback throws
  * so callers can treat it as "could not re-check" and keep the current
  * trailer; a removed/private video the API simply does not know about, or a
- * scraped playability ERROR page, becomes an error meta the guard rejects.
+ * playability ERROR response, becomes an error meta the guard rejects.
  */
 export async function fetchVideoMetas(videoIds: string[]): Promise<Map<string, VideoMeta>> {
   const ids = [...new Set(videoIds)].filter((id) => /^[\w-]{11}$/.test(id));
@@ -291,7 +310,7 @@ export async function fetchVideoMetas(videoIds: string[]): Promise<Map<string, V
       noteYouTubeApiFailure((error as Error).message);
     }
   }
-  return fetchVideoMetasByScrape(ids);
+  return fetchVideoMetasByFallback(ids);
 }
 
 async function fetchWatchPage(videoId: string): Promise<string> {
@@ -415,7 +434,7 @@ export async function fetchVideoMeta(videoId: string): Promise<VideoMeta> {
       noteYouTubeApiFailure((error as Error).message);
     }
   }
-  return fetchVideoMetaFromWatchPage(videoId);
+  return fetchVideoMetaWithFallback(videoId);
 }
 
 /**

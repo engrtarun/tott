@@ -11,6 +11,10 @@ import {
   youtubeScrapeCoolingDown,
 } from "../lib/youtube-meta.ts";
 import { parseYouTubeSearchHtml } from "../lib/youtube-search.ts";
+import {
+  parseInnerTubePlayerPayload,
+  parseInnerTubeSearchPayload,
+} from "../lib/youtube-innertube.ts";
 
 test("looksLikeYouTubeBlock detects sign-in/bot interstitials including escaped JSON", () => {
   assert.equal(
@@ -132,4 +136,123 @@ test("API and scrape circuit breakers cool down for a bounded window", () => {
   } finally {
     console.warn = originalWarn;
   }
+});
+
+test("parseInnerTubeSearchPayload extracts search results with durations", () => {
+  const payload = {
+    contents: {
+      twoColumnSearchResultsRenderer: {
+        primaryContents: {
+          sectionListRenderer: {
+            contents: [
+              {
+                itemSectionRenderer: {
+                  contents: [
+                    {
+                      videoRenderer: {
+                        videoId: "AXqv3JqTw0o",
+                        title: { runs: [{ text: "Dhoom 2 (2006) Full Movie" }] },
+                        ownerText: { runs: [{ text: "Goldmines &amp; Co" }] },
+                        publishedTimeText: { simpleText: "3 months ago" },
+                        lengthText: { simpleText: "2:31:51" },
+                      },
+                    },
+                    { videoRenderer: { videoId: "bad", title: { simpleText: "x" } } },
+                    { videoRenderer: { videoId: "AXqv3JqTw0o", title: { simpleText: "duplicate" } } },
+                  ],
+                },
+              },
+            ],
+          },
+        },
+      },
+    },
+  };
+  const parsed = parseInnerTubeSearchPayload(payload);
+  assert.equal(parsed.length, 1);
+  assert.deepEqual(parsed[0], {
+    videoId: "AXqv3JqTw0o",
+    title: "Dhoom 2 (2006) Full Movie",
+    channel: "Goldmines & Co",
+    published: "3 months ago",
+    length: "2:31:51",
+  });
+  assert.deepEqual(parseInnerTubeSearchPayload({}), []);
+});
+
+test("parseInnerTubePlayerPayload maps reload-artifact metadata and real errors", () => {
+  const base = {
+    playabilityStatus: {
+      status: "UNPLAYABLE",
+      reason: "The page needs to be reloaded.",
+    },
+    videoDetails: {
+      videoId: "AXqv3JqTw0o",
+      title: "Dhoom 2 Full Movie",
+      author: "Mani Plex",
+      lengthSeconds: "9111",
+      shortDescription: "Watch the complete film.",
+      defaultAudioLanguage: "hi",
+      isLiveContent: false,
+    },
+    microformat: {
+      playerMicroformatRenderer: {
+        publishDate: "2026-08-26",
+        liveBroadcastDetails: { isLiveNow: false },
+      },
+    },
+  };
+  const reload = parseInnerTubePlayerPayload(base, "AXqv3JqTw0o");
+  assert.equal(reload.kind, "meta");
+  assert.equal(reload.meta.playable, true);
+  assert.equal(reload.meta.embeddable, undefined);
+  assert.equal(reload.meta.title, "Dhoom 2 Full Movie");
+  assert.equal(reload.meta.channel, "Mani Plex");
+  assert.equal(reload.meta.durationSeconds, 9111);
+  assert.equal(reload.meta.publishedAt, "2026-08-26");
+  assert.equal(reload.meta.defaultAudioLanguage, "hi");
+  assert.match(reload.meta.description ?? "", /complete film/);
+
+  const ok = parseInnerTubePlayerPayload(
+    {
+      ...base,
+      playabilityStatus: { status: "OK", playableInEmbed: true },
+    },
+    "AXqv3JqTw0o",
+  );
+  assert.equal(ok.kind, "meta");
+  assert.equal(ok.meta.playable, true);
+  assert.equal(ok.meta.embeddable, true);
+
+  const noEmbed = parseInnerTubePlayerPayload(
+    {
+      ...base,
+      playabilityStatus: { status: "OK", playableInEmbed: false },
+    },
+    "AXqv3JqTw0o",
+  );
+  assert.equal(noEmbed.kind, "meta");
+  assert.equal(noEmbed.meta.embeddable, false);
+
+  const removed = parseInnerTubePlayerPayload(
+    {
+      playabilityStatus: { status: "ERROR", reason: "This video is unavailable" },
+    },
+    "AAAAAAAAAAA",
+  );
+  assert.equal(removed.kind, "meta");
+  assert.equal(removed.meta.playable, false);
+  assert.equal(removed.meta.embeddable, false);
+  assert.match(removed.meta.error ?? "", /unavailable/i);
+
+  const blocked = parseInnerTubePlayerPayload(
+    {
+      playabilityStatus: {
+        status: "LOGIN_REQUIRED",
+        reason: "Sign in to confirm you’re not a bot",
+      },
+    },
+    "AXqv3JqTw0o",
+  );
+  assert.equal(blocked.kind, "blocked");
 });

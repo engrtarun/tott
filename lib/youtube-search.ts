@@ -1,5 +1,6 @@
 import type { HeroItem } from "./hero-types";
 import { decodeHtmlEntities } from "./upcoming-quality.ts";
+import { searchYouTubeInnerTube } from "./youtube-innertube.ts";
 import {
   YOUTUBE_API_BASE,
   YouTubeScrapeBlockedError,
@@ -214,11 +215,22 @@ export async function searchYouTube(query: string, limit = 8): Promise<SearchVid
     }
   }
 
+  let innerTubeNote = "";
+  try {
+    const videos = await searchYouTubeInnerTube(query, limit);
+    if (videos.length > 0) return videos;
+    innerTubeNote = "YouTube InnerTube search returned no videos";
+  } catch (error) {
+    innerTubeNote = `YouTube InnerTube search failed: ${(error as Error).message}`;
+  }
+
   try {
     return await searchYouTubeScrape(query, limit);
   } catch (error) {
     const scrapeNote = `YouTube page scrape failed: ${(error as Error).message}`;
-    throw new Error(apiNote ? `${apiNote}; ${scrapeNote}` : scrapeNote);
+    throw new Error(
+      [apiNote, innerTubeNote, scrapeNote].filter(Boolean).join("; "),
+    );
   }
 }
 
