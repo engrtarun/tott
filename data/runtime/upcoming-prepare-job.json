@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:41:00.614Z",
   "now": "2026-12-19T02:41:00.614Z",
-  "updatedAt": "2026-12-19T02:42:33.095Z",
-  "expiresAt": "2026-12-19T03:02:33.095Z",
+  "updatedAt": "2026-12-19T02:42:38.982Z",
+  "expiresAt": "2026-12-19T03:02:38.982Z",
   "targetPublishAt": "2026-12-20T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -991,7 +991,7 @@
       "director": "S. S. Rajamouli",
       "stars": "Prabhas, Rana Daggubati"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Baahubali: The Beginning",
       "year": "2015",
@@ -1024,7 +1024,19 @@
         "score": 120
       },
       "description": "SS Rajamouli's Baahubali - The Beginning Trailer\n\nBaahubali is an upcoming Indian movie that is simultaneously being shot in Telugu and Tamil. The film will also be dubbed in Hindi, Malayalam and in several other foreign languages.\n\nStarring : Prabhas as Sivudu & Baahubali, Rana Daggubati as Bhallaladeva, Anushka Shetty as Devasena, Tamannaah as Avanthika with Ramya Krishna, Nasser, Sathyaraj, Kiccha Sudeepa, Adivi Sesh, Rakesh Varre, Meka Ramakrishna.\n\nCrew: \nScreenplay & Direction: S.S. Rajamo"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "X22mQWTch2A",
+        "title": "Baahubali: The Beginning Full Movie In Hindi Dubbed | Prabhas | Anushka | Tamanna",
+        "channel": "CGICinema",
+        "durationSeconds": 9563,
+        "score": 100
+      },
+      "minutes": 159
+    },
+    "itemId": "up-mxtt8ouemgzm0x-baahubali-the-beginning"
   },
   "phase": "candidates"
 }
