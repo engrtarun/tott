@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:28:27.545Z",
   "now": "2026-12-19T02:28:27.545Z",
-  "updatedAt": "2026-12-19T02:28:40.636Z",
-  "expiresAt": "2026-12-19T02:48:40.636Z",
+  "updatedAt": "2026-12-19T02:28:47.941Z",
+  "expiresAt": "2026-12-19T02:48:47.941Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 15,
       "accepted": 0,
-      "rejected": 1,
+      "rejected": 2,
       "published": 0,
       "failed": 0
     },
@@ -40,24 +40,21 @@
           "trailer qbdX6vFbXPw: metadata unavailable",
           "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
         ]
+      },
+      {
+        "title": "My Sassy Girl",
+        "year": "2001",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+        "failures": [
+          "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+          "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "My Sassy Girl",
-      "year": "2001",
-      "description": "A college student’s life is turned upside‑down by a quirky, unpredictable girl.",
-      "language": "Korean",
-      "genre": "Romance",
-      "quality": "1080p",
-      "tags": [
-        "Korean"
-      ],
-      "director": "Kwak Jae‑young",
-      "stars": "Cha Tae‑hyun, Jun Ji‑hyun"
-    },
     {
       "title": "The Matrix",
       "year": "1999",
@@ -953,7 +950,8 @@
     "crouchingtigerhiddendragon"
   ],
   "processedKeys": [
-    "sholay"
+    "sholay",
+    "mysassygirl"
   ],
   "accepted": [],
   "usedVideoIds": [
