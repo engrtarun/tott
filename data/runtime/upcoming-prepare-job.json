@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:41:00.614Z",
   "now": "2026-12-19T02:41:00.614Z",
-  "updatedAt": "2026-12-19T02:44:24.432Z",
-  "expiresAt": "2026-12-19T03:04:24.432Z",
+  "updatedAt": "2026-12-19T02:44:30.176Z",
+  "expiresAt": "2026-12-19T03:04:30.176Z",
   "targetPublishAt": "2026-12-20T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 16,
       "accepted": 1,
-      "rejected": 8,
+      "rejected": 9,
       "published": 0,
       "failed": 0
     },
@@ -148,6 +148,16 @@
           "movie KTm1aNf4IuQ: runtime 160m is 69% of the verified 233m film runtime"
         ],
         "trailerVideoId": "Nhi4Azs2nEw"
+      },
+      {
+        "title": "Forrest Gump",
+        "year": "1994",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie E18TiWdvTss: upload title has no explicit Full Movie marker; runtime 67m is 47% of the verified 142m film runtime; no Hindi title/description/audio signal for English pick; match score 60 is below the 65 threshold",
+        "failures": [
+          "movie E18TiWdvTss: upload title has no explicit Full Movie marker; runtime 67m is 47% of the verified 142m film runtime; no Hindi title/description/audio signal for English pick; match score 60 is below the 65 threshold"
+        ],
+        "trailerVideoId": "Mj9IA9tTfio"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1045,56 +1055,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Forrest Gump",
-      "year": "1994",
-      "description": "A simple man unwittingly influences major events in American history while searching for love.",
-      "language": "English",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Robert Zemeckis",
-      "stars": "Tom Hanks, Robin Wright"
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "Forrest Gump",
-      "year": "1994",
-      "description": "Forrest Gump is a 1994 American comedy-drama film directed by Robert Zemeckis. An adaptation of the 1986 novel of the same name by Winston Groom, the film's screenplay was written by Eric Roth. It stars Tom Hanks in the title role, alongside Robin Wright, Gary Sinise, Mykelti Williamson, and Sally Field in lead roles.…",
-      "language": "English",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Robert Zemeckis",
-      "stars": "Tom Hanks, Robin Wright"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Forrest Gump",
-      "year": "1994",
-      "runtimeMinutes": 142,
-      "director": "Robert Zemeckis",
-      "overview": "Forrest Gump is a 1994 American comedy-drama film directed by Robert Zemeckis. An adaptation of the 1986 novel of the same name by Winston Groom, the film's screenplay was written by Eric Roth. It stars Tom Hanks in the title role, alongside Robin Wright, Gary Sinise, Mykelti Williamson, and Sally Field in lead roles.…",
-      "language": "English",
-      "url": "https://en.wikipedia.org/wiki/Forrest_Gump",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/67/Forrest_Gump_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "Mj9IA9tTfio",
-        "title": "FORREST GUMP | Official 25th Anniversary Trailer | Paramount Movies",
-        "channel": "Paramount Movies",
-        "durationSeconds": 60,
-        "score": 110
-      },
-      "description": "Now on Digital, Blu-ray™& DVD\nGet it now: http://paramnt.us/ForrestGumpBlu-ray\n\nStupid is as stupid does, says Forrest Gump (played by Tom Hanks in an Oscar-winning performance) as he discusses his relative level of intelligence with a stranger while waiting for a bus. Despite his sub-normal IQ, Gump leads a truly charmed life, with a ringside seat for many of the most memorable events of the second half of the 20th century. Entirely without trying, Forrest teaches Elvis Presley to dance, become"
-    }
-  },
+  "pending": null,
   "phase": "candidates"
 }
