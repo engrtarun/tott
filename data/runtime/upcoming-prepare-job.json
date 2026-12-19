@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:41:00.614Z",
   "now": "2026-12-19T02:41:00.614Z",
-  "updatedAt": "2026-12-19T03:19:50.971Z",
-  "expiresAt": "2026-12-19T03:39:50.971Z",
+  "updatedAt": "2026-12-19T03:19:56.520Z",
+  "expiresAt": "2026-12-19T03:39:56.520Z",
   "targetPublishAt": "2026-12-20T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 48,
-      "accepted": 7,
+      "accepted": 8,
       "rejected": 19,
       "published": 0,
       "failed": 0
@@ -321,6 +321,15 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Nandamuri Balakrishna\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Khoobsurat",
+        "year": "2014",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (qwen 1536x2752), trailer (score 110) and free/embeddable full movie (123m, score 95)",
+        "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-khoobsurat.png",
+        "trailerVideoId": "pOreDBy1YfI",
+        "movieVideoId": "nBIW8V6pAZk"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1676,6 +1685,57 @@
           "score": 95
         }
       }
+    },
+    {
+      "id": "up-mxtt8ouemgzm0x-khoobsurat",
+      "title": "Khoobsurat",
+      "year": "2014",
+      "description": "Khoobsurat (transl. Beautiful) is a 2014 Indian Hindi-language romantic comedy-drama film. The film is directed by Shashanka Ghosh and produced by Rhea Kapoor, Anil Kapoor and Siddharth Roy Kapur. It stars Sonam Kapoor, Fawad Khan, Kirron Kher, Ratna Pathak, and Aamir Raza Hussain. The film is loosely based on the…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Shashanka Ghosh",
+      "stars": "Sonam Kapoor Fawad Khan",
+      "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-khoobsurat.png",
+      "trailerVideoId": "pOreDBy1YfI",
+      "movieVideoId": "nBIW8V6pAZk",
+      "publishAt": "2026-12-20T02:30:00.000Z",
+      "preparedAt": "2026-12-19T02:41:00.614Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "workflow-dispatch"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxtt8ouemgzm0x-khoobsurat.png",
+          "source": "qwen",
+          "note": "9:16 poster generated via qwen from wikipedia reference (262x379)",
+          "aspectRatio": "9:16",
+          "width": 1536,
+          "height": 2752,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/7/79/Disney_Khoobsurat.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "pOreDBy1YfI",
+          "title": "Khoobsurat Official Trailer 1 (2014) - Sonam Kapoor Romantic Comedy HD",
+          "channel": "Rotten Tomatoes Indie",
+          "durationSeconds": 141,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "nBIW8V6pAZk",
+          "title": "Khoobsurat Full Movie | Sonam Kapoor, Fawad Khan | Superhit Romantic Comedy | Bollywood Box Office",
+          "channel": "Star Studios Premiere",
+          "durationSeconds": 7372,
+          "score": 95
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1702,69 +1762,13 @@
     "7J8doeXYY8Y",
     "5OmfPv662dM",
     "bSwS9CFggJY",
-    "U515CMbOsY0"
+    "U515CMbOsY0",
+    "pOreDBy1YfI",
+    "nBIW8V6pAZk"
   ],
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Khoobsurat",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Khoobsurat",
-      "year": "2014",
-      "description": "Khoobsurat (transl. Beautiful) is a 2014 Indian Hindi-language romantic comedy-drama film. The film is directed by Shashanka Ghosh and produced by Rhea Kapoor, Anil Kapoor and Siddharth Roy Kapur. It stars Sonam Kapoor, Fawad Khan, Kirron Kher, Ratna Pathak, and Aamir Raza Hussain. The film is loosely based on the…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Shashanka Ghosh",
-      "stars": "Sonam Kapoor Fawad Khan"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Khoobsurat",
-      "year": "2014",
-      "runtimeMinutes": 127,
-      "director": "Shashanka Ghosh",
-      "stars": "Sonam Kapoor Fawad Khan",
-      "overview": "Khoobsurat (transl. Beautiful) is a 2014 Indian Hindi-language romantic comedy-drama film. The film is directed by Shashanka Ghosh and produced by Rhea Kapoor, Anil Kapoor and Siddharth Roy Kapur. It stars Sonam Kapoor, Fawad Khan, Kirron Kher, Ratna Pathak, and Aamir Raza Hussain. The film is loosely based on the 1980…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Khoobsurat_(2014_film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/79/Disney_Khoobsurat.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "pOreDBy1YfI",
-        "title": "Khoobsurat Official Trailer 1 (2014) - Sonam Kapoor Romantic Comedy HD",
-        "channel": "Rotten Tomatoes Indie",
-        "durationSeconds": 141,
-        "score": 110
-      },
-      "description": "Subscribe to TRAILERS: http://bit.ly/sxaw6h\nSubscribe to COMING SOON: http://bit.ly/H2vZUn\nSubscribe to INDIE & FILM FESTIVALS: http://bit.ly/1wbkfYg\nLike us on FACEBOOK: http://goo.gl/dHs73\nFollow us on TWITTER: http://bit.ly/1ghOWmt\nKhoobsurat Official Trailer 1 (2014) - Sonam Kapoor Romantic Comedy HD\n\n\nRemake of 1980's Khoobsurat starred Ashok Kumar and Rekha with modern touch."
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "nBIW8V6pAZk",
-        "title": "Khoobsurat Full Movie | Sonam Kapoor, Fawad Khan | Superhit Romantic Comedy | Bollywood Box Office",
-        "channel": "Star Studios Premiere",
-        "durationSeconds": 7372,
-        "score": 95
-      },
-      "minutes": 123
-    },
-    "itemId": "up-mxtt8ouemgzm0x-khoobsurat"
-  },
-  "phase": "candidates"
+  "pending": null,
+  "phase": "upgrades"
 }
