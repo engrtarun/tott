@@ -35,6 +35,47 @@ export type MovieHealthEntry = {
   replacement?: ReplacementCandidate;
   decision: HealthDecision;
   decidedAt?: string;
+  /** Quality-audit verdict (no watch link / English-only / misleading). */
+  audit?: MovieAuditState;
+};
+
+/** One reason the movie quality audit (lib/movie-audit-run.ts) flagged a title. */
+export type MovieAuditFinding = {
+  kind: "no-watch-link" | "english-only" | "misleading";
+  detail: string;
+};
+
+/**
+ * Audit verdict carried on a health entry. Unlike a dead-link decision it
+ * survives every health run (buildEntry copies it forward), so an unlisted
+ * movie stays unlisted until the audit clears the findings or the admin
+ * overrides with "keep".
+ */
+export type MovieAuditState = {
+  unlisted: boolean;
+  findings: MovieAuditFinding[];
+  checkedAt: string;
+};
+
+/** Summary of the last movie audit run, stored next to lastRun. */
+export type MovieAuditRun = {
+  id: string;
+  startedAt: string;
+  finishedAt: string;
+  trigger: string;
+  checked: number;
+  unlisted: number;
+  restored: number;
+  suspects: number;
+  provider: string;
+  model?: string;
+  providerError?: string;
+  items: Array<{
+    id: string;
+    title: string;
+    action: "unlisted" | "restored" | "kept" | "suspect" | "skipped";
+    reason: string;
+  }>;
 };
 
 export type MovieHealthRun = {
@@ -56,9 +97,12 @@ export type MovieHealthRun = {
 export type MovieHealthState = {
   updatedAt: string;
   lastRun?: MovieHealthRun;
+  lastAuditRun?: MovieAuditRun;
   movies: Record<string, MovieHealthEntry>;
   /** Rotating window for the no-API-key path (oEmbed checks are capped). */
   checkedCursor?: number;
+  /** Where the movie audit's rotating oEmbed window left off. */
+  auditCursor?: number;
 };
 
 /** A movie as the catalog stores it. */
@@ -233,8 +277,12 @@ export function verifyReupload(
  */
 export function isMovieHidden(entry?: MovieHealthEntry | null): boolean {
   if (!entry) return false;
+  // The admin's explicit call wins in both directions: "keep" puts a title
+  // back live even when the audit unlisted it, "hide" takes it down.
+  if (entry.decision === "keep") return false;
   if (entry.decision === "hide") return true;
-  return entry.status === "dead" && !entry.replacement && entry.decision !== "keep";
+  if (entry.audit?.unlisted) return true;
+  return entry.status === "dead" && !entry.replacement;
 }
 
 /** The id the player should use: the verified re-upload when one exists. */
@@ -245,9 +293,11 @@ export function effectiveVideoId(
   return entry?.replacement?.videoId ?? resolveCatalogVideoId(catalogId);
 }
 
-/** A dead entry the admin still has to decide about. */
+/** A dead or audit-unlisted entry the admin still has to decide about. */
 export function needsDecision(entry: MovieHealthEntry): boolean {
-  return entry.status === "dead" && !entry.replacement && entry.decision === "pending";
+  if (entry.decision !== "pending") return false;
+  if (entry.audit?.unlisted) return true;
+  return entry.status === "dead" && !entry.replacement;
 }
 
 /** Counts used by the admin panel header. */

@@ -113,19 +113,32 @@ export function to5W1H(run: HeroRun): Activity5W1H {
 
   const { total, replaced, kept, pinned, errors } = run.summary;
   const whatParts = [`${replaced} replaced`, `${kept} kept`];
-  if (pinned > 0) whatParts.push(`${pinned} ${kind === "dead-link" ? "unverified" : "pinned"}`);
+  if (pinned > 0) {
+    whatParts.push(
+      `${pinned} ${kind === "dead-link" ? "unverified" : kind === "movie-audit" ? "suspect" : "pinned"}`,
+    );
+  }
   if (errors > 0) whatParts.push(`${errors} error(s)`);
   const whatHeadline =
     run.status === "locked"
       ? "Skipped — another refresh held the lock"
       : kind === "dead-link"
         ? `Dead-link check: ${total} checked · ${errors} dead · ${replaced} healed`
-        : `Trailer refresh: ${whatParts.join(" · ")}`;
+        : kind === "movie-audit"
+          ? `Movie audit: ${total} checked · ${replaced} unlisted · ${pinned} suspect(s)`
+          : `Trailer refresh: ${whatParts.join(" · ")}`;
 
   // Interesting slides only: anything that changed or failed. "kept" rows are
   // the majority and say nothing the summary counts do not already say.
   const changed = run.items
-    .filter((item) => item.action === "replaced" || item.action === "error" || item.action === "skipped")
+    .filter(
+      (item) =>
+        item.action === "replaced" ||
+        item.action === "error" ||
+        item.action === "skipped" ||
+        item.action === "unlisted" ||
+        item.action === "suspect",
+    )
     .slice(0, 8)
     .map((item) => ({ title: item.title, action: item.action, reason: item.reason }));
 
@@ -140,12 +153,21 @@ export function to5W1H(run: HeroRun): Activity5W1H {
       ? provider === "search"
         ? "YouTube search → re-upload guard → replace/hide decisions"
         : `AI re-upload search (${provider}) → re-upload guard → replace/hide decisions`
-      : provider === "search"
-        ? "AI proposal failed → YouTube search fallback → verification guard"
-        : `AI proposal (${provider}) → verification guard → replace/keep decisions`;
+      : kind === "movie-audit"
+        ? provider === "none" || provider === "rules"
+          ? "Watch-link + language + title-match rules → unlist for admin review"
+          : `Watch-link + language + title-match rules → ${provider} mismatch verdict → unlist for admin review`
+        : provider === "search"
+          ? "AI proposal failed → YouTube search fallback → verification guard"
+          : `AI proposal (${provider}) → verification guard → replace/keep decisions`;
 
   const details = run.items
-    .filter((item) => item.action === "replaced" || item.action === "error")
+    .filter(
+      (item) =>
+        item.action === "replaced" ||
+        item.action === "error" ||
+        item.action === "unlisted",
+    )
     .slice(0, 6)
     .map((item) => `${item.title}: ${item.reason}`);
 

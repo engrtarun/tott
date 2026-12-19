@@ -10,6 +10,8 @@ import { ObjectId, type Db } from "mongodb";
 import { getMongoClient } from "@/lib/mongodb";
 import { saveSettings, getSettingsView } from "@/lib/settings-store";
 import { applyHealthAction, getMovieHealth } from "@/lib/movie-health";
+import { runMovieAudit } from "@/lib/movie-audit-run";
+import { isMovieHidden } from "@/lib/dead-link";
 import { CODE_SNAPSHOT } from "./code-snapshot.generated";
 import { redactSecrets } from "./protocol";
 import {
@@ -291,6 +293,33 @@ export async function buildHealthActionProposal(
   });
 }
 
+export async function buildMovieAuditProposal(
+  args: Record<string, unknown>,
+  chatId: string,
+): Promise<AssistantProposal> {
+  const ids = Array.isArray(args.ids)
+    ? args.ids.filter((id): id is string => typeof id === "string" && id.length > 0).slice(0, 100)
+    : [];
+  const health = await getMovieHealth().catch(() => null);
+  const entries = health ? Object.values(health) : [];
+  const hidden = entries.filter((entry) => isMovieHidden(entry)).length;
+  const flagged = entries.filter((entry) => entry.audit?.unlisted === true).length;
+  return createProposalRecord({
+    chatId,
+    tool: "movie_audit",
+    args: ids.length > 0 ? { ids } : {},
+    title: ids.length > 0 ? `Run movie audit · ${ids.length} title(s)` : "Run movie audit · full sweep",
+    summary:
+      `Auto-test movies for a missing watch link, English-only audio and title↔video mismatches; ` +
+      `confirmed bad titles are unlisted and wait for your keep/hide decision in the health dashboard. ` +
+      `Currently ${hidden} hidden (${flagged} from audits).${ids.length > 0 ? ` Scoped to ${ids.length} id(s).` : ""}`,
+    risk: "medium",
+    before: { hidden, flagged },
+    after: { action: "audit" },
+    preview: { kind: "fields", data: { fields: ["no-watch-link", "english-only", "misleading"] } },
+  });
+}
+
 export async function buildDeleteMovieProposal(
   args: Record<string, unknown>,
   chatId: string,
@@ -490,6 +519,22 @@ async function applyHealthActionProposal(proposal: AssistantProposal): Promise<u
   return applyHealthAction(id, action);
 }
 
+async function applyMovieAudit(proposal: AssistantProposal): Promise<unknown> {
+  const ids = Array.isArray(proposal.args.ids)
+    ? proposal.args.ids.filter((id): id is string => typeof id === "string" && id.length > 0).slice(0, 100)
+    : [];
+  const run = await runMovieAudit({ ...(ids.length > 0 ? { ids } : {}), trigger: "assistant" });
+  return {
+    checked: run.checked,
+    unlisted: run.unlisted,
+    restored: run.restored,
+    suspects: run.suspects,
+    provider: run.provider,
+    ...(run.providerError ? { providerError: run.providerError } : {}),
+    items: run.items.slice(0, 40),
+  };
+}
+
 async function applyDeleteMovie(proposal: AssistantProposal): Promise<unknown> {
   const id = String(proposal.args.id ?? "");
   if (!ObjectId.isValid(id)) throw new ProposalError("Stored movie id is invalid");
@@ -596,6 +641,9 @@ export async function approveProposal(
         break;
       case "health_action":
         result = await applyHealthActionProposal(proposal);
+        break;
+      case "movie_audit":
+        result = await applyMovieAudit(proposal);
         break;
       case "delete_movie":
         result = await applyDeleteMovie(proposal);

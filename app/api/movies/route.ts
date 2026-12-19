@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getMongoClient } from "@/lib/mongodb";
 import { isAdminRequest } from "@/lib/admin-auth";
+import { runMovieAudit } from "@/lib/movie-audit-run";
 import { ObjectId } from "mongodb";
 
 export const runtime = "nodejs";
@@ -65,8 +66,20 @@ export async function POST(request: Request) {
     };
 
     const result = await db.collection("movies").insertOne(movieData);
+
+    // Auto-test the new title before it settles: no watch link / English-only
+    // / misleading video unlists it immediately and files the finding for
+    // admin review. Audit trouble must never fail the admin's save.
+    let audit: unknown;
+    try {
+      audit = await runMovieAudit({ ids: [result.insertedId.toString()], trigger: "publish" });
+    } catch (error) {
+      audit = { error: (error as Error).message };
+      console.warn("Movie audit after add failed:", (error as Error).message);
+    }
+
     return NextResponse.json(
-      { message: "Movie added successfully!", movieId: result.insertedId },
+      { message: "Movie added successfully!", movieId: result.insertedId, audit },
       { status: 201 },
     );
   } catch (error) {

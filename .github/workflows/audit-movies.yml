@@ -1,0 +1,63 @@
+# Movie quality audit on every deploy.
+#
+# Cloudflare Pages rebuilds the site on each push to main, so this workflow
+# waits for the deploy to go live and then POSTs /api/movies/audit: titles
+# with no watch link, English-only audio or a confirmed title↔video mismatch
+# get unlisted and filed for admin review (health dashboard keep/hide, or the
+# assistant's get_audit / propose_movie_audit tools).
+#
+# State-only commits ([Skip CI] automation touching data/runtime) and docs
+# are ignored — those never change what the audit sees.
+name: Movie audit
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "data/runtime/**"
+      - "**/*.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: movie-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Wait for the Pages deploy, then run the audit
+        env:
+          TOTT_SITE_URL: ${{ vars.TOTT_SITE_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$TOTT_SITE_URL" ]; then
+            echo "Set the TOTT_SITE_URL repository variable (for example https://tottorignal.pages.dev)."
+            exit 1
+          fi
+          if [ -z "$CRON_SECRET" ]; then
+            echo "Set the CRON_SECRET repository secret."
+            exit 1
+          fi
+          # Pages rebuilds asynchronously after the push; give it time to go live.
+          sleep 120
+          for attempt in 1 2 3; do
+            if curl --fail-with-body --silent --show-error --max-time 300 \
+              -X POST "${TOTT_SITE_URL%/}/api/movies/audit" \
+              -H "Authorization: Bearer $CRON_SECRET" \
+              -H "Content-Type: application/json" \
+              -d '{"trigger":"deploy"}'; then
+              echo
+              echo "Movie audit ok (attempt ${attempt})."
+              exit 0
+            fi
+            echo
+            echo "Attempt ${attempt} failed — the deploy may not be live yet; waiting..."
+            sleep 90
+          done
+          echo "Movie audit call failed 3 times."
+          exit 1

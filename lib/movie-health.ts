@@ -108,8 +108,12 @@ function normalizeState(value: unknown): MovieHealthState | null {
     updatedAt:
       typeof raw.updatedAt === "string" ? raw.updatedAt : new Date(0).toISOString(),
     ...(raw.lastRun && typeof raw.lastRun === "object" ? { lastRun: raw.lastRun } : {}),
+    ...(raw.lastAuditRun && typeof raw.lastAuditRun === "object"
+      ? { lastAuditRun: raw.lastAuditRun }
+      : {}),
     movies: raw.movies as Record<string, MovieHealthEntry>,
     ...(typeof raw.checkedCursor === "number" ? { checkedCursor: raw.checkedCursor } : {}),
+    ...(typeof raw.auditCursor === "number" ? { auditCursor: raw.auditCursor } : {}),
   };
 }
 
@@ -410,6 +414,15 @@ function buildEntry(
   }
 
   if (result.status === "ok") {
+    // A healed title goes back to "pending" (visible again), but an explicit
+    // admin decision and the audit verdict survive re-checks — otherwise the
+    // daily run would silently re-list a title the admin or the audit took
+    // down.
+    const decision: HealthDecision = replacement
+      ? "pending"
+      : previous?.decision === "keep" || previous?.decision === "hide"
+        ? previous.decision
+        : "pending";
     return {
       ...base,
       status: "ok",
@@ -417,7 +430,11 @@ function buildEntry(
         ? "Replacement re-upload is still playable and embeddable"
         : "Playable and embeddable",
       ...(replacement ? { replacement } : {}),
-      decision: "pending",
+      decision,
+      ...(decision !== "pending" && previous?.decidedAt
+        ? { decidedAt: previous.decidedAt }
+        : {}),
+      ...(previous?.audit ? { audit: previous.audit } : {}),
     };
   }
 
@@ -438,6 +455,7 @@ function buildEntry(
     ...(decision !== "pending" && previous?.decidedAt
       ? { decidedAt: previous.decidedAt }
       : {}),
+    ...(previous?.audit ? { audit: previous.audit } : {}),
   };
 }
 

@@ -2,6 +2,7 @@ import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { isAdminRequest } from "@/lib/admin-auth";
 import { getHealthState, runMovieHealthCheck } from "@/lib/movie-health";
+import { runMovieAudit } from "@/lib/movie-audit-run";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -69,7 +70,15 @@ export async function POST(request: Request) {
       trigger,
       dryRun: admin && body.dryRun === true,
     });
-    return NextResponse.json({ ok: true, run }, { headers: NO_STORE });
+    // The quality audit rides along with the daily link monitor so the
+    // rotating oEmbed window keeps covering the whole catalogue.
+    let audit: unknown;
+    try {
+      audit = await runMovieAudit({ trigger });
+    } catch (error) {
+      audit = { error: (error as Error).message };
+    }
+    return NextResponse.json({ ok: true, run, audit }, { headers: NO_STORE });
   } catch (error) {
     return NextResponse.json(
       { error: (error as Error).message },

@@ -10,7 +10,8 @@ import { ObjectId } from "mongodb";
 import catalogJson from "@/data/youtube-movies.json";
 import { getMongoClient } from "@/lib/mongodb";
 import { getSettingsView } from "@/lib/settings-store";
-import { getHealthView } from "@/lib/movie-health";
+import { getHealthState, getHealthView } from "@/lib/movie-health";
+import { isMovieHidden, needsDecision } from "@/lib/dead-link";
 import { getRuns } from "@/lib/hero-store";
 import { CODE_SNAPSHOT } from "./code-snapshot.generated";
 import { getProjectMapSection, PROJECT_MAP_SECTION_KEYS } from "./knowledge";
@@ -26,6 +27,7 @@ import {
   buildDeleteMovieProposal,
   buildHealthActionProposal,
   buildKohinoorProposal,
+  buildMovieAuditProposal,
   buildUpdateMovieProposal,
   buildUpdateSettingsProposal,
   buildYtdlpDownloadProposal,
@@ -159,6 +161,17 @@ export const TOOL_SPECS: ToolSpec[] = [
       status: { type: "string", enum: ["ok", "dead", "unverified"] },
       decision: { type: "string", enum: ["pending", "keep", "hide"] },
       limit: { type: "number", minimum: 1, maximum: 50 },
+    }),
+  },
+  {
+    name: "get_audit",
+    className: "read",
+    description:
+      "Movie quality audit: titles unlisted for no watch link / English-only / misleading video, their findings and the last audit run. Use after propose_movie_audit or when the admin asks what the audit flagged.",
+    args: `{ "unlistedOnly"?: boolean, "limit"?: number }`,
+    parameters: schema({
+      unlistedOnly: { type: "boolean", description: "Only return audit-unlisted titles" },
+      limit: { type: "number", minimum: 1, maximum: 100 },
     }),
   },
   {
@@ -313,7 +326,7 @@ export const TOOL_SPECS: ToolSpec[] = [
   {
     name: "propose_health_action",
     className: "proposal",
-    description: "Create an approval card for a dead-link decision (keep, hide or revert) on a movie.",
+    description: "Create an approval card for a dead-link decision (keep, hide or revert) on a movie. Also un-hides an audit-unlisted title (action: keep) or confirms its unlist (action: hide).",
     args: `{ "id": string, "action": "keep"|"hide"|"revert", "reason"?: string }`,
     parameters: schema(
       {
@@ -323,6 +336,21 @@ export const TOOL_SPECS: ToolSpec[] = [
       },
       ["id", "action"],
     ),
+  },
+  {
+    name: "propose_movie_audit",
+    className: "proposal",
+    description:
+      "Run the movie quality auto-test (no watch link, English-only audio, title↔video mismatch). Unlisted titles await admin review in the health dashboard. NOT applied until the admin approves. Omit ids for a full sweep.",
+    args: `{ "ids"?: string[] }`,
+    parameters: schema({
+      ids: {
+        type: "array",
+        items: { type: "string" },
+        maxItems: 100,
+        description: "Optional movie ids (catalogue id, Mongo _id or queue id); omit for a full sweep",
+      },
+    }),
   },
   {
     name: "propose_delete_movie",
@@ -922,6 +950,64 @@ async function getHealth(args: Record<string, unknown>): Promise<ToolOutcome> {
   }
 }
 
+async function getAuditTool(args: Record<string, unknown>): Promise<ToolOutcome> {
+  try {
+    const state = await getHealthState();
+    const entries = Object.values(state.movies);
+    const audited = entries.filter((entry) => entry.audit);
+    const unlisted = audited.filter((entry) => entry.audit?.unlisted === true);
+    const unlistedOnly = args.unlistedOnly === true;
+    const limit = argNumber(args, "limit", 50, 1, 100);
+    const rows = (unlistedOnly ? unlisted : audited)
+      .sort((a, b) => (b.audit?.checkedAt ?? "").localeCompare(a.audit?.checkedAt ?? ""))
+      .slice(0, limit)
+      .map((entry) => ({
+        id: entry.id,
+        title: entry.title,
+        status: entry.status,
+        decision: entry.decision,
+        hidden: isMovieHidden(entry),
+        unlisted: entry.audit?.unlisted === true,
+        findings: entry.audit?.findings ?? [],
+        checkedAt: entry.audit?.checkedAt,
+      }));
+    const last = state.lastAuditRun;
+    return {
+      summary: `get_audit · ${unlisted.length} unlisted / ${audited.length} audited${
+        last
+          ? ` · last run ${last.unlisted} unlisted, ${last.restored} restored (${last.trigger})`
+          : " · never run"
+      }`,
+      data: {
+        counts: {
+          audited: audited.length,
+          unlisted: unlisted.length,
+          pendingReview: entries.filter((entry) => needsDecision(entry)).length,
+        },
+        lastRun: last
+          ? {
+              finishedAt: last.finishedAt,
+              trigger: last.trigger,
+              checked: last.checked,
+              unlisted: last.unlisted,
+              restored: last.restored,
+              suspects: last.suspects,
+              provider: last.provider,
+              ...(last.providerError ? { providerError: clip(last.providerError, 160) } : {}),
+            }
+          : null,
+        returned: rows.length,
+        movies: rows,
+      },
+    };
+  } catch (error) {
+    return {
+      summary: "get_audit · unavailable",
+      data: { error: (error as Error).message },
+    };
+  }
+}
+
 async function getActivity(args: Record<string, unknown>): Promise<ToolOutcome> {
   const limit = argNumber(args, "limit", 8, 1, 20);
   try {
@@ -1142,6 +1228,7 @@ const PROPOSAL_RUNNERS: Record<
   propose_update_movie: (args, context) => buildUpdateMovieProposal(args, context.chatId ?? "chat_unknown"),
   propose_update_settings: (args, context) => buildUpdateSettingsProposal(args, context.chatId ?? "chat_unknown"),
   propose_health_action: (args, context) => buildHealthActionProposal(args, context.chatId ?? "chat_unknown"),
+  propose_movie_audit: (args, context) => buildMovieAuditProposal(args, context.chatId ?? "chat_unknown"),
   propose_delete_movie: (args, context) => buildDeleteMovieProposal(args, context.chatId ?? "chat_unknown"),
   propose_code_change: (args, context) => buildCodeChangeProposal(args, context.chatId ?? "chat_unknown"),
   kohinoor_generate_poster: (args, context) =>
@@ -1185,6 +1272,7 @@ const RUNNERS: Record<string, (args: Record<string, unknown>) => Promise<ToolOut
   get_catalog_stats: getCatalogStats,
   get_settings: getSettings,
   get_health: getHealth,
+  get_audit: getAuditTool,
   list_upcoming: listUpcomingTool,
   get_activity: getActivity,
   search_skills: searchSkillsTool,

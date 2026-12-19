@@ -166,6 +166,8 @@ export async function GET(request: Request) {
   const merged = [...staticHits, ...dbHits, ...queueHits]
     .sort((a, b) => b.score - a.score || a.title.localeCompare(b.title))
     .filter((hit) => {
+      // Dead-link hides and movie-audit unlists apply to every source.
+      if (isMovieHidden(health[hit.id])) return false;
       if (seen.has(hit.id)) return false;
       seen.add(hit.id);
       return true;

@@ -77,11 +77,13 @@ export default async function MovieDetails({ params }: { params: Promise<{ id: s
 
   if (!staticMovie && !dbMovie && !heroItem && !queueMovie) notFound();
 
-  // The link monitor hides dead uploads by default: no replacement and no
-  // admin "keep" decision means the page must not be reachable.
+  // The link monitor and the movie audit hide titles from users: dead links
+  // with no replacement, admin decisions and audit unlists (no watch link /
+  // English-only / misleading) all live on the health entry, keyed by the
+  // route id — catalogue id, Mongo _id, queue id or hero id alike.
   const health = await getMovieHealth();
-  const healthEntry = staticMovie ? health[staticMovie.id] : undefined;
-  if (staticMovie && isMovieHidden(healthEntry)) notFound();
+  const healthEntry = health[id];
+  if (isMovieHidden(healthEntry)) notFound();
 
   const movie = staticMovie
     ? {

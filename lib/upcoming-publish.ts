@@ -6,6 +6,7 @@
 // the catalog write and the queue save cannot duplicate a movie.
 
 import { getMongoClient } from "./mongodb";
+import { runMovieAudit } from "./movie-audit-run";
 import {
   dueScheduledItems,
   emptyRunSummary,
@@ -145,6 +146,7 @@ export async function publishDueUpcoming(
   }
 
   const owner = `publish-${nowMs.toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+  const publishedIds: string[] = [];
   const outcome = await withUpcomingLock(
     owner,
     async (): Promise<PublishOutcome> => {
@@ -189,6 +191,7 @@ export async function publishDueUpcoming(
           delete next.error;
           updated.set(item.id, next);
           published += 1;
+          publishedIds.push(item.id);
           runItems.push({
             title: item.title,
             year: item.year,
@@ -259,6 +262,17 @@ export async function publishDueUpcoming(
 
   if (outcome === null) {
     return { status: "locked", published: 0, failed: 0 };
+  }
+
+  // Auto-test every freshly published title (outside the queue lock): a
+  // missing watch link, English-only audio or a confirmed title mismatch
+  // unlists it right away and files the finding for admin review.
+  if (publishedIds.length > 0) {
+    try {
+      await runMovieAudit({ ids: publishedIds, trigger: "publish" });
+    } catch (error) {
+      console.warn("Movie audit after publish failed:", (error as Error).message);
+    }
   }
   return outcome;
 }
@@ -364,6 +378,16 @@ export async function publishQueueItemNow(
     },
     PUBLISH_LOCK_TTL_MS,
   );
+
+  // Same per-publish audit as the scheduled path: only when this call actually
+  // published (the "already published" early return carries no run).
+  if (result?.run && result.item?.status === "published") {
+    try {
+      await runMovieAudit({ ids: [id], trigger: "publish" });
+    } catch (error) {
+      console.warn("Movie audit after manual publish failed:", (error as Error).message);
+    }
+  }
 
   return result ?? { status: "locked", error: "Another queue job is running. Try again shortly." };
 }

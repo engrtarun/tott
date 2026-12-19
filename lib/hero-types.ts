@@ -57,7 +57,15 @@ export type HeroDocument = {
   items: HeroItem[];
 };
 
-export type RunAction = "kept" | "replaced" | "pinned" | "skipped" | "error";
+export type RunAction =
+  | "kept"
+  | "replaced"
+  | "pinned"
+  | "skipped"
+  | "error"
+  | "unlisted"
+  | "restored"
+  | "suspect";
 
 export type RejectedCandidate = {
   videoId: string;
@@ -96,7 +104,7 @@ export type HeroRun = {
   provider: string;
   model?: string;
   /** What this run touched; older records are hero refreshes. */
-  kind?: "hero" | "dead-link";
+  kind?: "hero" | "dead-link" | "movie-audit";
   /** Human scope label for the 5W1H "where" row. */
   scope?: string;
   status: "ok" | "partial" | "error" | "locked";
