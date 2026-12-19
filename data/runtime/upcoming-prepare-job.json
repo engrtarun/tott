@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:41:00.614Z",
   "now": "2026-12-19T02:41:00.614Z",
-  "updatedAt": "2026-12-19T03:19:34.660Z",
-  "expiresAt": "2026-12-19T03:39:34.660Z",
+  "updatedAt": "2026-12-19T03:19:43.897Z",
+  "expiresAt": "2026-12-19T03:39:43.897Z",
   "targetPublishAt": "2026-12-20T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -326,15 +326,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Khoobsurat",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Piku",
       "year": "",
@@ -1326,7 +1317,8 @@
     "guzaarish",
     "tevar",
     "jazba",
-    "nandamuribalakrishna"
+    "nandamuribalakrishna",
+    "khoobsurat"
   ],
   "accepted": [
     {
@@ -1715,6 +1707,52 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Khoobsurat",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Khoobsurat",
+      "year": "2014",
+      "description": "Khoobsurat (transl. Beautiful) is a 2014 Indian Hindi-language romantic comedy-drama film. The film is directed by Shashanka Ghosh and produced by Rhea Kapoor, Anil Kapoor and Siddharth Roy Kapur. It stars Sonam Kapoor, Fawad Khan, Kirron Kher, Ratna Pathak, and Aamir Raza Hussain. The film is loosely based on the…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Shashanka Ghosh",
+      "stars": "Sonam Kapoor Fawad Khan"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Khoobsurat",
+      "year": "2014",
+      "runtimeMinutes": 127,
+      "director": "Shashanka Ghosh",
+      "stars": "Sonam Kapoor Fawad Khan",
+      "overview": "Khoobsurat (transl. Beautiful) is a 2014 Indian Hindi-language romantic comedy-drama film. The film is directed by Shashanka Ghosh and produced by Rhea Kapoor, Anil Kapoor and Siddharth Roy Kapur. It stars Sonam Kapoor, Fawad Khan, Kirron Kher, Ratna Pathak, and Aamir Raza Hussain. The film is loosely based on the 1980…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Khoobsurat_(2014_film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/79/Disney_Khoobsurat.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "pOreDBy1YfI",
+        "title": "Khoobsurat Official Trailer 1 (2014) - Sonam Kapoor Romantic Comedy HD",
+        "channel": "Rotten Tomatoes Indie",
+        "durationSeconds": 141,
+        "score": 110
+      },
+      "description": "Subscribe to TRAILERS: http://bit.ly/sxaw6h\nSubscribe to COMING SOON: http://bit.ly/H2vZUn\nSubscribe to INDIE & FILM FESTIVALS: http://bit.ly/1wbkfYg\nLike us on FACEBOOK: http://goo.gl/dHs73\nFollow us on TWITTER: http://bit.ly/1ghOWmt\nKhoobsurat Official Trailer 1 (2014) - Sonam Kapoor Romantic Comedy HD\n\n\nRemake of 1980's Khoobsurat starred Ashok Kumar and Rekha with modern touch."
+    }
+  },
   "phase": "candidates"
 }
