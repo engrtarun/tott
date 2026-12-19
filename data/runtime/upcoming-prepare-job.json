@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T01:25:37.384Z",
   "now": "2026-12-19T01:25:37.384Z",
-  "updatedAt": "2026-12-19T01:25:59.891Z",
-  "expiresAt": "2026-12-19T01:45:59.891Z",
+  "updatedAt": "2026-12-19T01:26:06.368Z",
+  "expiresAt": "2026-12-19T01:46:06.368Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -56,17 +56,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "K.G.F: Chapter 1",
-      "year": "2018",
-      "description": "An ambitious man rises from poverty to become a feared gangster in the Kolar Gold Fields.",
-      "language": "Kannada",
-      "genre": "Action",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Prashanth Neel",
-      "stars": "Yash, Srinidhi Shetty"
-    },
     {
       "title": "Dhoom 2",
       "year": "2006",
@@ -824,7 +813,8 @@
   ],
   "processedKeys": [
     "krrish",
-    "satrangi"
+    "satrangi",
+    "kgfchapter1"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -842,6 +832,52 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "K.G.F: Chapter 1",
+      "year": "2018",
+      "description": "An ambitious man rises from poverty to become a feared gangster in the Kolar Gold Fields.",
+      "language": "Kannada",
+      "genre": "Action",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Prashanth Neel",
+      "stars": "Yash, Srinidhi Shetty"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "K.G.F: Chapter 1",
+      "year": "2018",
+      "description": "KGF: Chapter 1 is a 2018 Indian Kannada-language period action film written and directed by Prashanth Neel, and produced by Vijay Kiragandur under the banner of Hombale Films. It is the first installment in the KGF series, followed by KGF: Chapter 2. The film stars Yash, Srinidhi Shetty, Vasishta N. Simha, Ramachandra…",
+      "language": "Kannada",
+      "genre": "Action",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Prashanth Neel",
+      "stars": "Yash, Srinidhi Shetty"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "KGF: Chapter 1",
+      "year": "2018",
+      "runtimeMinutes": 155,
+      "director": "Prashanth Neel",
+      "overview": "KGF: Chapter 1 is a 2018 Indian Kannada-language period action film written and directed by Prashanth Neel, and produced by Vijay Kiragandur under the banner of Hombale Films. It is the first installment in the KGF series, followed by KGF: Chapter 2. The film stars Yash, Srinidhi Shetty, Vasishta N. Simha, Ramachandra…",
+      "language": "Kannada",
+      "url": "https://en.wikipedia.org/wiki/KGF%3A_Chapter_1",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/c/cc/K.G.F_Chapter_1_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "fnGW4iQzVLw",
+        "title": "KGF Chapter 1 Trailer Telugu | Yash | Srinidhi Shetty | Prashanth Neel | Vijay Kiragandur",
+        "channel": "Vaaraahi Chalana Chitram",
+        "durationSeconds": 169,
+        "score": 115
+      },
+      "description": "Here is the most awaited #KGF  Chapter 1 Trailer Telugu \nPresented by Kaikala Satyanarayana, \nAP / Telangana Distributed by Sai Korrapati - Vaaraahi Chalana Chitram \n\nStarring #Yash #SrinidhiShetty #PRashanthNeel #VijayKiragandur Written & Directed by: Prashanth Neel Starring: Yash, Srinidhi Shetty, Ayyapa, B Suresh, Srinivas Murthy, Archana Jois, Roopa Rayappa, Master Anmol, Ananth Nagu, Malavika, Achut Kumar, Naga Bharana, Dinesh Mangalur, Harish roi, Neenazam Ashwath, introducing Avinash, Ram"
+    }
+  },
   "phase": "candidates"
 }
