@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T01:25:37.384Z",
   "now": "2026-12-19T01:25:37.384Z",
-  "updatedAt": "2026-12-19T01:26:21.697Z",
-  "expiresAt": "2026-12-19T01:46:21.697Z",
+  "updatedAt": "2026-12-19T01:26:25.982Z",
+  "expiresAt": "2026-12-19T01:46:25.982Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 5,
       "accepted": 0,
-      "rejected": 4,
+      "rejected": 5,
       "published": 0,
       "failed": 0
     },
@@ -77,23 +77,21 @@
           "movie search failed: YouTube search API returned 429"
         ],
         "trailerVideoId": "oRIIeyIa6nE"
+      },
+      {
+        "title": "Maine Pyar Kiya",
+        "year": "1989",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer search failed: YouTube search API returned 429",
+        "failures": [
+          "trailer search failed: YouTube search API returned 429",
+          "trailer search failed: YouTube search API returned 429"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [
-    {
-      "title": "Maine Pyar Kiya",
-      "year": "1989",
-      "description": "A young man falls in love with a girl from a wealthy family, facing obstacles to win her heart.",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "720p",
-      "tags": [],
-      "director": "Sooraj R. Barjatya",
-      "stars": "Salman Khan, Bhagyashree"
-    }
-  ],
+  "candidates": [],
   "proposedCount": 5,
   "historyKeys": [
     "murder2",
@@ -830,7 +828,8 @@
     "krrish",
     "satrangi",
     "kgfchapter1",
-    "dhoom2"
+    "dhoom2",
+    "mainepyarkiya"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -849,5 +848,5 @@
   "discoveryExhausted": false,
   "upgradedIds": [],
   "pending": null,
-  "phase": "candidates"
+  "phase": "discover"
 }
