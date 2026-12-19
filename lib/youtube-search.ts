@@ -1,4 +1,5 @@
 import type { HeroItem } from "./hero-types";
+import { decodeHtmlEntities } from "./upcoming-quality";
 import { YOUTUBE_API_BASE, youtubeApiKey } from "./youtube-meta";
 
 const USER_AGENT =
@@ -134,14 +135,16 @@ export async function searchYouTube(query: string, limit = 8): Promise<SearchVid
       const videos = collectVideoRenderers(data)
         .map((video) => ({
           videoId: video.videoId ?? "",
-          title:
+          title: decodeHtmlEntities(
             video.title?.runs?.map((run) => run.text ?? "").join("") ??
-            video.title?.simpleText ??
-            "",
-          channel:
+              video.title?.simpleText ??
+              "",
+          ),
+          channel: decodeHtmlEntities(
             video.ownerText?.runs?.[0]?.text ??
-            video.longBylineText?.runs?.[0]?.text ??
-            "",
+              video.longBylineText?.runs?.[0]?.text ??
+              "",
+          ),
           published: video.publishedTimeText?.simpleText ?? "",
           length: video.lengthText?.simpleText ?? "",
         }))

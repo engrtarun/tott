@@ -8,7 +8,7 @@
 //   - sequel-safe title matching (Jannat must not accept Jannat 2)
 //   - full-movie authenticity scoring against verified runtime/facts
 //   - Wikipedia infobox / runtime / film-facts parsing
-//   - poster source quality assessment (keep vs Qwen regenerate vs skip)
+//   - poster source quality assessment (keep vs generate vs skip)
 
 export type QualityFacts = {
   source: string;
@@ -21,6 +21,8 @@ export type QualityFacts = {
   language?: string;
   genre?: string;
   url?: string;
+  /** Official poster from the same Wikipedia/OMDb record (zero extra lookup). */
+  posterUrl?: string;
 };
 
 export type CandidateLike = {
@@ -160,13 +162,86 @@ export function collectPromptExclusionTitles(input: {
 const SUSPICIOUS_TITLE =
   /\b(review|reviews|reaction|reacts|explained|explanation|explain|recap|summary|breakdown|trailer|teaser|promo|full\s*movie|full\s*film|watch\s*online|download|downloads|facts|commentary|analysis|spoiler|spoilers|public\s*review|video\s*essay|audio\s*launch|press\s*meet|behind\s*the\s*scenes|making\s*of|lyrical|jukebox)\b|समीक्षा|रिव्यू|ट्रेलर|टीज़र|टीजर|फुल\s*मूवी|पूरी\s*फिल्म/i;
 
+/**
+ * Upload-style words that describe a release/format rather than a film title.
+ * A title made only of these ("New Released Hindi", "South Action") is junk;
+ * a real title that happens to contain one ("Hindi Medium", "New York",
+ * "Action Jackson") still has a meaningful token and passes.
+ */
+const UPLOAD_DESCRIPTOR_WORDS = new Set([
+  "new",
+  "latest",
+  "released",
+  "release",
+  "south",
+  "indian",
+  "hindi",
+  "haryanvi",
+  "bhojpuri",
+  "urdu",
+  "korean",
+  "tamil",
+  "telugu",
+  "malayalam",
+  "kannada",
+  "punjabi",
+  "english",
+  "hollywood",
+  "bollywood",
+  "action",
+  "thriller",
+  "comedy",
+  "horror",
+  "romantic",
+  "drama",
+  "movie",
+  "movies",
+  "film",
+  "films",
+  "full",
+  "hd",
+  "4k",
+  "1080p",
+  "720p",
+  "480p",
+  "dubbed",
+  "superhit",
+  "blockbuster",
+  "watch",
+  "online",
+  "official",
+  "video",
+  "cinema",
+]);
+
+const UPLOAD_DESCRIPTOR_PHRASE =
+  /\b(?:hindi\s*dubbed|hindi\s*dub|dual\s*audio|new\s+(?:hindi|hollywood|south\s+indian|released)|south\s+indian\s+(?:movie|action)|(?:action|thriller|comedy|horror|romantic|drama)\s+movie|full\s*hd|1080p|720p|480p)\b/i;
+
+/** "Pawan Kalyan's ..." / "Bellamkonda Sreenivas's ..." are credit lines, not titles. */
+const TWO_NAME_POSSESSIVE = /\b[\p{Lu}][\p{L}]+(?:\s+[\p{Lu}][\p{L}]+)+['’]s\b/u;
+
+function hasMeaningfulTitleToken(title: string): boolean {
+  return title
+    .toLowerCase()
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter(Boolean)
+    .some((token) => !/^\d+$/.test(token) && !UPLOAD_DESCRIPTOR_WORDS.has(token));
+}
+
 export function cleanCandidateTitle(raw: string): string {
-  return String(raw ?? "")
+  return decodeHtmlEntities(String(raw ?? ""))
     .replace(/[\u0000-\u001f\u007f]/g, " ")
     .replace(/\s+/g, " ")
     .trim()
     .replace(/^["'\u201c\u201d\u2018\u2019]+|["'\u201c\u201d\u2018\u2019]+$/g, "")
     .replace(/\s*\(\s*(?:19|20)\d{2}\s*\)\s*$/i, "")
+    // "Lucky Baskhar Hindi" / "Raththam Hindi" -> drop the trailing language
+    // label the model appends as if it were a YouTube upload title. Leading
+    // language words in real titles ("Hindi Medium") are untouched.
+    .replace(
+      /\s+(?:hindi|haryanvi|tamil|telugu|malayalam|kannada|punjabi|bhojpuri|korean|english|dubbed)\s*$/i,
+      "",
+    )
     .replace(/\s{2,}/g, " ")
     .trim();
 }
@@ -191,8 +266,25 @@ export function validateCandidateTitle(raw: string): {
   if (/[\[\]|]|https?:\/\/|www\./i.test(title)) {
     return { ok: false, title, reason: "title contains upload/bracket/URL junk" };
   }
+  if (/#[A-Za-z0-9]/u.test(title)) {
+    return { ok: false, title, reason: "title looks like a hashtag/upload label, not a film title" };
+  }
+  const openParens = (title.match(/\(/g) ?? []).length;
+  const closeParens = (title.match(/\)/g) ?? []).length;
+  if (openParens !== closeParens) {
+    return { ok: false, title, reason: "title has unbalanced brackets" };
+  }
   if (SUSPICIOUS_TITLE.test(title)) {
     return { ok: false, title, reason: "title looks like a review/explainer/upload title, not a film title" };
+  }
+  if (UPLOAD_DESCRIPTOR_PHRASE.test(title)) {
+    return { ok: false, title, reason: "title is an upload/release descriptor, not a film title" };
+  }
+  if (TWO_NAME_POSSESSIVE.test(title)) {
+    return { ok: false, title, reason: "title looks like a cast credit line, not a film title" };
+  }
+  if (!hasMeaningfulTitleToken(title)) {
+    return { ok: false, title, reason: "title has no distinctive film-name token" };
   }
   if (!/[\p{L}]/u.test(title)) {
     return { ok: false, title, reason: "title has no letters" };
@@ -424,6 +516,7 @@ export function evaluatePlannerMovieUpload(input: {
 
   let score = 30;
   if (titleStarts) score += 10;
+  else if (uploadTitleMatchesMovie(candidate.title, title)) score += 5;
   if (fullMovieMarker) score += 20;
   if (yearMatch) score += 10;
   if (expectedRuntime && runtimeRatio !== null) {
@@ -462,12 +555,16 @@ export function evaluatePlannerMovieUpload(input: {
 
 function titlesPartiallyMatch(wantedKey: string, factKey: string): boolean {
   if (wantedKey.length < 5 || factKey.length < 5) return false;
-  if (!wantedKey.includes(factKey) && !factKey.includes(wantedKey)) return false;
+  // Only a leading-title match counts ("drishyam" prefix of "drishyam3" is
+  // still rejected by the digit rule below). A title that merely appears
+  // inside a longer unrelated title ("mummy" inside "americanmummy") is a
+  // different film and must never match.
+  const shorter = wantedKey.length <= factKey.length ? wantedKey : factKey;
+  const longer = wantedKey.length <= factKey.length ? factKey : wantedKey;
+  if (!longer.startsWith(shorter)) return false;
   // "Jannat" vs "Jannat 2" is a different film; a digit difference is never a
   // partial title match.
-  const extra = wantedKey.length >= factKey.length
-    ? wantedKey.replace(factKey, "")
-    : factKey.replace(wantedKey, "");
+  const extra = longer.slice(shorter.length);
   return !/\d/.test(extra);
 }
 
@@ -546,7 +643,7 @@ export function enrichCandidateWithFacts<T extends CandidateLike>(
 /* Wikipedia / web facts parsing                                              */
 /* -------------------------------------------------------------------------- */
 
-function decodeEntities(text: string): string {
+export function decodeHtmlEntities(text: string): string {
   return text
     .replace(/&nbsp;/gi, " ")
     .replace(/&amp;/gi, "&")
@@ -602,7 +699,7 @@ export function cleanWikiMarkup(raw: string): string {
   text = text.replace(/\[https?:\/\/[^\]]+\]/gi, "");
   text = text.replace(/<\/?[a-z][^>]*>/gi, " ");
   text = text.replace(/'''?/g, "");
-  return decodeEntities(text).replace(/\s+/g, " ").trim();
+  return decodeHtmlEntities(text).replace(/\s+/g, " ").trim();
 }
 
 function infoboxField(wikitext: string, field: string): string {
@@ -663,6 +760,7 @@ export function parseWikipediaFilmFacts(input: {
   wikitext: string;
   source: string;
   url?: string;
+  posterUrl?: string;
 }): QualityFacts | null {
   const wikitext = input.wikitext || "";
   const extract = cleanWikiMarkup(input.extract || "");
@@ -695,6 +793,10 @@ export function parseWikipediaFilmFacts(input: {
   const genre = cleanWikiMarkup(infoboxField(wikitext, "genre")).slice(0, 80);
   const overview = cleanDescriptionText(extract, 320);
   if (!overview && !year && runtimeMinutes === undefined && !director) return null;
+  const posterUrl =
+    input.posterUrl && /^https:\/\/upload\.wikimedia\.org\//i.test(input.posterUrl)
+      ? input.posterUrl
+      : undefined;
   return {
     source: input.source,
     title,
@@ -706,6 +808,7 @@ export function parseWikipediaFilmFacts(input: {
     ...(language ? { language } : {}),
     ...(genre ? { genre } : {}),
     ...(input.url ? { url: input.url } : {}),
+    ...(posterUrl ? { posterUrl } : {}),
   };
 }
 
@@ -718,6 +821,7 @@ export function parseOmdbFacts(input: {
   plot?: string;
   language?: string;
   genre?: string;
+  poster?: string;
 }): QualityFacts | null {
   const title = String(input.title ?? "").trim();
   if (!title || title.toLowerCase() === "n/a") return null;
@@ -737,6 +841,10 @@ export function parseOmdbFacts(input: {
   const overview = clean(input.plot) ? cleanDescriptionText(clean(input.plot), 320) : "";
   const language = clean(input.language).slice(0, 80);
   const genre = clean(input.genre).split(/\s*,\s*/)[0]?.slice(0, 60) ?? "";
+  const posterUrl =
+    input.poster && /^https?:\/\/m\.media-amazon\.com\//i.test(input.poster)
+      ? input.poster
+      : undefined;
   if (!yearMatch && runtimeMinutes === null && !director && !overview) return null;
   return {
     source: "omdb",
@@ -748,12 +856,13 @@ export function parseOmdbFacts(input: {
     ...(overview ? { overview } : {}),
     ...(language ? { language } : {}),
     ...(genre ? { genre } : {}),
+    ...(posterUrl ? { posterUrl } : {}),
   };
 }
 
 export function rankWikipediaFilmPages(
   candidate: { title: string; year?: string },
-  pages: Array<{ title: string; extract: string; wikitext: string; url?: string }>,
+  pages: Array<{ title: string; extract: string; wikitext: string; url?: string; posterUrl?: string }>,
   source: string,
 ): { facts: QualityFacts; score: number } | null {
   const wantedVariants = candidateExclusionVariants(candidate.title);
@@ -766,6 +875,7 @@ export function rankWikipediaFilmPages(
       wikitext: page.wikitext,
       source,
       ...(page.url ? { url: page.url } : {}),
+      ...(page.posterUrl ? { posterUrl: page.posterUrl } : {}),
     });
     if (!facts) continue;
     const gotVariants = candidateExclusionVariants(facts.title);
@@ -1024,7 +1134,12 @@ export function evaluatePosterSource(input: {
     reasons.push("landscape 16:9 still needs vertical generation");
   }
 
-  const trustedSource = source === "tmdb" || source === "omdb" ? 10 : source === "qwen" ? 8 : 0;
+  const trustedSource =
+    source === "tmdb" || source === "omdb" || source === "wikipedia"
+      ? 10
+      : source === "qwen" || source === "workers-ai"
+        ? 8
+        : 0;
   score += trustedSource;
   score = Math.max(0, Math.min(100, Math.round(score)));
 
@@ -1034,12 +1149,17 @@ export function evaluatePosterSource(input: {
     height >= 760 &&
     bytes >= 18000 &&
     score >= 65;
+  const trustedPosterSource =
+    source === "tmdb" || source === "omdb" || source === "wikipedia";
   if (vertical && !canKeepDirectly) reasons.push(`vertical source quality too low (score ${score})`);
+  // Official Wikipedia/TMDB/OMDb poster files are often small non-free
+  // thumbnails (~250x375); they are still the best portrait reference for a
+  // 9:16 outpaint, so trusted sources may use a slightly smaller floor.
   const usableAsReference =
-    width >= 300 &&
-    height >= 300 &&
     bytes >= 8000 &&
-    score >= 30;
+    score >= 30 &&
+    ((width >= 300 && height >= 300) ||
+      (trustedPosterSource && width >= 220 && height >= 300));
 
   return { score, isVertical: vertical, canKeepDirectly, usableAsReference, reasons };
 }

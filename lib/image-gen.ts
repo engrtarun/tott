@@ -3,20 +3,17 @@
  *
  * Two providers, chosen automatically:
  *
- *  1. The qwen-reverse bridge (scripts/qwen-bridge.py) — the primary
- *     generator whenever `QWEN_IMAGE_URL` is configured. The admin's policy is
- *     "no Cloudflare AI": the live site generates through Qwen web (the same
- *     chat.qwen.ai image-edit flow that works in a browser: attach a
- *     thumbnail, get the extended frame back), and a Qwen failure must surface
- *     as a Qwen error instead of silently switching providers.
- *
- *  2. Workers AI (`env.AI`, model @cf/black-forest-labs/flux-2-klein-9b) —
- *     only when no bridge is configured (local dev or a deployment that has
- *     never set QWEN_IMAGE_URL). It accepts a reference image, so a 16:9
- *     thumbnail can be outpainted into a real 2:3 poster. The input has to be
- *     multipart; the model rejects a plain JSON body with "required
- *     properties at '/' are multipart". Note the free tier is 10,000
+ *  1. Workers AI (`env.AI`, model @cf/black-forest-labs/flux-2-klein-9b) —
+ *     the primary production generator whenever the binding exists (deployed
+ *     on Cloudflare Pages). It accepts a reference image, so a 16:9 thumbnail
+ *     or Wikipedia poster can be outpainted into a real vertical poster. The
+ *     input has to be multipart; the model rejects a plain JSON body with
+ *     "required properties at '/' are multipart". The free tier is 10,000
  *     neurons/day and returns 4006 once exhausted.
+ *
+ *  2. The qwen-reverse bridge (scripts/qwen-bridge.py, `QWEN_IMAGE_URL`) —
+ *     legacy / local-dev fallback used only when the Workers AI binding is
+ *     unavailable (e.g. `next dev`) or a Workers AI request fails.
  *
  * Nothing here is imported by client components: the AI binding and the bridge
  * URL stay on the server.
@@ -145,23 +142,19 @@ export function workersAiSize(ratio: ImageAspectRatio): [number, number] {
 export async function bridgeHealth(timeoutMs = 5000): Promise<BridgeHealth> {
   const bridge = imageBridgeUrl();
 
-  // A configured bridge wins over the binding: the badge must report the
-  // backend that actually generates (Qwen on the live site), not a Workers AI
-  // binding that is never called. The binding is only shown when no bridge
-  // URL exists at all — local dev without QWEN_IMAGE_URL, or a deployment
-  // that has never wired the bridge.
-  if (!imageBridgeConfigured()) {
-    const ai = await workersAi();
-    if (ai) {
-      return {
-        online: true,
-        provider: "workers-ai",
-        bridge,
-        model: workersAiModel(),
-        // FLUX.2 klein takes up to four reference images.
-        supportsImage: true,
-      };
-    }
+  // Workers AI is the primary generator: report it whenever the binding
+  // exists, even if a legacy Qwen bridge URL is still configured, because the
+  // badge must describe the backend that actually produces images.
+  const ai = await workersAi();
+  if (ai) {
+    return {
+      online: true,
+      provider: "workers-ai",
+      bridge,
+      model: workersAiModel(),
+      // FLUX.2 klein takes up to four reference images.
+      supportsImage: true,
+    };
   }
 
   try {
@@ -438,38 +431,50 @@ export async function generateImage(options: {
   if (prompt.length < 3) throw new Error("Prompt is too short");
   const aspectRatio = options.aspectRatio ?? "2:3";
 
-  // Qwen first: when a bridge URL is configured the deployment generates
-  // through Qwen on purpose (admin decision — no Cloudflare AI). There is no
-  // silent fallback: a Qwen/session/WAF failure has to reach the admin as a
-  // Qwen error, otherwise a poster would quietly come from another model.
-  if (imageBridgeConfigured()) {
-    return bridgeGenerate({ prompt, aspectRatio, image: options.image });
-  }
-
+  // Workers AI first. The Qwen bridge is only a fallback when the binding is
+  // unavailable (local dev) or the Workers AI request fails (for example the
+  // daily free-tier neuron budget is exhausted). A reference request that
+  // falls through to the bridge still carries its reference image, so the
+  // fallback outpaints the same source rather than inventing a new poster.
   const ai = await workersAi();
+  let workersError: Error | null = null;
   if (ai) {
-    const reference = options.image ? await loadReference(options.image) : null;
-    for (let attempt = 0; ; attempt += 1) {
-      try {
-        return await workersAiGenerate({ ai, prompt, aspectRatio, reference });
-      } catch (error) {
-        // 3030 is a probabilistic safety filter, not a hard block: the same
-        // prompt and image routinely pass on a second attempt. Retrying here
-        // keeps a single flagged render from turning into an admin error.
-        const flagged = /3030|output has been flagged/i.test((error as Error).message);
-        if (flagged && attempt < 2) {
-          await new Promise((resolve) => setTimeout(resolve, 700 * (attempt + 1)));
-          continue;
+    try {
+      const reference = options.image ? await loadReference(options.image) : null;
+      for (let attempt = 0; ; attempt += 1) {
+        try {
+          return await workersAiGenerate({ ai, prompt, aspectRatio, reference });
+        } catch (error) {
+          // 3030 is a probabilistic safety filter, not a hard block: the same
+          // prompt and image routinely pass on a second attempt. Retrying here
+          // keeps a single flagged render from turning into an admin error.
+          const flagged = /3030|output has been flagged/i.test((error as Error).message);
+          if (flagged && attempt < 2) {
+            await new Promise((resolve) => setTimeout(resolve, 700 * (attempt + 1)));
+            continue;
+          }
+          throw error;
         }
-        // A reference-less backdrop can still be drawn by the local bridge, but
-        // a reference request must not silently become a different poster.
-        if (!reference || !imageBridgeConfigured()) throw error;
-        break;
       }
+    } catch (error) {
+      workersError = error as Error;
     }
   }
 
-  return bridgeGenerate({ prompt, aspectRatio, image: options.image });
+  if (ai && !imageBridgeConfigured()) {
+    throw workersError ?? new Error("Workers AI image generation failed");
+  }
+
+  try {
+    return await bridgeGenerate({ prompt, aspectRatio, image: options.image });
+  } catch (error) {
+    if (workersError) {
+      throw new Error(
+        `Workers AI failed (${workersError.message}); Qwen bridge fallback failed (${(error as Error).message})`,
+      );
+    }
+    throw error;
+  }
 }
 
 /** Prompt used for hero backdrops when a slide has no artwork yet. */

@@ -160,13 +160,16 @@ export function buildSlatePrompt(input: {
     "Rules:",
     "- Do not refuse or return an error object. Always return your best-effort JSON slate of real feature films that are likely to have a free full-movie upload on YouTube; the server verifies every title and link and rejects anything that fails, so a guess that fails verification is harmless while a refusal leaves the slate empty.",
     "- Only real, already-released feature films that exist and match the stated release year. The server cross-checks every title against Wikipedia/OMDb and rejects unverifiable or wrong-year entries.",
+    "- Every title field must be the film's actual title, spelled exactly as its Wikipedia article title (without a trailing year). NEVER output a YouTube video title, channel name, actor/actress name, director credit, possessive credit line (e.g. \"Actor Name's Film\"), hashtag, ALL-CAPS upload label, or upload/format words such as \"New\", \"Latest\", \"Released\", \"Hindi Dubbed\", \"South Action\", \"Korean Thriller Movie\", \"Full Movie\", \"Review\", \"HD\", \"1080p\" or \"4K\". If you would not find it as a Wikipedia film article, do not include it.",
+    "- Verify the year before answering: use the film's real first release year (not the year of a re-upload, remake, sequel or random guess). A wrong year is rejected by the web check. Also verify it is the exact film, not a similarly named one.",
+    "- Strongly prefer well-known released feature films from roughly 1990-2024 that are famous enough to have multiple full-movie YouTube uploads in Hindi (original Hindi or Hindi-dubbed/with Hindi audio) plus an official trailer; avoid obscure titles, very recent 2025-2026 releases, unreleased/upcoming films, art-house/regional films with no Hindi version, and films already listed below.",
     "- The COMPLETE movie must be available to watch for FREE on YouTube right now, on a public upload with embedding enabled - not a rent/buy YouTube Movies title, not premium/members-only, not a trailer, scene, song, clip, review, reaction, explainer, recap or commentary video. The upload must be the actual full feature film, in Hindi audio or Hindi-dubbed/subtitled for non-Hindi films. TOTT embeds the full movie, so paid, non-embeddable, fake or commentary uploads are useless.",
     "- Build a MIXED slate across film industries - never return only Hindi/Bollywood films. Across the slate aim for roughly: " +
       `${bollywoodQuota} Bollywood/Hindi, ${hollywoodQuota} Hollywood/English, ${haryanviQuota} Haryanvi, ${koreanQuota} Korean (original or Hindi-dubbed), and the remaining picks from other Indian regional cinema (Tamil, Telugu, Punjabi, Malayalam, Bhojpuri, etc.). ` +
       "Only include a category when you know a real eligible film for it; if a category has no eligible free/embeddable film, substitute another category and still return the full count.",
     "- Every pick needs an official trailer AND a free, embeddable full-movie upload on YouTube (Hindi-dubbed or subtitled versions are fine when that is the free upload).",
     "- Never repeat a title that is already on TOTT, already in the queue, or was already tried/rejected in recent runs (both lists below) - not even with a different year, punctuation or sequel suffix.",
-    "- Use the exact, clean, real film title only. Never add upload words or tags such as 'Full Movie', 'Review', '[review]', 'HD', '(2024)', 'Explained', 'Trailer', brackets, pipe separators or URLs to the title field.",
+    "- Use the exact, clean, real film title only. Never add upload words or tags such as 'Full Movie', 'Review', '[review]', 'HD', '(2024)', 'Explained', 'Trailer', 'Hindi Dubbed', 'New', 'South', brackets, pipe separators, quotes, hashtags, apostrophe credit lines or URLs to the title field. The title must contain at least one distinctive word from the film's actual name.",
     "- description must be a realistic spoiler-free 1-2 sentence synopsis (max 220 chars) of the actual film, not a review/explainer/upload description, not clickbait and not invented awards/box-office claims.",
     "- Return titles + metadata only. Never invent URLs; the server resolves and verifies poster, trailer and movie links itself and rejects anything that is not free and embeddable on YouTube.",
     '- language must be accurate, e.g. "Hindi", "Haryanvi", "Korean", "English", "Tamil", "Telugu", "Punjabi", "Malayalam", "Bhojpuri".',
@@ -664,11 +667,11 @@ async function judgePosterDataUrl(
 }
 
 /**
- * Qwen generates a 9:16 poster from an official poster / thumbnail reference.
- * The returned bytes are verified to actually be 9:16 and large enough before
- * they are stored, and when poster vision is available an ugly output is
- * rejected so the caller can retry another reference instead of pinning bad
- * art to the homepage.
+ * Generates a 9:16 poster from an official poster / thumbnail reference
+ * (Workers AI first, Qwen bridge as fallback). The returned bytes are verified
+ * to actually be 9:16 and large enough before they are stored, and when poster
+ * vision is available an ugly output is rejected so the caller can retry
+ * another reference instead of pinning bad art to the homepage.
  */
 async function generateNineSixteenPosterFromReference(input: {
   item: { title: string; year?: string | number };
@@ -685,9 +688,9 @@ async function generateNineSixteenPosterFromReference(input: {
       image: input.reference.dataUrl,
     });
     const bytes = dataUrlImageBytes(generated.dataUrl);
-    if (!bytes) return { ok: false, note: "Qwen returned an unusable image" };
+    if (!bytes) return { ok: false, note: "image generator returned an unusable image" };
     const dims = readImageDimensions(bytes);
-    if (!dims) return { ok: false, note: "Qwen returned an image with unreadable dimensions" };
+    if (!dims) return { ok: false, note: "image generator returned unreadable dimensions" };
     const dimensionCheck = evaluateGeneratedPoster({
       width: dims.width,
       height: dims.height,
@@ -696,11 +699,13 @@ async function generateNineSixteenPosterFromReference(input: {
     if (!dimensionCheck.ok) {
       return {
         ok: false,
-        note: dimensionCheck.reason || `Qwen output ${dims.width}x${dims.height} failed 9:16 checks`,
+        note:
+          dimensionCheck.reason ||
+          `generated output ${dims.width}x${dims.height} failed 9:16 checks`,
       };
     }
     const vision = await judgePosterDataUrl(generated.dataUrl, {
-      name: `${typeof input.item.title === "string" ? input.item.title : "poster"}-qwen`,
+      name: `${typeof input.item.title === "string" ? input.item.title : "poster"}-generated`,
       width: dims.width,
       height: dims.height,
       bytes: bytes.length,
@@ -717,23 +722,24 @@ async function generateNineSixteenPosterFromReference(input: {
     const visionNote = vision?.ok
       ? `; art-direction score ${vision.score}/100${vision.reason ? ` (${vision.reason.slice(0, 120)})` : ""}`
       : "";
+    const generatorNote = generated.provider ? ` via ${generated.provider}` : "";
     return {
       ok: true,
       check: {
         ok: true,
         url: storedUrl,
-        source: "qwen",
+        source: generated.provider || "qwen",
         aspectRatio: "9:16",
         width: dims.width,
         height: dims.height,
         reference: input.reference.url,
-        note: `9:16 poster generated from ${input.reference.source} reference (${input.reference.width}x${input.reference.height})${visionNote}`,
+        note: `9:16 poster generated${generatorNote} from ${input.reference.source} reference (${input.reference.width}x${input.reference.height})${visionNote}`,
       },
     };
   } catch (error) {
     return {
       ok: false,
-      note: `Qwen poster failed: ${(error as Error).message.slice(0, 240)}`,
+      note: `Poster generation failed: ${(error as Error).message.slice(0, 240)}`,
     };
   }
 }
@@ -805,10 +811,11 @@ async function resolvePoster(
   trailerVideoId: string,
   movieVideoId: string,
   itemId: string,
+  facts?: QualityFacts | null,
 ): Promise<PosterCheck> {
   const notes: string[] = [];
   const sources: Array<{ url: string; source: string }> = [];
-  const push = (url: string | null, source: string) => {
+  const push = (url: string | null | undefined, source: string) => {
     if (url) sources.push({ url, source });
   };
 
@@ -816,9 +823,20 @@ async function resolvePoster(
   // the smaller fallbacks. The loop stops as soon as two usable references are
   // collected (or three probes were spent) so poster checking stays inside the
   // per-invocation subrequest budget.
-  push(await tmdbPosterUrl(candidate.title, candidate.year), "tmdb");
-  const omdb = await omdbPosterUrl(candidate.title, candidate.year);
-  push(omdb, "omdb");
+  //
+  // The Wikipedia/OMDb record already verified during the facts stage carries
+  // the official poster URL (zero extra lookup). When present it is the first
+  // reference and the separate TMDB/OMDb poster lookups are skipped, saving
+  // two subrequests; otherwise fall back to the existing lookups.
+  const factPosterSource =
+    facts?.source === "omdb" ? "omdb" : /^wikipedia/i.test(facts?.source ?? "") ? "wikipedia" : "omdb";
+  if (facts?.posterUrl) {
+    push(facts.posterUrl, factPosterSource);
+  } else {
+    push(await tmdbPosterUrl(candidate.title, candidate.year), "tmdb");
+    const omdb = await omdbPosterUrl(candidate.title, candidate.year);
+    push(omdb, "omdb");
+  }
   for (const videoId of [trailerVideoId, movieVideoId]) {
     push(`https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`, "youtube");
   }
@@ -902,7 +920,13 @@ async function resolvePoster(
     }
   }
 
-  generationPool.sort((a, b) => b.assessment.score - a.assessment.score);
+  const officialPoster = (source: string) =>
+    source === "wikipedia" || source === "tmdb" || source === "omdb" ? 1 : 0;
+  generationPool.sort(
+    (a, b) =>
+      officialPoster(b.reference.source) - officialPoster(a.reference.source) ||
+      b.assessment.score - a.assessment.score,
+  );
   const attempts = generationPool.slice(0, MAX_POSTER_GENERATION_ATTEMPTS);
   if (attempts.length === 0) {
     return {
@@ -1675,6 +1699,7 @@ async function advancePrepareJob(jobId: string): Promise<UpcomingPrepareOutcome>
         trailerCheck.videoId,
         movieCheck.videoId,
         itemId,
+        pending.facts ?? null,
       );
       const gate = evaluateUpcomingAssets({
         poster,

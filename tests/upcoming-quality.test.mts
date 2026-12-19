@@ -166,6 +166,8 @@ test("candidate title validation rejects review/upload junk and keeps real film 
   assert.equal(cleanCandidateTitle("  'Jannat (2008)'  "), "Jannat");
   assert.equal(stripTrailingCandidateYear("Jannat 2008", "2008"), "Jannat");
   assert.equal(stripTrailingCandidateYear("Jannat 2", "2012"), "Jannat 2");
+  assert.equal(validateCandidateTitle("Lucky Baskhar Hindi").title, "Lucky Baskhar");
+  assert.equal(validateCandidateTitle("Hindi Medium").title, "Hindi Medium");
 });
 
 /* --------------------------- sequel-safe matching ------------------------- */
@@ -571,4 +573,150 @@ test("hasHindiSignal checks audio language + script/label", () => {
   assert.equal(hasHindiSignal({ title: "Inception Full Movie In Hindi Dubbed" }), true);
   assert.equal(hasHindiSignal({ description: "पूरी फिल्म हिंदी में" }), true);
   assert.equal(hasHindiSignal({ title: "Inception Full Movie", defaultAudioLanguage: "en" }), false);
+});
+
+test("candidate title validation rejects HTML-entity upload junk but keeps real titles", () => {
+  for (const bad of [
+    'SPIDER-MAN &quot; New Hollywood',
+    "Pawan Kalyan&#39;s RANVEERAM",
+    "Bellamkonda Sreenivas&#39;s RANVEERAM",
+    "Dahaad The Lion (Hindi Dubbed) Action",
+    "New Released Hindi",
+    "New Hindi Movie : Scam",
+    "#AK65",
+    "South Action",
+    "Korean Thriller Movie",
+    "2026 New Hindi",
+    "Licence (",
+  ]) {
+    assert.equal(validateCandidateTitle(bad).ok, false, `expected reject: ${bad}`);
+  }
+  for (const good of [
+    "Hindi Medium",
+    "New York",
+    "Action Jackson",
+    "Bhaag Milkha Bhaag",
+    "The One",
+    "Vishwanath and Sons",
+  ]) {
+    assert.equal(validateCandidateTitle(good).ok, true, `expected accept: ${good}`);
+  }
+});
+
+test("Wikipedia film facts carry the official Wikimedia poster URL only", () => {
+  const wikitext = "{{Infobox film\n| released = 2013\n| runtime = 186 minutes\n}}";
+  const facts = parseWikipediaFilmFacts({
+    pageTitle: "Bhaag Milkha Bhaag",
+    extract: "Bhaag Milkha Bhaag is a 2013 Indian Hindi-language film.",
+    wikitext,
+    source: "wikipedia-en",
+    posterUrl:
+      "https://upload.wikimedia.org/wikipedia/en/4/42/Bhaag_Milkha_Bhaag_poster.jpg",
+  });
+  assert.equal(
+    facts?.posterUrl,
+    "https://upload.wikimedia.org/wikipedia/en/4/42/Bhaag_Milkha_Bhaag_poster.jpg",
+  );
+  const untrusted = parseWikipediaFilmFacts({
+    pageTitle: "Bhaag Milkha Bhaag",
+    extract: "Bhaag Milkha Bhaag is a 2013 Indian Hindi-language film.",
+    wikitext,
+    source: "wikipedia-en",
+    posterUrl: "https://evil.example/poster.jpg",
+  });
+  assert.equal(untrusted?.posterUrl, undefined);
+  const ranked = rankWikipediaFilmPages(
+    { title: "Bhaag Milkha Bhaag", year: "2013" },
+    [
+      {
+        title: "Bhaag Milkha Bhaag",
+        extract: "Bhaag Milkha Bhaag is a 2013 Indian Hindi-language film.",
+        wikitext,
+        posterUrl:
+          "https://upload.wikimedia.org/wikipedia/en/4/42/Bhaag_Milkha_Bhaag_poster.jpg",
+      },
+    ],
+    "wikipedia-en",
+  );
+  assert.match(ranked?.facts.posterUrl ?? "", /upload\.wikimedia\.org/);
+});
+
+test("Wikipedia matching never treats a title inside a longer unrelated title as the same film", () => {
+  const mummyPages = [
+    {
+      title: "The Mummy (1999 film)",
+      extract: "The Mummy is a 1999 American adventure film.",
+      wikitext: "{{Infobox film\n| released = 1999\n| runtime = 125 minutes\n}}",
+    },
+  ];
+  assert.equal(
+    rankWikipediaFilmPages({ title: "American Mummy", year: "1999" }, mummyPages, "wikipedia-en"),
+    null,
+  );
+  const wrongMatch = matchCandidateToFacts(
+    { title: "American Mummy", year: "1999" },
+    { source: "wikipedia-en", title: "The Mummy", year: "1999" },
+  );
+  assert.equal(wrongMatch.ok, false);
+  assert.match(wrongMatch.failures.join(" "), /does not match/);
+
+  const ownPage = [
+    {
+      title: "American Mummy (1999 film)",
+      extract: "American Mummy is a 1999 horror film.",
+      wikitext: "{{Infobox film\n| released = 1999\n| runtime = 90 minutes\n}}",
+    },
+  ];
+  const ranked = rankWikipediaFilmPages(
+    { title: "American Mummy", year: "1999" },
+    ownPage,
+    "wikipedia-en",
+  );
+  assert.equal(ranked?.facts.title, "American Mummy");
+});
+
+test("discovery decodes HTML entities before validating upload titles", () => {
+  const decoded = parseDiscoveryUploadTitle("Jannat &amp; Jannat 2 Full Movie", 2026);
+  assert.ok(decoded);
+  assert.equal(decoded!.title, "Jannat & Jannat 2");
+  assert.equal(
+    parseDiscoveryUploadTitle("Pawan Kalyan&#39;s RANVEERAM Full Movie", 2026),
+    null,
+  );
+});
+
+test("Wikipedia poster source is trusted like TMDB/OMDb for poster generation", () => {
+  const wikiPoster = evaluatePosterSource({
+    source: "wikipedia",
+    width: 800,
+    height: 1200,
+    bytes: 60_000,
+  });
+  const untrusted = evaluatePosterSource({
+    source: "random",
+    width: 800,
+    height: 1200,
+    bytes: 60_000,
+  });
+  assert.equal(wikiPoster.usableAsReference, true);
+  assert.equal(wikiPoster.canKeepDirectly, false);
+  assert.equal(decidePosterAction({ assessment: wikiPoster }), "generate");
+  assert.equal(wikiPoster.score - untrusted.score, 10);
+
+  // Small non-free Wikipedia posters (~250x375) are still usable as a
+  // trusted portrait reference, unlike an equally small random thumbnail.
+  const smallWiki = evaluatePosterSource({
+    source: "wikipedia",
+    width: 250,
+    height: 375,
+    bytes: 20_000,
+  });
+  const smallRandom = evaluatePosterSource({
+    source: "random",
+    width: 250,
+    height: 375,
+    bytes: 20_000,
+  });
+  assert.equal(smallWiki.usableAsReference, true);
+  assert.equal(smallRandom.usableAsReference, false);
 });

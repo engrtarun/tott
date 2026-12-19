@@ -51,7 +51,7 @@ Open http://localhost:3000. Admin panel: http://localhost:3000/admin
 | `GEMINI_API_KEY`, `XAI_API_KEY`, `GROQ_API_KEY` | Optional fallback AI keys when none is saved in the admin panel |
 | `GEMINI_MODEL`, `XAI_MODEL`, `GROQ_MODEL` | Optional model overrides (defaults: `gemini-3.5-flash`, `grok-4.7`, `openai/gpt-oss-120b`) |
 | `CRON_SECRET` | Bearer token that lets the GitHub Actions call `/api/hero/refresh`, `/api/upcoming/publish` and `/api/upcoming/prepare` |
-| `QWEN_IMAGE_URL` | Base URL of the local image bridge (default `http://127.0.0.1:8090`). Only needed for the legacy bridge path; the deployed Worker uses the `AI` binding. |
+| `QWEN_IMAGE_URL` | Base URL of the legacy image bridge (default `http://127.0.0.1:8090`). Only a fallback for local dev or when the Workers AI `AI` binding fails; the deployed Worker generates posters with Workers AI first. |
 | `QWEN_IMAGE_TOKEN` | Optional bearer token the bridge expects (`QWEN_BRIDGE_TOKEN` on the Python side) |
 | `QWEN_ARTWORK_LIMIT` | Backdrops generated per automation run (default `1`, max `3`) |
 | `WORKERS_AI_IMAGE_MODEL` | Workers AI image model (default `@cf/black-forest-labs/flux-2-klein-9b`) |
@@ -148,15 +148,27 @@ the queue.
   Haryanvi, Korean and other regional cinema, and code round-robins those
   buckets while verifying. The model proposes titles
   + metadata only; code drops titles already in the catalog or queue, then
-  verifies each one: YouTube search + `verifyCandidate` for the official trailer,
-  YouTube search + `verifyReupload` + the embeddability gate for a public,
+  verifies each one: exact-title Wikipedia lookup (search + `titles=`
+  fallback, with the film's pageimage poster carried along at zero extra
+  subrequests) and OMDb, then YouTube search + `verifyCandidate` for the
+  official trailer, YouTube search + the strict full-movie gate (explicit Full
+  Movie marker, no review/explainer/commentary markers in title or description,
+  45m–4h runtime within 88–115% of the web-verified film runtime, Hindi
+  audio/dub signal for non-Hindi picks) + the embeddability gate for a public,
   **free, embeddable** full-movie upload (explicit YouTube Data API
   `status.embeddable` when `YOUTUBE_API_KEY` is set, otherwise an oEmbed
   confirmation; paid/rental storefront channels and embedding-disabled videos
-  are rejected), and a **9:16 poster**. The poster check tries TMDB → OMDb →
-  the verified YouTube thumbnail; when a candidate is not already 9:16 vertical,
-  Qwen generates a 9:16 poster using it as the reference image, the output
-  dimensions are verified, and the bytes are stored via `storeMoviePoster`.
+  are rejected), and a **9:16 poster**. The poster check uses the verified
+  Wikipedia/OMDb poster when available (otherwise TMDB → OMDb) and then the
+  verified YouTube thumbnails; sharp native 9:16 art is kept after vision
+  review, while other usable references are outpainted to 9:16 by Workers AI
+  (`AI` binding, FLUX.2 klein) with the legacy Qwen bridge only as fallback. The
+  output dimensions/bytes are verified, vision-checked when available, and the
+  bytes are stored via `storeMoviePoster`. Every candidate is verified across
+  three small resumable Worker invocations so the 50-subrequest limit is never
+  exceeded. Groq's prompt explicitly forbids upload-style junk, actor/credit
+  titles, hashtags, wrong years and already-tried films, and rejects HTML
+  entities are decoded before validation.
   Only items passing `evaluateUpcomingAssets` are
   queued as `scheduled` with a `publishAt` of the next IST drop hour (default
   8:00 AM IST, batch size 7, clamped 7–8, planner window opens 9:00 AM IST for
@@ -197,11 +209,13 @@ the queue.
   parameter is ignored outside development.
 - **Env.** Needs `CRON_SECRET` for the workflow, `ADMIN_PASSWORD` +
   `ADMIN_SESSION_SECRET` for the admin studio, and AI keys saved in the admin
-  panel (or `GROQ_API_KEY`). `TMDB_READ_ACCESS_TOKEN` / `OMDB_API_KEY` are
-  optional poster sources; without them verified YouTube thumbnails are used
-  as the reference. `QWEN_IMAGE_URL` (the local Qwen bridge) must be reachable
-  for 9:16 poster generation; if Qwen cannot produce a 9:16 image the title is
-  rejected with the exact error in the run history.
+  panel (or `GROQ_API_KEY`). The Workers AI `AI` binding (FLUX.2 klein) is the
+  primary 9:16 poster generator in production. `TMDB_READ_ACCESS_TOKEN` /
+  `OMDB_API_KEY` are optional extra poster sources; Wikipedia pageimages and
+  verified YouTube thumbnails work without them. `QWEN_IMAGE_URL` (the legacy
+  Qwen bridge) is only needed as a local-dev fallback when the `AI` binding is
+  unavailable; if both generators fail the title is rejected with the exact
+  error in the run history.
   `YOUTUBE_API_KEY` is strongly recommended in production so search and
   metadata lookups stay within quota.
 

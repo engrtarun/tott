@@ -1,9 +1,11 @@
 // Pure rules for "Next on ToTT": IST schedule math, Groq slate parsing,
 // verification gate, strip selection and queue normalization.
 //
-// No I/O and no runtime imports, so `node --test` can load this module
+// Only pure relative imports (no I/O), so `node --test` can load this module
 // directly. lib/upcoming-store.ts owns storage, lib/upcoming-planner.ts owns
 // Groq + YouTube lookups, lib/upcoming-publish.ts owns publishing.
+
+import { validateCandidateTitle } from "./upcoming-quality.ts";
 
 export type UpcomingStatus = "scheduled" | "published" | "cancelled" | "failed";
 
@@ -363,30 +365,6 @@ function extractJsonPayload(text: string): unknown {
   return null;
 }
 
-const SUSPICIOUS_CANDIDATE_TITLE =
-  /\b(review|reviews|reaction|reacts|explained|explanation|explain|recap|summary|breakdown|trailer|teaser|promo|full\s*movie|full\s*film|watch\s*online|download|downloads|facts|commentary|analysis|spoiler|spoilers|public\s*review|video\s*essay|audio\s*launch|press\s*meet|behind\s*the\s*scenes|making\s*of|lyrical|jukebox)\b|समीक्षा|रिव्यू|ट्रेलर|टीज़र|टीजर|फुल\s*मूवी|पूरी\s*फिल्म/i;
-
-/**
- * Groq sometimes returns upload-style junk ("Film [review]", "Film Full
- * Movie", "Film | Review") instead of a film name. Candidate titles must look
- * like real movie titles; the section tags/year are added by code.
- */
-function cleanCandidateTitle(raw: string): { ok: boolean; title: string } {
-  const title = raw
-    .replace(/[\u0000-\u001f\u007f]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim()
-    .replace(/^["'“”‘’]+|["'“”‘’]+$/g, "")
-    .replace(/\s*\(\s*(?:19|20)\d{2}\s*\)\s*$/i, "")
-    .replace(/\s{2,}/g, " ")
-    .trim();
-  if (title.length < 2 || title.length > 80) return { ok: false, title };
-  if (/[\[\]|]|https?:\/\/|www\./i.test(title)) return { ok: false, title };
-  if (SUSPICIOUS_CANDIDATE_TITLE.test(title)) return { ok: false, title };
-  if (!/[\p{L}]/u.test(title)) return { ok: false, title };
-  return { ok: true, title };
-}
-
 /** "Jannat 2008" with year 2008 -> "Jannat"; a different trailing number stays. */
 function stripTrailingYear(title: string, year: string): string {
   const match = title.match(/\s+((?:19|20)\d{2})$/);
@@ -422,7 +400,7 @@ export function parseSlate(text: string, maxItems = 12): UpcomingCandidate[] {
     const year = parseYearString(record.year ?? record.releaseYear ?? record.release_year);
     const yearNumber = Number(year);
     if (!year || !Number.isFinite(yearNumber) || yearNumber < 1930 || yearNumber > maxYear) continue;
-    const cleaned = cleanCandidateTitle(rawTitle);
+    const cleaned = validateCandidateTitle(rawTitle);
     if (!cleaned.ok) continue;
     const title = stripTrailingYear(cleaned.title, year);
     const key = titleKey(title);
