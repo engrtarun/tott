@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:28:27.545Z",
   "now": "2026-12-19T02:28:27.545Z",
-  "updatedAt": "2026-12-19T02:29:20.582Z",
-  "expiresAt": "2026-12-19T02:49:20.582Z",
+  "updatedAt": "2026-12-19T02:29:25.651Z",
+  "expiresAt": "2026-12-19T02:49:25.651Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 15,
       "accepted": 0,
-      "rejected": 8,
+      "rejected": 9,
       "published": 0,
       "failed": 0
     },
@@ -111,22 +111,21 @@
           "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
           "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
         ]
+      },
+      {
+        "title": "Lagaan: Once Upon a Time in India",
+        "year": "2001",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+        "failures": [
+          "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+          "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Lagaan: Once Upon a Time in India",
-      "year": "2001",
-      "description": "Villagers challenge British officers to a cricket match to avoid oppressive taxes.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Ashutosh Gowariker",
-      "stars": "Aamir Khan, Gracy Singh"
-    },
     {
       "title": "Forrest Gump",
       "year": "1994",
@@ -946,7 +945,8 @@
     "dilwaledulhanialejayenge",
     "oldboy",
     "gladiator",
-    "baahubali2theconclusion"
+    "baahubali2theconclusion",
+    "lagaanonceuponatimeinindia"
   ],
   "accepted": [],
   "usedVideoIds": [
