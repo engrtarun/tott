@@ -69,12 +69,29 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export const YOUTUBE_API_BASE = "https://www.googleapis.com/youtube/v3";
 
+const API_COOLDOWN_MS = 10 * 60 * 1000;
+// Isolate-local breaker: once the Data API fails (normally daily quota 403/429)
+// skip it for a while and use the free page-scrape fallback directly, so each
+// Worker invocation does not waste subrequests on guaranteed failures.
+let apiCooldownUntil = 0;
+
+export function youtubeApiCoolingDown(now = Date.now()): boolean {
+  return now < apiCooldownUntil;
+}
+
+export function noteYouTubeApiFailure(reason: string, cooldownMs = API_COOLDOWN_MS): void {
+  apiCooldownUntil = Math.max(apiCooldownUntil, Date.now() + cooldownMs);
+  console.warn(
+    `YouTube Data API unavailable (${reason.slice(0, 160)}); using page-scrape fallback.`,
+  );
+}
+
 /**
- * Official YouTube Data API v3 key. When present, all metadata and search
- * traffic goes through the API: one videos.list call can verify up to 50
- * ids (1 quota unit), which avoids both Cloudflare-IP rate limiting (429)
- * and the Workers50-subrequest-per-invocation limit that broke the first
- * production refresh. Without a key the app falls back to scraping.
+ * Official YouTube Data API v3 key. When present, traffic prefers the API
+ * (one videos.list call verifies up to 50 ids for 1 quota unit), but search
+ * costs 100 quota units per call and the daily quota is shared by every
+ * production run. Any API failure falls back to the public page scrape instead
+ * of failing the planner, and pauses API calls for a short cooldown.
  */
 export function youtubeApiKey(): string | undefined {
   const key = process.env.YOUTUBE_API_KEY?.trim();
@@ -83,6 +100,66 @@ export function youtubeApiKey(): string | undefined {
 
 export function usesYouTubeApi(): boolean {
   return Boolean(youtubeApiKey());
+}
+
+/** Key configured AND the API is not in its post-failure cooldown. */
+export function youtubeApiUsable(): boolean {
+  return Boolean(youtubeApiKey()) && !youtubeApiCoolingDown();
+}
+
+/** Readable status/reason for an API error response (no key included). */
+export async function describeYouTubeApiFailure(response: Response): Promise<string> {
+  let reason = "";
+  try {
+    const body = (await response.json()) as {
+      error?: { status?: string; errors?: Array<{ reason?: string }> };
+    };
+    reason = body.error?.errors?.[0]?.reason || body.error?.status || "";
+  } catch {
+    // Body is not JSON (HTML gateway page, empty 429, etc.).
+  }
+  return `HTTP ${response.status}${reason ? ` (${reason})` : ""}`;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Scrape safety: never hammer YouTube when it asks for sign-in/bot check     */
+/* -------------------------------------------------------------------------- */
+
+const SCRAPE_COOLDOWN_MS = 10 * 60 * 1000;
+let scrapeCooldownUntil = 0;
+
+export class YouTubeScrapeBlockedError extends Error {}
+
+export function youtubeScrapeCoolingDown(now = Date.now()): boolean {
+  return now < scrapeCooldownUntil;
+}
+
+export function noteYouTubeScrapeBlocked(reason: string, cooldownMs = SCRAPE_COOLDOWN_MS): void {
+  scrapeCooldownUntil = Math.max(scrapeCooldownUntil, Date.now() + cooldownMs);
+  console.warn(
+    `YouTube page scrape paused for ${Math.round(cooldownMs / 60_000)}m (${reason.slice(0, 160)}).`,
+  );
+}
+
+/**
+ * YouTube answers some datacenter/VPN IPs with a sign-in / "confirm you're not
+ * a bot" interstitial instead of the page. This is only ever a server-side
+ * metadata fetch (never playback for visitors — the site embeds the official
+ * youtube-nocookie player directly), so on this page we stop scraping instead
+ * of retrying or misreading the video as unavailable.
+ */
+export function looksLikeYouTubeBlock(html: string): boolean {
+  return (
+    // YouTube escapes the apostrophe in JSON ("you\u2019re"), so allow any
+    // characters (tags, quotes, backslash escapes) between the words.
+    /sign in to confirm[\s\S]{0,120}not a bot/i.test(html) ||
+    /www\.google\.com\/sorry\//i.test(html)
+  );
+}
+
+/** HTTP statuses where YouTube is rate-limiting/blocking the page scrape. */
+export function isYouTubeScrapeBlockedStatus(status: number): boolean {
+  return status === 403 || status === 429;
 }
 
 function iso8601DurationSeconds(iso: string): number {
@@ -151,49 +228,78 @@ function metaFromApi(video: ApiVideo): VideoMeta {
   };
 }
 
-/**
- * Batch metadata lookup. With YOUTUBE_API_KEY this is one videos.list per
- *50 ids; without it, sequential watch-page scrapes (dev/local only —
- * Cloudflare IPs get429). A platform/network failure throws so callers can
- * treat it as "could not re-check" and keep the current trailer; a video the
- * API simply does not know about becomes an error meta that the guard
- * rejects.
- */
-export async function fetchVideoMetas(videoIds: string[]): Promise<Map<string, VideoMeta>> {
-  const ids = [...new Set(videoIds)].filter((id) => /^[\w-]{11}$/.test(id));
+async function fetchVideoMetasViaApi(
+  ids: string[],
+  key: string,
+): Promise<Map<string, VideoMeta>> {
   const result = new Map<string, VideoMeta>();
-  if (ids.length === 0) return result;
-
-  const key = youtubeApiKey();
-  if (key) {
-    for (let index = 0; index < ids.length; index += 50) {
-      const chunk = ids.slice(index, index + 50);
-      const url = new URL(`${YOUTUBE_API_BASE}/videos`);
-      url.searchParams.set("part", "snippet,contentDetails,status,liveStreamingDetails");
-      url.searchParams.set("id", chunk.join(","));
-      url.searchParams.set("key", key);
-      const response = await fetch(url, {
-        headers: { Accept: "application/json" },
-        signal: AbortSignal.timeout(30_000),
-      });
-      if (!response.ok) throw new Error(`YouTube API returned ${response.status}`);
-      const body = (await response.json()) as { items?: ApiVideo[] };
-      const found = new Map<string, VideoMeta>();
-      for (const video of body.items ?? []) {
-        if (typeof video.id === "string") found.set(video.id, metaFromApi(video));
-      }
-      for (const id of chunk) result.set(id, found.get(id) ?? unavailableMeta(id));
+  for (let index = 0; index < ids.length; index += 50) {
+    const chunk = ids.slice(index, index + 50);
+    const url = new URL(`${YOUTUBE_API_BASE}/videos`);
+    url.searchParams.set("part", "snippet,contentDetails,status,liveStreamingDetails");
+    url.searchParams.set("id", chunk.join(","));
+    url.searchParams.set("key", key);
+    const response = await fetch(url, {
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(30_000),
+    });
+    if (!response.ok) {
+      const detail = await describeYouTubeApiFailure(response);
+      throw new Error(`YouTube API ${detail}`);
     }
-    return result;
-  }
-
-  for (const id of ids) {
-    result.set(id, await fetchVideoMeta(id));
+    const body = (await response.json()) as { items?: ApiVideo[] };
+    const found = new Map<string, VideoMeta>();
+    for (const video of body.items ?? []) {
+      if (typeof video.id === "string") found.set(video.id, metaFromApi(video));
+    }
+    for (const id of chunk) result.set(id, found.get(id) ?? unavailableMeta(id));
   }
   return result;
 }
 
+async function fetchVideoMetasByScrape(ids: string[]): Promise<Map<string, VideoMeta>> {
+  const result = new Map<string, VideoMeta>();
+  for (const id of ids) {
+    try {
+      result.set(id, await fetchVideoMetaFromWatchPage(id));
+    } catch (error) {
+      // A blocked/network-failed watch page means "could not check", not
+      // "video unavailable" (removed videos return a playability ERROR meta).
+      throw new Error(`${id}: ${(error as Error).message}`);
+    }
+  }
+  return result;
+}
+
+/**
+ * Batch metadata lookup. Prefers the Data API (one videos.list per 50 ids);
+ * if the API is unavailable or out of quota, falls back to sequential public
+ * watch-page scrapes. A platform/network failure on the scrape fallback throws
+ * so callers can treat it as "could not re-check" and keep the current
+ * trailer; a removed/private video the API simply does not know about, or a
+ * scraped playability ERROR page, becomes an error meta the guard rejects.
+ */
+export async function fetchVideoMetas(videoIds: string[]): Promise<Map<string, VideoMeta>> {
+  const ids = [...new Set(videoIds)].filter((id) => /^[\w-]{11}$/.test(id));
+  if (ids.length === 0) return new Map<string, VideoMeta>();
+
+  const key = youtubeApiKey();
+  if (key && !youtubeApiCoolingDown()) {
+    try {
+      return await fetchVideoMetasViaApi(ids, key);
+    } catch (error) {
+      noteYouTubeApiFailure((error as Error).message);
+    }
+  }
+  return fetchVideoMetasByScrape(ids);
+}
+
 async function fetchWatchPage(videoId: string): Promise<string> {
+  if (youtubeScrapeCoolingDown()) {
+    throw new YouTubeScrapeBlockedError(
+      "YouTube page scrape is paused after a sign-in/bot-verification challenge",
+    );
+  }
   const url = new URL("https://www.youtube.com/watch");
   url.searchParams.set("v", videoId);
   url.searchParams.set("hl", "en");
@@ -213,10 +319,26 @@ async function fetchWatchPage(videoId: string): Promise<string> {
         },
         signal: AbortSignal.timeout(30_000),
       });
-      if (!response.ok) throw new Error(`YouTube returned ${response.status}`);
-      return await response.text();
+      if (!response.ok) {
+        if (isYouTubeScrapeBlockedStatus(response.status)) {
+          noteYouTubeScrapeBlocked(`watch page returned HTTP ${response.status}`);
+          throw new YouTubeScrapeBlockedError(
+            `YouTube watch page returned HTTP ${response.status}`,
+          );
+        }
+        throw new Error(`YouTube returned ${response.status}`);
+      }
+      const html = await response.text();
+      if (looksLikeYouTubeBlock(html)) {
+        noteYouTubeScrapeBlocked("watch page requested sign-in/bot verification");
+        throw new YouTubeScrapeBlockedError(
+          "YouTube page scrape blocked by sign-in/bot verification",
+        );
+      }
+      return html;
     } catch (error) {
       lastError = error as Error;
+      if (error instanceof YouTubeScrapeBlockedError) break;
       if (attempt < 2) await sleep(1000);
     }
   }
@@ -225,26 +347,36 @@ async function fetchWatchPage(videoId: string): Promise<string> {
 
 /**
  * Reads the public watch page and extracts the same JSON the player uses.
- * No API key needed. Throws when YouTube could not be read, so callers can
- * distinguish "video is bad" from "we could not check right now".
+ * No API key needed. Throws when YouTube could not be read (network/blocked),
+ * so callers can distinguish "video is bad" from "we could not check right
+ * now"; a reachable page with a playability ERROR but no videoDetails is a
+ * genuinely unavailable video and returns an error meta instead.
  */
-export async function fetchVideoMeta(videoId: string): Promise<VideoMeta> {
-  if (usesYouTubeApi()) {
-    const metas = await fetchVideoMetas([videoId]);
-    const meta = metas.get(videoId);
-    if (!meta) throw new Error("YouTube API returned no data for this video");
-    return meta;
-  }
+async function fetchVideoMetaFromWatchPage(videoId: string): Promise<VideoMeta> {
   const html = await fetchWatchPage(videoId);
   const player = extractJson(html, "ytInitialPlayerResponse") as PlayerResponse | null;
-  if (!player?.videoDetails) {
-    throw new Error("YouTube did not return video metadata");
+  if (!player) {
+    throw new Error("YouTube did not return player metadata");
+  }
+  const details = player.videoDetails;
+  const status = player.playabilityStatus?.status;
+  if (!details) {
+    return {
+      videoId,
+      title: "",
+      channel: "",
+      durationSeconds: 0,
+      publishedAt: "",
+      description: "",
+      playable: false,
+      live: false,
+      embeddable: false,
+      error: player.playabilityStatus?.reason || `YouTube status: ${status || "unknown"}`,
+    };
   }
 
-  const details = player.videoDetails;
   const micro = player.microformat?.playerMicroformatRenderer;
   const publishedAt = micro?.publishDate || micro?.uploadDate || "";
-  const status = player.playabilityStatus?.status;
   const playable = status === "OK";
 
   return {
@@ -269,6 +401,21 @@ export async function fetchVideoMeta(videoId: string): Promise<VideoMeta> {
       ? undefined
       : player.playabilityStatus?.reason || `YouTube status: ${status || "unknown"}`,
   };
+}
+
+export async function fetchVideoMeta(videoId: string): Promise<VideoMeta> {
+  if (!/^[\w-]{11}$/.test(videoId)) throw new Error("invalid YouTube id");
+  const key = youtubeApiKey();
+  if (key && !youtubeApiCoolingDown()) {
+    try {
+      const metas = await fetchVideoMetasViaApi([videoId], key);
+      const meta = metas.get(videoId);
+      if (meta) return meta;
+    } catch (error) {
+      noteYouTubeApiFailure((error as Error).message);
+    }
+  }
+  return fetchVideoMetaFromWatchPage(videoId);
 }
 
 /**

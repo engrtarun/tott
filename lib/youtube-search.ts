@@ -1,6 +1,17 @@
 import type { HeroItem } from "./hero-types";
-import { decodeHtmlEntities } from "./upcoming-quality";
-import { YOUTUBE_API_BASE, youtubeApiKey } from "./youtube-meta";
+import { decodeHtmlEntities } from "./upcoming-quality.ts";
+import {
+  YOUTUBE_API_BASE,
+  YouTubeScrapeBlockedError,
+  describeYouTubeApiFailure,
+  isYouTubeScrapeBlockedStatus,
+  looksLikeYouTubeBlock,
+  noteYouTubeApiFailure,
+  noteYouTubeScrapeBlocked,
+  youtubeApiCoolingDown,
+  youtubeApiKey,
+  youtubeScrapeCoolingDown,
+} from "./youtube-meta.ts";
 
 const USER_AGENT =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 " +
@@ -75,41 +86,74 @@ function collectVideoRenderers(node: unknown, out: VideoRenderer[] = []): VideoR
   return out;
 }
 
+/** Pure parser for a YouTube search results page (exported for tests). */
+export function parseYouTubeSearchHtml(html: string): SearchVideo[] {
+  const data = extractInitialData(html);
+  if (!data) return [];
+  return collectVideoRenderers(data)
+    .map((video) => ({
+      videoId: video.videoId ?? "",
+      title: decodeHtmlEntities(
+        video.title?.runs?.map((run) => run.text ?? "").join("") ??
+          video.title?.simpleText ??
+          "",
+      ),
+      channel: decodeHtmlEntities(
+        video.ownerText?.runs?.[0]?.text ??
+          video.longBylineText?.runs?.[0]?.text ??
+          "",
+      ),
+      published: video.publishedTimeText?.simpleText ?? "",
+      length: video.lengthText?.simpleText ?? "",
+    }))
+    .filter((video) => /^[\w-]{11}$/.test(video.videoId));
+}
+
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-export async function searchYouTube(query: string, limit = 8): Promise<SearchVideo[]> {
-  const apiKey = youtubeApiKey();
-  if (apiKey) {
-    const url = new URL(`${YOUTUBE_API_BASE}/search`);
-    url.searchParams.set("part", "snippet");
-    url.searchParams.set("type", "video");
-    url.searchParams.set("maxResults", String(Math.min(Math.max(limit, 1), 50)));
-    url.searchParams.set("q", query);
-    url.searchParams.set("key", apiKey);
-    const response = await fetch(url, {
-      headers: { Accept: "application/json" },
-      signal: AbortSignal.timeout(30_000),
-    });
-    if (!response.ok) throw new Error(`YouTube search API returned ${response.status}`);
-    const body = (await response.json()) as {
-      items?: Array<{
-        id?: { videoId?: string };
-        snippet?: { title?: string; channelTitle?: string; publishedAt?: string };
-      }>;
-    };
-    const videos = (body.items ?? [])
-      .map((entry) => ({
-        videoId: entry.id?.videoId ?? "",
-        title: entry.snippet?.title ?? "",
-        channel: entry.snippet?.channelTitle ?? "",
-        published: entry.snippet?.publishedAt ?? "",
-        length: "",
-      }))
-      .filter((video) => /^[\w-]{11}$/.test(video.videoId));
-    if (videos.length === 0) throw new Error("YouTube search returned no videos");
-    return videos.slice(0, limit);
+async function searchYouTubeViaApi(
+  apiKey: string,
+  query: string,
+  limit: number,
+): Promise<SearchVideo[]> {
+  const url = new URL(`${YOUTUBE_API_BASE}/search`);
+  url.searchParams.set("part", "snippet");
+  url.searchParams.set("type", "video");
+  url.searchParams.set("maxResults", String(Math.min(Math.max(limit, 1), 50)));
+  url.searchParams.set("q", query);
+  url.searchParams.set("key", apiKey);
+  const response = await fetch(url, {
+    headers: { Accept: "application/json" },
+    signal: AbortSignal.timeout(30_000),
+  });
+  if (!response.ok) {
+    const detail = await describeYouTubeApiFailure(response);
+    throw new Error(`YouTube search API returned ${detail}`);
   }
+  const body = (await response.json()) as {
+    items?: Array<{
+      id?: { videoId?: string };
+      snippet?: { title?: string; channelTitle?: string; publishedAt?: string };
+    }>;
+  };
+  return (body.items ?? [])
+    .map((entry) => ({
+      videoId: entry.id?.videoId ?? "",
+      title: decodeHtmlEntities(entry.snippet?.title ?? ""),
+      channel: decodeHtmlEntities(entry.snippet?.channelTitle ?? ""),
+      published: entry.snippet?.publishedAt ?? "",
+      length: "",
+    }))
+    .filter((video) => /^[\w-]{11}$/.test(video.videoId))
+    .slice(0, limit);
+}
 
+async function searchYouTubeScrape(query: string, limit: number): Promise<SearchVideo[]> {
+  if (youtubeScrapeCoolingDown()) {
+    throw new YouTubeScrapeBlockedError(
+      "YouTube page scrape is paused after a sign-in/bot-verification challenge",
+    );
+  }
   const url = new URL("https://www.youtube.com/results");
   url.searchParams.set("search_query", query);
   url.searchParams.set("hl", "en");
@@ -128,36 +172,54 @@ export async function searchYouTube(query: string, limit = 8): Promise<SearchVid
         },
         signal: AbortSignal.timeout(30_000),
       });
-      if (!response.ok) throw new Error(`YouTube search returned ${response.status}`);
-      const data = extractInitialData(await response.text());
-      if (!data) throw new Error("YouTube search page had no data");
-
-      const videos = collectVideoRenderers(data)
-        .map((video) => ({
-          videoId: video.videoId ?? "",
-          title: decodeHtmlEntities(
-            video.title?.runs?.map((run) => run.text ?? "").join("") ??
-              video.title?.simpleText ??
-              "",
-          ),
-          channel: decodeHtmlEntities(
-            video.ownerText?.runs?.[0]?.text ??
-              video.longBylineText?.runs?.[0]?.text ??
-              "",
-          ),
-          published: video.publishedTimeText?.simpleText ?? "",
-          length: video.lengthText?.simpleText ?? "",
-        }))
-        .filter((video) => /^[\w-]{11}$/.test(video.videoId));
-
+      if (!response.ok) {
+        if (isYouTubeScrapeBlockedStatus(response.status)) {
+          noteYouTubeScrapeBlocked(`search page returned HTTP ${response.status}`);
+          throw new YouTubeScrapeBlockedError(
+            `YouTube search page returned HTTP ${response.status}`,
+          );
+        }
+        throw new Error(`YouTube search returned ${response.status}`);
+      }
+      const html = await response.text();
+      if (looksLikeYouTubeBlock(html)) {
+        noteYouTubeScrapeBlocked("search page requested sign-in/bot verification");
+        throw new YouTubeScrapeBlockedError(
+          "YouTube page scrape blocked by sign-in/bot verification",
+        );
+      }
+      const videos = parseYouTubeSearchHtml(html);
       if (videos.length === 0) throw new Error("YouTube search returned no videos");
       return videos.slice(0, limit);
     } catch (error) {
       lastError = error as Error;
+      if (error instanceof YouTubeScrapeBlockedError) break;
       if (attempt < 2) await sleep(1500);
     }
   }
   throw lastError ?? new Error("YouTube search failed");
+}
+
+export async function searchYouTube(query: string, limit = 8): Promise<SearchVideo[]> {
+  let apiNote = "";
+  const apiKey = youtubeApiKey();
+  if (apiKey && !youtubeApiCoolingDown()) {
+    try {
+      const videos = await searchYouTubeViaApi(apiKey, query, limit);
+      if (videos.length > 0) return videos;
+      apiNote = "YouTube search API returned no videos";
+    } catch (error) {
+      apiNote = (error as Error).message;
+      noteYouTubeApiFailure(apiNote);
+    }
+  }
+
+  try {
+    return await searchYouTubeScrape(query, limit);
+  } catch (error) {
+    const scrapeNote = `YouTube page scrape failed: ${(error as Error).message}`;
+    throw new Error(apiNote ? `${apiNote}; ${scrapeNote}` : scrapeNote);
+  }
 }
 
 export function searchQueryFor(item: HeroItem): string {

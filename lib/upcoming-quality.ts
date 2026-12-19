@@ -64,11 +64,36 @@ export function isTitleExcluded(title: string, keys: Set<string>): boolean {
 export type HistoryExclusionInput = {
   catalogTitles?: string[];
   items?: Array<{ title?: unknown }>;
-  runs?: Array<{ startedAt?: unknown; kind?: unknown; items?: Array<{ title?: unknown }> }>;
+  runs?: Array<{
+    startedAt?: unknown;
+    kind?: unknown;
+    items?: Array<{ title?: unknown; action?: unknown; reason?: unknown }>;
+  }>;
   /** Rejected/attempted run titles are remembered for this many days. */
   nowMs?: number;
   rejectedRetentionDays?: number;
 };
+
+/**
+ * Failures caused by rate limits, scraper blocks or network/platform outages
+ * say nothing about the film's quality. Those titles must not enter the
+ * cross-run rejection history, otherwise one quota-exhausted hour would
+ * blacklist perfectly good movies for a week.
+ */
+const TRANSIENT_REJECTION_PATTERN =
+  /\b(?:429|403|500|502|503|504|timeout|timed\s*out|aborted|network|fetch\s*failed|econnreset|etimedout|rate[\s-]*limit|quota|too\s+many\s+requests|service\s+unavailable|temporarily\s+unavailable|metadata\s+unavailable|scrape\s+blocked|sign[\s-]*in\s+to\s+confirm)\b/i;
+
+export function isTransientRejectionReason(reason: unknown): boolean {
+  return typeof reason === "string" && TRANSIENT_REJECTION_PATTERN.test(reason);
+}
+
+function isTransientRejectedItem(item: {
+  action?: unknown;
+  reason?: unknown;
+}): boolean {
+  if (item.action !== "rejected" && item.action !== "failed") return false;
+  return isTransientRejectionReason(item.reason);
+}
 
 /**
  * Every title TOTT already has or has already tried in a planner run.
@@ -99,7 +124,10 @@ export function buildHistoryExclusionKeys(input: HistoryExclusionInput): Set<str
     if (Number.isFinite(startedAt) && nowMs - startedAt > maxAgeMs) continue;
     // Items already queued are covered by input.items, but scheduled/published
     // run rows keep the exclusion alive even if the queue row was later removed.
-    for (const item of run.items ?? []) add(item?.title);
+    for (const item of run.items ?? []) {
+      if (isTransientRejectedItem(item ?? {})) continue;
+      add(item?.title);
+    }
   }
   return keys;
 }
@@ -107,7 +135,11 @@ export function buildHistoryExclusionKeys(input: HistoryExclusionInput): Set<str
 /** Unique, readable titles for the Groq exclusion prompt (queue/attempts first). */
 export function collectPromptExclusionTitles(input: {
   items?: Array<{ title?: unknown }>;
-  runs?: Array<{ startedAt?: unknown; kind?: unknown; items?: Array<{ title?: unknown; action?: unknown }> }>;
+  runs?: Array<{
+    startedAt?: unknown;
+    kind?: unknown;
+    items?: Array<{ title?: unknown; action?: unknown; reason?: unknown }>;
+  }>;
   catalogTitles?: string[];
   limit?: number;
   recentRunLimit?: number;
@@ -146,6 +178,7 @@ export function collectPromptExclusionTitles(input: {
     if (recentRuns >= recentRunLimit) break;
     recentRuns += 1;
     for (const item of run.items ?? []) {
+      if (isTransientRejectedItem(item ?? {})) continue;
       if (item?.action === "rejected" || item?.action === "failed") {
         push(recentRejected, item.title);
       }
@@ -295,27 +328,86 @@ export function validateCandidateTitle(raw: string): {
 /**
  * Sequel-safe "does the upload mention this movie" check.
  * `Jannat` must not match `Jannat 2 Full Movie`, while `Jannat 2` does.
+ * Chaptered titles also match common upload forms ("K.G.F: Chapter 1" ↔
+ * "KGF Full Movie" / "KGF Chapter 1 Full Movie" / Devanagari "केजीएफ
+ * चैप्टर १"), while a different chapter/sequel never matches chapter 1.
  */
+const DEVANAGARI_DIGITS = "०१२३४५६७८९";
+
+function canonicalizeTitleMatchText(title: string): string {
+  return String(title ?? "")
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[०-९]/g, (digit) => String(DEVANAGARI_DIGITS.indexOf(digit)))
+    // Hindi transliterations commonly used in film/upload titles.
+    .replace(/के\s*\.?\s*जी\s*\.?\s*एफ़?/g, " kgf ")
+    .replace(/चैप्टर|चाप्टर|चेप्टर/g, " chapter ")
+    .replace(/भाग|पार्ट/g, " part ");
+}
+
+function normalizeMatchKey(title: string): string {
+  return normalizeTitleKey(canonicalizeTitleMatchText(title));
+}
+
+function uploadMatchVariants(movieTitle: string): string[] {
+  const base = normalizeMatchKey(movieTitle);
+  if (!base) return [];
+  const variants = new Set<string>([base]);
+  if (base.startsWith("the") && base.length > 4) variants.add(base.slice(3));
+  for (const key of [...variants]) {
+    const chapter = /^(.+?)chapter(\d+)$/.exec(key);
+    if (chapter) {
+      const [, stem, index] = chapter;
+      variants.add(`${stem}${index}`);
+      variants.add(`${stem}part${index}`);
+      // "K.G.F: Chapter 1" is often uploaded as simply "KGF Full Movie".
+      if (index === "1") variants.add(stem);
+      continue;
+    }
+    const part = /^(.+?)part(\d+)$/.exec(key);
+    if (part) {
+      const [, stem, index] = part;
+      variants.add(`${stem}${index}`);
+      variants.add(`${stem}chapter${index}`);
+      if (index === "1") variants.add(stem);
+      continue;
+    }
+    const numbered = /^(.+?)(\d+)$/.exec(key);
+    if (numbered && /[\p{L}]/u.test(numbered[1])) {
+      const [, stem, index] = numbered;
+      variants.add(`${stem}chapter${index}`);
+      variants.add(`${stem}part${index}`);
+    }
+  }
+  return [...variants];
+}
+
 export function uploadTitleMatchesMovie(movieTitle: string, uploadTitle: string): boolean {
-  const upload = normalizeTitleKey(uploadTitle);
+  const upload = normalizeMatchKey(uploadTitle);
   if (!upload) return false;
-  return candidateExclusionVariants(movieTitle).some((wanted) => {
+  return uploadMatchVariants(movieTitle).some((wanted) => {
     let from = 0;
     while (from <= upload.length - wanted.length) {
       const index = upload.indexOf(wanted, from);
       if (index < 0) return false;
       const before = index > 0 ? upload[index - 1] : "";
-      const after = upload[index + wanted.length] ?? "";
+      const rest = upload.slice(index + wanted.length);
+      const after = rest[0] ?? "";
       // A 4-digit release year right after the title ("Jannat 2008 Full
       // Movie") is not a sequel number; any other leading digit is.
-      const afterDigits = upload.slice(index + wanted.length).match(/^\d+/)?.[0] ?? "";
+      const afterDigits = rest.match(/^\d+/)?.[0] ?? "";
       const afterIsYear = /^(?:19|20)\d{2}$/.test(afterDigits);
-      // Reject a following sequel number ("jannat" inside "jannat2...") and a
-      // leading sequel digit unless the wanted title itself starts with it.
-      const nextIsSequelDigit =
-        /\d/.test(after) && !afterIsYear && !/\d$/.test(wanted);
+      // Reject a following sequel number ("jannat" inside "jannat2...",
+      // "jannat2" inside "jannat20...") and a leading sequel digit unless
+      // the wanted title itself starts with it.
+      const nextIsSequelDigit = /\d/.test(after) && !afterIsYear;
       const beforeIsSequelDigit = /\d/.test(before) && !/^\d/.test(wanted);
-      if (!nextIsSequelDigit && !beforeIsSequelDigit) return true;
+      // A base-title match ("kgf") followed by "Chapter 2"/"Part 2" is a
+      // different instalment, not the chapter-1 movie.
+      const nextIsOtherInstalment = /^(?:chapter|part)\d+/.test(rest);
+      if (!nextIsSequelDigit && !beforeIsSequelDigit && !nextIsOtherInstalment) {
+        return true;
+      }
       from = index + 1;
     }
     return false;
@@ -327,7 +419,7 @@ export function uploadTitleMatchesMovie(movieTitle: string, uploadTitle: string)
 /* -------------------------------------------------------------------------- */
 
 const FULL_MOVIE_MARKER =
-  /\b(full\s*(?:hd\s*)?(?:movie|film)|complete\s*(?:movie|film)|full\s*movie\s*hd|watch\s*full\s*(?:movie|film))\b|पूरी\s*फिल्म|फुल\s*मूवी|सम्पूर्ण\s*फिल्म/i;
+  /\bfull\s+(?:[a-z0-9]+\s+){0,4}(?:movie|film)\b|\bcomplete\s+(?:[a-z0-9]+\s+){0,3}(?:movie|film)\b|\bwatch\s+full\s+(?:movie|film)\b|पूरी\s*फिल्म|फुल\s*मूवी|सम्पूर्ण\s*फिल्म/i;
 
 const MOVIE_NEGATIVE_TITLE =
   /\b(trailer|teaser|promo|review|reviews|reaction|reacts|explained|explanation|explain|recap|summary|breakdown|commentary|analysis|movie\s+facts|plot\s+summary|story\s+explained|scene|scenes|clip|clips|lyrical|jukebox|interview|making\s+of|behind\s+the\s+scenes|fan\s*made|fanmade|fan\s*edit|parody|spoof|mashup|short\s+film|public\s+review|audio\s+launch|press\s+meet|podcast|discussion|tribute|compilation|glimpse|video\s+essay|theory|ending\s+explained|episode|episodes|part\s*[1-9]|gameplay|walkthrough)\b|\bfull\s*(?:movie|film)\s*(?:song|songs|video\s*song|clip|scene)s?\b|समीक्षा|रिव्यू|ट्रेलर|टीज़र|टीजर/i;

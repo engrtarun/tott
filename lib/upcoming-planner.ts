@@ -86,7 +86,7 @@ const USER_AGENT =
   "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 
 const MAX_TRAILER_CANDIDATES = 2;
-const MAX_MOVIE_CANDIDATES = 2;
+const MAX_MOVIE_CANDIDATES = 3;
 // Each HTTP invocation on the Workers Free plan is limited to 50 subrequests.
 // The planner therefore runs as small persisted job steps: each tick verifies
 // at most one candidate, and the GitHub Actions / admin UI loops the endpoint
@@ -149,30 +149,29 @@ export function buildSlatePrompt(input: {
     .slice(0, 160)
     .join(" | ");
   const only = Math.max(1, Math.trunc(input.count));
-  const bollywoodQuota = Math.max(2, Math.round(only * 0.28));
-  const hollywoodQuota = Math.max(1, Math.round(only * 0.2));
-  const haryanviQuota = Math.max(1, Math.round(only * 0.2));
-  const koreanQuota = Math.max(1, Math.round(only * 0.18));
+  const bollywoodQuota = Math.max(3, Math.round(only * 0.3));
+  const hollywoodQuota = Math.max(2, Math.round(only * 0.25));
+  const southQuota = Math.max(1, Math.round(only * 0.2));
+  const koreanQuota = Math.max(1, Math.round(only * 0.15));
   return [
     'You are the content planner for TOTT, an Indian movie streaming website.',
     `Pick ${only} real feature films for the "Next on ToTT" slate that premieres on ${dateLabel} at ${clock} IST.`,
     "",
     "Rules:",
     "- Do not refuse or return an error object. Always return your best-effort JSON slate of real feature films that are likely to have a free full-movie upload on YouTube; the server verifies every title and link and rejects anything that fails, so a guess that fails verification is harmless while a refusal leaves the slate empty.",
-    "- Only real, already-released feature films that exist and match the stated release year. The server cross-checks every title against Wikipedia/OMDb and rejects unverifiable or wrong-year entries.",
-    "- Every title field must be the film's actual title, spelled exactly as its Wikipedia article title (without a trailing year). NEVER output a YouTube video title, channel name, actor/actress name, director credit, possessive credit line (e.g. \"Actor Name's Film\"), hashtag, ALL-CAPS upload label, or upload/format words such as \"New\", \"Latest\", \"Released\", \"Hindi Dubbed\", \"South Action\", \"Korean Thriller Movie\", \"Full Movie\", \"Review\", \"HD\", \"1080p\" or \"4K\". If you would not find it as a Wikipedia film article, do not include it.",
-    "- Verify the year before answering: use the film's real first release year (not the year of a re-upload, remake, sequel or random guess). A wrong year is rejected by the web check. Also verify it is the exact film, not a similarly named one.",
-    "- Strongly prefer well-known released feature films from roughly 1990-2024 that are famous enough to have multiple full-movie YouTube uploads in Hindi (original Hindi or Hindi-dubbed/with Hindi audio) plus an official trailer; avoid obscure titles, very recent 2025-2026 releases, unreleased/upcoming films, art-house/regional films with no Hindi version, and films already listed below.",
+    "- Only real, already-released feature films. Every pick MUST have an English Wikipedia article about the film itself with the exact title and release year you state. Before answering, check each pick against what you know of Wikipedia: exact film title, real first release year, and it is a feature film (not a song, actor, web series or upcoming project). Never invent sequels, remakes, future films or titles you are unsure about — if in doubt, pick a more famous film instead.",
+    "- Release year must be 2023 or earlier; strongly prefer well-known films from roughly 1990-2022. Never propose anything released in 2024, 2025 or 2026, unreleased/upcoming films, or very recent OTT releases that will not have a free full-movie YouTube upload.",
+    "- The title field must be the film's actual title, spelled exactly as its Wikipedia article title (without a trailing year). NEVER output a YouTube video title, channel name, actor/actress name, director credit, possessive credit line (e.g. \"Actor Name's Film\"), hashtag, ALL-CAPS upload label, or upload/format words such as \"New\", \"Latest\", \"Released\", \"Hindi Dubbed\", \"South Action\", \"Korean Thriller Movie\", \"Full Movie\", \"Review\", \"HD\", \"1080p\" or \"4K\". If you would not find it as a Wikipedia film article, do not include it.",
     "- The COMPLETE movie must be available to watch for FREE on YouTube right now, on a public upload with embedding enabled - not a rent/buy YouTube Movies title, not premium/members-only, not a trailer, scene, song, clip, review, reaction, explainer, recap or commentary video. The upload must be the actual full feature film, in Hindi audio or Hindi-dubbed/subtitled for non-Hindi films. TOTT embeds the full movie, so paid, non-embeddable, fake or commentary uploads are useless.",
+    "- Every pick also needs an official trailer on YouTube. Famous Hindi/Bollywood films, Hollywood films with Hindi-dubbed full uploads, and popular Korean/Tamil/Telugu films with Hindi-dubbed uploads are the best bets.",
     "- Build a MIXED slate across film industries - never return only Hindi/Bollywood films. Across the slate aim for roughly: " +
-      `${bollywoodQuota} Bollywood/Hindi, ${hollywoodQuota} Hollywood/English, ${haryanviQuota} Haryanvi, ${koreanQuota} Korean (original or Hindi-dubbed), and the remaining picks from other Indian regional cinema (Tamil, Telugu, Punjabi, Malayalam, Bhojpuri, etc.). ` +
-      "Only include a category when you know a real eligible film for it; if a category has no eligible free/embeddable film, substitute another category and still return the full count.",
-    "- Every pick needs an official trailer AND a free, embeddable full-movie upload on YouTube (Hindi-dubbed or subtitled versions are fine when that is the free upload).",
+      `${bollywoodQuota} Bollywood/Hindi, ${hollywoodQuota} Hollywood/English (with Hindi-dubbed full uploads), ${southQuota} South Indian (Tamil/Telugu/Malayalam/Kannada with Hindi-dubbed uploads), ${koreanQuota} Korean (with Hindi-dubbed uploads); remaining spots may be other well-known regional films (Punjabi/Haryanvi/Bhojpuri) only if you are certain the film exists and has a free full upload. ` +
+      "Only include a category when you know real eligible films for it; if a category has no eligible film, substitute another well-known Bollywood/Hollywood film and still return the full count.",
     "- Never repeat a title that is already on TOTT, already in the queue, or was already tried/rejected in recent runs (both lists below) - not even with a different year, punctuation or sequel suffix.",
     "- Use the exact, clean, real film title only. Never add upload words or tags such as 'Full Movie', 'Review', '[review]', 'HD', '(2024)', 'Explained', 'Trailer', 'Hindi Dubbed', 'New', 'South', brackets, pipe separators, quotes, hashtags, apostrophe credit lines or URLs to the title field. The title must contain at least one distinctive word from the film's actual name.",
     "- description must be a realistic spoiler-free 1-2 sentence synopsis (max 220 chars) of the actual film, not a review/explainer/upload description, not clickbait and not invented awards/box-office claims.",
     "- Return titles + metadata only. Never invent URLs; the server resolves and verifies poster, trailer and movie links itself and rejects anything that is not free and embeddable on YouTube.",
-    '- language must be accurate, e.g. "Hindi", "Haryanvi", "Korean", "English", "Tamil", "Telugu", "Punjabi", "Malayalam", "Bhojpuri".',
+    '- language must be accurate, e.g. "Hindi", "Korean", "English", "Tamil", "Telugu", "Punjabi", "Malayalam".',
     '- tags may contain only: "Christmas", "Hollywood", "Haryanvi", "Korean" (use only when accurate; mark Korean films with "Korean", English/Hollywood films with "Hollywood", Haryanvi films with "Haryanvi").',
     '- quality must be one of: "4K", "1080p", "720p", "HD".',
     ...(input.retryAttempt && input.retryAttempt > 0
@@ -182,7 +181,7 @@ export function buildSlatePrompt(input: {
       : []),
     "",
     "Return ONLY strict JSON in this shape:",
-    '{"items":[{"title":"Exact Movie Title","year":2024,"description":"1-2 sentence spoiler-free synopsis (max 220 chars)","language":"Hindi","genre":"Action","quality":"1080p","tags":["Hollywood"],"director":"Name","stars":"Lead Actor, Lead Actress"}]}',
+    '{"items":[{"title":"Exact Movie Title","year":2015,"description":"1-2 sentence spoiler-free synopsis (max 220 chars)","language":"Hindi","genre":"Action","quality":"1080p","tags":["Hollywood"],"director":"Name","stars":"Lead Actor, Lead Actress"}]}',
     "",
     `Already on TOTT / queued (do NOT pick these): ${existing || "(none)"}`,
     `Already tried and rejected recently (do NOT propose these again): ${rejected || "(none)"}`,
@@ -417,6 +416,23 @@ async function resolveMovie(
       ];
   const seen = new Set<string>();
   const failures: string[] = [];
+  const expectedRuntimeSeconds =
+    typeof facts?.runtimeMinutes === "number" && facts.runtimeMinutes > 0
+      ? facts.runtimeMinutes * 60
+      : null;
+  const fullMarkerSort =
+    /\bfull\s+(?:[a-z0-9]+\s+){0,4}(?:movie|film)\b/i;
+  // Scraped search results include the duration; use it to try the uploads
+  // whose length matches the verified film runtime first instead of arbitrary
+  // results (a 4-minute clip or a trimmed upload must not take the only slot).
+  const runtimeRank = (video: SearchVideo): number => {
+    if (!expectedRuntimeSeconds) return 0;
+    const seconds = parseLengthSeconds(video.length);
+    if (seconds === null) return 0;
+    const ratio = seconds / expectedRuntimeSeconds;
+    if (ratio < 0.88 || ratio > 1.15) return -2;
+    return 1 - Math.min(0.9, Math.abs(ratio - 1));
+  };
 
   for (const query of queries) {
     let videos: SearchVideo[];
@@ -441,12 +457,14 @@ async function resolveMovie(
       })
       .sort((a, b) => {
         const full =
-          Number(/\bfull\s*(movie|film)\b/i.test(b.title)) -
-          Number(/\bfull\s*(movie|film)\b/i.test(a.title));
+          Number(fullMarkerSort.test(b.title)) - Number(fullMarkerSort.test(a.title));
         if (full !== 0) return full;
         if (!hindiOrigin) {
-          return Number(/\bhindi\b/i.test(b.title)) - Number(/\bhindi\b/i.test(a.title));
+          const hindi = Number(/\bhindi\b/i.test(b.title)) - Number(/\bhindi\b/i.test(a.title));
+          if (hindi !== 0) return hindi;
         }
+        const rank = runtimeRank(b) - runtimeRank(a);
+        if (rank !== 0) return rank;
         return 0;
       })
       .slice(0, MAX_MOVIE_CANDIDATES);
@@ -1096,17 +1114,21 @@ async function discoverFullMovieCandidates(input: {
   maxCandidates: number;
 }): Promise<UpcomingCandidate[]> {
   const year = input.now.getUTCFullYear();
+  // Bias discovery toward well-known older feature films: current-year upload
+  // results are dominated by unverifiable regional/new titles, while famous
+  // 2000s-2010s films reliably have free full-movie uploads and Wikipedia pages.
   const queries = [
-    `hindi full movie ${year}`,
-    `hindi full movie ${year - 1}`,
-    "new hindi full movie",
-    "haryanvi full movie",
+    "hindi full movie 2015",
+    "hindi full movie 2012",
+    "hindi full movie 2008",
+    "bollywood full movie 2016",
     "hollywood movie hindi dubbed full movie",
     "korean movie hindi dubbed full movie",
     "south indian movie hindi dubbed full movie",
-    `tamil full movie hindi dubbed ${year}`,
-    `telugu full movie hindi dubbed ${year}`,
-    `punjabi full movie ${year}`,
+    "tamil full movie hindi dubbed",
+    "telugu full movie hindi dubbed",
+    "punjabi full movie",
+    `hindi full movie ${year - 2}`,
   ];
   const seen = new Set<string>(input.historyKeys);
   for (const key of input.existingTitleKeys) seen.add(key);
@@ -1406,7 +1428,7 @@ async function startPrepareJob(input: {
 
   // 1) Slate from Groq (or the local dev fixture). Ask for headroom above
   // the target so rejected/unembeddable picks do not leave the slate short.
-  const wantFromModel = Math.min(20, Math.max(targetCount, 1) + 4);
+  const wantFromModel = Math.min(20, Math.max(targetCount, 1) + 8);
   const devFixture =
     process.env.NODE_ENV === "development" && options.devSlate !== undefined
       ? options.devSlate

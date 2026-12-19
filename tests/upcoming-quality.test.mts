@@ -136,6 +136,42 @@ test("prompt exclusions list queued/catalog titles as existing and failed runs a
   assert.equal(combined.filter((title) => title === "Queued Film").length, 1);
 });
 
+test("transient quota/network rejections do not poison future planner history", () => {
+  const now = Date.parse("2026-12-19T02:00:00.000Z");
+  const startedAt = new Date(now - 30 * 60 * 1000).toISOString();
+  const runs = [
+    {
+      startedAt,
+      kind: "prepare",
+      items: [
+        {
+          title: "Dhoom 2",
+          action: "rejected",
+          reason: "Trailer not verified: trailer search failed: YouTube search API returned 429",
+        },
+        {
+          title: "Krrish",
+          action: "rejected",
+          reason: "Asset gate rejected: movie metadata unavailable",
+        },
+        {
+          title: "Fake Review Movie",
+          action: "rejected",
+          reason: "Web check failed: not verified on Wikipedia/OMDb",
+        },
+      ],
+    },
+  ];
+  const keys = buildHistoryExclusionKeys({ runs, nowMs: now });
+  assert.equal(isTitleExcluded("Dhoom 2", keys), false);
+  assert.equal(isTitleExcluded("Krrish", keys), false);
+  assert.equal(isTitleExcluded("Fake Review Movie", keys), true);
+  const titles = collectPromptExclusionTitles({ runs, nowMs: now });
+  assert.equal(titles.recentRejected.includes("Dhoom 2"), false);
+  assert.equal(titles.recentRejected.includes("Fake Review Movie"), true);
+  assert.equal(titles.existing.includes("Dhoom 2"), false);
+});
+
 test("candidate title validation rejects review/upload junk and keeps real film titles", () => {
   for (const bad of [
     "Jannat [review]",
@@ -182,6 +218,60 @@ test("uploadTitleMatchesMovie is sequel-safe", () => {
   assert.equal(uploadTitleMatchesMovie("The Dark Knight", "Dark Knight Full Movie HD"), true);
   assert.equal(uploadTitleMatchesMovie("Toy Story", "Toy Story Full Movie HD"), true);
   assert.equal(uploadTitleMatchesMovie("Kantara", "Kantara 2022 Full Movie"), true);
+});
+
+test("uploadTitleMatchesMovie handles chaptered titles and Devanagari aliases", () => {
+  // Chapter 1 matches the chapter form, compact sequel form, base-only title
+  // and Devanagari transliteration.
+  assert.equal(
+    uploadTitleMatchesMovie("K.G.F: Chapter 1", "KGF Chapter 1 Full Movie HD"),
+    true,
+  );
+  assert.equal(uploadTitleMatchesMovie("K.G.F: Chapter 1", "KGF 1 Full Movie"), true);
+  assert.equal(uploadTitleMatchesMovie("K.G.F: Chapter 1", "KGF Full Movie"), true);
+  assert.equal(
+    uploadTitleMatchesMovie("K.G.F: Chapter 1", "K.G.F: Chapter 1 Full Hindi Movie"),
+    true,
+  );
+  assert.equal(
+    uploadTitleMatchesMovie(
+      "K.G.F: Chapter 1",
+      "के.जी.एफ: चैप्टर १ फुल मूवी",
+    ),
+    true,
+  );
+  // A different chapter/sequel must never match chapter 1.
+  assert.equal(uploadTitleMatchesMovie("K.G.F: Chapter 1", "KGF 2 Full Movie"), false);
+  assert.equal(
+    uploadTitleMatchesMovie("K.G.F: Chapter 1", "KGF Chapter 2 Full Movie"),
+    false,
+  );
+  assert.equal(
+    uploadTitleMatchesMovie("K.G.F: Chapter 1", "KGF Part 2 Full Movie"),
+    false,
+  );
+  assert.equal(
+    uploadTitleMatchesMovie("K.G.F: Chapter 1", "के.जी.एफ: चैप्टर २ फुल मूवी"),
+    false,
+  );
+  assert.equal(uploadTitleMatchesMovie("K.G.F: Chapter 1", "KGF10 Full Movie"), false);
+
+  // Chapter 2 matches only chapter 2 (in either wording), never base/chapter 1.
+  assert.equal(
+    uploadTitleMatchesMovie("K.G.F: Chapter 2", "KGF Chapter 2 Full Movie"),
+    true,
+  );
+  assert.equal(uploadTitleMatchesMovie("K.G.F: Chapter 2", "KGF 2 Full Movie"), true);
+  assert.equal(uploadTitleMatchesMovie("K.G.F: Chapter 2", "KGF Full Movie"), false);
+  assert.equal(
+    uploadTitleMatchesMovie("K.G.F: Chapter 2", "KGF Chapter 1 Full Movie"),
+    false,
+  );
+  // A numeric title like "KGF 2" also matches the "Chapter 2" wording.
+  assert.equal(uploadTitleMatchesMovie("KGF 2", "KGF Chapter 2 Full Movie"), true);
+  assert.equal(uploadTitleMatchesMovie("KGF 2", "KGF Chapter 1 Full Movie"), false);
+  // Multi-digit sequel numbers do not collide with single-digit chapters.
+  assert.equal(uploadTitleMatchesMovie("Jannat 2", "Jannat 20 Full Movie"), false);
 });
 
 /* --------------------------- full-movie gate ------------------------------ */
@@ -322,6 +412,26 @@ test("planner movie gate accepts Toy Story (title word Story is not an explainer
     }),
   });
   assert.equal(verdict.accepted, true, verdict.failures.join("; "));
+});
+
+test("full-movie markers accept common full upload wordings", () => {
+  for (const title of [
+    "Jannat 2008 Full Movie HD",
+    "Jannat Full Hindi Movie",
+    "Jannat Complete Movie",
+    "Watch Full Movie Jannat",
+    "Jannat पूरी फिल्म",
+    "Jannat फुल मूवी",
+    "Jannat सम्पूर्ण फिल्म",
+  ]) {
+    const verdict = evaluatePlannerMovieUpload({
+      candidate: { title: "Jannat", year: "2008", language: "Hindi" },
+      facts: JANNAT_FACTS,
+      upload: upload({ title, description: "Watch the complete film in Hindi." }),
+    });
+    assert.equal(verdict.signals.fullMovieMarker, true, `expected marker: ${title}`);
+    assert.equal(verdict.failures.includes("upload title has no explicit Full Movie marker"), false);
+  }
 });
 
 test("planner movie gate rejects a too-short upload below score threshold", () => {
