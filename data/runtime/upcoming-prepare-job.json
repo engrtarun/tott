@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:41:00.614Z",
   "now": "2026-12-19T02:41:00.614Z",
-  "updatedAt": "2026-12-19T02:45:57.909Z",
-  "expiresAt": "2026-12-19T03:05:57.909Z",
+  "updatedAt": "2026-12-19T02:46:04.488Z",
+  "expiresAt": "2026-12-19T03:06:04.488Z",
   "targetPublishAt": "2026-12-20T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1118,7 +1118,7 @@
       "director": "Nitesh Tiwari",
       "stars": "Aamir Khan, Fatima Sana Shaikh"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Dangal",
       "year": "2016",
@@ -1152,7 +1152,19 @@
         "score": 110
       },
       "description": "Dangal is an extraordinary true story based on the life of Mahavir Singh and his two daughters, Geeta and Babita Phogat. The film traces the inspirational journey of a father who trains his daughters to become world class wrestlers. \n\nRelease Date: 23rd December 2016\n\nStarring: Aamir Khan, Sakshi Tanwar, Fatima Sana Shaikh, Sanya Malhotra, Zaira Wasim, Suhani Bhatnagar\nDirected By: Nitesh Tiwari\nWritten By: Nitesh Tiwari, Shreyas Jain, Piyush Gupta, Nikhil Mehrotra\nProduced By: Aamir Khan, Kiran"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "J9tyr3Op-eA",
+        "title": "dangal full movie 2016 || Aamir Khan || fatima sana shaikh",
+        "channel": "best movies",
+        "durationSeconds": 9320,
+        "score": 100
+      },
+      "minutes": 155
+    },
+    "itemId": "up-mxtt8ouemgzm0x-dangal"
   },
   "phase": "candidates"
 }
