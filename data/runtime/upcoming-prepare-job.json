@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:41:00.614Z",
   "now": "2026-12-19T02:41:00.614Z",
-  "updatedAt": "2026-12-19T02:42:20.077Z",
-  "expiresAt": "2026-12-19T03:02:20.077Z",
+  "updatedAt": "2026-12-19T02:42:26.495Z",
+  "expiresAt": "2026-12-19T03:02:26.495Z",
   "targetPublishAt": "2026-12-20T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 16,
       "accepted": 0,
-      "rejected": 2,
+      "rejected": 3,
       "published": 0,
       "failed": 0
     },
@@ -53,6 +53,23 @@
           "movie YLKPwdD4BZE: Video unavailable; video is not playable; upload title has no explicit Full Movie marker; runtime 104m is 87% of the verified 120m film runtime"
         ],
         "trailerVideoId": "tAaBkFChaRg"
+      },
+      {
+        "title": "The Matrix",
+        "year": "1999",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie g_tPkPTRnOw: runtime 173m is 127% of the verified 136m film runtime",
+        "failures": [
+          "movie g_tPkPTRnOw: runtime 173m is 127% of the verified 136m film runtime",
+          "movie wGrWBIdPn2o: runtime 67m is 49% of the verified 136m film runtime; title is missing \"The Matrix\"",
+          "movie Hx9U-N-7l1A: no Hindi title/description/audio signal for English pick",
+          "movie UCZx3uiAWeg: runtime 70m is 52% of the verified 136m film runtime; title is missing \"The Matrix\"",
+          "movie -5smQvFppgM: live stream, not a movie upload",
+          "movie f6Lg6pW9-24: no Hindi title/description/audio signal for English pick; title is missing \"The Matrix\"",
+          "movie LDKGOcIpjlo: upload description contains review/explainer/commentary markers; runtime 120m is 88% of the verified 136m film runtime; no Hindi title/description/audio signal for English pick",
+          "movie JpU9U08sA_M: upload title has no explicit Full Movie marker; runtime 81m is 60% of the verified 136m film runtime; no Hindi title/description/audio signal for English pick"
+        ],
+        "trailerVideoId": "vKQi3bBA1y8"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -972,56 +989,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "The Matrix",
-      "year": "1999",
-      "description": "A hacker discovers reality is a simulated world and joins a rebellion against its controllers.",
-      "language": "English",
-      "genre": "Sci‑Fi",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Lana Wachowski, Lilly Wachowski",
-      "stars": "Keanu Reeves, Laurence Fishburne"
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "The Matrix",
-      "year": "1999",
-      "description": "The Matrix is a 1999 science fiction action film written and directed by the Wachowskis. The first installment in the Matrix film series, it stars Keanu Reeves, Laurence Fishburne, Carrie-Anne Moss, Hugo Weaving, and Joe Pantoliano. The film follows a disillusioned computer hacker Neo (Reeves) who discovers that the…",
-      "language": "English",
-      "genre": "Sci‑Fi",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "The Wachowskis Credited as The Wachowski Brothers",
-      "stars": "Keanu Reeves, Laurence Fishburne"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "The Matrix",
-      "year": "1999",
-      "runtimeMinutes": 136,
-      "director": "The Wachowskis Credited as The Wachowski Brothers",
-      "overview": "The Matrix is a 1999 science fiction action film written and directed by the Wachowskis. The first installment in the Matrix film series, it stars Keanu Reeves, Laurence Fishburne, Carrie-Anne Moss, Hugo Weaving, and Joe Pantoliano. The film follows a disillusioned computer hacker Neo (Reeves) who discovers that the…",
-      "language": "English",
-      "url": "https://en.wikipedia.org/wiki/The_Matrix",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/db/The_Matrix.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "vKQi3bBA1y8",
-        "title": "The Matrix (1999) Official Trailer #1 - Sci-Fi Action Movie",
-        "channel": "Rotten Tomatoes Classic Trailers",
-        "durationSeconds": 140,
-        "score": 110
-      },
-      "description": "Subscribe to TRAILERS: http://bit.ly/sxaw6h\nSubscribe to COMING SOON: http://bit.ly/H2vZUn\nSubscribe to CLASSIC TRAILERS: http://bit.ly/1u43jDe\nLike us on FACEBOOK: http://goo.gl/dHs73\nFollow us on TWITTER: http://bit.ly/1ghOWmt\nThe Matrix (1999) Official Trailer #1 - Sci-Fi Action Movie\n\n\nA computer hacker learns from mysterious rebels about the true nature of his reality and his role in the war against its controllers."
-    }
-  },
+  "pending": null,
   "phase": "candidates"
 }
