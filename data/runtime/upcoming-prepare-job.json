@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:41:00.614Z",
   "now": "2026-12-19T02:41:00.614Z",
-  "updatedAt": "2026-12-19T02:45:18.103Z",
-  "expiresAt": "2026-12-19T03:05:18.103Z",
+  "updatedAt": "2026-12-19T02:45:39.967Z",
+  "expiresAt": "2026-12-19T03:05:39.967Z",
   "targetPublishAt": "2026-12-20T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -184,17 +184,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Arjun Reddy",
-      "year": "2017",
-      "description": "A brilliant but self‑destructive medical student spirals after a breakup.",
-      "language": "Telugu",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Sandeep Reddy Vanga",
-      "stars": "Vijay Deverakonda, Shalini Pandey"
-    },
     {
       "title": "Dangal",
       "year": "2016",
@@ -984,7 +973,8 @@
     "lagaan",
     "forrestgump",
     "mersal",
-    "3idiots"
+    "3idiots",
+    "arjunreddy"
   ],
   "accepted": [
     {
@@ -1109,6 +1099,53 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Arjun Reddy",
+      "year": "2017",
+      "description": "A brilliant but self‑destructive medical student spirals after a breakup.",
+      "language": "Telugu",
+      "genre": "Drama",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Sandeep Reddy Vanga",
+      "stars": "Vijay Deverakonda, Shalini Pandey"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Arjun Reddy",
+      "year": "2017",
+      "description": "Arjun Reddy is a 2017 Indian Telugu-language romantic drama film written and directed by Sandeep Reddy Vanga (in his directorial debut), and produced by his brother Pranay Reddy Vanga's company Bhadrakali Pictures. The film stars Vijay Deverakonda and Shalini Pandey while Rahul Ramakrishna, Jia Sharma, Sanjay Swaroop…",
+      "language": "Telugu",
+      "genre": "Drama",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Sandeep Reddy Vanga",
+      "stars": "{{plainlist| *Vijay Deverakonda *Shalini Pandey"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Arjun Reddy",
+      "year": "2017",
+      "runtimeMinutes": 182,
+      "director": "Sandeep Reddy Vanga",
+      "stars": "{{plainlist| *Vijay Deverakonda *Shalini Pandey",
+      "overview": "Arjun Reddy is a 2017 Indian Telugu-language romantic drama film written and directed by Sandeep Reddy Vanga (in his directorial debut), and produced by his brother Pranay Reddy Vanga's company Bhadrakali Pictures. The film stars Vijay Deverakonda and Shalini Pandey while Rahul Ramakrishna, Jia Sharma, Sanjay Swaroop…",
+      "language": "Telugu",
+      "url": "https://en.wikipedia.org/wiki/Arjun_Reddy",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/4/46/Arjun_Reddy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "aozErj9NqeE",
+        "title": "Arjun Reddy Movie Theatrical Trailer | Vijay Deverakonda | Shalini | Radhan | Bhadrakali Pictures",
+        "channel": "Bhadrakali Pictures",
+        "durationSeconds": 195,
+        "score": 105
+      },
+      "description": "Arjun Reddy Telugu Movie Theatrical Trailer on Bhadrakali Pictures. Arjun Reddy Telugu Movie ft. Vijay Devarakonda and Shalini Pandey. Music by Radhan. Directed by Sandeep Vanga & Produced by Pranay Reddy Vanga on Bhadrakali Pictures banner. #ArjunReddy #VijayDevarakonda #Shalini #Radhan #ArjunReddyTheatricalTrailer\n\nArjun Reddy movie also stars Kanchana, Sanjay Swaroop, Kamal Kamaraju, Gopinath Bhat, Jia Sharma, Amit Sharma, Priyadarshi and others.\n\nMovie Details :\nMovie: Arjun Reddy\nCast: Vija"
+    }
+  },
   "phase": "candidates"
 }
