@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:41:00.614Z",
   "now": "2026-12-19T02:41:00.614Z",
-  "updatedAt": "2026-12-19T02:46:49.261Z",
-  "expiresAt": "2026-12-19T03:06:49.261Z",
+  "updatedAt": "2026-12-19T02:46:55.555Z",
+  "expiresAt": "2026-12-19T03:06:55.555Z",
   "targetPublishAt": "2026-12-20T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 48,
       "accepted": 3,
-      "rejected": 13,
+      "rejected": 14,
       "published": 0,
       "failed": 0
     },
@@ -226,20 +226,20 @@
           "movie 8xNzVm8CfRk: upload title has no explicit Full Movie marker; upload description contains review/explainer/commentary markers; no Hindi title/description/audio signal for Mandarin pick"
         ],
         "trailerVideoId": "-jTdOdcMKoY"
+      },
+      {
+        "title": "Ayushmann Khurrana, Mithun Chakraborty",
+        "year": "2015",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Ayushmann Khurrana, Mithun Chakraborty\" (2015) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Ayushmann Khurrana, Mithun Chakraborty\" (2015) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Ayushmann Khurrana, Mithun Chakraborty",
-      "year": "2015",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "2012 Doomsday",
       "year": "2012",
@@ -1313,7 +1313,8 @@
     "arjunreddy",
     "dangal",
     "theintouchables",
-    "crouchingtigerhiddendragon"
+    "crouchingtigerhiddendragon",
+    "ayushmannkhurranamithunchakraborty"
   ],
   "accepted": [
     {
