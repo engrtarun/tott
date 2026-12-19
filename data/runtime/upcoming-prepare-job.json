@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:41:00.614Z",
   "now": "2026-12-19T02:41:00.614Z",
-  "updatedAt": "2026-12-19T02:48:42.512Z",
-  "expiresAt": "2026-12-19T03:08:42.512Z",
+  "updatedAt": "2026-12-19T02:48:47.216Z",
+  "expiresAt": "2026-12-19T03:08:47.216Z",
   "targetPublishAt": "2026-12-20T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 48,
-      "accepted": 4,
+      "accepted": 5,
       "rejected": 17,
       "published": 0,
       "failed": 0
@@ -274,6 +274,15 @@
         "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-phantom.jpg",
         "trailerVideoId": "sotrgeTvOIo",
         "movieVideoId": "2TvVZrSRPcU"
+      },
+      {
+        "title": "Tanu Weds Manu Returns",
+        "year": "2015",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 110) and free/embeddable full movie (128m, score 100)",
+        "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-tanu-weds-manu-returns.jpg",
+        "trailerVideoId": "gRcXHUfa6Oo",
+        "movieVideoId": "jdMtwXfAYP8"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1517,6 +1526,57 @@
           "score": 92
         }
       }
+    },
+    {
+      "id": "up-mxtt8ouemgzm0x-tanu-weds-manu-returns",
+      "title": "Tanu Weds Manu Returns",
+      "year": "2015",
+      "description": "Tanu Weds Manu Returns is a 2015 Indian Hindi-language romantic comedy film directed by Aanand L. Rai and produced by Rai and Krishika Lulla under Eros International and Colour Yellow Productions. A sequel to the 2011 film Tanu Weds Manu, it stars R. Madhavan and Kangana Ranaut as the titular characters, reprising…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Aanand L. Rai",
+      "stars": "R. Madhavan, Kangana Ranaut, Jimmy Sheirgill, Swara Bhaskar, Deepak Dobriyal",
+      "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-tanu-weds-manu-returns.jpg",
+      "trailerVideoId": "gRcXHUfa6Oo",
+      "movieVideoId": "jdMtwXfAYP8",
+      "publishAt": "2026-12-20T02:30:00.000Z",
+      "preparedAt": "2026-12-19T02:41:00.614Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "workflow-dispatch"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxtt8ouemgzm0x-tanu-weds-manu-returns.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from youtube reference (1204x720)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://i.ytimg.com/vi/gRcXHUfa6Oo/maxresdefault.jpg"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "gRcXHUfa6Oo",
+          "title": "Tanu Weds Manu Returns | Official Trailer | Kangana Ranaut, R. Madhavan",
+          "channel": "Eros Universe Movie Preview",
+          "durationSeconds": 156,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "jdMtwXfAYP8",
+          "title": "Tanu Weds Manu Returns (2015) | Kangana Ranaut, R. Madhavan | Comedy | Full Movie | 8K/4K",
+          "channel": "Eros Universe Cineplex",
+          "durationSeconds": 7653,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1537,68 +1597,13 @@
     "x_7YlGv9u1g",
     "J9tyr3Op-eA",
     "sotrgeTvOIo",
-    "2TvVZrSRPcU"
+    "2TvVZrSRPcU",
+    "gRcXHUfa6Oo",
+    "jdMtwXfAYP8"
   ],
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Tanu Weds Manu Returns",
-      "year": "2015",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Tanu Weds Manu Returns",
-      "year": "2015",
-      "description": "Tanu Weds Manu Returns is a 2015 Indian Hindi-language romantic comedy film directed by Aanand L. Rai and produced by Rai and Krishika Lulla under Eros International and Colour Yellow Productions. A sequel to the 2011 film Tanu Weds Manu, it stars R. Madhavan and Kangana Ranaut as the titular characters, reprising…",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Aanand L. Rai",
-      "stars": "R. Madhavan, Kangana Ranaut, Jimmy Sheirgill, Swara Bhaskar, Deepak Dobriyal"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Tanu Weds Manu Returns",
-      "year": "2015",
-      "runtimeMinutes": 128,
-      "director": "Aanand L. Rai",
-      "stars": "R. Madhavan, Kangana Ranaut, Jimmy Sheirgill, Swara Bhaskar, Deepak Dobriyal",
-      "overview": "Tanu Weds Manu Returns is a 2015 Indian Hindi-language romantic comedy film directed by Aanand L. Rai and produced by Rai and Krishika Lulla under Eros International and Colour Yellow Productions. A sequel to the 2011 film Tanu Weds Manu, it stars R. Madhavan and Kangana Ranaut as the titular characters, reprising…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Tanu_Weds_Manu_Returns",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/3/3f/Tanu_weds_Manu_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "gRcXHUfa6Oo",
-        "title": "Tanu Weds Manu Returns | Official Trailer | Kangana Ranaut, R. Madhavan",
-        "channel": "Eros Universe Movie Preview",
-        "durationSeconds": 156,
-        "score": 110
-      },
-      "description": "Stream & watch back to back Full Movies only on Eros Now - https://goo.gl/GfuYux\n\nClick here for Full Movie ☛ http://bit.ly/TanuWedsManuReturnsFullMovie\n\nGet ready for the biggest and funniest family comedy of this summer! \nEver wondered what happened to your favourite mismatched couple of 2011? Find out in the Exclusive First Trailer of Tanu Weds Manu Returns starring Kangna Ranaut, R Madhavan, Jimmy Shergill & Deepak Dobriyal.\n\nDirected By: Aanand L Rai\nCast: Kangana Ranaut, R. Madhavan\nProduc"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "jdMtwXfAYP8",
-        "title": "Tanu Weds Manu Returns (2015) | Kangana Ranaut, R. Madhavan | Comedy | Full Movie | 8K/4K",
-        "channel": "Eros Universe Cineplex",
-        "durationSeconds": 7653,
-        "score": 100
-      },
-      "minutes": 128
-    },
-    "itemId": "up-mxtt8ouemgzm0x-tanu-weds-manu-returns"
-  },
+  "pending": null,
   "phase": "candidates"
 }
