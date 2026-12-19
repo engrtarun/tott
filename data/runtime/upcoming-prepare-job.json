@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:28:27.545Z",
   "now": "2026-12-19T02:28:27.545Z",
-  "updatedAt": "2026-12-19T02:29:44.573Z",
-  "expiresAt": "2026-12-19T02:49:44.573Z",
+  "updatedAt": "2026-12-19T02:29:48.861Z",
+  "expiresAt": "2026-12-19T02:49:48.861Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 15,
       "accepted": 0,
-      "rejected": 13,
+      "rejected": 14,
       "published": 0,
       "failed": 0
     },
@@ -161,22 +161,21 @@
           "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
           "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
         ]
+      },
+      {
+        "title": "Dangal",
+        "year": "2016",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+        "failures": [
+          "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+          "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Dangal",
-      "year": "2016",
-      "description": "A former wrestler trains his daughters to become world‑class wrestlers against all odds.",
-      "language": "Hindi",
-      "genre": "Sports",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Nitesh Tiwari",
-      "stars": "Aamir Khan, Fatima Sana Shaikh"
-    },
     {
       "title": "Crouching Tiger, Hidden Dragon",
       "year": "2000",
@@ -944,7 +943,8 @@
     "forrestgump",
     "kabali",
     "3idiots",
-    "theintouchables"
+    "theintouchables",
+    "dangal"
   ],
   "accepted": [],
   "usedVideoIds": [
