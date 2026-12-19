@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:41:00.614Z",
   "now": "2026-12-19T02:41:00.614Z",
-  "updatedAt": "2026-12-19T02:43:21.062Z",
-  "expiresAt": "2026-12-19T03:03:21.062Z",
+  "updatedAt": "2026-12-19T02:43:26.406Z",
+  "expiresAt": "2026-12-19T03:03:26.406Z",
   "targetPublishAt": "2026-12-20T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 16,
       "accepted": 1,
-      "rejected": 3,
+      "rejected": 4,
       "published": 0,
       "failed": 0
     },
@@ -79,6 +79,18 @@
         "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-baahubali-the-beginning.jpg",
         "trailerVideoId": "3NQRhE772b0",
         "movieVideoId": "X22mQWTch2A"
+      },
+      {
+        "title": "Dilwale Dulhania Le Jayenge",
+        "year": "1995",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie dUfQPVlOCcU: upload description admits it is not the full movie (\"movie explanation\")",
+        "failures": [
+          "movie dUfQPVlOCcU: upload description admits it is not the full movie (\"movie explanation\")",
+          "movie Cn274_RqtVk: runtime 139m is 74% of the verified 189m film runtime",
+          "movie ha2Hne6uTug: runtime 160m is 85% of the verified 189m film runtime"
+        ],
+        "trailerVideoId": "cmax1C1p660"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1032,53 +1044,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Dilwale Dulhania Le Jayenge",
-      "year": "1995",
-      "description": "A young couple falls in love on a European trip, but must win over her traditional family.",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Aditya Chopra",
-      "stars": "Shah Rukh Khan, Kajol"
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "Dilwale Dulhania Le Jayenge",
-      "year": "1995",
-      "description": "Dilwale Dulhania Le Jayenge (transl. The Brave-Hearted Will Take the Bride), also known by the initialism DDLJ, is a 1995 Indian Hindi-language romantic musical film written and directed by Aditya Chopra (in his directorial debut) and produced by his father Yash Chopra. The film stars Shah Rukh Khan and Kajol as Raj…",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Aditya Chopra",
-      "stars": "Shah Rukh Khan Kajol"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Dilwale Dulhania Le Jayenge",
-      "year": "1995",
-      "runtimeMinutes": 189,
-      "director": "Aditya Chopra",
-      "stars": "Shah Rukh Khan Kajol",
-      "overview": "Dilwale Dulhania Le Jayenge (transl. The Brave-Hearted Will Take the Bride), also known by the initialism DDLJ, is a 1995 Indian Hindi-language romantic musical film written and directed by Aditya Chopra (in his directorial debut) and produced by his father Yash Chopra. The film stars Shah Rukh Khan and Kajol as Raj…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Dilwale_Dulhania_Le_Jayenge",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/80/Dilwale_Dulhania_Le_Jayenge_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "cmax1C1p660",
-        "title": "Dilwale Dulhania Le Jayenge - Trailer",
-        "channel": "YRF Movies",
-        "durationSeconds": 140,
-        "score": 105
-      },
-      "description": "Release Date: 20 Oct 1995\nStarring: Shah Rukh Khan, Kajol, Amrish Puri, Farida Jalal, Anupam Kher, Satish Shah, Parmeet Sethi, Mandira Bedi, Achla Sachdev, Himani Shivpuri, Pooja Ruparel.\nLyrics: Anand Bakshi\nMusic: Jatin - Lalit\nProduced By: Yash Chopra\nStory, Screenplay& Directed By: Aditya Chopra\n\n► Like us on https://facebook.com/DilwaleDulhaniaLeJayenge\n► Follow us on Twitter  https://twitter.com/DDLJ\n► Circle us on YRF G+  https://plus.google.com/+yrf\n► Follow us on Instagram http://instag"
-    }
-  },
+  "pending": null,
   "phase": "candidates"
 }
