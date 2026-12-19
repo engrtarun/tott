@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T01:25:37.384Z",
   "now": "2026-12-19T01:25:37.384Z",
-  "updatedAt": "2026-12-19T01:26:25.982Z",
-  "expiresAt": "2026-12-19T01:46:25.982Z",
+  "updatedAt": "2026-12-19T01:26:31.337Z",
+  "expiresAt": "2026-12-19T01:46:31.337Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -23,7 +23,7 @@
     "status": "error",
     "summary": {
       "requested": 8,
-      "proposed": 5,
+      "proposed": 12,
       "accepted": 0,
       "rejected": 5,
       "published": 0,
@@ -91,8 +91,72 @@
     ],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [],
-  "proposedCount": 5,
+  "candidates": [
+    {
+      "title": "Fakira",
+      "year": "",
+      "description": "",
+      "language": "Punjabi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Manje Bistra 3",
+      "year": "",
+      "description": "",
+      "language": "Punjabi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Pistol",
+      "year": "2026",
+      "description": "",
+      "language": "Punjabi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Cycle 2",
+      "year": "",
+      "description": "",
+      "language": "Punjabi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Jayy Randhawa New",
+      "year": "2026",
+      "description": "",
+      "language": "Punjabi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Ishq Ruhani",
+      "year": "",
+      "description": "",
+      "language": "Punjabi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Ishqnama",
+      "year": "2026",
+      "description": "",
+      "language": "Punjabi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    }
+  ],
+  "proposedCount": 12,
   "historyKeys": [
     "murder2",
     "jannat",
@@ -822,7 +886,14 @@
     "dhoom2",
     "mainepyarkiya",
     "satrangi",
-    "kgfchapter1"
+    "kgfchapter1",
+    "fakira",
+    "manjebistra3",
+    "pistol",
+    "cycle2",
+    "jayyrandhawanew",
+    "ishqruhani",
+    "ishqnama"
   ],
   "processedKeys": [
     "krrish",
@@ -844,9 +915,9 @@
     "Lm8p5rlrSkY",
     "VSuF_hK3qMI"
   ],
-  "discoveryRounds": 0,
+  "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
   "pending": null,
-  "phase": "discover"
+  "phase": "candidates"
 }
