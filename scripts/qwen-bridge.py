@@ -753,6 +753,71 @@ def _chat_error(message: str, err_type: str, status: int) -> JSONResponse:
     return JSONResponse({"error": {"message": message, "type": err_type}}, status_code=status)
 
 
+def _inject_tools_en(messages: list, tools: Optional[list]) -> list:
+    """English replacement for qwen_reverse.client.inject_tools.
+
+    qwen-reverse 0.2.0 ships its tool-simulation system prompt in Spanish and
+    ends it with "escríbela en texto plano, en español". On a fresh chat
+    create_chat() prepends that prompt ahead of the AdminAssistant system
+    prompt, so answers came back in Spanish (live admin chat, 2026-12-19:
+    "genrate cow img" -> "Lo siento, pero no tengo herramientas...").
+
+    Same contract as the original: one system message carrying the simulation
+    rules, the tool names and their JSON Schemas, so parse_tool_response()
+    still finds the {"tool_calls": [...]} JSON. Only the language instruction
+    changes — it follows the user's message instead of forcing Spanish.
+    """
+    if not tools:
+        return messages
+    lines = [
+        "You are an agent with access to tools through a human intermediary.",
+        "You do NOT execute the real tools yourself: the human user acts as the "
+        "intermediary and runs them for you.",
+        "When a task requires a tool, SIMULATE the call by replying with ONLY one "
+        "valid JSON object (no markdown, no extra text) in exactly this format:",
+        '{"tool_calls": [{"name": "TOOL_NAME", "arguments": {"param": "value"}}]}',
+        "You may include several tool calls in the array. The value of `arguments` "
+        "MUST be a JSON object matching the tool's parameter schema.",
+        "IMPORTANT: do not say you have no access to the tools. Simulate them: emit "
+        "the JSON and wait for the intermediary to return the result.",
+        "Do NOT invent tools: use only the ones in the available list.",
+        "If no tool is needed, answer in plain text in the language the user wrote "
+        "in; never switch to another language.",
+    ]
+    tool_names = []
+    tool_schemas = {}
+    for t in tools:
+        if not isinstance(t, dict) or t.get("type") != "function":
+            continue
+        fn = t.get("function")
+        if not isinstance(fn, dict):
+            continue
+        name = fn.get("name")
+        if isinstance(name, str) and name:
+            tool_names.append(name)
+            params = fn.get("parameters")
+            if isinstance(params, dict):
+                tool_schemas[name] = params
+    if tool_names:
+        lines.append(f"Available tools: {', '.join(tool_names)}")
+        if tool_schemas:
+            lines.append(
+                f"Parameter schemas (JSON Schema): {json.dumps(tool_schemas, ensure_ascii=True)}"
+            )
+    prompt = (
+        "\n".join(lines)
+        + "\n\nSolve the task. If a tool is needed, SIMULATE the call with the JSON "
+        "and wait for the intermediary's result (max 2 calls per turn). When you "
+        "have the final answer, write it in plain text, in the language the user "
+        "wrote in, without JSON."
+    )
+    for m in messages:
+        if m.get("role") in ("system", "developer"):
+            m["content"] = prompt + "\n\n" + (m["content"] or "")
+            return messages
+    return [{"role": "system", "content": prompt}] + messages
+
+
 @app.post("/v1/chat/completions")
 async def chat_completions(body: ChatRequest) -> JSONResponse:
     """OpenAI-compatible text chat over the Qwen web session.
@@ -818,6 +883,12 @@ async def chat_completions(body: ChatRequest) -> JSONResponse:
             _preprocess_tool_messages,
             create_chat,
         )
+        # create_chat resolves inject_tools as a module global at call time,
+        # so swapping the attribute replaces the Spanish tool-simulation
+        # prompt with the English one above (see _inject_tools_en).
+        import qwen_reverse.client as _qwen_client
+
+        _qwen_client.inject_tools = _inject_tools_en
     except ImportError:
         return _chat_error(
             "qwen-reverse is not installed on the bridge",
