@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:41:00.614Z",
   "now": "2026-12-19T02:41:00.614Z",
-  "updatedAt": "2026-12-19T02:44:35.563Z",
-  "expiresAt": "2026-12-19T03:04:35.563Z",
+  "updatedAt": "2026-12-19T02:44:43.434Z",
+  "expiresAt": "2026-12-19T03:04:43.434Z",
   "targetPublishAt": "2026-12-20T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1057,7 +1057,7 @@
       "director": "Atlee",
       "stars": "Vijay, Samantha Ruth Prabhu"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Mersal",
       "year": "2017",
@@ -1090,7 +1090,19 @@
         "score": 115
       },
       "description": "Mersal Trailer In Hindi, Mersal Full Movie In Hindi Dubbed Release Date, Vijay New Movie Hindi Dubbed\n\nmersal, mersal teaser, mersal trailer, mersal trailer in hindi, mersal movie mersal movie trailer, mersal songs, mersal movie hindi dubbed, mersal full movie hindi dubbed, mersal full movie in hindi,mersal full movie in hindi dubbed 2019, Mersal Full Movie Hindi Dubbed Release Date | mersal Movie In Hindi Dubbed Release Date | mersal Full Movie Hindi Dubbed 2018 | mersal full movie hindi dubbed"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "0wMM2rH1uTs",
+        "title": "Mersal Full Movie in Hindi Dubbed | Thalapathy Vijay Triple Role | Blockbuster South Indian Movie",
+        "channel": "EverGreen Cinema",
+        "durationSeconds": 9704,
+        "score": 100
+      },
+      "minutes": 162
+    },
+    "itemId": "up-mxtt8ouemgzm0x-mersal"
   },
   "phase": "candidates"
 }
