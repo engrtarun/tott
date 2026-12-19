@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:41:00.614Z",
   "now": "2026-12-19T02:41:00.614Z",
-  "updatedAt": "2026-12-19T02:41:20.788Z",
-  "expiresAt": "2026-12-19T03:01:20.788Z",
+  "updatedAt": "2026-12-19T02:41:26.196Z",
+  "expiresAt": "2026-12-19T03:01:26.196Z",
   "targetPublishAt": "2026-12-20T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,11 +25,24 @@
       "requested": 8,
       "proposed": 16,
       "accepted": 0,
-      "rejected": 0,
+      "rejected": 1,
       "published": 0,
       "failed": 0
     },
-    "items": [],
+    "items": [
+      {
+        "title": "Sholay",
+        "year": "1975",
+        "action": "rejected",
+        "reason": "Asset gate rejected: wikipedia 276x361 ref (quality 41): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; youtube 1280x720 ref (quality 55): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "wikipedia 276x361 ref (quality 41): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; youtube 1280x720 ref (quality 55): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "qbdX6vFbXPw",
+        "movieVideoId": "ruz-3qV6Sb4"
+      }
+    ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
@@ -971,65 +984,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Sholay",
-      "year": "1975",
-      "description": "Two outlaws are hired to capture a ruthless bandit terrorizing a village.",
-      "language": "Hindi",
-      "genre": "Action",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Ramesh Sippy",
-      "stars": "Amitabh Bachchan, Dharmendra"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Sholay",
-      "year": "1975",
-      "description": "Sholay (Hindustani: [ˈɕoːleː] , transl. 'Embers') is a 1975 Indian Hindi-language action-adventure film directed by Ramesh Sippy, produced by his father G. P. Sippy, and written by Salim–Javed. The film follows two criminals, Veeru (Dharmendra) and Jai (Amitabh Bachchan), who are hired by a retired police officer…",
-      "language": "Hindi",
-      "genre": "Action",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Ramesh Sippy",
-      "stars": "Amitabh Bachchan, Dharmendra"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Sholay",
-      "year": "1975",
-      "runtimeMinutes": 204,
-      "director": "Ramesh Sippy",
-      "overview": "Sholay (Hindustani: [ˈɕoːleː] , transl. 'Embers') is a 1975 Indian Hindi-language action-adventure film directed by Ramesh Sippy, produced by his father G. P. Sippy, and written by Salim–Javed. The film follows two criminals, Veeru (Dharmendra) and Jai (Amitabh Bachchan), who are hired by a retired police officer…",
-      "language": "Hindi",
-      "genre": "{{flatlist| * Bollywood music * Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Sholay",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/5/52/Sholay-poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "qbdX6vFbXPw",
-        "title": "Sholay: The Final Cut| Trailer | Dharmendra, Amitabh Bachchan, Hema, Jaya | In Cinemas 12 Dec 2025",
-        "channel": "Sippy Films",
-        "durationSeconds": 161,
-        "score": 115
-      },
-      "description": "Presenting the trailer of Sholay: The Final Cut.\nRestored in 4K & Dolby 5.1, and releasing on 12th December 2025, this is the first-ever theatrical presentation of the original uncut version. As we celebrate 50 years of Sholay, we are honoured to bring this timeless classic back to cinemas for audiences old and new.\n\nProduced by Sippy Films · Directed by Ramesh Sippy · Restored by Film Heritage Foundation\nReleasing theatrically via PEN Marudhar.\n\n#SholayTheFinalCut #SholayOn12Dec #SholayTrailer\n"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "ruz-3qV6Sb4",
-        "title": "SHOLAY (1975) FULL MOVIE | Amitabh Bachchan, Dharmendra, Hema Malini, Sanjeev Kumar",
-        "channel": "NH Studioz",
-        "durationSeconds": 11740,
-        "score": 100
-      },
-      "minutes": 196
-    },
-    "itemId": "up-mxtt8ouemgzm0x-sholay"
-  },
+  "pending": null,
   "phase": "candidates"
 }
