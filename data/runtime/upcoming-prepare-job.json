@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T01:25:37.384Z",
   "now": "2026-12-19T01:25:37.384Z",
-  "updatedAt": "2026-12-19T01:27:11.460Z",
-  "expiresAt": "2026-12-19T01:47:11.460Z",
+  "updatedAt": "2026-12-19T01:27:16.715Z",
+  "expiresAt": "2026-12-19T01:47:16.715Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -150,7 +150,8 @@
         ]
       }
     ],
-    "model": "openai/gpt-oss-120b"
+    "model": "openai/gpt-oss-120b",
+    "providerError": "Planner and YouTube discovery returned no new usable titles."
   },
   "candidates": [],
   "proposedCount": 12,
@@ -919,9 +920,9 @@
     "Lm8p5rlrSkY",
     "VSuF_hK3qMI"
   ],
-  "discoveryRounds": 1,
-  "discoveryExhausted": false,
+  "discoveryRounds": 2,
+  "discoveryExhausted": true,
   "upgradedIds": [],
   "pending": null,
-  "phase": "discover"
+  "phase": "upgrades"
 }
