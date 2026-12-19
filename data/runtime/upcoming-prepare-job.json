@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T01:25:37.384Z",
   "now": "2026-12-19T01:25:37.384Z",
-  "updatedAt": "2026-12-19T01:25:45.182Z",
-  "expiresAt": "2026-12-19T01:45:45.182Z",
+  "updatedAt": "2026-12-19T01:25:49.940Z",
+  "expiresAt": "2026-12-19T01:45:49.940Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 12,
@@ -33,17 +33,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Krrish",
-      "year": "2006",
-      "description": "A scientist's son discovers he has superhuman abilities and must protect the world from a deadly threat.",
-      "language": "Hindi",
-      "genre": "Action",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Rakesh Roshan",
-      "stars": "Hrithik Roshan, Priyanka Chopra"
-    },
     {
       "title": "Satrangi",
       "year": "1995",
@@ -823,7 +812,9 @@
     "satrangi",
     "kgfchapter1"
   ],
-  "processedKeys": [],
+  "processedKeys": [
+    "krrish"
+  ],
   "accepted": [],
   "usedVideoIds": [
     "Kz-ymKdSMTQ",
@@ -840,6 +831,52 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Krrish",
+      "year": "2006",
+      "description": "A scientist's son discovers he has superhuman abilities and must protect the world from a deadly threat.",
+      "language": "Hindi",
+      "genre": "Action",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Rakesh Roshan",
+      "stars": "Hrithik Roshan, Priyanka Chopra"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Krrish",
+      "year": "2006",
+      "description": "Krrish (Hindi pronunciation: [krɪʃ]) is a 2006 Indian Hindi-language superhero action thriller film directed and produced by Rakesh Roshan. The film stars Hrithik Roshan in the main dual lead role, alongside Priyanka Chopra, Naseeruddin Shah, Rekha, Sharat Saxena and Manini Mishra. It is the second instalment in the…",
+      "language": "Hindi",
+      "genre": "Action",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Rakesh Roshan",
+      "stars": "Hrithik Roshan, Priyanka Chopra"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Krrish",
+      "year": "2006",
+      "runtimeMinutes": 175,
+      "director": "Rakesh Roshan",
+      "overview": "Krrish (Hindi pronunciation: [krɪʃ]) is a 2006 Indian Hindi-language superhero action thriller film directed and produced by Rakesh Roshan. The film stars Hrithik Roshan in the main dual lead role, alongside Priyanka Chopra, Naseeruddin Shah, Rekha, Sharat Saxena and Manini Mishra. It is the second instalment in the…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Krrish",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/95/Krrish_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "3qa3L9rTEG0",
+        "title": "Krrish - Trailer",
+        "channel": "silverscreentrailer",
+        "durationSeconds": 104,
+        "score": 105
+      },
+      "description": "Subscribe to our Facebook page for movie news, trailers, reviews and other interesting posts.\nhttps://www.facebook.com/pages/Silver-Screen/1392392501042173?ref=hl\n\nDirected by Rakesh Roshan\nProduced by Rakesh Roshan\nScreenplay by Sachin Bhowmick\nRakesh Roshan\nAkash Khurana\nHoney Irani\nRobin Bhatt\nStory by Rakesh Roshan\nStarring Hrithik Roshan\nPriyanka Chopra\nRekha\nNaseeruddin Shah\nMusic by Songs:\nRajesh Roshan\nBackground score:\nSalim-Sulaiman\nCinematography Santosh Thundiyil\nEditing by Amitabh S"
+    }
+  },
   "phase": "candidates"
 }
