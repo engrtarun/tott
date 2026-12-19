@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:41:00.614Z",
   "now": "2026-12-19T02:41:00.614Z",
-  "updatedAt": "2026-12-19T03:19:43.897Z",
-  "expiresAt": "2026-12-19T03:39:43.897Z",
+  "updatedAt": "2026-12-19T03:19:50.971Z",
+  "expiresAt": "2026-12-19T03:39:50.971Z",
   "targetPublishAt": "2026-12-20T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1717,7 +1717,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Khoobsurat",
       "year": "2014",
@@ -1752,7 +1752,19 @@
         "score": 110
       },
       "description": "Subscribe to TRAILERS: http://bit.ly/sxaw6h\nSubscribe to COMING SOON: http://bit.ly/H2vZUn\nSubscribe to INDIE & FILM FESTIVALS: http://bit.ly/1wbkfYg\nLike us on FACEBOOK: http://goo.gl/dHs73\nFollow us on TWITTER: http://bit.ly/1ghOWmt\nKhoobsurat Official Trailer 1 (2014) - Sonam Kapoor Romantic Comedy HD\n\n\nRemake of 1980's Khoobsurat starred Ashok Kumar and Rekha with modern touch."
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "nBIW8V6pAZk",
+        "title": "Khoobsurat Full Movie | Sonam Kapoor, Fawad Khan | Superhit Romantic Comedy | Bollywood Box Office",
+        "channel": "Star Studios Premiere",
+        "durationSeconds": 7372,
+        "score": 95
+      },
+      "minutes": 123
+    },
+    "itemId": "up-mxtt8ouemgzm0x-khoobsurat"
   },
   "phase": "candidates"
 }
