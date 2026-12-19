@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:41:00.614Z",
   "now": "2026-12-19T02:41:00.614Z",
-  "updatedAt": "2026-12-19T02:52:06.098Z",
-  "expiresAt": "2026-12-19T03:12:06.098Z",
+  "updatedAt": "2026-12-19T02:56:07.766Z",
+  "expiresAt": "2026-12-19T03:16:07.766Z",
   "targetPublishAt": "2026-12-20T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 48,
       "accepted": 6,
-      "rejected": 17,
+      "rejected": 18,
       "published": 0,
       "failed": 0
     },
@@ -292,6 +292,18 @@
         "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-guzaarish.jpg",
         "trailerVideoId": "7J8doeXYY8Y",
         "movieVideoId": "5OmfPv662dM"
+      },
+      {
+        "title": "Tevar",
+        "year": "2015",
+        "action": "rejected",
+        "reason": "Asset gate rejected: youtube: poster URL returned HTTP 404; wikipedia 250x399 ref (quality 48): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message; youtube 1280x720 ref (quality 55): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "youtube: poster URL returned HTTP 404; wikipedia 250x399 ref (quality 48): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message; youtube 1280x720 ref (quality 55): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "gqopwNJthh8",
+        "movieVideoId": "wILgIhWgfDg"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1650,62 +1662,6 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Tevar",
-      "year": "2015",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Tevar",
-      "year": "2015",
-      "description": "Tevar (transl. Attitude) is a 2015 Indian Hindi-language action film directed by debutante Amit Ravindernath Sharma and produced by Boney Kapoor, Sanjay Kapoor, Sunil Lulla, Naresh Agarwal and Sunil Manchanda, based on an adapted script by Sharma and Shantanu Shrivastav. An official remake of the 2003 Telugu film…",
-      "language": "Hindi",
-      "genre": "Feature Film Soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Amit Ravindernath Sharma"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Tevar",
-      "year": "2015",
-      "runtimeMinutes": 159,
-      "director": "Amit Ravindernath Sharma",
-      "overview": "Tevar (transl. Attitude) is a 2015 Indian Hindi-language action film directed by debutante Amit Ravindernath Sharma and produced by Boney Kapoor, Sanjay Kapoor, Sunil Lulla, Naresh Agarwal and Sunil Manchanda, based on an adapted script by Sharma and Shantanu Shrivastav. An official remake of the 2003 Telugu film…",
-      "language": "Hindi",
-      "genre": "Feature Film Soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Tevar",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/6c/Tevar_Official_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "gqopwNJthh8",
-        "title": "The Real Tevar (Srimanthudu) Hindi Dubbed Movie Trailer |Mahesh Babu | Shruti Haasan | Avinash Singh",
-        "channel": "Avinash Singh Creations",
-        "durationSeconds": 114,
-        "score": 115
-      },
-      "description": "Here it is re-created hindi dubbed trailer for Industry Hit #Srimanthudu​ which was re-titled in hindi version as The Real Tiger. Film stars #Superstar​ #MaheshBabu​\n#ShrutiHaasan​ #JagapathiBabu​\n\nEdited by Avinash Singh under Avinash Singh Creations\n\n➤ We here bring the best Cinema related content for the Movie Lovers. \n\n     Content of channel:\n         ● Latest south Indian movie updates\n         ● South Indian hindi dubbed movies release dates\n         ● South Indian movie reviews in hindi "
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "wILgIhWgfDg",
-        "title": "Tevar (2015) Full Hindi Movie 4K/8K | Arjun Kapoor, Sonakshi Sinha, Manoj Bajpayee | Action | Comedy",
-        "channel": "Eros Universe Big Picture",
-        "durationSeconds": 9047,
-        "score": 100
-      },
-      "minutes": 151
-    },
-    "itemId": "up-mxtt8ouemgzm0x-tevar"
-  },
+  "pending": null,
   "phase": "candidates"
 }
