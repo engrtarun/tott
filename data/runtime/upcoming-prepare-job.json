@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:41:00.614Z",
   "now": "2026-12-19T02:41:00.614Z",
-  "updatedAt": "2026-12-19T02:45:13.221Z",
-  "expiresAt": "2026-12-19T03:05:13.221Z",
+  "updatedAt": "2026-12-19T02:45:18.103Z",
+  "expiresAt": "2026-12-19T03:05:18.103Z",
   "targetPublishAt": "2026-12-20T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 16,
-      "accepted": 1,
+      "accepted": 2,
       "rejected": 10,
       "published": 0,
       "failed": 0
@@ -170,6 +170,15 @@
         ],
         "trailerVideoId": "kvvTIuoc8_g",
         "movieVideoId": "0wMM2rH1uTs"
+      },
+      {
+        "title": "3 Idiots",
+        "year": "2009",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 110) and free/embeddable full movie (171m, score 100)",
+        "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-3-idiots.jpg",
+        "trailerVideoId": "K0eDlFX9GMc",
+        "movieVideoId": "lWvqPZeL8Lw"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1028,6 +1037,57 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-mxtt8ouemgzm0x-3-idiots",
+      "title": "3 Idiots",
+      "year": "2009",
+      "description": "3 Idiots is a 2009 Indian Hindi-language coming-of-age comedy-drama film written, edited and directed by Rajkumar Hirani, co-written by Abhijat Joshi and produced by Vidhu Vinod Chopra. The film stars Aamir Khan, R. Madhavan and Sharman Joshi in the title roles, while Kareena Kapoor, Boman Irani, Mona Singh and Omi…",
+      "language": "Hindi",
+      "genre": "Comedy",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Rajkumar Hirani",
+      "stars": "Aamir Khan, R. Madhavan",
+      "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-3-idiots.jpg",
+      "trailerVideoId": "K0eDlFX9GMc",
+      "movieVideoId": "lWvqPZeL8Lw",
+      "publishAt": "2026-12-20T02:30:00.000Z",
+      "preparedAt": "2026-12-19T02:41:00.614Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "workflow-dispatch"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxtt8ouemgzm0x-3-idiots.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from youtube reference (1280x720)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://i.ytimg.com/vi/K0eDlFX9GMc/maxresdefault.jpg"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "K0eDlFX9GMc",
+          "title": "3 Idiots | OFFICIAL trailer #1 US/indian (2009)",
+          "channel": "moviemaniacsDE",
+          "durationSeconds": 177,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "lWvqPZeL8Lw",
+          "title": "3 Idiots 2009[ HD  FULL MOVIE ]",
+          "channel": "CINEMA",
+          "durationSeconds": 10266,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1042,69 +1102,13 @@
     "Lm8p5rlrSkY",
     "VSuF_hK3qMI",
     "3NQRhE772b0",
-    "X22mQWTch2A"
+    "X22mQWTch2A",
+    "K0eDlFX9GMc",
+    "lWvqPZeL8Lw"
   ],
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "3 Idiots",
-      "year": "2009",
-      "description": "Three engineering students navigate college life, friendship, and societal pressure.",
-      "language": "Hindi",
-      "genre": "Comedy",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Rajkumar Hirani",
-      "stars": "Aamir Khan, R. Madhavan"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "3 Idiots",
-      "year": "2009",
-      "description": "3 Idiots is a 2009 Indian Hindi-language coming-of-age comedy-drama film written, edited and directed by Rajkumar Hirani, co-written by Abhijat Joshi and produced by Vidhu Vinod Chopra. The film stars Aamir Khan, R. Madhavan and Sharman Joshi in the title roles, while Kareena Kapoor, Boman Irani, Mona Singh and Omi…",
-      "language": "Hindi",
-      "genre": "Comedy",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Rajkumar Hirani",
-      "stars": "Aamir Khan, R. Madhavan"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "3 Idiots",
-      "year": "2009",
-      "runtimeMinutes": 171,
-      "director": "Rajkumar Hirani",
-      "overview": "3 Idiots is a 2009 Indian Hindi-language coming-of-age comedy-drama film written, edited and directed by Rajkumar Hirani, co-written by Abhijat Joshi and produced by Vidhu Vinod Chopra. The film stars Aamir Khan, R. Madhavan and Sharman Joshi in the title roles, while Kareena Kapoor, Boman Irani, Mona Singh and Omi…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/3_Idiots",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/df/3_idiots_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "K0eDlFX9GMc",
-        "title": "3 Idiots | OFFICIAL trailer #1 US/indian (2009)",
-        "channel": "moviemaniacsDE",
-        "durationSeconds": 177,
-        "score": 110
-      },
-      "description": "US-indian Trailer \"Three idiots\"\r\nGenre: Bollywood / musical\r\nRegie / directed by: Rajkumar Hirani\r\nDarsteller / cast: Aamir Khan, Kareena Kapoor, Boman Irani, Madhavan, Sharman Joshi, Omi Vaidya, Javed Jaffrey, Akhil Mishra, Mona Singh\r\n\r\nKinostart Deutschland: 2010\r\nKinostart USA: December 25th, 2009\r\noffizielle Filmsite: http://idiotsacademy.zapak.com/idiotsmain.php\r\n\r\nVerwendung mit freundlicher Genehmigung von Reliance Big Pictures\r\nused with authorization"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "lWvqPZeL8Lw",
-        "title": "3 Idiots 2009[ HD  FULL MOVIE ]",
-        "channel": "CINEMA",
-        "durationSeconds": 10266,
-        "score": 100
-      },
-      "minutes": 171
-    },
-    "itemId": "up-mxtt8ouemgzm0x-3-idiots"
-  },
+  "pending": null,
   "phase": "candidates"
 }
