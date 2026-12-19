@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:41:00.614Z",
   "now": "2026-12-19T02:41:00.614Z",
-  "updatedAt": "2026-12-19T02:42:38.982Z",
-  "expiresAt": "2026-12-19T03:02:38.982Z",
+  "updatedAt": "2026-12-19T02:42:43.614Z",
+  "expiresAt": "2026-12-19T03:02:43.614Z",
   "targetPublishAt": "2026-12-20T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 16,
-      "accepted": 0,
+      "accepted": 1,
       "rejected": 3,
       "published": 0,
       "failed": 0
@@ -70,6 +70,15 @@
           "movie JpU9U08sA_M: upload title has no explicit Full Movie marker; runtime 81m is 60% of the verified 136m film runtime; no Hindi title/description/audio signal for English pick"
         ],
         "trailerVideoId": "vKQi3bBA1y8"
+      },
+      {
+        "title": "Baahubali: The Beginning",
+        "year": "2015",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 120) and free/embeddable full movie (159m, score 100)",
+        "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-baahubali-the-beginning.jpg",
+        "trailerVideoId": "3NQRhE772b0",
+        "movieVideoId": "X22mQWTch2A"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -963,7 +972,59 @@
     "thematrix",
     "baahubalithebeginning"
   ],
-  "accepted": [],
+  "accepted": [
+    {
+      "id": "up-mxtt8ouemgzm0x-baahubali-the-beginning",
+      "title": "Baahubali: The Beginning",
+      "year": "2015",
+      "description": "Baahubali: The Beginning is a 2015 Indian epic action film co-written and directed by S. S. Rajamouli, and produced by Shobu Yarlagadda and Prasad Devineni under Arka Media Works. Produced in the Telugu film industry, the film was shot in both Telugu and Tamil languages. It features Prabhas in a dual role alongside…",
+      "language": "Telugu",
+      "genre": "Action",
+      "quality": "1080p",
+      "tags": [],
+      "director": "S. S. Rajamouli",
+      "stars": "Prabhas, Rana Daggubati",
+      "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-baahubali-the-beginning.jpg",
+      "trailerVideoId": "3NQRhE772b0",
+      "movieVideoId": "X22mQWTch2A",
+      "publishAt": "2026-12-20T02:30:00.000Z",
+      "preparedAt": "2026-12-19T02:41:00.614Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "workflow-dispatch"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxtt8ouemgzm0x-baahubali-the-beginning.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from youtube reference (1280x720)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://i.ytimg.com/vi/3NQRhE772b0/maxresdefault.jpg"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "3NQRhE772b0",
+          "title": "Baahubali - The Beginning | Official Trailer | Prabhas, Rana Daggubati, SS Rajamouli",
+          "channel": "Baahubali Movie",
+          "durationSeconds": 126,
+          "score": 120
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "X22mQWTch2A",
+          "title": "Baahubali: The Beginning Full Movie In Hindi Dubbed | Prabhas | Anushka | Tamanna",
+          "channel": "CGICinema",
+          "durationSeconds": 9563,
+          "score": 100
+        }
+      }
+    }
+  ],
   "usedVideoIds": [
     "Kz-ymKdSMTQ",
     "EfNAOr9pg8Q",
@@ -974,69 +1035,13 @@
     "8hP9D6kZseM",
     "uecADKc-th0",
     "Lm8p5rlrSkY",
-    "VSuF_hK3qMI"
+    "VSuF_hK3qMI",
+    "3NQRhE772b0",
+    "X22mQWTch2A"
   ],
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Baahubali: The Beginning",
-      "year": "2015",
-      "description": "A young man discovers his royal lineage and battles to reclaim his kingdom.",
-      "language": "Telugu",
-      "genre": "Action",
-      "quality": "1080p",
-      "tags": [],
-      "director": "S. S. Rajamouli",
-      "stars": "Prabhas, Rana Daggubati"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Baahubali: The Beginning",
-      "year": "2015",
-      "description": "Baahubali: The Beginning is a 2015 Indian epic action film co-written and directed by S. S. Rajamouli, and produced by Shobu Yarlagadda and Prasad Devineni under Arka Media Works. Produced in the Telugu film industry, the film was shot in both Telugu and Tamil languages. It features Prabhas in a dual role alongside…",
-      "language": "Telugu",
-      "genre": "Action",
-      "quality": "1080p",
-      "tags": [],
-      "director": "S. S. Rajamouli",
-      "stars": "Prabhas, Rana Daggubati"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Baahubali: The Beginning",
-      "year": "2015",
-      "runtimeMinutes": 158,
-      "director": "S. S. Rajamouli",
-      "overview": "Baahubali: The Beginning is a 2015 Indian epic action film co-written and directed by S. S. Rajamouli, and produced by Shobu Yarlagadda and Prasad Devineni under Arka Media Works. Produced in the Telugu film industry, the film was shot in both Telugu and Tamil languages. It features Prabhas in a dual role alongside…",
-      "language": "Telugu Tamil",
-      "url": "https://en.wikipedia.org/wiki/Baahubali%3A_The_Beginning",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/5/5f/Baahubali_The_Beginning_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "3NQRhE772b0",
-        "title": "Baahubali - The Beginning | Official Trailer | Prabhas, Rana Daggubati, SS Rajamouli",
-        "channel": "Baahubali Movie",
-        "durationSeconds": 126,
-        "score": 120
-      },
-      "description": "SS Rajamouli's Baahubali - The Beginning Trailer\n\nBaahubali is an upcoming Indian movie that is simultaneously being shot in Telugu and Tamil. The film will also be dubbed in Hindi, Malayalam and in several other foreign languages.\n\nStarring : Prabhas as Sivudu & Baahubali, Rana Daggubati as Bhallaladeva, Anushka Shetty as Devasena, Tamannaah as Avanthika with Ramya Krishna, Nasser, Sathyaraj, Kiccha Sudeepa, Adivi Sesh, Rakesh Varre, Meka Ramakrishna.\n\nCrew: \nScreenplay & Direction: S.S. Rajamo"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "X22mQWTch2A",
-        "title": "Baahubali: The Beginning Full Movie In Hindi Dubbed | Prabhas | Anushka | Tamanna",
-        "channel": "CGICinema",
-        "durationSeconds": 9563,
-        "score": 100
-      },
-      "minutes": 159
-    },
-    "itemId": "up-mxtt8ouemgzm0x-baahubali-the-beginning"
-  },
+  "pending": null,
   "phase": "candidates"
 }
