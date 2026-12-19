@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:41:00.614Z",
   "now": "2026-12-19T02:41:00.614Z",
-  "updatedAt": "2026-12-19T02:48:47.216Z",
-  "expiresAt": "2026-12-19T03:08:47.216Z",
+  "updatedAt": "2026-12-19T02:49:30.820Z",
+  "expiresAt": "2026-12-19T03:09:30.820Z",
   "targetPublishAt": "2026-12-20T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -288,15 +288,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Guzaarish",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Tevar",
       "year": "2015",
@@ -1320,7 +1311,8 @@
     "chiyaanvikrami",
     "hamariadhurikahani",
     "phantom",
-    "tanuwedsmanureturns"
+    "tanuwedsmanureturns",
+    "guzaarish"
   ],
   "accepted": [
     {
@@ -1604,6 +1596,51 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Guzaarish",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Guzaarish",
+      "year": "2010",
+      "description": "Guzaarish (transl. Request) is a 2010 Indian Hindi-language romantic drama film written, composed, produced, and directed by Sanjay Leela Bhansali. The film stars Hrithik Roshan and Aishwarya Rai Bachchan in the lead roles, while Shernaz Patel, Aditya Roy Kapur, Monikangana Dutta, Suhel Seth, Swara Bhaskar, and…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Sanjay Leela Bhansali",
+      "stars": "Hrithik Roshan Aishwarya Rai Bachchan"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Guzaarish",
+      "year": "2010",
+      "runtimeMinutes": 126,
+      "director": "Sanjay Leela Bhansali",
+      "stars": "Hrithik Roshan Aishwarya Rai Bachchan",
+      "overview": "Guzaarish (transl. Request) is a 2010 Indian Hindi-language romantic drama film written, composed, produced, and directed by Sanjay Leela Bhansali. The film stars Hrithik Roshan and Aishwarya Rai Bachchan in the lead roles, while Shernaz Patel, Aditya Roy Kapur, Monikangana Dutta, Suhel Seth, Swara Bhaskar, and Makrand…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Guzaarish_(film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/81/Guzaarish_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "7J8doeXYY8Y",
+        "title": "Guzaarish Trailer | Hrithik Roshan, Aishwarya Rai Bachchan, Aditya Roy Kapur | UTV Motion Pictures",
+        "channel": "Wonderlik Studios",
+        "durationSeconds": 97,
+        "score": 105
+      },
+      "description": "Guzaarish (2010), directed by Sanjay Leela Bhansali, is an emotional journey of love, resilience, and the right to live with dignity. Starring Hrithik Roshan and Aishwarya Rai, this critically acclaimed film tells the story of a magician-turned-paraplegic and his inspiring fight for his right to die.\n\nThis is a fan-made trailer for the timeless Bollywood masterpiece Guzaarish. It celebrates the film's breathtaking visuals, heartfelt performances, and inspiring story. Let me know your thoughts in"
+    }
+  },
   "phase": "candidates"
 }
