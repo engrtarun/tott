@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:41:00.614Z",
   "now": "2026-12-19T02:41:00.614Z",
-  "updatedAt": "2026-12-19T02:46:37.846Z",
-  "expiresAt": "2026-12-19T03:06:37.846Z",
+  "updatedAt": "2026-12-19T02:46:43.561Z",
+  "expiresAt": "2026-12-19T03:06:43.561Z",
   "targetPublishAt": "2026-12-20T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 16,
       "accepted": 3,
-      "rejected": 12,
+      "rejected": 13,
       "published": 0,
       "failed": 0
     },
@@ -216,6 +216,16 @@
           "movie joMswLOcaXE: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for French pick; title is missing \"The Intouchables\""
         ],
         "trailerVideoId": "34WIbmXkewU"
+      },
+      {
+        "title": "Crouching Tiger, Hidden Dragon",
+        "year": "2000",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie 8xNzVm8CfRk: upload title has no explicit Full Movie marker; upload description contains review/explainer/commentary markers; no Hindi title/description/audio signal for Mandarin pick",
+        "failures": [
+          "movie 8xNzVm8CfRk: upload title has no explicit Full Movie marker; upload description contains review/explainer/commentary markers; no Hindi title/description/audio signal for Mandarin pick"
+        ],
+        "trailerVideoId": "-jTdOdcMKoY"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1158,52 +1168,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Crouching Tiger, Hidden Dragon",
-      "year": "2000",
-      "description": "Two warriors pursue a stolen sword while confronting love and destiny.",
-      "language": "Mandarin",
-      "genre": "Martial Arts",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Ang Lee",
-      "stars": "Chow Yun-fat, Michelle Yeoh"
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "Crouching Tiger, Hidden Dragon",
-      "year": "2000",
-      "description": "Crouching Tiger, Hidden Dragon is a 2000 wuxia film directed by Ang Lee and written for the screen by Wang Hui-ling, James Schamus, and Tsai Kuo-jung. It is based on the Chinese novel of the same name, serialized between 1941 and 1942 by Wang Dulu, the fourth part of his Crane-Iron Series. It stars Chow Yun-fat…",
-      "language": "Mandarin",
-      "genre": "Martial Arts",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Ang Lee",
-      "stars": "Chow Yun-fat, Michelle Yeoh"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Crouching Tiger, Hidden Dragon",
-      "year": "2000",
-      "runtimeMinutes": 120,
-      "director": "Ang Lee",
-      "overview": "Crouching Tiger, Hidden Dragon is a 2000 wuxia film directed by Ang Lee and written for the screen by Wang Hui-ling, James Schamus, and Tsai Kuo-jung. It is based on the Chinese novel of the same name, serialized between 1941 and 1942 by Wang Dulu, the fourth part of his Crane-Iron Series. It stars Chow Yun-fat…",
-      "language": "Mandarin",
-      "url": "https://en.wikipedia.org/wiki/Crouching_Tiger%2C_Hidden_Dragon",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/27/Crouching_Tiger%2C_Hidden_Dragon_%28Chinese_poster%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "-jTdOdcMKoY",
-        "title": "Crouching Tiger, Hidden Dragon (2000) Trailer #1 | Movieclips Classic Trailers",
-        "channel": "Rotten Tomatoes Classic Trailers",
-        "durationSeconds": 124,
-        "score": 105
-      },
-      "description": "Check out the official Crouching Tiger, Hidden Dragon (2000) Trailer starring Yun-Fat Chow! Let us know what you think in the comments below.\n► Watch on FandangoNOW: https://www.fandangonow.com/details/movie/crouching-tiger-hidden-dragon-2000/1MVae032f0e762c9e0655fa109f682b91c3?ele=searchresult&elc=crouching%20&eli=0&eci=movies&cmp=MCYT_YouTube_Desc \n\nSubscribe to the channel and click the bell icon to stay up to date on all your favorite movies. \n\nStarring: Yun-Fat Chow, Michelle Yeoh, Ziyi Zha"
-    }
-  },
-  "phase": "candidates"
+  "pending": null,
+  "phase": "discover"
 }
