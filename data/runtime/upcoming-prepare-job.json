@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-19T02:28:27.545Z",
   "now": "2026-12-19T02:28:27.545Z",
-  "updatedAt": "2026-12-19T02:29:07.907Z",
-  "expiresAt": "2026-12-19T02:49:07.907Z",
+  "updatedAt": "2026-12-19T02:29:13.464Z",
+  "expiresAt": "2026-12-19T02:49:13.464Z",
   "targetPublishAt": "2026-12-19T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 15,
       "accepted": 0,
-      "rejected": 6,
+      "rejected": 7,
       "published": 0,
       "failed": 0
     },
@@ -90,24 +90,22 @@
           "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
           "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
         ]
+      },
+      {
+        "title": "Gladiator",
+        "year": "2000",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer P5ieIbInFpg: metadata unavailable",
+        "failures": [
+          "trailer P5ieIbInFpg: metadata unavailable",
+          "trailer TcYIqlBihW4: metadata unavailable",
+          "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Gladiator",
-      "year": "2000",
-      "description": "A betrayed Roman general seeks vengeance as a gladiator in the arena.",
-      "language": "English",
-      "genre": "Action",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Ridley Scott",
-      "stars": "Russell Crowe, Joaquin Phoenix"
-    },
     {
       "title": "Baahubali 2: The Conclusion",
       "year": "2017",
@@ -947,7 +945,8 @@
     "thematrix",
     "baahubalithebeginning",
     "dilwaledulhanialejayenge",
-    "oldboy"
+    "oldboy",
+    "gladiator"
   ],
   "accepted": [],
   "usedVideoIds": [
