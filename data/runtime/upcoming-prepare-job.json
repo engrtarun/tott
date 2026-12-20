@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T07:01:34.816Z",
-  "expiresAt": "2026-12-20T07:21:34.816Z",
+  "updatedAt": "2026-12-20T07:01:37.646Z",
+  "expiresAt": "2026-12-20T07:21:37.646Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 39,
-      "accepted": 6,
+      "accepted": 7,
       "rejected": 23,
       "published": 0,
       "failed": 0
@@ -346,6 +346,15 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Dostana 2008\" (2008) on Wikipedia"
         ]
+      },
+      {
+        "title": "EMI",
+        "year": "2008",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 110) and free/embeddable full movie (128m, score 100)",
+        "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-emi.jpg",
+        "trailerVideoId": "YO-ASYST24Q",
+        "movieVideoId": "bPyc01Obg78"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1544,6 +1553,56 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-mxvhoth1zfyuwh-emi",
+      "title": "EMI",
+      "year": "2008",
+      "description": "EMI (Extension: Easy Monthly Installment - Liya Hai Toh Chukana Padega!) (transl. If you have taken EMI then you will have to pay it) is a 2008 Indian Hindi-language social comedy film directed by Saurabh Kabra, starring Sanjay Dutt, Arjun Rampal, Urmila Matondkar and Malaika Arora.",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Saurabh Kabra",
+      "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-emi.jpg",
+      "trailerVideoId": "YO-ASYST24Q",
+      "movieVideoId": "bPyc01Obg78",
+      "publishAt": "2026-12-21T02:30:00.000Z",
+      "preparedAt": "2026-12-20T06:53:10.069Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxvhoth1zfyuwh-emi.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (242x351)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/d/de/Themovie22.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "YO-ASYST24Q",
+          "title": "EMI (Every Month Insecure) | Official Trailer | Katha Sudha | Premieres Mar 8 on ETV Win",
+          "channel": "Etv Win Originals",
+          "durationSeconds": 70,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "bPyc01Obg78",
+          "title": "EMI: Liya Hai To Chukana Padega movie | EMI (2008) Full hindi Movie | Hindi BlockBuster Movie",
+          "channel": "Filmy Action",
+          "durationSeconds": 7685,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1584,66 +1643,13 @@
     "oLbw_lUrYPw",
     "-eRcrj5CzPc",
     "2vwkAubevTY",
-    "jz5YLpKPdwc"
+    "jz5YLpKPdwc",
+    "YO-ASYST24Q",
+    "bPyc01Obg78"
   ],
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "EMI",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "EMI",
-      "year": "2008",
-      "description": "EMI (Extension: Easy Monthly Installment - Liya Hai Toh Chukana Padega!) (transl. If you have taken EMI then you will have to pay it) is a 2008 Indian Hindi-language social comedy film directed by Saurabh Kabra, starring Sanjay Dutt, Arjun Rampal, Urmila Matondkar and Malaika Arora.",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Saurabh Kabra"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "EMI",
-      "year": "2008",
-      "director": "Saurabh Kabra",
-      "overview": "EMI (Extension: Easy Monthly Installment - Liya Hai Toh Chukana Padega!) (transl. If you have taken EMI then you will have to pay it) is a 2008 Indian Hindi-language social comedy film directed by Saurabh Kabra, starring Sanjay Dutt, Arjun Rampal, Urmila Matondkar and Malaika Arora.",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/EMI_(film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/de/Themovie22.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "YO-ASYST24Q",
-        "title": "EMI (Every Month Insecure) | Official Trailer | Katha Sudha | Premieres Mar 8 on ETV Win",
-        "channel": "Etv Win Originals",
-        "durationSeconds": 70,
-        "score": 110
-      },
-      "description": "EMI – Every Month Insecure\n\nWhen a sudden job loss shatters their carefully built life, a young couple finds themselves drowning in EMIs, expectations, and an unexpected pregnancy.\n\n📅 Premieres March 8\n📺 From Katha Sudha, only on ETV Win\n\n🎭 Cast\n\nAbhinav Manikanta\nNeha Pathan\nNaveen\nDuvvasi Mohan\nRadha Krishna Telu\nDeepak Merla\nSarkar\n\n🎬 Crew\n\nDirected by – Kiran Thumma\nProducer – Kiran Thumma\nCreative Producer – Pramadesh V\nWriter – Kiran Thumma\nMusic – Naren RK Siddarth\nExecutive Producer "
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "bPyc01Obg78",
-        "title": "EMI: Liya Hai To Chukana Padega movie | EMI (2008) Full hindi Movie | Hindi BlockBuster Movie",
-        "channel": "Filmy Action",
-        "durationSeconds": 7685,
-        "score": 100
-      },
-      "minutes": 128
-    },
-    "itemId": "up-mxvhoth1zfyuwh-emi"
-  },
+  "pending": null,
   "phase": "candidates"
 }
