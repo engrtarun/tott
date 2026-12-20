@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T06:58:24.928Z",
-  "expiresAt": "2026-12-20T07:18:24.928Z",
+  "updatedAt": "2026-12-20T06:58:54.894Z",
+  "expiresAt": "2026-12-20T07:18:54.894Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 39,
       "accepted": 4,
-      "rejected": 16,
+      "rejected": 17,
       "published": 0,
       "failed": 0
     },
@@ -250,20 +250,20 @@
         "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-rowdy-rathore.jpg",
         "trailerVideoId": "zVl1Jw1DUDc",
         "movieVideoId": "ey-B7T1yDoA"
+      },
+      {
+        "title": "Players 2012",
+        "year": "2012",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Players 2012\" (2012) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Players 2012\" (2012) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Players 2012",
-      "year": "2012",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Tere Naal Love Ho Gaya 2012",
       "year": "2012",
@@ -1221,7 +1221,8 @@
     "omg2012",
     "barfi",
     "gangsofwasseypur",
-    "rowdyrathore"
+    "rowdyrathore",
+    "players2012"
   ],
   "accepted": [
     {
