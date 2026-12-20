@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T06:55:05.792Z",
-  "expiresAt": "2026-12-20T07:15:05.792Z",
+  "updatedAt": "2026-12-20T06:55:48.558Z",
+  "expiresAt": "2026-12-20T07:15:48.558Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -152,15 +152,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Tevar",
-      "year": "2015",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Gabbar Is Back 2015",
       "year": "2015",
@@ -1206,7 +1197,8 @@
     "munnabhaimbbs",
     "lagaanonceuponatimeinindia",
     "bajrangibhaijaan",
-    "welcomeback"
+    "welcomeback",
+    "tevar"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1240,6 +1232,50 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Tevar",
+      "year": "2015",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Tevar",
+      "year": "2015",
+      "description": "Tevar (transl. Attitude) is a 2015 Indian Hindi-language action film directed by debutante Amit Ravindernath Sharma and produced by Boney Kapoor, Sanjay Kapoor, Sunil Lulla, Naresh Agarwal and Sunil Manchanda, based on an adapted script by Sharma and Shantanu Shrivastav. An official remake of the 2003 Telugu film…",
+      "language": "Hindi",
+      "genre": "Feature Film Soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Amit Ravindernath Sharma"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Tevar",
+      "year": "2015",
+      "runtimeMinutes": 159,
+      "director": "Amit Ravindernath Sharma",
+      "overview": "Tevar (transl. Attitude) is a 2015 Indian Hindi-language action film directed by debutante Amit Ravindernath Sharma and produced by Boney Kapoor, Sanjay Kapoor, Sunil Lulla, Naresh Agarwal and Sunil Manchanda, based on an adapted script by Sharma and Shantanu Shrivastav. An official remake of the 2003 Telugu film…",
+      "language": "Hindi",
+      "genre": "Feature Film Soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Tevar",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/6c/Tevar_Official_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "LvMpWn2CNzs",
+        "title": "Tevar (Official Trailer) | Arjun Kapoor, Sonakshi Sinha & Manoj Bajpayee",
+        "channel": "Eros Universe",
+        "durationSeconds": 159,
+        "score": 110
+      },
+      "description": "Stream & watch back to back Full Movies only on Eros Now - https://goo.gl/GfuYux\n\nDownload all the \"Tevar\" uncut Best Movie Scenes and songs here - http://tzeros.co/Me8i7G?Tevar\n\nClick Here for NH10 Full Movie ☛http://bit.ly/NH10FullMovieOnline\n\nTevar Dekh! Check out the official trailer of Boney Kapoor’s 'Tevar'.\nStarring: Arjun Kapoor, Sonakshi Sinha & Manoj Bajpayee Directed by: Amit Sharma\nProduced by: Sanjay Kapoor Films & Presented by Eros International.\n\nFor Mobile Downloads Visit : m.ero"
+    }
+  },
   "phase": "candidates"
 }
