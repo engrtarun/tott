@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T06:56:58.636Z",
-  "expiresAt": "2026-12-20T07:16:58.636Z",
+  "updatedAt": "2026-12-20T06:57:01.672Z",
+  "expiresAt": "2026-12-20T07:17:01.672Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 39,
-      "accepted": 1,
+      "accepted": 2,
       "rejected": 12,
       "published": 0,
       "failed": 0
@@ -186,6 +186,15 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Issak Taari - \"I\" 2015 South\" (2015) on Wikipedia"
         ]
+      },
+      {
+        "title": "Drishyam",
+        "year": "2013",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 110) and free/embeddable full movie (151m, score 87)",
+        "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-drishyam.jpg",
+        "trailerVideoId": "64xJLmcA2K8",
+        "movieVideoId": "MRuOa7D9-3c"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1257,6 +1266,57 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-mxvhoth1zfyuwh-drishyam",
+      "title": "Drishyam",
+      "year": "2013",
+      "description": "Drishyam (transl. Visual) is a 2013 Indian Malayalam-language crime thriller film written and directed by Jeethu Joseph. It stars Mohanlal alongside Meena, Ansiba Hassan, Esther Anil, Kalabhavan Shajohn, Asha Sharath, Siddique, Roshan Basheer and Neeraj Madhav. The film was produced by Antony Perumbavoor under…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Jeethu Joseph",
+      "stars": "Mohanlal",
+      "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-drishyam.jpg",
+      "trailerVideoId": "64xJLmcA2K8",
+      "movieVideoId": "MRuOa7D9-3c",
+      "publishAt": "2026-12-21T02:30:00.000Z",
+      "preparedAt": "2026-12-20T06:53:10.069Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxvhoth1zfyuwh-drishyam.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from imdb reference (660x865)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://m.media-amazon.com/images/M/MV5BM2MwMjNlNjctYjA2ZS00ZDA4LWJmNTYtODg5NDY1YzQzZDg2XkEyXkFqcGc@._V1_.jpg"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "64xJLmcA2K8",
+          "title": "Drishyam - Official Trailer | Starring Ajay Devgn, Tabu & Shriya Saran",
+          "channel": "Panorama Studios",
+          "durationSeconds": 188,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "MRuOa7D9-3c",
+          "title": "Drishyam Malayalam Superhit Thriller Full Length HD Movie | Mohanlal | Meena | Super Bengali Films",
+          "channel": "SUPER FILMS",
+          "durationSeconds": 9066,
+          "score": 87
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1287,69 +1347,13 @@
     "pOreDBy1YfI",
     "nBIW8V6pAZk",
     "LvMpWn2CNzs",
-    "ndb0CrQg0v4"
+    "ndb0CrQg0v4",
+    "64xJLmcA2K8",
+    "MRuOa7D9-3c"
   ],
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Drishyam",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Drishyam",
-      "year": "2013",
-      "description": "Drishyam (transl. Visual) is a 2013 Indian Malayalam-language crime thriller film written and directed by Jeethu Joseph. It stars Mohanlal alongside Meena, Ansiba Hassan, Esther Anil, Kalabhavan Shajohn, Asha Sharath, Siddique, Roshan Basheer and Neeraj Madhav. The film was produced by Antony Perumbavoor under…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Jeethu Joseph",
-      "stars": "Mohanlal"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Drishyam",
-      "year": "2013",
-      "runtimeMinutes": 164,
-      "director": "Jeethu Joseph",
-      "stars": "Mohanlal",
-      "overview": "Drishyam (transl. Visual) is a 2013 Indian Malayalam-language crime thriller film written and directed by Jeethu Joseph. It stars Mohanlal alongside Meena, Ansiba Hassan, Esther Anil, Kalabhavan Shajohn, Asha Sharath, Siddique, Roshan Basheer and Neeraj Madhav. The film was produced by Antony Perumbavoor under…",
-      "language": "Malayalam",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Drishyam",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/9e/DrishyamMovie.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "64xJLmcA2K8",
-        "title": "Drishyam - Official Trailer | Starring Ajay Devgn, Tabu & Shriya Saran",
-        "channel": "Panorama Studios",
-        "durationSeconds": 188,
-        "score": 110
-      },
-      "description": "Visuals Can Be Deceptive.\nPresenting the much awaited trailer of Drishyam, starring Ajay Devgn, Tabu and Shriya Saran.\n\nA Viacom18 Motion Pictures Presentation\nA Panorama Studios and Viacom18 Motion Pictures production\nProduced by - Kumar Mangat Pathak, Viacom18 Motion Pictures, Abhishek Pathak.\nReleasing 31st July, 2015.\n\nLike us - http://www.fb.com/DrishyamTheFilm\nFollow us - http://www.twitter.com/DrishyamTheFilm\nSubscribe us - https://youtube.com/wideframeofficial"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "MRuOa7D9-3c",
-        "title": "Drishyam Malayalam Superhit Thriller Full Length HD Movie | Mohanlal | Meena | Super Bengali Films",
-        "channel": "SUPER FILMS",
-        "durationSeconds": 9066,
-        "score": 87
-      },
-      "minutes": 151
-    },
-    "itemId": "up-mxvhoth1zfyuwh-drishyam"
-  },
+  "pending": null,
   "phase": "candidates"
 }
