@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T07:01:06.431Z",
-  "expiresAt": "2026-12-20T07:21:06.431Z",
+  "updatedAt": "2026-12-20T07:01:09.974Z",
+  "expiresAt": "2026-12-20T07:21:09.974Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1544,7 +1544,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Chori Chori",
       "year": "1956",
@@ -1578,7 +1578,19 @@
         "score": 120
       },
       "description": "\"Chori Chori Chupke Chupke\" चोरी चोरी चुपके चुपके #Khesari Lal Yadav New Superhit Bhojpuri Movie Trailer 2021 #Sahar Afsha #खेसारी लाल यादव New Bhojpuri Trailer 2021 #Deepak Sinha, #Sanjay Mahanand #Enterr10Rangeela \nFilm Movie: \"Chori Chori Chupke Chupke\" चोरी चोरी चुपके चुपके 2021\nStar Cast: Khesari Lal Yadav, Sahar Afsha, Deepak Sinha, Sanjay Mahanand ( #खेसारी लाल यादव, #सहर अफशा )\nProduced By- Abhay Sinha, Prashant Jammuwala, Nishant Ujjwal\nPresenter: Yash Films Pvt. Ltd.\nDirector: Rajnish "
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "jz5YLpKPdwc",
+        "title": "Chori Chori, 1956 | Full Colorized Hindi Movie",
+        "channel": "Vibrant Heritage",
+        "durationSeconds": 9144,
+        "score": 100
+      },
+      "minutes": 152
+    },
+    "itemId": "up-mxvhoth1zfyuwh-chori-chori"
   },
   "phase": "candidates"
 }
