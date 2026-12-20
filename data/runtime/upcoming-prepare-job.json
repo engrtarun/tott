@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T06:57:43.555Z",
-  "expiresAt": "2026-12-20T07:17:43.555Z",
+  "updatedAt": "2026-12-20T06:57:46.733Z",
+  "expiresAt": "2026-12-20T07:17:46.733Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1411,7 +1411,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Gangs of Wasseypur",
       "year": "2012",
@@ -1445,7 +1445,19 @@
         "score": 120
       },
       "description": "Watch our new trailer for India crime epic GANGS OF WASSEYPUR \n \nWhen the exiled Shahid Khan crosses the powerful industrialist Ramadhir Singh, it ignites a cycle of revenge that cascades through the generations.\n \nAvailable now to pre-order on Blu-ray from the Umbrella wesbtore!"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "tVe-cw_toEo",
+        "title": "Gangs of Wasseypur (2012) Full Hindi Movie | Manoj Bajpayee | Nawazuddin Siddiqui",
+        "channel": "Star Studios Premiere",
+        "durationSeconds": 9667,
+        "score": 100
+      },
+      "minutes": 161
+    },
+    "itemId": "up-mxvhoth1zfyuwh-gangs-of-wasseypur"
   },
   "phase": "candidates"
 }
