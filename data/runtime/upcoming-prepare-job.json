@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T06:54:55.709Z",
-  "expiresAt": "2026-12-20T07:14:55.709Z",
+  "updatedAt": "2026-12-20T06:54:58.869Z",
+  "expiresAt": "2026-12-20T07:14:58.869Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -140,15 +140,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Welcome Back",
-      "year": "2015",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Tevar",
       "year": "2015",
@@ -1202,7 +1193,8 @@
     "kahonaapyaarhai",
     "munnabhaimbbs",
     "lagaanonceuponatimeinindia",
-    "bajrangibhaijaan"
+    "bajrangibhaijaan",
+    "welcomeback"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1236,6 +1228,50 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Welcome Back",
+      "year": "2015",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Welcome Back",
+      "year": "2015",
+      "description": "Welcome Back is a 2015 Indian Hindi-language crime comedy film directed by Anees Bazmee and produced by Firoz Nadiadwala. A sequel to the 2007 film Welcome, it features an ensemble cast that includes John Abraham, Anil Kapoor, Nana Patekar, Paresh Rawal, Shruti Haasan, Dimple Kapadia, Naseeruddin Shah, Shiney Ahuja…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Anees Bazmee"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Welcome Back",
+      "year": "2015",
+      "runtimeMinutes": 152,
+      "director": "Anees Bazmee",
+      "overview": "Welcome Back is a 2015 Indian Hindi-language crime comedy film directed by Anees Bazmee and produced by Firoz Nadiadwala. A sequel to the 2007 film Welcome, it features an ensemble cast that includes John Abraham, Anil Kapoor, Nana Patekar, Paresh Rawal, Shruti Haasan, Dimple Kapadia, Naseeruddin Shah, Shiney Ahuja…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Welcome_Back_(film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/f/f8/Welcome_Back_First_Look_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "-goiXwqC8yE",
+        "title": "\"Welcome Back\" Official Trailer (Eng sub)",
+        "channel": "【公式】日活MOVIEチャンネル",
+        "durationSeconds": 96,
+        "score": 110
+      },
+      "description": "©️2025 GunsRock"
+    }
+  },
   "phase": "candidates"
 }
