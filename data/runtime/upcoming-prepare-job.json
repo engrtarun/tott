@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T06:54:58.869Z",
-  "expiresAt": "2026-12-20T07:14:58.869Z",
+  "updatedAt": "2026-12-20T06:55:02.605Z",
+  "expiresAt": "2026-12-20T07:15:02.605Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1238,7 +1238,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Welcome Back",
       "year": "2015",
@@ -1271,7 +1271,19 @@
         "score": 110
       },
       "description": "©️2025 GunsRock"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "Z_RV2bYK5GM",
+        "title": "Welcome Back (FULL COMEDY MOVIE) - नाना पाटेकर, अनिल कपूर, परेश रावल, राजपाल यादव की कॉमेडी मूवी -4K",
+        "channel": "Comedy Talkies",
+        "durationSeconds": 8487,
+        "score": 82
+      },
+      "minutes": 141
+    },
+    "itemId": "up-mxvhoth1zfyuwh-welcome-back"
   },
   "phase": "candidates"
 }
