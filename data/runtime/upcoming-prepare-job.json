@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T07:04:44.125Z",
-  "expiresAt": "2026-12-20T07:24:44.125Z",
+  "updatedAt": "2026-12-20T07:04:46.918Z",
+  "expiresAt": "2026-12-20T07:24:46.918Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 71,
-      "accepted": 7,
+      "accepted": 8,
       "rejected": 38,
       "published": 0,
       "failed": 0
@@ -526,6 +526,15 @@
           "trailer xmXp802sFgQ: published in 2016, outside the 2018–2020 release window",
           "trailer Av8GjpGK98A: published in 2015, outside the 2018–2020 release window"
         ]
+      },
+      {
+        "title": "Sanam Teri Kasam",
+        "year": "2016",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 110) and free/embeddable full movie (147m, score 100)",
+        "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-sanam-teri-kasam.jpg",
+        "trailerVideoId": "upAe4PtiMnw",
+        "movieVideoId": "gMMLSHjY6cU"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1969,6 +1978,57 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-mxvhoth1zfyuwh-sanam-teri-kasam",
+      "title": "Sanam Teri Kasam",
+      "year": "2016",
+      "description": "Sanam Teri Kasam (transl. Swear on you, my beloved) is a 2016 Indian Hindi-language romantic drama film written and directed by Radhika Rao and Vinay Sapru. Produced by Deepak Mukut, the film stars Harshvardhan Rane and Mawra Hocane in their Hindi film debuts, with Anurag Sinha, Manish Chaudhari, Murli Sharma and…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Radhika Rao Vinay Sapru",
+      "stars": "{{plainlist| * Harshvardhan Rane Mawra Hocane",
+      "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-sanam-teri-kasam.jpg",
+      "trailerVideoId": "upAe4PtiMnw",
+      "movieVideoId": "gMMLSHjY6cU",
+      "publishAt": "2026-12-21T02:30:00.000Z",
+      "preparedAt": "2026-12-20T06:53:10.069Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxvhoth1zfyuwh-sanam-teri-kasam.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from imdb reference (400x576)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://m.media-amazon.com/images/M/MV5BYTJmYmI0YWQtYjI3MC00MWU4LWI2OTQtNDYyOGEyNThjZjg3XkEyXkFqcGc@._V1_.jpg"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "upAe4PtiMnw",
+          "title": "Sanam Teri Kasam Official Trailer with English Subtitle",
+          "channel": "Trailer Box",
+          "durationSeconds": 206,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "gMMLSHjY6cU",
+          "title": "Sanam Teri Kasam (2016) Full Hindi Movie 4K | Harshvardhan Rane | Mawra Hocane",
+          "channel": "Grand Master Movies",
+          "durationSeconds": 8804,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -2011,69 +2071,13 @@
     "2vwkAubevTY",
     "jz5YLpKPdwc",
     "YO-ASYST24Q",
-    "bPyc01Obg78"
+    "bPyc01Obg78",
+    "upAe4PtiMnw",
+    "gMMLSHjY6cU"
   ],
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Sanam Teri Kasam",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Sanam Teri Kasam",
-      "year": "2016",
-      "description": "Sanam Teri Kasam (transl. Swear on you, my beloved) is a 2016 Indian Hindi-language romantic drama film written and directed by Radhika Rao and Vinay Sapru. Produced by Deepak Mukut, the film stars Harshvardhan Rane and Mawra Hocane in their Hindi film debuts, with Anurag Sinha, Manish Chaudhari, Murli Sharma and…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Radhika Rao Vinay Sapru",
-      "stars": "{{plainlist| * Harshvardhan Rane Mawra Hocane"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Sanam Teri Kasam",
-      "year": "2016",
-      "runtimeMinutes": 153,
-      "director": "Radhika Rao Vinay Sapru",
-      "stars": "{{plainlist| * Harshvardhan Rane Mawra Hocane",
-      "overview": "Sanam Teri Kasam (transl. Swear on you, my beloved) is a 2016 Indian Hindi-language romantic drama film written and directed by Radhika Rao and Vinay Sapru. Produced by Deepak Mukut, the film stars Harshvardhan Rane and Mawra Hocane in their Hindi film debuts, with Anurag Sinha, Manish Chaudhari, Murli Sharma and…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Sanam_Teri_Kasam_(2016_film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/72/Sanam_Teri_Kasam_2016.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "upAe4PtiMnw",
-        "title": "Sanam Teri Kasam Official Trailer with English Subtitle",
-        "channel": "Trailer Box",
-        "durationSeconds": 206,
-        "score": 110
-      },
-      "description": "Copyright to it's original owner. I do not claim any rights to this trailer.\n\nSanam Teri kasam Trailer with English Subtitle\n\nEnjoy."
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "gMMLSHjY6cU",
-        "title": "Sanam Teri Kasam (2016) Full Hindi Movie 4K | Harshvardhan Rane | Mawra Hocane",
-        "channel": "Grand Master Movies",
-        "durationSeconds": 8804,
-        "score": 100
-      },
-      "minutes": 147
-    },
-    "itemId": "up-mxvhoth1zfyuwh-sanam-teri-kasam"
-  },
-  "phase": "candidates"
+  "pending": null,
+  "phase": "upgrades"
 }
