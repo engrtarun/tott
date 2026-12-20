@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T07:04:25.489Z",
-  "expiresAt": "2026-12-20T07:24:25.489Z",
+  "updatedAt": "2026-12-20T07:04:29.346Z",
+  "expiresAt": "2026-12-20T07:24:29.346Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 71,
       "accepted": 7,
-      "rejected": 34,
+      "rejected": 35,
       "published": 0,
       "failed": 0
     },
@@ -489,22 +489,20 @@
           "movie YNrFFhp8i6I: runtime 188m is 207% of the verified 91m film runtime; no Hindi title/description/audio signal for Korean pick"
         ],
         "trailerVideoId": "q_7sPXmSusE"
+      },
+      {
+        "title": "Cobra",
+        "year": "2026",
+        "action": "rejected",
+        "reason": "Web check failed: release year mismatch: planner said 2026, web says 1986 (wikipedia-en)",
+        "failures": [
+          "release year mismatch: planner said 2026, web says 1986 (wikipedia-en)"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Cobra",
-      "year": "2026",
-      "description": "",
-      "language": "English",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Hollywood"
-      ]
-    },
     {
       "title": "The Super Khiladi (Brindavanam) Telugu",
       "year": "",
@@ -1619,7 +1617,8 @@
     "missionistaanbul",
     "yuvvraaj",
     "jazba",
-    "firstlove"
+    "firstlove",
+    "cobra"
   ],
   "accepted": [
     {
