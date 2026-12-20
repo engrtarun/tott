@@ -64,15 +64,6 @@ function StatusDot({ ok, warn }: { ok: boolean; warn?: boolean }) {
   return <span className={`inline-block h-1.5 w-1.5 shrink-0 rounded-full ${color}`} aria-hidden />;
 }
 
-function SectionLabel({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
-  return (
-    <div className="mb-1.5 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500">
-      {icon}
-      {children}
-    </div>
-  );
-}
-
 function Row({
   label,
   value,
@@ -99,12 +90,51 @@ function Row({
   );
 }
 
+/**
+ * Closed by default: the rail only shows what is live (the context meter and
+ * anything waiting for approval). Every diagnostic block sits behind one click.
+ */
+function Disclosure({
+  icon,
+  label,
+  meta,
+  children,
+}: {
+  icon: React.ReactNode;
+  label: string;
+  meta?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <details className="group">
+      <summary className="flex cursor-pointer list-none items-center gap-1.5 rounded-md px-1 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500 transition-colors hover:bg-white/[0.04] hover:text-zinc-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800]/60 [&::-webkit-details-marker]:hidden">
+        <svg
+          viewBox="0 0 12 12"
+          className="h-2.5 w-2.5 shrink-0 fill-none stroke-current stroke-1.5 transition-transform [details[open]_&]:rotate-90"
+          aria-hidden
+        >
+          <path d="M4.5 2.5 8 6l-3.5 3.5" />
+        </svg>
+        {icon}
+        <span className="truncate">{label}</span>
+        {meta ? (
+          <span className="ml-auto shrink-0 font-mono text-[10px] normal-case tracking-normal text-zinc-600">
+            {meta}
+          </span>
+        ) : null}
+      </summary>
+      <div className="space-y-0.5 pb-2 pl-5 pr-1 pt-1">{children}</div>
+    </details>
+  );
+}
+
 export default function ContextRail({ context, loading, usage, onRefresh, onClose }: Props) {
   const ratio = usage.compactAt > 0 ? usage.tokens / usage.compactAt : 0;
   const meterColor = ratio >= 0.9 ? "bg-red-400" : ratio >= 0.6 ? "bg-amber-400" : "bg-emerald-400";
   const meterWidth = Math.min(100, Math.round(ratio * 100));
   const readCount = context?.tools.filter((tool) => tool.class === "read").length ?? 0;
   const proposalCount = context?.tools.filter((tool) => tool.class === "proposal").length ?? 0;
+  const pending = context?.integrations.proposals.pending ?? 0;
 
   return (
     <div className="flex h-full min-h-0 flex-col bg-[#0b0b0d]">
@@ -135,49 +165,58 @@ export default function ContextRail({ context, loading, usage, onRefresh, onClos
         </div>
       </div>
 
-      <div className="min-h-0 flex-1 space-y-5 overflow-y-auto px-4 pb-5 pt-3">
+      <div className="min-h-0 flex-1 space-y-1 overflow-y-auto px-4 pb-5 pt-3">
         {!context ? (
           <div className="space-y-2">
-            {[0, 1, 2, 3, 4, 5].map((row) => (
+            {[0, 1, 2, 3].map((row) => (
               <div key={row} className="h-8 animate-pulse rounded-md bg-white/[0.04]" />
             ))}
             <p className="pt-2 text-xs text-zinc-500">Loading context…</p>
           </div>
         ) : (
           <>
-            <section>
-              <SectionLabel icon={<Gauge className="h-3 w-3" aria-hidden />}>Context window</SectionLabel>
-              <div className="rounded-lg border border-white/[0.07] bg-white/[0.02] p-2.5">
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="font-mono text-[11px] text-zinc-200">
-                    ~{usage.tokens.toLocaleString("en-IN")} tokens
-                  </span>
-                  <span className="font-mono text-[10px] text-zinc-500">
-                    compact {shortTokens(usage.compactAt)}
-                  </span>
-                </div>
+            <section
+              aria-label="Context window"
+              className="rounded-lg border border-white/[0.07] bg-white/[0.02] p-2.5"
+            >
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="font-mono text-[11px] text-zinc-200">
+                  ~{usage.tokens.toLocaleString("en-IN")} tokens
+                </span>
+                <span className="font-mono text-[10px] text-zinc-500">
+                  compact {shortTokens(usage.compactAt)}
+                </span>
+              </div>
+              <div
+                className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/[0.06]"
+                role="meter"
+                aria-label="Estimated context tokens versus compaction threshold"
+                aria-valuemin={0}
+                aria-valuemax={usage.compactAt}
+                aria-valuenow={Math.min(usage.tokens, usage.compactAt)}
+              >
                 <div
-                  className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/[0.06]"
-                  role="meter"
-                  aria-label="Estimated context tokens versus compaction threshold"
-                  aria-valuemin={0}
-                  aria-valuemax={usage.compactAt}
-                  aria-valuenow={Math.min(usage.tokens, usage.compactAt)}
-                >
-                  <div
-                    className={`h-full rounded-full transition-[width] duration-300 ${meterColor}`}
-                    style={{ width: `${Math.max(usage.tokens > 0 ? 2 : 0, meterWidth)}%` }}
-                  />
-                </div>
-                <p className="mt-1.5 font-mono text-[10px] text-zinc-600">
-                  {usage.windowTokens ? `window ${shortTokens(usage.windowTokens)} · ` : ""}
+                  className={`h-full rounded-full transition-[width] duration-300 ${meterColor}`}
+                  style={{ width: `${Math.max(usage.tokens > 0 ? 2 : 0, meterWidth)}%` }}
+                />
+              </div>
+              {ratio >= 0.6 ? (
+                <p className="mt-1.5 font-mono text-[10px] text-amber-300/90">
                   {ratio >= 0.9
                     ? "compaction triggers next turn"
-                    : ratio >= 0.6
-                      ? "auto-compaction approaching"
-                      : "auto-compaction armed"}
+                    : "auto-compaction approaching"}
                 </p>
-              </div>
+              ) : null}
+            </section>
+
+            {pending > 0 ? (
+              <p className="flex items-center gap-1.5 rounded-md border border-[#ff9800]/25 bg-[#ff9800]/[0.06] px-2.5 py-1.5 text-[11px] leading-snug text-[#ffb74d]">
+                <ShieldCheck className="h-3 w-3 shrink-0" aria-hidden />
+                {pending} proposal{pending === 1 ? "" : "s"} awaiting approval
+              </p>
+            ) : null}
+
+            <Disclosure icon={<Gauge className="h-3 w-3" aria-hidden />} label="Window">
               <Row label="Messages" value={String(usage.messages)} />
               <Row
                 label={usage.covered > 0 ? `Covered by summary` : "Rolling summary"}
@@ -192,32 +231,9 @@ export default function ContextRail({ context, loading, usage, onRefresh, onClos
                   }${usage.lastTurn.summaryApplied ? " · summary applied" : ""}`}
                 />
               ) : null}
-            </section>
+            </Disclosure>
 
-            <section>
-              <SectionLabel icon={<FolderCode className="h-3 w-3" aria-hidden />}>Knowledge</SectionLabel>
-              <Row label="Snapshot files" value={String(context.knowledge.files)} />
-              <Row label="Snapshot size" value={formatBytes(context.knowledge.bytes)} />
-              <Row label="Generated" value={shortDate(context.knowledge.generatedAt)} />
-              {context.knowledge.skipped > 0 ? (
-                <Row label="Skipped files" value={String(context.knowledge.skipped)} />
-              ) : null}
-              <div className="mt-1.5 flex items-center justify-between gap-2 rounded-md border border-white/[0.06] bg-white/[0.02] px-2.5 py-1.5">
-                <span className="flex items-center gap-1.5 text-xs text-zinc-400">
-                  <GraduationCap className="h-3 w-3 text-[#ff9800]" aria-hidden />
-                  Vault skills
-                </span>
-                <span className="font-mono text-[11px] text-zinc-200">
-                  {context.knowledge.skills} · {shortDate(context.knowledge.skillsGeneratedAt)}
-                </span>
-              </div>
-              <p className="mt-1 font-mono text-[10px] text-zinc-600">
-                npm run assistant:index · assistant:skills
-              </p>
-            </section>
-
-            <section>
-              <SectionLabel icon={<Plug className="h-3 w-3" aria-hidden />}>Providers</SectionLabel>
+            <Disclosure icon={<Plug className="h-3 w-3" aria-hidden />} label="Providers">
               <Row
                 label={`Groq · ${context.providers.groq.model}`}
                 value={
@@ -267,10 +283,9 @@ export default function ContextRail({ context, loading, usage, onRefresh, onClos
                   warn={!context.web.keyed}
                 />
               </div>
-            </section>
+            </Disclosure>
 
-            <section>
-              <SectionLabel icon={<Clapperboard className="h-3 w-3" aria-hidden />}>Integrations</SectionLabel>
+            <Disclosure icon={<Clapperboard className="h-3 w-3" aria-hidden />} label="Integrations">
               <Row
                 label={`Qwen bridge${context.integrations.qwen.model ? ` · ${context.integrations.qwen.model}` : ""}`}
                 value={
@@ -323,10 +338,9 @@ export default function ContextRail({ context, loading, usage, onRefresh, onClos
                 ok={context.integrations.proposals.persistent}
                 warn={!context.integrations.proposals.persistent}
               />
-            </section>
+            </Disclosure>
 
-            <section>
-              <SectionLabel icon={<Server className="h-3 w-3" aria-hidden />}>Storage</SectionLabel>
+            <Disclosure icon={<Server className="h-3 w-3" aria-hidden />} label="Storage">
               <Row label="MongoDB" value={context.storage.mongodb ? "configured" : "not set"} ok={context.storage.mongodb} />
               <Row label="GitHub state" value={context.storage.github ? "configured" : "not set"} ok={context.storage.github} />
               <Row label="Local dev file" value={context.storage.devFile ? "available" : "off"} ok={context.storage.devFile} />
@@ -345,10 +359,17 @@ export default function ContextRail({ context, loading, usage, onRefresh, onClos
               {context.storage.chats.reason ? (
                 <p className="mt-0.5 text-[11px] leading-snug text-zinc-500">{context.storage.chats.reason}</p>
               ) : null}
-            </section>
+            </Disclosure>
 
-            <section>
-              <SectionLabel icon={<Database className="h-3 w-3" aria-hidden />}>Database</SectionLabel>
+            <Disclosure
+              icon={<Database className="h-3 w-3" aria-hidden />}
+              label="Database"
+              meta={
+                context.database.configured && context.database.collections
+                  ? String(context.database.collections.length)
+                  : undefined
+              }
+            >
               {context.database.configured && context.database.collections ? (
                 context.database.collections.map((collection) => (
                   <Row
@@ -363,12 +384,34 @@ export default function ContextRail({ context, loading, usage, onRefresh, onClos
                   MongoDB not configured. Tools fall back to the bundled static catalogue.
                 </p>
               )}
-            </section>
+            </Disclosure>
 
-            <section>
-              <SectionLabel icon={<Wrench className="h-3 w-3" aria-hidden />}>
-                Tools · {readCount} read · {proposalCount} approval
-              </SectionLabel>
+            <Disclosure icon={<FolderCode className="h-3 w-3" aria-hidden />} label="Knowledge">
+              <Row label="Snapshot files" value={String(context.knowledge.files)} />
+              <Row label="Snapshot size" value={formatBytes(context.knowledge.bytes)} />
+              <Row label="Generated" value={shortDate(context.knowledge.generatedAt)} />
+              {context.knowledge.skipped > 0 ? (
+                <Row label="Skipped files" value={String(context.knowledge.skipped)} />
+              ) : null}
+              <div className="mt-1.5 flex items-center justify-between gap-2 rounded-md border border-white/[0.06] bg-white/[0.02] px-2.5 py-1.5">
+                <span className="flex items-center gap-1.5 text-xs text-zinc-400">
+                  <GraduationCap className="h-3 w-3 text-[#ff9800]" aria-hidden />
+                  Vault skills
+                </span>
+                <span className="font-mono text-[11px] text-zinc-200">
+                  {context.knowledge.skills} · {shortDate(context.knowledge.skillsGeneratedAt)}
+                </span>
+              </div>
+              <p className="mt-1 font-mono text-[10px] text-zinc-600">
+                npm run assistant:index · assistant:skills
+              </p>
+            </Disclosure>
+
+            <Disclosure
+              icon={<Wrench className="h-3 w-3" aria-hidden />}
+              label="Tools"
+              meta={`${context.tools.length} · ${readCount} read · ${proposalCount} approval`}
+            >
               <ul className="space-y-1.5">
                 {context.tools.map((tool) => (
                   <li
@@ -391,18 +434,7 @@ export default function ContextRail({ context, loading, usage, onRefresh, onClos
                   </li>
                 ))}
               </ul>
-            </section>
-
-            <section className="rounded-lg border border-[#ff9800]/20 bg-[#ff9800]/[0.05] px-3 py-2.5">
-              <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#ff9800]">
-                <ShieldCheck className="h-3 w-3" aria-hidden />
-                Phase 2 · approvals gate
-              </div>
-              <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
-                Reads auto-run with traces. Writes, deletes, settings, code changes and renders only happen
-                after you approve a proposal. GitHub chats are redacted and never store images.
-              </p>
-            </section>
+            </Disclosure>
           </>
         )}
       </div>

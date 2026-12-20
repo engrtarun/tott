@@ -12,7 +12,6 @@ import {
   Eye,
   EyeOff,
   FileText,
-  HardDrive,
   Info,
   Loader2,
   Lock,
@@ -180,13 +179,6 @@ export default function AdminAssistantPage() {
             ? "gemini"
             : null
     : null;
-  const providerLabels: Record<string, string> = {
-    auto: "Auto",
-    groq: "Groq",
-    openrouter: "OpenRouter",
-    qwen: "Qwen",
-    gemini: "Gemini",
-  };
   const providerReadyFor = (id: string): boolean => {
     if (id === "auto") return readyProviderId !== null;
     if (id === "groq") return Boolean(context?.providers.groq.configured);
@@ -197,14 +189,6 @@ export default function AdminAssistantPage() {
   };
   const providerBlocked = provider !== "auto" && context !== null && !providerReadyFor(provider);
   const noProviderReady = context !== null && readyProviderId === null;
-  const providerPillText = context
-    ? provider === "auto"
-      ? readyProviderId
-        ? `Auto · ${providerLabels[readyProviderId]}`
-        : "No provider configured"
-      : `${providerLabels[provider] ?? provider} · ${providerReadyFor(provider) ? "ready" : "not set"}`
-    : "Checking provider…";
-  const providerPillOk = Boolean(context && readyProviderId);
 
   const sidebarItems = useMemo<SidebarChat[]>(() => {
     const map = new Map<string, SidebarChat>();
@@ -1573,22 +1557,15 @@ export default function AdminAssistantPage() {
       />
     );
 
-  const storagePill = sync.mode === "github" ? (
+  // Sync mode lives in the chat sidebar; the header only surfaces the state
+  // that needs attention — chats not yet pushed to GitHub.
+  const unsyncedPill = pendingCount > 0 ? (
     <span
-      className="hidden items-center gap-1.5 font-mono text-[10px] text-zinc-500 md:inline-flex"
-      title={`GitHub sync · ${sync.repo ?? ""}/${sync.path ?? ""}`}
+      className="hidden items-center gap-1.5 font-mono text-[10px] text-amber-300 md:inline-flex"
+      title={`${pendingCount} chat${pendingCount === 1 ? "" : "s"} saved locally — GitHub sync retries automatically`}
     >
-      <Cloud className="h-3 w-3 text-emerald-400/80" aria-hidden />
-      GitHub
-      {pendingCount > 0 ? <span className="text-amber-300">· {pendingCount} pending</span> : null}
-    </span>
-  ) : sync.mode === "local" ? (
-    <span
-      className="hidden items-center gap-1.5 font-mono text-[10px] text-zinc-500 md:inline-flex"
-      title={sync.reason}
-    >
-      <HardDrive className="h-3 w-3 text-amber-400/80" aria-hidden />
-      Local
+      <Cloud className="h-3 w-3" aria-hidden />
+      {pendingCount} unsynced
     </span>
   ) : null;
 
@@ -1659,17 +1636,7 @@ export default function AdminAssistantPage() {
           </div>
 
           <div className="flex shrink-0 items-center gap-1.5">
-            {storagePill}
-            <span
-              className="hidden items-center gap-1.5 font-mono text-[10px] text-zinc-500 xl:inline-flex"
-              title="Active provider chain"
-            >
-              <span
-                className={`h-1.5 w-1.5 rounded-full ${providerPillOk ? "bg-emerald-400" : "bg-amber-400"}`}
-                aria-hidden
-              />
-              <span className="max-w-[240px] truncate">{providerPillText}</span>
-            </span>
+            {unsyncedPill}
             {activeChat ? (
               <>
                 <button
@@ -1738,7 +1705,6 @@ export default function AdminAssistantPage() {
               loadingChat={chatLoading}
               reduceMotion={Boolean(reduceMotion)}
               copiedId={copiedId}
-              context={context}
               onCopyMessage={(message) => void copyMessage(message)}
               onProposalUpdate={(messageId, proposal) => {
                 if (activeChat) handleProposalUpdate(activeChat.id, messageId, proposal);

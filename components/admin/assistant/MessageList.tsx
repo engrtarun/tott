@@ -24,7 +24,6 @@ import {
 } from "lucide-react";
 import type {
   AssistantChatMessage,
-  AssistantContextSnapshot,
   AssistantProposal,
   AssistantSource,
 } from "@/lib/admin-assistant/types";
@@ -57,7 +56,6 @@ type Props = {
   loadingChat: boolean;
   reduceMotion: boolean;
   copiedId: string | null;
-  context: AssistantContextSnapshot | null;
   onCopyMessage: (message: AssistantChatMessage) => void;
   onProposalUpdate: (messageId: string, proposal: AssistantProposal) => void;
   onToast: (text: string, tone?: ToastTone) => void;
@@ -250,7 +248,6 @@ export default function MessageList({
   loadingChat,
   reduceMotion,
   copiedId,
-  context,
   onCopyMessage,
   onProposalUpdate,
   onToast,
@@ -467,11 +464,7 @@ export default function MessageList({
           })}
         </div>
 
-        <p className="mt-8 text-[11px] text-zinc-600">
-          {context
-            ? `${context.tools.length} tools · ${context.knowledge.skills} skills · approvals gate writes`
-            : "Approvals gate writes"}
-        </p>
+        <p className="mt-8 text-[11px] text-zinc-600">Approvals gate writes</p>
       </div>
     );
   }
@@ -481,6 +474,12 @@ export default function MessageList({
       {messages.map((message) => {
         const isUser = message.role === "user";
         const diagnostic = decodeProviderAttempts(message.attempts);
+        // Keep the action row quiet until the reply is pointed at; an active
+        // state (copied, reading aloud, rated) stays visible on its own.
+        const actionRowActive =
+          copiedId === message.id ||
+          speakingId === message.id ||
+          feedback[message.id] !== undefined;
 
         return (
           <Fragment key={message.id}>
@@ -492,7 +491,7 @@ export default function MessageList({
               initial={reduceMotion ? false : { opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.16, ease: "easeOut" }}
-              className={isUser ? "flex scroll-mt-6 justify-end" : "scroll-mt-6"}
+              className={`group scroll-mt-6 ${isUser ? "flex justify-end" : ""}`}
             >
               {isUser ? (
                 <div className="max-w-[88%] sm:max-w-[78%]">
@@ -502,7 +501,7 @@ export default function MessageList({
                       {message.text}
                     </div>
                   </div>
-                  <div className="mt-1 flex items-center justify-end gap-1.5 pr-1 text-[10.5px] text-zinc-600">
+                  <div className="mt-1 flex items-center justify-end gap-1.5 pr-1 text-[10.5px] text-zinc-600 opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
                     <User className="h-2.5 w-2.5" aria-hidden />
                     <span title={new Date(message.at).toLocaleString("en-IN")}>
                       {formatClock(message.at)}
@@ -513,7 +512,7 @@ export default function MessageList({
                 <div className="group flex gap-3">
                   <Avatar provider={message.provider} />
                   <div className="min-w-0 flex-1">
-                    <div className="mb-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-zinc-500">
+                    <div className="mb-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-zinc-500 opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
                       <span className="font-medium text-zinc-300">AdminAssistant</span>
                       {message.provider ? (
                         <span
@@ -561,7 +560,13 @@ export default function MessageList({
                           </div>
                         ) : null}
 
-                        <div className="mt-1 flex flex-wrap items-center gap-0.5">
+                        <div
+                          className={`mt-1 flex flex-wrap items-center gap-0.5 transition-opacity ${
+                            actionRowActive
+                              ? "opacity-100"
+                              : "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"
+                          }`}
+                        >
                           <ActionButton
                             label={copiedId === message.id ? "Copied reply" : "Copy reply"}
                             onClick={() => onCopyMessage(message)}
@@ -619,7 +624,7 @@ export default function MessageList({
                     )}
 
                     {diagnostic.length > 0 ? (
-                      <div className="mt-1.5 break-words text-[10px] text-zinc-600">
+                      <div className="mt-1.5 break-words text-[10px] text-zinc-600 opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
                         attempts · {diagnostic.join(" → ")}
                       </div>
                     ) : null}
@@ -685,9 +690,6 @@ export default function MessageList({
               </motion.span>
               <span className="text-zinc-600">{elapsed}s</span>
             </div>
-            <p className="mt-1 text-[11px] text-zinc-500">
-              Tools run server-side; traces and proposals appear with the reply.
-            </p>
           </div>
         </div>
       ) : null}

@@ -13,16 +13,34 @@ function StatusIcon({ status }: { status: ToolTrace["status"] }) {
 
 export default function ToolTraceList({ traces }: { traces: ToolTrace[] }) {
   const [openId, setOpenId] = useState<string | null>(null);
+  // The trace list is diagnostics: closed by default, opened by the admin.
+  // A failed call opens it on its own so errors are never hidden.
+  const [listOpen, setListOpen] = useState(() => traces.some((trace) => trace.status === "error"));
   const reduceMotion = useReducedMotion();
 
   if (traces.length === 0) return null;
 
+  const hasError = traces.some((trace) => trace.status === "error");
+
   return (
-    <div className="mt-2 space-y-1">
-      <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">
+    <div className="mt-2">
+      <button
+        type="button"
+        onClick={() => setListOpen((open) => !open)}
+        aria-expanded={listOpen}
+        className="flex w-full items-center gap-1.5 rounded-md px-1 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500 transition-colors hover:text-zinc-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800]/60"
+      >
+        <ChevronRight
+          className={`h-3 w-3 shrink-0 transition-transform ${listOpen ? "rotate-90" : ""}`}
+          aria-hidden
+        />
         Tool trace · {traces.length}
-      </div>
-      <ul className="divide-y divide-white/[0.06] overflow-hidden rounded-lg border border-white/[0.08] bg-white/[0.02]">
+        {hasError && !listOpen ? (
+          <span className="ml-auto normal-case tracking-normal text-red-400/90">error</span>
+        ) : null}
+      </button>
+      {listOpen ? (
+        <ul className="mt-1 divide-y divide-white/[0.06] overflow-hidden rounded-lg border border-white/[0.08] bg-white/[0.02]">
         {traces.map((trace) => {
           const isOpen = openId === trace.id;
           return (
@@ -65,7 +83,8 @@ export default function ToolTraceList({ traces }: { traces: ToolTrace[] }) {
             </li>
           );
         })}
-      </ul>
+        </ul>
+      ) : null}
     </div>
   );
 }
