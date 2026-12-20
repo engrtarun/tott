@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T06:57:16.096Z",
-  "expiresAt": "2026-12-20T07:17:16.096Z",
+  "updatedAt": "2026-12-20T06:57:19.273Z",
+  "expiresAt": "2026-12-20T07:17:19.273Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 39,
       "accepted": 2,
-      "rejected": 13,
+      "rejected": 14,
       "published": 0,
       "failed": 0
     },
@@ -203,20 +203,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Police Action Thriller\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Nandamuri Balakrishna",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Nandamuri Balakrishna\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Nandamuri Balakrishna\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Nandamuri Balakrishna",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "OMG 2012",
       "year": "2012",
@@ -1214,7 +1213,8 @@
     "tamasha",
     "issaktaarii2015south",
     "drishyam",
-    "policeactionthriller"
+    "policeactionthriller",
+    "nandamuribalakrishna"
   ],
   "accepted": [
     {
