@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T07:02:18.238Z",
-  "expiresAt": "2026-12-20T07:22:18.238Z",
+  "updatedAt": "2026-12-20T07:02:21.214Z",
+  "expiresAt": "2026-12-20T07:22:21.214Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 39,
       "accepted": 7,
-      "rejected": 24,
+      "rejected": 25,
       "published": 0,
       "failed": 0
     },
@@ -367,6 +367,21 @@
         ],
         "trailerVideoId": "g9O2YTtdaZA",
         "movieVideoId": "IjOBXWz-wic"
+      },
+      {
+        "title": "Oye Lucky! Lucky Oye!",
+        "year": "2008",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie K8kZGx8aoQQ: runtime 104m is 86% of the verified 122m film runtime",
+        "failures": [
+          "movie K8kZGx8aoQQ: runtime 104m is 86% of the verified 122m film runtime",
+          "movie LTsfXauuOf0: runtime 148m is 121% of the verified 122m film runtime",
+          "movie yA16PgjDCzI: runtime 0m is too short for a feature film (>=45m required); runtime 0m is 0% of the verified 122m film runtime; too short to be a full movie",
+          "movie O-O4GjCbDeY: upload title has no explicit Full Movie marker; runtime 3m is too short for a feature film (>=45m required); runtime 3m is 2% of the verified 122m film runtime; too short to be a full movie",
+          "movie F_xQLdGTBng: upload title has no explicit Full Movie marker; runtime 4m is too short for a feature film (>=45m required); runtime 4m is 3% of the verified 122m film runtime; too short to be a full movie",
+          "movie 7hUL0ZX43E8: upload title has no explicit Full Movie marker; runtime 3m is too short for a feature film (>=45m required); runtime 3m is 2% of the verified 122m film runtime; too short to be a full movie"
+        ],
+        "trailerVideoId": "Siq5wdFuOt4"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1646,51 +1661,6 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Oye Lucky! Lucky Oye!",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "Oye Lucky! Lucky Oye!",
-      "year": "2008",
-      "description": "Oye Lucky! Lucky Oye! is a 2008 Indian Hindi-language crime comedy film starring Abhay Deol, Paresh Rawal, Neetu Chandra, Manu Rishi, Manjot Singh and Archana Puran Singh. It was directed by Dibakar Banerjee. The film won the National Film Award for Best Popular Film. The film is inspired by the real life shenanigans…",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Dibakar Banerjee",
-      "stars": "Abhay Deol Paresh Rawal Neetu Chandra"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Oye Lucky! Lucky Oye!",
-      "year": "2008",
-      "runtimeMinutes": 122,
-      "director": "Dibakar Banerjee",
-      "stars": "Abhay Deol Paresh Rawal Neetu Chandra",
-      "overview": "Oye Lucky! Lucky Oye! is a 2008 Indian Hindi-language crime comedy film starring Abhay Deol, Paresh Rawal, Neetu Chandra, Manu Rishi, Manjot Singh and Archana Puran Singh. It was directed by Dibakar Banerjee. The film won the National Film Award for Best Popular Film. The film is inspired by the real life shenanigans…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Oye_Lucky!_Lucky_Oye!",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/d0/Oyelucky.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "Siq5wdFuOt4",
-        "title": "Oye Lucky! Lucky Oye! - Trailer",
-        "channel": "Random Channel",
-        "durationSeconds": 54,
-        "score": 105
-      },
-      "description": ""
-    }
-  },
+  "pending": null,
   "phase": "candidates"
 }
