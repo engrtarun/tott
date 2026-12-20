@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T06:59:31.269Z",
-  "expiresAt": "2026-12-20T07:19:31.269Z",
+  "updatedAt": "2026-12-20T06:59:34.243Z",
+  "expiresAt": "2026-12-20T07:19:34.243Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1482,7 +1482,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Housefull 2",
       "year": "2012",
@@ -1515,7 +1515,19 @@
         "score": 120
       },
       "description": "SUBSCRIBE FOR LATEST VIDEOS ► http://bit.ly/XmG9s6\n\nWatch the exclusive official trailer of the upcoming hindi bollywood comedy movie, Housefull 2,  starring Akshay Kumar, Asin, John Abraham, Jacqueline , Shreyas Talpade, Ritesh Deshmukh, Zarin Khan & others\nMovie: Housefull 2 \n\nDirector:  Sajid Khan \nLyrics: Sameer Anjaan\nCast: Akshay Kumar, John  Abraham, Asin, Jacqueline,  Zarine\nMusic Director: Sajid-Wajid\nProducer: Sajid Nadiadwala\n\n\nEnjoy & Stay Connected with us!!\n\nSUBSCRIBE T-Series chan"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "83kk66gfYmY",
+        "title": "Housefull 2 Full Movie | SUPERHIT Hindi Comedy | Akshay Kumar, John Abraham, Riteish Deshmukh",
+        "channel": "Shemaroo Megaplex",
+        "durationSeconds": 9205,
+        "score": 100
+      },
+      "minutes": 153
+    },
+    "itemId": "up-mxvhoth1zfyuwh-housefull-2"
   },
   "phase": "candidates"
 }
