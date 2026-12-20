@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T06:53:24.823Z",
-  "expiresAt": "2026-12-20T07:13:24.823Z",
+  "updatedAt": "2026-12-20T06:53:49.570Z",
+  "expiresAt": "2026-12-20T07:13:49.570Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 7,
       "accepted": 0,
-      "rejected": 1,
+      "rejected": 2,
       "published": 0,
       "failed": 0
     },
@@ -41,22 +41,20 @@
         ],
         "trailerVideoId": "fefaxq2nXoE",
         "movieVideoId": "ruz-3qV6Sb4"
+      },
+      {
+        "title": "Baahubali: The Conclusion",
+        "year": "2017",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Baahubali: The Conclusion\" (2017) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Baahubali: The Conclusion\" (2017) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Baahubali: The Conclusion",
-      "year": "2017",
-      "description": "The epic saga concludes with a final showdown for the throne and family redemption.",
-      "language": "Telugu",
-      "genre": "Action",
-      "quality": "1080p",
-      "tags": [],
-      "director": "S. S. Rajamouli",
-      "stars": "Prabhas, Anushka Shetty"
-    },
     {
       "title": "Dil Chahta Hai",
       "year": "2001",
@@ -856,7 +854,8 @@
     "amelie"
   ],
   "processedKeys": [
-    "sholay"
+    "sholay",
+    "baahubalitheconclusion"
   ],
   "accepted": [],
   "usedVideoIds": [
