@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T06:57:49.663Z",
-  "expiresAt": "2026-12-20T07:17:49.663Z",
+  "updatedAt": "2026-12-20T06:58:18.032Z",
+  "expiresAt": "2026-12-20T07:18:18.032Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -246,15 +246,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Rowdy Rathore",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Players 2012",
       "year": "2012",
@@ -1220,7 +1211,8 @@
     "nandamuribalakrishna",
     "omg2012",
     "barfi",
-    "gangsofwasseypur"
+    "gangsofwasseypur",
+    "rowdyrathore"
   ],
   "accepted": [
     {
@@ -1413,6 +1405,51 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Rowdy Rathore",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Rowdy Rathore",
+      "year": "2012",
+      "description": "Rowdy Rathore is a 2012 Indian Hindi-language action comedy film directed by Prabhu Deva and produced by Sanjay Leela Bhansali and Ronnie Screwvala under the UTV Motion Pictures and Bhansali Productions banners. A remake of the 2006 Telugu film Vikramarkudu, based on an original story written by V. Vijayendra Prasad…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Prabhu Deva",
+      "stars": "{{Plainlist| *Akshay Kumar *Sonakshi Sinha *Nassar"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Rowdy Rathore",
+      "year": "2012",
+      "runtimeMinutes": 143,
+      "director": "Prabhu Deva",
+      "stars": "{{Plainlist| *Akshay Kumar *Sonakshi Sinha *Nassar",
+      "overview": "Rowdy Rathore is a 2012 Indian Hindi-language action comedy film directed by Prabhu Deva and produced by Sanjay Leela Bhansali and Ronnie Screwvala under the UTV Motion Pictures and Bhansali Productions banners. A remake of the 2006 Telugu film Vikramarkudu, based on an original story written by V. Vijayendra Prasad…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Rowdy_Rathore",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/3/3e/Rowdy_Rathore.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "zVl1Jw1DUDc",
+        "title": "Rowdy Rathore - Trailer | Akshay, Sonakshi | Prabhu Deva | 1st June",
+        "channel": "CapeOfGoodFilms LLP",
+        "durationSeconds": 136,
+        "score": 105
+      },
+      "description": "UTV Motion Pictures Presents \nBhansali Productions in association with \nCape Of Good Films \n“Rowdy Rathore”\n\nProduced by: Sanjay Leela Bhansali, Ronnie Screwvala, Shabinaa Khan \n\nDirected by: Prabhu Deva\nStar Cast: Akshay Kumar, Sonakshi Sinha, \nParesh Ganatra, Gurdeep Kohli\n\nReleasing Worldwide on the evening of this \n1st June 2012 Cinemas \n\nTwitter - https://twitter.com/CapeOfGoodFilm?s=09\n\nThis Video is an Adaptation Courtesy\nof the Original Copyright Owners/Publishers - CapeOfGoodFilms 💥\n\n©"
+    }
+  },
   "phase": "candidates"
 }
