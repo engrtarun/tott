@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T07:02:21.214Z",
-  "expiresAt": "2026-12-20T07:22:21.214Z",
+  "updatedAt": "2026-12-20T07:02:24.487Z",
+  "expiresAt": "2026-12-20T07:22:24.487Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -387,15 +387,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Mehbooba",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "SALMAN KHAN Romantc",
       "year": "2008",
@@ -1257,7 +1248,8 @@
     "dostana2008",
     "emi",
     "heroes",
-    "oyeluckyluckyoye"
+    "oyeluckyluckyoye",
+    "mehbooba"
   ],
   "accepted": [
     {
@@ -1661,6 +1653,51 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Mehbooba",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Mehbooba",
+      "year": "2008",
+      "description": "Mehbooba (transl. Beloved) is a 2008 Indian Hindi-language romantic drama film written, produced and directed by Afzal Khan. The story is based on a love triangle, with the lead protagonists being Sanjay Dutt, Manisha Koirala and Ajay Devgan. The music of the film was composed by Ismail Darbar. The film was shot in…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Afzal Khan",
+      "stars": "Sanjay Dutt Ajay Devgn Manisha Koirala"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Mehbooba",
+      "year": "2008",
+      "runtimeMinutes": 170,
+      "director": "Afzal Khan",
+      "stars": "Sanjay Dutt Ajay Devgn Manisha Koirala",
+      "overview": "Mehbooba (transl. Beloved) is a 2008 Indian Hindi-language romantic drama film written, produced and directed by Afzal Khan. The story is based on a love triangle, with the lead protagonists being Sanjay Dutt, Manisha Koirala and Ajay Devgan. The music of the film was composed by Ismail Darbar. The film was shot in…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Mehbooba_(2008_film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/0/09/Mehbooba_%282008_film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "bR8Hy83VNe0",
+        "title": "Mehbooba - Official Trailer",
+        "channel": "Volemos_Juntos",
+        "durationSeconds": 89,
+        "score": 110
+      },
+      "description": "Mehbooba-2008, Ajay Devgan, Sanjay Dutt , Manisha Koirala"
+    }
+  },
   "phase": "candidates"
 }
