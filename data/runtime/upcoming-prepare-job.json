@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T06:59:27.899Z",
-  "expiresAt": "2026-12-20T07:19:27.899Z",
+  "updatedAt": "2026-12-20T06:59:31.269Z",
+  "expiresAt": "2026-12-20T07:19:31.269Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -300,15 +300,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Housefull 2",
-      "year": "2012",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Sangdil Sanam ( )",
       "year": "",
@@ -1234,7 +1225,8 @@
     "players2012",
     "terenaallovehogaya2012",
     "3bachelors",
-    "dabangg2"
+    "dabangg2",
+    "housefull2"
   ],
   "accepted": [
     {
@@ -1480,6 +1472,50 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Housefull 2",
+      "year": "2012",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Housefull 2",
+      "year": "2012",
+      "description": "Housefull 2, sometimes called Housefull 2: The Dirty Dozen, is a 2012 Indian Hindi-language action comedy film written and directed by Sajid Khan. It was co-written by brothers Sajid Samji and Farhad Samji based on a story by Sajid Nadiadwala. Produced by Nadiadwala under Nadiadwala Grandson Entertainment and…",
+      "language": "Hindi",
+      "genre": "Film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Sajid Khan"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Housefull 2",
+      "year": "2012",
+      "runtimeMinutes": 155,
+      "director": "Sajid Khan",
+      "overview": "Housefull 2, sometimes called Housefull 2: The Dirty Dozen, is a 2012 Indian Hindi-language action comedy film written and directed by Sajid Khan. It was co-written by brothers Sajid Samji and Farhad Samji based on a story by Sajid Nadiadwala. Produced by Nadiadwala under Nadiadwala Grandson Entertainment and…",
+      "language": "Hindi",
+      "genre": "Film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Housefull_2",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/f/fa/Housefull_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "H40CULLKIyM",
+        "title": "Housefull 2 official Trailer HD 2012",
+        "channel": "T-Series",
+        "durationSeconds": 202,
+        "score": 120
+      },
+      "description": "SUBSCRIBE FOR LATEST VIDEOS ► http://bit.ly/XmG9s6\n\nWatch the exclusive official trailer of the upcoming hindi bollywood comedy movie, Housefull 2,  starring Akshay Kumar, Asin, John Abraham, Jacqueline , Shreyas Talpade, Ritesh Deshmukh, Zarin Khan & others\nMovie: Housefull 2 \n\nDirector:  Sajid Khan \nLyrics: Sameer Anjaan\nCast: Akshay Kumar, John  Abraham, Asin, Jacqueline,  Zarine\nMusic Director: Sajid-Wajid\nProducer: Sajid Nadiadwala\n\n\nEnjoy & Stay Connected with us!!\n\nSUBSCRIBE T-Series chan"
+    }
+  },
   "phase": "candidates"
 }
