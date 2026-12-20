@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T07:04:29.346Z",
-  "expiresAt": "2026-12-20T07:24:29.346Z",
+  "updatedAt": "2026-12-20T07:04:31.873Z",
+  "expiresAt": "2026-12-20T07:24:31.873Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 71,
       "accepted": 7,
-      "rejected": 35,
+      "rejected": 36,
       "published": 0,
       "failed": 0
     },
@@ -498,20 +498,19 @@
         "failures": [
           "release year mismatch: planner said 2026, web says 1986 (wikipedia-en)"
         ]
+      },
+      {
+        "title": "The Super Khiladi (Brindavanam) Telugu",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"The Super Khiladi (Brindavanam) Telugu\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"The Super Khiladi (Brindavanam) Telugu\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "The Super Khiladi (Brindavanam) Telugu",
-      "year": "",
-      "description": "",
-      "language": "Telugu",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Bajirao Mastani (बाजीराव मस्तानी)",
       "year": "",
@@ -1618,7 +1617,8 @@
     "yuvvraaj",
     "jazba",
     "firstlove",
-    "cobra"
+    "cobra",
+    "thesuperkhiladibrindavanamtelugu"
   ],
   "accepted": [
     {
