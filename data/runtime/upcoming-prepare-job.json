@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T06:55:51.358Z",
-  "expiresAt": "2026-12-20T07:15:51.358Z",
+  "updatedAt": "2026-12-20T06:55:54.072Z",
+  "expiresAt": "2026-12-20T07:15:54.072Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 39,
-      "accepted": 0,
+      "accepted": 1,
       "rejected": 9,
       "published": 0,
       "failed": 0
@@ -147,6 +147,15 @@
         ],
         "trailerVideoId": "-goiXwqC8yE",
         "movieVideoId": "Z_RV2bYK5GM"
+      },
+      {
+        "title": "Tevar",
+        "year": "2015",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 110) and free/embeddable full movie (150m, score 100)",
+        "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-tevar.jpg",
+        "trailerVideoId": "LvMpWn2CNzs",
+        "movieVideoId": "ndb0CrQg0v4"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1200,7 +1209,58 @@
     "welcomeback",
     "tevar"
   ],
-  "accepted": [],
+  "accepted": [
+    {
+      "id": "up-mxvhoth1zfyuwh-tevar",
+      "title": "Tevar",
+      "year": "2015",
+      "description": "Tevar (transl. Attitude) is a 2015 Indian Hindi-language action film directed by debutante Amit Ravindernath Sharma and produced by Boney Kapoor, Sanjay Kapoor, Sunil Lulla, Naresh Agarwal and Sunil Manchanda, based on an adapted script by Sharma and Shantanu Shrivastav. An official remake of the 2003 Telugu film…",
+      "language": "Hindi",
+      "genre": "Feature Film Soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Amit Ravindernath Sharma",
+      "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-tevar.jpg",
+      "trailerVideoId": "LvMpWn2CNzs",
+      "movieVideoId": "ndb0CrQg0v4",
+      "publishAt": "2026-12-21T02:30:00.000Z",
+      "preparedAt": "2026-12-20T06:53:10.069Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxvhoth1zfyuwh-tevar.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (250x399)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/6/6c/Tevar_Official_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "LvMpWn2CNzs",
+          "title": "Tevar (Official Trailer) | Arjun Kapoor, Sonakshi Sinha & Manoj Bajpayee",
+          "channel": "Eros Universe",
+          "durationSeconds": 159,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "ndb0CrQg0v4",
+          "title": "Tevar (2015) - Full Movie (HD) |Arjun Kapoor, Sonakshi Sinha, Manoj Bajpayee | Superhit Hindi Movies",
+          "channel": "Eros Universe",
+          "durationSeconds": 9017,
+          "score": 100
+        }
+      }
+    }
+  ],
   "usedVideoIds": [
     "Kz-ymKdSMTQ",
     "EfNAOr9pg8Q",
@@ -1227,67 +1287,13 @@
     "bSwS9CFggJY",
     "U515CMbOsY0",
     "pOreDBy1YfI",
-    "nBIW8V6pAZk"
+    "nBIW8V6pAZk",
+    "LvMpWn2CNzs",
+    "ndb0CrQg0v4"
   ],
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Tevar",
-      "year": "2015",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Tevar",
-      "year": "2015",
-      "description": "Tevar (transl. Attitude) is a 2015 Indian Hindi-language action film directed by debutante Amit Ravindernath Sharma and produced by Boney Kapoor, Sanjay Kapoor, Sunil Lulla, Naresh Agarwal and Sunil Manchanda, based on an adapted script by Sharma and Shantanu Shrivastav. An official remake of the 2003 Telugu film…",
-      "language": "Hindi",
-      "genre": "Feature Film Soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Amit Ravindernath Sharma"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Tevar",
-      "year": "2015",
-      "runtimeMinutes": 159,
-      "director": "Amit Ravindernath Sharma",
-      "overview": "Tevar (transl. Attitude) is a 2015 Indian Hindi-language action film directed by debutante Amit Ravindernath Sharma and produced by Boney Kapoor, Sanjay Kapoor, Sunil Lulla, Naresh Agarwal and Sunil Manchanda, based on an adapted script by Sharma and Shantanu Shrivastav. An official remake of the 2003 Telugu film…",
-      "language": "Hindi",
-      "genre": "Feature Film Soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Tevar",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/6c/Tevar_Official_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "LvMpWn2CNzs",
-        "title": "Tevar (Official Trailer) | Arjun Kapoor, Sonakshi Sinha & Manoj Bajpayee",
-        "channel": "Eros Universe",
-        "durationSeconds": 159,
-        "score": 110
-      },
-      "description": "Stream & watch back to back Full Movies only on Eros Now - https://goo.gl/GfuYux\n\nDownload all the \"Tevar\" uncut Best Movie Scenes and songs here - http://tzeros.co/Me8i7G?Tevar\n\nClick Here for NH10 Full Movie ☛http://bit.ly/NH10FullMovieOnline\n\nTevar Dekh! Check out the official trailer of Boney Kapoor’s 'Tevar'.\nStarring: Arjun Kapoor, Sonakshi Sinha & Manoj Bajpayee Directed by: Amit Sharma\nProduced by: Sanjay Kapoor Films & Presented by Eros International.\n\nFor Mobile Downloads Visit : m.ero"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "ndb0CrQg0v4",
-        "title": "Tevar (2015) - Full Movie (HD) |Arjun Kapoor, Sonakshi Sinha, Manoj Bajpayee | Superhit Hindi Movies",
-        "channel": "Eros Universe",
-        "durationSeconds": 9017,
-        "score": 100
-      },
-      "minutes": 150
-    },
-    "itemId": "up-mxvhoth1zfyuwh-tevar"
-  },
+  "pending": null,
   "phase": "candidates"
 }
