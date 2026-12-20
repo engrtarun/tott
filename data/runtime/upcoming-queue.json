@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T23:09:51.090Z",
+  "updatedAt": "2026-12-20T02:38:24.084Z",
   "settings": {
     "autoPrepare": true,
     "autoPublish": true,
@@ -268,7 +268,7 @@
       "movieVideoId": "X22mQWTch2A",
       "publishAt": "2026-12-20T02:30:00.000Z",
       "preparedAt": "2026-12-19T02:41:00.614Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -279,11 +279,11 @@
           "ok": true,
           "url": "/api/artwork/posters/up-mxtt8ouemgzm0x-baahubali-the-beginning.jpg",
           "source": "qwen",
+          "note": "9:16 poster outpainted via Qwen-Image-2.1 from official 1280x720 poster reference; compressed 132047 bytes as 864x1536 JPEG",
           "aspectRatio": "9:16",
           "width": 864,
           "height": 1536,
-          "reference": "https://m.media-amazon.com/images/M/MV5BM2YxZThhZmEtYzM0Yi00OWYxLWI4NGYtM2Y2ZDNmOGE0ZWQzXkEyXkFqcGc@._V1_.jpg",
-          "note": "9:16 poster outpainted via Qwen-Image-2.1 from official 1280x720 poster reference; compressed 132047 bytes as 864x1536 JPEG"
+          "reference": "https://m.media-amazon.com/images/M/MV5BM2YxZThhZmEtYzM0Yi00OWYxLWI4NGYtM2Y2ZDNmOGE0ZWQzXkEyXkFqcGc@._V1_.jpg"
         },
         "trailer": {
           "ok": true,
@@ -301,7 +301,9 @@
           "durationSeconds": 9563,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-20T02:38:21.191Z",
+      "publishedMovieId": "up-mxtt8ouemgzm0x-baahubali-the-beginning"
     },
     {
       "id": "up-mxtt8ouemgzm0x-3-idiots",
@@ -319,7 +321,7 @@
       "movieVideoId": "lWvqPZeL8Lw",
       "publishAt": "2026-12-20T02:30:00.000Z",
       "preparedAt": "2026-12-19T02:41:00.614Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -330,11 +332,11 @@
           "ok": true,
           "url": "/api/artwork/posters/up-mxtt8ouemgzm0x-3-idiots.jpg",
           "source": "qwen",
+          "note": "9:16 poster outpainted via Qwen-Image-2.1 from official 1280x720 poster reference; compressed 273413 bytes as 864x1536 JPEG",
           "aspectRatio": "9:16",
           "width": 864,
           "height": 1536,
-          "reference": "https://m.media-amazon.com/images/M/MV5BNzc4ZWQ3NmYtODE0Ny00YTQ4LTlkZWItNTBkMGQ0MmUwMmJlXkEyXkFqcGc@._V1_.jpg",
-          "note": "9:16 poster outpainted via Qwen-Image-2.1 from official 1280x720 poster reference; compressed 273413 bytes as 864x1536 JPEG"
+          "reference": "https://m.media-amazon.com/images/M/MV5BNzc4ZWQ3NmYtODE0Ny00YTQ4LTlkZWItNTBkMGQ0MmUwMmJlXkEyXkFqcGc@._V1_.jpg"
         },
         "trailer": {
           "ok": true,
@@ -352,7 +354,9 @@
           "durationSeconds": 10266,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-20T02:38:21.191Z",
+      "publishedMovieId": "up-mxtt8ouemgzm0x-3-idiots"
     },
     {
       "id": "up-mxtt8ouemgzm0x-dangal",
@@ -370,7 +374,7 @@
       "movieVideoId": "J9tyr3Op-eA",
       "publishAt": "2026-12-20T02:30:00.000Z",
       "preparedAt": "2026-12-19T02:41:00.614Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -381,11 +385,11 @@
           "ok": true,
           "url": "/api/artwork/posters/up-mxtt8ouemgzm0x-dangal.jpg",
           "source": "qwen",
+          "note": "9:16 poster outpainted via Qwen-Image-2.1 from official 262x379 poster reference; compressed 344769 bytes as 864x1536 JPEG",
           "aspectRatio": "9:16",
           "width": 864,
           "height": 1536,
-          "reference": "https://m.media-amazon.com/images/M/MV5BMTQ4MzQzMzM2Nl5BMl5BanBnXkFtZTgwMTQ1NzU3MDI@._V1_.jpg",
-          "note": "9:16 poster outpainted via Qwen-Image-2.1 from official 262x379 poster reference; compressed 344769 bytes as 864x1536 JPEG"
+          "reference": "https://m.media-amazon.com/images/M/MV5BMTQ4MzQzMzM2Nl5BMl5BanBnXkFtZTgwMTQ1NzU3MDI@._V1_.jpg"
         },
         "trailer": {
           "ok": true,
@@ -403,7 +407,9 @@
           "durationSeconds": 9320,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-20T02:38:21.191Z",
+      "publishedMovieId": "up-mxtt8ouemgzm0x-dangal"
     },
     {
       "id": "up-mxtt8ouemgzm0x-phantom",
@@ -421,7 +427,7 @@
       "movieVideoId": "2TvVZrSRPcU",
       "publishAt": "2026-12-20T02:30:00.000Z",
       "preparedAt": "2026-12-19T02:41:00.614Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -432,11 +438,11 @@
           "ok": true,
           "url": "/api/artwork/posters/up-mxtt8ouemgzm0x-phantom.jpg",
           "source": "qwen",
+          "note": "9:16 poster outpainted via Qwen-Image-2.1 from official 263x380 poster reference; compressed 342790 bytes as 864x1536 JPEG",
           "aspectRatio": "9:16",
           "width": 864,
           "height": 1536,
-          "reference": "https://m.media-amazon.com/images/M/MV5BMTk5NDE2NDUxM15BMl5BanBnXkFtZTgwOTA3NzI1NjE@._V1_.jpg",
-          "note": "9:16 poster outpainted via Qwen-Image-2.1 from official 263x380 poster reference; compressed 342790 bytes as 864x1536 JPEG"
+          "reference": "https://m.media-amazon.com/images/M/MV5BMTk5NDE2NDUxM15BMl5BanBnXkFtZTgwOTA3NzI1NjE@._V1_.jpg"
         },
         "trailer": {
           "ok": true,
@@ -454,7 +460,9 @@
           "durationSeconds": 7466,
           "score": 92
         }
-      }
+      },
+      "publishedAt": "2026-12-20T02:38:21.191Z",
+      "publishedMovieId": "up-mxtt8ouemgzm0x-phantom"
     },
     {
       "id": "up-mxtt8ouemgzm0x-tanu-weds-manu-returns",
@@ -472,7 +480,7 @@
       "movieVideoId": "jdMtwXfAYP8",
       "publishAt": "2026-12-20T02:30:00.000Z",
       "preparedAt": "2026-12-19T02:41:00.614Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -483,11 +491,11 @@
           "ok": true,
           "url": "/api/artwork/posters/up-mxtt8ouemgzm0x-tanu-weds-manu-returns.jpg",
           "source": "qwen",
+          "note": "9:16 poster outpainted via Qwen-Image-2.1 from official 1204x720 poster reference; compressed 342526 bytes as 864x1536 JPEG",
           "aspectRatio": "9:16",
           "width": 864,
           "height": 1536,
-          "reference": "https://m.media-amazon.com/images/M/MV5BMjMwMTExMjA1OV5BMl5BanBnXkFtZTgwNDI5MTcyNjE@._V1_.jpg",
-          "note": "9:16 poster outpainted via Qwen-Image-2.1 from official 1204x720 poster reference; compressed 342526 bytes as 864x1536 JPEG"
+          "reference": "https://m.media-amazon.com/images/M/MV5BMjMwMTExMjA1OV5BMl5BanBnXkFtZTgwNDI5MTcyNjE@._V1_.jpg"
         },
         "trailer": {
           "ok": true,
@@ -505,7 +513,9 @@
           "durationSeconds": 7653,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-20T02:38:21.191Z",
+      "publishedMovieId": "up-mxtt8ouemgzm0x-tanu-weds-manu-returns"
     },
     {
       "id": "up-mxtt8ouemgzm0x-guzaarish",
@@ -523,7 +533,7 @@
       "movieVideoId": "5OmfPv662dM",
       "publishAt": "2026-12-20T02:30:00.000Z",
       "preparedAt": "2026-12-19T02:41:00.614Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -534,11 +544,11 @@
           "ok": true,
           "url": "/api/artwork/posters/up-mxtt8ouemgzm0x-guzaarish.jpg",
           "source": "qwen",
+          "note": "9:16 poster outpainted via Qwen-Image-2.1 from official 220x319 poster reference; compressed 146821 bytes as 864x1536 JPEG",
           "aspectRatio": "9:16",
           "width": 864,
           "height": 1536,
-          "reference": "https://m.media-amazon.com/images/M/MV5BMTMzMzIzOTQwOF5BMl5BanBnXkFtZTcwMTI2MTYxNA@@._V1_.jpg",
-          "note": "9:16 poster outpainted via Qwen-Image-2.1 from official 220x319 poster reference; compressed 146821 bytes as 864x1536 JPEG"
+          "reference": "https://m.media-amazon.com/images/M/MV5BMTMzMzIzOTQwOF5BMl5BanBnXkFtZTcwMTI2MTYxNA@@._V1_.jpg"
         },
         "trailer": {
           "ok": true,
@@ -556,7 +566,9 @@
           "durationSeconds": 7564,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-20T02:38:21.191Z",
+      "publishedMovieId": "up-mxtt8ouemgzm0x-guzaarish"
     },
     {
       "id": "up-mxtt8ouemgzm0x-jazba",
@@ -573,7 +585,7 @@
       "movieVideoId": "U515CMbOsY0",
       "publishAt": "2026-12-20T02:30:00.000Z",
       "preparedAt": "2026-12-19T02:41:00.614Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -584,11 +596,11 @@
           "ok": true,
           "url": "/api/artwork/posters/up-mxtt8ouemgzm0x-jazba.jpg",
           "source": "qwen",
+          "note": "9:16 poster outpainted via Qwen-Image-2.1 from official 266x374 poster reference; compressed 254430 bytes as 864x1536 JPEG",
           "aspectRatio": "9:16",
           "width": 864,
           "height": 1536,
-          "reference": "https://m.media-amazon.com/images/M/MV5BOTcwYjYxY2YtYTE3OC00OGI5LTllN2EtMDdkNzNhMzVhMWNhXkEyXkFqcGc@._V1_.jpg",
-          "note": "9:16 poster outpainted via Qwen-Image-2.1 from official 266x374 poster reference; compressed 254430 bytes as 864x1536 JPEG"
+          "reference": "https://m.media-amazon.com/images/M/MV5BOTcwYjYxY2YtYTE3OC00OGI5LTllN2EtMDdkNzNhMzVhMWNhXkEyXkFqcGc@._V1_.jpg"
         },
         "trailer": {
           "ok": true,
@@ -606,7 +618,9 @@
           "durationSeconds": 7122,
           "score": 95
         }
-      }
+      },
+      "publishedAt": "2026-12-20T02:38:21.191Z",
+      "publishedMovieId": "up-mxtt8ouemgzm0x-jazba"
     },
     {
       "id": "up-mxtt8ouemgzm0x-khoobsurat",
@@ -624,7 +638,7 @@
       "movieVideoId": "nBIW8V6pAZk",
       "publishAt": "2026-12-20T02:30:00.000Z",
       "preparedAt": "2026-12-19T02:41:00.614Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -635,11 +649,11 @@
           "ok": true,
           "url": "/api/artwork/posters/up-mxtt8ouemgzm0x-khoobsurat.jpg",
           "source": "qwen",
+          "note": "9:16 poster outpainted via Qwen-Image-2.1 from official 262x379 poster reference; compressed 251676 bytes as 864x1536 JPEG",
           "aspectRatio": "9:16",
           "width": 864,
           "height": 1536,
-          "reference": "https://m.media-amazon.com/images/M/MV5BMTU0MzI0MzAxM15BMl5BanBnXkFtZTgwNzk0MTA2MjE@._V1_.jpg",
-          "note": "9:16 poster outpainted via Qwen-Image-2.1 from official 262x379 poster reference; compressed 251676 bytes as 864x1536 JPEG"
+          "reference": "https://m.media-amazon.com/images/M/MV5BMTU0MzI0MzAxM15BMl5BanBnXkFtZTgwNzk0MTA2MjE@._V1_.jpg"
         },
         "trailer": {
           "ok": true,
@@ -657,10 +671,103 @@
           "durationSeconds": 7372,
           "score": 95
         }
-      }
+      },
+      "publishedAt": "2026-12-20T02:38:21.191Z",
+      "publishedMovieId": "up-mxtt8ouemgzm0x-khoobsurat"
     }
   ],
   "runs": [
+    {
+      "id": "mxv8l4hz-eozx9v",
+      "kind": "publish",
+      "startedAt": "2026-12-20T02:38:21.191Z",
+      "finishedAt": "2026-12-20T02:38:24.084Z",
+      "trigger": "lazy",
+      "provider": "queue",
+      "status": "ok",
+      "summary": {
+        "requested": 8,
+        "proposed": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "published": 8,
+        "failed": 0
+      },
+      "items": [
+        {
+          "title": "3 Idiots",
+          "year": "2009",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-3-idiots.jpg",
+          "trailerVideoId": "K0eDlFX9GMc",
+          "movieVideoId": "lWvqPZeL8Lw"
+        },
+        {
+          "title": "Baahubali: The Beginning",
+          "year": "2015",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-baahubali-the-beginning.jpg",
+          "trailerVideoId": "3NQRhE772b0",
+          "movieVideoId": "X22mQWTch2A"
+        },
+        {
+          "title": "Dangal",
+          "year": "2016",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-dangal.jpg",
+          "trailerVideoId": "x_7YlGv9u1g",
+          "movieVideoId": "J9tyr3Op-eA"
+        },
+        {
+          "title": "Guzaarish",
+          "year": "2010",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-guzaarish.jpg",
+          "trailerVideoId": "7J8doeXYY8Y",
+          "movieVideoId": "5OmfPv662dM"
+        },
+        {
+          "title": "Jazbaa",
+          "year": "2015",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-jazba.jpg",
+          "trailerVideoId": "bSwS9CFggJY",
+          "movieVideoId": "U515CMbOsY0"
+        },
+        {
+          "title": "Khoobsurat",
+          "year": "2014",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-khoobsurat.jpg",
+          "trailerVideoId": "pOreDBy1YfI",
+          "movieVideoId": "nBIW8V6pAZk"
+        },
+        {
+          "title": "Phantom",
+          "year": "2015",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-phantom.jpg",
+          "trailerVideoId": "sotrgeTvOIo",
+          "movieVideoId": "2TvVZrSRPcU"
+        },
+        {
+          "title": "Tanu Weds Manu Returns",
+          "year": "2015",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-tanu-weds-manu-returns.jpg",
+          "trailerVideoId": "gRcXHUfa6Oo",
+          "movieVideoId": "jdMtwXfAYP8"
+        }
+      ]
+    },
     {
       "id": "mxtt8oue-rig5dy",
       "kind": "prepare",
