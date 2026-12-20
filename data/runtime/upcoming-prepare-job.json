@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T07:03:06.523Z",
-  "expiresAt": "2026-12-20T07:23:06.523Z",
+  "updatedAt": "2026-12-20T07:03:09.348Z",
+  "expiresAt": "2026-12-20T07:23:09.348Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 39,
       "accepted": 7,
-      "rejected": 28,
+      "rejected": 29,
       "published": 0,
       "failed": 0
     },
@@ -412,6 +412,18 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Bollywood Comedy ONE TWO THREE\" (2008) on Wikipedia"
         ]
+      },
+      {
+        "title": "God Tussi Great Ho",
+        "year": "2008",
+        "action": "rejected",
+        "reason": "Asset gate rejected: imdb 411x500 ref (quality 53): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 262x379 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "imdb 411x500 ref (quality 53): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 262x379 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "4Ltcbqj2FHM",
+        "movieVideoId": "QRGmIV9K__E"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1659,64 +1671,6 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "God Tussi Great Ho",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "God Tussi Great Ho",
-      "year": "2008",
-      "description": "God Tussi Great Ho (transl. God you are great) is a 2008 Indian Hindi-language fantasy comedy film written and directed by Rumi Jaffery. The film stars Amitabh Bachchan, Salman Khan, Priyanka Chopra, and Sohail Khan. It is loosely based on the 2003 film Bruce Almighty. The film was released on 15 August 2008 and was a…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Rumi Jaffery",
-      "stars": "Amitabh BachchanSalman Khan, Priyanka Chopra, Sohail Khan"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "God Tussi Great Ho",
-      "year": "2008",
-      "runtimeMinutes": 153,
-      "director": "Rumi Jaffery",
-      "stars": "Amitabh BachchanSalman Khan, Priyanka Chopra, Sohail Khan",
-      "overview": "God Tussi Great Ho (transl. God you are great) is a 2008 Indian Hindi-language fantasy comedy film written and directed by Rumi Jaffery. The film stars Amitabh Bachchan, Salman Khan, Priyanka Chopra, and Sohail Khan. It is loosely based on the 2003 film Bruce Almighty. The film was released on 15 August 2008 and was a…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/God_Tussi_Great_Ho",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/9e/Godtussigreatho.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "4Ltcbqj2FHM",
-        "title": "God Tussi Great Ho! - Trailer -  Avitel",
-        "channel": "Avitel PS",
-        "durationSeconds": 60,
-        "score": 105
-      },
-      "description": "Avitel provided services for Digital Intermediate for the Bollywood film God Tussi Great Ho (2008)\n\nhttp://avitelpoststudioz.com/\n\ngoogle.com/+Avitelpoststudiozltd\n\nMore by Avitel - http://www.imdb.com/company/co0182948/?ref_=fn_al_co_1"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "QRGmIV9K__E",
-        "title": "God Tussi Great Ho (2008) Hindi Full Movie | Salman Khan, Priyanka Chopra",
-        "channel": "Goldmines Bollywood",
-        "durationSeconds": 9146,
-        "score": 100
-      },
-      "minutes": 152
-    },
-    "itemId": "up-mxvhoth1zfyuwh-god-tussi-great-ho"
-  },
+  "pending": null,
   "phase": "candidates"
 }
