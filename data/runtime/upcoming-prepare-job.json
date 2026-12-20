@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T07:04:41.256Z",
-  "expiresAt": "2026-12-20T07:24:41.256Z",
+  "updatedAt": "2026-12-20T07:04:44.125Z",
+  "expiresAt": "2026-12-20T07:24:44.125Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -2026,7 +2026,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Sanam Teri Kasam",
       "year": "2016",
@@ -2061,7 +2061,19 @@
         "score": 110
       },
       "description": "Copyright to it's original owner. I do not claim any rights to this trailer.\n\nSanam Teri kasam Trailer with English Subtitle\n\nEnjoy."
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "gMMLSHjY6cU",
+        "title": "Sanam Teri Kasam (2016) Full Hindi Movie 4K | Harshvardhan Rane | Mawra Hocane",
+        "channel": "Grand Master Movies",
+        "durationSeconds": 8804,
+        "score": 100
+      },
+      "minutes": 147
+    },
+    "itemId": "up-mxvhoth1zfyuwh-sanam-teri-kasam"
   },
   "phase": "candidates"
 }
