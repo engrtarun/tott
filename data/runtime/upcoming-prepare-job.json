@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T06:56:26.956Z",
-  "expiresAt": "2026-12-20T07:16:26.956Z",
+  "updatedAt": "2026-12-20T06:56:52.727Z",
+  "expiresAt": "2026-12-20T07:16:52.727Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 39,
       "accepted": 1,
-      "rejected": 11,
+      "rejected": 12,
       "published": 0,
       "failed": 0
     },
@@ -177,20 +177,20 @@
         ],
         "trailerVideoId": "o-e5eWVCzx8",
         "movieVideoId": "JPg-UPxhdoE"
+      },
+      {
+        "title": "Issak Taari - \"I\" 2015 South",
+        "year": "2015",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Issak Taari - \"I\" 2015 South\" (2015) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Issak Taari - \"I\" 2015 South\" (2015) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Issak Taari - \"I\" 2015 South",
-      "year": "2015",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Drishyam",
       "year": "",
@@ -1212,7 +1212,8 @@
     "welcomeback",
     "tevar",
     "gabbarisback2015",
-    "tamasha"
+    "tamasha",
+    "issaktaarii2015south"
   ],
   "accepted": [
     {
