@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T06:58:18.032Z",
-  "expiresAt": "2026-12-20T07:18:18.032Z",
+  "updatedAt": "2026-12-20T06:58:21.534Z",
+  "expiresAt": "2026-12-20T07:18:21.534Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1415,7 +1415,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Rowdy Rathore",
       "year": "2012",
@@ -1449,7 +1449,19 @@
         "score": 105
       },
       "description": "UTV Motion Pictures Presents \nBhansali Productions in association with \nCape Of Good Films \n“Rowdy Rathore”\n\nProduced by: Sanjay Leela Bhansali, Ronnie Screwvala, Shabinaa Khan \n\nDirected by: Prabhu Deva\nStar Cast: Akshay Kumar, Sonakshi Sinha, \nParesh Ganatra, Gurdeep Kohli\n\nReleasing Worldwide on the evening of this \n1st June 2012 Cinemas \n\nTwitter - https://twitter.com/CapeOfGoodFilm?s=09\n\nThis Video is an Adaptation Courtesy\nof the Original Copyright Owners/Publishers - CapeOfGoodFilms 💥\n\n©"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "ey-B7T1yDoA",
+        "title": "Rowdy Rathore Full Hindi Movie | Akshay Kumar in a Double Role | 2012 | 4K Bollywood Movie",
+        "channel": "Star Studios Premiere",
+        "durationSeconds": 8255,
+        "score": 100
+      },
+      "minutes": 138
+    },
+    "itemId": "up-mxvhoth1zfyuwh-rowdy-rathore"
   },
   "phase": "candidates"
 }
