@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T07:01:53.474Z",
-  "expiresAt": "2026-12-20T07:21:53.474Z",
+  "updatedAt": "2026-12-20T07:02:18.238Z",
+  "expiresAt": "2026-12-20T07:22:18.238Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -372,15 +372,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Oye Lucky! Lucky Oye!",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Mehbooba",
       "year": "2008",
@@ -1250,7 +1241,8 @@
     "chorichori",
     "dostana2008",
     "emi",
-    "heroes"
+    "heroes",
+    "oyeluckyluckyoye"
   ],
   "accepted": [
     {
@@ -1654,6 +1646,51 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Oye Lucky! Lucky Oye!",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Oye Lucky! Lucky Oye!",
+      "year": "2008",
+      "description": "Oye Lucky! Lucky Oye! is a 2008 Indian Hindi-language crime comedy film starring Abhay Deol, Paresh Rawal, Neetu Chandra, Manu Rishi, Manjot Singh and Archana Puran Singh. It was directed by Dibakar Banerjee. The film won the National Film Award for Best Popular Film. The film is inspired by the real life shenanigans…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Dibakar Banerjee",
+      "stars": "Abhay Deol Paresh Rawal Neetu Chandra"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Oye Lucky! Lucky Oye!",
+      "year": "2008",
+      "runtimeMinutes": 122,
+      "director": "Dibakar Banerjee",
+      "stars": "Abhay Deol Paresh Rawal Neetu Chandra",
+      "overview": "Oye Lucky! Lucky Oye! is a 2008 Indian Hindi-language crime comedy film starring Abhay Deol, Paresh Rawal, Neetu Chandra, Manu Rishi, Manjot Singh and Archana Puran Singh. It was directed by Dibakar Banerjee. The film won the National Film Award for Best Popular Film. The film is inspired by the real life shenanigans…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Oye_Lucky!_Lucky_Oye!",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/d0/Oyelucky.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "Siq5wdFuOt4",
+        "title": "Oye Lucky! Lucky Oye! - Trailer",
+        "channel": "Random Channel",
+        "durationSeconds": 54,
+        "score": 105
+      },
+      "description": ""
+    }
+  },
   "phase": "candidates"
 }
