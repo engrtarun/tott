@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T06:57:01.672Z",
-  "expiresAt": "2026-12-20T07:17:01.672Z",
+  "updatedAt": "2026-12-20T06:57:16.096Z",
+  "expiresAt": "2026-12-20T07:17:16.096Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 39,
       "accepted": 2,
-      "rejected": 12,
+      "rejected": 13,
       "published": 0,
       "failed": 0
     },
@@ -195,20 +195,19 @@
         "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-drishyam.jpg",
         "trailerVideoId": "64xJLmcA2K8",
         "movieVideoId": "MRuOa7D9-3c"
+      },
+      {
+        "title": "Police Action Thriller",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Police Action Thriller\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Police Action Thriller\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Police Action Thriller",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Nandamuri Balakrishna",
       "year": "",
@@ -1214,7 +1213,8 @@
     "gabbarisback2015",
     "tamasha",
     "issaktaarii2015south",
-    "drishyam"
+    "drishyam",
+    "policeactionthriller"
   ],
   "accepted": [
     {
