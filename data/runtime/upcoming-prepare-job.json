@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T07:00:03.003Z",
-  "expiresAt": "2026-12-20T07:20:03.003Z",
+  "updatedAt": "2026-12-20T07:00:06.095Z",
+  "expiresAt": "2026-12-20T07:20:06.095Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1486,7 +1486,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Sangdil Sanam ( )",
       "year": "1994",
@@ -1520,7 +1520,19 @@
         "score": 110
       },
       "description": "#salmankhan #moviestrailer #oldmemories #90slove \nOld Vcr Memories Presnted By Al Mansoor Videos Esquire Video \nEnjoy Geet Mala Pakistani indian and english Vhs (Vcr) Movies watch Only On Old Vcr memories"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "-eRcrj5CzPc",
+        "title": "Sangdil Sanam (1994) Full Movie - Salman Khan, Manisha Koirala | Romantic Hindi Films",
+        "channel": "Shemaroo Movies",
+        "durationSeconds": 8815,
+        "score": 100
+      },
+      "minutes": 147
+    },
+    "itemId": "up-mxvhoth1zfyuwh-sangdil-sanam"
   },
   "phase": "candidates"
 }
