@@ -1,5 +1,81 @@
 [
   {
+    "id": "83a58a89-47e7-404f-9c2e-e79644f81a74",
+    "startedAt": "2026-12-20T02:38:27.733Z",
+    "finishedAt": "2026-12-20T02:38:30.986Z",
+    "trigger": "publish",
+    "kind": "movie-audit",
+    "scope": "Movie audit · 8 titles",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "status": "partial",
+    "summary": {
+      "total": 8,
+      "kept": 7,
+      "replaced": 0,
+      "pinned": 1,
+      "errors": 0
+    },
+    "items": [
+      {
+        "id": "up-mxtt8ouemgzm0x-baahubali-the-beginning",
+        "title": "Baahubali: The Beginning",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-mxtt8ouemgzm0x-3-idiots",
+        "title": "3 Idiots",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-mxtt8ouemgzm0x-dangal",
+        "title": "Dangal",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-mxtt8ouemgzm0x-phantom",
+        "title": "Phantom",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-mxtt8ouemgzm0x-tanu-weds-manu-returns",
+        "title": "Tanu Weds Manu Returns",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-mxtt8ouemgzm0x-guzaarish",
+        "title": "Guzaarish",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-mxtt8ouemgzm0x-jazba",
+        "title": "Jazbaa",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-mxtt8ouemgzm0x-khoobsurat",
+        "title": "Khoobsurat",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      }
+    ]
+  },
+  {
     "id": "b13ef9ab-697b-4dad-b98d-ae43f6a256d5",
     "startedAt": "2026-12-19T09:51:04.499Z",
     "finishedAt": "2026-12-19T09:51:05.451Z",
