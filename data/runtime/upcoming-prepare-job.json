@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T07:03:00.356Z",
-  "expiresAt": "2026-12-20T07:23:00.356Z",
+  "updatedAt": "2026-12-20T07:03:03.461Z",
+  "expiresAt": "2026-12-20T07:23:03.461Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -417,15 +417,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "God Tussi Great Ho",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Haal-e-Dil 💔",
       "year": "2008",
@@ -1263,7 +1254,8 @@
     "oyeluckyluckyoye",
     "mehbooba",
     "salmankhanromantc",
-    "bollywoodcomedyonetwothree"
+    "bollywoodcomedyonetwothree",
+    "godtussigreatho"
   ],
   "accepted": [
     {
@@ -1667,6 +1659,52 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "God Tussi Great Ho",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "God Tussi Great Ho",
+      "year": "2008",
+      "description": "God Tussi Great Ho (transl. God you are great) is a 2008 Indian Hindi-language fantasy comedy film written and directed by Rumi Jaffery. The film stars Amitabh Bachchan, Salman Khan, Priyanka Chopra, and Sohail Khan. It is loosely based on the 2003 film Bruce Almighty. The film was released on 15 August 2008 and was a…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Rumi Jaffery",
+      "stars": "Amitabh BachchanSalman Khan, Priyanka Chopra, Sohail Khan"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "God Tussi Great Ho",
+      "year": "2008",
+      "runtimeMinutes": 153,
+      "director": "Rumi Jaffery",
+      "stars": "Amitabh BachchanSalman Khan, Priyanka Chopra, Sohail Khan",
+      "overview": "God Tussi Great Ho (transl. God you are great) is a 2008 Indian Hindi-language fantasy comedy film written and directed by Rumi Jaffery. The film stars Amitabh Bachchan, Salman Khan, Priyanka Chopra, and Sohail Khan. It is loosely based on the 2003 film Bruce Almighty. The film was released on 15 August 2008 and was a…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/God_Tussi_Great_Ho",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/9e/Godtussigreatho.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "4Ltcbqj2FHM",
+        "title": "God Tussi Great Ho! - Trailer -  Avitel",
+        "channel": "Avitel PS",
+        "durationSeconds": 60,
+        "score": 105
+      },
+      "description": "Avitel provided services for Digital Intermediate for the Bollywood film God Tussi Great Ho (2008)\n\nhttp://avitelpoststudioz.com/\n\ngoogle.com/+Avitelpoststudiozltd\n\nMore by Avitel - http://www.imdb.com/company/co0182948/?ref_=fn_al_co_1"
+    }
+  },
   "phase": "candidates"
 }
