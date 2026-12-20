@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T07:01:50.596Z",
-  "expiresAt": "2026-12-20T07:21:50.596Z",
+  "updatedAt": "2026-12-20T07:01:53.474Z",
+  "expiresAt": "2026-12-20T07:21:53.474Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 39,
       "accepted": 7,
-      "rejected": 23,
+      "rejected": 24,
       "published": 0,
       "failed": 0
     },
@@ -355,6 +355,18 @@
         "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-emi.jpg",
         "trailerVideoId": "YO-ASYST24Q",
         "movieVideoId": "bPyc01Obg78"
+      },
+      {
+        "title": "Heroes",
+        "year": "2008",
+        "action": "rejected",
+        "reason": "Asset gate rejected: imdb 382x500 ref (quality 52): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 253x347 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "imdb 382x500 ref (quality 52): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 253x347 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "g9O2YTtdaZA",
+        "movieVideoId": "IjOBXWz-wic"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1642,62 +1654,6 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Heroes",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Heroes",
-      "year": "2008",
-      "description": "Heroes is a 2008 Indian Hindi-language drama film directed by Samir Karnik, starring Mithun Chakraborty, Sunny Deol, Salman Khan, Bobby Deol, Preity Zinta, Sohail Khan, Vatsal Sheth, Dino Morea and Hrishitaa Bhatt. The film was written by Aseem Arora. Although initially set to be released on 6 June 2008, it was pushed…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Samir Karnik"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Heroes",
-      "year": "2008",
-      "runtimeMinutes": 139,
-      "director": "Samir Karnik",
-      "overview": "Heroes is a 2008 Indian Hindi-language drama film directed by Samir Karnik, starring Mithun Chakraborty, Sunny Deol, Salman Khan, Bobby Deol, Preity Zinta, Sohail Khan, Vatsal Sheth, Dino Morea and Hrishitaa Bhatt. The film was written by Aseem Arora. Although initially set to be released on 6 June 2008, it was pushed…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Heroes_(2008_film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/8d/Heroes_Hindi_Film.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "g9O2YTtdaZA",
-        "title": "We Can Be Heroes | Priyanka Chopra & Pedro Pascal | Official Trailer | Netflix India",
-        "channel": "Netflix India",
-        "durationSeconds": 171,
-        "score": 110
-      },
-      "description": "When alien invaders kidnap Earth's superheroes, their kids are whisked away to a government safe house. But whip-smart tween Missy Moreno (Yaya Gosselin) will stop at nothing to rescue her superhero dad, Marcus Moreno (Pedro Pascal). Missy teams up with the rest of the superkids to escape their mysterious government babysitter, Ms. Granada (Priyanka Chopra Jonas). If they're going to save their parents, they'll have to work together by using their individual powers — from elasticity to time cont"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "IjOBXWz-wic",
-        "title": "Heroes (2008) Hindi Full Movie (4K) Salman Khan & Sunny Deol & Bobby Deol | Preity Zinta | Patriotic",
-        "channel": "Ultra Movie Parlour",
-        "durationSeconds": 8388,
-        "score": 100
-      },
-      "minutes": 140
-    },
-    "itemId": "up-mxvhoth1zfyuwh-heroes"
-  },
+  "pending": null,
   "phase": "candidates"
 }
