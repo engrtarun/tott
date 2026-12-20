@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T06:54:18.240Z",
-  "expiresAt": "2026-12-20T07:14:18.240Z",
+  "updatedAt": "2026-12-20T06:54:42.727Z",
+  "expiresAt": "2026-12-20T07:14:42.727Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -113,19 +113,7 @@
     ],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [
-    {
-      "title": "Lagaan: Once Upon a Time in India",
-      "year": "2001",
-      "description": "Villagers challenge British officers to a cricket match to avoid oppressive taxes.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Ashutosh Gowariker",
-      "stars": "Aamir Khan, Gracy Singh"
-    }
-  ],
+  "candidates": [],
   "proposedCount": 7,
   "historyKeys": [
     "baahubalithebeginning",
@@ -874,7 +862,8 @@
     "dilchahtahai",
     "amelie",
     "kahonaapyaarhai",
-    "munnabhaimbbs"
+    "munnabhaimbbs",
+    "lagaanonceuponatimeinindia"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -908,6 +897,52 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Lagaan: Once Upon a Time in India",
+      "year": "2001",
+      "description": "Villagers challenge British officers to a cricket match to avoid oppressive taxes.",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Ashutosh Gowariker",
+      "stars": "Aamir Khan, Gracy Singh"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Lagaan: Once Upon a Time in India",
+      "year": "2001",
+      "description": "Lagaan: Once Upon a Time in India, or simply Lagaan, (transl. Land Tax) is a 2001 Indian Hindi-language sports drama film written and directed by Ashutosh Gowariker. The film was produced by Aamir Khan, who stars alongside debutant Gracy Singh and British actors Rachel Shelley and Paul Blackthorne. Set in 1893, during…",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Ashutosh Gowariker",
+      "stars": "Aamir Khan, Gracy Singh"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Lagaan",
+      "year": "2001",
+      "runtimeMinutes": 233,
+      "director": "Ashutosh Gowariker",
+      "overview": "Lagaan: Once Upon a Time in India, or simply Lagaan, (transl. Land Tax) is a 2001 Indian Hindi-language sports drama film written and directed by Ashutosh Gowariker. The film was produced by Aamir Khan, who stars alongside debutant Gracy Singh and British actors Rachel Shelley and Paul Blackthorne. Set in 1893, during…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Lagaan",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/b/b6/Lagaan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "Nhi4Azs2nEw",
+        "title": "Lagaan Trailer | Lagaan: Once Upon a Time in India | Aamir Khan | Ashutosh Gowariker",
+        "channel": "Amal Koshy George",
+        "durationSeconds": 119,
+        "score": 115
+      },
+      "description": "After 19 years, here is the trailer of the epic movie Lagaan. #19YearsOfLagaan\n\nLagaan (Agricultural Tax), released internationally as Lagaan: Once Upon a Time in India, is a 2001 Indian Hindi-language epic sports drama film written & directed by Ashutosh Gowariker, produced by Aamir Khan. Aamir Khan stars along with debutant Gracy Singh, with British actors Rachel Shelley and Paul Blackthorne playing supporting roles. The film was shot in villages near Bhuj.\n\nLagaan received critical acclaims a"
+    }
+  },
   "phase": "candidates"
 }
