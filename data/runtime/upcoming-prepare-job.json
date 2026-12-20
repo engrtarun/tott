@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T07:04:37.847Z",
-  "expiresAt": "2026-12-20T07:24:37.847Z",
+  "updatedAt": "2026-12-20T07:04:41.256Z",
+  "expiresAt": "2026-12-20T07:24:41.256Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -531,15 +531,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Sanam Teri Kasam",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "-70° ICE AGE",
       "year": "",
@@ -1620,7 +1611,8 @@
     "cobra",
     "thesuperkhiladibrindavanamtelugu",
     "bajiraomastaniबाजीरावमस्तानी",
-    "rebels"
+    "rebels",
+    "sanamterikasam"
   ],
   "accepted": [
     {
@@ -2024,6 +2016,52 @@
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Sanam Teri Kasam",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Sanam Teri Kasam",
+      "year": "2016",
+      "description": "Sanam Teri Kasam (transl. Swear on you, my beloved) is a 2016 Indian Hindi-language romantic drama film written and directed by Radhika Rao and Vinay Sapru. Produced by Deepak Mukut, the film stars Harshvardhan Rane and Mawra Hocane in their Hindi film debuts, with Anurag Sinha, Manish Chaudhari, Murli Sharma and…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Radhika Rao Vinay Sapru",
+      "stars": "{{plainlist| * Harshvardhan Rane Mawra Hocane"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Sanam Teri Kasam",
+      "year": "2016",
+      "runtimeMinutes": 153,
+      "director": "Radhika Rao Vinay Sapru",
+      "stars": "{{plainlist| * Harshvardhan Rane Mawra Hocane",
+      "overview": "Sanam Teri Kasam (transl. Swear on you, my beloved) is a 2016 Indian Hindi-language romantic drama film written and directed by Radhika Rao and Vinay Sapru. Produced by Deepak Mukut, the film stars Harshvardhan Rane and Mawra Hocane in their Hindi film debuts, with Anurag Sinha, Manish Chaudhari, Murli Sharma and…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Sanam_Teri_Kasam_(2016_film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/72/Sanam_Teri_Kasam_2016.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "upAe4PtiMnw",
+        "title": "Sanam Teri Kasam Official Trailer with English Subtitle",
+        "channel": "Trailer Box",
+        "durationSeconds": 206,
+        "score": 110
+      },
+      "description": "Copyright to it's original owner. I do not claim any rights to this trailer.\n\nSanam Teri kasam Trailer with English Subtitle\n\nEnjoy."
+    }
+  },
   "phase": "candidates"
 }
