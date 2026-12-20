@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T07:03:42.943Z",
-  "expiresAt": "2026-12-20T07:23:42.943Z",
+  "updatedAt": "2026-12-20T07:03:46.701Z",
+  "expiresAt": "2026-12-20T07:23:46.701Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -449,17 +449,7 @@
     ],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [
-    {
-      "title": "Yuvvraaj",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    }
-  ],
+  "candidates": [],
   "proposedCount": 39,
   "historyKeys": [
     "baahubalithebeginning",
@@ -1272,7 +1262,8 @@
     "bollywoodcomedyonetwothree",
     "godtussigreatho",
     "haaledil",
-    "missionistaanbul"
+    "missionistaanbul",
+    "yuvvraaj"
   ],
   "accepted": [
     {
@@ -1676,6 +1667,52 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Yuvvraaj",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Yuvvraaj",
+      "year": "2008",
+      "description": "Yuvvraaj (transl. 'Prince') is a 2008 Indian Hindi-language musical romantic family drama film directed and produced by Subhash Ghai. The film stars Salman Khan, Katrina Kaif, Anil Kapoor and Zayed Khan with Mithun Chakraborty appears in a special appearance. Yuvvraaj is a musical story of a fragmented family of three…",
+      "language": "Hindi",
+      "genre": "Film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Subhash Ghai",
+      "stars": "Salman Khan Katrina Kaif Anil Kapoor Zayed Khan"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Yuvvraaj",
+      "year": "2008",
+      "runtimeMinutes": 159,
+      "director": "Subhash Ghai",
+      "stars": "Salman Khan Katrina Kaif Anil Kapoor Zayed Khan",
+      "overview": "Yuvvraaj (transl. 'Prince') is a 2008 Indian Hindi-language musical romantic family drama film directed and produced by Subhash Ghai. The film stars Salman Khan, Katrina Kaif, Anil Kapoor and Zayed Khan with Mithun Chakraborty appears in a special appearance. Yuvvraaj is a musical story of a fragmented family of three…",
+      "language": "Hindi",
+      "genre": "Film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Yuvvraaj",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/5/50/Yuvvraaj.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "U_qFWt0guB8",
+        "title": "Yuvvraaj Theatrical Trailer",
+        "channel": "9845652",
+        "durationSeconds": 119,
+        "score": 105
+      },
+      "description": "Nov 21 2008"
+    }
+  },
   "phase": "candidates"
 }
