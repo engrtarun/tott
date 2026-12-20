@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T07:04:04.683Z",
-  "expiresAt": "2026-12-20T07:24:04.683Z",
+  "updatedAt": "2026-12-20T07:04:22.301Z",
+  "expiresAt": "2026-12-20T07:24:22.301Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -477,17 +477,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "First Love",
-      "year": "",
-      "description": "",
-      "language": "Korean",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Korean"
-      ]
-    },
     {
       "title": "Cobra",
       "year": "2026",
@@ -1612,7 +1601,8 @@
     "haaledil",
     "missionistaanbul",
     "yuvvraaj",
-    "jazba"
+    "jazba",
+    "firstlove"
   ],
   "accepted": [
     {
@@ -2016,6 +2006,53 @@
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "First Love",
+      "year": "",
+      "description": "",
+      "language": "Korean",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Korean"
+      ]
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "First Love",
+      "year": "1977",
+      "description": "First Love is a 1977 American romantic drama film starring William Katt and Susan Dey and directed by Joan Darling. The movie is based upon the 1957 short story Sentimental Education by Harold Brodkey. The original music score was composed by John Barry. However, much of his score was unused in favor of songs from Cat…",
+      "language": "Korean",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Korean"
+      ],
+      "director": "Joan Darling"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "First Love",
+      "year": "1977",
+      "runtimeMinutes": 91,
+      "director": "Joan Darling",
+      "overview": "First Love is a 1977 American romantic drama film starring William Katt and Susan Dey and directed by Joan Darling. The movie is based upon the 1957 short story Sentimental Education by Harold Brodkey. The original music score was composed by John Barry. However, much of his score was unused in favor of songs from Cat…",
+      "language": "English",
+      "url": "https://en.wikipedia.org/wiki/First_Love_(1977_film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/84/First_Love_%281977%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "q_7sPXmSusE",
+        "title": "FIRST LOVE Official Trailer (1977, William Katt, Susan Dey, John Heard, Beverly D'Angelo)",
+        "channel": "Trailer World",
+        "durationSeconds": 120,
+        "score": 110
+      },
+      "description": "Theatrical trailer of \"First Love\" by Joan Darling. Starring William Katt, Susan Dey, John Heard, Beverly D'Angelo, Robert Loggia, Tom Lacy, Swoosie Kurtz, June Barrett, Pat O'Hara, Judy Kerr"
+    }
+  },
   "phase": "candidates"
 }
