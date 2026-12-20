@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T06:53:55.782Z",
-  "expiresAt": "2026-12-20T07:13:55.782Z",
+  "updatedAt": "2026-12-20T06:53:59.201Z",
+  "expiresAt": "2026-12-20T07:13:59.201Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -70,17 +70,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Amélie",
-      "year": "2001",
-      "description": "A shy Parisian waitress decides to change the lives of those around her for the better.",
-      "language": "French",
-      "genre": "Romance",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Jean-Pierre Jeunet",
-      "stars": "Audrey Tautou, Mathieu Kassovitz"
-    },
     {
       "title": "Kaho Naa... Pyaar Hai",
       "year": "2000",
@@ -860,7 +849,8 @@
   "processedKeys": [
     "sholay",
     "baahubalitheconclusion",
-    "dilchahtahai"
+    "dilchahtahai",
+    "amelie"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -894,6 +884,52 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Amélie",
+      "year": "2001",
+      "description": "A shy Parisian waitress decides to change the lives of those around her for the better.",
+      "language": "French",
+      "genre": "Romance",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Jean-Pierre Jeunet",
+      "stars": "Audrey Tautou, Mathieu Kassovitz"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Amélie",
+      "year": "2001",
+      "description": "Le Fabuleux Destin d'Amélie Poulain, often shortened to Amélie, is a 2001 French-language romantic comedy film directed by Jean-Pierre Jeunet. Written by Jeunet with Guillaume Laurant, the film is a whimsical depiction of contemporary Parisian life, set in Montmartre. It tells the story of Amélie Poulain, played by…",
+      "language": "French",
+      "genre": "Romance",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Jean-Pierre Jeunet",
+      "stars": "Audrey Tautou, Mathieu Kassovitz"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Amélie",
+      "year": "2001",
+      "runtimeMinutes": 123,
+      "director": "Jean-Pierre Jeunet",
+      "overview": "Le Fabuleux Destin d'Amélie Poulain, often shortened to Amélie, is a 2001 French-language romantic comedy film directed by Jean-Pierre Jeunet. Written by Jeunet with Guillaume Laurant, the film is a whimsical depiction of contemporary Parisian life, set in Montmartre. It tells the story of Amélie Poulain, played by…",
+      "language": "French",
+      "url": "https://en.wikipedia.org/wiki/Am%C3%A9lie",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/5/53/Amelie_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "Py7cDXQae2U",
+        "title": "AMÉLIE | Official Trailer",
+        "channel": "Sony Pictures Classics",
+        "durationSeconds": 71,
+        "score": 110
+      },
+      "description": "AMÉLIE returns to US theaters on February 14, 2024. \n\nAmélie (Audrey Tatou), the heroine of Jean-Pierre Jeunet’s award-winning whimsical romance, is no ordinary young woman. A waitress in a Montmartre, Paris bar, Amélie observes people and lets her imagination roam free. One day, she suddenly finds her purpose in life: to solve other people’s problems. We follow her around a lovingly and vividly photographed Paris of saturated colors, as she engineers offbeat solutions to better her deserving co"
+    }
+  },
   "phase": "candidates"
 }
