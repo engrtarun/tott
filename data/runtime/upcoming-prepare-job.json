@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T07:02:24.487Z",
-  "expiresAt": "2026-12-20T07:22:24.487Z",
+  "updatedAt": "2026-12-20T07:02:27.630Z",
+  "expiresAt": "2026-12-20T07:22:27.630Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1663,7 +1663,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Mehbooba",
       "year": "2008",
@@ -1697,7 +1697,19 @@
         "score": 110
       },
       "description": "Mehbooba-2008, Ajay Devgan, Sanjay Dutt , Manisha Koirala"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "hdxoUekIlpY",
+        "title": "Mehbooba (2008) Full Bollywood Movie | Sanjay Dutt, Ajay Devgan, Manisha Koirala",
+        "channel": "Goldmines Multiplex",
+        "durationSeconds": 9725,
+        "score": 100
+      },
+      "minutes": 162
+    },
+    "itemId": "up-mxvhoth1zfyuwh-mehbooba"
   },
   "phase": "candidates"
 }
