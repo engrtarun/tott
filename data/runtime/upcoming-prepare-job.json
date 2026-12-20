@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T06:56:52.727Z",
-  "expiresAt": "2026-12-20T07:16:52.727Z",
+  "updatedAt": "2026-12-20T06:56:55.630Z",
+  "expiresAt": "2026-12-20T07:16:55.630Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -191,15 +191,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Drishyam",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Police Action Thriller",
       "year": "",
@@ -1213,7 +1204,8 @@
     "tevar",
     "gabbarisback2015",
     "tamasha",
-    "issaktaarii2015south"
+    "issaktaarii2015south",
+    "drishyam"
   ],
   "accepted": [
     {
@@ -1300,6 +1292,52 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Drishyam",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Drishyam",
+      "year": "2013",
+      "description": "Drishyam (transl. Visual) is a 2013 Indian Malayalam-language crime thriller film written and directed by Jeethu Joseph. It stars Mohanlal alongside Meena, Ansiba Hassan, Esther Anil, Kalabhavan Shajohn, Asha Sharath, Siddique, Roshan Basheer and Neeraj Madhav. The film was produced by Antony Perumbavoor under…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Jeethu Joseph",
+      "stars": "Mohanlal"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Drishyam",
+      "year": "2013",
+      "runtimeMinutes": 164,
+      "director": "Jeethu Joseph",
+      "stars": "Mohanlal",
+      "overview": "Drishyam (transl. Visual) is a 2013 Indian Malayalam-language crime thriller film written and directed by Jeethu Joseph. It stars Mohanlal alongside Meena, Ansiba Hassan, Esther Anil, Kalabhavan Shajohn, Asha Sharath, Siddique, Roshan Basheer and Neeraj Madhav. The film was produced by Antony Perumbavoor under…",
+      "language": "Malayalam",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Drishyam",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/9e/DrishyamMovie.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "64xJLmcA2K8",
+        "title": "Drishyam - Official Trailer | Starring Ajay Devgn, Tabu & Shriya Saran",
+        "channel": "Panorama Studios",
+        "durationSeconds": 188,
+        "score": 110
+      },
+      "description": "Visuals Can Be Deceptive.\nPresenting the much awaited trailer of Drishyam, starring Ajay Devgn, Tabu and Shriya Saran.\n\nA Viacom18 Motion Pictures Presentation\nA Panorama Studios and Viacom18 Motion Pictures production\nProduced by - Kumar Mangat Pathak, Viacom18 Motion Pictures, Abhishek Pathak.\nReleasing 31st July, 2015.\n\nLike us - http://www.fb.com/DrishyamTheFilm\nFollow us - http://www.twitter.com/DrishyamTheFilm\nSubscribe us - https://youtube.com/wideframeofficial"
+    }
+  },
   "phase": "candidates"
 }
