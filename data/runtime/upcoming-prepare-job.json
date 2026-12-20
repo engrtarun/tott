@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T07:01:27.962Z",
-  "expiresAt": "2026-12-20T07:21:27.962Z",
+  "updatedAt": "2026-12-20T07:01:31.189Z",
+  "expiresAt": "2026-12-20T07:21:31.189Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -351,15 +351,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "EMI",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Heroes",
       "year": "2008",
@@ -1245,7 +1236,8 @@
     "sangdilsanam",
     "welcometosajjanpur",
     "chorichori",
-    "dostana2008"
+    "dostana2008",
+    "emi"
   ],
   "accepted": [
     {
@@ -1597,6 +1589,49 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "EMI",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "EMI",
+      "year": "2008",
+      "description": "EMI (Extension: Easy Monthly Installment - Liya Hai Toh Chukana Padega!) (transl. If you have taken EMI then you will have to pay it) is a 2008 Indian Hindi-language social comedy film directed by Saurabh Kabra, starring Sanjay Dutt, Arjun Rampal, Urmila Matondkar and Malaika Arora.",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Saurabh Kabra"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "EMI",
+      "year": "2008",
+      "director": "Saurabh Kabra",
+      "overview": "EMI (Extension: Easy Monthly Installment - Liya Hai Toh Chukana Padega!) (transl. If you have taken EMI then you will have to pay it) is a 2008 Indian Hindi-language social comedy film directed by Saurabh Kabra, starring Sanjay Dutt, Arjun Rampal, Urmila Matondkar and Malaika Arora.",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/EMI_(film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/de/Themovie22.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "YO-ASYST24Q",
+        "title": "EMI (Every Month Insecure) | Official Trailer | Katha Sudha | Premieres Mar 8 on ETV Win",
+        "channel": "Etv Win Originals",
+        "durationSeconds": 70,
+        "score": 110
+      },
+      "description": "EMI – Every Month Insecure\n\nWhen a sudden job loss shatters their carefully built life, a young couple finds themselves drowning in EMIs, expectations, and an unexpected pregnancy.\n\n📅 Premieres March 8\n📺 From Katha Sudha, only on ETV Win\n\n🎭 Cast\n\nAbhinav Manikanta\nNeha Pathan\nNaveen\nDuvvasi Mohan\nRadha Krishna Telu\nDeepak Merla\nSarkar\n\n🎬 Crew\n\nDirected by – Kiran Thumma\nProducer – Kiran Thumma\nCreative Producer – Pramadesh V\nWriter – Kiran Thumma\nMusic – Naren RK Siddarth\nExecutive Producer "
+    }
+  },
   "phase": "candidates"
 }
