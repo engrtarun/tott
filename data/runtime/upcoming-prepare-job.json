@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T07:03:46.701Z",
-  "expiresAt": "2026-12-20T07:23:46.701Z",
+  "updatedAt": "2026-12-20T07:03:49.616Z",
+  "expiresAt": "2026-12-20T07:23:49.616Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 39,
       "accepted": 7,
-      "rejected": 31,
+      "rejected": 32,
       "published": 0,
       "failed": 0
     },
@@ -445,6 +445,21 @@
         ],
         "trailerVideoId": "S0sQZsJepUw",
         "movieVideoId": "00P2Vokohew"
+      },
+      {
+        "title": "Yuvvraaj",
+        "year": "2008",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie O7r911IB3a0: video does not allow embedding; runtime 140m is 88% of the verified 159m film runtime",
+        "failures": [
+          "movie O7r911IB3a0: video does not allow embedding; runtime 140m is 88% of the verified 159m film runtime",
+          "movie ORJbARhEftI: video does not allow embedding; runtime 140m is 88% of the verified 159m film runtime",
+          "movie 9k1UyJl2Q8k: video does not allow embedding; runtime 140m is 88% of the verified 159m film runtime",
+          "movie 5G72EOYNcdk: video does not allow embedding; runtime 140m is 88% of the verified 159m film runtime",
+          "movie iT60ZmdzzXQ: video does not allow embedding; runtime 140m is 88% of the verified 159m film runtime",
+          "movie PTL6arDSMAU: video does not allow embedding; upload title has no explicit Full Movie marker"
+        ],
+        "trailerVideoId": "U_qFWt0guB8"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1667,52 +1682,6 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Yuvvraaj",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "Yuvvraaj",
-      "year": "2008",
-      "description": "Yuvvraaj (transl. 'Prince') is a 2008 Indian Hindi-language musical romantic family drama film directed and produced by Subhash Ghai. The film stars Salman Khan, Katrina Kaif, Anil Kapoor and Zayed Khan with Mithun Chakraborty appears in a special appearance. Yuvvraaj is a musical story of a fragmented family of three…",
-      "language": "Hindi",
-      "genre": "Film soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Subhash Ghai",
-      "stars": "Salman Khan Katrina Kaif Anil Kapoor Zayed Khan"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Yuvvraaj",
-      "year": "2008",
-      "runtimeMinutes": 159,
-      "director": "Subhash Ghai",
-      "stars": "Salman Khan Katrina Kaif Anil Kapoor Zayed Khan",
-      "overview": "Yuvvraaj (transl. 'Prince') is a 2008 Indian Hindi-language musical romantic family drama film directed and produced by Subhash Ghai. The film stars Salman Khan, Katrina Kaif, Anil Kapoor and Zayed Khan with Mithun Chakraborty appears in a special appearance. Yuvvraaj is a musical story of a fragmented family of three…",
-      "language": "Hindi",
-      "genre": "Film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Yuvvraaj",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/5/50/Yuvvraaj.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "U_qFWt0guB8",
-        "title": "Yuvvraaj Theatrical Trailer",
-        "channel": "9845652",
-        "durationSeconds": 119,
-        "score": 105
-      },
-      "description": "Nov 21 2008"
-    }
-  },
-  "phase": "candidates"
+  "pending": null,
+  "phase": "discover"
 }
