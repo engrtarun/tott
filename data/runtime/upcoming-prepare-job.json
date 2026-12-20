@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T06:55:48.558Z",
-  "expiresAt": "2026-12-20T07:15:48.558Z",
+  "updatedAt": "2026-12-20T06:55:51.358Z",
+  "expiresAt": "2026-12-20T07:15:51.358Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1242,7 +1242,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Tevar",
       "year": "2015",
@@ -1275,7 +1275,19 @@
         "score": 110
       },
       "description": "Stream & watch back to back Full Movies only on Eros Now - https://goo.gl/GfuYux\n\nDownload all the \"Tevar\" uncut Best Movie Scenes and songs here - http://tzeros.co/Me8i7G?Tevar\n\nClick Here for NH10 Full Movie ☛http://bit.ly/NH10FullMovieOnline\n\nTevar Dekh! Check out the official trailer of Boney Kapoor’s 'Tevar'.\nStarring: Arjun Kapoor, Sonakshi Sinha & Manoj Bajpayee Directed by: Amit Sharma\nProduced by: Sanjay Kapoor Films & Presented by Eros International.\n\nFor Mobile Downloads Visit : m.ero"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "ndb0CrQg0v4",
+        "title": "Tevar (2015) - Full Movie (HD) |Arjun Kapoor, Sonakshi Sinha, Manoj Bajpayee | Superhit Hindi Movies",
+        "channel": "Eros Universe",
+        "durationSeconds": 9017,
+        "score": 100
+      },
+      "minutes": 150
+    },
+    "itemId": "up-mxvhoth1zfyuwh-tevar"
   },
   "phase": "candidates"
 }
