@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T06:58:59.427Z",
-  "expiresAt": "2026-12-20T07:18:59.427Z",
+  "updatedAt": "2026-12-20T06:59:02.416Z",
+  "expiresAt": "2026-12-20T07:19:02.416Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -273,15 +273,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "3 Bachelors",
-      "year": "2012",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Dabangg 2",
       "year": "2012",
@@ -1223,7 +1214,8 @@
     "gangsofwasseypur",
     "rowdyrathore",
     "players2012",
-    "terenaallovehogaya2012"
+    "terenaallovehogaya2012",
+    "3bachelors"
   ],
   "accepted": [
     {
@@ -1469,6 +1461,48 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "3 Bachelors",
+      "year": "2012",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "3 Bachelors",
+      "year": "2012",
+      "description": "3 Bachelors is a 2012 Indian Hindi-language romantic comedy film directed by Ajai Sinha and starring Sharman Joshi, Manish Nagpal and Manoj Pahwa in the titular roles with Himani Shivpuri, Raima Sen and Riya Sen.",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Ajai Sinha"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "3 Bachelors",
+      "year": "2012",
+      "director": "Ajai Sinha",
+      "overview": "3 Bachelors is a 2012 Indian Hindi-language romantic comedy film directed by Ajai Sinha and starring Sharman Joshi, Manish Nagpal and Manoj Pahwa in the titular roles with Himani Shivpuri, Raima Sen and Riya Sen.",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/3_Bachelors",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/7d/3_Bachelors_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "pP8OeZ5eLAc",
+        "title": "3 Bachelors Hindi Movie Trailer",
+        "channel": "Murali krishna",
+        "durationSeconds": 59,
+        "score": 115
+      },
+      "description": "3 Bachelors Hindi Movie Trailer"
+    }
+  },
   "phase": "candidates"
 }
