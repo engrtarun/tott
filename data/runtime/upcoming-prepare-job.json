@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T07:01:12.988Z",
-  "expiresAt": "2026-12-20T07:21:12.988Z",
+  "updatedAt": "2026-12-20T07:01:27.962Z",
+  "expiresAt": "2026-12-20T07:21:27.962Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 39,
       "accepted": 6,
-      "rejected": 22,
+      "rejected": 23,
       "published": 0,
       "failed": 0
     },
@@ -337,20 +337,20 @@
         "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-chori-chori.jpg",
         "trailerVideoId": "2vwkAubevTY",
         "movieVideoId": "jz5YLpKPdwc"
+      },
+      {
+        "title": "Dostana 2008",
+        "year": "2008",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Dostana 2008\" (2008) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Dostana 2008\" (2008) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Dostana 2008",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "EMI",
       "year": "2008",
@@ -1244,7 +1244,8 @@
     "housefull2",
     "sangdilsanam",
     "welcometosajjanpur",
-    "chorichori"
+    "chorichori",
+    "dostana2008"
   ],
   "accepted": [
     {
