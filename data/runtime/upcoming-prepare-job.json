@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T07:00:39.679Z",
-  "expiresAt": "2026-12-20T07:20:39.679Z",
+  "updatedAt": "2026-12-20T07:01:06.431Z",
+  "expiresAt": "2026-12-20T07:21:06.431Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -333,15 +333,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Chori Chori",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Dostana 2008",
       "year": "2008",
@@ -1243,7 +1234,8 @@
     "dabangg2",
     "housefull2",
     "sangdilsanam",
-    "welcometosajjanpur"
+    "welcometosajjanpur",
+    "chorichori"
   ],
   "accepted": [
     {
@@ -1542,6 +1534,51 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Chori Chori",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Chori Chori",
+      "year": "1956",
+      "description": "Chori Chori (transl. Stealthily) is a 1956 Indian Hindi-language romantic comedy film directed by Anant Thakur. It stars Raj Kapoor, Nargis in the lead roles. Pran, Johnny Walker, Gope, David, Mukri, Bhagwan Dada have character parts. It is an adaptation of the 1934 American film It Happened One Night. This was the…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Anant Thakur",
+      "stars": "Raj Kapoor Nargis"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Chori Chori",
+      "year": "1956",
+      "runtimeMinutes": 158,
+      "director": "Anant Thakur",
+      "stars": "Raj Kapoor Nargis",
+      "overview": "Chori Chori (transl. Stealthily) is a 1956 Indian Hindi-language romantic comedy film directed by Anant Thakur. It stars Raj Kapoor, Nargis in the lead roles. Pran, Johnny Walker, Gope, David, Mukri, Bhagwan Dada have character parts. It is an adaptation of the 1934 American film It Happened One Night. This was the…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Chori_Chori_(1956_film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/f/f3/Chori_Chori_1956_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "2vwkAubevTY",
+        "title": "Chori Chori Chupke Chupke | New Bhojpuri Movie |Official Trailer 2021 #Khesari Lal Yadav Sahar Afsha",
+        "channel": "Enterr10 Rangeela",
+        "durationSeconds": 250,
+        "score": 120
+      },
+      "description": "\"Chori Chori Chupke Chupke\" चोरी चोरी चुपके चुपके #Khesari Lal Yadav New Superhit Bhojpuri Movie Trailer 2021 #Sahar Afsha #खेसारी लाल यादव New Bhojpuri Trailer 2021 #Deepak Sinha, #Sanjay Mahanand #Enterr10Rangeela \nFilm Movie: \"Chori Chori Chupke Chupke\" चोरी चोरी चुपके चुपके 2021\nStar Cast: Khesari Lal Yadav, Sahar Afsha, Deepak Sinha, Sanjay Mahanand ( #खेसारी लाल यादव, #सहर अफशा )\nProduced By- Abhay Sinha, Prashant Jammuwala, Nishant Ujjwal\nPresenter: Yash Films Pvt. Ltd.\nDirector: Rajnish "
+    }
+  },
   "phase": "candidates"
 }
