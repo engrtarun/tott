@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T07:01:31.189Z",
-  "expiresAt": "2026-12-20T07:21:31.189Z",
+  "updatedAt": "2026-12-20T07:01:34.816Z",
+  "expiresAt": "2026-12-20T07:21:34.816Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1599,7 +1599,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "EMI",
       "year": "2008",
@@ -1631,7 +1631,19 @@
         "score": 110
       },
       "description": "EMI – Every Month Insecure\n\nWhen a sudden job loss shatters their carefully built life, a young couple finds themselves drowning in EMIs, expectations, and an unexpected pregnancy.\n\n📅 Premieres March 8\n📺 From Katha Sudha, only on ETV Win\n\n🎭 Cast\n\nAbhinav Manikanta\nNeha Pathan\nNaveen\nDuvvasi Mohan\nRadha Krishna Telu\nDeepak Merla\nSarkar\n\n🎬 Crew\n\nDirected by – Kiran Thumma\nProducer – Kiran Thumma\nCreative Producer – Pramadesh V\nWriter – Kiran Thumma\nMusic – Naren RK Siddarth\nExecutive Producer "
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "bPyc01Obg78",
+        "title": "EMI: Liya Hai To Chukana Padega movie | EMI (2008) Full hindi Movie | Hindi BlockBuster Movie",
+        "channel": "Filmy Action",
+        "durationSeconds": 7685,
+        "score": 100
+      },
+      "minutes": 128
+    },
+    "itemId": "up-mxvhoth1zfyuwh-emi"
   },
   "phase": "candidates"
 }
