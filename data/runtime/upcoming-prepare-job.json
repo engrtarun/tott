@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T07:00:06.095Z",
-  "expiresAt": "2026-12-20T07:20:06.095Z",
+  "updatedAt": "2026-12-20T07:00:09.430Z",
+  "expiresAt": "2026-12-20T07:20:09.430Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 39,
-      "accepted": 4,
+      "accepted": 5,
       "rejected": 21,
       "published": 0,
       "failed": 0
@@ -307,6 +307,15 @@
         ],
         "trailerVideoId": "H40CULLKIyM",
         "movieVideoId": "83kk66gfYmY"
+      },
+      {
+        "title": "Sangdil Sanam ( )",
+        "year": "1994",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 110) and free/embeddable full movie (147m, score 100)",
+        "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-sangdil-sanam.jpg",
+        "trailerVideoId": "oLbw_lUrYPw",
+        "movieVideoId": "-eRcrj5CzPc"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1435,6 +1444,57 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-mxvhoth1zfyuwh-sangdil-sanam",
+      "title": "Sangdil Sanam ( )",
+      "year": "1994",
+      "description": "Sangdil Sanam (transl. Merciless sweetheart) is a 1994 Indian Hindi-language film directed by Shomu Mukherjee. It is a remake of Bengali film Tomar Rakte Amar Sohag (1993) directed by Mukherjee's brother Ram Mukherjee.",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Shomu Mukherjee",
+      "stars": "Salman Khan Manisha Koirala",
+      "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-sangdil-sanam.jpg",
+      "trailerVideoId": "oLbw_lUrYPw",
+      "movieVideoId": "-eRcrj5CzPc",
+      "publishAt": "2026-12-21T02:30:00.000Z",
+      "preparedAt": "2026-12-20T06:53:10.069Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxvhoth1zfyuwh-sangdil-sanam.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (220x300)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/d/d7/Sangdil_Sanam.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "oLbw_lUrYPw",
+          "title": "Sangdil Sanam [1994] Vhs (vcr) Official Trailer Releasing |Salman Khan |  old Vcr Memories 90's",
+          "channel": "Old Vcr Memories 90’s",
+          "durationSeconds": 264,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "-eRcrj5CzPc",
+          "title": "Sangdil Sanam (1994) Full Movie - Salman Khan, Manisha Koirala | Romantic Hindi Films",
+          "channel": "Shemaroo Movies",
+          "durationSeconds": 8815,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1471,68 +1531,13 @@
     "fDpjzEKJjsM",
     "OQJDNUUZhxk",
     "zVl1Jw1DUDc",
-    "ey-B7T1yDoA"
+    "ey-B7T1yDoA",
+    "oLbw_lUrYPw",
+    "-eRcrj5CzPc"
   ],
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Sangdil Sanam ( )",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Sangdil Sanam ( )",
-      "year": "1994",
-      "description": "Sangdil Sanam (transl. Merciless sweetheart) is a 1994 Indian Hindi-language film directed by Shomu Mukherjee. It is a remake of Bengali film Tomar Rakte Amar Sohag (1993) directed by Mukherjee's brother Ram Mukherjee.",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Shomu Mukherjee",
-      "stars": "Salman Khan Manisha Koirala"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Sangdil Sanam",
-      "year": "1994",
-      "runtimeMinutes": 156,
-      "director": "Shomu Mukherjee",
-      "stars": "Salman Khan Manisha Koirala",
-      "overview": "Sangdil Sanam (transl. Merciless sweetheart) is a 1994 Indian Hindi-language film directed by Shomu Mukherjee. It is a remake of Bengali film Tomar Rakte Amar Sohag (1993) directed by Mukherjee's brother Ram Mukherjee.",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Sangdil_Sanam",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/d7/Sangdil_Sanam.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "oLbw_lUrYPw",
-        "title": "Sangdil Sanam [1994] Vhs (vcr) Official Trailer Releasing |Salman Khan |  old Vcr Memories 90's",
-        "channel": "Old Vcr Memories 90’s",
-        "durationSeconds": 264,
-        "score": 110
-      },
-      "description": "#salmankhan #moviestrailer #oldmemories #90slove \nOld Vcr Memories Presnted By Al Mansoor Videos Esquire Video \nEnjoy Geet Mala Pakistani indian and english Vhs (Vcr) Movies watch Only On Old Vcr memories"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "-eRcrj5CzPc",
-        "title": "Sangdil Sanam (1994) Full Movie - Salman Khan, Manisha Koirala | Romantic Hindi Films",
-        "channel": "Shemaroo Movies",
-        "durationSeconds": 8815,
-        "score": 100
-      },
-      "minutes": 147
-    },
-    "itemId": "up-mxvhoth1zfyuwh-sangdil-sanam"
-  },
+  "pending": null,
   "phase": "candidates"
 }
