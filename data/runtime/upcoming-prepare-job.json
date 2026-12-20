@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T07:00:36.666Z",
-  "expiresAt": "2026-12-20T07:20:36.666Z",
+  "updatedAt": "2026-12-20T07:00:39.679Z",
+  "expiresAt": "2026-12-20T07:20:39.679Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 39,
       "accepted": 5,
-      "rejected": 21,
+      "rejected": 22,
       "published": 0,
       "failed": 0
     },
@@ -316,6 +316,18 @@
         "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-sangdil-sanam.jpg",
         "trailerVideoId": "oLbw_lUrYPw",
         "movieVideoId": "-eRcrj5CzPc"
+      },
+      {
+        "title": "Welcome to Sajjanpur",
+        "year": "2008",
+        "action": "rejected",
+        "reason": "Asset gate rejected: imdb 529x755 ref (quality 77): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 265x378 ref (quality 58): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "imdb 529x755 ref (quality 77): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 265x378 ref (quality 58): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "YcelmJar6o0",
+        "movieVideoId": "F_b6vJ0X67Y"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1530,61 +1542,6 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Welcome to Sajjanpur",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Welcome to Sajjanpur",
-      "year": "2008",
-      "description": "Welcome to Sajjanpur is a 2008 Indian Hindi-language comedy film directed by Shyam Benegal, starring Shreyas Talpade and Amrita Rao. The film is inspired by the 1977 film Palkon Ki Chhaon Mein.",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Shyam Benegal"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Welcome to Sajjanpur",
-      "year": "2008",
-      "runtimeMinutes": 134,
-      "director": "Shyam Benegal",
-      "overview": "Welcome to Sajjanpur is a 2008 Indian Hindi-language comedy film directed by Shyam Benegal, starring Shreyas Talpade and Amrita Rao. The film is inspired by the 1977 film Palkon Ki Chhaon Mein.",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Welcome_to_Sajjanpur",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/68/Mahadevkasajjanpur.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "YcelmJar6o0",
-        "title": "Welcome To Sajjanpur Trailer Hindi comedy Film stars Shreyas Talpade and Amrita Rao",
-        "channel": "India Film Production Services",
-        "durationSeconds": 139,
-        "score": 115
-      },
-      "description": ""
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "F_b6vJ0X67Y",
-        "title": "Welcome To Sajjanpur Full Movie",
-        "channel": "Indian Cinema",
-        "durationSeconds": 7999,
-        "score": 95
-      },
-      "minutes": 133
-    },
-    "itemId": "up-mxvhoth1zfyuwh-welcome-to-sajjanpur"
-  },
+  "pending": null,
   "phase": "candidates"
 }
