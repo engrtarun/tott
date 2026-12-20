@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T06:57:25.585Z",
-  "expiresAt": "2026-12-20T07:17:25.585Z",
+  "updatedAt": "2026-12-20T06:57:29.181Z",
+  "expiresAt": "2026-12-20T07:17:29.181Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1357,7 +1357,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Barfi!",
       "year": "2012",
@@ -1391,7 +1391,19 @@
         "score": 110
       },
       "description": "Release Date - 14/09/2012\nStar Cast - Ranbir Kapoor, Priyanka Chopra, Roopali Ganguly\nSynopsis - Three young people learn that love can neither be defined nor contained by society's norms of normal and abnormal."
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "OQJDNUUZhxk",
+        "title": "Barfi Full Movie | Ranbir Kapoor, Priyanka Chopra | Bollywood Romance",
+        "channel": "Star Studios",
+        "durationSeconds": 8631,
+        "score": 100
+      },
+      "minutes": 144
+    },
+    "itemId": "up-mxvhoth1zfyuwh-barfi"
   },
   "phase": "candidates"
 }
