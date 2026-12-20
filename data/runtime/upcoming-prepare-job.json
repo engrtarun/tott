@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T07:03:09.348Z",
-  "expiresAt": "2026-12-20T07:23:09.348Z",
+  "updatedAt": "2026-12-20T07:03:33.301Z",
+  "expiresAt": "2026-12-20T07:23:33.301Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 39,
       "accepted": 7,
-      "rejected": 29,
+      "rejected": 30,
       "published": 0,
       "failed": 0
     },
@@ -424,20 +424,20 @@
         ],
         "trailerVideoId": "4Ltcbqj2FHM",
         "movieVideoId": "QRGmIV9K__E"
+      },
+      {
+        "title": "Haal-e-Dil 💔",
+        "year": "2008",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Haal-e-Dil 💔\" (2008) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Haal-e-Dil 💔\" (2008) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Haal-e-Dil 💔",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Mission Istaanbul",
       "year": "2008",
@@ -1267,7 +1267,8 @@
     "mehbooba",
     "salmankhanromantc",
     "bollywoodcomedyonetwothree",
-    "godtussigreatho"
+    "godtussigreatho",
+    "haaledil"
   ],
   "accepted": [
     {
