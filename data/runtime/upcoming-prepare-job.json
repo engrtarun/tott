@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T06:59:05.777Z",
-  "expiresAt": "2026-12-20T07:19:05.777Z",
+  "updatedAt": "2026-12-20T06:59:08.574Z",
+  "expiresAt": "2026-12-20T07:19:08.574Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 39,
       "accepted": 4,
-      "rejected": 18,
+      "rejected": 19,
       "published": 0,
       "failed": 0
     },
@@ -268,6 +268,18 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Tere Naal Love Ho Gaya 2012\" (2012) on Wikipedia"
         ]
+      },
+      {
+        "title": "3 Bachelors",
+        "year": "2012",
+        "action": "rejected",
+        "reason": "Asset gate rejected: wikipedia 230x296: below quality threshold; imdb 550x742 ref (quality 65): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "wikipedia 230x296: below quality threshold; imdb 550x742 ref (quality 65): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "pP8OeZ5eLAc",
+        "movieVideoId": "YIA_Xa8hSps"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1461,60 +1473,6 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "3 Bachelors",
-      "year": "2012",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "3 Bachelors",
-      "year": "2012",
-      "description": "3 Bachelors is a 2012 Indian Hindi-language romantic comedy film directed by Ajai Sinha and starring Sharman Joshi, Manish Nagpal and Manoj Pahwa in the titular roles with Himani Shivpuri, Raima Sen and Riya Sen.",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Ajai Sinha"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "3 Bachelors",
-      "year": "2012",
-      "director": "Ajai Sinha",
-      "overview": "3 Bachelors is a 2012 Indian Hindi-language romantic comedy film directed by Ajai Sinha and starring Sharman Joshi, Manish Nagpal and Manoj Pahwa in the titular roles with Himani Shivpuri, Raima Sen and Riya Sen.",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/3_Bachelors",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/7d/3_Bachelors_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "pP8OeZ5eLAc",
-        "title": "3 Bachelors Hindi Movie Trailer",
-        "channel": "Murali krishna",
-        "durationSeconds": 59,
-        "score": 115
-      },
-      "description": "3 Bachelors Hindi Movie Trailer"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "YIA_Xa8hSps",
-        "title": "3 BACHELORS\" (2012) - Full Hindi Bollywood Comedy Movie | Sharman Joshi, Riya Sen, Himani Shivpuri",
-        "channel": "RDC Bollywood Entertainment",
-        "durationSeconds": 5858,
-        "score": 100
-      },
-      "minutes": 98
-    },
-    "itemId": "up-mxvhoth1zfyuwh-3-bachelors"
-  },
+  "pending": null,
   "phase": "candidates"
 }
