@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T07:02:57.429Z",
-  "expiresAt": "2026-12-20T07:22:57.429Z",
+  "updatedAt": "2026-12-20T07:03:00.356Z",
+  "expiresAt": "2026-12-20T07:23:00.356Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 39,
       "accepted": 7,
-      "rejected": 27,
+      "rejected": 28,
       "published": 0,
       "failed": 0
     },
@@ -403,20 +403,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"SALMAN KHAN Romantc\" (2008) on Wikipedia"
         ]
+      },
+      {
+        "title": "Bollywood Comedy ONE TWO THREE",
+        "year": "2008",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Bollywood Comedy ONE TWO THREE\" (2008) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Bollywood Comedy ONE TWO THREE\" (2008) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Bollywood Comedy ONE TWO THREE",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "God Tussi Great Ho",
       "year": "2008",
@@ -1262,7 +1262,8 @@
     "heroes",
     "oyeluckyluckyoye",
     "mehbooba",
-    "salmankhanromantc"
+    "salmankhanromantc",
+    "bollywoodcomedyonetwothree"
   ],
   "accepted": [
     {
