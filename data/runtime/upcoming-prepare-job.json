@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T07:03:39.494Z",
-  "expiresAt": "2026-12-20T07:23:39.494Z",
+  "updatedAt": "2026-12-20T07:03:42.943Z",
+  "expiresAt": "2026-12-20T07:23:42.943Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 39,
       "accepted": 7,
-      "rejected": 30,
+      "rejected": 31,
       "published": 0,
       "failed": 0
     },
@@ -433,6 +433,18 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Haal-e-Dil 💔\" (2008) on Wikipedia"
         ]
+      },
+      {
+        "title": "Mission Istaanbul",
+        "year": "2008",
+        "action": "rejected",
+        "reason": "Asset gate rejected: wikipedia 209x299: low resolution 209x299; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "wikipedia 209x299: low resolution 209x299",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "S0sQZsJepUw",
+        "movieVideoId": "00P2Vokohew"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1664,62 +1676,6 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Mission Istaanbul",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Mission Istaanbul",
-      "year": "2008",
-      "description": "Mission Istaanbul is a 2008 Indian Hindi-language action thriller film directed by Apoorva Lakhia. It stars Vivek Oberoi, Zayed Khan, and Shriya Saran. The film is based on an organisation Al Johara which bears a resemblance to Qatar-based news channel Al Jazeera, which was criticized by the White House as being an…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Apoorva Lakhia"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Mission Istaanbul",
-      "year": "2008",
-      "runtimeMinutes": 125,
-      "director": "Apoorva Lakhia",
-      "overview": "Mission Istaanbul is a 2008 Indian Hindi-language action thriller film directed by Apoorva Lakhia. It stars Vivek Oberoi, Zayed Khan, and Shriya Saran. The film is based on an organisation Al Johara which bears a resemblance to Qatar-based news channel Al Jazeera, which was criticized by the White House as being an…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Mission_Istaanbul",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/0/05/Mission_istabl.PNG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "S0sQZsJepUw",
-        "title": "Mission Istaanbul (2008) Vivek Oberoi,Zayed Khan | Offical Trailer",
-        "channel": "NH LotPot Comedy ",
-        "durationSeconds": 187,
-        "score": 105
-      },
-      "description": "Movie Name : Mission Istaanbul (2008) \ncast : Zayed Khan, Vivek Oberoi, Shabbir Ahluwalia, Shreya Saran, Suniel Shetty, Nikitin Dheer, Abhishek Bachchan, Shweta Bhardwaj\nDirector :  Apoorva Lakhia\nProducer : Ekta Kapoor, Shabbir Boxwala, Shobha Kapoor, Suniel Shetty\nMusic  : Shamir Tandon, Chirantan Bhatt, Anu Malik, Mika Singh\nSynopsis :A promising journalist Vikas Sagar (Zayed Khan) is offered a position to head a controversial news station in Istanbul by its owner Owais Husain (Sunil Shetty)."
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "00P2Vokohew",
-        "title": "Mission Istaanbul Full Movie | Zayed Khan, Vivek Oberoi, Suniel Shetty | Vivek Oberoi Movies",
-        "channel": "Filmy Action",
-        "durationSeconds": 7193,
-        "score": 100
-      },
-      "minutes": 120
-    },
-    "itemId": "up-mxvhoth1zfyuwh-mission-istaanbul"
-  },
+  "pending": null,
   "phase": "candidates"
 }
