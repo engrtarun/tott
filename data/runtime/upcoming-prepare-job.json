@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T06:56:55.630Z",
-  "expiresAt": "2026-12-20T07:16:55.630Z",
+  "updatedAt": "2026-12-20T06:56:58.636Z",
+  "expiresAt": "2026-12-20T07:16:58.636Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1302,7 +1302,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Drishyam",
       "year": "2013",
@@ -1337,7 +1337,19 @@
         "score": 110
       },
       "description": "Visuals Can Be Deceptive.\nPresenting the much awaited trailer of Drishyam, starring Ajay Devgn, Tabu and Shriya Saran.\n\nA Viacom18 Motion Pictures Presentation\nA Panorama Studios and Viacom18 Motion Pictures production\nProduced by - Kumar Mangat Pathak, Viacom18 Motion Pictures, Abhishek Pathak.\nReleasing 31st July, 2015.\n\nLike us - http://www.fb.com/DrishyamTheFilm\nFollow us - http://www.twitter.com/DrishyamTheFilm\nSubscribe us - https://youtube.com/wideframeofficial"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "MRuOa7D9-3c",
+        "title": "Drishyam Malayalam Superhit Thriller Full Length HD Movie | Mohanlal | Meena | Super Bengali Films",
+        "channel": "SUPER FILMS",
+        "durationSeconds": 9066,
+        "score": 87
+      },
+      "minutes": 151
+    },
+    "itemId": "up-mxvhoth1zfyuwh-drishyam"
   },
   "phase": "candidates"
 }
