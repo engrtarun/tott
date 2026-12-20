@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T06:56:24.241Z",
-  "expiresAt": "2026-12-20T07:16:24.241Z",
+  "updatedAt": "2026-12-20T06:56:26.956Z",
+  "expiresAt": "2026-12-20T07:16:26.956Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 39,
       "accepted": 1,
-      "rejected": 10,
+      "rejected": 11,
       "published": 0,
       "failed": 0
     },
@@ -165,6 +165,18 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Gabbar Is Back 2015\" (2015) on Wikipedia"
         ]
+      },
+      {
+        "title": "Tamasha",
+        "year": "2015",
+        "action": "rejected",
+        "reason": "Asset gate rejected: imdb 600x869 ref (quality 77): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 262x381 ref (quality 53): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "imdb 600x869 ref (quality 77): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 262x381 ref (quality 53): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "o-e5eWVCzx8",
+        "movieVideoId": "JPg-UPxhdoE"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1287,63 +1299,6 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Tamasha",
-      "year": "2015",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Tamasha",
-      "year": "2015",
-      "description": "Tamasha (transl. Scene/Drama) is a 2015 Indian Hindi-language coming-of-age romantic drama film written and directed by Imtiaz Ali and produced by Sajid Nadiadwala from his studio, Nadiadwala Grandson Entertainment. It stars Ranbir Kapoor and Deepika Padukone. The film score and soundtrack album were composed by A. R.…",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Imtiaz Ali",
-      "stars": "Ranbir Kapoor Deepika Padukone"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Tamasha",
-      "year": "2015",
-      "runtimeMinutes": 139,
-      "director": "Imtiaz Ali",
-      "stars": "Ranbir Kapoor Deepika Padukone",
-      "overview": "Tamasha (transl. Scene/Drama) is a 2015 Indian Hindi-language coming-of-age romantic drama film written and directed by Imtiaz Ali and produced by Sajid Nadiadwala from his studio, Nadiadwala Grandson Entertainment. It stars Ranbir Kapoor and Deepika Padukone. The film score and soundtrack album were composed by A. R.…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Tamasha_(2015_film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/0/0c/Tamasha_%28film_poster%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "o-e5eWVCzx8",
-        "title": "Tamasha Official Trailer #1 (2015) - Deepika Padukone, Ranbir Kapoor Movie HD",
-        "channel": "Rotten Tomatoes Trailers",
-        "durationSeconds": 173,
-        "score": 110
-      },
-      "description": "Subscribe to TRAILERS: http://bit.ly/sxaw6h\nSubscribe to COMING SOON: http://bit.ly/H2vZUn\nLike us on FACEBOOK: http://bit.ly/1QyRMsE\nFollow us on TWITTER: http://bit.ly/1ghOWmt\nTamasha Official Trailer #1 (2015) - Deepika Padukone, Ranbir Kapoor Movie HD\n\nTara (Deepika Padukone), a young Indian girl finds herself stranded on the French island of Corsica after she loses all her possessions.  In this time of distress, she meets Ved (Ranbir Kapoor) an Indian backpacker who extends to help her. Ved"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "JPg-UPxhdoE",
-        "title": "Tamasha Full Movie HD",
-        "channel": "MovieVerse Hub ",
-        "durationSeconds": 8334,
-        "score": 95
-      },
-      "minutes": 139
-    },
-    "itemId": "up-mxvhoth1zfyuwh-tamasha"
-  },
+  "pending": null,
   "phase": "candidates"
 }
