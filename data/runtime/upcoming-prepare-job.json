@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T07:03:03.461Z",
-  "expiresAt": "2026-12-20T07:23:03.461Z",
+  "updatedAt": "2026-12-20T07:03:06.523Z",
+  "expiresAt": "2026-12-20T07:23:06.523Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1669,7 +1669,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "God Tussi Great Ho",
       "year": "2008",
@@ -1704,7 +1704,19 @@
         "score": 105
       },
       "description": "Avitel provided services for Digital Intermediate for the Bollywood film God Tussi Great Ho (2008)\n\nhttp://avitelpoststudioz.com/\n\ngoogle.com/+Avitelpoststudiozltd\n\nMore by Avitel - http://www.imdb.com/company/co0182948/?ref_=fn_al_co_1"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "QRGmIV9K__E",
+        "title": "God Tussi Great Ho (2008) Hindi Full Movie | Salman Khan, Priyanka Chopra",
+        "channel": "Goldmines Bollywood",
+        "durationSeconds": 9146,
+        "score": 100
+      },
+      "minutes": 152
+    },
+    "itemId": "up-mxvhoth1zfyuwh-god-tussi-great-ho"
   },
   "phase": "candidates"
 }
