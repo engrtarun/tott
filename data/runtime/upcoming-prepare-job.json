@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T06:55:54.072Z",
-  "expiresAt": "2026-12-20T07:15:54.072Z",
+  "updatedAt": "2026-12-20T06:56:18.339Z",
+  "expiresAt": "2026-12-20T07:16:18.339Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 39,
       "accepted": 1,
-      "rejected": 9,
+      "rejected": 10,
       "published": 0,
       "failed": 0
     },
@@ -156,20 +156,20 @@
         "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-tevar.jpg",
         "trailerVideoId": "LvMpWn2CNzs",
         "movieVideoId": "ndb0CrQg0v4"
+      },
+      {
+        "title": "Gabbar Is Back 2015",
+        "year": "2015",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Gabbar Is Back 2015\" (2015) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Gabbar Is Back 2015\" (2015) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Gabbar Is Back 2015",
-      "year": "2015",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Tamasha",
       "year": "2015",
@@ -1207,7 +1207,8 @@
     "lagaanonceuponatimeinindia",
     "bajrangibhaijaan",
     "welcomeback",
-    "tevar"
+    "tevar",
+    "gabbarisback2015"
   ],
   "accepted": [
     {
