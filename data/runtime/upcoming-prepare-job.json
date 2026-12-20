@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T07:04:31.873Z",
-  "expiresAt": "2026-12-20T07:24:31.873Z",
+  "updatedAt": "2026-12-20T07:04:34.710Z",
+  "expiresAt": "2026-12-20T07:24:34.710Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 71,
       "accepted": 7,
-      "rejected": 36,
+      "rejected": 37,
       "published": 0,
       "failed": 0
     },
@@ -506,20 +506,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"The Super Khiladi (Brindavanam) Telugu\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Bajirao Mastani (बाजीराव मस्तानी)",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Bajirao Mastani (बाजीराव मस्तानी)\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Bajirao Mastani (बाजीराव मस्तानी)\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Bajirao Mastani (बाजीराव मस्तानी)",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Rebels",
       "year": "",
@@ -1618,7 +1617,8 @@
     "jazba",
     "firstlove",
     "cobra",
-    "thesuperkhiladibrindavanamtelugu"
+    "thesuperkhiladibrindavanamtelugu",
+    "bajiraomastaniबाजीरावमस्तानी"
   ],
   "accepted": [
     {
