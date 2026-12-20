@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T06:59:34.243Z",
-  "expiresAt": "2026-12-20T07:19:34.243Z",
+  "updatedAt": "2026-12-20T06:59:37.212Z",
+  "expiresAt": "2026-12-20T07:19:37.212Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 39,
       "accepted": 4,
-      "rejected": 20,
+      "rejected": 21,
       "published": 0,
       "failed": 0
     },
@@ -295,6 +295,18 @@
           "movie YNuKFUkSdpU: video does not allow embedding"
         ],
         "trailerVideoId": "uZD7ziPpYHc"
+      },
+      {
+        "title": "Housefull 2",
+        "year": "2012",
+        "action": "rejected",
+        "reason": "Asset gate rejected: imdb 857x1200 ref (quality 82): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 267x372 ref (quality 53): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "imdb 857x1200 ref (quality 82): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 267x372 ref (quality 53): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "H40CULLKIyM",
+        "movieVideoId": "83kk66gfYmY"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1472,62 +1484,6 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Housefull 2",
-      "year": "2012",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Housefull 2",
-      "year": "2012",
-      "description": "Housefull 2, sometimes called Housefull 2: The Dirty Dozen, is a 2012 Indian Hindi-language action comedy film written and directed by Sajid Khan. It was co-written by brothers Sajid Samji and Farhad Samji based on a story by Sajid Nadiadwala. Produced by Nadiadwala under Nadiadwala Grandson Entertainment and…",
-      "language": "Hindi",
-      "genre": "Film soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Sajid Khan"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Housefull 2",
-      "year": "2012",
-      "runtimeMinutes": 155,
-      "director": "Sajid Khan",
-      "overview": "Housefull 2, sometimes called Housefull 2: The Dirty Dozen, is a 2012 Indian Hindi-language action comedy film written and directed by Sajid Khan. It was co-written by brothers Sajid Samji and Farhad Samji based on a story by Sajid Nadiadwala. Produced by Nadiadwala under Nadiadwala Grandson Entertainment and…",
-      "language": "Hindi",
-      "genre": "Film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Housefull_2",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/f/fa/Housefull_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "H40CULLKIyM",
-        "title": "Housefull 2 official Trailer HD 2012",
-        "channel": "T-Series",
-        "durationSeconds": 202,
-        "score": 120
-      },
-      "description": "SUBSCRIBE FOR LATEST VIDEOS ► http://bit.ly/XmG9s6\n\nWatch the exclusive official trailer of the upcoming hindi bollywood comedy movie, Housefull 2,  starring Akshay Kumar, Asin, John Abraham, Jacqueline , Shreyas Talpade, Ritesh Deshmukh, Zarin Khan & others\nMovie: Housefull 2 \n\nDirector:  Sajid Khan \nLyrics: Sameer Anjaan\nCast: Akshay Kumar, John  Abraham, Asin, Jacqueline,  Zarine\nMusic Director: Sajid-Wajid\nProducer: Sajid Nadiadwala\n\n\nEnjoy & Stay Connected with us!!\n\nSUBSCRIBE T-Series chan"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "83kk66gfYmY",
-        "title": "Housefull 2 Full Movie | SUPERHIT Hindi Comedy | Akshay Kumar, John Abraham, Riteish Deshmukh",
-        "channel": "Shemaroo Megaplex",
-        "durationSeconds": 9205,
-        "score": 100
-      },
-      "minutes": 153
-    },
-    "itemId": "up-mxvhoth1zfyuwh-housefull-2"
-  },
+  "pending": null,
   "phase": "candidates"
 }
