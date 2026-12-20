@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T06:53:52.822Z",
-  "expiresAt": "2026-12-20T07:13:52.822Z",
+  "updatedAt": "2026-12-20T06:53:55.782Z",
+  "expiresAt": "2026-12-20T07:13:55.782Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 7,
       "accepted": 0,
-      "rejected": 2,
+      "rejected": 3,
       "published": 0,
       "failed": 0
     },
@@ -50,6 +50,21 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Baahubali: The Conclusion\" (2017) on Wikipedia"
         ]
+      },
+      {
+        "title": "Dil Chahta Hai",
+        "year": "2001",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie KV2dwgzHcr4: runtime 132m is 71% of the verified 185m film runtime",
+        "failures": [
+          "movie KV2dwgzHcr4: runtime 132m is 71% of the verified 185m film runtime",
+          "movie VTAWi0El5E0: upload title has no explicit Full Movie marker",
+          "movie i1yr1ZJnSho: upload title has no explicit Full Movie marker; runtime 9m is too short for a feature film (>=45m required); runtime 9m is 5% of the verified 185m film runtime; too short to be a full movie",
+          "movie bEuxCye82ko: upload title has no explicit Full Movie marker; runtime 1m is too short for a feature film (>=45m required); runtime 1m is 1% of the verified 185m film runtime; too short to be a full movie",
+          "movie nB7bO-bCeDw: upload title has no explicit Full Movie marker; runtime 4m is too short for a feature film (>=45m required); runtime 4m is 2% of the verified 185m film runtime; too short to be a full movie",
+          "movie SHZ8R6xHTCo: upload title has no explicit Full Movie marker; runtime 2m is too short for a feature film (>=45m required); runtime 2m is 1% of the verified 185m film runtime; too short to be a full movie"
+        ],
+        "trailerVideoId": "OBAcYSSUf6o"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -879,52 +894,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Dil Chahta Hai",
-      "year": "2001",
-      "description": "Three friends navigate love, career, and growing apart in modern Mumbai.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Farhan Akhtar",
-      "stars": "Aamir Khan, Saif Ali Khan, Akshaye Khanna"
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "Dil Chahta Hai",
-      "year": "2001",
-      "description": "Dil Chahta Hai (transl. The Heart Desires) is a 2001 Indian Hindi-language coming of age comedy drama film written and directed by Farhan Akhtar in his directorial debut, and produced by Ritesh Sidhwani under Excel Entertainment. It stars Aamir Khan, Saif Ali Khan, Akshaye Khanna, Preity Zinta, Sonali Kulkarni, and…",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Farhan Akhtar",
-      "stars": "Aamir Khan, Saif Ali Khan, Akshaye Khanna"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Dil Chahta Hai",
-      "year": "2001",
-      "runtimeMinutes": 185,
-      "director": "Farhan Akhtar",
-      "overview": "Dil Chahta Hai (transl. The Heart Desires) is a 2001 Indian Hindi-language coming of age comedy drama film written and directed by Farhan Akhtar in his directorial debut, and produced by Ritesh Sidhwani under Excel Entertainment. It stars Aamir Khan, Saif Ali Khan, Akshaye Khanna, Preity Zinta, Sonali Kulkarni, and…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Dil_Chahta_Hai",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/db/Dil_Chahta_Hai.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "OBAcYSSUf6o",
-        "title": "Dil Chahta Hai | Bollywood Nostalgia | Trailer | Netflix India",
-        "channel": "Netflix India",
-        "durationSeconds": 75,
-        "score": 105
-      },
-      "description": "Our life before Dil Chahta Hai- tanhayee 😭\nCatch the first group to EVER make a Goa trip actually happen in Dil Chahta Hai, now streaming on Netflix.\n\nFollow Netflix India on:\nWebsite: https://www.netflix.com/\nYouTube: http://bit.ly/NetflixIndiaYT\nInstagram: http://www.instagram.com/netflix_in\nFacebook: http://www.facebook.com/NetflixIN\nTwitter: http://twitter.com/netflixindia\n\n#DilChahtaHai #AamirKhan #SaifAliKhan #AkshayeKhanna #NetflixIndia"
-    }
-  },
+  "pending": null,
   "phase": "candidates"
 }
