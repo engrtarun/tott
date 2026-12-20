@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T06:53:14.525Z",
-  "expiresAt": "2026-12-20T07:13:14.525Z",
+  "updatedAt": "2026-12-20T06:53:17.966Z",
+  "expiresAt": "2026-12-20T07:13:17.966Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -33,17 +33,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Sholay",
-      "year": "1975",
-      "description": "Two criminals are hired to capture a ruthless bandit terrorizing a village.",
-      "language": "Hindi",
-      "genre": "Action",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Ramesh Sippy",
-      "stars": "Amitabh Bachchan, Dharmendra"
-    },
     {
       "title": "Baahubali: The Conclusion",
       "year": "2017",
@@ -853,7 +842,9 @@
     "baahubalitheconclusion",
     "amelie"
   ],
-  "processedKeys": [],
+  "processedKeys": [
+    "sholay"
+  ],
   "accepted": [],
   "usedVideoIds": [
     "Kz-ymKdSMTQ",
@@ -886,6 +877,53 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Sholay",
+      "year": "1975",
+      "description": "Two criminals are hired to capture a ruthless bandit terrorizing a village.",
+      "language": "Hindi",
+      "genre": "Action",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Ramesh Sippy",
+      "stars": "Amitabh Bachchan, Dharmendra"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Sholay",
+      "year": "1975",
+      "description": "Sholay (Hindustani: [ˈɕoːleː] , transl. 'Embers') is a 1975 Indian Hindi-language action-adventure film directed by Ramesh Sippy, produced by his father G. P. Sippy, and written by Salim–Javed. The film follows two criminals, Veeru (Dharmendra) and Jai (Amitabh Bachchan), who are hired by a retired police officer…",
+      "language": "Hindi",
+      "genre": "Action",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Ramesh Sippy",
+      "stars": "Amitabh Bachchan, Dharmendra"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Sholay",
+      "year": "1975",
+      "runtimeMinutes": 204,
+      "director": "Ramesh Sippy",
+      "overview": "Sholay (Hindustani: [ˈɕoːleː] , transl. 'Embers') is a 1975 Indian Hindi-language action-adventure film directed by Ramesh Sippy, produced by his father G. P. Sippy, and written by Salim–Javed. The film follows two criminals, Veeru (Dharmendra) and Jai (Amitabh Bachchan), who are hired by a retired police officer…",
+      "language": "Hindi",
+      "genre": "{{flatlist| * Bollywood music * Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Sholay",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/5/52/Sholay-poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "fefaxq2nXoE",
+        "title": "SHOLAY 1975 TRAILER | AMITABH BACHCHAN | JAYA | DHARMENDRA | HEMA MALINI |",
+        "channel": "Cine Motion Pictures",
+        "durationSeconds": 149,
+        "score": 105
+      },
+      "description": "Join us at Cine Motion Pictures as we revisit the iconic \"Sholay\" (1975) movie trailer. \n\n🔥 \"Sholay,\" directed by Ramesh Sippy, is a cinematic masterpiece that has left an indelible mark on Indian cinema. From the powerful performances of legendary actors like Amitabh Bachchan and Dharmendra to the unforgettable dialogues and epic action sequences, this film has it all.🔥\n\n🎥 Step back in time with Cine Motion Pictures as we present the official trailer of the timeless Bollywood classic, \"Shola"
+    }
+  },
   "phase": "candidates"
 }
