@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T06:58:21.534Z",
-  "expiresAt": "2026-12-20T07:18:21.534Z",
+  "updatedAt": "2026-12-20T06:58:24.928Z",
+  "expiresAt": "2026-12-20T07:18:24.928Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 39,
-      "accepted": 3,
+      "accepted": 4,
       "rejected": 16,
       "published": 0,
       "failed": 0
@@ -241,6 +241,15 @@
         ],
         "trailerVideoId": "5B9d1tpiQNY",
         "movieVideoId": "tVe-cw_toEo"
+      },
+      {
+        "title": "Rowdy Rathore",
+        "year": "2012",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 105) and free/embeddable full movie (138m, score 100)",
+        "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-rowdy-rathore.jpg",
+        "trailerVideoId": "zVl1Jw1DUDc",
+        "movieVideoId": "ey-B7T1yDoA"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1366,6 +1375,57 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-mxvhoth1zfyuwh-rowdy-rathore",
+      "title": "Rowdy Rathore",
+      "year": "2012",
+      "description": "Rowdy Rathore is a 2012 Indian Hindi-language action comedy film directed by Prabhu Deva and produced by Sanjay Leela Bhansali and Ronnie Screwvala under the UTV Motion Pictures and Bhansali Productions banners. A remake of the 2006 Telugu film Vikramarkudu, based on an original story written by V. Vijayendra Prasad…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Prabhu Deva",
+      "stars": "{{Plainlist| *Akshay Kumar *Sonakshi Sinha *Nassar",
+      "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-rowdy-rathore.jpg",
+      "trailerVideoId": "zVl1Jw1DUDc",
+      "movieVideoId": "ey-B7T1yDoA",
+      "publishAt": "2026-12-21T02:30:00.000Z",
+      "preparedAt": "2026-12-20T06:53:10.069Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxvhoth1zfyuwh-rowdy-rathore.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (260x371)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/3/3e/Rowdy_Rathore.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "zVl1Jw1DUDc",
+          "title": "Rowdy Rathore - Trailer | Akshay, Sonakshi | Prabhu Deva | 1st June",
+          "channel": "CapeOfGoodFilms LLP",
+          "durationSeconds": 136,
+          "score": 105
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "ey-B7T1yDoA",
+          "title": "Rowdy Rathore Full Hindi Movie | Akshay Kumar in a Double Role | 2012 | 4K Bollywood Movie",
+          "channel": "Star Studios Premiere",
+          "durationSeconds": 8255,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1400,68 +1460,13 @@
     "64xJLmcA2K8",
     "MRuOa7D9-3c",
     "fDpjzEKJjsM",
-    "OQJDNUUZhxk"
+    "OQJDNUUZhxk",
+    "zVl1Jw1DUDc",
+    "ey-B7T1yDoA"
   ],
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Rowdy Rathore",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Rowdy Rathore",
-      "year": "2012",
-      "description": "Rowdy Rathore is a 2012 Indian Hindi-language action comedy film directed by Prabhu Deva and produced by Sanjay Leela Bhansali and Ronnie Screwvala under the UTV Motion Pictures and Bhansali Productions banners. A remake of the 2006 Telugu film Vikramarkudu, based on an original story written by V. Vijayendra Prasad…",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Prabhu Deva",
-      "stars": "{{Plainlist| *Akshay Kumar *Sonakshi Sinha *Nassar"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Rowdy Rathore",
-      "year": "2012",
-      "runtimeMinutes": 143,
-      "director": "Prabhu Deva",
-      "stars": "{{Plainlist| *Akshay Kumar *Sonakshi Sinha *Nassar",
-      "overview": "Rowdy Rathore is a 2012 Indian Hindi-language action comedy film directed by Prabhu Deva and produced by Sanjay Leela Bhansali and Ronnie Screwvala under the UTV Motion Pictures and Bhansali Productions banners. A remake of the 2006 Telugu film Vikramarkudu, based on an original story written by V. Vijayendra Prasad…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Rowdy_Rathore",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/3/3e/Rowdy_Rathore.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "zVl1Jw1DUDc",
-        "title": "Rowdy Rathore - Trailer | Akshay, Sonakshi | Prabhu Deva | 1st June",
-        "channel": "CapeOfGoodFilms LLP",
-        "durationSeconds": 136,
-        "score": 105
-      },
-      "description": "UTV Motion Pictures Presents \nBhansali Productions in association with \nCape Of Good Films \n“Rowdy Rathore”\n\nProduced by: Sanjay Leela Bhansali, Ronnie Screwvala, Shabinaa Khan \n\nDirected by: Prabhu Deva\nStar Cast: Akshay Kumar, Sonakshi Sinha, \nParesh Ganatra, Gurdeep Kohli\n\nReleasing Worldwide on the evening of this \n1st June 2012 Cinemas \n\nTwitter - https://twitter.com/CapeOfGoodFilm?s=09\n\nThis Video is an Adaptation Courtesy\nof the Original Copyright Owners/Publishers - CapeOfGoodFilms 💥\n\n©"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "ey-B7T1yDoA",
-        "title": "Rowdy Rathore Full Hindi Movie | Akshay Kumar in a Double Role | 2012 | 4K Bollywood Movie",
-        "channel": "Star Studios Premiere",
-        "durationSeconds": 8255,
-        "score": 100
-      },
-      "minutes": 138
-    },
-    "itemId": "up-mxvhoth1zfyuwh-rowdy-rathore"
-  },
+  "pending": null,
   "phase": "candidates"
 }
