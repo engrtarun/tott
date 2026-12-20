@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T06:54:05.650Z",
-  "expiresAt": "2026-12-20T07:14:05.650Z",
+  "updatedAt": "2026-12-20T06:54:08.867Z",
+  "expiresAt": "2026-12-20T07:14:08.867Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 7,
       "accepted": 0,
-      "rejected": 4,
+      "rejected": 5,
       "published": 0,
       "failed": 0
     },
@@ -82,6 +82,21 @@
           "movie sIEUsxM3hl0: upload title has no explicit Full Movie marker; runtime 2m is too short for a feature film (>=45m required); runtime 2m is 2% of the verified 123m film runtime; no Hindi title/description/audio signal for French pick"
         ],
         "trailerVideoId": "Py7cDXQae2U"
+      },
+      {
+        "title": "Kaho Naa... Pyaar Hai",
+        "year": "2000",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie 4gG-dIu_MYg: video does not allow embedding",
+        "failures": [
+          "movie 4gG-dIu_MYg: video does not allow embedding",
+          "movie rJg5hLW93Vs: runtime 19m is too short for a feature film (>=45m required); runtime 19m is 10% of the verified 177m film runtime; too short to be a full movie",
+          "movie W7xiCmp_iRA: upload title has no explicit Full Movie marker; runtime 0m is too short for a feature film (>=45m required); runtime 0m is 0% of the verified 177m film runtime; too short to be a full movie",
+          "movie 9VXv9iRPdmc: video does not allow embedding",
+          "movie zv2AqciEfg8: video does not allow embedding",
+          "movie 16pQebt2spk: video does not allow embedding"
+        ],
+        "trailerVideoId": "wSWbyKC2PcY"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -891,53 +906,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Kaho Naa... Pyaar Hai",
-      "year": "2000",
-      "description": "A talented singer falls in love, but fate separates them, leading to a dramatic reunion.",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Rakesh Roshan",
-      "stars": "Hrithik Roshan, Amisha Patel"
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "Kaho Naa... Pyaar Hai",
-      "year": "2000",
-      "description": "Kaho Naa... Pyaar Hai (transl. Say It... It's Love ) also known by its initialism KNPH, is a 2000 Indian Hindi-language musical romantic action film written, directed, and produced by Rakesh Roshan. The film marked the acting debuts of Hrithik Roshan and Ameesha Patel, and features a supporting cast that includes…",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Rakesh Roshan",
-      "stars": "Hrithik Roshan, Ameesha Patel, Anupam Kher, Dalip Tahil, Mohnish Bahl"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Kaho Naa... Pyaar Hai",
-      "year": "2000",
-      "runtimeMinutes": 177,
-      "director": "Rakesh Roshan",
-      "stars": "Hrithik Roshan, Ameesha Patel, Anupam Kher, Dalip Tahil, Mohnish Bahl",
-      "overview": "Kaho Naa... Pyaar Hai (transl. Say It... It's Love ) also known by its initialism KNPH, is a 2000 Indian Hindi-language musical romantic action film written, directed, and produced by Rakesh Roshan. The film marked the acting debuts of Hrithik Roshan and Ameesha Patel, and features a supporting cast that includes…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Kaho_Naa..._Pyaar_Hai",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/3/3b/Kaho_Naa..._Pyaar_Hai.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "wSWbyKC2PcY",
-        "title": "Kaho Naa Pyaar Hai (2000) - Full Trailer - Releasing Tomorrow - Hrithik Roshan & Ameesha Patel",
-        "channel": "Bollywood Premium",
-        "durationSeconds": 117,
-        "score": 105
-      },
-      "description": "​ @BollywoodPremium  #hrithikroshan #hritikroshan #hrithik #ameeshapatel #actionthrillerfilm #romance #romantic #romanticsong #drama #movie #love #hindisong #entertainment #action #full #hindimovie #fullhindisong #fullhindimovie #ameeshapatelsong #luckyali #ashabhosle #uditnarayan #uditnarayansongs \n\nFull Movie Trailer out now.\nFull Movie releasing tomorrow.\n\nStarcast -\nHrithik Roshan as Rohit & Raj Chopra\nAmeesha Patel as Sonia Saxena\nAnupam Kher as Mr. Saxena\nDalip Tahil as Shakti Malik\nMohnis"
-    }
-  },
+  "pending": null,
   "phase": "candidates"
 }
