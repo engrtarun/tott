@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T06:57:29.181Z",
-  "expiresAt": "2026-12-20T07:17:29.181Z",
+  "updatedAt": "2026-12-20T06:57:31.925Z",
+  "expiresAt": "2026-12-20T07:17:31.925Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 39,
-      "accepted": 2,
+      "accepted": 3,
       "rejected": 15,
       "published": 0,
       "failed": 0
@@ -220,6 +220,15 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"OMG 2012\" (2012) on Wikipedia"
         ]
+      },
+      {
+        "title": "Barfi!",
+        "year": "2012",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 110) and free/embeddable full movie (144m, score 100)",
+        "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-barfi.jpg",
+        "trailerVideoId": "fDpjzEKJjsM",
+        "movieVideoId": "OQJDNUUZhxk"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1310,6 +1319,57 @@
           "score": 87
         }
       }
+    },
+    {
+      "id": "up-mxvhoth1zfyuwh-barfi",
+      "title": "Barfi!",
+      "year": "2012",
+      "description": "Barfi! is a 2012 Indian Hindi-language romantic comedy film written and directed by Anurag Basu, and produced by Ronnie Screwvala and Siddharth Roy Kapur under UTV Motion Pictures. The first UTV project to be released under the Disney·UTV brand, the film stars Ranbir Kapoor, Priyanka Chopra and Ileana D'Cruz (in her…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Anurag Basu",
+      "stars": "Ranbir Kapoor, Priyanka Chopra, Ileana D'Cruz",
+      "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-barfi.jpg",
+      "trailerVideoId": "fDpjzEKJjsM",
+      "movieVideoId": "OQJDNUUZhxk",
+      "publishAt": "2026-12-21T02:30:00.000Z",
+      "preparedAt": "2026-12-20T06:53:10.069Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxvhoth1zfyuwh-barfi.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from imdb reference (709x1024)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://m.media-amazon.com/images/M/MV5BMTQzMTEyODY2Ml5BMl5BanBnXkFtZTgwMjA0MDUyMjE@._V1_.jpg"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "fDpjzEKJjsM",
+          "title": "Barfi! Official Trailer",
+          "channel": "PVR",
+          "durationSeconds": 147,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "OQJDNUUZhxk",
+          "title": "Barfi Full Movie | Ranbir Kapoor, Priyanka Chopra | Bollywood Romance",
+          "channel": "Star Studios",
+          "durationSeconds": 8631,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1342,68 +1402,13 @@
     "LvMpWn2CNzs",
     "ndb0CrQg0v4",
     "64xJLmcA2K8",
-    "MRuOa7D9-3c"
+    "MRuOa7D9-3c",
+    "fDpjzEKJjsM",
+    "OQJDNUUZhxk"
   ],
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Barfi!",
-      "year": "2012",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Barfi!",
-      "year": "2012",
-      "description": "Barfi! is a 2012 Indian Hindi-language romantic comedy film written and directed by Anurag Basu, and produced by Ronnie Screwvala and Siddharth Roy Kapur under UTV Motion Pictures. The first UTV project to be released under the Disney·UTV brand, the film stars Ranbir Kapoor, Priyanka Chopra and Ileana D'Cruz (in her…",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Anurag Basu",
-      "stars": "Ranbir Kapoor, Priyanka Chopra, Ileana D'Cruz"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Barfi!",
-      "year": "2012",
-      "runtimeMinutes": 150,
-      "director": "Anurag Basu",
-      "stars": "Ranbir Kapoor, Priyanka Chopra, Ileana D'Cruz",
-      "overview": "Barfi! is a 2012 Indian Hindi-language romantic comedy film written and directed by Anurag Basu, and produced by Ronnie Screwvala and Siddharth Roy Kapur under UTV Motion Pictures. The first UTV project to be released under the Disney·UTV brand, the film stars Ranbir Kapoor, Priyanka Chopra and Ileana D'Cruz (in her…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Barfi!",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/2e/Barfi%21_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "fDpjzEKJjsM",
-        "title": "Barfi! Official Trailer",
-        "channel": "PVR",
-        "durationSeconds": 147,
-        "score": 110
-      },
-      "description": "Release Date - 14/09/2012\nStar Cast - Ranbir Kapoor, Priyanka Chopra, Roopali Ganguly\nSynopsis - Three young people learn that love can neither be defined nor contained by society's norms of normal and abnormal."
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "OQJDNUUZhxk",
-        "title": "Barfi Full Movie | Ranbir Kapoor, Priyanka Chopra | Bollywood Romance",
-        "channel": "Star Studios",
-        "durationSeconds": 8631,
-        "score": 100
-      },
-      "minutes": 144
-    },
-    "itemId": "up-mxvhoth1zfyuwh-barfi"
-  },
+  "pending": null,
   "phase": "candidates"
 }
