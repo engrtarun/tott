@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T07:02:27.630Z",
-  "expiresAt": "2026-12-20T07:22:27.630Z",
+  "updatedAt": "2026-12-20T07:02:30.329Z",
+  "expiresAt": "2026-12-20T07:22:30.329Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 39,
       "accepted": 7,
-      "rejected": 25,
+      "rejected": 26,
       "published": 0,
       "failed": 0
     },
@@ -382,6 +382,18 @@
           "movie 7hUL0ZX43E8: upload title has no explicit Full Movie marker; runtime 3m is too short for a feature film (>=45m required); runtime 3m is 2% of the verified 122m film runtime; too short to be a full movie"
         ],
         "trailerVideoId": "Siq5wdFuOt4"
+      },
+      {
+        "title": "Mehbooba",
+        "year": "2008",
+        "action": "rejected",
+        "reason": "Asset gate rejected: imdb 1037x1500 ref (quality 82): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 262x380 ref (quality 53): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "imdb 1037x1500 ref (quality 82): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 262x380 ref (quality 53): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "bR8Hy83VNe0",
+        "movieVideoId": "hdxoUekIlpY"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1653,63 +1665,6 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Mehbooba",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Mehbooba",
-      "year": "2008",
-      "description": "Mehbooba (transl. Beloved) is a 2008 Indian Hindi-language romantic drama film written, produced and directed by Afzal Khan. The story is based on a love triangle, with the lead protagonists being Sanjay Dutt, Manisha Koirala and Ajay Devgan. The music of the film was composed by Ismail Darbar. The film was shot in…",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Afzal Khan",
-      "stars": "Sanjay Dutt Ajay Devgn Manisha Koirala"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Mehbooba",
-      "year": "2008",
-      "runtimeMinutes": 170,
-      "director": "Afzal Khan",
-      "stars": "Sanjay Dutt Ajay Devgn Manisha Koirala",
-      "overview": "Mehbooba (transl. Beloved) is a 2008 Indian Hindi-language romantic drama film written, produced and directed by Afzal Khan. The story is based on a love triangle, with the lead protagonists being Sanjay Dutt, Manisha Koirala and Ajay Devgan. The music of the film was composed by Ismail Darbar. The film was shot in…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Mehbooba_(2008_film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/0/09/Mehbooba_%282008_film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "bR8Hy83VNe0",
-        "title": "Mehbooba - Official Trailer",
-        "channel": "Volemos_Juntos",
-        "durationSeconds": 89,
-        "score": 110
-      },
-      "description": "Mehbooba-2008, Ajay Devgan, Sanjay Dutt , Manisha Koirala"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "hdxoUekIlpY",
-        "title": "Mehbooba (2008) Full Bollywood Movie | Sanjay Dutt, Ajay Devgan, Manisha Koirala",
-        "channel": "Goldmines Multiplex",
-        "durationSeconds": 9725,
-        "score": 100
-      },
-      "minutes": 162
-    },
-    "itemId": "up-mxvhoth1zfyuwh-mehbooba"
-  },
+  "pending": null,
   "phase": "candidates"
 }
