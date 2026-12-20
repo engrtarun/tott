@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-20T06:53:10.069Z",
   "now": "2026-12-20T06:53:10.069Z",
-  "updatedAt": "2026-12-20T06:59:02.416Z",
-  "expiresAt": "2026-12-20T07:19:02.416Z",
+  "updatedAt": "2026-12-20T06:59:05.777Z",
+  "expiresAt": "2026-12-20T07:19:05.777Z",
   "targetPublishAt": "2026-12-21T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1471,7 +1471,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "3 Bachelors",
       "year": "2012",
@@ -1502,7 +1502,19 @@
         "score": 115
       },
       "description": "3 Bachelors Hindi Movie Trailer"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "YIA_Xa8hSps",
+        "title": "3 BACHELORS\" (2012) - Full Hindi Bollywood Comedy Movie | Sharman Joshi, Riya Sen, Himani Shivpuri",
+        "channel": "RDC Bollywood Entertainment",
+        "durationSeconds": 5858,
+        "score": 100
+      },
+      "minutes": 98
+    },
+    "itemId": "up-mxvhoth1zfyuwh-3-bachelors"
   },
   "phase": "candidates"
 }
