@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:36:15.476Z",
-  "expiresAt": "2026-12-21T09:56:15.476Z",
+  "updatedAt": "2026-12-21T09:36:20.200Z",
+  "expiresAt": "2026-12-21T09:56:20.200Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1590,7 +1590,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Airlift",
       "year": "2016",
@@ -1625,7 +1625,19 @@
         "score": 105
       },
       "description": "Gulshan Kumar and Hari Om Bhatia present in association with Abundantia and Emmay Entertainment. \nProduced by Bhushan Kumar, Krishan Kumar, Nikkhil Advani, Aruna Bhatia, Monisha Advani, Madhu G Bhojwani and Vikram Malhotra. AIRLIFT, a film by Raja Krishna Menon starring Akshay Kumar and Nimrat Kaur. \n\nWatch the Exclusive trailer of AIRLIFT, the story of the largest human evacuation ever. Based on true events, the film is releasing  on 22nd January 2016.\n\nEnjoy and stay connected with us!!\n\nSubsc"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "9uw7D0i55Og",
+        "title": "AIRLIFT (Full Movie HD): Akshay Kumar | Nimrat Kaur | Raja Krishna Menon | Hindi Movie",
+        "channel": "Dhamaka Movies",
+        "durationSeconds": 7229,
+        "score": 100
+      },
+      "minutes": 120
+    },
+    "itemId": "up-mxx2qia7ufzwpp-airlift"
   },
   "phase": "candidates"
 }
