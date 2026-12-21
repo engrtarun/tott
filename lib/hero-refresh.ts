@@ -21,6 +21,7 @@ import {
 import { checkEmbeddable, fetchVideoMeta, fetchVideoMetas, usesYouTubeApi } from "./youtube-meta";
 import { searchQueryFor, searchYouTube } from "./youtube-search";
 import { heroSearchTurn } from "./hero-search-plan";
+import { heroArtworkTargets } from "./hero-artwork-plan";
 
 const CURRENT_TRUST_MS = 3 * 24 * 60 * 60 * 1000;
 const METADATA_BUDGET = 48;
@@ -134,11 +135,9 @@ function emptySummary(total: number) {
 async function ensureHeroArtwork(items: HeroItem[]): Promise<number> {
   if (!(await imageGenAvailable())) return 0;
   const configured = Number(process.env.QWEN_ARTWORK_LIMIT ?? "1");
-  const limit = Number.isFinite(configured) ? Math.max(0, Math.min(3, configured)) : 1;
+  const targets = heroArtworkTargets(items, configured);
   let generated = 0;
-  for (const item of items) {
-    if (generated >= limit) break;
-    if (item.poster) continue;
+  for (const item of targets) {
     try {
       const image = await generateImage({
         prompt: artworkPrompt(item),
