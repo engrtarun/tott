@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:35:30.390Z",
-  "expiresAt": "2026-12-21T09:55:30.390Z",
+  "updatedAt": "2026-12-21T09:35:33.839Z",
+  "expiresAt": "2026-12-21T09:55:33.839Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 15,
-      "accepted": 2,
+      "accepted": 3,
       "rejected": 12,
       "published": 0,
       "failed": 0
@@ -216,6 +216,15 @@
           "movie ninsb8n8cRE: upload title has no explicit Full Movie marker; runtime 4m is too short for a feature film (>=45m required); runtime 4m is 2% of the verified 177m film runtime; too short to be a full movie"
         ],
         "trailerVideoId": "eeQ3CV-J3Ls"
+      },
+      {
+        "title": "Koi... Mil Gaya",
+        "year": "2003",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 105) and free/embeddable full movie (166m, score 100)",
+        "poster": "/api/artwork/posters/up-mxx2qia7ufzwpp-koi-mil-gaya.jpg",
+        "trailerVideoId": "IBpZH-CFgZ0",
+        "movieVideoId": "Mhb4OOLk9W0"
       }
     ],
     "model": "openai/gpt-oss-20b"
@@ -1140,6 +1149,57 @@
           "score": 82
         }
       }
+    },
+    {
+      "id": "up-mxx2qia7ufzwpp-koi-mil-gaya",
+      "title": "Koi... Mil Gaya",
+      "year": "2003",
+      "description": "Koi... Mil Gaya (Hindi pronunciation: [ˈkoːi mɪl ɡəjaː] transl. Someone... Has Been Found) is a 2003 Indian science fiction-drama film directed and produced by Rakesh Roshan. It stars Hrithik Roshan, Preity Zinta and Rekha. In addition to writing the story, Rakesh also wrote the screenplay with Sachin Bhowmick, Honey…",
+      "language": "Hindi",
+      "genre": "Sci-Fi",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Rakesh Roshan",
+      "stars": "Hrithik Roshan, Preity Zinta",
+      "poster": "/api/artwork/posters/up-mxx2qia7ufzwpp-koi-mil-gaya.jpg",
+      "trailerVideoId": "IBpZH-CFgZ0",
+      "movieVideoId": "Mhb4OOLk9W0",
+      "publishAt": "2026-12-22T02:30:00.000Z",
+      "preparedAt": "2026-12-21T09:30:06.991Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxx2qia7ufzwpp-koi-mil-gaya.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from imdb reference (1036x1500)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://m.media-amazon.com/images/M/MV5BMjkwM2IyZmUtNjdmZi00MWY5LWFiZWYtM2E0NmU3ZjQ4OWUyXkEyXkFqcGc@._V1_.jpg"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "IBpZH-CFgZ0",
+          "title": "KOI... MIL GAYA  Theatrical Trailer (2003)",
+          "channel": "FILMKRAFT",
+          "durationSeconds": 132,
+          "score": 105
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "Mhb4OOLk9W0",
+          "title": "Koi Mil Gaya (2003) Full Hindi Movie (4K) Hrithik Roshan, Preity Zinta & Rekha | Sci-Fi Bollywood",
+          "channel": "Ultra Movie Parlour",
+          "durationSeconds": 9973,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1188,69 +1248,13 @@
     "Wkr-vHiIzG4",
     "-wiDqcU-JCA",
     "45JY12a6zJA",
-    "rF7n61rwxGs"
+    "rF7n61rwxGs",
+    "IBpZH-CFgZ0",
+    "Mhb4OOLk9W0"
   ],
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Koi... Mil Gaya",
-      "year": "2003",
-      "description": "A mentally challenged man befriends an alien, leading to extraordinary adventures.",
-      "language": "Hindi",
-      "genre": "Sci-Fi",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Rakesh Roshan",
-      "stars": "Hrithik Roshan, Preity Zinta"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Koi... Mil Gaya",
-      "year": "2003",
-      "description": "Koi... Mil Gaya (Hindi pronunciation: [ˈkoːi mɪl ɡəjaː] transl. Someone... Has Been Found) is a 2003 Indian science fiction-drama film directed and produced by Rakesh Roshan. It stars Hrithik Roshan, Preity Zinta and Rekha. In addition to writing the story, Rakesh also wrote the screenplay with Sachin Bhowmick, Honey…",
-      "language": "Hindi",
-      "genre": "Sci-Fi",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Rakesh Roshan",
-      "stars": "Hrithik Roshan, Preity Zinta"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Koi... Mil Gaya",
-      "year": "2003",
-      "runtimeMinutes": 157,
-      "director": "Rakesh Roshan",
-      "overview": "Koi... Mil Gaya (Hindi pronunciation: [ˈkoːi mɪl ɡəjaː] transl. Someone... Has Been Found) is a 2003 Indian science fiction-drama film directed and produced by Rakesh Roshan. It stars Hrithik Roshan, Preity Zinta and Rekha. In addition to writing the story, Rakesh also wrote the screenplay with Sachin Bhowmick, Honey…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Koi..._Mil_Gaya",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/e/ef/Koi..._Mil_Gaya_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "IBpZH-CFgZ0",
-        "title": "KOI... MIL GAYA  Theatrical Trailer (2003)",
-        "channel": "FILMKRAFT",
-        "durationSeconds": 132,
-        "score": 105
-      },
-      "description": "a RAKESH ROSHAN film\r\nmusic by RAJESH ROSHAN"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "Mhb4OOLk9W0",
-        "title": "Koi Mil Gaya (2003) Full Hindi Movie (4K) Hrithik Roshan, Preity Zinta & Rekha | Sci-Fi Bollywood",
-        "channel": "Ultra Movie Parlour",
-        "durationSeconds": 9973,
-        "score": 100
-      },
-      "minutes": 166
-    },
-    "itemId": "up-mxx2qia7ufzwpp-koi-mil-gaya"
-  },
-  "phase": "candidates"
+  "pending": null,
+  "phase": "discover"
 }
