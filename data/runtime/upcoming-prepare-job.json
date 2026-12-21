@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:32:24.929Z",
-  "expiresAt": "2026-12-21T09:52:24.929Z",
+  "updatedAt": "2026-12-21T09:32:28.890Z",
+  "expiresAt": "2026-12-21T09:52:28.890Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1133,7 +1133,7 @@
       "director": "Sooraj R. Barjatya",
       "stars": "Shah Rukh Khan, Madhuri Dixit"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Hum Aapke Hain Koun..!",
       "year": "1994",
@@ -1167,7 +1167,19 @@
         "score": 105
       },
       "description": "Watch Salman Khan & Madhuri Dixit create magic in one of the biggest blockbusters of Indian Cinema, Hum Aapke Hain Koun...! Rajesh (Mohnish Bahl) runs the business for his dad, Kailashnath (Alok Nath), and is an eligible bachelor. The family wants him to marry Pooja Choudhury (Renuka Shahane), to which he agrees. With great gusto the families get together to plan the engagement and marriage ceremonies. At these ceremonies, Rajesh's younger brother, Prem (Salman Khan) meets Pooja's younger sister"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "rF7n61rwxGs",
+        "title": "Hum Aapke Hain Koun Full Movie (HD) | Salman Khan | Madhuri Dixit | Superhit Hindi Family Movie | ",
+        "channel": "🎥 mmmovi wold  ",
+        "durationSeconds": 10844,
+        "score": 82
+      },
+      "minutes": 181
+    },
+    "itemId": "up-mxx2qia7ufzwpp-hum-aapke-hain-koun"
   },
   "phase": "candidates"
 }
