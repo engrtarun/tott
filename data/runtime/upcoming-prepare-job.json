@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:30:19.202Z",
-  "expiresAt": "2026-12-21T09:50:19.202Z",
+  "updatedAt": "2026-12-21T09:30:22.481Z",
+  "expiresAt": "2026-12-21T09:50:22.481Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1063,7 +1063,7 @@
       "director": "Ramesh Sippy",
       "stars": "Amitabh Bachchan, Dharmendra"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Sholay",
       "year": "1975",
@@ -1097,7 +1097,19 @@
         "score": 105
       },
       "description": "Join us at Cine Motion Pictures as we revisit the iconic \"Sholay\" (1975) movie trailer. \n\n🔥 \"Sholay,\" directed by Ramesh Sippy, is a cinematic masterpiece that has left an indelible mark on Indian cinema. From the powerful performances of legendary actors like Amitabh Bachchan and Dharmendra to the unforgettable dialogues and epic action sequences, this film has it all.🔥\n\n🎥 Step back in time with Cine Motion Pictures as we present the official trailer of the timeless Bollywood classic, \"Shola"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "WZFmR5WIKxw",
+        "title": "शोले | Sholay Full Movie | Biggest Blockbuster of All Time | Dharmendra, Amitabh, Hema",
+        "channel": "NH Studioz",
+        "durationSeconds": 11691,
+        "score": 95
+      },
+      "minutes": 195
+    },
+    "itemId": "up-mxx2qia7ufzwpp-sholay"
   },
   "phase": "candidates"
 }
