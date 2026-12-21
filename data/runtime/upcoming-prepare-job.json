@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:30:58.905Z",
-  "expiresAt": "2026-12-21T09:50:58.905Z",
+  "updatedAt": "2026-12-21T09:31:03.270Z",
+  "expiresAt": "2026-12-21T09:51:03.270Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -63,17 +63,6 @@
     "model": "openai/gpt-oss-20b"
   },
   "candidates": [
-    {
-      "title": "Mughal-e-Azam",
-      "year": "1960",
-      "description": "A tragic love story between a prince and a court dancer defies royal decree.",
-      "language": "Hindi",
-      "genre": "Historical",
-      "quality": "1080p",
-      "tags": [],
-      "director": "K. Asif",
-      "stars": "Prithviraj Kapoor, Madhubala"
-    },
     {
       "title": "The Godfather Part II",
       "year": "1974",
@@ -1019,7 +1008,8 @@
   ],
   "processedKeys": [
     "sholay",
-    "thegodfather"
+    "thegodfather",
+    "mughaleazam"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1069,6 +1059,53 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Mughal-e-Azam",
+      "year": "1960",
+      "description": "A tragic love story between a prince and a court dancer defies royal decree.",
+      "language": "Hindi",
+      "genre": "Historical",
+      "quality": "1080p",
+      "tags": [],
+      "director": "K. Asif",
+      "stars": "Prithviraj Kapoor, Madhubala"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Mughal-e-Azam",
+      "year": "1960",
+      "description": "Mughal-e-Azam (transl. The Great Mughal) is a 1960 Indian epic historical drama film produced and directed by K. Asif. Starring Prithviraj Kapoor, Dilip Kumar, Madhubala, and Durga Khote, it follows the love affair between Mughal Prince Salim (who went on to become Emperor Jahangir) and Anarkali, a court dancer.…",
+      "language": "Hindi",
+      "genre": "Historical",
+      "quality": "1080p",
+      "tags": [],
+      "director": "K. Asif",
+      "stars": "Prithviraj Kapoor, Dilip Kumar, Madhubala, Durga Khote"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Mughal-e-Azam",
+      "year": "1960",
+      "runtimeMinutes": 197,
+      "director": "K. Asif",
+      "stars": "Prithviraj Kapoor, Dilip Kumar, Madhubala, Durga Khote",
+      "overview": "Mughal-e-Azam (transl. The Great Mughal) is a 1960 Indian epic historical drama film produced and directed by K. Asif. Starring Prithviraj Kapoor, Dilip Kumar, Madhubala, and Durga Khote, it follows the love affair between Mughal Prince Salim (who went on to become Emperor Jahangir) and Anarkali, a court dancer.…",
+      "language": "Hindi, Urdu",
+      "url": "https://en.wikipedia.org/wiki/Mughal-e-Azam",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/1/16/Mughal-e-Azam.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "Wkr-vHiIzG4",
+        "title": "Classic Movie Mughal-E-Azam | Trailer",
+        "channel": "Bollywood TV",
+        "durationSeconds": 137,
+        "score": 105
+      },
+      "description": ""
+    }
+  },
   "phase": "candidates"
 }
