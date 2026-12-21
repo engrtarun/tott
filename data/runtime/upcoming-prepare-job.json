@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:33:41.715Z",
-  "expiresAt": "2026-12-21T09:53:41.715Z",
+  "updatedAt": "2026-12-21T09:33:45.409Z",
+  "expiresAt": "2026-12-21T09:53:45.409Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 15,
       "accepted": 2,
-      "rejected": 7,
+      "rejected": 8,
       "published": 0,
       "failed": 0
     },
@@ -148,6 +148,23 @@
         ],
         "trailerVideoId": "7uY1JbWZKPA",
         "movieVideoId": "qYEN7XoKjWw"
+      },
+      {
+        "title": "The Sound of Music",
+        "year": "1965",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie _BjnyPJQ04Q: upload title has no explicit Full Movie marker; runtime 2m is too short for a feature film (>=45m required); runtime 2m is 1% of the verified 174m film runtime; no Hindi title/description/audio signal for English / English pick",
+        "failures": [
+          "movie _BjnyPJQ04Q: upload title has no explicit Full Movie marker; runtime 2m is too short for a feature film (>=45m required); runtime 2m is 1% of the verified 174m film runtime; no Hindi title/description/audio signal for English / English pick",
+          "movie PKZ6FB7FBgA: upload title has no explicit Full Movie marker; runtime 13m is too short for a feature film (>=45m required); runtime 13m is 7% of the verified 174m film runtime; no Hindi title/description/audio signal for English / English pick",
+          "movie JULOSRnHPoU: upload title has no explicit Full Movie marker; runtime 1m is too short for a feature film (>=45m required); runtime 1m is 1% of the verified 174m film runtime; no Hindi title/description/audio signal for English / English pick",
+          "movie 6f0T6UV-HiI: upload title has no explicit Full Movie marker; runtime 2m is too short for a feature film (>=45m required); runtime 2m is 1% of the verified 174m film runtime; no Hindi title/description/audio signal for English / English pick",
+          "movie LJTRZI2HThU: upload title has no explicit Full Movie marker; runtime 3m is too short for a feature film (>=45m required); runtime 3m is 2% of the verified 174m film runtime; no Hindi title/description/audio signal for English / English pick",
+          "movie ekyURclrK60: upload title has no explicit Full Movie marker; runtime 3m is too short for a feature film (>=45m required); runtime 3m is 2% of the verified 174m film runtime; no Hindi title/description/audio signal for English / English pick",
+          "movie shhbRS-t20Y: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for English / English pick",
+          "movie oKH9LYtDS-E: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for English / English pick"
+        ],
+        "trailerVideoId": "aMMgcAqOYbI"
       }
     ],
     "model": "openai/gpt-oss-20b"
@@ -1178,55 +1195,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "The Sound of Music",
-      "year": "1965",
-      "description": "A governess brings music and joy to a widowed naval officer’s family in Austria.",
-      "language": "English",
-      "genre": "Musical",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Robert Wise",
-      "stars": "Julie Andrews, Christopher Plummer"
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "The Sound of Music",
-      "year": "1965",
-      "description": "The Sound of Music is a 1965 American musical drama film produced and directed by Robert Wise from a screenplay written by Ernest Lehman. It is based on the 1959 stage musical composed by Richard Rodgers, with lyrics by Oscar Hammerstein II and a book by Lindsay and Crouse, itself based on the 1949 memoir The Story of…",
-      "language": "English",
-      "genre": "Musical",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Robert Wise",
-      "stars": "Julie Andrews, Christopher Plummer"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "The Sound of Music",
-      "year": "1965",
-      "runtimeMinutes": 174,
-      "director": "Robert Wise",
-      "overview": "The Sound of Music is a 1965 American musical drama film produced and directed by Robert Wise from a screenplay written by Ernest Lehman. It is based on the 1959 stage musical composed by Richard Rodgers, with lyrics by Oscar Hammerstein II and a book by Lindsay and Crouse, itself based on the 1949 memoir The Story of…",
-      "language": "English",
-      "url": "https://en.wikipedia.org/wiki/The_Sound_of_Music_(film)"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "aMMgcAqOYbI",
-        "title": "The Sound of Music (1965) Trailer #1 | Movieclips Classic Trailers",
-        "channel": "Rotten Tomatoes Classic Trailers",
-        "durationSeconds": 250,
-        "score": 105
-      },
-      "description": "Check out the official The Sound of Music (1965) Trailer starring Julie Andrews! Let us know what you think in the comments below.\n► Buy or Rent on FandangoNOW: https://www.fandangonow.com/details/movie/the-sound-of-music-1965/1MVa0ce174344701636fee65a599c17c1f7&cmp=MCYT_YouTube_Desc \n\nStarring: Julie Andrews, Christopher Plummer, Eleanor Parker \nDirected By: Robert Wise\nSynopsis: A woman leaves an Austrian convent to become a governess to the children of a Naval officer widower.\n\nWatch More Cla"
-    }
-  },
+  "pending": null,
   "phase": "candidates"
 }
