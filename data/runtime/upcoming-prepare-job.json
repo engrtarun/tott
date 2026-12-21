@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:34:22.352Z",
-  "expiresAt": "2026-12-21T09:54:22.352Z",
+  "updatedAt": "2026-12-21T09:34:26.060Z",
+  "expiresAt": "2026-12-21T09:54:26.060Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1199,7 +1199,7 @@
       "director": "Roger Allers, Rob Minkoff",
       "stars": "Matthew Broderick, Jeremy Irons"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "The Lion King",
       "year": "1994",
@@ -1234,7 +1234,19 @@
         "score": 105
       },
       "description": "Remember who you were… when you first saw #TheLionKing. Watch this original trailer for the @DisneyAnimation classic and start streaming now on #DisneyPlus.\n \nFor more updates, subscribe to Disney, Pixar, Marvel, Star Wars, and National Geographic.\n \nDisney+ is the ultimate streaming destination for entertainment from Disney, Pixar, Marvel, Star Wars, and National Geographic. Disney+ will launch in the U.S. on November 12, 2019 for $6.99 per month.\n \nVisit DisneyPlus.com to learn more.\n \nFollow "
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "cctthg8sVXA",
+        "title": "The lion king full movie in hindi",
+        "channel": "Santosh Kumar",
+        "durationSeconds": 5800,
+        "score": 82
+      },
+      "minutes": 97
+    },
+    "itemId": "up-mxx2qia7ufzwpp-the-lion-king"
   },
   "phase": "candidates"
 }
