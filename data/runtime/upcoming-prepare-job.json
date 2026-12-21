@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:36:41.379Z",
-  "expiresAt": "2026-12-21T09:56:41.379Z",
+  "updatedAt": "2026-12-21T09:36:44.432Z",
+  "expiresAt": "2026-12-21T09:56:44.432Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 47,
       "accepted": 4,
-      "rejected": 15,
+      "rejected": 16,
       "published": 0,
       "failed": 0
     },
@@ -269,6 +269,18 @@
         "poster": "/api/artwork/posters/up-mxx2qia7ufzwpp-airlift.jpg",
         "trailerVideoId": "vb5xCMbMfZ0",
         "movieVideoId": "9uw7D0i55Og"
+      },
+      {
+        "title": "Shivam",
+        "year": "2015",
+        "action": "rejected",
+        "reason": "Asset gate rejected: imdb 720x1020 ref (quality 82): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 256x388 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "imdb 720x1020 ref (quality 82): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 256x388 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "CawptvcOZuc",
+        "movieVideoId": "lZ-alp1L_YQ"
       }
     ],
     "model": "openai/gpt-oss-20b"
@@ -1634,64 +1646,6 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Shivam",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Shivam",
-      "year": "2015",
-      "description": "Shivam is a 2015 Indian Kannada action thriller film written and directed by Srinivas Raju and produced by C. R. Manohar. It stars Upendra, Saloni Aswani, Ragini Dwivedi, Makarand Deshpande, Sharath Lohitashwa, P. Ravi Shankar and Srinivasa Murthy. Shivam was released on 2 January 2015 and received positive reviews…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Srinivas Raju",
-      "stars": "{{plainlist| *Upendra Rao *Saloni Aswani *Ragini Dwivedi"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Shivam",
-      "year": "2015",
-      "runtimeMinutes": 149,
-      "director": "Srinivas Raju",
-      "stars": "{{plainlist| *Upendra Rao *Saloni Aswani *Ragini Dwivedi",
-      "overview": "Shivam is a 2015 Indian Kannada action thriller film written and directed by Srinivas Raju and produced by C. R. Manohar. It stars Upendra, Saloni Aswani, Ragini Dwivedi, Makarand Deshpande, Sharath Lohitashwa, P. Ravi Shankar and Srinivasa Murthy. Shivam was released on 2 January 2015 and received positive reviews…",
-      "language": "Kannada",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Shivam_(2015_Kannada_film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/3/3e/2015_Kannada_film_Shivam_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "CawptvcOZuc",
-        "title": "Shivam Movie Theatrical Trailer - Ram, Rashi Khanna, DSP - Aditya Music Telugu",
-        "channel": "Aditya Music PLAYBACK",
-        "durationSeconds": 121,
-        "score": 105
-      },
-      "description": "Watch Shivam Trailer starring Ram, Rashi Khanna Brahamanandam, Posani Krishna Murali, Jayaprakash Reddy among others, Shivam Movie Directed By Srinivas Reddy, Produced By Ravi Kishore under the Banner Sri Sravanthi movies.\n----------------------------------------­----------------------------------------­-------------------------\nMovie: Shivam\nStar Cast: Ram, Rashi Khanna\nDirector: Srinivas Reddy\nMusic Director: Devi Sri Prasad\nProducer: Ravi Kishore\nBanner: Sri Sravanthi movies\n-----------------"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "lZ-alp1L_YQ",
-        "title": "Shivam - Hindi Dubbed Full Movie - Ram Pothineni, Raashi Khanna, Brahmanandam, Abhimanyu Singh",
-        "channel": "Zee Movies Hindi",
-        "durationSeconds": 9381,
-        "score": 100
-      },
-      "minutes": 156
-    },
-    "itemId": "up-mxx2qia7ufzwpp-shivam"
-  },
+  "pending": null,
   "phase": "candidates"
 }
