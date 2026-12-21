@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:34:29.342Z",
-  "expiresAt": "2026-12-21T09:54:29.342Z",
+  "updatedAt": "2026-12-21T09:34:57.521Z",
+  "expiresAt": "2026-12-21T09:54:57.521Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -194,17 +194,6 @@
     "model": "openai/gpt-oss-20b"
   },
   "candidates": [
-    {
-      "title": "Hum Dil De Chuke Sanam",
-      "year": "1999",
-      "description": "A woman’s love triangle leads to heartbreak and eventual redemption.",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "1080p",
-      "tags": [],
-      "director": "K. S. Rajkumar",
-      "stars": "Shah Rukh Khan, Aishwarya Rai"
-    },
     {
       "title": "Hum Saath-Saath Hain",
       "year": "1999",
@@ -1040,7 +1029,8 @@
     "kabhikhushikabhiegham",
     "thesoundofmusic",
     "diltopagalhai",
-    "thelionking"
+    "thelionking",
+    "humdildechukesanam"
   ],
   "accepted": [
     {
@@ -1197,6 +1187,54 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Hum Dil De Chuke Sanam",
+      "year": "1999",
+      "description": "A woman’s love triangle leads to heartbreak and eventual redemption.",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "1080p",
+      "tags": [],
+      "director": "K. S. Rajkumar",
+      "stars": "Shah Rukh Khan, Aishwarya Rai"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Hum Dil De Chuke Sanam",
+      "year": "1999",
+      "description": "Hum Dil De Chuke Sanam, released internationally as Straight From the Heart, is a 1999 Indian Hindi-language romantic drama musical film directed, co-written, and produced by Sanjay Leela Bhansali. The film stars Salman Khan, Ajay Devgn, and Aishwarya Rai. Based on Jhaverchand Meghani's play Shetal ne Kathe, the film…",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Sanjay Leela Bhansali",
+      "stars": "Salman Khan Ajay Devgn Aishwarya Rai"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Hum Dil De Chuke Sanam",
+      "year": "1999",
+      "runtimeMinutes": 188,
+      "director": "Sanjay Leela Bhansali",
+      "stars": "Salman Khan Ajay Devgn Aishwarya Rai",
+      "overview": "Hum Dil De Chuke Sanam, released internationally as Straight From the Heart, is a 1999 Indian Hindi-language romantic drama musical film directed, co-written, and produced by Sanjay Leela Bhansali. The film stars Salman Khan, Ajay Devgn, and Aishwarya Rai. Based on Jhaverchand Meghani's play Shetal ne Kathe, the film…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Hum_Dil_De_Chuke_Sanam",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/2f/Hum_Dil_De_Chuke_Sanam.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "woc3b6Leszs",
+        "title": "HUM DIL DE CHUKE SANAM - Hindi Trailer | Salman Khan, Aishwarya Rai, Ajay Devgan | Bollywood Movie",
+        "channel": "Grand Master Movies",
+        "durationSeconds": 183,
+        "score": 115
+      },
+      "description": "Presenting Hindi Trailer of Superhit Blockbuster Bollywood Romantic Movie (Full Hindi Movie, हिंदी कॉमेडी मूवी, बॉलीवुड मूवी) \"HUM DIL DE CHUKE SANAM हम दिल दे चुके सनम (1999)\" Starring Salman Khan, Ajay Devgan, Aishwarya Rai, Vikram Gokhale, Smita Jayakar, Rekha Rao, Rajeev Verma, Kenneth Desai, Ghanshyam Nayak, Vinay Pathak & Sheeba Chaddha. Exclusively on  @GrandMasterMoviesOfficial \n\nSubscribe To  @GrandMasterMoviesOfficial For Our New Movie Release Notification.\nhttps://bit.ly/GrandMasterMo"
+    }
+  },
   "phase": "candidates"
 }
