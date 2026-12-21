@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:35:20.229Z",
-  "expiresAt": "2026-12-21T09:55:20.229Z",
+  "updatedAt": "2026-12-21T09:35:23.812Z",
+  "expiresAt": "2026-12-21T09:55:23.812Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 15,
       "accepted": 2,
-      "rejected": 11,
+      "rejected": 12,
       "published": 0,
       "failed": 0
     },
@@ -201,6 +201,21 @@
         ],
         "trailerVideoId": "woc3b6Leszs",
         "movieVideoId": "_eCaEahivwg"
+      },
+      {
+        "title": "Hum Saath-Saath Hain",
+        "year": "1999",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie alrlZJfpL3c: upload title looks like a \"Analysis\" clip, not the full movie; upload description admits it is not the full movie (\"movie review\")",
+        "failures": [
+          "movie alrlZJfpL3c: upload title looks like a \"Analysis\" clip, not the full movie; upload description admits it is not the full movie (\"movie review\")",
+          "movie Zx7BMxJlwA4: upload title has no explicit Full Movie marker",
+          "movie I8dxut_-RdM: upload title has no explicit Full Movie marker; runtime 12m is too short for a feature film (>=45m required); runtime 12m is 7% of the verified 177m film runtime; too short to be a full movie",
+          "movie F5lfQn4ECTA: upload title has no explicit Full Movie marker; runtime 4m is too short for a feature film (>=45m required); runtime 4m is 2% of the verified 177m film runtime; too short to be a full movie",
+          "movie rueJWu0HwzY: upload title has no explicit Full Movie marker; runtime 28m is too short for a feature film (>=45m required); runtime 28m is 16% of the verified 177m film runtime; match score 50 is below the 65 threshold",
+          "movie ninsb8n8cRE: upload title has no explicit Full Movie marker; runtime 4m is too short for a feature film (>=45m required); runtime 4m is 2% of the verified 177m film runtime; too short to be a full movie"
+        ],
+        "trailerVideoId": "eeQ3CV-J3Ls"
       }
     ],
     "model": "openai/gpt-oss-20b"
@@ -1189,54 +1204,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Hum Saath-Saath Hain",
-      "year": "1999",
-      "description": "A widower’s family reunites after a tragic accident, learning to live together again.",
-      "language": "Hindi",
-      "genre": "Family",
-      "quality": "1080p",
-      "tags": [],
-      "director": "K. S. Rajkumar",
-      "stars": "Shah Rukh Khan, Karisma Kapoor"
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "Hum Saath-Saath Hain",
-      "year": "1999",
-      "description": "Hum Saath-Saath Hain (transl. We are together), also abbreviated as HSSH, is a 1999 Indian Hindi-language family drama film written and directed by Sooraj Barjatya under the production and distribution of Rajshri Productions. The film stars an ensemble cast with Salman Khan, Karisma Kapoor, Saif Ali Khan, Tabu, Sonali…",
-      "language": "Hindi",
-      "genre": "Family",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Sooraj R. Barjatya",
-      "stars": "Salman Khan, Karisma Kapoor, Saif Ali Khan, Tabu (actress), Tabu"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Hum Saath-Saath Hain",
-      "year": "1999",
-      "runtimeMinutes": 177,
-      "director": "Sooraj R. Barjatya",
-      "stars": "Salman Khan, Karisma Kapoor, Saif Ali Khan, Tabu (actress), Tabu",
-      "overview": "Hum Saath-Saath Hain (transl. We are together), also abbreviated as HSSH, is a 1999 Indian Hindi-language family drama film written and directed by Sooraj Barjatya under the production and distribution of Rajshri Productions. The film stars an ensemble cast with Salman Khan, Karisma Kapoor, Saif Ali Khan, Tabu, Sonali…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Hum_Saath-Saath_Hain",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/c/c3/Hum_Saath-Saath_Hain.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "eeQ3CV-J3Ls",
-        "title": "Hum Saath Saath Hain Movie Trailer",
-        "channel": "Trailer Showcase",
-        "durationSeconds": 135,
-        "score": 105
-      },
-      "description": "Watch Hum Saath Saath Hain movie trailer"
-    }
-  },
+  "pending": null,
   "phase": "candidates"
 }
