@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:32:32.079Z",
-  "expiresAt": "2026-12-21T09:52:32.079Z",
+  "updatedAt": "2026-12-21T09:32:58.855Z",
+  "expiresAt": "2026-12-21T09:52:58.855Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -124,19 +124,6 @@
     "model": "openai/gpt-oss-20b"
   },
   "candidates": [
-    {
-      "title": "The Wizard of Oz",
-      "year": "1939",
-      "description": "A Kansas farm girl is swept into a magical land where she seeks the way home with new friends.",
-      "language": "English",
-      "genre": "Fantasy",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Victor Fleming",
-      "stars": "Judy Garland, Ray Bolger"
-    },
     {
       "title": "Kabhi Khushi Kabhie Gham",
       "year": "2001",
@@ -1026,7 +1013,8 @@
     "thegodfatherpartii",
     "kuchkuchhotahai",
     "thegodfatherpartiii",
-    "humaapkehainkoun"
+    "humaapkehainkoun",
+    "thewizardofoz"
   ],
   "accepted": [
     {
@@ -1183,6 +1171,55 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "The Wizard of Oz",
+      "year": "1939",
+      "description": "A Kansas farm girl is swept into a magical land where she seeks the way home with new friends.",
+      "language": "English",
+      "genre": "Fantasy",
+      "quality": "1080p",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "Victor Fleming",
+      "stars": "Judy Garland, Ray Bolger"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "The Wizard of Oz",
+      "year": "1939",
+      "description": "The Wizard of Oz is a 1939 American musical fantasy film produced by Metro-Goldwyn-Mayer. Based on the 1900 novel The Wonderful Wizard of Oz by L. Frank Baum, it was primarily directed by Victor Fleming, who left production to take over the troubled Gone with the Wind. The screenplay is credited to Noel Langley…",
+      "language": "English",
+      "genre": "Fantasy",
+      "quality": "1080p",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "Victor FlemingKing Vidor did some additional directorial input after Fleming's departure, mainly on the sepiatone Kansas scenes; three other directors were prev",
+      "stars": "Judy Garland, Ray Bolger"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "The Wizard of Oz",
+      "year": "1939",
+      "runtimeMinutes": 102,
+      "director": "Victor FlemingKing Vidor did some additional directorial input after Fleming's departure, mainly on the sepiatone Kansas scenes; three other directors were prev",
+      "overview": "The Wizard of Oz is a 1939 American musical fantasy film produced by Metro-Goldwyn-Mayer. Based on the 1900 novel The Wonderful Wizard of Oz by L. Frank Baum, it was primarily directed by Victor Fleming, who left production to take over the troubled Gone with the Wind. The screenplay is credited to Noel Langley…",
+      "language": "English",
+      "url": "https://en.wikipedia.org/wiki/The_Wizard_of_Oz"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "H_3T4DGw10U",
+        "title": "The Wizard Of Oz IMAX 3D Official Trailer #1 (2013) - Judy Garland Movie HD",
+        "channel": "Rotten Tomatoes Trailers",
+        "durationSeconds": 147,
+        "score": 110
+      },
+      "description": "Subscribe to TRAILERS: http://bit.ly/sxaw6h\nSubscribe to COMING SOON: http://bit.ly/H2vZUn\nLike us on FACEBOOK: http://goo.gl/dHs73\nThe Wizard Of Oz IMAX 3D Official Trailer #1 (2013) - Judy Garland Movie HD\n\nDorothy Gale is swept away to a magical land in a tornado and embarks on a quest to see the Wizard who can help her return home.\n\nThe Movieclips Trailers channel is your destination for hot new trailers the second they drop. Whether they are blockbusters, indie films, or that new comedy you"
+    }
+  },
   "phase": "candidates"
 }
