@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:33:10.170Z",
-  "expiresAt": "2026-12-21T09:53:10.170Z",
+  "updatedAt": "2026-12-21T09:33:13.319Z",
+  "expiresAt": "2026-12-21T09:53:13.319Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 15,
       "accepted": 2,
-      "rejected": 6,
+      "rejected": 7,
       "published": 0,
       "failed": 0
     },
@@ -136,6 +136,18 @@
           "movie 29heMRr4ZG8: runtime 72m is 70% of the verified 102m film runtime; no Hindi title/description/audio signal for English / English pick"
         ],
         "trailerVideoId": "H_3T4DGw10U"
+      },
+      {
+        "title": "Kabhi Khushi Kabhie Gham",
+        "year": "2001",
+        "action": "rejected",
+        "reason": "Asset gate rejected: imdb 736x949 ref (quality 70): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 251x396 ref (quality 53): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "imdb 736x949 ref (quality 70): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 251x396 ref (quality 53): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "7uY1JbWZKPA",
+        "movieVideoId": "qYEN7XoKjWw"
       }
     ],
     "model": "openai/gpt-oss-20b"
@@ -1178,64 +1190,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Kabhi Khushi Kabhie Gham",
-      "year": "2001",
-      "description": "A wealthy family’s reunion reveals secrets and tests bonds of love and loyalty.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [],
-      "director": "K. S. Rajkumar",
-      "stars": "Shah Rukh Khan, Kajol"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Kabhi Khushi Kabhie Gham",
-      "year": "2001",
-      "description": "Kabhi Khushi Kabhie Gham... (transl. Sometimes Happiness Sometimes Sadness...), also abbreviated as K3G, is a 2001 Indian Hindi-language family drama film written and directed by Karan Johar and produced by his father Yash Johar. Inspired by Yash Chopra's 1976 film Kabhi Kabhie, the core plot of the film is based on…",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Karan Johar",
-      "stars": "Shah Rukh Khan, Kajol"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Kabhi Khushi Kabhie Gham",
-      "year": "2001",
-      "runtimeMinutes": 210,
-      "director": "Karan Johar",
-      "overview": "Kabhi Khushi Kabhie Gham... (transl. Sometimes Happiness Sometimes Sadness...), also abbreviated as K3G, is a 2001 Indian Hindi-language family drama film written and directed by Karan Johar and produced by his father Yash Johar. Inspired by Yash Chopra's 1976 film Kabhi Kabhie, the core plot of the film is based on…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Kabhi_Khushi_Kabhie_Gham",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/4/4d/Kabhi_Khushi_Kabhie_Gham..._poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "7uY1JbWZKPA",
-        "title": "Kabhi Khushi Kabhie Gham - Official Trailer - Amitabh Bachchan, Shahrukh Khan, Hrithik Roshan, Kajol",
-        "channel": "Dharma Productions",
-        "durationSeconds": 138,
-        "score": 110
-      },
-      "description": "Kabhi Khushi Kabhie Gham 'It's all about loving your parents' - a beautiful film by Karan Johar about relationships and bringing families together.\n\nSubscribe for Regular Updates\nhttp://goo.gl/tBtxtt\n\nLike us on \nhttp://www.facebook.com/DharmaProductions\n\nFollow us on\nhttp://www.twitter.com/DharmaMovies\n\nCircle us on Google+\nhttps://plus.google.com/+DharmaMovies"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "qYEN7XoKjWw",
-        "title": "Kabhi Khushi Kabhie Gham Full Movie Shah Rukh Khan, Kajol, Hrithik Roshan, Kareena Hindi Movie 2001",
-        "channel": "Status T-Series",
-        "durationSeconds": 12245,
-        "score": 100
-      },
-      "minutes": 204
-    },
-    "itemId": "up-mxx2qia7ufzwpp-kabhi-khushi-kabhie-gham"
-  },
+  "pending": null,
   "phase": "candidates"
 }
