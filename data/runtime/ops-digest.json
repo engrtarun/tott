@@ -1,0 +1,161 @@
+{
+  "id": "6737786e-b5ac-48dd-a76e-7f1ab52d6689",
+  "generatedAt": "2026-12-21T02:23:51.560Z",
+  "dateIst": "2026-12-21",
+  "trigger": "cron",
+  "source": "ai",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "headline": "Admin ko pending Keep/Hide decisions aur audit-unlisted titles ko review karna hai",
+  "summary": "Health report clean hai (240 OK, 0 dead). Queue me 21 items hain, next publish 8:00 AM IST. 18 items pending decision require human action. Audit ne 12 titles unlisted kiye (misleading ya no-watch-link) – admin ko inka keep/hide finalize karna hoga.",
+  "priorities": [
+    {
+      "title": "Pending Keep/Hide decisions",
+      "detail": "18 items are marked pendingDecision/pendingAudit; admin ko manually decide keep ya hide karna zaroori hai.",
+      "severity": "high"
+    },
+    {
+      "title": "Audit-unlisted titles review",
+      "detail": "12 titles (e.g., Ek Tha Tiger, Stree, Bhediya) audit ke through unlisted hue hain; admin ko reason ke hisaab se action lena hoga.",
+      "severity": "medium"
+    },
+    {
+      "title": "Upcoming publish schedule",
+      "detail": "Next publish scheduled at 8:00 AM IST; ensure queue is ready but no issues reported.",
+      "severity": "info"
+    }
+  ],
+  "facts": {
+    "generatedAt": "2026-12-21T02:23:51.560Z",
+    "dateIst": "2026-12-21",
+    "timeIst": "07:53 IST",
+    "storage": "github",
+    "activeProvider": "auto",
+    "configuredProviders": [
+      "gemini",
+      "groq"
+    ],
+    "queue": {
+      "total": 21,
+      "scheduled": 8,
+      "published": 13,
+      "other": 0,
+      "overdue": 0,
+      "nextPublishAt": "2026-12-21T02:30:00.000Z",
+      "nextPublishAtIst": "21 Dec 2026, 8:00 AM IST"
+    },
+    "health": {
+      "entries": 264,
+      "ok": 240,
+      "dead": 0,
+      "healed": 10,
+      "unverified": 14,
+      "hidden": 18,
+      "pendingDecision": 18,
+      "pendingAudit": 18,
+      "pendingDead": 0,
+      "lastRun": {
+        "finishedAt": "2026-12-20T09:54:47.834Z",
+        "checked": 250,
+        "ok": 240,
+        "dead": 0,
+        "healed": 10,
+        "unverified": 14,
+        "hidden": 18,
+        "provider": "search"
+      }
+    },
+    "audit": {
+      "lastRun": {
+        "finishedAt": "2026-12-21T01:55:59.265Z",
+        "checked": 277,
+        "unlisted": 0,
+        "restored": 0,
+        "suspects": 0,
+        "provider": "groq"
+      }
+    },
+    "hero": {
+      "lastRunAt": "2026-12-14T11:34:07.546Z",
+      "lastRunAtIst": "14 Dec 2026, 5:04 PM IST",
+      "hoursSinceLastRun": 158.8,
+      "runs24h": 3,
+      "failed24h": 0
+    },
+    "pendingTitles": [
+      {
+        "id": "ePO5M5DE01I",
+        "title": "Ek Tha Tiger",
+        "source": "audit",
+        "reason": "audit unlisted: misleading"
+      },
+      {
+        "id": "vqu4z34wENw_1",
+        "title": "Alpha",
+        "source": "audit",
+        "reason": "audit unlisted: misleading"
+      },
+      {
+        "id": "pdYteeK5s1s",
+        "title": "The Gangster, the Cop, the Devil",
+        "source": "audit",
+        "reason": "audit unlisted: misleading"
+      },
+      {
+        "id": "A-rHNNS-bFU",
+        "title": "The Spy Gone North",
+        "source": "audit",
+        "reason": "audit unlisted: misleading"
+      },
+      {
+        "id": "stree",
+        "title": "Stree",
+        "source": "audit",
+        "reason": "audit unlisted: no-watch-link"
+      },
+      {
+        "id": "bhediya",
+        "title": "Bhediya",
+        "source": "audit",
+        "reason": "audit unlisted: no-watch-link"
+      },
+      {
+        "id": "munjya",
+        "title": "Munjya",
+        "source": "audit",
+        "reason": "audit unlisted: no-watch-link"
+      },
+      {
+        "id": "stree2",
+        "title": "Stree 2",
+        "source": "audit",
+        "reason": "audit unlisted: no-watch-link"
+      },
+      {
+        "id": "thaama",
+        "title": "Thaama",
+        "source": "audit",
+        "reason": "audit unlisted: no-watch-link"
+      },
+      {
+        "id": "shaktishalini",
+        "title": "Shakti Shalini",
+        "source": "audit",
+        "reason": "audit unlisted: no-watch-link"
+      },
+      {
+        "id": "bhediya2",
+        "title": "Bhediya 2",
+        "source": "audit",
+        "reason": "audit unlisted: no-watch-link"
+      },
+      {
+        "id": "stree3",
+        "title": "Stree 3",
+        "source": "audit",
+        "reason": "audit unlisted: no-watch-link"
+      }
+    ],
+    "recentFailures": []
+  }
+}
