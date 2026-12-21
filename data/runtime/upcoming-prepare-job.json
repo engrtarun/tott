@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:40:37.632Z",
-  "expiresAt": "2026-12-21T10:00:37.632Z",
+  "updatedAt": "2026-12-21T09:40:41.294Z",
+  "expiresAt": "2026-12-21T10:00:41.294Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 47,
       "accepted": 6,
-      "rejected": 30,
+      "rejected": 31,
       "published": 0,
       "failed": 0
     },
@@ -439,6 +439,21 @@
         ],
         "trailerVideoId": "_I0xx8Oj3Ww",
         "movieVideoId": "1heSGaIFaVc"
+      },
+      {
+        "title": "One Two Three",
+        "year": "1961",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie qyPAcl3GW7U: upload title has no explicit Full Movie marker; runtime 5m is too short for a feature film (>=45m required); runtime 5m is 4% of the verified 104m film runtime; no Hindi title/description/audio signal for Hindi / {{Plainlist| * English * German * Russian pick",
+        "failures": [
+          "movie qyPAcl3GW7U: upload title has no explicit Full Movie marker; runtime 5m is too short for a feature film (>=45m required); runtime 5m is 4% of the verified 104m film runtime; no Hindi title/description/audio signal for Hindi / {{Plainlist| * English * German * Russian pick",
+          "movie haWdSHxzTd4: upload title has no explicit Full Movie marker; runtime 4m is too short for a feature film (>=45m required); runtime 4m is 4% of the verified 104m film runtime; no Hindi title/description/audio signal for Hindi / {{Plainlist| * English * German * Russian pick",
+          "movie dqtUjXtMasY: upload title has no explicit Full Movie marker; runtime 5m is too short for a feature film (>=45m required); runtime 5m is 5% of the verified 104m film runtime; no Hindi title/description/audio signal for Hindi / {{Plainlist| * English * German * Russian pick",
+          "movie pBR64uoUdM0: runtime 131m is 126% of the verified 104m film runtime; no Hindi title/description/audio signal for Hindi / {{Plainlist| * English * German * Russian pick",
+          "movie 1CuIBQe-YFQ: upload description contains review/explainer/commentary markers; runtime 144m is 138% of the verified 104m film runtime",
+          "movie YjAv-4I4zws: runtime 131m is 126% of the verified 104m film runtime"
+        ],
+        "trailerVideoId": "mqT_kN2t76U"
       }
     ],
     "model": "openai/gpt-oss-20b"
@@ -1773,50 +1788,6 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "One Two Three",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "One Two Three",
-      "year": "1961",
-      "description": "One, Two, Three is a 1961 American political comedy film directed by Billy Wilder, and written by Wilder and I. A. L. Diamond. It is based on the 1929 Hungarian one-act play Egy, kettő, három by Ferenc Molnár, with a \"plot borrowed partly from\" Ninotchka, a 1939 film co-written by Wilder. The film stars James Cagney…",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Billy Wilder",
-      "stars": "James Cagney Horst Buchholz Pamela Tiffin Arlene Francis"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "One, Two, Three",
-      "year": "1961",
-      "runtimeMinutes": 104,
-      "director": "Billy Wilder",
-      "stars": "James Cagney Horst Buchholz Pamela Tiffin Arlene Francis",
-      "overview": "One, Two, Three is a 1961 American political comedy film directed by Billy Wilder, and written by Wilder and I. A. L. Diamond. It is based on the 1929 Hungarian one-act play Egy, kettő, három by Ferenc Molnár, with a \"plot borrowed partly from\" Ninotchka, a 1939 film co-written by Wilder. The film stars James Cagney…",
-      "language": "{{Plainlist| * English * German * Russian",
-      "url": "https://en.wikipedia.org/wiki/One%2C_Two%2C_Three"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "mqT_kN2t76U",
-        "title": "ONE, TWO, THREE (1961) | Classic Trailer | Amazon MGM",
-        "channel": "Amazon MGM Studios",
-        "durationSeconds": 142,
-        "score": 105
-      },
-      "description": "In West Berlin during the Cold War, a Coca-Cola executive is given the task of taking care of his boss' socialite daughter.\n\nOne, Two, Three (1961)\nDirected By: Billy Wilder\nBased on a Play by Ferenc Molnar\nScreenplay By: Billy Wilder &  I.A.L. Diamond\nCast: James Cagney, Horst Buchholz, Pamela Tiffin, Arlene Francis, Howard St. John, Hanns Lothar and Lilo Pulver \nRated Approved\nWatch now on Digital, Streaming, Blu-Ray and/or DVD.\n\nAbout Amazon MGM Studios: Metro Goldwyn Mayer (MGM) is a leading"
-    }
-  },
+  "pending": null,
   "phase": "candidates"
 }
