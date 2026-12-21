@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:30:25.515Z",
-  "expiresAt": "2026-12-21T09:50:25.515Z",
+  "updatedAt": "2026-12-21T09:30:55.000Z",
+  "expiresAt": "2026-12-21T09:50:55.000Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -46,19 +46,6 @@
     "model": "openai/gpt-oss-20b"
   },
   "candidates": [
-    {
-      "title": "The Godfather",
-      "year": "1972",
-      "description": "A powerful Mafia family faces betrayal and power struggles as the patriarch’s son takes over.",
-      "language": "English",
-      "genre": "Crime",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Francis Ford Coppola",
-      "stars": "Marlon Brando, Al Pacino"
-    },
     {
       "title": "Mughal-e-Azam",
       "year": "1960",
@@ -1014,7 +1001,8 @@
     "koimilgaya"
   ],
   "processedKeys": [
-    "sholay"
+    "sholay",
+    "thegodfather"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1064,6 +1052,56 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "The Godfather",
+      "year": "1972",
+      "description": "A powerful Mafia family faces betrayal and power struggles as the patriarch’s son takes over.",
+      "language": "English",
+      "genre": "Crime",
+      "quality": "1080p",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "Francis Ford Coppola",
+      "stars": "Marlon Brando, Al Pacino"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "The Godfather",
+      "year": "1972",
+      "description": "The Godfather is a 1972 American epic gangster film directed by Francis Ford Coppola, who co-wrote the screenplay with Mario Puzo based on Puzo's best-selling 1969 novel. The film features an ensemble cast that includes Marlon Brando, Al Pacino, James Caan, Richard Castellano, Robert Duvall, Sterling Hayden, John…",
+      "language": "English",
+      "genre": "Crime",
+      "quality": "1080p",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "Francis Ford Coppola",
+      "stars": "Marlon Brando, Al Pacino"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "The Godfather",
+      "year": "1972",
+      "runtimeMinutes": 175,
+      "director": "Francis Ford Coppola",
+      "overview": "The Godfather is a 1972 American epic gangster film directed by Francis Ford Coppola, who co-wrote the screenplay with Mario Puzo based on Puzo's best-selling 1969 novel. The film features an ensemble cast that includes Marlon Brando, Al Pacino, James Caan, Richard Castellano, Robert Duvall, Sterling Hayden, John…",
+      "language": "English",
+      "url": "https://en.wikipedia.org/wiki/The_Godfather",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/1/1c/Godfather_ver1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "1x0GpEZnwa8",
+        "title": "The Godfather (1972) Trailer #1 | Movieclips Classic Trailers",
+        "channel": "Rotten Tomatoes Classic Trailers",
+        "durationSeconds": 224,
+        "score": 105
+      },
+      "description": "Check out the official The Godfather (1972) trailer starring Marlon Brando! Let us know what you think in the comments below.\n► Buy or Rent on FandangoNOW: https://www.fandangonow.com/details/movie/the-godfather-1972/1MV631979ee5c607e0fe51698beced31671?ele=searchresult&elc=the%20godfather&eli=0&eci=movies?cmp=MCYT_YouTube_Desc \n\nStarring: Marlon Brando, Al Pacino, James Caan\nDirected By: Francis Ford Coppola\nSynopsis: The aging patriarch of an organized crime dynasty transfers control of his cla"
+    }
+  },
   "phase": "candidates"
 }
