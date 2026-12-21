@@ -1,0 +1,3 @@
+# Trailer MP4s are up to 75 MB; Workers assets allow 25 MB per file.
+trailers/*
+*.mp4

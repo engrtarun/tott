@@ -1,0 +1,51 @@
+name: Refresh hero trailers
+
+on:
+  schedule:
+    # Every 12 hours; /api/hero/refresh only acts once per 48 hours, so the
+    # effective automatic cadence is every 2 days.
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Run even if the last refresh was under 48 hours ago"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: refresh-hero-trailers
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Trigger trailer automation
+        env:
+          TOTT_SITE_URL: ${{ vars.TOTT_SITE_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          if [ -z "$TOTT_SITE_URL" ]; then
+            echo "Set the TOTT_SITE_URL repository variable (for example https://tottorignal.pages.dev)."
+            exit 1
+          fi
+          if [ -z "$CRON_SECRET" ]; then
+            echo "Set the CRON_SECRET repository secret."
+            exit 1
+          fi
+          if [ "$FORCE" = "true" ]; then
+            PAYLOAD='{"trigger":"manual","force":true}'
+          else
+            PAYLOAD='{"trigger":"github-action"}'
+          fi
+          curl --fail-with-body --silent --show-error \
+            --max-time 600 \
+            -X POST "${TOTT_SITE_URL%/}/api/hero/refresh" \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            -H "Content-Type: application/json" \
+            -d "$PAYLOAD"
