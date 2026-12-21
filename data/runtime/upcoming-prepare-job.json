@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:39:03.103Z",
-  "expiresAt": "2026-12-21T09:59:03.103Z",
+  "updatedAt": "2026-12-21T09:39:06.995Z",
+  "expiresAt": "2026-12-21T09:59:06.995Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1720,7 +1720,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Black & White",
       "year": "2008",
@@ -1754,7 +1754,19 @@
         "score": 110
       },
       "description": "Trailer to the god game by Lionhead Studios.\n\nhttp://www.mobygames.com/game/black-white"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "PYFmBmc4s-g",
+        "title": "Black & White Latest Hindi Suspense Thriller Full Movie | Madenur Manu, Mouna |  2025 South Movies",
+        "channel": "Sri Balaji Hindi Movies",
+        "durationSeconds": 8161,
+        "score": 100
+      },
+      "minutes": 136
+    },
+    "itemId": "up-mxx2qia7ufzwpp-black-and-white"
   },
   "phase": "candidates"
 }
