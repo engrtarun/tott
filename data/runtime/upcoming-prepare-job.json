@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:37:26.344Z",
-  "expiresAt": "2026-12-21T09:57:26.344Z",
+  "updatedAt": "2026-12-21T09:37:29.985Z",
+  "expiresAt": "2026-12-21T09:57:29.985Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1656,7 +1656,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Housefull 2",
       "year": "2012",
@@ -1689,7 +1689,19 @@
         "score": 120
       },
       "description": "SUBSCRIBE FOR LATEST VIDEOS ► http://bit.ly/XmG9s6\n\nWatch the exclusive official trailer of the upcoming hindi bollywood comedy movie, Housefull 2,  starring Akshay Kumar, Asin, John Abraham, Jacqueline , Shreyas Talpade, Ritesh Deshmukh, Zarin Khan & others\nMovie: Housefull 2 \n\nDirector:  Sajid Khan \nLyrics: Sameer Anjaan\nCast: Akshay Kumar, John  Abraham, Asin, Jacqueline,  Zarine\nMusic Director: Sajid-Wajid\nProducer: Sajid Nadiadwala\n\n\nEnjoy & Stay Connected with us!!\n\nSUBSCRIBE T-Series chan"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "3HoiKIM97CA",
+        "title": "Housefull 2 Full Movie | Akshay, John, Riteish, Mithun, Rishi, Randhir | Best Hindi Comedy Film",
+        "channel": "Shemaroo Movies",
+        "durationSeconds": 9206,
+        "score": 100
+      },
+      "minutes": 153
+    },
+    "itemId": "up-mxx2qia7ufzwpp-housefull-2"
   },
   "phase": "candidates"
 }
