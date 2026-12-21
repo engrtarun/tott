@@ -332,10 +332,12 @@ export function healthCounts(entries: MovieHealthEntry[]) {
       ok += 1;
     } else if (entry.status === "dead") {
       dead += 1;
-      if (needsDecision(entry)) pendingDecision += 1;
     } else {
       unverified += 1;
     }
+    // Audit-unlisted pending titles can still have status ok/unverified; count
+    // every entry that actually waits for a Keep/Hide call.
+    if (needsDecision(entry)) pendingDecision += 1;
     if (isMovieHidden(entry)) hidden += 1;
   }
   return { ok, dead, healed, unverified, hidden, pendingDecision };

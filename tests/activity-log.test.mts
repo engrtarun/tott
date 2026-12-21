@@ -6,8 +6,10 @@ import {
   RETENTION_MS,
   dayKey,
   groupByDay,
+  lastRunOfKind,
   pruneRuns,
   retentionCutoff,
+  runKind,
   to5W1H,
   triggerLabel,
 } from "../lib/activity-log.ts";
@@ -97,6 +99,30 @@ test("trigger labels translate the known triggers", () => {
   assert.equal(triggerLabel("manual"), "Admin pressed Run now");
   assert.equal(triggerLabel("agent"), "Agent / API call");
   assert.equal(triggerLabel("something-new"), "something-new");
+});
+
+test("lastRunOfKind ignores interleaved runs and treats legacy runs as hero", () => {
+  const runs: HeroRun[] = [
+    run({
+      id: "dead-1",
+      kind: "dead-link",
+      startedAt: "2026-12-20T09:54:00.000Z",
+    }),
+    run({
+      id: "audit-1",
+      kind: "movie-audit",
+      startedAt: "2026-12-20T03:38:00.000Z",
+    }),
+    // Legacy hero run from before the kind field existed.
+    run({ id: "hero-legacy", startedAt: "2026-12-18T10:00:00.000Z", kind: undefined }),
+    run({ id: "hero-2", kind: "hero", startedAt: "2026-12-17T10:00:00.000Z" }),
+  ];
+  assert.equal(runKind(runs[0]), "dead-link");
+  assert.equal(runKind(runs[2]), "hero");
+  assert.equal(lastRunOfKind(runs, "hero")?.id, "hero-legacy");
+  assert.equal(lastRunOfKind(runs, "dead-link")?.id, "dead-1");
+  assert.equal(lastRunOfKind(runs, "movie-audit")?.id, "audit-1");
+  assert.equal(lastRunOfKind(runs.slice(0, 2), "hero"), null);
 });
 
 test("to5W1H fills all six questions from a run", () => {

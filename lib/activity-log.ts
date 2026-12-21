@@ -222,6 +222,28 @@ export function to5W1H(run: HeroRun): Activity5W1H {
   };
 }
 
+/** Legacy hero runs have no kind field; they are hero refreshes. */
+export type RunKind = NonNullable<HeroRun["kind"]>;
+
+export function runKind(run: Pick<HeroRun, "kind">): RunKind {
+  return run.kind ?? "hero";
+}
+
+/**
+ * Newest run of one kind. The shared activity log interleaves hero refreshes
+ * with dead-link and movie-audit runs; callers gating a specific automation
+ * must not let another kind's run reset their timer.
+ */
+export function lastRunOfKind<T extends { kind?: HeroRun["kind"] }>(
+  runs: T[],
+  kind: RunKind,
+): T | null {
+  for (const run of runs) {
+    if ((run.kind ?? "hero") === kind) return run;
+  }
+  return null;
+}
+
 /** Group activities into day buckets, newest day first. */
 export function groupByDay(activities: Activity5W1H[]): Array<{ day: string; activities: Activity5W1H[] }> {
   const buckets = new Map<string, Activity5W1H[]>();

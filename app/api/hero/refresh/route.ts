@@ -64,7 +64,9 @@ export async function POST(request: Request) {
     // Scheduled runs happen every 12 hours but only act once per 48 hours so a
     // manual "Run now" is never followed by an immediate automatic re-run.
     if (!force) {
-      const last = await getLastRun();
+      // Only hero-kind runs gate this refresh: dead-link and movie-audit runs
+      // share the activity log and must not keep resetting the 48h timer.
+      const last = await getLastRun("hero");
       const finishedAt = last?.finishedAt ? Date.parse(last.finishedAt) : Number.NaN;
       const elapsed = Number.isFinite(finishedAt) ? Date.now() - finishedAt : Number.POSITIVE_INFINITY;
       if (elapsed < REFRESH_INTERVAL_MS) {

@@ -3,7 +3,7 @@ import { getMongoClient } from "./mongodb";
 import { devStorageAvailable, readDevJson, writeDevJson } from "./dev-store";
 import { githubStorageAvailable, readGitHubJson, writeGitHubJson } from "./github-store";
 import { normalizeHeroItems, type HeroItem, type HeroRun } from "./hero-types";
-import { MAX_RUNS, pruneRuns, retentionCutoff } from "./activity-log";
+import { MAX_RUNS, lastRunOfKind, pruneRuns, retentionCutoff } from "./activity-log";
 import type { StorageKind } from "./settings-store";
 
 const DB_NAME = "tott_movies";
@@ -287,9 +287,12 @@ export async function getRuns(limit = 10): Promise<HeroRun[]> {
   return [];
 }
 
-export async function getLastRun(): Promise<HeroRun | null> {
-  const runs = await getRuns(1);
-  return runs[0] ?? null;
+export async function getLastRun(kind?: HeroRun["kind"]): Promise<HeroRun | null> {
+  if (!kind) {
+    const runs = await getRuns(1);
+    return runs[0] ?? null;
+  }
+  return lastRunOfKind(await getRuns(MAX_RUNS), kind);
 }
 
 function lockExpiry(value: Date | string): number {

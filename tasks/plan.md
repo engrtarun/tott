@@ -9,7 +9,7 @@ Build an admin-only AI control room at `/admin/assistant` where the admin can ch
 Provider chain: Groq → OpenRouter → Qwen (existing local bridge + `qwen_reverse.create_chat`, no separate Qwen API).
 UI: dark mission-control, restrained framer-motion, no generic AI slop.
 
-**Current status (17 Dec 2026): Phase 1 (UI + Groq, read-only) implemented and verified locally. GitHub milestone #1 + issues #3/#4/#5 created. Later phases not started.**
+**Current status (21 Dec 2026): Phase 1 (UI + Groq, read-only) shipped; Phase 2 shipped except the external yt-dlp sidecar script; Phase 3 security tests + env/deploy docs done; full-state browser matrix still open. See `tasks/todo.md` for the per-item evidence notes. Later additions since this plan: Gemini provider, sources panel, IST language mirror/timeline, compact rail, per-provider budgets.**
 
 ## Architecture Decisions
 
@@ -29,10 +29,10 @@ UI: dark mission-control, restrained framer-motion, no generic AI slop.
 ### Phase 0: Approval & setup
 - [x] Admin approves Phase 1 scope (UI + Groq, rest later) + GitHub milestone
 - [x] Milestone "AdminAssistant - Phase 1 (UI + Groq)" + issues #3, #4, #5
-- [ ] Qwen re-login (`npm run qwen:session`) before Phase 2 image/vision work
-- [ ] Decide GitHub chats repo (private recommended), token scopes, branch/path
-- [ ] Decide production hosting for Qwen bridge + yt-dlp tool runner (Tunnel/VPS vs local-only)
-- [ ] Decide web search provider/keys; OpenRouter key later
+- [x] Qwen re-login handled — bridge `/v1/chat/completions` live; session refreshes lazily (`qwen_authenticated` flips true after next generation)
+- [x] Decide GitHub chats repo, token scopes, branch/path — `ADMIN_CHATS_*` configured on Pages, chat-save E2E passed
+- [ ] Decide production hosting for the yt-dlp tool runner (Qwen bridge is hosted on Render; tool runner sidecar not committed/hosted yet)
+- [ ] Decide web search provider/keys — optional: keyless Bing RSS fallback works; keyed providers supported when keys are added
 
 ### Phase 1: Server foundation + UI + Groq — DONE
 - [x] Task 1: `lib/admin-assistant/types.ts`, `knowledge.ts` (project map, system prompt, tool manifest), `context.ts` (token estimator, history selection, observations)
@@ -43,27 +43,28 @@ UI: dark mission-control, restrained framer-motion, no generic AI slop.
 - [x] Task 6: `/admin/assistant` UI (mission-control 3-pane, auth gate, sidebar, thread, markdown, traces, composer, inspector, mobile drawers, reduced motion) + nav link from `/admin`
 - [x] Task 7: Unit tests + `npm test` (149), `npm run lint`, `npm run build` pass
 
-### Phase 2: Advanced capabilities (next)
-- [ ] Task 8: GitHub chat store (`admin-chats/` CRUD/search, redaction, retry, public-repo guard) + UI chat management
-- [ ] Task 9: Web tools (`web_search` adapters, SSRF-safe `fetch_page`) + composer toggle + sources UI
-- [ ] Task 10: Skills index generator (all 281 vault skills) + `search_skills` / `load_skill` + inspector
-- [ ] Task 11: Vision pipeline (`vision.ts`, client image compression, `analyze_image`) + inspector
-- [ ] Task 12: Kohinoor tools (`kohinoor_prompt_preview`, Qwen poster/hero jobs, `apply_movie_artwork`)
-- [ ] Task 13: yt-dlp tools + `scripts/assistant-tool-runner.py` (info/search/download jobs, limits)
-- [ ] Task 14: Qwen bridge `/v1/chat/completions` (`qwen_reverse.create_chat`) + health fields
-- [ ] Task 15: Rolling summary + `/compact` + context meter
-- [ ] Task 16: Proposal store + write tools (`update_movie`, `update_settings`, `health_action`, `propose_code_change`) + audit
-- [ ] Task 17: Streaming responses (optional) + cost estimates
+### Phase 2: Advanced capabilities — DONE except yt-dlp sidecar
+- [x] Task 8: GitHub chat store (`admin-chats/` CRUD/search, redaction, retry, public-repo guard) + UI chat management (`chats.ts`, `ChatSidebar.tsx`)
+- [x] Task 9: Web tools (`web_search` adapters, SSRF-safe `fetch_page`) + composer toggle + sources UI (`web.ts`, `sources.ts`, `SourcesPanel.tsx`)
+- [x] Task 10: Skills index generator (`npm run assistant:skills`) + `search_skills` / `load_skill` / `list_skill_categories` + inspector
+- [x] Task 11: Vision pipeline (`vision.ts`, client image compression, `analyze_image` pre-pass) + inspector
+- [x] Task 12: Kohinoor tools (`kohinoor_status`, `kohinoor_prompt_preview`, poster/hero jobs) — candidates returned in UI; no separate `apply_movie_artwork` tool
+- [x] Task 13a: yt-dlp tools + client (`ytdlp_info/search/status`, `propose_ytdlp_download`, job polling, host allowlist)
+- [ ] Task 13b: `scripts/assistant-tool-runner.py` sidecar (`/health`, `/tools/ytdlp/*`) — not in repo yet
+- [x] Task 14: Qwen bridge `/v1/chat/completions` + health fields (opt-in `QWEN_CHAT_ENABLED=true`; live `/health` confirms `chat_supported:true`)
+- [x] Task 15: Rolling summary + `/compact` + context meter + GitHub summary storage (`compact.ts`, `compact-rules.ts`, `ContextRail.tsx`, `compact/route.ts`)
+- [x] Task 16: Proposal store + write tools (`propose_update_movie`, `propose_update_settings`, `propose_health_action`, `propose_movie_audit`, `propose_delete_movie`, `propose_code_change` gated by `GITHUB_CODE_WRITE=true`) + 30-min expiry + audit events + approval cards
+- [ ] Task 17: Streaming responses (optional) + cost estimates — still optional/open
 
 ### Checkpoint: API (Phase 1)
 - [x] Unauthorized → 401 on API routes
 - [x] Read-only turn returns reply + traces
-- [ ] Verify live Groq turn with a real `GROQ_API_KEY` (local env had no key; path verified up to provider call)
+- [x] Live provider calls verified via production Groq automation (movie audit provider groq/model `openai/gpt-oss-120b`); the assistant route itself remains admin-auth-gated
 
 ### Checkpoint: UI (Phase 1)
 - [x] `npm run build` compiles `/admin/assistant` page + API route
 - [x] lint + typecheck clean
-- [ ] Manual browser pass with live Groq key (desktop + mobile)
+- [ ] Manual browser pass with live provider key (desktop + mobile) — auth-gated smoke checks only; full state matrix open (Phase 3)
 
 ## Risks and Mitigations
 

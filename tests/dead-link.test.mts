@@ -210,6 +210,28 @@ test("healthCounts separates healed, hidden and pending decisions", () => {
   });
 });
 
+test("healthCounts counts audit-unlisted pending titles even when status is ok or unverified", () => {
+  const audit = {
+    unlisted: true,
+    findings: [{ kind: "english-only" as const, detail: "No Hindi audio signal" }],
+    checkedAt: new Date().toISOString(),
+  };
+  const counts = healthCounts([
+    entry({ id: "audit-ok", status: "ok", audit }),
+    entry({ id: "audit-ok-kept", status: "ok", decision: "keep", audit }),
+    entry({ id: "audit-unverified", status: "unverified", audit }),
+    entry({ id: "audit-unverified-hidden", status: "unverified", decision: "hide", audit }),
+  ]);
+  assert.deepEqual(counts, {
+    ok: 2,
+    dead: 0,
+    healed: 0,
+    unverified: 2,
+    hidden: 3,
+    pendingDecision: 2,
+  });
+});
+
 test("withCarriedAuditState keeps the last audit summary and rotating cursor", () => {
   const auditRun: MovieAuditRun = {
     id: "audit-1",

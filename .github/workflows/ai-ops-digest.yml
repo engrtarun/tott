@@ -1,0 +1,41 @@
+name: AI ops brief
+
+on:
+  schedule:
+    # Daily at 11:00 AM IST (05:30 UTC), after the 8:00 AM IST drop and the
+    # morning link-health/movie-audit pass, so the brief sees fresh results.
+    - cron: "30 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ai-ops-digest
+  cancel-in-progress: false
+
+jobs:
+  brief:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Generate AI ops brief
+        env:
+          TOTT_SITE_URL: ${{ vars.TOTT_SITE_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$TOTT_SITE_URL" ]; then
+            echo "Set the TOTT_SITE_URL repository variable (for example https://tottorignal.pages.dev)."
+            exit 1
+          fi
+          if [ -z "$CRON_SECRET" ]; then
+            echo "Set the CRON_SECRET repository secret."
+            exit 1
+          fi
+          curl --fail-with-body --silent --show-error \
+            --max-time 240 \
+            -X POST "${TOTT_SITE_URL%/}/api/ops/digest" \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            -H "Content-Type: application/json" \
+            -d '{"trigger":"cron"}'
+          echo
