@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:32:58.855Z",
-  "expiresAt": "2026-12-21T09:52:58.855Z",
+  "updatedAt": "2026-12-21T09:33:02.322Z",
+  "expiresAt": "2026-12-21T09:53:02.322Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 15,
       "accepted": 2,
-      "rejected": 5,
+      "rejected": 6,
       "published": 0,
       "failed": 0
     },
@@ -119,6 +119,23 @@
         "poster": "/api/artwork/posters/up-mxx2qia7ufzwpp-hum-aapke-hain-koun.jpg",
         "trailerVideoId": "45JY12a6zJA",
         "movieVideoId": "rF7n61rwxGs"
+      },
+      {
+        "title": "The Wizard of Oz",
+        "year": "1939",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie 1OJMcDJAMTs: runtime 27m is too short for a feature film (>=45m required); runtime 27m is 26% of the verified 102m film runtime; no Hindi title/description/audio signal for English / English pick; title is missing \"The Wizard of Oz\"",
+        "failures": [
+          "movie 1OJMcDJAMTs: runtime 27m is too short for a feature film (>=45m required); runtime 27m is 26% of the verified 102m film runtime; no Hindi title/description/audio signal for English / English pick; title is missing \"The Wizard of Oz\"",
+          "movie KnKIO-Q2oLI: no Hindi title/description/audio signal for English / English pick; title is missing \"The Wizard of Oz\"",
+          "movie MI_9o0az8GU: no Hindi title/description/audio signal for English / English pick; title is missing \"The Wizard of Oz\"",
+          "movie EU-zmn6vzJQ: upload title has no explicit Full Movie marker; runtime 15m is too short for a feature film (>=45m required); runtime 15m is 14% of the verified 102m film runtime; too short to be a full movie",
+          "movie oPm4cP_Xw6k: video does not allow embedding; upload title has no explicit Full Movie marker; runtime 13m is too short for a feature film (>=45m required); runtime 13m is 12% of the verified 102m film runtime",
+          "movie pl0jjsrk2c8: upload title has no explicit Full Movie marker; runtime 0m is too short for a feature film (>=45m required); runtime 0m is 0% of the verified 102m film runtime; no Hindi title/description/audio signal for English / English pick",
+          "movie _tRv4h4NdPE: runtime 78m is 76% of the verified 102m film runtime; no Hindi title/description/audio signal for English / English pick",
+          "movie 29heMRr4ZG8: runtime 72m is 70% of the verified 102m film runtime; no Hindi title/description/audio signal for English / English pick"
+        ],
+        "trailerVideoId": "H_3T4DGw10U"
       }
     ],
     "model": "openai/gpt-oss-20b"
@@ -1171,55 +1188,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "The Wizard of Oz",
-      "year": "1939",
-      "description": "A Kansas farm girl is swept into a magical land where she seeks the way home with new friends.",
-      "language": "English",
-      "genre": "Fantasy",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Victor Fleming",
-      "stars": "Judy Garland, Ray Bolger"
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "The Wizard of Oz",
-      "year": "1939",
-      "description": "The Wizard of Oz is a 1939 American musical fantasy film produced by Metro-Goldwyn-Mayer. Based on the 1900 novel The Wonderful Wizard of Oz by L. Frank Baum, it was primarily directed by Victor Fleming, who left production to take over the troubled Gone with the Wind. The screenplay is credited to Noel Langley…",
-      "language": "English",
-      "genre": "Fantasy",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Victor FlemingKing Vidor did some additional directorial input after Fleming's departure, mainly on the sepiatone Kansas scenes; three other directors were prev",
-      "stars": "Judy Garland, Ray Bolger"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "The Wizard of Oz",
-      "year": "1939",
-      "runtimeMinutes": 102,
-      "director": "Victor FlemingKing Vidor did some additional directorial input after Fleming's departure, mainly on the sepiatone Kansas scenes; three other directors were prev",
-      "overview": "The Wizard of Oz is a 1939 American musical fantasy film produced by Metro-Goldwyn-Mayer. Based on the 1900 novel The Wonderful Wizard of Oz by L. Frank Baum, it was primarily directed by Victor Fleming, who left production to take over the troubled Gone with the Wind. The screenplay is credited to Noel Langley…",
-      "language": "English",
-      "url": "https://en.wikipedia.org/wiki/The_Wizard_of_Oz"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "H_3T4DGw10U",
-        "title": "The Wizard Of Oz IMAX 3D Official Trailer #1 (2013) - Judy Garland Movie HD",
-        "channel": "Rotten Tomatoes Trailers",
-        "durationSeconds": 147,
-        "score": 110
-      },
-      "description": "Subscribe to TRAILERS: http://bit.ly/sxaw6h\nSubscribe to COMING SOON: http://bit.ly/H2vZUn\nLike us on FACEBOOK: http://goo.gl/dHs73\nThe Wizard Of Oz IMAX 3D Official Trailer #1 (2013) - Judy Garland Movie HD\n\nDorothy Gale is swept away to a magical land in a tornado and embarks on a quest to see the Wizard who can help her return home.\n\nThe Movieclips Trailers channel is your destination for hot new trailers the second they drop. Whether they are blockbusters, indie films, or that new comedy you"
-    }
-  },
+  "pending": null,
   "phase": "candidates"
 }
