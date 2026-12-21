@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:35:56.660Z",
-  "expiresAt": "2026-12-21T09:55:56.660Z",
+  "updatedAt": "2026-12-21T09:35:59.989Z",
+  "expiresAt": "2026-12-21T09:55:59.989Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 47,
       "accepted": 3,
-      "rejected": 13,
+      "rejected": 14,
       "published": 0,
       "failed": 0
     },
@@ -233,6 +233,21 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Dilwale Raja ( )\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Rahasya",
+        "year": "2015",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie HPQKdoZbF6I: video does not allow embedding",
+        "failures": [
+          "movie HPQKdoZbF6I: video does not allow embedding",
+          "movie 23qBep9fMDY: runtime 91m is 74% of the verified 123m film runtime",
+          "movie RWITMbd1l1M: video does not allow embedding",
+          "movie sP4tSrYea58: runtime 84m is 68% of the verified 123m film runtime",
+          "movie fsPPTa04i_8: video does not allow embedding",
+          "movie kMEcGq9zSC0: video does not allow embedding"
+        ],
+        "trailerVideoId": "zD8MA80GQkM"
       }
     ],
     "model": "openai/gpt-oss-20b"
@@ -1569,49 +1584,6 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Rahasya",
-      "year": "2015",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "Rahasya",
-      "year": "2015",
-      "description": "Rahasya (transl. Mystery) is a 2015 Indian murder mystery film which is directed by Manish Gupta. The film stars Kay Kay Menon, Tisca Chopra, Ashish Vidyarthi, Mita Vashisht and Ashwini Kalsekar. The film is inspired by the 2008 Noida double murder case, which was met with some criticism by Rajesh and Nupur Talwar.…",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Manish Gupta"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Rahasya",
-      "year": "2015",
-      "runtimeMinutes": 123,
-      "director": "Manish Gupta",
-      "overview": "Rahasya (transl. Mystery) is a 2015 Indian murder mystery film which is directed by Manish Gupta. The film stars Kay Kay Menon, Tisca Chopra, Ashish Vidyarthi, Mita Vashisht and Ashwini Kalsekar. The film is inspired by the 2008 Noida double murder case, which was met with some criticism by Rajesh and Nupur Talwar. The…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Rahasya",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/5/5a/Rahasya_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "zD8MA80GQkM",
-        "title": "Rahasya - Official Trailer | Kay Kay Menon, Tisca Chopra, Ashish Vidyarthi | In Cinemas Now",
-        "channel": "RaHaSya OfficiaL",
-        "durationSeconds": 125,
-        "score": 110
-      },
-      "description": ""
-    }
-  },
+  "pending": null,
   "phase": "candidates"
 }
