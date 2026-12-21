@@ -298,17 +298,30 @@ async function fetchVideoMetasByFallback(
  * trailer; a removed/private video the API simply does not know about, or a
  * playability ERROR response, becomes an error meta the guard rejects.
  */
-export async function fetchVideoMetas(videoIds: string[]): Promise<Map<string, VideoMeta>> {
+export async function fetchVideoMetas(
+  videoIds: string[],
+  options: { fallback?: boolean } = {},
+): Promise<Map<string, VideoMeta>> {
   const ids = [...new Set(videoIds)].filter((id) => /^[\w-]{11}$/.test(id));
   if (ids.length === 0) return new Map<string, VideoMeta>();
+  const allowFallback = options.fallback !== false;
 
   const key = youtubeApiKey();
-  if (key && !youtubeApiCoolingDown()) {
-    try {
-      return await fetchVideoMetasViaApi(ids, key);
-    } catch (error) {
-      noteYouTubeApiFailure((error as Error).message);
+  if (key) {
+    if (!youtubeApiCoolingDown()) {
+      try {
+        return await fetchVideoMetasViaApi(ids, key);
+      } catch (error) {
+        noteYouTubeApiFailure((error as Error).message);
+        if (!allowFallback) throw error;
+      }
+    } else if (!allowFallback) {
+      throw new Error("YouTube Data API is cooling down after an earlier failure");
     }
+  }
+
+  if (!allowFallback) {
+    throw new Error("YouTube Data API is unavailable");
   }
   return fetchVideoMetasByFallback(ids);
 }

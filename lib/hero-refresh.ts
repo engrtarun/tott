@@ -30,14 +30,14 @@ const EMBED_BUDGET = 8;
 // search costs 2 subrequests (search.list + candidate videos.list), so cap
 // searches and rotate which slides are eligible over 48h cycles.
 const SEARCH_BUDGET = 8;
-// Without YOUTUBE_API_KEY every metadata check costs a watch-page fetch (plus
-// possible retries), and Cloudflare IPs get429'd after a handful. Keep that
-// path's budgets small enough that a full run stays under the Workers
-// 50-subrequest limit — the guard then safe-keeps whatever it could not
-// re-check instead of crashing the invocation with a500.
-const SCRAPE_METADATA_BUDGET = 8;
-const SCRAPE_EMBED_BUDGET = 4;
-const SCRAPE_SEARCH_BUDGET = 4;
+// Without YOUTUBE_API_KEY every metadata check costs up to 4 subrequests
+// (InnerTube web/mweb + two watch-page attempts), and Cloudflare IPs get429'd
+// after a handful. Keep that path's budgets small enough that a full run stays
+// under the Workers 50-subrequest limit - the guard then safe-keeps whatever
+// it could not re-check instead of crashing the invocation with a500.
+const SCRAPE_METADATA_BUDGET = 4;
+const SCRAPE_EMBED_BUDGET = 2;
+const SCRAPE_SEARCH_BUDGET = 2;
 const MAX_CANDIDATES = 2;
 const SCORE_THRESHOLD = 90;
 const REPLACE_MARGIN = 10;
@@ -242,7 +242,11 @@ export async function runHeroRefresh(options: RefreshOptions = {}): Promise<Hero
       );
       if (missing.length === 0) return;
       try {
-        const metas = await fetchVideoMetas(missing);
+        // Strict API-only batch: never let a failed videos.list fall into
+        // fetchVideoMetas' per-video InnerTube/watch-page fallback. With 18
+        // slides that loop burns the entire Workers 50-subrequest budget in
+        // seconds. On failure every slide safe-keeps instead.
+        const metas = await fetchVideoMetas(missing, { fallback: false });
         for (const [id, meta] of metas) metaCache.set(id, meta);
       } catch {
         youtubeApiDown = true;
