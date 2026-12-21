@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:33:49.215Z",
-  "expiresAt": "2026-12-21T09:53:49.215Z",
+  "updatedAt": "2026-12-21T09:33:52.431Z",
+  "expiresAt": "2026-12-21T09:53:52.431Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1197,7 +1197,7 @@
       "director": "Yash Chopra",
       "stars": "Shah Rukh Khan, Madhuri Dixit"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Dil To Pagal Hai",
       "year": "1997",
@@ -1230,7 +1230,19 @@
         "score": 110
       },
       "description": "It's a grand musical about three passionate people with dreams & different ideas of love. Watch 'Dil To Pagal Hai' - Trailer.\n#YRFnewreleases - https://www.youtube.com/playlist?list=PLCB05E03DA939D484\n► Subscribe Now: https://goo.gl/xs3mrY 🔔 Stay updated!\n\nStay in the filmy loop:\n► Like us on Facebook: Facebook/yrf \n► Follow us on X: x.com/yrf \n► Follow us on Instagram: Instagram/yrf\n► Visit us on: yashrajfilms.com\n\n🎬 Movie Credits:\nStarring: Shah Rukh Khan, Madhuri Dixit, Karisma Kapoor, Aksh"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "Z3lgDZ-latI",
+        "title": "Dil To Pagal Hai (1997) full movie Shahrukh Khan Madhuri Dixit karishma kapoor ",
+        "channel": "Jay Singh",
+        "durationSeconds": 9887,
+        "score": 87
+      },
+      "minutes": 165
+    },
+    "itemId": "up-mxx2qia7ufzwpp-dil-to-pagal-hai"
   },
   "phase": "candidates"
 }
