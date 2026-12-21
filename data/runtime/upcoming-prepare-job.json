@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:39:59.031Z",
-  "expiresAt": "2026-12-21T09:59:59.031Z",
+  "updatedAt": "2026-12-21T09:40:02.478Z",
+  "expiresAt": "2026-12-21T10:00:02.478Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -432,15 +432,6 @@
     "model": "openai/gpt-oss-20b"
   },
   "candidates": [
-    {
-      "title": "Ghajini",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "One Two Three",
       "year": "",
@@ -1409,7 +1400,8 @@
     "salmankhanromantc",
     "blackandwhite",
     "heroes",
-    "guzarishghajini"
+    "guzarishghajini",
+    "ghajini"
   ],
   "accepted": [
     {
@@ -1777,6 +1769,52 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Ghajini",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Ghajini",
+      "year": "2008",
+      "description": "Ghajini (pronounced [ɡədʒniː]) is a 2008 Indian Hindi-language psychological action thriller film directed by A. R. Murugadoss (in his Hindi film debut) from a screenplay by Murugadoss and Aamir Khan. A remake of Murugadoss' 2005 Tamil film of the same name, it stars Khan, Asin, Jiah Khan and Pradeep Rawat. In the…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "A R Murugadoss",
+      "stars": "{{plainlist| * Aamir Khan * Asin * Jiah Khan * Pradeep Rawat"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Ghajini",
+      "year": "2008",
+      "runtimeMinutes": 185,
+      "director": "A R Murugadoss",
+      "stars": "{{plainlist| * Aamir Khan * Asin * Jiah Khan * Pradeep Rawat",
+      "overview": "Ghajini (pronounced [ɡədʒniː]) is a 2008 Indian Hindi-language psychological action thriller film directed by A. R. Murugadoss (in his Hindi film debut) from a screenplay by Murugadoss and Aamir Khan. A remake of Murugadoss' 2005 Tamil film of the same name, it stars Khan, Asin, Jiah Khan and Pradeep Rawat. In the…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Ghajini_(2008_film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/97/Ghajini_Hindi.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "_I0xx8Oj3Ww",
+        "title": "Official Ghajini Trailer (Hindi 2008)",
+        "channel": "Indian Movie Trailers",
+        "durationSeconds": 87,
+        "score": 120
+      },
+      "description": "Ghajini is one of the highest grossing films of all time featuring Amir Khan and Asin.\n\nSubscribe to us to see new trailers everyday!"
+    }
+  },
   "phase": "candidates"
 }
