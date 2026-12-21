@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:31:45.713Z",
-  "expiresAt": "2026-12-21T09:51:45.713Z",
+  "updatedAt": "2026-12-21T09:31:48.923Z",
+  "expiresAt": "2026-12-21T09:51:48.923Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1129,7 +1129,7 @@
       "director": "K. S. Adhiyaman",
       "stars": "Shah Rukh Khan, Kajol"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Kuch Kuch Hota Hai",
       "year": "1998",
@@ -1163,7 +1163,19 @@
         "score": 120
       },
       "description": "Watch the official trailer of Kuch Kuch Hota Hai, a classic Bollywood romance directed by Karan Johar. Starring Shah Rukh Khan, Kajol, and Rani Mukerji, this film takes you through a heartwarming journey of love, friendship, and destiny. A story of Rahul, Tina, and the unforgettable moments that change their lives forever. Don't miss out on this iconic love story!\n\nStarring: Shah Rukh Khan, Kajol, Rani Mukerji\nDirected by: Karan Johar\nGenre: Romance, Drama, Family\nRelease Year: 1998\n\nIf you love"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "7QX1jSpgw_Q",
+        "title": "Kuch Kuch Hota Hai (1998) Sub Indon/Malay Full movie",
+        "channel": "NontonFlim",
+        "durationSeconds": 11104,
+        "score": 95
+      },
+      "minutes": 185
+    },
+    "itemId": "up-mxx2qia7ufzwpp-kuch-kuch-hota-hai"
   },
   "phase": "candidates"
 }
