@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:33:06.609Z",
-  "expiresAt": "2026-12-21T09:53:06.609Z",
+  "updatedAt": "2026-12-21T09:33:10.170Z",
+  "expiresAt": "2026-12-21T09:53:10.170Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1190,7 +1190,7 @@
       "director": "K. S. Rajkumar",
       "stars": "Shah Rukh Khan, Kajol"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Kabhi Khushi Kabhie Gham",
       "year": "2001",
@@ -1223,7 +1223,19 @@
         "score": 110
       },
       "description": "Kabhi Khushi Kabhie Gham 'It's all about loving your parents' - a beautiful film by Karan Johar about relationships and bringing families together.\n\nSubscribe for Regular Updates\nhttp://goo.gl/tBtxtt\n\nLike us on \nhttp://www.facebook.com/DharmaProductions\n\nFollow us on\nhttp://www.twitter.com/DharmaMovies\n\nCircle us on Google+\nhttps://plus.google.com/+DharmaMovies"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "qYEN7XoKjWw",
+        "title": "Kabhi Khushi Kabhie Gham Full Movie Shah Rukh Khan, Kajol, Hrithik Roshan, Kareena Hindi Movie 2001",
+        "channel": "Status T-Series",
+        "durationSeconds": 12245,
+        "score": 100
+      },
+      "minutes": 204
+    },
+    "itemId": "up-mxx2qia7ufzwpp-kabhi-khushi-kabhie-gham"
   },
   "phase": "candidates"
 }
