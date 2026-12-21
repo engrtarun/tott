@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:38:56.457Z",
-  "expiresAt": "2026-12-21T09:58:56.457Z",
+  "updatedAt": "2026-12-21T09:39:00.165Z",
+  "expiresAt": "2026-12-21T09:59:00.165Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 47,
       "accepted": 5,
-      "rejected": 26,
+      "rejected": 27,
       "published": 0,
       "failed": 0
     },
@@ -388,20 +388,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Bollywood Comedy ONE TWO THREE\" (2008) on Wikipedia"
         ]
+      },
+      {
+        "title": "SALMAN KHAN Romantc",
+        "year": "2008",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"SALMAN KHAN Romantc\" (2008) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"SALMAN KHAN Romantc\" (2008) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-20b"
   },
   "candidates": [
-    {
-      "title": "SALMAN KHAN Romantc",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Black & White",
       "year": "2008",
@@ -1402,7 +1402,8 @@
     "haaledil",
     "dostana2008",
     "welcometosajjanpur",
-    "bollywoodcomedyonetwothree"
+    "bollywoodcomedyonetwothree",
+    "salmankhanromantc"
   ],
   "accepted": [
     {
