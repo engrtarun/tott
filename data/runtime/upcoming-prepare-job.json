@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:34:57.521Z",
-  "expiresAt": "2026-12-21T09:54:57.521Z",
+  "updatedAt": "2026-12-21T09:35:01.606Z",
+  "expiresAt": "2026-12-21T09:55:01.606Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1199,7 +1199,7 @@
       "director": "K. S. Rajkumar",
       "stars": "Shah Rukh Khan, Aishwarya Rai"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Hum Dil De Chuke Sanam",
       "year": "1999",
@@ -1234,7 +1234,19 @@
         "score": 115
       },
       "description": "Presenting Hindi Trailer of Superhit Blockbuster Bollywood Romantic Movie (Full Hindi Movie, हिंदी कॉमेडी मूवी, बॉलीवुड मूवी) \"HUM DIL DE CHUKE SANAM हम दिल दे चुके सनम (1999)\" Starring Salman Khan, Ajay Devgan, Aishwarya Rai, Vikram Gokhale, Smita Jayakar, Rekha Rao, Rajeev Verma, Kenneth Desai, Ghanshyam Nayak, Vinay Pathak & Sheeba Chaddha. Exclusively on  @GrandMasterMoviesOfficial \n\nSubscribe To  @GrandMasterMoviesOfficial For Our New Movie Release Notification.\nhttps://bit.ly/GrandMasterMo"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "_eCaEahivwg",
+        "title": "Hum Dil De Chuke Sanam | Full Movie | Aishwarya Rai Bachchan, Salman Khan, Ajay Devgn (HD)",
+        "channel": "Eros Universe Bioscope",
+        "durationSeconds": 10848,
+        "score": 100
+      },
+      "minutes": 181
+    },
+    "itemId": "up-mxx2qia7ufzwpp-hum-dil-de-chuke-sanam"
   },
   "phase": "candidates"
 }
