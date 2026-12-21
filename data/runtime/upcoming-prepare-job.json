@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:41:28.881Z",
-  "expiresAt": "2026-12-21T10:01:28.881Z",
+  "updatedAt": "2026-12-21T09:41:31.929Z",
+  "expiresAt": "2026-12-21T10:01:31.929Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -501,15 +501,6 @@
     "model": "openai/gpt-oss-20b"
   },
   "candidates": [
-    {
-      "title": "Rustom",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Fitoor",
       "year": "",
@@ -1430,7 +1421,8 @@
     "yuvvraaj",
     "aatank2",
     "baaghi",
-    "अलीगढ़aligarh8k"
+    "अलीगढ़aligarh8k",
+    "rustom"
   ],
   "accepted": [
     {
@@ -1851,6 +1843,51 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Rustom",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Rustom",
+      "year": "2016",
+      "description": "Rustom is a 2016 Indian Hindi-language crime thriller film directed by Tinu Suresh Desai and written by Vipul K. Rawal. The film is jointly produced by Cape of Good Films, Zee Studios, KriArj Entertainment, Plan C Studios. It stars Akshay Kumar as Rustom Pavri - a naval officer, Ileana D'Cruz, Arjan Bajwa and Esha…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Tinu Suresh Desai",
+      "stars": "Akshay Kumar, Ileana D'Cruz"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Rustom",
+      "year": "2016",
+      "director": "Tinu Suresh Desai",
+      "stars": "Akshay Kumar, Ileana D'Cruz",
+      "overview": "Rustom is a 2016 Indian Hindi-language crime thriller film directed by Tinu Suresh Desai and written by Vipul K. Rawal. The film is jointly produced by Cape of Good Films, Zee Studios, KriArj Entertainment, Plan C Studios. It stars Akshay Kumar as Rustom Pavri - a naval officer, Ileana D'Cruz, Arjan Bajwa and Esha…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Rustom_(film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/96/Akshay_Kumar%27s-Rustom_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "L83qMnbJ198",
+        "title": "Rustom - Official Trailer | Akshay Kumar, Ileana D'Cruz, Esha Gupta & Arjan Bajwa | Hindi Movie",
+        "channel": "Zee Studios",
+        "durationSeconds": 189,
+        "score": 120
+      },
+      "description": "𝑺𝒖𝒃𝒔𝒄𝒓𝒊𝒃𝒆 𝒕𝒐 𝑾𝒂𝒕𝒄𝒉 𝒕𝒉𝒆 𝑩𝑬𝑺𝑻 𝑶𝑭 𝑴𝑶𝑽𝑰𝑬𝑺 𝒉𝒆𝒓𝒆 : https://bit.ly/3q5xovm"
+    }
+  },
   "phase": "candidates"
 }
