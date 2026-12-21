@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:39:28.149Z",
-  "expiresAt": "2026-12-21T09:59:28.149Z",
+  "updatedAt": "2026-12-21T09:39:31.557Z",
+  "expiresAt": "2026-12-21T09:59:31.557Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1774,7 +1774,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Heroes",
       "year": "2008",
@@ -1807,7 +1807,19 @@
         "score": 110
       },
       "description": "When alien invaders kidnap Earth's superheroes, their kids are whisked away to a government safe house. But whip-smart tween Missy Moreno (Yaya Gosselin) will stop at nothing to rescue her superhero dad, Marcus Moreno (Pedro Pascal). Missy teams up with the rest of the superkids to escape their mysterious government babysitter, Ms. Granada (Priyanka Chopra Jonas). If they're going to save their parents, they'll have to work together by using their individual powers — from elasticity to time cont"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "-iVGAh8izg0",
+        "title": "HEROES | full HD Movie | Mithun Chakraborty, Sunny Deol, Salman Khan, Bobby Deol, Preity Zinta",
+        "channel": "Soham Rockstar Entertainment",
+        "durationSeconds": 7984,
+        "score": 100
+      },
+      "minutes": 133
+    },
+    "itemId": "up-mxx2qia7ufzwpp-heroes"
   },
   "phase": "candidates"
 }
