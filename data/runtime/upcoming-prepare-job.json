@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:30:22.481Z",
-  "expiresAt": "2026-12-21T09:50:22.481Z",
+  "updatedAt": "2026-12-21T09:30:25.515Z",
+  "expiresAt": "2026-12-21T09:50:25.515Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,11 +25,24 @@
       "requested": 8,
       "proposed": 15,
       "accepted": 0,
-      "rejected": 0,
+      "rejected": 1,
       "published": 0,
       "failed": 0
     },
-    "items": [],
+    "items": [
+      {
+        "title": "Sholay",
+        "year": "1975",
+        "action": "rejected",
+        "reason": "Asset gate rejected: imdb 1000x1500 ref (quality 82): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; wikipedia 276x361 ref (quality 41): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "imdb 1000x1500 ref (quality 82): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; wikipedia 276x361 ref (quality 41): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "fefaxq2nXoE",
+        "movieVideoId": "WZFmR5WIKxw"
+      }
+    ],
     "model": "openai/gpt-oss-20b"
   },
   "candidates": [
@@ -1051,65 +1064,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Sholay",
-      "year": "1975",
-      "description": "Two ex-convicts are hired to capture a ruthless bandit threatening a village.",
-      "language": "Hindi",
-      "genre": "Action",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Ramesh Sippy",
-      "stars": "Amitabh Bachchan, Dharmendra"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Sholay",
-      "year": "1975",
-      "description": "Sholay (Hindustani: [ˈɕoːleː] , transl. 'Embers') is a 1975 Indian Hindi-language action-adventure film directed by Ramesh Sippy, produced by his father G. P. Sippy, and written by Salim–Javed. The film follows two criminals, Veeru (Dharmendra) and Jai (Amitabh Bachchan), who are hired by a retired police officer…",
-      "language": "Hindi",
-      "genre": "Action",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Ramesh Sippy",
-      "stars": "Amitabh Bachchan, Dharmendra"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Sholay",
-      "year": "1975",
-      "runtimeMinutes": 204,
-      "director": "Ramesh Sippy",
-      "overview": "Sholay (Hindustani: [ˈɕoːleː] , transl. 'Embers') is a 1975 Indian Hindi-language action-adventure film directed by Ramesh Sippy, produced by his father G. P. Sippy, and written by Salim–Javed. The film follows two criminals, Veeru (Dharmendra) and Jai (Amitabh Bachchan), who are hired by a retired police officer…",
-      "language": "Hindi",
-      "genre": "{{flatlist| * Bollywood music * Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Sholay",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/5/52/Sholay-poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "fefaxq2nXoE",
-        "title": "SHOLAY 1975 TRAILER | AMITABH BACHCHAN | JAYA | DHARMENDRA | HEMA MALINI |",
-        "channel": "Cine Motion Pictures",
-        "durationSeconds": 149,
-        "score": 105
-      },
-      "description": "Join us at Cine Motion Pictures as we revisit the iconic \"Sholay\" (1975) movie trailer. \n\n🔥 \"Sholay,\" directed by Ramesh Sippy, is a cinematic masterpiece that has left an indelible mark on Indian cinema. From the powerful performances of legendary actors like Amitabh Bachchan and Dharmendra to the unforgettable dialogues and epic action sequences, this film has it all.🔥\n\n🎥 Step back in time with Cine Motion Pictures as we present the official trailer of the timeless Bollywood classic, \"Shola"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "WZFmR5WIKxw",
-        "title": "शोले | Sholay Full Movie | Biggest Blockbuster of All Time | Dharmendra, Amitabh, Hema",
-        "channel": "NH Studioz",
-        "durationSeconds": 11691,
-        "score": 95
-      },
-      "minutes": 195
-    },
-    "itemId": "up-mxx2qia7ufzwpp-sholay"
-  },
+  "pending": null,
   "phase": "candidates"
 }
