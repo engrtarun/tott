@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:31:48.923Z",
-  "expiresAt": "2026-12-21T09:51:48.923Z",
+  "updatedAt": "2026-12-21T09:31:51.777Z",
+  "expiresAt": "2026-12-21T09:51:51.777Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 15,
       "accepted": 1,
-      "rejected": 3,
+      "rejected": 4,
       "published": 0,
       "failed": 0
     },
@@ -84,6 +84,18 @@
           "movie BGLksb77TVo: upload title has no explicit Full Movie marker; runtime 88m is 43% of the verified 202m film runtime; no Hindi title/description/audio signal for English / {{Plainlist| * English * Sicilian pick"
         ],
         "trailerVideoId": "9O1Iy9od7-A"
+      },
+      {
+        "title": "Kuch Kuch Hota Hai",
+        "year": "1998",
+        "action": "rejected",
+        "reason": "Asset gate rejected: imdb 1080x1536 ref (quality 82): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 273x364 ref (quality 41): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "imdb 1080x1536 ref (quality 82): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 273x364 ref (quality 41): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "pGnkWAB6_KU",
+        "movieVideoId": "7QX1jSpgw_Q"
       }
     ],
     "model": "openai/gpt-oss-20b"
@@ -1117,65 +1129,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Kuch Kuch Hota Hai",
-      "year": "1998",
-      "description": "A love triangle unfolds as a college friend’s death brings past feelings to light.",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "1080p",
-      "tags": [],
-      "director": "K. S. Adhiyaman",
-      "stars": "Shah Rukh Khan, Kajol"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Kuch Kuch Hota Hai",
-      "year": "1998",
-      "description": "Kuch Kuch Hota Hai (transl. Something Happens) is a 1998 Indian Hindi-language romantic comedy-drama film written and directed by Karan Johar (in his directorial debut) and produced by his father Yash Johar. It stars Shah Rukh Khan, Kajol, Rani Mukerji, Salman Khan and Sana Saeed. Set primarily across two time periods…",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Karan Johar",
-      "stars": "Shah Rukh Khan, Kajol"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Kuch Kuch Hota Hai",
-      "year": "1998",
-      "runtimeMinutes": 185,
-      "director": "Karan Johar",
-      "overview": "Kuch Kuch Hota Hai (transl. Something Happens) is a 1998 Indian Hindi-language romantic comedy-drama film written and directed by Karan Johar (in his directorial debut) and produced by his father Yash Johar. It stars Shah Rukh Khan, Kajol, Rani Mukerji, Salman Khan and Sana Saeed. Set primarily across two time periods…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Kuch_Kuch_Hota_Hai",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/0/07/Kuch_Kuch_Hota_Hai_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "pGnkWAB6_KU",
-        "title": "Kuch Kuch Hota Hai Official Trailer | Shah Rukh Khan, Kajol, Rani Mukerji",
-        "channel": "Triangle Gallery",
-        "durationSeconds": 197,
-        "score": 120
-      },
-      "description": "Watch the official trailer of Kuch Kuch Hota Hai, a classic Bollywood romance directed by Karan Johar. Starring Shah Rukh Khan, Kajol, and Rani Mukerji, this film takes you through a heartwarming journey of love, friendship, and destiny. A story of Rahul, Tina, and the unforgettable moments that change their lives forever. Don't miss out on this iconic love story!\n\nStarring: Shah Rukh Khan, Kajol, Rani Mukerji\nDirected by: Karan Johar\nGenre: Romance, Drama, Family\nRelease Year: 1998\n\nIf you love"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "7QX1jSpgw_Q",
-        "title": "Kuch Kuch Hota Hai (1998) Sub Indon/Malay Full movie",
-        "channel": "NontonFlim",
-        "durationSeconds": 11104,
-        "score": 95
-      },
-      "minutes": 185
-    },
-    "itemId": "up-mxx2qia7ufzwpp-kuch-kuch-hota-hai"
-  },
+  "pending": null,
   "phase": "candidates"
 }
