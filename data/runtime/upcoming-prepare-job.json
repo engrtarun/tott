@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:37:29.985Z",
-  "expiresAt": "2026-12-21T09:57:29.985Z",
+  "updatedAt": "2026-12-21T09:37:33.210Z",
+  "expiresAt": "2026-12-21T09:57:33.210Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 47,
-      "accepted": 4,
+      "accepted": 5,
       "rejected": 19,
       "published": 0,
       "failed": 0
@@ -313,6 +313,15 @@
           "movie YNuKFUkSdpU: video does not allow embedding"
         ],
         "trailerVideoId": "uZD7ziPpYHc"
+      },
+      {
+        "title": "Housefull 2",
+        "year": "2012",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 120) and free/embeddable full movie (153m, score 100)",
+        "poster": "/api/artwork/posters/up-mxx2qia7ufzwpp-housefull-2.jpg",
+        "trailerVideoId": "H40CULLKIyM",
+        "movieVideoId": "3HoiKIM97CA"
       }
     ],
     "model": "openai/gpt-oss-20b"
@@ -1589,6 +1598,56 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-mxx2qia7ufzwpp-housefull-2",
+      "title": "Housefull 2",
+      "year": "2012",
+      "description": "Housefull 2, sometimes called Housefull 2: The Dirty Dozen, is a 2012 Indian Hindi-language action comedy film written and directed by Sajid Khan. It was co-written by brothers Sajid Samji and Farhad Samji based on a story by Sajid Nadiadwala. Produced by Nadiadwala under Nadiadwala Grandson Entertainment and…",
+      "language": "Hindi",
+      "genre": "Film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Sajid Khan",
+      "poster": "/api/artwork/posters/up-mxx2qia7ufzwpp-housefull-2.jpg",
+      "trailerVideoId": "H40CULLKIyM",
+      "movieVideoId": "3HoiKIM97CA",
+      "publishAt": "2026-12-22T02:30:00.000Z",
+      "preparedAt": "2026-12-21T09:30:06.991Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxx2qia7ufzwpp-housefull-2.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (267x372)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/f/fa/Housefull_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "H40CULLKIyM",
+          "title": "Housefull 2 official Trailer HD 2012",
+          "channel": "T-Series",
+          "durationSeconds": 202,
+          "score": 120
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "3HoiKIM97CA",
+          "title": "Housefull 2 Full Movie | Akshay, John, Riteish, Mithun, Rishi, Randhir | Best Hindi Comedy Film",
+          "channel": "Shemaroo Movies",
+          "durationSeconds": 9206,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1641,67 +1700,13 @@
     "IBpZH-CFgZ0",
     "Mhb4OOLk9W0",
     "vb5xCMbMfZ0",
-    "9uw7D0i55Og"
+    "9uw7D0i55Og",
+    "H40CULLKIyM",
+    "3HoiKIM97CA"
   ],
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Housefull 2",
-      "year": "2012",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Housefull 2",
-      "year": "2012",
-      "description": "Housefull 2, sometimes called Housefull 2: The Dirty Dozen, is a 2012 Indian Hindi-language action comedy film written and directed by Sajid Khan. It was co-written by brothers Sajid Samji and Farhad Samji based on a story by Sajid Nadiadwala. Produced by Nadiadwala under Nadiadwala Grandson Entertainment and…",
-      "language": "Hindi",
-      "genre": "Film soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Sajid Khan"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Housefull 2",
-      "year": "2012",
-      "runtimeMinutes": 155,
-      "director": "Sajid Khan",
-      "overview": "Housefull 2, sometimes called Housefull 2: The Dirty Dozen, is a 2012 Indian Hindi-language action comedy film written and directed by Sajid Khan. It was co-written by brothers Sajid Samji and Farhad Samji based on a story by Sajid Nadiadwala. Produced by Nadiadwala under Nadiadwala Grandson Entertainment and…",
-      "language": "Hindi",
-      "genre": "Film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Housefull_2",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/f/fa/Housefull_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "H40CULLKIyM",
-        "title": "Housefull 2 official Trailer HD 2012",
-        "channel": "T-Series",
-        "durationSeconds": 202,
-        "score": 120
-      },
-      "description": "SUBSCRIBE FOR LATEST VIDEOS ► http://bit.ly/XmG9s6\n\nWatch the exclusive official trailer of the upcoming hindi bollywood comedy movie, Housefull 2,  starring Akshay Kumar, Asin, John Abraham, Jacqueline , Shreyas Talpade, Ritesh Deshmukh, Zarin Khan & others\nMovie: Housefull 2 \n\nDirector:  Sajid Khan \nLyrics: Sameer Anjaan\nCast: Akshay Kumar, John  Abraham, Asin, Jacqueline,  Zarine\nMusic Director: Sajid-Wajid\nProducer: Sajid Nadiadwala\n\n\nEnjoy & Stay Connected with us!!\n\nSUBSCRIBE T-Series chan"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "3HoiKIM97CA",
-        "title": "Housefull 2 Full Movie | Akshay, John, Riteish, Mithun, Rishi, Randhir | Best Hindi Comedy Film",
-        "channel": "Shemaroo Movies",
-        "durationSeconds": 9206,
-        "score": 100
-      },
-      "minutes": 153
-    },
-    "itemId": "up-mxx2qia7ufzwpp-housefull-2"
-  },
+  "pending": null,
   "phase": "candidates"
 }
