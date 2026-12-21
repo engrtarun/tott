@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:39:00.165Z",
-  "expiresAt": "2026-12-21T09:59:00.165Z",
+  "updatedAt": "2026-12-21T09:39:03.103Z",
+  "expiresAt": "2026-12-21T09:59:03.103Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -402,15 +402,6 @@
     "model": "openai/gpt-oss-20b"
   },
   "candidates": [
-    {
-      "title": "Black & White",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Heroes",
       "year": "2008",
@@ -1403,7 +1394,8 @@
     "dostana2008",
     "welcometosajjanpur",
     "bollywoodcomedyonetwothree",
-    "salmankhanromantc"
+    "salmankhanromantc",
+    "blackandwhite"
   ],
   "accepted": [
     {
@@ -1718,6 +1710,51 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Black & White",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Black & White",
+      "year": "2008",
+      "description": "Black & White is a 2008 Indian crime thriller film co-produced and directed by Subhash Ghai. The film stars Anil Kapoor, Anurag Sinha, Shefali Shah, and Aditi Sharma. The film explores the life of an Afghan suicide bomber, played by Anurag Sinha, who is sent on a mission on Indian Independence Day. It was said to be…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Subhash Ghai",
+      "stars": "Anil Kapoor, Anurag Sinha, Shefali Shah, Aditi Sharma (actress, born 1983)"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Black & White",
+      "year": "2008",
+      "runtimeMinutes": 138,
+      "director": "Subhash Ghai",
+      "stars": "Anil Kapoor, Anurag Sinha, Shefali Shah, Aditi Sharma (actress, born 1983)",
+      "overview": "Black & White is a 2008 Indian crime thriller film co-produced and directed by Subhash Ghai. The film stars Anil Kapoor, Anurag Sinha, Shefali Shah, and Aditi Sharma. The film explores the life of an Afghan suicide bomber, played by Anurag Sinha, who is sent on a mission on Indian Independence Day. It was said to be…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Black_%26_White_(2008_Hindi_film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/5/5d/Black%26white2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "dm2kTfwT9HU",
+        "title": "Black & White (2001) - Official Trailer",
+        "channel": "Retro Game Trailers",
+        "durationSeconds": 187,
+        "score": 110
+      },
+      "description": "Trailer to the god game by Lionhead Studios.\n\nhttp://www.mobygames.com/game/black-white"
+    }
+  },
   "phase": "candidates"
 }
