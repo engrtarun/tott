@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T02:40:21.302Z",
+  "updatedAt": "2026-12-21T02:49:10.866Z",
   "lastRun": {
     "id": "fc1b14f2-4152-4cdf-91a3-a7c79e0cbf5a",
     "startedAt": "2026-12-20T09:54:46.789Z",
@@ -14,15 +14,16 @@
     "hidden": 18
   },
   "lastAuditRun": {
-    "id": "2188b490-2551-4ad2-9a94-0276ec1d2ad6",
-    "startedAt": "2026-12-21T02:40:18.501Z",
-    "finishedAt": "2026-12-21T02:40:21.302Z",
+    "id": "98899c07-10aa-498e-8752-5d6e6d5a356e",
+    "startedAt": "2026-12-21T02:49:07.376Z",
+    "finishedAt": "2026-12-21T02:49:10.866Z",
     "trigger": "deploy",
     "checked": 285,
     "unlisted": 0,
     "restored": 0,
-    "suspects": 0,
-    "provider": "none",
+    "suspects": 3,
+    "provider": "groq",
+    "model": "openai/gpt-oss-20b",
     "items": [
       {
         "id": "J1r5hG9Z91E",
@@ -3428,5 +3429,5 @@
       }
     }
   },
-  "auditCursor": 160
+  "auditCursor": 200
 }
