@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:36:36.643Z",
-  "expiresAt": "2026-12-21T09:56:36.643Z",
+  "updatedAt": "2026-12-21T09:36:41.379Z",
+  "expiresAt": "2026-12-21T09:56:41.379Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1644,7 +1644,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Shivam",
       "year": "2015",
@@ -1679,7 +1679,19 @@
         "score": 105
       },
       "description": "Watch Shivam Trailer starring Ram, Rashi Khanna Brahamanandam, Posani Krishna Murali, Jayaprakash Reddy among others, Shivam Movie Directed By Srinivas Reddy, Produced By Ravi Kishore under the Banner Sri Sravanthi movies.\n----------------------------------------­----------------------------------------­-------------------------\nMovie: Shivam\nStar Cast: Ram, Rashi Khanna\nDirector: Srinivas Reddy\nMusic Director: Devi Sri Prasad\nProducer: Ravi Kishore\nBanner: Sri Sravanthi movies\n-----------------"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "lZ-alp1L_YQ",
+        "title": "Shivam - Hindi Dubbed Full Movie - Ram Pothineni, Raashi Khanna, Brahmanandam, Abhimanyu Singh",
+        "channel": "Zee Movies Hindi",
+        "durationSeconds": 9381,
+        "score": 100
+      },
+      "minutes": 156
+    },
+    "itemId": "up-mxx2qia7ufzwpp-shivam"
   },
   "phase": "candidates"
 }
