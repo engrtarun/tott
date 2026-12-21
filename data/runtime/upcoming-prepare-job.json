@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:31:10.196Z",
-  "expiresAt": "2026-12-21T09:51:10.196Z",
+  "updatedAt": "2026-12-21T09:31:38.690Z",
+  "expiresAt": "2026-12-21T09:51:38.690Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -72,19 +72,6 @@
     "model": "openai/gpt-oss-20b"
   },
   "candidates": [
-    {
-      "title": "The Godfather Part II",
-      "year": "1974",
-      "description": "The saga continues with flashbacks to Vito Corleone’s youth and Michael’s rise as a ruthless Don.",
-      "language": "English",
-      "genre": "Crime",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Francis Ford Coppola",
-      "stars": "Al Pacino, Robert De Niro"
-    },
     {
       "title": "Kuch Kuch Hota Hai",
       "year": "1998",
@@ -1018,7 +1005,8 @@
   "processedKeys": [
     "sholay",
     "thegodfather",
-    "mughaleazam"
+    "mughaleazam",
+    "thegodfatherpartii"
   ],
   "accepted": [
     {
@@ -1122,6 +1110,56 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "The Godfather Part II",
+      "year": "1974",
+      "description": "The saga continues with flashbacks to Vito Corleone’s youth and Michael’s rise as a ruthless Don.",
+      "language": "English",
+      "genre": "Crime",
+      "quality": "1080p",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "Francis Ford Coppola",
+      "stars": "Al Pacino, Robert De Niro"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "The Godfather Part II",
+      "year": "1974",
+      "description": "The Godfather Part II is a 1974 American epic gangster film produced and directed by Francis Ford Coppola, loosely based on the 1969 novel The Godfather by Mario Puzo, who co-wrote the screenplay with Coppola. It is both a sequel and a prequel to the 1972 film The Godfather, presenting two parallel dramas: one picks…",
+      "language": "English",
+      "genre": "Crime",
+      "quality": "1080p",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "Francis Ford Coppola",
+      "stars": "Al Pacino, Robert De Niro"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "The Godfather Part II",
+      "year": "1974",
+      "runtimeMinutes": 202,
+      "director": "Francis Ford Coppola",
+      "overview": "The Godfather Part II is a 1974 American epic gangster film produced and directed by Francis Ford Coppola, loosely based on the 1969 novel The Godfather by Mario Puzo, who co-wrote the screenplay with Coppola. It is both a sequel and a prequel to the 1972 film The Godfather, presenting two parallel dramas: one picks up…",
+      "language": "{{Plainlist| * English * Sicilian",
+      "url": "https://en.wikipedia.org/wiki/The_Godfather_Part_II",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/0/03/Godfather_part_ii.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "9O1Iy9od7-A",
+        "title": "The Godfather Part II - Trailer",
+        "channel": "Paramount Movies",
+        "durationSeconds": 258,
+        "score": 105
+      },
+      "description": "This brilliant companion piece to the original The Godfather continues the saga of two generations of successive power within the Corleone family. Coppola tells two stories in Part II: the roots and rise of a young Don Vito, played with uncanny ability by Robert De Niro, and the ascension of Michael (Al Pacino) as the new Don. Reassembling many of the talents who helped make The Godfather, Coppola has produced a movie of staggering magnitude and vision, and undeniably the best sequel ever made. "
+    }
+  },
   "phase": "candidates"
 }
