@@ -1,5 +1,80 @@
 [
   {
+    "id": "3cee3fe8-8ca9-4edd-9169-9325ff2db8c9",
+    "startedAt": "2026-12-21T02:30:23.182Z",
+    "finishedAt": "2026-12-21T02:30:23.772Z",
+    "trigger": "publish",
+    "kind": "movie-audit",
+    "scope": "Movie audit · 8 titles",
+    "provider": "none",
+    "status": "ok",
+    "summary": {
+      "total": 8,
+      "kept": 8,
+      "replaced": 0,
+      "pinned": 0,
+      "errors": 0
+    },
+    "items": [
+      {
+        "id": "up-mxvhoth1zfyuwh-tevar",
+        "title": "Tevar",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-mxvhoth1zfyuwh-drishyam",
+        "title": "Drishyam",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-mxvhoth1zfyuwh-barfi",
+        "title": "Barfi!",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-mxvhoth1zfyuwh-rowdy-rathore",
+        "title": "Rowdy Rathore",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-mxvhoth1zfyuwh-sangdil-sanam",
+        "title": "Sangdil Sanam ( )",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-mxvhoth1zfyuwh-chori-chori",
+        "title": "Chori Chori",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-mxvhoth1zfyuwh-emi",
+        "title": "EMI",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-mxvhoth1zfyuwh-sanam-teri-kasam",
+        "title": "Sanam Teri Kasam",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      }
+    ]
+  },
+  {
     "id": "d796ae8f-c88d-4772-bd91-059eb2a0a897",
     "startedAt": "2026-12-21T02:23:54.868Z",
     "finishedAt": "2026-12-21T02:23:57.925Z",
