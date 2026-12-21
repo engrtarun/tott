@@ -1,5 +1,407 @@
 [
   {
+    "id": "69a8f2c3-f148-427d-9695-4788afedb7ae",
+    "startedAt": "2026-12-21T02:52:19.888Z",
+    "finishedAt": "2026-12-21T02:52:28.241Z",
+    "trigger": "github-action",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "status": "partial",
+    "summary": {
+      "total": 18,
+      "kept": 15,
+      "replaced": 0,
+      "pinned": 3,
+      "errors": 0
+    },
+    "providerError": "gemini (gemini-3.5-flash): Gemini 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/go | groq (openai/gpt-oss-120b): Groq 429: {\"error\":{\"message\":",
+    "items": [
+      {
+        "id": "love-and-war-movie",
+        "title": "LOVE & WAR",
+        "action": "kept",
+        "from": "Tu2Akm0mWTM",
+        "currentScore": 115,
+        "reason": "Current trailer is still valid",
+        "rejected": [
+          {
+            "videoId": "CMqD_bhuvGo",
+            "title": "Love & War | Telugu Trailer | Sanjay Leela Bhansali | Ranbir Kapoor | Alia Bhatt | Vicky Kaushal",
+            "channel": "Bhansali Music",
+            "reason": "title contains blocked word \"telugu\""
+          },
+          {
+            "videoId": "mMSGDqVr35g",
+            "title": "Woh mohabbat hi kya jo jeene ke saath, jung ki vajah na baney 🥀",
+            "channel": "Bhansali Music",
+            "reason": "title is missing required phrase \"love & war\"; title does not identify a trailer; duration is too short to be a trailer"
+          }
+        ],
+        "proposed": [
+          {
+            "videoId": "CMqD_bhuvGo",
+            "confidence": 0.3,
+            "reason": "YouTube search: Bhansali Music",
+            "source": "search"
+          },
+          {
+            "videoId": "mMSGDqVr35g",
+            "confidence": 0.3,
+            "reason": "YouTube search: Bhansali Music",
+            "source": "search"
+          }
+        ]
+      },
+      {
+        "id": "avengers-doomsday-movie",
+        "title": "AVENGERS: DOOMSDAY",
+        "action": "kept",
+        "from": "WwXD5OTlyHg",
+        "currentScore": 120,
+        "candidateScore": 123,
+        "reason": "Current trailer is still valid. Best candidate scored 123, not enough to replace 120.",
+        "rejected": [
+          {
+            "videoId": "iUmHyeNfcXo",
+            "title": "Avengers: Doomsday | In Theaters December 18",
+            "channel": "Marvel Entertainment",
+            "reason": "title does not identify a trailer; Hindi audio/title not detected"
+          }
+        ],
+        "proposed": [
+          {
+            "videoId": "7SlptRQ_kPU",
+            "confidence": 0.3,
+            "reason": "YouTube search: IndiaMarvel",
+            "source": "search"
+          },
+          {
+            "videoId": "iUmHyeNfcXo",
+            "confidence": 0.3,
+            "reason": "YouTube search: Marvel Entertainment",
+            "source": "search"
+          }
+        ]
+      },
+      {
+        "id": "dune-part-three-movie",
+        "title": "DUNE: PART THREE",
+        "action": "kept",
+        "from": "WTBnlP4IRRo",
+        "currentScore": 120,
+        "candidateScore": 118,
+        "reason": "Current trailer is still valid. Best candidate scored 118, not enough to replace 120.",
+        "rejected": [
+          {
+            "videoId": "MK6YskZ9jUI",
+            "title": "ड्यून पार्ट थ्री (Dune: Part Three) | Official Hindi Teaser Trailer",
+            "channel": "Warner Bros. India",
+            "reason": "title contains blocked word \"teaser\"; teaser, not a trailer"
+          }
+        ],
+        "proposed": [
+          {
+            "videoId": "mDnQTWJ8l-Y",
+            "confidence": 0.3,
+            "reason": "YouTube search: Warner Bros. India",
+            "source": "search"
+          },
+          {
+            "videoId": "MK6YskZ9jUI",
+            "confidence": 0.3,
+            "reason": "YouTube search: Warner Bros. India",
+            "source": "search"
+          }
+        ]
+      },
+      {
+        "id": "chor-nikal-ke-bhaga-2-movie",
+        "title": "CHOR NIKAL KE BHAGA 2",
+        "action": "kept",
+        "from": "GdQmEBFxuJg",
+        "currentScore": 115,
+        "reason": "Current trailer is still valid",
+        "rejected": [
+          {
+            "videoId": "vHlR-VINCL0",
+            "title": "Ready For Round 2⁉️💎 | Official Teaser | Yami Gautam, Sunny K | Chor Nikal Ke Bhaga 2 | Netflix",
+            "channel": "Netflix India",
+            "reason": "title contains blocked word \"teaser\"; teaser, not a trailer"
+          },
+          {
+            "videoId": "0B4fbzWGub4",
+            "title": "Chor Nikal Ke Bhaga | Yami Gautam, Sunny Kaushal, Sharad Kelkar | Official Trailer | Netflix India",
+            "channel": "Netflix India",
+            "reason": "title is missing required phrase \"chor nikal ke bhaga 2\"; published in 2023, outside the 2025–2027 release window"
+          }
+        ],
+        "proposed": [
+          {
+            "videoId": "vHlR-VINCL0",
+            "confidence": 0.3,
+            "reason": "YouTube search: Netflix India",
+            "source": "search"
+          },
+          {
+            "videoId": "0B4fbzWGub4",
+            "confidence": 0.3,
+            "reason": "YouTube search: Netflix India",
+            "source": "search"
+          }
+        ]
+      },
+      {
+        "id": "jumanji-open-world-movie",
+        "title": "JUMANJI: OPEN WORLD",
+        "action": "kept",
+        "from": "70HigVtQ3cU",
+        "currentScore": 120,
+        "reason": "Current trailer is still valid",
+        "rejected": [
+          {
+            "videoId": "sa9J0BeZOkU",
+            "title": "Jumanji: Open World | Trailer - Hindi | Coming Soon",
+            "channel": "Sony Pictures Entertainment - Hindi",
+            "reason": "video does not allow embedding"
+          },
+          {
+            "videoId": "nIw1O3zvOfE",
+            "title": "JUMANJI: OPEN WORLD - New Trailer (4K)",
+            "channel": "Sony Pictures Entertainment",
+            "reason": "Hindi audio/title not detected"
+          }
+        ],
+        "proposed": [
+          {
+            "videoId": "sa9J0BeZOkU",
+            "confidence": 0.3,
+            "reason": "YouTube search: Sony Pictures Entertainment - Hindi",
+            "source": "search"
+          },
+          {
+            "videoId": "nIw1O3zvOfE",
+            "confidence": 0.3,
+            "reason": "YouTube search: Sony Pictures Entertainment",
+            "source": "search"
+          }
+        ]
+      },
+      {
+        "id": "call-me-bae-2-series",
+        "title": "CALL ME BAE S2",
+        "action": "kept",
+        "from": "7NvpvLDMDss",
+        "currentScore": 115,
+        "reason": "Current trailer is still valid",
+        "rejected": [
+          {
+            "videoId": "",
+            "reason": "AI failed (gemini (gemini-3.5-flash): Gemini 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, hea"
+          }
+        ]
+      },
+      {
+        "id": "maatrubhumi-movie",
+        "title": "MAATRUBHUMI",
+        "action": "kept",
+        "from": "fA8-gXDoAk8",
+        "currentScore": 110,
+        "reason": "Current trailer is still valid",
+        "rejected": [
+          {
+            "videoId": "",
+            "reason": "AI failed (gemini (gemini-3.5-flash): Gemini 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, hea"
+          }
+        ]
+      },
+      {
+        "id": "eetha-movie",
+        "title": "EETHA",
+        "action": "kept",
+        "from": "nCa4BGy3MJ8",
+        "currentScore": 115,
+        "reason": "Current trailer is still valid",
+        "rejected": [
+          {
+            "videoId": "",
+            "reason": "AI failed (gemini (gemini-3.5-flash): Gemini 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, hea"
+          }
+        ]
+      },
+      {
+        "id": "yeh-prem-mol-liya-movie",
+        "title": "YEH PREM MOL LIYA",
+        "action": "kept",
+        "from": "vdhNar4uxm4",
+        "currentScore": 115,
+        "reason": "Current trailer is still valid",
+        "rejected": [
+          {
+            "videoId": "",
+            "reason": "AI failed (gemini (gemini-3.5-flash): Gemini 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, hea"
+          }
+        ]
+      },
+      {
+        "id": "maalik-movie",
+        "title": "MAALIK",
+        "action": "pinned",
+        "from": "4tUkrRrXl2Q",
+        "reason": "Pinned slide — never replaced automatically",
+        "rejected": []
+      },
+      {
+        "id": "love-aaj-kal-2-movie",
+        "title": "LOVE AAJ KAL 2",
+        "action": "pinned",
+        "from": "4QvqHwH_je8",
+        "reason": "Pinned slide — never replaced automatically",
+        "rejected": []
+      },
+      {
+        "id": "an-action-hero-movie",
+        "title": "AN ACTION HERO",
+        "action": "pinned",
+        "from": "vCTt_PnWHPg",
+        "reason": "Pinned slide — never replaced automatically",
+        "rejected": []
+      },
+      {
+        "id": "lovely-runner-series",
+        "title": "LOVELY RUNNER",
+        "action": "kept",
+        "from": "lKjQUFK8cWA",
+        "currentScore": 115,
+        "reason": "Current trailer is still valid",
+        "rejected": [
+          {
+            "videoId": "",
+            "reason": "AI failed (gemini (gemini-3.5-flash): Gemini 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, hea"
+          }
+        ]
+      },
+      {
+        "id": "hope-movie",
+        "title": "HOPE",
+        "action": "kept",
+        "from": "5zlfPKPmAjM",
+        "currentScore": 115,
+        "reason": "Current trailer is still valid",
+        "rejected": [
+          {
+            "videoId": "",
+            "reason": "AI failed (gemini (gemini-3.5-flash): Gemini 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, hea"
+          }
+        ]
+      },
+      {
+        "id": "tokyo-revengers-s4-series",
+        "title": "TOKYO REVENGERS S4",
+        "action": "kept",
+        "from": "J1oK9fvbOKc",
+        "currentScore": 110,
+        "reason": "Current trailer is still valid",
+        "rejected": [
+          {
+            "videoId": "",
+            "reason": "AI failed (gemini (gemini-3.5-flash): Gemini 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, hea"
+          }
+        ]
+      },
+      {
+        "id": "sunshine-through-the-rain-series",
+        "title": "SUNSHINE THROUGH THE RAIN",
+        "action": "kept",
+        "from": "oFXNZmaq984",
+        "currentScore": 125,
+        "reason": "Current trailer is still valid",
+        "rejected": [
+          {
+            "videoId": "4g5NTMh348s",
+            "title": "Sunshine Through the Rain || official trailer ",
+            "channel": "THE STORY UNTOLD ",
+            "reason": "channel \"THE STORY UNTOLD \" is not an approved official channel; Hindi audio/title not detected"
+          },
+          {
+            "videoId": "u8KXjy0H3uQ",
+            "title": "[Trailer] Sunshine Through The Rain🌦️A Campus Romance Full Of Love, And Sweet Chaos! | New C-Drama",
+            "channel": "柠萌·中国时间 Linmon C-drama",
+            "reason": "channel \"柠萌·中国时间 Linmon C-drama\" is not an approved official channel; Hindi audio/title not detected"
+          }
+        ],
+        "proposed": [
+          {
+            "videoId": "4g5NTMh348s",
+            "confidence": 0.3,
+            "reason": "YouTube search: THE STORY UNTOLD ",
+            "source": "search"
+          },
+          {
+            "videoId": "u8KXjy0H3uQ",
+            "confidence": 0.3,
+            "reason": "YouTube search: 柠萌·中国时间 Linmon C-drama",
+            "source": "search"
+          }
+        ]
+      },
+      {
+        "id": "tumm-se-tumm-tak-series",
+        "title": "TUMM SE TUMM TAK",
+        "action": "kept",
+        "from": "eI7JIWD5-ho",
+        "currentScore": 120,
+        "candidateScore": 113,
+        "reason": "Current trailer is still valid. Best candidate scored 113, not enough to replace 120.",
+        "rejected": [],
+        "proposed": [
+          {
+            "videoId": "HdRNBlZDR3Y",
+            "confidence": 0.3,
+            "reason": "YouTube search: Zee TV",
+            "source": "search"
+          },
+          {
+            "videoId": "XZXsFzf27AE",
+            "confidence": 0.3,
+            "reason": "YouTube search: Zee TV",
+            "source": "search"
+          }
+        ]
+      },
+      {
+        "id": "bigg-boss-show",
+        "title": "BIGG BOSS",
+        "action": "kept",
+        "from": "nw5vTPczlr4",
+        "currentScore": 105,
+        "candidateScore": 108,
+        "reason": "Current trailer is still valid. Best candidate scored 108, not enough to replace 105.",
+        "rejected": [
+          {
+            "videoId": "ERY6z3LLG2w",
+            "title": "Swagat Nahi Karoge? | Bigg Boss | 6th September | JioHotstar ",
+            "channel": "JioHotstar",
+            "reason": "title does not identify a trailer"
+          }
+        ],
+        "proposed": [
+          {
+            "videoId": "suuK8cYi69o",
+            "confidence": 0.3,
+            "reason": "YouTube search: JioHotstar",
+            "source": "search"
+          },
+          {
+            "videoId": "ERY6z3LLG2w",
+            "confidence": 0.3,
+            "reason": "YouTube search: JioHotstar",
+            "source": "search"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "2188b490-2551-4ad2-9a94-0276ec1d2ad6",
     "startedAt": "2026-12-21T02:40:18.501Z",
     "finishedAt": "2026-12-21T02:40:21.302Z",
