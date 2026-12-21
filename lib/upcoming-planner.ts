@@ -147,10 +147,6 @@ export function buildSlatePrompt(input: {
     .slice(0, 160)
     .join(" | ");
   const only = Math.max(1, Math.trunc(input.count));
-  const bollywoodQuota = Math.max(3, Math.round(only * 0.3));
-  const hollywoodQuota = Math.max(2, Math.round(only * 0.25));
-  const southQuota = Math.max(1, Math.round(only * 0.2));
-  const koreanQuota = Math.max(1, Math.round(only * 0.15));
   return [
     'You are the content planner for TOTT, an Indian movie streaming website.',
     `Pick ${only} real feature films for the "Next on ToTT" slate that premieres on ${dateLabel} at ${clock} IST.`,
@@ -160,17 +156,16 @@ export function buildSlatePrompt(input: {
     "- Only real, already-released feature films. Every pick MUST have an English Wikipedia article about the film itself with the exact title and release year you state. Before answering, check each pick against what you know of Wikipedia: exact film title, real first release year, and it is a feature film (not a song, actor, web series or upcoming project). Never invent sequels, remakes, future films or titles you are unsure about — if in doubt, pick a more famous film instead.",
     "- Release year must be 2023 or earlier; strongly prefer well-known films from roughly 1990-2022. Never propose anything released in 2024, 2025 or 2026, unreleased/upcoming films, or very recent OTT releases that will not have a free full-movie YouTube upload.",
     "- The title field must be the film's actual title, spelled exactly as its Wikipedia article title (without a trailing year). NEVER output a YouTube video title, channel name, actor/actress name, director credit, possessive credit line (e.g. \"Actor Name's Film\"), hashtag, ALL-CAPS upload label, or upload/format words such as \"New\", \"Latest\", \"Released\", \"Hindi Dubbed\", \"South Action\", \"Korean Thriller Movie\", \"Full Movie\", \"Review\", \"HD\", \"1080p\" or \"4K\". If you would not find it as a Wikipedia film article, do not include it.",
-    "- The COMPLETE movie must be available to watch for FREE on YouTube right now, on a public upload with embedding enabled - not a rent/buy YouTube Movies title, not premium/members-only, not a trailer, scene, song, clip, review, reaction, explainer, recap or commentary video. The upload must be the actual full feature film, in Hindi audio or Hindi-dubbed/subtitled for non-Hindi films. TOTT embeds the full movie, so paid, non-embeddable, fake or commentary uploads are useless.",
-    "- Every pick also needs an official trailer on YouTube. Famous Hindi/Bollywood films, Hollywood films with Hindi-dubbed full uploads, and popular Korean/Tamil/Telugu films with Hindi-dubbed uploads are the best bets.",
-    "- Build a MIXED slate across film industries - never return only Hindi/Bollywood films. Across the slate aim for roughly: " +
-      `${bollywoodQuota} Bollywood/Hindi, ${hollywoodQuota} Hollywood/English (with Hindi-dubbed full uploads), ${southQuota} South Indian (Tamil/Telugu/Malayalam/Kannada with Hindi-dubbed uploads), ${koreanQuota} Korean (with Hindi-dubbed uploads); remaining spots may be other well-known regional films (Punjabi/Haryanvi/Bhojpuri) only if you are certain the film exists and has a free full upload. ` +
-      "Only include a category when you know real eligible films for it; if a category has no eligible film, substitute another well-known Bollywood/Hollywood film and still return the full count.",
+    "- The COMPLETE movie must be available to watch for FREE on YouTube right now, on a public upload with embedding enabled - not a rent/buy YouTube Movies title, not premium/members-only, not a trailer, scene, song, clip, review, reaction, explainer, recap or commentary video. The upload MUST be in Hindi: Hindi audio, or a Hindi-dubbed full upload for a film whose original language is not Hindi. Never propose a film whose complete upload is only in its original language (English-only, Korean-only, Chinese-only, Tamil-only, etc.) with no Hindi audio or Hindi dub. TOTT embeds the full movie, so paid, non-embeddable, fake or commentary uploads are useless.",
+    "- Any film industry, country or language of origin is allowed - Bollywood/Hindi, Hollywood, Tollywood/Telugu, Tamil, Malayalam, Kannada, Haryanvi, Punjabi, Bhojpuri, Bengali, Marathi, animated films, Korean, Chinese, Japanese/anime, Turkish, Spanish and so on - as long as the complete full-movie upload is in Hindi (Hindi audio or Hindi-dubbed) and every other rule here is met.",
+    "- Every pick also needs an official trailer on YouTube; prefer a Hindi or Hindi-dubbed official trailer for non-Hindi-origin films when one exists.",
+    "- Build a varied slate across different industries/origins instead of only Hindi/Bollywood films whenever you know real eligible films from other industries. Every pick must pass the same rules; if an industry has no eligible film you are sure about, substitute another eligible film and still return the full count.",
     "- Never repeat a title that is already on TOTT, already in the queue, or was already tried/rejected in recent runs (both lists below) - not even with a different year, punctuation or sequel suffix.",
     "- Use the exact, clean, real film title only. Never add upload words or tags such as 'Full Movie', 'Review', '[review]', 'HD', '(2024)', 'Explained', 'Trailer', 'Hindi Dubbed', 'New', 'South', brackets, pipe separators, quotes, hashtags, apostrophe credit lines or URLs to the title field. The title must contain at least one distinctive word from the film's actual name.",
     "- description must be a realistic spoiler-free 1-2 sentence synopsis (max 220 chars) of the actual film, not a review/explainer/upload description, not clickbait and not invented awards/box-office claims.",
     "- Return titles + metadata only. Never invent URLs; the server resolves and verifies poster, trailer and movie links itself and rejects anything that is not free and embeddable on YouTube.",
-    '- language must be accurate, e.g. "Hindi", "Korean", "English", "Tamil", "Telugu", "Punjabi", "Malayalam".',
-    '- tags may contain only: "Christmas", "Hollywood", "Haryanvi", "Korean" (use only when accurate; mark Korean films with "Korean", English/Hollywood films with "Hollywood", Haryanvi films with "Haryanvi").',
+    '- language must be the film\'s original language (not its dub language), e.g. "Hindi", "English", "Korean", "Chinese", "Japanese", "Tamil", "Telugu", "Haryanvi", "Punjabi", "Malayalam".',
+    '- tags may contain only: "Christmas", "Hollywood", "Haryanvi", "Korean" (optional; use only when accurate: mark Korean films with "Korean", English/Hollywood films with "Hollywood", Haryanvi films with "Haryanvi", Christmas films with "Christmas").',
     '- quality must be one of: "4K", "1080p", "720p", "HD".',
     ...(input.retryAttempt && input.retryAttempt > 0
       ? [
@@ -179,7 +174,7 @@ export function buildSlatePrompt(input: {
       : []),
     "",
     "Return ONLY strict JSON in this shape:",
-    '{"items":[{"title":"Exact Movie Title","year":2015,"description":"1-2 sentence spoiler-free synopsis (max 220 chars)","language":"Hindi","genre":"Action","quality":"1080p","tags":["Hollywood"],"director":"Name","stars":"Lead Actor, Lead Actress"}]}',
+    '{"items":[{"title":"Exact Movie Title","year":2015,"description":"1-2 sentence spoiler-free synopsis (max 220 chars)","language":"English","genre":"Action","quality":"1080p","tags":["Hollywood"],"director":"Name","stars":"Lead Actor, Lead Actress"}]}',
     "",
     `Already on TOTT / queued (do NOT pick these): ${existing || "(none)"}`,
     `Already tried and rejected recently (do NOT propose these again): ${rejected || "(none)"}`,
@@ -1069,9 +1064,16 @@ async function discoverFullMovieCandidates(input: {
     "bollywood full movie 2016",
     "hollywood movie hindi dubbed full movie",
     "korean movie hindi dubbed full movie",
+    "chinese movie hindi dubbed full movie",
+    "japanese anime movie hindi dubbed full movie",
+    "animated movie hindi dubbed full movie",
     "south indian movie hindi dubbed full movie",
+    "tollywood full movie hindi dubbed",
     "tamil full movie hindi dubbed",
     "telugu full movie hindi dubbed",
+    "malayalam full movie hindi dubbed",
+    "kannada full movie hindi dubbed",
+    "haryanvi full movie",
     "punjabi full movie",
     `hindi full movie ${year - 2}`,
   ];

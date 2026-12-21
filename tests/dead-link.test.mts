@@ -10,6 +10,8 @@ import {
   needsDecision,
   resolveCatalogVideoId,
   verifyReupload,
+  withCarriedAuditState,
+  type MovieAuditRun,
   type MovieHealthEntry,
   type ReuploadMeta,
 } from "../lib/dead-link.ts";
@@ -206,6 +208,39 @@ test("healthCounts separates healed, hidden and pending decisions", () => {
     hidden: 2,
     pendingDecision: 1,
   });
+});
+
+test("withCarriedAuditState keeps the last audit summary and rotating cursor", () => {
+  const auditRun: MovieAuditRun = {
+    id: "audit-1",
+    startedAt: "2026-12-20T04:00:00.000Z",
+    finishedAt: "2026-12-20T04:05:00.000Z",
+    trigger: "schedule",
+    checked: 269,
+    unlisted: 18,
+    restored: 0,
+    suspects: 0,
+    provider: "groq",
+    items: [],
+  };
+  const carried = withCarriedAuditState(
+    {
+      updatedAt: "2026-12-20T09:54:47.834Z",
+      movies: {},
+    },
+    { lastAuditRun: auditRun, auditCursor: 17 },
+  );
+  assert.equal(carried.lastAuditRun, auditRun);
+  assert.equal(carried.auditCursor, 17);
+
+  // Cursor 0 is valid and must not be dropped; a fresh state stays clean.
+  const zero = withCarriedAuditState({ updatedAt: "2026-12-21T00:00:00.000Z", movies: {} }, { auditCursor: 0 });
+  assert.equal(zero.auditCursor, 0);
+  assert.equal(zero.lastAuditRun, undefined);
+
+  const fresh = withCarriedAuditState({ updatedAt: "2026-12-21T00:00:00.000Z", movies: {} }, null);
+  assert.equal("lastAuditRun" in fresh, false);
+  assert.equal("auditCursor" in fresh, false);
 });
 
 test("to5W1H labels a dead-link run with its own scope and workflow", () => {

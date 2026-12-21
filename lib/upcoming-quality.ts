@@ -518,6 +518,25 @@ function languageNeedsHindi(language: string): boolean {
 }
 
 /**
+ * Whether a pick must prove Hindi audio/dub on its full upload. Both the
+ * planner's language label and the verified Wikipedia/OMDb origin language are
+ * checked, so any industry/country is eligible (Hollywood, Tollywood, Korean,
+ * Chinese, animated, Haryanvi, ...) while a non-Hindi-origin film can never
+ * slip through just because the model labelled it "Hindi".
+ */
+export function plannerNeedsHindiSignal(input: {
+  language?: string | null;
+  factsLanguage?: string | null;
+}): boolean {
+  const candidateNeedsHindi = languageNeedsHindi(input.language ?? "");
+  // Only trust verified facts about the original language when they exist;
+  // a missing/unverified fact must not turn every Hindi pick into a reject.
+  const factsLanguage = (input.factsLanguage ?? "").trim();
+  const factsNeedHindi = factsLanguage !== "" && languageNeedsHindi(factsLanguage);
+  return candidateNeedsHindi || factsNeedHindi;
+}
+
+/**
  * Strict full-movie gate for the planner.
  *
  * A YouTube upload claiming "Full Movie" is not proof: review/explainer
@@ -596,8 +615,15 @@ export function evaluatePlannerMovieUpload(input: {
     }
   }
 
-  if (languageNeedsHindi(candidate.language) && !hindiSignal) {
-    failures.push(`no Hindi title/description/audio signal for ${candidate.language} pick`);
+  if (
+    plannerNeedsHindiSignal({
+      language: candidate.language,
+      factsLanguage: facts?.language,
+    }) &&
+    !hindiSignal
+  ) {
+    const origin = [candidate.language, facts?.language].filter(Boolean).join(" / ");
+    failures.push(`no Hindi title/description/audio signal for ${origin || "non-Hindi"} pick`);
   }
 
   const uploadYear = parseYearValue(title);
@@ -1049,19 +1075,36 @@ function titleCaseWords(title: string): string {
     .join(" ");
 }
 
+const DISCOVERY_ORIGIN_LANGUAGES: Array<[RegExp, string, string[]]> = [
+  [/\bharyanvi\b/, "Haryanvi", ["Haryanvi"]],
+  [/\bkorean\b/, "Korean", ["Korean"]],
+  [/\bhollywood\b|\benglish movie\b/, "English", ["Hollywood"]],
+  [/\bchinese\b|\bmandarin\b|\bcantonese\b/, "Chinese", []],
+  [/\bjapanese\b|\banime\b/, "Japanese", []],
+  [/\bthai\b/, "Thai", []],
+  [/\bturkish\b/, "Turkish", []],
+  [/\bspanish\b/, "Spanish", []],
+  [/\brussian\b/, "Russian", []],
+  [/\bfrench\b/, "French", []],
+  [/\bgerman\b/, "German", []],
+  [/\bindonesian\b/, "Indonesian", []],
+  [/\btamil\b/, "Tamil", []],
+  [/\btelugu\b/, "Telugu", []],
+  [/\bmalayalam\b/, "Malayalam", []],
+  [/\bkannada\b/, "Kannada", []],
+  [/\bpunjabi\b/, "Punjabi", []],
+  [/\bbhojpuri\b/, "Bhojpuri", []],
+  [/\bbengali\b/, "Bengali", []],
+  [/\bmarathi\b/, "Marathi", []],
+  [/\bgujarati\b/, "Gujarati", []],
+  [/\bodia\b|\bassamese\b|\brajasthani\b/, "Regional", []],
+];
+
 function inferDiscoveryLanguage(uploadTitle: string): { language: string; tags: string[] } {
   const lower = uploadTitle.toLowerCase();
-  if (/\bharyanvi\b/.test(lower)) return { language: "Haryanvi", tags: ["Haryanvi"] };
-  if (/\bkorean\b/.test(lower)) return { language: "Korean", tags: ["Korean"] };
-  if (/\bhollywood\b|\benglish movie\b/.test(lower)) {
-    return { language: "English", tags: ["Hollywood"] };
+  for (const [pattern, language, tags] of DISCOVERY_ORIGIN_LANGUAGES) {
+    if (pattern.test(lower)) return { language, tags };
   }
-  if (/\btamil\b/.test(lower)) return { language: "Tamil", tags: [] };
-  if (/\btelugu\b/.test(lower)) return { language: "Telugu", tags: [] };
-  if (/\bmalayalam\b/.test(lower)) return { language: "Malayalam", tags: [] };
-  if (/\bkannada\b/.test(lower)) return { language: "Kannada", tags: [] };
-  if (/\bpunjabi\b/.test(lower)) return { language: "Punjabi", tags: [] };
-  if (/\bbhojpuri\b/.test(lower)) return { language: "Bhojpuri", tags: [] };
   return { language: "Hindi", tags: [] };
 }
 
@@ -1097,11 +1140,12 @@ export function parseDiscoveryUploadTitle(
     titleText = previous.replace(FULL_MOVIE_MARKER, "").replace(/[\s\-:–—,]+$/g, "").trim();
   }
   if (normalizeTitleKey(titleText).length < 2) return null;
-  // "Chandrawal Haryanvi Full Movie" -> drop a trailing language label from
-  // the title, but keep real titles like "Hindi Medium".
+  // "Chandrawal Haryanvi Full Movie" / "The Wandering Earth Chinese Full Movie"
+  // -> drop trailing language labels from the title, but keep real titles like
+  // "Hindi Medium" or "The English Patient".
   titleText = titleText
     .replace(
-      /^(.+?)\s+(?:hindi|haryanvi|tamil|telugu|malayalam|kannada|punjabi|bhojpuri|korean|english|dubbed|hd|4k)\s*$/i,
+      /^(.+?)\s+(?:(?:hindi|haryanvi|tamil|telugu|malayalam|kannada|punjabi|bhojpuri|korean|chinese|mandarin|cantonese|japanese|anime|english|thai|turkish|spanish|russian|french|german|indonesian|bengali|marathi|gujarati|odia|assamese|rajasthani|dubbed|hd|4k)(?:\s+|$))+$/i,
       "$1",
     )
     .trim();

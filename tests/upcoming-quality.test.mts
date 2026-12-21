@@ -20,6 +20,7 @@ import {
   parseRuntimeMinutes,
   parseWikipediaFilmFacts,
   pickImdbSuggestionPoster,
+  plannerNeedsHindiSignal,
   rankWikipediaFilmPages,
   stripTrailingCandidateYear,
   uploadTitleMatchesMovie,
@@ -394,6 +395,108 @@ test("planner movie gate requires Hindi availability for non-Hindi origin picks"
   assert.equal(hindi.accepted, true, hindi.failures.join("; "));
 });
 
+test("planner accepts any industry/country when the full upload is in Hindi", () => {
+  const chineseFacts: QualityFacts = {
+    source: "wikipedia-en",
+    title: "The Wandering Earth",
+    year: "2019",
+    runtimeMinutes: 125,
+    language: "Chinese",
+    overview: "The Wandering Earth is a 2019 Chinese science fiction film.",
+  };
+  const hindiDubbed = evaluatePlannerMovieUpload({
+    candidate: { title: "The Wandering Earth", year: "2019", language: "Chinese" },
+    facts: chineseFacts,
+    upload: upload({
+      title: "The Wandering Earth 2019 Full Movie In Hindi Dubbed",
+      description: "Watch The Wandering Earth full movie in Hindi.",
+      channel: "Goldmines Movies",
+      durationSeconds: 125 * 60,
+      defaultAudioLanguage: "hi",
+    }),
+  });
+  assert.equal(hindiDubbed.accepted, true, hindiDubbed.failures.join("; "));
+
+  const animeFacts: QualityFacts = {
+    source: "wikipedia-en",
+    title: "Your Name",
+    year: "2016",
+    runtimeMinutes: 106,
+    language: "Japanese",
+    overview: "Your Name is a 2016 Japanese animated film.",
+  };
+  const animeHindi = evaluatePlannerMovieUpload({
+    candidate: { title: "Your Name", year: "2016", language: "Japanese" },
+    facts: animeFacts,
+    upload: upload({
+      title: "Your Name 2016 Full Movie Hindi Dubbed | Anime Movie HD",
+      description: "Your Name full movie in Hindi.",
+      channel: "Goldmines Movies",
+      durationSeconds: 106 * 60,
+      defaultAudioLanguage: "hi",
+    }),
+  });
+  assert.equal(animeHindi.accepted, true, animeHindi.failures.join("; "));
+
+  const englishOnly = evaluatePlannerMovieUpload({
+    candidate: { title: "The Wandering Earth", year: "2019", language: "Chinese" },
+    facts: chineseFacts,
+    upload: upload({
+      title: "The Wandering Earth 2019 Full Movie HD",
+      description: "The complete film in Chinese.",
+      channel: "Warner Bros. Pictures",
+      durationSeconds: 125 * 60,
+      defaultAudioLanguage: "zh",
+    }),
+  });
+  assert.equal(englishOnly.accepted, false);
+  assert.ok(englishOnly.failures.some((failure) => failure.includes("no Hindi")));
+});
+
+test("planner enforces Hindi audio/dub from verified facts even if the model mislabels the language", () => {
+  const facts: QualityFacts = {
+    source: "wikipedia-en",
+    title: "Parasite",
+    year: "2019",
+    runtimeMinutes: 132,
+    language: "Korean",
+    overview: "Parasite is a 2019 South Korean thriller film.",
+  };
+  assert.equal(plannerNeedsHindiSignal({ language: "Hindi", factsLanguage: "Korean" }), true);
+  assert.equal(plannerNeedsHindiSignal({ language: "Hindi", factsLanguage: undefined }), false);
+  assert.equal(plannerNeedsHindiSignal({ language: "Korean", factsLanguage: undefined }), true);
+  assert.equal(plannerNeedsHindiSignal({ language: "Korean", factsLanguage: "Korean" }), true);
+  assert.equal(plannerNeedsHindiSignal({ language: "Hindi", factsLanguage: "Hindi" }), false);
+  assert.equal(plannerNeedsHindiSignal({ language: "Haryanvi", factsLanguage: "Haryanvi" }), false);
+
+  const originalOnly = evaluatePlannerMovieUpload({
+    candidate: { title: "Parasite", year: "2019", language: "Hindi" },
+    facts,
+    upload: upload({
+      title: "Parasite 2019 Full Movie HD",
+      description: "The complete Korean film with English subtitles.",
+      channel: "NEON",
+      durationSeconds: 132 * 60,
+      defaultAudioLanguage: "ko",
+    }),
+  });
+  assert.equal(originalOnly.accepted, false);
+  assert.ok(originalOnly.failures.some((failure) => failure.includes("no Hindi")));
+
+  const hindiDub = evaluatePlannerMovieUpload({
+    candidate: { title: "Parasite", year: "2019", language: "Korean" },
+    facts,
+    upload: upload({
+      title: "Parasite 2019 Full Movie Hindi Dubbed",
+      description: "Parasite full movie in Hindi.",
+      channel: "Goldmines Movies",
+      durationSeconds: 132 * 60,
+      defaultAudioLanguage: "hi",
+    }),
+  });
+  assert.equal(hindiDub.accepted, true, hindiDub.failures.join("; "));
+});
+
 test("planner movie gate accepts Toy Story (title word Story is not an explainer marker)", () => {
   const verdict = evaluatePlannerMovieUpload({
     candidate: { title: "Toy Story", year: "1995", language: "English" },
@@ -615,6 +718,31 @@ test("discovery parses real Hindi full-movie upload titles into clean candidates
   assert.equal(haryanvi!.title, "Chandrawal");
   assert.equal(haryanvi!.language, "Haryanvi");
   assert.deepEqual(haryanvi!.tags, ["Haryanvi"]);
+
+  const chinese = parseDiscoveryUploadTitle(
+    "The Wandering Earth Chinese Full Movie HD",
+    2026,
+  );
+  assert.ok(chinese);
+  assert.equal(chinese!.title, "The Wandering Earth");
+  assert.equal(chinese!.language, "Chinese");
+
+  const anime = parseDiscoveryUploadTitle(
+    "Your Name Japanese Anime Full Movie Hindi Dubbed",
+    2026,
+  );
+  assert.ok(anime);
+  assert.equal(anime!.title, "Your Name");
+  assert.equal(anime!.language, "Japanese");
+
+  const korean = parseDiscoveryUploadTitle(
+    "Parasite Korean Full Movie Hindi Dubbed",
+    2026,
+  );
+  assert.ok(korean);
+  assert.equal(korean!.title, "Parasite");
+  assert.equal(korean!.language, "Korean");
+  assert.deepEqual(korean!.tags, ["Korean"]);
 });
 
 test("discovery rejects review/explainer/clip upload titles", () => {

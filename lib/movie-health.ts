@@ -19,6 +19,7 @@ import {
   needsDecision,
   resolveCatalogVideoId,
   verifyReupload,
+  withCarriedAuditState,
   type HealthDecision,
   type MovieCheckStatus,
   type MovieHealthEntry,
@@ -608,12 +609,15 @@ export async function runMovieHealthCheck(
     ...(providerError ? { providerError } : {}),
   };
 
-  const nextState: MovieHealthState = {
-    updatedAt: finishedAt,
-    lastRun: healthRun,
-    movies: nextMovies,
-    ...(apiMode ? {} : { checkedCursor }),
-  };
+  const nextState: MovieHealthState = withCarriedAuditState(
+    {
+      updatedAt: finishedAt,
+      lastRun: healthRun,
+      movies: nextMovies,
+      ...(apiMode ? {} : { checkedCursor }),
+    },
+    previous,
+  );
   if (!dryRun) await saveHealthState(nextState);
 
   // Feed the admin activity log with the same 5W1H history as hero runs.

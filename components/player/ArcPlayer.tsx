@@ -176,6 +176,13 @@ export interface ArcPlayerProps {
   tags?: string[];
   initialMode: 'movie' | 'trailer';
   queue?: PlayerItem[];
+  /**
+   * Render inline inside a host dialog/card (Next on ToTT preview) instead of
+   * covering the whole viewport with the fixed fullscreen overlay. The shell
+   * still fills the host with 16:9 sizing, and fullscreen/pseudo-fullscreen
+   * keep working on top of it.
+   */
+  embedded?: boolean;
   onClose: () => void;
 }
 
@@ -188,6 +195,7 @@ export default function ArcPlayer({
   tags = [],
   initialMode,
   queue,
+  embedded = false,
   onClose,
 }: ArcPlayerProps) {
   const [settings, setSettings] = useState<PlayerSettings>(() => loadPlayerSettings());
@@ -2266,6 +2274,17 @@ export default function ArcPlayer({
       }
 
       if (isEditable) return;
+      const activeNode = event.target instanceof Node ? event.target : null;
+      if (
+        embedded &&
+        activeNode &&
+        shellRef.current &&
+        activeNode !== shellRef.current &&
+        !shellRef.current.contains(activeNode)
+      ) {
+        // Host dialog controls (close button, etc.) keep their own key handling.
+        return;
+      }
       if (sheetRef.current || guideOpenRef.current || locked) return;
 
       const key = event.key;
@@ -2326,6 +2345,7 @@ export default function ArcPlayer({
     applyVolume,
     closePlayer,
     closeSheet,
+    embedded,
     expandMini,
     finishGuide,
     locked,
@@ -2411,10 +2431,13 @@ export default function ArcPlayer({
   return (
     <div
       id="media-section"
+      data-embedded={embedded && !mini ? '' : undefined}
       className={
         mini
-          ? 'pointer-events-none fixed inset-0 z-[100]'
-          : 'fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black p-2 md:p-6'
+          ? `pointer-events-none fixed inset-0 ${embedded ? 'z-[130]' : 'z-[100]'}`
+          : embedded
+            ? 'relative w-full'
+            : 'fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black p-2 md:p-6'
       }
       onPointerMove={(event) => {
         if (event.pointerType === 'mouse' && !miniRef.current) kickControls();
@@ -2441,9 +2464,11 @@ export default function ArcPlayer({
         className={`player-shell group overflow-hidden bg-black shadow-2xl ${
           mini
             ? 'pointer-events-auto fixed z-[110] rounded-xl border border-white/10'
-            : `relative aspect-video w-full max-w-6xl rounded-xl border border-white/10${
-                pseudoFullscreen ? ' player-pseudo-fullscreen' : ''
-              }`
+            : embedded
+              ? `relative aspect-video w-full${pseudoFullscreen ? ' player-pseudo-fullscreen' : ''}`
+              : `relative aspect-video w-full max-w-6xl rounded-xl border border-white/10${
+                  pseudoFullscreen ? ' player-pseudo-fullscreen' : ''
+                }`
         }`}
       >
         {/* Stage: zoom/pan/mirror transform wraps only the YouTube embed. */}

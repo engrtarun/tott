@@ -105,6 +105,22 @@ export type MovieHealthState = {
   auditCursor?: number;
 };
 
+/**
+ * Build the next health state while carrying the movie audit's metadata
+ * forward. Daily health runs rewrite the state from scratch; without this the
+ * last audit summary and rotating oEmbed cursor would be erased on every run.
+ */
+export function withCarriedAuditState(
+  next: Omit<MovieHealthState, "lastAuditRun" | "auditCursor">,
+  previous?: Pick<MovieHealthState, "lastAuditRun" | "auditCursor"> | null,
+): MovieHealthState {
+  return {
+    ...next,
+    ...(previous?.lastAuditRun ? { lastAuditRun: previous.lastAuditRun } : {}),
+    ...(typeof previous?.auditCursor === "number" ? { auditCursor: previous.auditCursor } : {}),
+  };
+}
+
 /** A movie as the catalog stores it. */
 export type MovieIdentity = {
   id: string;
