@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:39:06.995Z",
-  "expiresAt": "2026-12-21T09:59:06.995Z",
+  "updatedAt": "2026-12-21T09:39:13.381Z",
+  "expiresAt": "2026-12-21T09:59:13.381Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 47,
-      "accepted": 5,
+      "accepted": 6,
       "rejected": 27,
       "published": 0,
       "failed": 0
@@ -397,6 +397,15 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"SALMAN KHAN Romantc\" (2008) on Wikipedia"
         ]
+      },
+      {
+        "title": "Black & White",
+        "year": "2008",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 110) and free/embeddable full movie (136m, score 100)",
+        "poster": "/api/artwork/posters/up-mxx2qia7ufzwpp-black-and-white.jpg",
+        "trailerVideoId": "dm2kTfwT9HU",
+        "movieVideoId": "PYFmBmc4s-g"
       }
     ],
     "model": "openai/gpt-oss-20b"
@@ -1651,6 +1660,57 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-mxx2qia7ufzwpp-black-and-white",
+      "title": "Black & White",
+      "year": "2008",
+      "description": "Black & White is a 2008 Indian crime thriller film co-produced and directed by Subhash Ghai. The film stars Anil Kapoor, Anurag Sinha, Shefali Shah, and Aditi Sharma. The film explores the life of an Afghan suicide bomber, played by Anurag Sinha, who is sent on a mission on Indian Independence Day. It was said to be…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Subhash Ghai",
+      "stars": "Anil Kapoor, Anurag Sinha, Shefali Shah, Aditi Sharma (actress, born 1983)",
+      "poster": "/api/artwork/posters/up-mxx2qia7ufzwpp-black-and-white.jpg",
+      "trailerVideoId": "dm2kTfwT9HU",
+      "movieVideoId": "PYFmBmc4s-g",
+      "publishAt": "2026-12-22T02:30:00.000Z",
+      "preparedAt": "2026-12-21T09:30:06.991Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxx2qia7ufzwpp-black-and-white.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from imdb reference (420x595)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://m.media-amazon.com/images/M/MV5BNTc3MWQ1OTctY2EyNy00OTFmLWE5MjEtZjUwODM5ZTYxODJmXkEyXkFqcGc@._V1_.jpg"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "dm2kTfwT9HU",
+          "title": "Black & White (2001) - Official Trailer",
+          "channel": "Retro Game Trailers",
+          "durationSeconds": 187,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "PYFmBmc4s-g",
+          "title": "Black & White Latest Hindi Suspense Thriller Full Movie | Madenur Manu, Mouna |  2025 South Movies",
+          "channel": "Sri Balaji Hindi Movies",
+          "durationSeconds": 8161,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1705,68 +1765,13 @@
     "vb5xCMbMfZ0",
     "9uw7D0i55Og",
     "H40CULLKIyM",
-    "3HoiKIM97CA"
+    "3HoiKIM97CA",
+    "dm2kTfwT9HU",
+    "PYFmBmc4s-g"
   ],
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Black & White",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Black & White",
-      "year": "2008",
-      "description": "Black & White is a 2008 Indian crime thriller film co-produced and directed by Subhash Ghai. The film stars Anil Kapoor, Anurag Sinha, Shefali Shah, and Aditi Sharma. The film explores the life of an Afghan suicide bomber, played by Anurag Sinha, who is sent on a mission on Indian Independence Day. It was said to be…",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Subhash Ghai",
-      "stars": "Anil Kapoor, Anurag Sinha, Shefali Shah, Aditi Sharma (actress, born 1983)"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Black & White",
-      "year": "2008",
-      "runtimeMinutes": 138,
-      "director": "Subhash Ghai",
-      "stars": "Anil Kapoor, Anurag Sinha, Shefali Shah, Aditi Sharma (actress, born 1983)",
-      "overview": "Black & White is a 2008 Indian crime thriller film co-produced and directed by Subhash Ghai. The film stars Anil Kapoor, Anurag Sinha, Shefali Shah, and Aditi Sharma. The film explores the life of an Afghan suicide bomber, played by Anurag Sinha, who is sent on a mission on Indian Independence Day. It was said to be…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Black_%26_White_(2008_Hindi_film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/5/5d/Black%26white2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "dm2kTfwT9HU",
-        "title": "Black & White (2001) - Official Trailer",
-        "channel": "Retro Game Trailers",
-        "durationSeconds": 187,
-        "score": 110
-      },
-      "description": "Trailer to the god game by Lionhead Studios.\n\nhttp://www.mobygames.com/game/black-white"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "PYFmBmc4s-g",
-        "title": "Black & White Latest Hindi Suspense Thriller Full Movie | Madenur Manu, Mouna |  2025 South Movies",
-        "channel": "Sri Balaji Hindi Movies",
-        "durationSeconds": 8161,
-        "score": 100
-      },
-      "minutes": 136
-    },
-    "itemId": "up-mxx2qia7ufzwpp-black-and-white"
-  },
+  "pending": null,
   "phase": "candidates"
 }
