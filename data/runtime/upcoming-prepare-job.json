@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:35:23.812Z",
-  "expiresAt": "2026-12-21T09:55:23.812Z",
+  "updatedAt": "2026-12-21T09:35:27.117Z",
+  "expiresAt": "2026-12-21T09:55:27.117Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -220,19 +220,7 @@
     ],
     "model": "openai/gpt-oss-20b"
   },
-  "candidates": [
-    {
-      "title": "Koi... Mil Gaya",
-      "year": "2003",
-      "description": "A mentally challenged man befriends an alien, leading to extraordinary adventures.",
-      "language": "Hindi",
-      "genre": "Sci-Fi",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Rakesh Roshan",
-      "stars": "Hrithik Roshan, Preity Zinta"
-    }
-  ],
+  "candidates": [],
   "proposedCount": 15,
   "historyKeys": [
     "tevar",
@@ -1047,7 +1035,8 @@
     "diltopagalhai",
     "thelionking",
     "humdildechukesanam",
-    "humsaathsaathhain"
+    "humsaathsaathhain",
+    "koimilgaya"
   ],
   "accepted": [
     {
@@ -1204,6 +1193,52 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Koi... Mil Gaya",
+      "year": "2003",
+      "description": "A mentally challenged man befriends an alien, leading to extraordinary adventures.",
+      "language": "Hindi",
+      "genre": "Sci-Fi",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Rakesh Roshan",
+      "stars": "Hrithik Roshan, Preity Zinta"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Koi... Mil Gaya",
+      "year": "2003",
+      "description": "Koi... Mil Gaya (Hindi pronunciation: [ˈkoːi mɪl ɡəjaː] transl. Someone... Has Been Found) is a 2003 Indian science fiction-drama film directed and produced by Rakesh Roshan. It stars Hrithik Roshan, Preity Zinta and Rekha. In addition to writing the story, Rakesh also wrote the screenplay with Sachin Bhowmick, Honey…",
+      "language": "Hindi",
+      "genre": "Sci-Fi",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Rakesh Roshan",
+      "stars": "Hrithik Roshan, Preity Zinta"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Koi... Mil Gaya",
+      "year": "2003",
+      "runtimeMinutes": 157,
+      "director": "Rakesh Roshan",
+      "overview": "Koi... Mil Gaya (Hindi pronunciation: [ˈkoːi mɪl ɡəjaː] transl. Someone... Has Been Found) is a 2003 Indian science fiction-drama film directed and produced by Rakesh Roshan. It stars Hrithik Roshan, Preity Zinta and Rekha. In addition to writing the story, Rakesh also wrote the screenplay with Sachin Bhowmick, Honey…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Koi..._Mil_Gaya",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/e/ef/Koi..._Mil_Gaya_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "IBpZH-CFgZ0",
+        "title": "KOI... MIL GAYA  Theatrical Trailer (2003)",
+        "channel": "FILMKRAFT",
+        "durationSeconds": 132,
+        "score": 105
+      },
+      "description": "a RAKESH ROSHAN film\r\nmusic by RAJESH ROSHAN"
+    }
+  },
   "phase": "candidates"
 }
