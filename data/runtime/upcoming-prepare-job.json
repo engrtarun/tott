@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:37:33.210Z",
-  "expiresAt": "2026-12-21T09:57:33.210Z",
+  "updatedAt": "2026-12-21T09:38:05.117Z",
+  "expiresAt": "2026-12-21T09:58:05.117Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 47,
       "accepted": 5,
-      "rejected": 19,
+      "rejected": 20,
       "published": 0,
       "failed": 0
     },
@@ -322,20 +322,20 @@
         "poster": "/api/artwork/posters/up-mxx2qia7ufzwpp-housefull-2.jpg",
         "trailerVideoId": "H40CULLKIyM",
         "movieVideoId": "3HoiKIM97CA"
+      },
+      {
+        "title": "Man On A Ladge",
+        "year": "2012",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Man On A Ladge\" (2012) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Man On A Ladge\" (2012) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-20b"
   },
   "candidates": [
-    {
-      "title": "Man On A Ladge",
-      "year": "2012",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Tere Naal Love Ho Gaya 2012",
       "year": "2012",
@@ -1392,7 +1392,8 @@
     "bajiraomastaniबाजीरावमस्तानी",
     "players2012",
     "dabangg2",
-    "housefull2"
+    "housefull2",
+    "manonaladge"
   ],
   "accepted": [
     {
