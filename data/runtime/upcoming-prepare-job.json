@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:39:34.565Z",
-  "expiresAt": "2026-12-21T09:59:34.565Z",
+  "updatedAt": "2026-12-21T09:39:59.031Z",
+  "expiresAt": "2026-12-21T09:59:59.031Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 47,
       "accepted": 6,
-      "rejected": 28,
+      "rejected": 29,
       "published": 0,
       "failed": 0
     },
@@ -418,20 +418,20 @@
         ],
         "trailerVideoId": "g9O2YTtdaZA",
         "movieVideoId": "-iVGAh8izg0"
+      },
+      {
+        "title": "Guzarish - Ghajini",
+        "year": "2008",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Guzarish - Ghajini\" (2008) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Guzarish - Ghajini\" (2008) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-20b"
   },
   "candidates": [
-    {
-      "title": "Guzarish - Ghajini",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Ghajini",
       "year": "2008",
@@ -1408,7 +1408,8 @@
     "bollywoodcomedyonetwothree",
     "salmankhanromantc",
     "blackandwhite",
-    "heroes"
+    "heroes",
+    "guzarishghajini"
   ],
   "accepted": [
     {
