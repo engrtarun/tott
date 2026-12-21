@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:31:07.141Z",
-  "expiresAt": "2026-12-21T09:51:07.141Z",
+  "updatedAt": "2026-12-21T09:31:10.196Z",
+  "expiresAt": "2026-12-21T09:51:10.196Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 15,
-      "accepted": 0,
+      "accepted": 1,
       "rejected": 2,
       "published": 0,
       "failed": 0
@@ -58,6 +58,15 @@
           "movie WsyanPZFcNk: upload title looks like a \"Analysis\" clip, not the full movie; runtime 98m is 56% of the verified 175m film runtime; no Hindi title/description/audio signal for English / English pick"
         ],
         "trailerVideoId": "1x0GpEZnwa8"
+      },
+      {
+        "title": "Mughal-e-Azam",
+        "year": "1960",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 105) and free/embeddable full movie (197m, score 100)",
+        "poster": "/api/artwork/posters/up-mxx2qia7ufzwpp-mughal-e-azam.jpg",
+        "trailerVideoId": "Wkr-vHiIzG4",
+        "movieVideoId": "-wiDqcU-JCA"
       }
     ],
     "model": "openai/gpt-oss-20b"
@@ -1011,7 +1020,59 @@
     "thegodfather",
     "mughaleazam"
   ],
-  "accepted": [],
+  "accepted": [
+    {
+      "id": "up-mxx2qia7ufzwpp-mughal-e-azam",
+      "title": "Mughal-e-Azam",
+      "year": "1960",
+      "description": "Mughal-e-Azam (transl. The Great Mughal) is a 1960 Indian epic historical drama film produced and directed by K. Asif. Starring Prithviraj Kapoor, Dilip Kumar, Madhubala, and Durga Khote, it follows the love affair between Mughal Prince Salim (who went on to become Emperor Jahangir) and Anarkali, a court dancer.…",
+      "language": "Hindi",
+      "genre": "Historical",
+      "quality": "1080p",
+      "tags": [],
+      "director": "K. Asif",
+      "stars": "Prithviraj Kapoor, Dilip Kumar, Madhubala, Durga Khote",
+      "poster": "/api/artwork/posters/up-mxx2qia7ufzwpp-mughal-e-azam.jpg",
+      "trailerVideoId": "Wkr-vHiIzG4",
+      "movieVideoId": "-wiDqcU-JCA",
+      "publishAt": "2026-12-22T02:30:00.000Z",
+      "preparedAt": "2026-12-21T09:30:06.991Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxx2qia7ufzwpp-mughal-e-azam.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from imdb reference (993x1480)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://m.media-amazon.com/images/M/MV5BMjhkODdhZTEtOGMxYS00NjNkLTllYjMtZDNmMjhjNGNmOTRiXkEyXkFqcGc@._V1_.jpg"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "Wkr-vHiIzG4",
+          "title": "Classic Movie Mughal-E-Azam | Trailer",
+          "channel": "Bollywood TV",
+          "durationSeconds": 137,
+          "score": 105
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "-wiDqcU-JCA",
+          "title": "Mughal-e-Azam (1960) Superhit Classic Full Movie | मुग़ल ए आज़म | Prithviraj Kapoor, Madhubala",
+          "channel": "Navsaar Movies",
+          "durationSeconds": 11831,
+          "score": 100
+        }
+      }
+    }
+  ],
   "usedVideoIds": [
     "Kz-ymKdSMTQ",
     "EfNAOr9pg8Q",
@@ -1054,70 +1115,13 @@
     "YO-ASYST24Q",
     "bPyc01Obg78",
     "upAe4PtiMnw",
-    "gMMLSHjY6cU"
+    "gMMLSHjY6cU",
+    "Wkr-vHiIzG4",
+    "-wiDqcU-JCA"
   ],
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Mughal-e-Azam",
-      "year": "1960",
-      "description": "A tragic love story between a prince and a court dancer defies royal decree.",
-      "language": "Hindi",
-      "genre": "Historical",
-      "quality": "1080p",
-      "tags": [],
-      "director": "K. Asif",
-      "stars": "Prithviraj Kapoor, Madhubala"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Mughal-e-Azam",
-      "year": "1960",
-      "description": "Mughal-e-Azam (transl. The Great Mughal) is a 1960 Indian epic historical drama film produced and directed by K. Asif. Starring Prithviraj Kapoor, Dilip Kumar, Madhubala, and Durga Khote, it follows the love affair between Mughal Prince Salim (who went on to become Emperor Jahangir) and Anarkali, a court dancer.…",
-      "language": "Hindi",
-      "genre": "Historical",
-      "quality": "1080p",
-      "tags": [],
-      "director": "K. Asif",
-      "stars": "Prithviraj Kapoor, Dilip Kumar, Madhubala, Durga Khote"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Mughal-e-Azam",
-      "year": "1960",
-      "runtimeMinutes": 197,
-      "director": "K. Asif",
-      "stars": "Prithviraj Kapoor, Dilip Kumar, Madhubala, Durga Khote",
-      "overview": "Mughal-e-Azam (transl. The Great Mughal) is a 1960 Indian epic historical drama film produced and directed by K. Asif. Starring Prithviraj Kapoor, Dilip Kumar, Madhubala, and Durga Khote, it follows the love affair between Mughal Prince Salim (who went on to become Emperor Jahangir) and Anarkali, a court dancer.…",
-      "language": "Hindi, Urdu",
-      "url": "https://en.wikipedia.org/wiki/Mughal-e-Azam",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/1/16/Mughal-e-Azam.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "Wkr-vHiIzG4",
-        "title": "Classic Movie Mughal-E-Azam | Trailer",
-        "channel": "Bollywood TV",
-        "durationSeconds": 137,
-        "score": 105
-      },
-      "description": ""
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "-wiDqcU-JCA",
-        "title": "Mughal-e-Azam (1960) Superhit Classic Full Movie | मुग़ल ए आज़म | Prithviraj Kapoor, Madhubala",
-        "channel": "Navsaar Movies",
-        "durationSeconds": 11831,
-        "score": 100
-      },
-      "minutes": 197
-    },
-    "itemId": "up-mxx2qia7ufzwpp-mughal-e-azam"
-  },
+  "pending": null,
   "phase": "candidates"
 }
