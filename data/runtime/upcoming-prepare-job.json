@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:35:59.989Z",
-  "expiresAt": "2026-12-21T09:55:59.989Z",
+  "updatedAt": "2026-12-21T09:36:04.059Z",
+  "expiresAt": "2026-12-21T09:56:04.059Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -253,15 +253,6 @@
     "model": "openai/gpt-oss-20b"
   },
   "candidates": [
-    {
-      "title": "Ek Hi Raasta { }",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Airlift",
       "year": "",
@@ -1374,7 +1365,8 @@
     "humsaathsaathhain",
     "koimilgaya",
     "dilwaleraja",
-    "rahasya"
+    "rahasya",
+    "ekhiraasta"
   ],
   "accepted": [
     {
@@ -1584,6 +1576,50 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Ek Hi Raasta { }",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Ek Hi Raasta { }",
+      "year": "1939",
+      "description": "Ek Hi Raasta (Hindi: एक ही रास्ता, The Only Way) is a 1939 Hindi social film directed by Mehboob Khan. The director of photography was Faredoon Irani with story by Babubhai A. Mehta and Wajahat Mirza. The film was produced by Sagar Movietone. The cast included Arun Kumar Ahuja, Sheikh Mukhtar, Anuradha, Kanhaiyalal…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Mehboob Khan",
+      "stars": "Sheikh Mukhtar Arun Kumar Ahuja Anuradha Kanhaiyalal"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Ek Hi Raasta",
+      "year": "1939",
+      "runtimeMinutes": 149,
+      "director": "Mehboob Khan",
+      "stars": "Sheikh Mukhtar Arun Kumar Ahuja Anuradha Kanhaiyalal",
+      "overview": "Ek Hi Raasta (Hindi: एक ही रास्ता, The Only Way) is a 1939 Hindi social film directed by Mehboob Khan. The director of photography was Faredoon Irani with story by Babubhai A. Mehta and Wajahat Mirza. The film was produced by Sagar Movietone. The cast included Arun Kumar Ahuja, Sheikh Mukhtar, Anuradha, Kanhaiyalal and…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Ek_Hi_Raasta_(1939_film)"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "IFgjSn6RAbE",
+        "title": "Ek Hi raasta movie trailer ",
+        "channel": "Shakeel Gujjar0001",
+        "durationSeconds": 63,
+        "score": 115
+      },
+      "description": ""
+    }
+  },
   "phase": "candidates"
 }
