@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T07:05:11.435Z",
+  "updatedAt": "2026-12-21T02:30:20.796Z",
   "settings": {
     "autoPrepare": true,
     "autoPublish": true,
@@ -690,7 +690,7 @@
       "movieVideoId": "ndb0CrQg0v4",
       "publishAt": "2026-12-21T02:30:00.000Z",
       "preparedAt": "2026-12-20T06:53:10.069Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -723,7 +723,9 @@
           "durationSeconds": 9017,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-21T02:30:19.122Z",
+      "publishedMovieId": "up-mxvhoth1zfyuwh-tevar"
     },
     {
       "id": "up-mxvhoth1zfyuwh-drishyam",
@@ -741,7 +743,7 @@
       "movieVideoId": "MRuOa7D9-3c",
       "publishAt": "2026-12-21T02:30:00.000Z",
       "preparedAt": "2026-12-20T06:53:10.069Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -774,7 +776,9 @@
           "durationSeconds": 9066,
           "score": 87
         }
-      }
+      },
+      "publishedAt": "2026-12-21T02:30:19.122Z",
+      "publishedMovieId": "up-mxvhoth1zfyuwh-drishyam"
     },
     {
       "id": "up-mxvhoth1zfyuwh-barfi",
@@ -792,7 +796,7 @@
       "movieVideoId": "OQJDNUUZhxk",
       "publishAt": "2026-12-21T02:30:00.000Z",
       "preparedAt": "2026-12-20T06:53:10.069Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -825,7 +829,9 @@
           "durationSeconds": 8631,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-21T02:30:19.122Z",
+      "publishedMovieId": "up-mxvhoth1zfyuwh-barfi"
     },
     {
       "id": "up-mxvhoth1zfyuwh-rowdy-rathore",
@@ -843,7 +849,7 @@
       "movieVideoId": "ey-B7T1yDoA",
       "publishAt": "2026-12-21T02:30:00.000Z",
       "preparedAt": "2026-12-20T06:53:10.069Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -876,7 +882,9 @@
           "durationSeconds": 8255,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-21T02:30:19.122Z",
+      "publishedMovieId": "up-mxvhoth1zfyuwh-rowdy-rathore"
     },
     {
       "id": "up-mxvhoth1zfyuwh-sangdil-sanam",
@@ -894,7 +902,7 @@
       "movieVideoId": "-eRcrj5CzPc",
       "publishAt": "2026-12-21T02:30:00.000Z",
       "preparedAt": "2026-12-20T06:53:10.069Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -927,7 +935,9 @@
           "durationSeconds": 8815,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-21T02:30:19.122Z",
+      "publishedMovieId": "up-mxvhoth1zfyuwh-sangdil-sanam"
     },
     {
       "id": "up-mxvhoth1zfyuwh-chori-chori",
@@ -945,7 +955,7 @@
       "movieVideoId": "jz5YLpKPdwc",
       "publishAt": "2026-12-21T02:30:00.000Z",
       "preparedAt": "2026-12-20T06:53:10.069Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -978,7 +988,9 @@
           "durationSeconds": 9144,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-21T02:30:19.122Z",
+      "publishedMovieId": "up-mxvhoth1zfyuwh-chori-chori"
     },
     {
       "id": "up-mxvhoth1zfyuwh-emi",
@@ -995,7 +1007,7 @@
       "movieVideoId": "bPyc01Obg78",
       "publishAt": "2026-12-21T02:30:00.000Z",
       "preparedAt": "2026-12-20T06:53:10.069Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -1028,7 +1040,9 @@
           "durationSeconds": 7685,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-21T02:30:19.122Z",
+      "publishedMovieId": "up-mxvhoth1zfyuwh-emi"
     },
     {
       "id": "up-mxvhoth1zfyuwh-sanam-teri-kasam",
@@ -1046,7 +1060,7 @@
       "movieVideoId": "gMMLSHjY6cU",
       "publishAt": "2026-12-21T02:30:00.000Z",
       "preparedAt": "2026-12-20T06:53:10.069Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -1079,10 +1093,103 @@
           "durationSeconds": 8804,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-21T02:30:19.122Z",
+      "publishedMovieId": "up-mxvhoth1zfyuwh-sanam-teri-kasam"
     }
   ],
   "runs": [
+    {
+      "id": "mxwnqn76-uenntz",
+      "kind": "publish",
+      "startedAt": "2026-12-21T02:30:19.122Z",
+      "finishedAt": "2026-12-21T02:30:20.796Z",
+      "trigger": "lazy",
+      "provider": "queue",
+      "status": "ok",
+      "summary": {
+        "requested": 8,
+        "proposed": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "published": 8,
+        "failed": 0
+      },
+      "items": [
+        {
+          "title": "Barfi!",
+          "year": "2012",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-barfi.jpg",
+          "trailerVideoId": "fDpjzEKJjsM",
+          "movieVideoId": "OQJDNUUZhxk"
+        },
+        {
+          "title": "Chori Chori",
+          "year": "1956",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-chori-chori.jpg",
+          "trailerVideoId": "2vwkAubevTY",
+          "movieVideoId": "jz5YLpKPdwc"
+        },
+        {
+          "title": "Drishyam",
+          "year": "2013",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-drishyam.jpg",
+          "trailerVideoId": "64xJLmcA2K8",
+          "movieVideoId": "MRuOa7D9-3c"
+        },
+        {
+          "title": "EMI",
+          "year": "2008",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-emi.jpg",
+          "trailerVideoId": "YO-ASYST24Q",
+          "movieVideoId": "bPyc01Obg78"
+        },
+        {
+          "title": "Rowdy Rathore",
+          "year": "2012",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-rowdy-rathore.jpg",
+          "trailerVideoId": "zVl1Jw1DUDc",
+          "movieVideoId": "ey-B7T1yDoA"
+        },
+        {
+          "title": "Sanam Teri Kasam",
+          "year": "2016",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-sanam-teri-kasam.jpg",
+          "trailerVideoId": "upAe4PtiMnw",
+          "movieVideoId": "gMMLSHjY6cU"
+        },
+        {
+          "title": "Sangdil Sanam ( )",
+          "year": "1994",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-sangdil-sanam.jpg",
+          "trailerVideoId": "oLbw_lUrYPw",
+          "movieVideoId": "-eRcrj5CzPc"
+        },
+        {
+          "title": "Tevar",
+          "year": "2015",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-tevar.jpg",
+          "trailerVideoId": "LvMpWn2CNzs",
+          "movieVideoId": "ndb0CrQg0v4"
+        }
+      ]
+    },
     {
       "id": "mxvhoth1-udmkb2",
       "kind": "prepare",
