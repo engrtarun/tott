@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:39:13.381Z",
-  "expiresAt": "2026-12-21T09:59:13.381Z",
+  "updatedAt": "2026-12-21T09:39:28.149Z",
+  "expiresAt": "2026-12-21T09:59:28.149Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -411,15 +411,6 @@
     "model": "openai/gpt-oss-20b"
   },
   "candidates": [
-    {
-      "title": "Heroes",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Guzarish - Ghajini",
       "year": "2008",
@@ -1404,7 +1395,8 @@
     "welcometosajjanpur",
     "bollywoodcomedyonetwothree",
     "salmankhanromantc",
-    "blackandwhite"
+    "blackandwhite",
+    "heroes"
   ],
   "accepted": [
     {
@@ -1772,6 +1764,50 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Heroes",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Heroes",
+      "year": "2008",
+      "description": "Heroes is a 2008 Indian Hindi-language drama film directed by Samir Karnik, starring Mithun Chakraborty, Sunny Deol, Salman Khan, Bobby Deol, Preity Zinta, Sohail Khan, Vatsal Sheth, Dino Morea and Hrishitaa Bhatt. The film was written by Aseem Arora. Although initially set to be released on 6 June 2008, it was pushed…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Samir Karnik"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Heroes",
+      "year": "2008",
+      "runtimeMinutes": 139,
+      "director": "Samir Karnik",
+      "overview": "Heroes is a 2008 Indian Hindi-language drama film directed by Samir Karnik, starring Mithun Chakraborty, Sunny Deol, Salman Khan, Bobby Deol, Preity Zinta, Sohail Khan, Vatsal Sheth, Dino Morea and Hrishitaa Bhatt. The film was written by Aseem Arora. Although initially set to be released on 6 June 2008, it was pushed…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Heroes_(2008_film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/8d/Heroes_Hindi_Film.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "g9O2YTtdaZA",
+        "title": "We Can Be Heroes | Priyanka Chopra & Pedro Pascal | Official Trailer | Netflix India",
+        "channel": "Netflix India",
+        "durationSeconds": 171,
+        "score": 110
+      },
+      "description": "When alien invaders kidnap Earth's superheroes, their kids are whisked away to a government safe house. But whip-smart tween Missy Moreno (Yaya Gosselin) will stop at nothing to rescue her superhero dad, Marcus Moreno (Pedro Pascal). Missy teams up with the rest of the superkids to escape their mysterious government babysitter, Ms. Granada (Priyanka Chopra Jonas). If they're going to save their parents, they'll have to work together by using their individual powers — from elasticity to time cont"
+    }
+  },
   "phase": "candidates"
 }
