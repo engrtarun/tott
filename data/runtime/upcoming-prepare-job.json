@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:32:28.890Z",
-  "expiresAt": "2026-12-21T09:52:28.890Z",
+  "updatedAt": "2026-12-21T09:32:32.079Z",
+  "expiresAt": "2026-12-21T09:52:32.079Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 15,
-      "accepted": 1,
+      "accepted": 2,
       "rejected": 5,
       "published": 0,
       "failed": 0
@@ -110,6 +110,15 @@
           "movie w2asFMHbu3M: upload title has no explicit Full Movie marker; runtime 9m is too short for a feature film (>=45m required); runtime 9m is 5% of the verified 162m film runtime; no Hindi title/description/audio signal for English / English pick"
         ],
         "trailerVideoId": "UUkG37KSWf0"
+      },
+      {
+        "title": "Hum Aapke Hain Koun..!",
+        "year": "1994",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 105) and free/embeddable full movie (181m, score 82)",
+        "poster": "/api/artwork/posters/up-mxx2qia7ufzwpp-hum-aapke-hain-koun.jpg",
+        "trailerVideoId": "45JY12a6zJA",
+        "movieVideoId": "rF7n61rwxGs"
       }
     ],
     "model": "openai/gpt-oss-20b"
@@ -1070,6 +1079,57 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-mxx2qia7ufzwpp-hum-aapke-hain-koun",
+      "title": "Hum Aapke Hain Koun..!",
+      "year": "1994",
+      "description": "Hum Aapke Hain Koun..! (HAHK, transl. Who am I to you?) is a 1994 Indian Hindi-language musical romantic drama film written and directed by Sooraj Barjatya and produced by Rajshri Productions. The film stars Madhuri Dixit and Salman Khan and celebrates Indian wedding traditions by means of a story of a married couple…",
+      "language": "Hindi",
+      "genre": "Family",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Sooraj Barjatya",
+      "stars": "{{plainlist| *Madhuri Dixit *Salman Khan *Anupam Kher",
+      "poster": "/api/artwork/posters/up-mxx2qia7ufzwpp-hum-aapke-hain-koun.jpg",
+      "trailerVideoId": "45JY12a6zJA",
+      "movieVideoId": "rF7n61rwxGs",
+      "publishAt": "2026-12-22T02:30:00.000Z",
+      "preparedAt": "2026-12-21T09:30:06.991Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxx2qia7ufzwpp-hum-aapke-hain-koun.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (220x300)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/8/87/Hum_Aapke_Hain_Koun.._poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "45JY12a6zJA",
+          "title": "Hum Aapke Hain Koun - Theatrical Trailer",
+          "channel": "Rajshri",
+          "durationSeconds": 171,
+          "score": 105
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "rF7n61rwxGs",
+          "title": "Hum Aapke Hain Koun Full Movie (HD) | Salman Khan | Madhuri Dixit | Superhit Hindi Family Movie | ",
+          "channel": "🎥 mmmovi wold  ",
+          "durationSeconds": 10844,
+          "score": 82
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1116,70 +1176,13 @@
     "upAe4PtiMnw",
     "gMMLSHjY6cU",
     "Wkr-vHiIzG4",
-    "-wiDqcU-JCA"
+    "-wiDqcU-JCA",
+    "45JY12a6zJA",
+    "rF7n61rwxGs"
   ],
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Hum Aapke Hain Koun..!",
-      "year": "1994",
-      "description": "A family drama explores love, sacrifice, and tradition in a joint household.",
-      "language": "Hindi",
-      "genre": "Family",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Sooraj R. Barjatya",
-      "stars": "Shah Rukh Khan, Madhuri Dixit"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Hum Aapke Hain Koun..!",
-      "year": "1994",
-      "description": "Hum Aapke Hain Koun..! (HAHK, transl. Who am I to you?) is a 1994 Indian Hindi-language musical romantic drama film written and directed by Sooraj Barjatya and produced by Rajshri Productions. The film stars Madhuri Dixit and Salman Khan and celebrates Indian wedding traditions by means of a story of a married couple…",
-      "language": "Hindi",
-      "genre": "Family",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Sooraj Barjatya",
-      "stars": "{{plainlist| *Madhuri Dixit *Salman Khan *Anupam Kher"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Hum Aapke Hain Koun..!",
-      "year": "1994",
-      "runtimeMinutes": 199,
-      "director": "Sooraj Barjatya",
-      "stars": "{{plainlist| *Madhuri Dixit *Salman Khan *Anupam Kher",
-      "overview": "Hum Aapke Hain Koun..! (HAHK, transl. Who am I to you?) is a 1994 Indian Hindi-language musical romantic drama film written and directed by Sooraj Barjatya and produced by Rajshri Productions. The film stars Madhuri Dixit and Salman Khan and celebrates Indian wedding traditions by means of a story of a married couple…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Hum_Aapke_Hain_Koun..!",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/87/Hum_Aapke_Hain_Koun.._poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "45JY12a6zJA",
-        "title": "Hum Aapke Hain Koun - Theatrical Trailer",
-        "channel": "Rajshri",
-        "durationSeconds": 171,
-        "score": 105
-      },
-      "description": "Watch Salman Khan & Madhuri Dixit create magic in one of the biggest blockbusters of Indian Cinema, Hum Aapke Hain Koun...! Rajesh (Mohnish Bahl) runs the business for his dad, Kailashnath (Alok Nath), and is an eligible bachelor. The family wants him to marry Pooja Choudhury (Renuka Shahane), to which he agrees. With great gusto the families get together to plan the engagement and marriage ceremonies. At these ceremonies, Rajesh's younger brother, Prem (Salman Khan) meets Pooja's younger sister"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "rF7n61rwxGs",
-        "title": "Hum Aapke Hain Koun Full Movie (HD) | Salman Khan | Madhuri Dixit | Superhit Hindi Family Movie | ",
-        "channel": "🎥 mmmovi wold  ",
-        "durationSeconds": 10844,
-        "score": 82
-      },
-      "minutes": 181
-    },
-    "itemId": "up-mxx2qia7ufzwpp-hum-aapke-hain-koun"
-  },
+  "pending": null,
   "phase": "candidates"
 }
