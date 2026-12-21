@@ -20,11 +20,16 @@ import {
 } from "./trailer-verifier";
 import { checkEmbeddable, fetchVideoMeta, fetchVideoMetas, usesYouTubeApi } from "./youtube-meta";
 import { searchQueryFor, searchYouTube } from "./youtube-search";
+import { heroSearchTurn } from "./hero-search-plan";
 
 const CURRENT_TRUST_MS = 3 * 24 * 60 * 60 * 1000;
 const METADATA_BUDGET = 48;
 const EMBED_BUDGET = 8;
-const SEARCH_BUDGET = 14;
+// 18 slides share one invocation's 50-subrequest budget (GitHub storage
+// writes, the AI proposal call and artwork backfill all count too). Each
+// search costs 2 subrequests (search.list + candidate videos.list), so cap
+// searches and rotate which slides are eligible over 48h cycles.
+const SEARCH_BUDGET = 8;
 // Without YOUTUBE_API_KEY every metadata check costs a watch-page fetch (plus
 // possible retries), and Cloudflare IPs get429'd after a handful. Keep that
 // path's budgets small enough that a full run stays under the Workers
@@ -267,6 +272,13 @@ export async function runHeroRefresh(options: RefreshOptions = {}): Promise<Hero
     let metadataBudget = apiMode ? METADATA_BUDGET : SCRAPE_METADATA_BUDGET;
     let embedBudget = apiMode ? EMBED_BUDGET : SCRAPE_EMBED_BUDGET;
     let searchBudget = apiMode ? SEARCH_BUDGET : SCRAPE_SEARCH_BUDGET;
+    const searchEligible = new Set(
+      heroSearchTurn({
+        ids: items.filter((item) => !item.pin).map((item) => item.id),
+        cycle: Math.floor(Date.now() / (48 * 60 * 60 * 1000)),
+        budget: searchBudget,
+      }),
+    );
     let changed = false;
 
     for (const item of items) {
@@ -350,6 +362,7 @@ export async function runHeroRefresh(options: RefreshOptions = {}): Promise<Hero
       if (
         candidates.length === 0 &&
         searchBudget > 0 &&
+        (searchEligible.has(item.id) || !currentValid) &&
         metadataBudget > 4 &&
         !(apiMode && youtubeApiDown)
       ) {
@@ -451,6 +464,7 @@ export async function runHeroRefresh(options: RefreshOptions = {}): Promise<Hero
         !usedSearch &&
         !sawCurrentCandidate &&
         searchBudget > 0 &&
+        (searchEligible.has(item.id) || !currentValid) &&
         metadataBudget > 2 &&
         !(apiMode && youtubeApiDown)
       ) {

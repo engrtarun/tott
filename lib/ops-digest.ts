@@ -319,6 +319,7 @@ export function buildOpsDigestPrompt(facts: OpsDigestFacts): string {
     "You are the daily operations analyst for TOTT, an Indian movie streaming catalogue.",
     "Write a short Hinglish (Latin script) ops brief for the admin using ONLY the facts below.",
     "Never invent counts, titles, providers, dates or actions that are not in the facts.",
+    "pendingTitles is only a preview capped at 12 entries; for totals always use health.pendingDecision (all pending), health.pendingAudit and health.pendingDead. Never use the preview array length as a total.",
     "Pending Keep/Hide decisions always need a human admin - never claim they are auto-resolved.",
     "If everything is clean, say so plainly. Put the most urgent item first (max 4 priorities).",
     "",

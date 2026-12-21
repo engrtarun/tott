@@ -190,6 +190,7 @@ test("prompt carries strict JSON instructions and the exact facts", () => {
   const prompt = buildOpsDigestPrompt(sample);
   assert.match(prompt, /Return ONLY valid JSON/);
   assert.match(prompt, /Never invent counts/);
+  assert.match(prompt, /pendingTitles is only a preview capped at 12 entries/);
   assert.match(prompt, /high\|medium\|low\|info/);
   assert.ok(prompt.includes('"pendingDecision": 18'));
   assert.ok(prompt.includes("Stree"));
