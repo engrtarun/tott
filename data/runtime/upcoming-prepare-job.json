@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:38:23.885Z",
-  "expiresAt": "2026-12-21T09:58:23.885Z",
+  "updatedAt": "2026-12-21T09:38:28.458Z",
+  "expiresAt": "2026-12-21T09:58:28.458Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1714,7 +1714,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Welcome to Sajjanpur",
       "year": "2008",
@@ -1746,7 +1746,19 @@
         "score": 115
       },
       "description": ""
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "F_b6vJ0X67Y",
+        "title": "Welcome To Sajjanpur Full Movie",
+        "channel": "Indian Cinema",
+        "durationSeconds": 7999,
+        "score": 95
+      },
+      "minutes": 133
+    },
+    "itemId": "up-mxx2qia7ufzwpp-welcome-to-sajjanpur"
   },
   "phase": "candidates"
 }
