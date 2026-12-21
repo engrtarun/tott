@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:40:52.490Z",
-  "expiresAt": "2026-12-21T10:00:52.490Z",
+  "updatedAt": "2026-12-21T09:40:56.279Z",
+  "expiresAt": "2026-12-21T10:00:56.279Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -483,15 +483,6 @@
     "model": "openai/gpt-oss-20b"
   },
   "candidates": [
-    {
-      "title": "Baaghi",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "अलीगढ़ - Aligarh /8K",
       "year": "2016",
@@ -1428,7 +1419,8 @@
     "ghajini",
     "onetwothree",
     "yuvvraaj",
-    "aatank2"
+    "aatank2",
+    "baaghi"
   ],
   "accepted": [
     {
@@ -1796,6 +1788,52 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Baaghi",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Baaghi",
+      "year": "2016",
+      "description": "Baaghi is a 2016 Indian Hindi-language action thriller film directed by Sabbir Khan and produced by Sajid Nadiadwala under his banner Nadiadwala Grandson Entertainment. A remake of the 2004 Telugu film Varsham, with a climax similar to the 2011 Indonesian film The Raid: Redemption, the film stars Tiger Shroff and…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Sabbir Khan",
+      "stars": "Tiger Shroff Shraddha Kapoor Sudheer Babu"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Baaghi",
+      "year": "2016",
+      "runtimeMinutes": 133,
+      "director": "Sabbir Khan",
+      "stars": "Tiger Shroff Shraddha Kapoor Sudheer Babu",
+      "overview": "Baaghi is a 2016 Indian Hindi-language action thriller film directed by Sabbir Khan and produced by Sajid Nadiadwala under his banner Nadiadwala Grandson Entertainment. A remake of the 2004 Telugu film Varsham, with a climax similar to the 2011 Indonesian film The Raid: Redemption, the film stars Tiger Shroff and…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Baaghi_(2016_film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/0/07/Baaghi_Hindi_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "ZsSP0Qszt-U",
+        "title": "Official BAAGHI Movie TRAILER (Launch) | Tiger Shroff, Shraddha Kapoor, Sudheer Babu | T-Series",
+        "channel": "T-Series",
+        "durationSeconds": 210,
+        "score": 110
+      },
+      "description": "Official Baaghi Movie Trailer 2016 has just launched. UTV Motion Pictures and Nadiadwala Grandson Entertainment present BAAGHI Movie Trailer, starring Tiger Shroff and Shraddha Kapoor, directed by Sabbir Khan.\n\nThe film is releasing worldwide on 29 April 2016.\n\nDirected by - Sabbir Khan\nProduced by - Sajid Nadiadwala\nWritten by- Sanjeev Dutta\nStar Cast - Tiger Shroff, Shraddha Kapoor, Sudheer Babu, Paras Arora\nCinematography - Bindo Pradhan\nProduction Design - Rajat Poddar\nAssociate Producer - R"
+    }
+  },
   "phase": "candidates"
 }
