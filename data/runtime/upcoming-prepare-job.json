@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:41:31.929Z",
-  "expiresAt": "2026-12-21T10:01:31.929Z",
+  "updatedAt": "2026-12-21T09:41:35.381Z",
+  "expiresAt": "2026-12-21T10:01:35.381Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1853,7 +1853,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Rustom",
       "year": "2016",
@@ -1887,7 +1887,19 @@
         "score": 120
       },
       "description": "𝑺𝒖𝒃𝒔𝒄𝒓𝒊𝒃𝒆 𝒕𝒐 𝑾𝒂𝒕𝒄𝒉 𝒕𝒉𝒆 𝑩𝑬𝑺𝑻 𝑶𝑭 𝑴𝑶𝑽𝑰𝑬𝑺 𝒉𝒆𝒓𝒆 : https://bit.ly/3q5xovm"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "jQ5R5KL7vXU",
+        "title": "Rustom (2016) Full Movie | Akshay Kumar | Ileana D'Cruz | Crime Drama | Courtroom Thriller | HD",
+        "channel": "Revere Records",
+        "durationSeconds": 8871,
+        "score": 95
+      },
+      "minutes": 148
+    },
+    "itemId": "up-mxx2qia7ufzwpp-rustom"
   },
   "phase": "candidates"
 }
