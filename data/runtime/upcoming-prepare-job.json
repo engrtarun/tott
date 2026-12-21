@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:31:38.690Z",
-  "expiresAt": "2026-12-21T09:51:38.690Z",
+  "updatedAt": "2026-12-21T09:31:41.949Z",
+  "expiresAt": "2026-12-21T09:51:41.949Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 15,
       "accepted": 1,
-      "rejected": 2,
+      "rejected": 3,
       "published": 0,
       "failed": 0
     },
@@ -67,6 +67,23 @@
         "poster": "/api/artwork/posters/up-mxx2qia7ufzwpp-mughal-e-azam.jpg",
         "trailerVideoId": "Wkr-vHiIzG4",
         "movieVideoId": "-wiDqcU-JCA"
+      },
+      {
+        "title": "The Godfather Part II",
+        "year": "1974",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie P4DYs6hl1m0: runtime 237m is 118% of the verified 202m film runtime",
+        "failures": [
+          "movie P4DYs6hl1m0: runtime 237m is 118% of the verified 202m film runtime",
+          "movie oXO9ERlmvvM: upload description admits it is not the full movie (\"movie review\"); runtime 97m is 48% of the verified 202m film runtime; no Hindi title/description/audio signal for English / {{Plainlist| * English * Sicilian pick",
+          "movie -MIW7W3AMqk: upload title has no explicit Full Movie marker; runtime 4m is too short for a feature film (>=45m required); runtime 4m is 2% of the verified 202m film runtime; too short to be a full movie",
+          "movie VC0344JvJVw: runtime 237m is 118% of the verified 202m film runtime",
+          "movie feKXMLwcV0g: upload title has no explicit Full Movie marker; upload title looks like a \"Analysis\" clip, not the full movie; runtime 30m is too short for a feature film (>=45m required); runtime 30m is 15% of the verified 202m film runtime",
+          "movie XEmbFDXGzMg: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for English / {{Plainlist| * English * Sicilian pick; title is missing \"The Godfather Part II\"",
+          "movie uKJjzE0ueE0: upload title has no explicit Full Movie marker; upload title looks like a \"Recap\" clip, not the full movie; runtime 104m is 51% of the verified 202m film runtime; no Hindi title/description/audio signal for English / {{Plainlist| * English * Sicilian pick",
+          "movie BGLksb77TVo: upload title has no explicit Full Movie marker; runtime 88m is 43% of the verified 202m film runtime; no Hindi title/description/audio signal for English / {{Plainlist| * English * Sicilian pick"
+        ],
+        "trailerVideoId": "9O1Iy9od7-A"
       }
     ],
     "model": "openai/gpt-oss-20b"
@@ -1110,56 +1127,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "The Godfather Part II",
-      "year": "1974",
-      "description": "The saga continues with flashbacks to Vito Corleone’s youth and Michael’s rise as a ruthless Don.",
-      "language": "English",
-      "genre": "Crime",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Francis Ford Coppola",
-      "stars": "Al Pacino, Robert De Niro"
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "The Godfather Part II",
-      "year": "1974",
-      "description": "The Godfather Part II is a 1974 American epic gangster film produced and directed by Francis Ford Coppola, loosely based on the 1969 novel The Godfather by Mario Puzo, who co-wrote the screenplay with Coppola. It is both a sequel and a prequel to the 1972 film The Godfather, presenting two parallel dramas: one picks…",
-      "language": "English",
-      "genre": "Crime",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Francis Ford Coppola",
-      "stars": "Al Pacino, Robert De Niro"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "The Godfather Part II",
-      "year": "1974",
-      "runtimeMinutes": 202,
-      "director": "Francis Ford Coppola",
-      "overview": "The Godfather Part II is a 1974 American epic gangster film produced and directed by Francis Ford Coppola, loosely based on the 1969 novel The Godfather by Mario Puzo, who co-wrote the screenplay with Coppola. It is both a sequel and a prequel to the 1972 film The Godfather, presenting two parallel dramas: one picks up…",
-      "language": "{{Plainlist| * English * Sicilian",
-      "url": "https://en.wikipedia.org/wiki/The_Godfather_Part_II",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/0/03/Godfather_part_ii.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "9O1Iy9od7-A",
-        "title": "The Godfather Part II - Trailer",
-        "channel": "Paramount Movies",
-        "durationSeconds": 258,
-        "score": 105
-      },
-      "description": "This brilliant companion piece to the original The Godfather continues the saga of two generations of successive power within the Corleone family. Coppola tells two stories in Part II: the roots and rise of a young Don Vito, played with uncanny ability by Robert De Niro, and the ascension of Michael (Al Pacino) as the new Don. Reassembling many of the talents who helped make The Godfather, Coppola has produced a movie of staggering magnitude and vision, and undeniably the best sequel ever made. "
-    }
-  },
+  "pending": null,
   "phase": "candidates"
 }
