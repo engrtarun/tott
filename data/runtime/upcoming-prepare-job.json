@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:36:11.868Z",
-  "expiresAt": "2026-12-21T09:56:11.868Z",
+  "updatedAt": "2026-12-21T09:36:15.476Z",
+  "expiresAt": "2026-12-21T09:56:15.476Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -265,15 +265,6 @@
     "model": "openai/gpt-oss-20b"
   },
   "candidates": [
-    {
-      "title": "Airlift",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Shivam",
       "year": "",
@@ -1378,7 +1369,8 @@
     "koimilgaya",
     "dilwaleraja",
     "rahasya",
-    "ekhiraasta"
+    "ekhiraasta",
+    "airlift"
   ],
   "accepted": [
     {
@@ -1588,6 +1580,52 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Airlift",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Airlift",
+      "year": "2016",
+      "description": "Airlift is a 2016 Indian Hindi-language political thriller film directed by Raja Krishna Menon starring Akshay Kumar and Nimrat Kaur, that follows Ranjit Katyal (played by Kumar), a Kuwait-based businessman as he carries out the evacuation of Indians based in Kuwait during the Invasion of Kuwait by Saddam Hussein's…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Raja Krishna Menon",
+      "stars": "{{Plainlist| * Akshay Kumar * Nimrat Kaur"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Airlift",
+      "year": "2016",
+      "runtimeMinutes": 125,
+      "director": "Raja Krishna Menon",
+      "stars": "{{Plainlist| * Akshay Kumar * Nimrat Kaur",
+      "overview": "Airlift is a 2016 Indian Hindi-language political thriller film directed by Raja Krishna Menon starring Akshay Kumar and Nimrat Kaur, that follows Ranjit Katyal (played by Kumar), a Kuwait-based businessman as he carries out the evacuation of Indians based in Kuwait during the Invasion of Kuwait by Saddam Hussein's…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Airlift_(film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/3/35/Airlift_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "vb5xCMbMfZ0",
+        "title": "AIRLIFT THEATRICAL TRAILER | Akshay Kumar, Nimrat Kaur | Releasing on 22nd January, 2016 |T-Series",
+        "channel": "T-Series",
+        "durationSeconds": 173,
+        "score": 105
+      },
+      "description": "Gulshan Kumar and Hari Om Bhatia present in association with Abundantia and Emmay Entertainment. \nProduced by Bhushan Kumar, Krishan Kumar, Nikkhil Advani, Aruna Bhatia, Monisha Advani, Madhu G Bhojwani and Vikram Malhotra. AIRLIFT, a film by Raja Krishna Menon starring Akshay Kumar and Nimrat Kaur. \n\nWatch the Exclusive trailer of AIRLIFT, the story of the largest human evacuation ever. Based on true events, the film is releasing  on 22nd January 2016.\n\nEnjoy and stay connected with us!!\n\nSubsc"
+    }
+  },
   "phase": "candidates"
 }
