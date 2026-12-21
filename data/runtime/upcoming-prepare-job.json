@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:31:51.777Z",
-  "expiresAt": "2026-12-21T09:51:51.777Z",
+  "updatedAt": "2026-12-21T09:32:17.751Z",
+  "expiresAt": "2026-12-21T09:52:17.751Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -101,19 +101,6 @@
     "model": "openai/gpt-oss-20b"
   },
   "candidates": [
-    {
-      "title": "The Godfather Part III",
-      "year": "1990",
-      "description": "Michael Corleone seeks redemption while confronting the Church and his own legacy.",
-      "language": "English",
-      "genre": "Crime",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Francis Ford Coppola",
-      "stars": "Al Pacino, Diane Keaton"
-    },
     {
       "title": "Hum Aapke Hain Koun..!",
       "year": "1994",
@@ -1025,7 +1012,8 @@
     "thegodfather",
     "mughaleazam",
     "thegodfatherpartii",
-    "kuchkuchhotahai"
+    "kuchkuchhotahai",
+    "thegodfatherpartiii"
   ],
   "accepted": [
     {
@@ -1129,6 +1117,56 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "The Godfather Part III",
+      "year": "1990",
+      "description": "Michael Corleone seeks redemption while confronting the Church and his own legacy.",
+      "language": "English",
+      "genre": "Crime",
+      "quality": "1080p",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "Francis Ford Coppola",
+      "stars": "Al Pacino, Diane Keaton"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "The Godfather Part III",
+      "year": "1990",
+      "description": "The Godfather Part III is a 1990 American epic gangster film produced and directed by Francis Ford Coppola from the screenplay co-written with Mario Puzo. The film stars Al Pacino, Diane Keaton, Talia Shire, Andy Garcia, Eli Wallach, Joe Mantegna, Bridget Fonda, George Hamilton and Sofia Coppola. It is the sequel to…",
+      "language": "English",
+      "genre": "Crime",
+      "quality": "1080p",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "Francis Ford Coppola",
+      "stars": "Al Pacino, Diane Keaton"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "The Godfather Part III",
+      "year": "1990",
+      "runtimeMinutes": 162,
+      "director": "Francis Ford Coppola",
+      "overview": "The Godfather Part III is a 1990 American epic gangster film produced and directed by Francis Ford Coppola from the screenplay co-written with Mario Puzo. The film stars Al Pacino, Diane Keaton, Talia Shire, Andy Garcia, Eli Wallach, Joe Mantegna, Bridget Fonda, George Hamilton and Sofia Coppola. It is the sequel to…",
+      "language": "English",
+      "url": "https://en.wikipedia.org/wiki/The_Godfather_Part_III",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/5/55/GodfatherIII2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "UUkG37KSWf0",
+        "title": "The Godfather: Part III (1990) Trailer #1 | Movieclips Classic Trailers",
+        "channel": "Rotten Tomatoes Classic Trailers",
+        "durationSeconds": 259,
+        "score": 105
+      },
+      "description": "Check out the official The Godfather: Part III (1990) trailer starring Al Pacino! Let us know what you think in the comments below.\n► Buy or Rent on FandangoNOW: https://www.fandangonow.com/details/movie/the-godfather-part-iii-1990/1MVaca1226505f21a57103c0541a1a95564?ele=searchresult&elc=the%20godfather%20&eli=2&eci=movies?cmp=MCYT_YouTube_Desc \n\nStarring: Al Pacino, Diane Keaton, Andy Garcia \nDirected By: Francis Ford Coppola\nSynopsis: In the midst of trying to legitimize his business dealings "
+    }
+  },
   "phase": "candidates"
 }
