@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:38:16.767Z",
-  "expiresAt": "2026-12-21T09:58:16.767Z",
+  "updatedAt": "2026-12-21T09:38:20.333Z",
+  "expiresAt": "2026-12-21T09:58:20.333Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 47,
       "accepted": 5,
-      "rejected": 23,
+      "rejected": 24,
       "published": 0,
       "failed": 0
     },
@@ -358,20 +358,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Haal-e-Dil 💔\" (2008) on Wikipedia"
         ]
+      },
+      {
+        "title": "Dostana 2008",
+        "year": "2008",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Dostana 2008\" (2008) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Dostana 2008\" (2008) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-20b"
   },
   "candidates": [
-    {
-      "title": "Dostana 2008",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Welcome to Sajjanpur",
       "year": "2008",
@@ -1396,7 +1396,8 @@
     "manonaladge",
     "terenaallovehogaya2012",
     "theherosunnydeol",
-    "haaledil"
+    "haaledil",
+    "dostana2008"
   ],
   "accepted": [
     {
