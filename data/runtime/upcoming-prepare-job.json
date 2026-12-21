@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-21T09:30:06.991Z",
   "now": "2026-12-21T09:30:06.991Z",
-  "updatedAt": "2026-12-21T09:36:04.059Z",
-  "expiresAt": "2026-12-21T09:56:04.059Z",
+  "updatedAt": "2026-12-21T09:36:08.958Z",
+  "expiresAt": "2026-12-21T09:56:08.958Z",
   "targetPublishAt": "2026-12-22T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1586,7 +1586,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Ek Hi Raasta { }",
       "year": "1939",
@@ -1619,7 +1619,19 @@
         "score": 115
       },
       "description": ""
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "edn5UwTA9k8",
+        "title": "Ek Hi Raasta {HD} - Hindi Full Movie - Ajay Devgan - Raveena Tandon - (With Eng Subtitles)",
+        "channel": "Shemaroo Movies",
+        "durationSeconds": 8209,
+        "score": 92
+      },
+      "minutes": 137
+    },
+    "itemId": "up-mxx2qia7ufzwpp-ek-hi-raasta"
   },
   "phase": "candidates"
 }
