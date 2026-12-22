@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:28:34.821Z",
-  "expiresAt": "2026-12-22T15:48:34.821Z",
+  "updatedAt": "2026-12-22T15:28:39.679Z",
+  "expiresAt": "2026-12-22T15:48:39.679Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -241,15 +241,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Gangs of Wasseypur",
-      "year": "2012",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Nitin Ki Superhit",
       "year": "",
@@ -1317,7 +1308,8 @@
     "doomfall",
     "phirse2015unreleased",
     "riseofai",
-    "rockstar"
+    "rockstar",
+    "gangsofwasseypur"
   ],
   "accepted": [
     {
@@ -1491,7 +1483,52 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Gangs of Wasseypur",
+      "year": "2012",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Gangs of Wasseypur",
+      "year": "2012",
+      "description": "Gangs of Wasseypur is a 2012 Indian Hindi-language epic crime film directed by Anurag Kashyap, and written by Kashyap and Zeishan Quadri. It precedes Part 2 as the first of the two-part film, centred on the coal mafia of Dhanbad, and the underlying power struggles, politics and vengeance between three crime families…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Anurag Kashyap",
+      "stars": "Manoj Bajpayee, Richa Chadha, Reema Sen, Piyush Mishra, Nawazuddin Siddiqui"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Gangs of Wasseypur",
+      "year": "2012",
+      "runtimeMinutes": 160,
+      "director": "Anurag Kashyap",
+      "stars": "Manoj Bajpayee, Richa Chadha, Reema Sen, Piyush Mishra, Nawazuddin Siddiqui",
+      "overview": "Gangs of Wasseypur is a 2012 Indian Hindi-language epic crime film directed by Anurag Kashyap, and written by Kashyap and Zeishan Quadri. It precedes Part 2 as the first of the two-part film, centred on the coal mafia of Dhanbad, and the underlying power struggles, politics and vengeance between three crime families…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Gangs_of_Wasseypur",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/6a/Gangs_of_Wasseypur_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "5B9d1tpiQNY",
+        "title": "Gangs of Wasseypur (2012) | Official Trailer [HD]",
+        "channel": "Umbrella Entertainment",
+        "durationSeconds": 95,
+        "score": 120
+      },
+      "description": "Watch our new trailer for India crime epic GANGS OF WASSEYPUR \n \nWhen the exiled Shahid Khan crosses the powerful industrialist Ramadhir Singh, it ignites a cycle of revenge that cascades through the generations.\n \nAvailable now to pre-order on Blu-ray from the Umbrella wesbtore!"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
