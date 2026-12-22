@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:29:10.357Z",
-  "expiresAt": "2026-12-22T09:49:10.357Z",
+  "updatedAt": "2026-12-22T09:29:13.613Z",
+  "expiresAt": "2026-12-22T09:49:13.613Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -23,7 +23,7 @@
     "status": "error",
     "summary": {
       "requested": 8,
-      "proposed": 45,
+      "proposed": 77,
       "accepted": 0,
       "rejected": 45,
       "published": 0,
@@ -530,8 +530,299 @@
     ],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [],
-  "proposedCount": 45,
+  "candidates": [
+    {
+      "title": "The Hero Sunny Deol",
+      "year": "2003",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "2035 Steel Superstorm",
+      "year": "",
+      "description": "",
+      "language": "English",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Hollywood"
+      ]
+    },
+    {
+      "title": "New chinese movies 2024",
+      "year": "2024",
+      "description": "",
+      "language": "Chinese",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Joker Bollywood Movie",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Fireworks",
+      "year": "",
+      "description": "",
+      "language": "Japanese",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Ghajini",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "New Anime Movie",
+      "year": "",
+      "description": "",
+      "language": "Japanese",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Jodhaa Akbar",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "The Garden Of Words",
+      "year": "",
+      "description": "",
+      "language": "Japanese",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Sunday",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "The Movie",
+      "year": "",
+      "description": "",
+      "language": "Japanese",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "The Golden Compass",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Suzume",
+      "year": "",
+      "description": "",
+      "language": "Japanese",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "दानव ( )",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Anime movie",
+      "year": "2026",
+      "description": "",
+      "language": "Japanese",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "3D",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "A Whisker Away",
+      "year": "",
+      "description": "",
+      "language": "Japanese",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "A Turtle's Tale: Sammy's Adventures",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "A silent voice",
+      "year": "",
+      "description": "",
+      "language": "Japanese",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Boonie Bears The Hidden Protector",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Your Name",
+      "year": "",
+      "description": "",
+      "language": "Japanese",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "THE Forbidden Kingdom 🐻",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "EP 1–12",
+      "year": "",
+      "description": "",
+      "language": "Japanese",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Saheb",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Premastra",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Express",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Life 2",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "IPS Sathya",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Dashing CM Bharath",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Kingdom",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Odela 3",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Sarrainodu ( ULTRA )",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    }
+  ],
+  "proposedCount": 77,
   "historyKeys": [
     "mughaleazam",
     "humaapkehainkoun",
@@ -1412,7 +1703,44 @@
     "prisonwarrior",
     "mycruelhusband",
     "wemetbyfate",
-    "fightsbreaksphere"
+    "fightsbreaksphere",
+    "theherosunnydeol",
+    "herosunnydeol",
+    "jokerbollywoodmovie",
+    "ghajini",
+    "jodhaaakbar",
+    "sunday",
+    "thegoldencompass",
+    "goldencompass",
+    "2035steelsuperstorm",
+    "दानव",
+    "newchinesemovies2024",
+    "fireworks",
+    "newanimemovie",
+    "thegardenofwords",
+    "gardenofwords",
+    "themovie",
+    "movie",
+    "suzume",
+    "animemovie",
+    "awhiskeraway",
+    "asilentvoice",
+    "yourname",
+    "ep112",
+    "3d",
+    "aturtlestalesammysadventures",
+    "booniebearsthehiddenprotector",
+    "theforbiddenkingdom",
+    "forbiddenkingdom",
+    "saheb",
+    "premastra",
+    "express",
+    "life2",
+    "ipssathya",
+    "dashingcmbharath",
+    "kingdom",
+    "odela3",
+    "sarrainoduultra"
   ],
   "processedKeys": [
     "sholay",
@@ -1522,9 +1850,9 @@
     "L83qMnbJ198",
     "jQ5R5KL7vXU"
   ],
-  "discoveryRounds": 1,
+  "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
   "pending": null,
-  "phase": "discover"
+  "phase": "candidates"
 }
