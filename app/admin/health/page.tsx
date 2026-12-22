@@ -109,6 +109,41 @@ type OpsDigest = {
   priorities: OpsDigestPriority[];
 };
 
+type SystemCheckStatus = "ok" | "warn" | "fail" | "unknown";
+
+type SystemCheck = {
+  id: string;
+  label: string;
+  status: SystemCheckStatus;
+  summary: string;
+  detail?: string;
+  slaHours?: number;
+  lastSuccessAt?: string | null;
+  ageMinutes?: number | null;
+  nextDueAt?: string | null;
+  evidence: string[];
+};
+
+type SystemHealthSnapshot = {
+  generatedAt: string;
+  overall: "healthy" | "degraded" | "down";
+  summary: { ok: number; warn: number; fail: number; unknown: number };
+  checks: SystemCheck[];
+};
+
+const SYSTEM_STATUS_STYLE: Record<SystemCheckStatus, string> = {
+  ok: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
+  warn: "border-amber-500/30 bg-amber-500/10 text-amber-300",
+  fail: "border-red-500/30 bg-red-500/10 text-red-300",
+  unknown: "border-zinc-600 bg-zinc-800 text-zinc-300",
+};
+
+const SYSTEM_OVERALL_STYLE: Record<SystemHealthSnapshot["overall"], string> = {
+  healthy: "border-emerald-500/40 bg-emerald-500/10 text-emerald-300",
+  degraded: "border-amber-500/40 bg-amber-500/10 text-amber-300",
+  down: "border-red-500/40 bg-red-500/10 text-red-300",
+};
+
 const BRAND = "#ff9800";
 
 const TABS: Array<{ id: TabId; label: string }> = [
@@ -166,6 +201,7 @@ export default function LinkHealthPage() {
   const [running, setRunning] = useState(false);
   const [runNote, setRunNote] = useState("");
   const [digest, setDigest] = useState<OpsDigest | null>(null);
+  const [system, setSystem] = useState<SystemHealthSnapshot | null>(null);
   const [briefBusy, setBriefBusy] = useState(false);
 
   const load = useCallback(async (quiet = false) => {
@@ -189,6 +225,14 @@ export default function LinkHealthPage() {
         }
       } catch {
         // The ops brief is optional; never fail the health view over it.
+      }
+      try {
+        const systemResponse = await fetch("/api/ops/health", { cache: "no-store" });
+        if (systemResponse.ok) {
+          setSystem((await systemResponse.json()) as SystemHealthSnapshot);
+        }
+      } catch {
+        // The trust snapshot is optional for the link list itself.
       }
     } catch (err) {
       setError((err as Error).message);
@@ -387,6 +431,87 @@ export default function LinkHealthPage() {
             </div>
           </div>
         </div>
+
+        {/* System trust / watchdog */}
+        {system && (
+          <section className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-4 space-y-3">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <p
+                  className="text-[11px] font-bold uppercase tracking-wider inline-flex items-center gap-1.5"
+                  style={{ color: BRAND }}
+                >
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  System Trust / Watchdog
+                </p>
+                <h2 className="text-lg font-bold text-white mt-1">
+                  {system.overall === "healthy"
+                    ? "Sab subsystems green hain"
+                    : system.overall === "degraded"
+                      ? "System degraded hai - neeche attention items dekho"
+                      : "System down hai - critical checks fail hain"}
+                </h2>
+                <p className="text-xs text-zinc-500 mt-0.5">
+                  Snapshot: {formatDateTime(system.generatedAt)} · ok {system.summary.ok} · warn{" "}
+                  {system.summary.warn} · fail {system.summary.fail} · unknown {system.summary.unknown}
+                </p>
+              </div>
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold uppercase ${SYSTEM_OVERALL_STYLE[system.overall]}`}
+              >
+                {system.overall === "healthy" ? (
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                ) : (
+                  <AlertTriangle className="w-3.5 h-3.5" />
+                )}
+                {system.overall}
+              </span>
+            </div>
+            <ul className="space-y-2">
+              {system.checks.map((check) => (
+                <li
+                  key={check.id}
+                  className="rounded-lg border border-zinc-800 bg-black/30 px-3 py-2"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <span
+                        className={`rounded border px-1.5 py-0.5 text-[10px] font-bold uppercase ${SYSTEM_STATUS_STYLE[check.status]}`}
+                      >
+                        {check.status}
+                      </span>
+                      <p className="text-sm font-semibold text-zinc-100">{check.label}</p>
+                    </div>
+                    <span className="text-[11px] text-zinc-500">
+                      {check.slaHours ? `SLA ${check.slaHours}h` : "outcome check"}
+                      {check.ageMinutes !== null && check.ageMinutes !== undefined
+                        ? ` · last success ${Math.round(check.ageMinutes)}m ago`
+                        : ""}
+                    </span>
+                  </div>
+                  <p className="text-xs text-zinc-300 mt-1">{check.summary}</p>
+                  {check.detail && (
+                    <p className="text-[11px] text-zinc-500 mt-0.5">{check.detail}</p>
+                  )}
+                  {check.evidence.length > 0 && (
+                    <details className="mt-1">
+                      <summary className="cursor-pointer text-[11px] text-zinc-500 hover:text-zinc-300">
+                        Evidence ({check.evidence.length})
+                      </summary>
+                      <ul className="mt-1 space-y-0.5">
+                        {check.evidence.map((line, index) => (
+                          <li key={`${check.id}-${index}`} className="text-[11px] text-zinc-500 break-words">
+                            {line}
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {/* Counters */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">

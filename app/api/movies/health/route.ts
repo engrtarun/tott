@@ -1,29 +1,15 @@
-import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { isAdminRequest } from "@/lib/admin-auth";
+import { isCronRequest } from "@/lib/cron-auth";
 import { getHealthState, runMovieHealthCheck } from "@/lib/movie-health";
 import { runMovieAudit } from "@/lib/movie-audit-run";
+import { movieHealthGate } from "@/lib/system-health";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 const NO_STORE = { "Cache-Control": "no-store" };
-/** The GitHub Action runs daily; skip if a manual run just happened. */
-const CHECK_INTERVAL_MS = 20 * 60 * 60 * 1000;
-
-function isCronRequest(request: Request): boolean {
-  const expected = process.env.CRON_SECRET;
-  if (!expected) return false;
-  const header = request.headers.get("authorization") ?? "";
-  const supplied = header.startsWith("Bearer ") ? header.slice(7) : "";
-  if (!supplied || supplied.length !== expected.length) return false;
-  try {
-    return timingSafeEqual(Buffer.from(supplied), Buffer.from(expected));
-  } catch {
-    return false;
-  }
-}
 
 /**
  * Dead-link monitor entry point. Cron (GitHub Action) and the admin panel both
@@ -49,10 +35,14 @@ export async function POST(request: Request) {
 
   if (cron && !force) {
     const state = await getHealthState();
-    const started = state.lastRun?.startedAt ? Date.parse(state.lastRun.startedAt) : NaN;
-    if (Number.isFinite(started) && Date.now() - started < CHECK_INTERVAL_MS) {
+    const decision = movieHealthGate({
+      now: Date.now(),
+      lastStartedAt: state.lastRun?.startedAt,
+      lastChecked: state.lastRun?.checked,
+    });
+    if (!decision.due) {
       return NextResponse.json(
-        { ok: true, skipped: "Last link check was under 20 hours ago." },
+        { ok: true, skipped: decision.skipped, nextAt: decision.nextAt },
         { headers: NO_STORE },
       );
     }

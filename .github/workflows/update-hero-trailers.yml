@@ -2,13 +2,14 @@ name: Refresh hero trailers
 
 on:
   schedule:
-    # Every 12 hours; /api/hero/refresh only acts once per 48 hours, so the
-    # effective automatic cadence is every 2 days.
+    # Backup trigger only: the Cloudflare Worker tott-cron-scheduler calls
+    # /api/hero/refresh hourly. This endpoint acts once per ~20h after a
+    # healthy run and retries sooner after failures, so a missed run recovers.
     - cron: "0 */12 * * *"
   workflow_dispatch:
     inputs:
       force:
-        description: "Run even if the last refresh was under 48 hours ago"
+        description: "Run even if the last refresh is still fresh"
         type: boolean
         default: false
 

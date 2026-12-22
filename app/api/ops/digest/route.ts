@@ -1,27 +1,15 @@
-import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { isAdminRequest } from "@/lib/admin-auth";
+import { isCronRequest } from "@/lib/cron-auth";
 import { getOpsDigest, runOpsDigest } from "@/lib/ops-digest-run";
 import { storageKind } from "@/lib/hero-store";
+import { opsDigestGate } from "@/lib/system-health";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 const NO_STORE = { "Cache-Control": "no-store" };
-
-function isCronRequest(request: Request): boolean {
-  const expected = process.env.CRON_SECRET;
-  if (!expected) return false;
-  const header = request.headers.get("authorization") ?? "";
-  const supplied = header.startsWith("Bearer ") ? header.slice(7) : "";
-  if (!supplied || supplied.length !== expected.length) return false;
-  try {
-    return timingSafeEqual(Buffer.from(supplied), Buffer.from(expected));
-  } catch {
-    return false;
-  }
-}
 
 /** Latest saved AI Ops Brief for the admin health dashboard. */
 export async function GET(request: Request) {
@@ -66,6 +54,21 @@ export async function POST(request: Request) {
       : cron
         ? "cron"
         : "admin";
+  // Scheduled ticks generate the brief at most once per 20 hours. A manual
+  // admin click or an explicit force payload always regenerates it.
+  if (cron && !admin && body.force !== true) {
+    const existing = await getOpsDigest();
+    const decision = opsDigestGate({
+      now: Date.now(),
+      lastGeneratedAt: existing?.generatedAt,
+    });
+    if (!decision.due) {
+      return NextResponse.json(
+        { ok: true, skipped: decision.skipped, nextAt: decision.nextAt },
+        { headers: NO_STORE },
+      );
+    }
+  }
   // Only an admin session may run without saving; cron always persists.
   const dryRun = admin && body.dryRun === true;
 

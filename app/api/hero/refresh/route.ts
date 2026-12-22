@@ -1,29 +1,16 @@
-import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { isAdminRequest } from "@/lib/admin-auth";
+import { isCronRequest } from "@/lib/cron-auth";
 import { runHeroRefresh } from "@/lib/hero-refresh";
 import { getLastRun, storageKind } from "@/lib/hero-store";
 import { getSettingsView } from "@/lib/settings-store";
+import { heroRefreshGate } from "@/lib/system-health";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 const NO_STORE = { "Cache-Control": "no-store" };
-const REFRESH_INTERVAL_MS = 48 * 60 * 60 * 1000;
-
-function isCronRequest(request: Request): boolean {
-  const expected = process.env.CRON_SECRET;
-  if (!expected) return false;
-  const header = request.headers.get("authorization") ?? "";
-  const supplied = header.startsWith("Bearer ") ? header.slice(7) : "";
-  if (!supplied || supplied.length !== expected.length) return false;
-  try {
-    return timingSafeEqual(Buffer.from(supplied), Buffer.from(expected));
-  } catch {
-    return false;
-  }
-}
 
 export async function POST(request: Request) {
   const cron = isCronRequest(request);
@@ -61,22 +48,22 @@ export async function POST(request: Request) {
       );
     }
 
-    // Scheduled runs happen every 12 hours but only act once per 48 hours so a
-    // manual "Run now" is never followed by an immediate automatic re-run.
+    // Scheduled refresh runs daily once a healthy refresh is 20 hours old.
+    // Failed runs retry after 3 hours and provider-rate-limited runs after 6,
+    // so a bad AI morning does not leave the carousel untouched for two days.
     if (!force) {
       // Only hero-kind runs gate this refresh: dead-link and movie-audit runs
-      // share the activity log and must not keep resetting the 48h timer.
+      // share the activity log and must not keep resetting the timer.
       const last = await getLastRun("hero");
-      const finishedAt = last?.finishedAt ? Date.parse(last.finishedAt) : Number.NaN;
-      const elapsed = Number.isFinite(finishedAt) ? Date.now() - finishedAt : Number.POSITIVE_INFINITY;
-      if (elapsed < REFRESH_INTERVAL_MS) {
-        const remainingMs = REFRESH_INTERVAL_MS - elapsed;
-        const remainingHours = Math.max(1, Math.round(remainingMs / (60 * 60 * 1000)));
+      const decision = heroRefreshGate({
+        now: Date.now(),
+        lastFinishedAt: last?.finishedAt,
+        lastStatus: last?.status,
+        providerError: last?.providerError,
+      });
+      if (!decision.due) {
         return NextResponse.json(
-          {
-            ok: true,
-            skipped: `Last refresh was less than 48 hours ago. Next automatic refresh in about ${remainingHours} hour(s).`,
-          },
+          { ok: true, skipped: decision.skipped, nextAt: decision.nextAt },
           { headers: NO_STORE },
         );
       }
