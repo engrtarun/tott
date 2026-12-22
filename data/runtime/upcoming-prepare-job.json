@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:26:50.555Z",
-  "expiresAt": "2026-12-22T09:46:50.555Z",
+  "updatedAt": "2026-12-22T09:26:53.885Z",
+  "expiresAt": "2026-12-22T09:46:53.885Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1475,7 +1475,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Joker",
       "year": "2012",
@@ -1508,7 +1508,19 @@
         "score": 110
       },
       "description": "UTV Motion Pictures presents\nCapeOfGoodFilms \nIn association with Three's Company. \n\"Joker\"\n\nProduced by Farah Khan, Cape of Good Films. \n\nDirected by Shirish Kunder\nStarring - Akshay Kumar, Sonakshi Sinha, \nMinisha Lamba, Shreyas Talpade. \n\nRelease date - 31 August 2012\n\nWebsite: WWW.CapeofgoodFilms.CA\nFB: https://m.facebook.com/CapeOfGoodFilms\nTWITTER: https://twitter.com/CapeOfGoodFilm?s=09\n\n#JokertheFilm #AkshayKumar"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "rhObMDH45Fw",
+        "title": "Joker Full hindi movie 2012 | Akshay Kumar | Sunakshi Sihna |",
+        "channel": "Pak Channel",
+        "durationSeconds": 6188,
+        "score": 100
+      },
+      "minutes": 103
+    },
+    "itemId": "up-mxyhx11fdgeiz4-joker"
   },
   "phase": "candidates"
 }
