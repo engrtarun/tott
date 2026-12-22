@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T16:37:21.883Z",
   "now": "2026-12-22T16:37:21.883Z",
-  "updatedAt": "2026-12-22T16:45:59.611Z",
-  "expiresAt": "2026-12-22T17:05:59.611Z",
+  "updatedAt": "2026-12-22T16:46:02.434Z",
+  "expiresAt": "2026-12-22T17:06:02.434Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 1,
   "wantFromModel": 9,
@@ -25,11 +25,23 @@
       "requested": 1,
       "proposed": 4,
       "accepted": 0,
-      "rejected": 0,
+      "rejected": 1,
       "published": 0,
       "failed": 0
     },
-    "items": [],
+    "items": [
+      {
+        "title": "Kabhi Alvida Naa Kehna",
+        "year": "2006",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie wfBfl7bijOk: metadata unavailable",
+        "failures": [
+          "movie wfBfl7bijOk: metadata unavailable",
+          "movie 5ea1DqRkQC4: metadata unavailable"
+        ],
+        "trailerVideoId": "h9fIHRGZKM0"
+      }
+    ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
@@ -1016,52 +1028,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Kabhi Alvida Naa Kehna",
-      "year": "2006",
-      "description": "A married couple's lives intersect with two other people, leading to complex emotional entanglements.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Karan Johar",
-      "stars": "Shah Rukh Khan, Rani Mukerji"
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "Kabhi Alvida Naa Kehna",
-      "year": "2006",
-      "description": "Kabhi Alvida Naa Kehna (transl. Never Say Goodbye), also abbreviated as KANK, is a 2006 Indian Hindi-language romantic drama film written and directed by Karan Johar and produced by Hiroo Yash Johar under Dharma Productions. The film stars Amitabh Bachchan, Shah Rukh Khan, Abhishek Bachchan, Rani Mukerji, Preity Zinta…",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Karan Johar",
-      "stars": "Shah Rukh Khan, Rani Mukerji"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Kabhi Alvida Naa Kehna",
-      "year": "2006",
-      "runtimeMinutes": 192,
-      "director": "Karan Johar",
-      "overview": "Kabhi Alvida Naa Kehna (transl. Never Say Goodbye), also abbreviated as KANK, is a 2006 Indian Hindi-language romantic drama film written and directed by Karan Johar and produced by Hiroo Yash Johar under Dharma Productions. The film stars Amitabh Bachchan, Shah Rukh Khan, Abhishek Bachchan, Rani Mukerji, Preity Zinta…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Kabhi_Alvida_Naa_Kehna",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/7d/Kabhi_Alvida_Naa_Kehna.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "h9fIHRGZKM0",
-        "title": "Kabhi Alvida Naa Kehna - Official Trailer",
-        "channel": "Dharma Productions",
-        "durationSeconds": 208,
-        "score": 110
-      },
-      "description": "Review : Kabhi Alvida Naa Kehna is an outstanding film from the writing, performance and execution point of view - Taran Adarsh\n\nWatch some of your favourite Dharma movies from 26th January, 2014 to 2nd February, 2014 at a reduced price on iTunes!\n\nThe films available for download on iTunes:\n\nFor fans in India\nhttp://bit.ly/KANK-iTunes\n\nFor fans in US\nhttp://bit.ly/KANK-iTunes-US\n\nFor fans in UK\nhttp://bit.ly/KANK-iTunes-UK\n\nNow available on Facebook:\nhttp://bit.ly/KANK-Facebook\n\nKabhi Alvida Na"
-    }
-  },
+  "pending": null,
   "phase": "candidates"
 }
