@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:31:32.044Z",
-  "expiresAt": "2026-12-22T09:51:32.044Z",
+  "updatedAt": "2026-12-22T09:31:36.807Z",
+  "expiresAt": "2026-12-22T09:51:36.807Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -769,15 +769,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Saheb",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Premastra",
       "year": "",
@@ -1839,7 +1830,8 @@
     "booniebearsthehiddenprotector",
     "yourname",
     "theforbiddenkingdom",
-    "ep112"
+    "ep112",
+    "saheb"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1905,6 +1897,48 @@
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Saheb",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Saheb",
+      "year": "1981",
+      "description": "Saheb is a 1981 Indian Bengali-language sports drama film co-written and directed by Bijoy Bose. Produced by Shyamal Chatterjee under the banner of Basanta Pictures in their first venture, the film is based on a radio play of the same name written by Ranjan Roy. It stars Tapas Paul in the titular role, alongside Utpal…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Bijoy Bose {{Infobox | decat = yes | child = yes"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Saheb",
+      "year": "1981",
+      "runtimeMinutes": 122,
+      "director": "Bijoy Bose {{Infobox | decat = yes | child = yes",
+      "overview": "Saheb is a 1981 Indian Bengali-language sports drama film co-written and directed by Bijoy Bose. Produced by Shyamal Chatterjee under the banner of Basanta Pictures in their first venture, the film is based on a radio play of the same name written by Ranjan Roy. It stars Tapas Paul in the titular role, alongside Utpal…",
+      "language": "Bengali",
+      "url": "https://en.wikipedia.org/wiki/Saheb_(1981_film)"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "EjmZQkSYqss",
+        "title": "SAHEB | Official Trailer | 8th Feb 2019 | Malhar Thakar | Gujarati Upcoming Film",
+        "channel": "Gujju Bablo Entertainment",
+        "durationSeconds": 188,
+        "score": 110
+      },
+      "description": "આવી ગયું છે 'સાહેબ' નું ટ્રેલર....!  એન્ટરટેઇનમેન્ટ પાક્કા પાયે... \nજુઓ, શેર કરો ને મોજ કરો......|\n\nDirected by : Shailesh Prajapati \n\nCast : Malhar Thakar, Kinjal Rajpriya, Nisarg Trivedi, Archan Trivedi \n\nReleasing on 8th February 2019\n\n#SahebFilm #NewGujaratiMovies #MalharThakar\n \n#SAHEB #SahebFilm #Trailer #SahebTrailer #TrailerOutNow #MalharThakar #KinjalRajpriya  #DwarkeshMotionPicture #SparshFilms #TicketWindowEntertainment #GujaratiFilm #8thFeb #MalharThakarNewUpcomingFilm #ChaalJeeviLai"
+    }
+  },
   "phase": "candidates"
 }
