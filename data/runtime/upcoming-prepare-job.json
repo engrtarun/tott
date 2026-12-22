@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:25:52.507Z",
-  "expiresAt": "2026-12-22T09:45:52.507Z",
+  "updatedAt": "2026-12-22T09:25:55.511Z",
+  "expiresAt": "2026-12-22T09:45:55.511Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 45,
       "accepted": 0,
-      "rejected": 17,
+      "rejected": 18,
       "published": 0,
       "failed": 0
     },
@@ -230,20 +230,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Pyar Ka Comeback 【\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Players 2012",
+        "year": "2012",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Players 2012\" (2012) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Players 2012\" (2012) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Players 2012",
-      "year": "2012",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Troll",
       "year": "",
@@ -1392,7 +1392,8 @@
     "sizezero",
     "firstlove",
     "rebels",
-    "pyarkacomeback"
+    "pyarkacomeback",
+    "players2012"
   ],
   "accepted": [],
   "usedVideoIds": [
