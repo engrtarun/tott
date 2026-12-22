@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:28:11.520Z",
-  "expiresAt": "2026-12-22T15:48:11.520Z",
+  "updatedAt": "2026-12-22T15:28:15.988Z",
+  "expiresAt": "2026-12-22T15:48:15.988Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 41,
       "accepted": 2,
-      "rejected": 12,
+      "rejected": 13,
       "published": 0,
       "failed": 0
     },
@@ -178,22 +178,19 @@
         "failures": [
           "no matching trailer found on YouTube"
         ]
+      },
+      {
+        "title": "-70° ICE AGE",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"-70° ICE AGE\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"-70° ICE AGE\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "-70° ICE AGE",
-      "year": "",
-      "description": "",
-      "language": "English",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Hollywood"
-      ]
-    },
     {
       "title": "Jazba",
       "year": "2015",
@@ -1313,7 +1310,8 @@
     "2035steelsuperstorm",
     "tamasha",
     "2030megastorm",
-    "luckynotimeforlovehindiromantic"
+    "luckynotimeforlovehindiromantic",
+    "70iceage"
   ],
   "accepted": [
     {
