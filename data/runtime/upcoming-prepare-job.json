@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:28:00.651Z",
-  "expiresAt": "2026-12-22T09:48:00.651Z",
+  "updatedAt": "2026-12-22T09:28:04.340Z",
+  "expiresAt": "2026-12-22T09:48:04.340Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 45,
       "accepted": 0,
-      "rejected": 36,
+      "rejected": 37,
       "published": 0,
       "failed": 0
     },
@@ -431,6 +431,18 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Aatank 2\" (2016) on Wikipedia"
         ]
+      },
+      {
+        "title": "Mohenjo Daro",
+        "year": "2016",
+        "action": "rejected",
+        "reason": "Asset gate rejected: imdb 709x1024 ref (quality 82): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message; wikipedia 263x379 ref (quality 58): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "imdb 709x1024 ref (quality 82): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message; wikipedia 263x379 ref (quality 58): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "UPZ5FKEB02I",
+        "movieVideoId": "XclY-iHbnlc"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1495,61 +1507,6 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Mohenjo Daro",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Mohenjo Daro",
-      "year": "2016",
-      "description": "Mohenjo Daro is a 2016 Indian Hindi-language period action-adventure film written and directed by Ashutosh Gowariker. It was produced by Siddharth Roy Kapur for UTV Motion Pictures and The Walt Disney Company India and Sunita Gowariker for Ashutosh Gowariker Productions (AGPPL), and stars Hrithik Roshan and Pooja…",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Ashutosh Gowariker"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Mohenjo Daro",
-      "year": "2016",
-      "runtimeMinutes": 169,
-      "director": "Ashutosh Gowariker",
-      "overview": "Mohenjo Daro is a 2016 Indian Hindi-language period action-adventure film written and directed by Ashutosh Gowariker. It was produced by Siddharth Roy Kapur for UTV Motion Pictures and The Walt Disney Company India and Sunita Gowariker for Ashutosh Gowariker Productions (AGPPL), and stars Hrithik Roshan and Pooja…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Mohenjo_Daro_(film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/e/e4/Mohenjo_Daro_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "UPZ5FKEB02I",
-        "title": "Mohenjo Daro | Official Trailer | Hrithik Roshan & Pooja Hegde | In Cinemas Aug 12",
-        "channel": "UTV Motion Pictures",
-        "durationSeconds": 211,
-        "score": 110
-      },
-      "description": "UTV Motion Pictures and Ashutosh Gowariker Productions Present Mohenjo Daro starring Hrithik Roshan and Pooja Hegde The film is directed by Ashutosh Gowariker and releases on August 12, 2016. \n\nDuring the Pre-historic Indus Valley, in 2016 BC, the evil greed of a man is about to destroy one of the oldest cities in the ancient world, Mohenjo Daro. A young indigo farmer, Sarman, enters the city and meets Chaani, the daughter of the Priest, predicted to be the Origin of a New Society. Sarman, in hi"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "XclY-iHbnlc",
-        "title": "Mohenjo Daro (2016) Full Movie | Hrithik Roshan | Pooja Hegde | HD",
-        "channel": "Revere Records",
-        "durationSeconds": 9716,
-        "score": 100
-      },
-      "minutes": 162
-    },
-    "itemId": "up-mxyhx11fdgeiz4-mohenjo-daro"
-  },
+  "pending": null,
   "phase": "candidates"
 }
