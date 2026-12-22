@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T16:37:21.883Z",
   "now": "2026-12-22T16:37:21.883Z",
-  "updatedAt": "2026-12-22T16:47:08.768Z",
-  "expiresAt": "2026-12-22T17:07:08.768Z",
+  "updatedAt": "2026-12-22T16:47:12.832Z",
+  "expiresAt": "2026-12-22T17:07:12.832Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 1,
   "wantFromModel": 9,
@@ -25,7 +25,7 @@
       "requested": 1,
       "proposed": 22,
       "accepted": 0,
-      "rejected": 14,
+      "rejected": 15,
       "published": 0,
       "failed": 0
     },
@@ -186,20 +186,19 @@
           "trailer tOAbpHEjXeA: metadata unavailable",
           "trailer cjkJe__s314: metadata unavailable"
         ]
+      },
+      {
+        "title": "Chakravyuh {चक्रव्यूह}",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Chakravyuh {चक्रव्यूह}\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Chakravyuh {चक्रव्यूह}\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Chakravyuh {चक्रव्यूह}",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Joker Bollywood Movie",
       "year": "",
@@ -1162,7 +1161,8 @@
     "arrahmanmusicalhit",
     "joker",
     "terenaallovehogaya2012",
-    "agneepath"
+    "agneepath",
+    "chakravyuhचक्रव्यूह"
   ],
   "accepted": [],
   "usedVideoIds": [
