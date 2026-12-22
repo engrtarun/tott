@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:29:52.546Z",
-  "expiresAt": "2026-12-22T15:49:52.546Z",
+  "updatedAt": "2026-12-22T15:29:57.099Z",
+  "expiresAt": "2026-12-22T15:49:57.099Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 41,
       "accepted": 3,
-      "rejected": 26,
+      "rejected": 27,
       "published": 0,
       "failed": 0
     },
@@ -323,20 +323,20 @@
           "trailer YjjCmUVS5A4: metadata unavailable",
           "trailer OEMav_aOq-U: metadata unavailable"
         ]
+      },
+      {
+        "title": "Chanda Taare - Yaadein 2001",
+        "year": "2001",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Chanda Taare - Yaadein 2001\" (2001) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Chanda Taare - Yaadein 2001\" (2001) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Chanda Taare - Yaadein 2001",
-      "year": "2001",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Oye Lucky! Lucky Oye!",
       "year": "2008",
@@ -1332,7 +1332,8 @@
     "hello",
     "haaledil",
     "sonamkapoorimrankhan",
-    "ghanchakkar"
+    "ghanchakkar",
+    "chandataareyaadein2001"
   ],
   "accepted": [
     {
