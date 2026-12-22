@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:28:39.271Z",
-  "expiresAt": "2026-12-22T09:48:39.271Z",
+  "updatedAt": "2026-12-22T09:28:42.545Z",
+  "expiresAt": "2026-12-22T09:48:42.545Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 45,
       "accepted": 0,
-      "rejected": 39,
+      "rejected": 40,
       "published": 0,
       "failed": 0
     },
@@ -467,6 +467,18 @@
         ],
         "trailerVideoId": "VM-zVGdg8x8",
         "movieVideoId": "utV17c-KwOA"
+      },
+      {
+        "title": "Housefull 3",
+        "year": "2016",
+        "action": "rejected",
+        "reason": "Asset gate rejected: imdb: poster reference image is too large; wikipedia 262x378 ref (quality 48): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "imdb: poster reference image is too large; wikipedia 262x378 ref (quality 48): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "yvFceyyEqlM",
+        "movieVideoId": "UMe0mz7kRr0"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1507,62 +1519,6 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Housefull 3",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Housefull 3",
-      "year": "2016",
-      "description": "Housefull 3 is a 2016 Indian Hindi-language action comedy film co-written and directed by Sajid-Farhad and produced by Nadiadwala Grandson Entertainment. It is the third installment of the Housefull series and stars an ensemble cast consisting of Akshay Kumar, Abhishek Bachchan, Riteish Deshmukh, Jacqueline Fernandez…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Sajid-Farhad"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Housefull 3",
-      "year": "2016",
-      "runtimeMinutes": 134,
-      "director": "Sajid-Farhad",
-      "overview": "Housefull 3 is a 2016 Indian Hindi-language action comedy film co-written and directed by Sajid-Farhad and produced by Nadiadwala Grandson Entertainment. It is the third installment of the Housefull series and stars an ensemble cast consisting of Akshay Kumar, Abhishek Bachchan, Riteish Deshmukh, Jacqueline Fernandez…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Housefull_3",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/a4/Akshay_Kumar%27s_Housefull_3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "yvFceyyEqlM",
-        "title": "Housefull 3 Official Trailer (2016)",
-        "channel": "Saga Films",
-        "durationSeconds": 184,
-        "score": 110
-      },
-      "description": ""
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "UMe0mz7kRr0",
-        "title": "HOUSEFULL 3 Full Movie | Akshay, Abhishek, Riteish, Jacqueline | Super Hit Comedy Film",
-        "channel": "Eros Universe Big Picture",
-        "durationSeconds": 7735,
-        "score": 100
-      },
-      "minutes": 129
-    },
-    "itemId": "up-mxyhx11fdgeiz4-housefull-3"
-  },
+  "pending": null,
   "phase": "candidates"
 }
