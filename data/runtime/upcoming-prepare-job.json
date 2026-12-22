@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:35:56.970Z",
-  "expiresAt": "2026-12-22T15:55:56.970Z",
+  "updatedAt": "2026-12-22T15:36:26.130Z",
+  "expiresAt": "2026-12-22T15:56:26.130Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 73,
       "accepted": 7,
-      "rejected": 65,
+      "rejected": 66,
       "published": 0,
       "failed": 0
     },
@@ -779,21 +779,19 @@
         "poster": "/api/artwork/posters/up-mxyuv8ddkvljg4-the-golden-compass.jpg",
         "trailerVideoId": "LHYoOGfBObU",
         "movieVideoId": "UgdYBK1dnr0"
+      },
+      {
+        "title": "Mautnama",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Mautnama\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Mautnama\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [
-    {
-      "title": "Mautnama",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    }
-  ],
+  "candidates": [],
   "proposedCount": 73,
   "historyKeys": [
     "mughaleazam",
@@ -1766,7 +1764,8 @@
     "kiandka",
     "johnabrahamblockbusteractiondishoom2016",
     "bombayvelvet",
-    "thegoldencompass"
+    "thegoldencompass",
+    "mautnama"
   ],
   "accepted": [
     {
@@ -2210,6 +2209,6 @@
   "discoveryExhausted": false,
   "upgradedIds": [],
   "pending": null,
-  "phase": "candidates",
+  "phase": "upgrades",
   "posterFallbackUsed": true
 }
