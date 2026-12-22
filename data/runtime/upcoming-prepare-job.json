@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:24:28.314Z",
-  "expiresAt": "2026-12-22T09:44:28.314Z",
+  "updatedAt": "2026-12-22T09:24:31.340Z",
+  "expiresAt": "2026-12-22T09:44:31.340Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 13,
       "accepted": 0,
-      "rejected": 7,
+      "rejected": 8,
       "published": 0,
       "failed": 0
     },
@@ -107,6 +107,18 @@
         "failures": [
           "no matching trailer found on YouTube"
         ]
+      },
+      {
+        "title": "Amar Akbar Anthony",
+        "year": "1977",
+        "action": "rejected",
+        "reason": "Asset gate rejected: imdb 1085x1500 ref (quality 82): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message; wikipedia 263x378 ref (quality 53): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "imdb 1085x1500 ref (quality 82): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message; wikipedia 263x378 ref (quality 53): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "pi7dpC0ZeYI",
+        "movieVideoId": "EFUIquMGtRY"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1092,65 +1104,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Amar Akbar Anthony",
-      "year": "1977",
-      "description": "Three brothers, separated in childhood, reunite as adults with contrasting lives.",
-      "language": "Hindi",
-      "genre": "Comedy",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Manmohan Desai",
-      "stars": "Rishi Kapoor, Amitabh Bachchan"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Amar Akbar Anthony",
-      "year": "1977",
-      "description": "Amar Akbar Anthony is a 1977 Indian Hindi-language masala film directed and produced by Manmohan Desai and written by Kader Khan. Released in India on 27 May 1977, the film stars an ensemble cast of Vinod Khanna, Rishi Kapoor, Amitabh Bachchan, Neetu Singh, Parveen Babi, Shabana Azmi, Nirupa Roy and Pran. The plot…",
-      "language": "Hindi",
-      "genre": "Comedy",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Manmohan Desai",
-      "stars": "Rishi Kapoor, Amitabh Bachchan"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Amar Akbar Anthony",
-      "year": "1977",
-      "runtimeMinutes": 184,
-      "director": "Manmohan Desai",
-      "overview": "Amar Akbar Anthony is a 1977 Indian Hindi-language masala film directed and produced by Manmohan Desai and written by Kader Khan. Released in India on 27 May 1977, the film stars an ensemble cast of Vinod Khanna, Rishi Kapoor, Amitabh Bachchan, Neetu Singh, Parveen Babi, Shabana Azmi, Nirupa Roy and Pran. The plot…",
-      "language": "Hindi Urdu",
-      "genre": "Feature Film Soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Amar_Akbar_Anthony",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/0/09/Amar_Akbar_Anthony_1977_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "pi7dpC0ZeYI",
-        "title": "Amar Akbar Anthony Trailer",
-        "channel": "Namit Kotak",
-        "durationSeconds": 130,
-        "score": 105
-      },
-      "description": ""
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "EFUIquMGtRY",
-        "title": "Amar Akbar Anthony (1977) – अमिताभ, ऋषि और विनोद खन्ना की सुपरहिट फ़िल्म! - Full Movie HD",
-        "channel": "Deewana Films",
-        "durationSeconds": 10088,
-        "score": 100
-      },
-      "minutes": 168
-    },
-    "itemId": "up-mxyhx11fdgeiz4-amar-akbar-anthony"
-  },
+  "pending": null,
   "phase": "candidates"
 }
