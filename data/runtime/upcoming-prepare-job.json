@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:32:28.208Z",
-  "expiresAt": "2026-12-22T15:52:28.208Z",
+  "updatedAt": "2026-12-22T15:32:32.500Z",
+  "expiresAt": "2026-12-22T15:52:32.500Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 73,
       "accepted": 3,
-      "rejected": 49,
+      "rejected": 50,
       "published": 0,
       "failed": 0
     },
@@ -570,20 +570,19 @@
           "movie 6pg_Xd3iaNw: metadata unavailable"
         ],
         "trailerVideoId": "PK9JdNefc18"
+      },
+      {
+        "title": "Crazy Buddha",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Crazy Buddha\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Crazy Buddha\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Crazy Buddha",
-      "year": "",
-      "description": "",
-      "language": "Chinese",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Mission Istaanbul",
       "year": "",
@@ -1717,7 +1716,8 @@
     "returnofheroes",
     "guzarishghajini",
     "fightsbreaksphere",
-    "hariputtar"
+    "hariputtar",
+    "crazybuddha"
   ],
   "accepted": [
     {
