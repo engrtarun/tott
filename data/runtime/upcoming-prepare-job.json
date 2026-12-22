@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:28:14.151Z",
-  "expiresAt": "2026-12-22T09:48:14.151Z",
+  "updatedAt": "2026-12-22T09:28:16.970Z",
+  "expiresAt": "2026-12-22T09:48:16.970Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 45,
       "accepted": 0,
-      "rejected": 37,
+      "rejected": 38,
       "published": 0,
       "failed": 0
     },
@@ -443,6 +443,18 @@
         ],
         "trailerVideoId": "UPZ5FKEB02I",
         "movieVideoId": "XclY-iHbnlc"
+      },
+      {
+        "title": "Madaari",
+        "year": "2016",
+        "action": "rejected",
+        "reason": "Asset gate rejected: imdb 831x1200 ref (quality 82): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message; wikipedia 263x380 ref (quality 53): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "imdb 831x1200 ref (quality 82): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message; wikipedia 263x380 ref (quality 53): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "qBbkBerSQms",
+        "movieVideoId": "TNv_F12btBE"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1499,60 +1511,6 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Madaari",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Madaari",
-      "year": "2016",
-      "description": "Madaari (transl. Puppeteer) is a 2016 Indian Hindi-language drama thriller film directed by Nishikant Kamat, in his final film as a director before his death in 2020. The film stars Irrfan Khan, Vishesh Bansal, Jimmy Shergill, Tushar Dalvi and Nitesh Pandey. It was released on 22 July 2016 and received positive…",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Nishikant Kamat"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Madaari",
-      "year": "2016",
-      "director": "Nishikant Kamat",
-      "overview": "Madaari (transl. Puppeteer) is a 2016 Indian Hindi-language drama thriller film directed by Nishikant Kamat, in his final film as a director before his death in 2020. The film stars Irrfan Khan, Vishesh Bansal, Jimmy Shergill, Tushar Dalvi and Nitesh Pandey. It was released on 22 July 2016 and received positive reviews…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Madaari_(2016_film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/61/Madaari_-_2016_Movie_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "qBbkBerSQms",
-        "title": "Madaari Trailer - Irrfan Khan | Vishesh Bhansal | Jimmy Sheirgill | Based On Real Event",
-        "channel": "Bollywood Trailers",
-        "durationSeconds": 67,
-        "score": 115
-      },
-      "description": "Subscribe for More Hindi Bollywood Movie Trailers - https://bit.ly/BollywoodTrailers\n\nCredits -\n\nFull Movie Name: Madaari (2016)\nDirector: Nishikant Kamat\nProducer: Shailesh Singh, Madan Paliwal, Sutapa Sikdar, Shailja Kejriwal\n\nCast: -\nIrrfan Khan as Nirmal Kumar\nJimmy Sheirgill as Nachiket Verma\nTushar Dalvi as Prashant Goswami\nVishesh Bansal as Rohan Goswami\nNitesh Pandey as Sanjay Jagtap\nSadhil Kapoor as Cheeku\nUday Tikekar as Rathor\nAyesha Raza as Jaya Verma\n\n#Madaari #MadaariMovie #IrrfanK"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "TNv_F12btBE",
-        "title": "Madaari 2016 Thriller Hindi Full Movie 4k | Irrfan Khan, Jimmy Sheirgill | Superhit Bollywood Film",
-        "channel": "Ultra 4K Movies",
-        "durationSeconds": 8430,
-        "score": 100
-      },
-      "minutes": 141
-    },
-    "itemId": "up-mxyhx11fdgeiz4-madaari"
-  },
+  "pending": null,
   "phase": "candidates"
 }
