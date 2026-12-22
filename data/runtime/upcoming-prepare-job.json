@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:30:26.864Z",
-  "expiresAt": "2026-12-22T15:50:26.864Z",
+  "updatedAt": "2026-12-22T15:30:31.378Z",
+  "expiresAt": "2026-12-22T15:50:31.378Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 41,
       "accepted": 3,
-      "rejected": 32,
+      "rejected": 33,
       "published": 0,
       "failed": 0
     },
@@ -395,20 +395,23 @@
           "movie oNBbTvq5PO4: metadata unavailable"
         ],
         "trailerVideoId": "qBbkBerSQms"
+      },
+      {
+        "title": "2016 The End",
+        "year": "2017",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer VM-zVGdg8x8: metadata unavailable",
+        "failures": [
+          "trailer VM-zVGdg8x8: metadata unavailable",
+          "trailer SC19UH-pIdI: metadata unavailable",
+          "trailer PoQ_HUwkdq4: metadata unavailable",
+          "trailer XXxJ-s3gaSA: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "2016 The End",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Mohenjo Daro",
       "year": "2016",
@@ -1356,7 +1359,8 @@
     "yuvvraaj",
     "sunday",
     "aatank2",
-    "madaari"
+    "madaari",
+    "2016theend"
   ],
   "accepted": [
     {
