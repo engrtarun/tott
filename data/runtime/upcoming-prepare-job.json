@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T16:37:21.883Z",
   "now": "2026-12-22T16:37:21.883Z",
-  "updatedAt": "2026-12-22T16:47:32.154Z",
-  "expiresAt": "2026-12-22T17:07:32.154Z",
+  "updatedAt": "2026-12-22T16:47:35.855Z",
+  "expiresAt": "2026-12-22T17:07:35.855Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 1,
   "wantFromModel": 9,
@@ -25,7 +25,7 @@
       "requested": 1,
       "proposed": 22,
       "accepted": 0,
-      "rejected": 21,
+      "rejected": 22,
       "published": 0,
       "failed": 0
     },
@@ -255,21 +255,23 @@
           "trailer S0sQZsJepUw: metadata unavailable",
           "trailer 8Oubm_dXnEs: metadata unavailable"
         ]
+      },
+      {
+        "title": "Oye Lucky! Lucky Oye!",
+        "year": "2008",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer Siq5wdFuOt4: metadata unavailable",
+        "failures": [
+          "trailer Siq5wdFuOt4: metadata unavailable",
+          "trailer jMtwDet9J8o: metadata unavailable",
+          "trailer O-O4GjCbDeY: metadata unavailable",
+          "trailer b4mqLU6nVDo: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [
-    {
-      "title": "Oye Lucky! Lucky Oye!",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    }
-  ],
+  "candidates": [],
   "proposedCount": 22,
   "historyKeys": [
     "mughaleazam",
@@ -1175,7 +1177,8 @@
     "godtussigreatho",
     "guzarishghajini",
     "wanted",
-    "missionistaanbul"
+    "missionistaanbul",
+    "oyeluckyluckyoye"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1256,5 +1259,5 @@
   "discoveryExhausted": false,
   "upgradedIds": [],
   "pending": null,
-  "phase": "candidates"
+  "phase": "discover"
 }
