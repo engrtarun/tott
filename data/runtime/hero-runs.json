@@ -1,5 +1,270 @@
 [
   {
+    "id": "3ac284af-67d7-4662-8ddc-d76d7ca094d5",
+    "startedAt": "2026-12-22T10:58:30.150Z",
+    "finishedAt": "2026-12-22T10:58:38.819Z",
+    "trigger": "cron",
+    "kind": "dead-link",
+    "scope": "Movie catalog · 250 titles",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "status": "partial",
+    "summary": {
+      "total": 250,
+      "kept": 248,
+      "replaced": 2,
+      "pinned": 14,
+      "errors": 0
+    },
+    "items": [
+      {
+        "id": "J1r5hG9Z91E",
+        "title": "Hera Pheri",
+        "action": "kept",
+        "from": "J1r5hG9Z91E",
+        "to": "TIQ5hrfermg",
+        "reason": "Replacement re-upload is still playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "e_z2zH5mS5k",
+        "title": "Chup Chup Ke",
+        "action": "kept",
+        "from": "e_z2zH5mS5k",
+        "to": "ko9v0_S16C4",
+        "reason": "Replacement re-upload is still playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "GBs2XIW9Dnw",
+        "title": "Pyaar Ka Punchnama",
+        "action": "kept",
+        "from": "GBs2XIW9Dnw",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "DbNsEXLKSkA",
+        "title": "Pyaar Ka Punchnama 2",
+        "action": "kept",
+        "from": "DbNsEXLKSkA",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "ePO5M5DE01I",
+        "title": "Ek Tha Tiger",
+        "action": "kept",
+        "from": "ePO5M5DE01I",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "ePO5M5DE01I_1",
+        "title": "Tiger Zinda Hai",
+        "action": "kept",
+        "from": "ePO5M5DE01I",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "tQ0yjYUVDnI",
+        "title": "War",
+        "action": "kept",
+        "from": "tQ0yjYUVDnI",
+        "to": "5kpOnndb72g",
+        "reason": "Replacement re-upload is still playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "vqu4z34wENw",
+        "title": "Pathaan",
+        "action": "kept",
+        "from": "vqu4z34wENw",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "J1r5hG9Z91E_1",
+        "title": "Tiger 3",
+        "action": "kept",
+        "from": "J1r5hG9Z91E",
+        "to": "08-D6JXCax4",
+        "reason": "Replacement re-upload is still playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "tQ0yjYUVDnI_1",
+        "title": "War 2",
+        "action": "kept",
+        "from": "tQ0yjYUVDnI",
+        "to": "gRYFM4aQnrU",
+        "reason": "Replacement re-upload is still playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "vqu4z34wENw_1",
+        "title": "Alpha",
+        "action": "kept",
+        "from": "vqu4z34wENw",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "eKwcg4mveTg",
+        "title": "Train to Busan",
+        "action": "kept",
+        "from": "eKwcg4mveTg",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "L53aCiLDzQg",
+        "title": "The Outlaws",
+        "action": "kept",
+        "from": "L53aCiLDzQg",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "tmdz1rmiDRg",
+        "title": "The Roundup",
+        "action": "kept",
+        "from": "tmdz1rmiDRg",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "gDSeacknLPg",
+        "title": "The Roundup: No Way Out",
+        "action": "kept",
+        "from": "gDSeacknLPg",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "nv06DwO0MYg",
+        "title": "The Roundup: Punishment",
+        "action": "kept",
+        "from": "nv06DwO0MYg",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "pdYteeK5s1s",
+        "title": "The Gangster, the Cop, the Devil",
+        "action": "kept",
+        "from": "pdYteeK5s1s",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "NeYbrALqwq0",
+        "title": "Confidential Assignment",
+        "action": "kept",
+        "from": "NeYbrALqwq0",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "C36Z8qS2xNc",
+        "title": "Hard Hit",
+        "action": "kept",
+        "from": "C36Z8qS2xNc",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "_wZj-hP1I-8",
+        "title": "I Saw the Devil",
+        "action": "kept",
+        "from": "_wZj-hP1I-8",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "OPr-hCxRTvU",
+        "title": "The Chaser",
+        "action": "kept",
+        "from": "OPr-hCxRTvU",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "wJ8Nrsn3eZM",
+        "title": "The Host",
+        "action": "kept",
+        "from": "wJ8Nrsn3eZM",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "99YfpPyyvYo",
+        "title": "A Tale of Two Sisters",
+        "action": "kept",
+        "from": "99YfpPyyvYo",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "gHy76EzLsao",
+        "title": "Tunnel",
+        "action": "kept",
+        "from": "gHy76EzLsao",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "Fl6ysePG3hU",
+        "title": "Memories of Murder",
+        "action": "kept",
+        "from": "Fl6ysePG3hU",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "YixiI3gXbFQ",
+        "title": "The Good, the Bad, the Weird",
+        "action": "kept",
+        "from": "YixiI3gXbFQ",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "M4w4dLiGjTQ",
+        "title": "A Taxi Driver",
+        "action": "kept",
+        "from": "M4w4dLiGjTQ",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "h0w4DG7goNQ",
+        "title": "War of the Arrows",
+        "action": "kept",
+        "from": "h0w4DG7goNQ",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "GEAiO3YGxfw",
+        "title": "The Villainess",
+        "action": "kept",
+        "from": "GEAiO3YGxfw",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "Uqhge1Mh69w",
+        "title": "The Negotiation",
+        "action": "kept",
+        "from": "Uqhge1Mh69w",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      }
+    ]
+  },
+  {
     "id": "3fa69fcb-46e8-40fc-84d3-9f5bab1f6406",
     "startedAt": "2026-12-22T02:55:52.519Z",
     "finishedAt": "2026-12-22T02:55:53.162Z",
