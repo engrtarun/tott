@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:30:34.760Z",
-  "expiresAt": "2026-12-22T09:50:34.760Z",
+  "updatedAt": "2026-12-22T09:30:39.335Z",
+  "expiresAt": "2026-12-22T09:50:39.335Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1880,7 +1880,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Suzume",
       "year": "2022",
@@ -1912,7 +1912,19 @@
         "score": 110
       },
       "description": "Watch Suzume on Crunchyroll! https://got.cr/cc-suzumepv\n\nOn the other side of the door, was time in its entirety—\n\n“Suzume” is a coming-of-age story for the 17-year-old protagonist, Suzume, set in various disaster-stricken locations across Japan, where she must close the doors causing devastation.\n\nSuzume’s journey begins in a quiet town in Kyushu (located in southwestern Japan) when she encounters a young man who tells her, “I’m looking for a door.” What Suzume finds is a single weathered door "
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "QgDWFSCLlSE",
+        "title": "Suzume Full movie in hindi dubbed ",
+        "channel": "Natural Pilani ",
+        "durationSeconds": 7279,
+        "score": 90
+      },
+      "minutes": 121
+    },
+    "itemId": "up-mxyhx11fdgeiz4-suzume"
   },
   "phase": "candidates"
 }
