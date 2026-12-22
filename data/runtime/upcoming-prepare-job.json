@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:33:10.502Z",
-  "expiresAt": "2026-12-22T15:53:10.502Z",
+  "updatedAt": "2026-12-22T15:33:15.313Z",
+  "expiresAt": "2026-12-22T15:53:15.313Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -668,15 +668,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Queen",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "New Anime Movie",
       "year": "",
@@ -1738,7 +1729,8 @@
     "mukhbiirमुखबीर",
     "themovie",
     "bapass",
-    "suzume"
+    "suzume",
+    "queen"
   ],
   "accepted": [
     {
@@ -1966,7 +1958,52 @@
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Queen",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Queen",
+      "year": "2013",
+      "description": "Queen is a 2014 Indian Hindi-language comedy-drama film directed by Vikas Bahl and produced by Anurag Kashyap, Vikramaditya Motwane, and Madhu Mantena. The film stars Kangana Ranaut in the lead role, with Lisa Haydon and Rajkummar Rao playing supporting roles. The film follows the story of Rani Mehra, a diffident…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Vikas Bahl",
+      "stars": "Kangana Ranaut Rajkummar Rao Lisa Haydon"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Queen",
+      "year": "2013",
+      "runtimeMinutes": 146,
+      "director": "Vikas Bahl",
+      "stars": "Kangana Ranaut Rajkummar Rao Lisa Haydon",
+      "overview": "Queen is a 2014 Indian Hindi-language comedy-drama film directed by Vikas Bahl and produced by Anurag Kashyap, Vikramaditya Motwane, and Madhu Mantena. The film stars Kangana Ranaut in the lead role, with Lisa Haydon and Rajkummar Rao playing supporting roles. The film follows the story of Rani Mehra, a diffident…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Queen_(2013_film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/4/45/QueenMoviePoster7thMarch.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "M_HP8xgXhBU",
+        "title": "QUEEN - Official Trailer",
+        "channel": "FuhSePhantom",
+        "durationSeconds": 156,
+        "score": 110
+      },
+      "description": "What happens when a simple, conservative Delhi girl gets dumped the day before her wedding? In the case of Rani, she uses the opportunity to go on her honeymoon anyway, setting off on a hilarious rollercoaster adventure through Paris and Amsterdam!\n\n'Queen', directed by Vikas Bahl (Chillar Party) and starring Kangana Ranaut releases on 28 February, 2014.\n\nSubscribe for Regular Updates:\n\nhttp://www.youtube.com/FuhSePhantom\n\nLike us on Facebook:\n\nhttps://www.facebook.com/FuhSe\n\nFollow us on Twitte"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
