@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:29:25.336Z",
-  "expiresAt": "2026-12-22T15:49:25.336Z",
+  "updatedAt": "2026-12-22T15:29:28.637Z",
+  "expiresAt": "2026-12-22T15:49:28.637Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 41,
       "accepted": 3,
-      "rejected": 21,
+      "rejected": 22,
       "published": 0,
       "failed": 0
     },
@@ -270,20 +270,23 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Chakravyuh {चक्रव्यूह}\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Tezz ( )",
+        "year": "2012",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer uZseJFxnsvE: metadata unavailable",
+        "failures": [
+          "trailer uZseJFxnsvE: metadata unavailable",
+          "trailer DWoscRcDpsE: metadata unavailable",
+          "trailer lxzRCe_OJj0: metadata unavailable",
+          "trailer 9lrze5bEv2I: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Tezz ( )",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Hello",
       "year": "2008",
@@ -1319,7 +1322,8 @@
     "gangsofwasseypur",
     "nitinkisuperhit",
     "terenaallovehogaya2012",
-    "chakravyuhचक्रव्यूह"
+    "chakravyuhचक्रव्यूह",
+    "tezz"
   ],
   "accepted": [
     {
