@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T16:37:21.883Z",
   "now": "2026-12-22T16:37:21.883Z",
-  "updatedAt": "2026-12-22T17:04:11.626Z",
-  "expiresAt": "2026-12-22T17:24:11.626Z",
+  "updatedAt": "2026-12-22T17:04:27.045Z",
+  "expiresAt": "2026-12-22T17:24:27.045Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 1,
   "wantFromModel": 9,
@@ -1479,5 +1479,5 @@
     "up-mxyuv8ddkvljg4-the-golden-compass"
   ],
   "pending": null,
-  "phase": "upgrades"
+  "phase": "finish"
 }
