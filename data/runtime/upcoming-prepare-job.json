@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:29:23.645Z",
-  "expiresAt": "2026-12-22T09:49:23.645Z",
+  "updatedAt": "2026-12-22T09:29:26.820Z",
+  "expiresAt": "2026-12-22T09:49:26.820Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 77,
       "accepted": 0,
-      "rejected": 47,
+      "rejected": 48,
       "published": 0,
       "failed": 0
     },
@@ -543,20 +543,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"2035 Steel Superstorm\" on Wikipedia"
         ]
+      },
+      {
+        "title": "New chinese movies 2024",
+        "year": "2024",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"New chinese movies 2024\" (2024) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"New chinese movies 2024\" (2024) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "New chinese movies 2024",
-      "year": "2024",
-      "description": "",
-      "language": "Chinese",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Joker Bollywood Movie",
       "year": "",
@@ -1786,7 +1786,8 @@
     "raazreboot2016",
     "shivarajkumarandupendras45",
     "theherosunnydeol",
-    "2035steelsuperstorm"
+    "2035steelsuperstorm",
+    "newchinesemovies2024"
   ],
   "accepted": [],
   "usedVideoIds": [
