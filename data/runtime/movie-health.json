@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T15:24:10.696Z",
+  "updatedAt": "2026-12-22T16:29:47.945Z",
   "lastRun": {
     "id": "35be6252-6879-4f33-b439-8e084fcbf5a4",
     "startedAt": "2026-12-22T10:58:30.150Z",
@@ -15,23 +15,17 @@
     "hidden": 18
   },
   "lastAuditRun": {
-    "id": "dc7785b7-bf05-4636-a0fc-e48cb37f11a7",
-    "startedAt": "2026-12-22T15:24:07.234Z",
-    "finishedAt": "2026-12-22T15:24:10.696Z",
+    "id": "438e42a0-d3b6-4f5d-944e-e7c6c772296c",
+    "startedAt": "2026-12-22T16:29:43.837Z",
+    "finishedAt": "2026-12-22T16:29:47.945Z",
     "trigger": "deploy",
     "checked": 293,
-    "unlisted": 1,
+    "unlisted": 0,
     "restored": 0,
-    "suspects": 0,
+    "suspects": 1,
     "provider": "groq",
     "model": "openai/gpt-oss-120b",
     "items": [
-      {
-        "id": "WEyt1xFuzI8",
-        "title": "Christmas Killer",
-        "action": "unlisted",
-        "reason": "misleading: Video \"Nishabdham - Hindi Dubbed Full Movie | Anushka Shetty, R Madhavan, Shalini Pandey, Anjali\" does not match the catalogue title — Different film; Hindi dub of Nishabdham, not Christmas Killer"
-      },
       {
         "id": "J1r5hG9Z91E",
         "title": "Hera Pheri",
@@ -503,6 +497,12 @@
       {
         "id": "-5ctQMxpYL0",
         "title": "Moonfall",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "Pxn9Nr6nTo4",
+        "title": "Operation Fortune: Ruse de Guerre",
         "action": "kept",
         "reason": "Clean"
       }
@@ -3460,5 +3460,5 @@
       }
     }
   },
-  "auditCursor": 240
+  "auditCursor": 1
 }
