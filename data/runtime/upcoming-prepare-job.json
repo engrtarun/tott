@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:28:19.477Z",
-  "expiresAt": "2026-12-22T15:48:19.477Z",
+  "updatedAt": "2026-12-22T15:28:23.765Z",
+  "expiresAt": "2026-12-22T15:48:23.765Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 41,
       "accepted": 2,
-      "rejected": 14,
+      "rejected": 15,
       "published": 0,
       "failed": 0
     },
@@ -198,22 +198,19 @@
           "trailer CdAs35rqqqQ: metadata unavailable",
           "trailer 00wzsX9rkd0: metadata unavailable"
         ]
+      },
+      {
+        "title": "Doomfall",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Doomfall\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Doomfall\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Doomfall",
-      "year": "",
-      "description": "",
-      "language": "English",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Hollywood"
-      ]
-    },
     {
       "title": "Phir Se 2015 Unreleased",
       "year": "2015",
@@ -1315,7 +1312,8 @@
     "2030megastorm",
     "luckynotimeforlovehindiromantic",
     "70iceage",
-    "jazba"
+    "jazba",
+    "doomfall"
   ],
   "accepted": [
     {
