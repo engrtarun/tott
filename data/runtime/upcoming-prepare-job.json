@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:32:54.253Z",
-  "expiresAt": "2026-12-22T15:52:54.253Z",
+  "updatedAt": "2026-12-22T15:32:58.652Z",
+  "expiresAt": "2026-12-22T15:52:58.652Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 73,
       "accepted": 3,
-      "rejected": 54,
+      "rejected": 55,
       "published": 0,
       "failed": 0
     },
@@ -623,20 +623,19 @@
           "trailer KG770hOuT2k: metadata unavailable",
           "trailer zXha_8GUSlQ: metadata unavailable"
         ]
+      },
+      {
+        "title": "Mukhbiir - मुखबीर",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Mukhbiir - मुखबीर\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Mukhbiir - मुखबीर\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Mukhbiir - मुखबीर",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "The Movie",
       "year": "",
@@ -1730,7 +1729,8 @@
     "missionistaanbul",
     "newchinesedramain",
     "dilmaangemore",
-    "fireworks"
+    "fireworks",
+    "mukhbiirमुखबीर"
   ],
   "accepted": [
     {
