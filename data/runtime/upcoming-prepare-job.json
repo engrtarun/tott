@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:30:49.429Z",
-  "expiresAt": "2026-12-22T09:50:49.429Z",
+  "updatedAt": "2026-12-22T09:30:53.695Z",
+  "expiresAt": "2026-12-22T09:50:53.695Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 77,
       "accepted": 0,
-      "rejected": 59,
+      "rejected": 60,
       "published": 0,
       "failed": 0
     },
@@ -669,20 +669,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"दानव ( )\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Anime movie",
+        "year": "2026",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Anime movie\" (2026) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Anime movie\" (2026) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Anime movie",
-      "year": "2026",
-      "description": "",
-      "language": "Japanese",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "3D",
       "year": "",
@@ -1816,7 +1816,8 @@
     "themovie",
     "thegoldencompass",
     "suzume",
-    "दानव"
+    "दानव",
+    "animemovie"
   ],
   "accepted": [],
   "usedVideoIds": [
