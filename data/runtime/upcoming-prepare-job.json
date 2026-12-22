@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:29:41.356Z",
-  "expiresAt": "2026-12-22T09:49:41.356Z",
+  "updatedAt": "2026-12-22T09:29:44.583Z",
+  "expiresAt": "2026-12-22T09:49:44.583Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1864,7 +1864,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Ghajini",
       "year": "2008",
@@ -1899,7 +1899,19 @@
         "score": 120
       },
       "description": "Ghajini is one of the highest grossing films of all time featuring Amir Khan and Asin.\n\nSubscribe to us to see new trailers everyday!"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "1heSGaIFaVc",
+        "title": "Ghajini - Full Movie | Suriya | Asin | Nayantara | A.R. Murugadoss | Harris Jayaraj | HD 1080p",
+        "channel": "Khafa Entertainment",
+        "durationSeconds": 10387,
+        "score": 92
+      },
+      "minutes": 173
+    },
+    "itemId": "up-mxyhx11fdgeiz4-ghajini"
   },
   "phase": "candidates"
 }
