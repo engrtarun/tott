@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:28:10.936Z",
-  "expiresAt": "2026-12-22T09:48:10.936Z",
+  "updatedAt": "2026-12-22T09:28:14.151Z",
+  "expiresAt": "2026-12-22T09:48:14.151Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1509,7 +1509,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Madaari",
       "year": "2016",
@@ -1540,7 +1540,19 @@
         "score": 115
       },
       "description": "Subscribe for More Hindi Bollywood Movie Trailers - https://bit.ly/BollywoodTrailers\n\nCredits -\n\nFull Movie Name: Madaari (2016)\nDirector: Nishikant Kamat\nProducer: Shailesh Singh, Madan Paliwal, Sutapa Sikdar, Shailja Kejriwal\n\nCast: -\nIrrfan Khan as Nirmal Kumar\nJimmy Sheirgill as Nachiket Verma\nTushar Dalvi as Prashant Goswami\nVishesh Bansal as Rohan Goswami\nNitesh Pandey as Sanjay Jagtap\nSadhil Kapoor as Cheeku\nUday Tikekar as Rathor\nAyesha Raza as Jaya Verma\n\n#Madaari #MadaariMovie #IrrfanK"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "TNv_F12btBE",
+        "title": "Madaari 2016 Thriller Hindi Full Movie 4k | Irrfan Khan, Jimmy Sheirgill | Superhit Bollywood Film",
+        "channel": "Ultra 4K Movies",
+        "durationSeconds": 8430,
+        "score": 100
+      },
+      "minutes": 141
+    },
+    "itemId": "up-mxyhx11fdgeiz4-madaari"
   },
   "phase": "candidates"
 }
