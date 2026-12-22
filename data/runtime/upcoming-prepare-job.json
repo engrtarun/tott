@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:25:22.187Z",
-  "expiresAt": "2026-12-22T09:45:22.187Z",
+  "updatedAt": "2026-12-22T09:25:27.770Z",
+  "expiresAt": "2026-12-22T09:45:27.770Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -187,15 +187,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Size Zero",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "First Love",
       "year": "",
@@ -1380,7 +1371,8 @@
     "nadiyakepaar",
     "chashmebuddoor",
     "satyamshivamsundar",
-    "koshish"
+    "koshish",
+    "sizezero"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1446,6 +1438,52 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Size Zero",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Size Zero",
+      "year": "2015",
+      "description": "Size Zero is a 2015 Indian romantic comedy film directed by Prakash Kovelamudi and written by Kanika Dhillon. The film was simultaneously shot in Telugu and Tamil language versions, the latter titled Inji Iduppazhagi. Produced by Prasad V. Potluri, the film features Anushka Shetty in the lead role while Arya, Prakash…",
+      "language": "Hindi",
+      "genre": "Soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Prakash Kovelamudi",
+      "stars": "Anushka Shetty * Arya (actor), Arya * Prakash Raj * Urvashi (actress), Urvashi * Sonal Chauhan"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Size Zero",
+      "year": "2015",
+      "runtimeMinutes": 131,
+      "director": "Prakash Kovelamudi",
+      "stars": "Anushka Shetty * Arya (actor), Arya * Prakash Raj * Urvashi (actress), Urvashi * Sonal Chauhan",
+      "overview": "Size Zero is a 2015 Indian romantic comedy film directed by Prakash Kovelamudi and written by Kanika Dhillon. The film was simultaneously shot in Telugu and Tamil language versions, the latter titled Inji Iduppazhagi. Produced by Prasad V. Potluri, the film features Anushka Shetty in the lead role while Arya, Prakash…",
+      "language": "* Telugu * Tamil",
+      "genre": "Soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Size_Zero",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/1/1a/Size_Zero_Telugu_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "GiSZkzoIfgE",
+        "title": "Size Zero Hindi Trailer | Anushka Shetty, Arya | 21st March | Colors Cineplex | 12 PM",
+        "channel": "RKD Studios",
+        "durationSeconds": 121,
+        "score": 115
+      },
+      "description": "Check out the Official Trailer of Our Upcoming Movie \"Size Zero\". It is the Hindi dubbed version of the Telugu Blockbuster Movie \"Size Zero\". The film stars Anushka Shetty, Arya, Prakash Raj in the lead roles. \n\n#SizeZero #MovieTrailer #Arya #AnushkaShetty\n\nMovie (Hindi Dubbed):- Size Zero \nOriginal Movie Name: Size Zero in Telugu\nStarCast:- Anushka Shetty, Arya, Prakash Raj, Sonal Chauhan \nMusic:- M. M. Keeravani\nProducer:- Prasad V Potluri\nDirector:- Prakash Kovelamudi \n\nDisclaimer:- We are on"
+    }
+  },
   "phase": "candidates"
 }
