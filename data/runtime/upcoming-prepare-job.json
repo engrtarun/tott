@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T16:37:21.883Z",
   "now": "2026-12-22T16:37:21.883Z",
-  "updatedAt": "2026-12-22T16:47:21.241Z",
-  "expiresAt": "2026-12-22T17:07:21.241Z",
+  "updatedAt": "2026-12-22T16:47:24.948Z",
+  "expiresAt": "2026-12-22T17:07:24.948Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 1,
   "wantFromModel": 9,
@@ -25,7 +25,7 @@
       "requested": 1,
       "proposed": 22,
       "accepted": 0,
-      "rejected": 18,
+      "rejected": 19,
       "published": 0,
       "failed": 0
     },
@@ -224,20 +224,20 @@
           "trailer KN2v9cGCWN8: metadata unavailable",
           "trailer iQbulC1M1Yo: metadata unavailable"
         ]
+      },
+      {
+        "title": "Guzarish - Ghajini",
+        "year": "2008",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Guzarish - Ghajini\" (2008) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Guzarish - Ghajini\" (2008) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Guzarish - Ghajini",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Wanted",
       "year": "2009",
@@ -1168,7 +1168,8 @@
     "chakravyuhचक्रव्यूह",
     "jokerbollywoodmovie",
     "haaledil",
-    "godtussigreatho"
+    "godtussigreatho",
+    "guzarishghajini"
   ],
   "accepted": [],
   "usedVideoIds": [
