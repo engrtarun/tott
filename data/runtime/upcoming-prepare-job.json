@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:26:29.477Z",
-  "expiresAt": "2026-12-22T15:46:29.477Z",
+  "updatedAt": "2026-12-22T15:26:34.231Z",
+  "expiresAt": "2026-12-22T15:46:34.231Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -81,19 +81,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Amadeus",
-      "year": "1984",
-      "description": "A fictional rivalry between composer Mozart and his jealous contemporary Salieri.",
-      "language": "English",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Milos Forman",
-      "stars": "Tom Hulce, F. Murray Abraham"
-    },
     {
       "title": "The Good, the Bad and the Ugly",
       "year": "1966",
@@ -977,7 +964,8 @@
     "sholay",
     "thelionking",
     "spiritedaway",
-    "anand"
+    "anand",
+    "amadeus"
   ],
   "accepted": [
     {
@@ -1098,7 +1086,58 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Amadeus",
+      "year": "1984",
+      "description": "A fictional rivalry between composer Mozart and his jealous contemporary Salieri.",
+      "language": "English",
+      "genre": "Drama",
+      "quality": "1080p",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "Milos Forman",
+      "stars": "Tom Hulce, F. Murray Abraham"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Amadeus",
+      "year": "1984",
+      "description": "Amadeus is a 1984 American epic drama film directed by Miloš Forman. Peter Shaffer adapted it from his 1979 stage play, inspired by Alexander Pushkin's 1830 play Mozart and Salieri. Shaffer described it as a \"fantasia on [a real-life] theme\", as it imagines an orchestral rivalry between two 18th-century Vienna…",
+      "language": "English",
+      "genre": "Drama",
+      "quality": "1080p",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "Miloš Forman",
+      "stars": "F. Murray Abraham * Tom Hulce * Elizabeth Berridge (actress)"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Amadeus",
+      "year": "1984",
+      "runtimeMinutes": 161,
+      "director": "Miloš Forman",
+      "stars": "F. Murray Abraham * Tom Hulce * Elizabeth Berridge (actress)",
+      "overview": "Amadeus is a 1984 American epic drama film directed by Miloš Forman. Peter Shaffer adapted it from his 1979 stage play, inspired by Alexander Pushkin's 1830 play Mozart and Salieri. Shaffer described it as a \"fantasia on [a real-life] theme\", as it imagines an orchestral rivalry between two 18th-century Vienna…",
+      "language": "English",
+      "url": "https://en.wikipedia.org/wiki/Amadeus_(film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/2f/Amadeusmov.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "r7kWQj9FCGY",
+        "title": "Amadeus (1984) Official Trailer - F. Murray Abraham, Mozart Drama Movie HD",
+        "channel": "Rotten Tomatoes Classic Trailers",
+        "durationSeconds": 141,
+        "score": 110
+      },
+      "description": "Subscribe to CLASSIC TRAILERS: http://bit.ly/1u43jDe\nSubscribe to TRAILERS: http://bit.ly/sxaw6h\nSubscribe to COMING SOON: http://bit.ly/H2vZUn\nLike us on FACEBOOK: http://bit.ly/1QyRMsE\nFollow us on TWITTER: http://bit.ly/1ghOWmt\n\nAmadeus (1984) Official Trailer - F. Murray Abraham, Mozart Drama Movie HD\n\nThe incredible story of Wolfgang Amadeus Mozart, told by his peer and secret rival Antonio Salieri - now confined to an insane asylum.\n\nWelcome to the Fandango MOVIECLIPS Trailer Vault Channel"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
