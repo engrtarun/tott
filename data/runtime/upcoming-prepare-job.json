@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:31:22.686Z",
-  "expiresAt": "2026-12-22T15:51:22.686Z",
+  "updatedAt": "2026-12-22T15:31:26.316Z",
+  "expiresAt": "2026-12-22T15:51:26.316Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 73,
       "accepted": 3,
-      "rejected": 42,
+      "rejected": 43,
       "published": 0,
       "failed": 0
     },
@@ -497,20 +497,23 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Quick Acting\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Shahid",
+        "year": "2012",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer MVOIyZc2bPQ: metadata unavailable",
+        "failures": [
+          "trailer MVOIyZc2bPQ: metadata unavailable",
+          "trailer pvrZQYC8Jzk: metadata unavailable",
+          "trailer FtcdflQAOs4: metadata unavailable",
+          "trailer 6Gc45eyvSL4: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Shahid",
-      "year": "2012",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "My Strong Girl",
       "year": "",
@@ -1700,7 +1703,8 @@
     "joker",
     "guardianforce",
     "rampage",
-    "quickacting"
+    "quickacting",
+    "shahid"
   ],
   "accepted": [
     {
