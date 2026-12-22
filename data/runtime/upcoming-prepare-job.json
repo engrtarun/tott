@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:32:36.215Z",
-  "expiresAt": "2026-12-22T15:52:36.215Z",
+  "updatedAt": "2026-12-22T15:32:40.252Z",
+  "expiresAt": "2026-12-22T15:52:40.252Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 73,
       "accepted": 3,
-      "rejected": 50,
+      "rejected": 51,
       "published": 0,
       "failed": 0
     },
@@ -578,6 +578,21 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Crazy Buddha\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Mission Istaanbul",
+        "year": "2008",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie ZkjAXO_Iltg: metadata unavailable",
+        "failures": [
+          "movie ZkjAXO_Iltg: metadata unavailable",
+          "movie lgwGvHoSXaU: metadata unavailable",
+          "movie 00P2Vokohew: metadata unavailable",
+          "movie gQZMhFxpJNc: metadata unavailable",
+          "movie 8al8LDLnNo4: metadata unavailable",
+          "movie FdREhg7pnn4: metadata unavailable"
+        ],
+        "trailerVideoId": "S0sQZsJepUw"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1937,51 +1952,7 @@
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Mission Istaanbul",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "Mission Istaanbul",
-      "year": "2008",
-      "description": "Mission Istaanbul is a 2008 Indian Hindi-language action thriller film directed by Apoorva Lakhia. It stars Vivek Oberoi, Zayed Khan, and Shriya Saran. The film is based on an organisation Al Johara which bears a resemblance to Qatar-based news channel Al Jazeera, which was criticized by the White House as being an…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Apoorva Lakhia"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Mission Istaanbul",
-      "year": "2008",
-      "runtimeMinutes": 125,
-      "director": "Apoorva Lakhia",
-      "overview": "Mission Istaanbul is a 2008 Indian Hindi-language action thriller film directed by Apoorva Lakhia. It stars Vivek Oberoi, Zayed Khan, and Shriya Saran. The film is based on an organisation Al Johara which bears a resemblance to Qatar-based news channel Al Jazeera, which was criticized by the White House as being an…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Mission_Istaanbul",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/0/05/Mission_istabl.PNG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "S0sQZsJepUw",
-        "title": "Mission Istaanbul (2008) Vivek Oberoi,Zayed Khan | Offical Trailer",
-        "channel": "NH LotPot Comedy",
-        "durationSeconds": 187,
-        "score": 105
-      },
-      "description": "Movie Name : Mission Istaanbul (2008) \ncast : Zayed Khan, Vivek Oberoi, Shabbir Ahluwalia, Shreya Saran, Suniel Shetty, Nikitin Dheer, Abhishek Bachchan, Shweta Bhardwaj\nDirector :  Apoorva Lakhia\nProducer : Ekta Kapoor, Shabbir Boxwala, Shobha Kapoor, Suniel Shetty\nMusic  : Shamir Tandon, Chirantan Bhatt, Anu Malik, Mika Singh\nSynopsis :A promising journalist Vikas Sagar (Zayed Khan) is offered a position to head a controversial news station in Istanbul by its owner Owais Husain (Sunil Shetty)."
-    }
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
