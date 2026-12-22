@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:26:47.415Z",
-  "expiresAt": "2026-12-22T15:46:47.415Z",
+  "updatedAt": "2026-12-22T15:26:52.170Z",
+  "expiresAt": "2026-12-22T15:46:52.170Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 9,
       "accepted": 1,
-      "rejected": 5,
+      "rejected": 6,
       "published": 0,
       "failed": 0
     },
@@ -98,22 +98,22 @@
           "movie Fn0m5aaVOFM: upload title has no explicit Full Movie marker; runtime 90m is 52% of the verified 174m film runtime; no Hindi title/description/audio signal for Italian / {{Plainlist| * English * Italian * Spanish pick"
         ],
         "trailerVideoId": "IFNUGzCOQoI"
+      },
+      {
+        "title": "Chupke Chupke",
+        "year": "1975",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer o_tlw3zQlX8: metadata unavailable",
+        "failures": [
+          "trailer o_tlw3zQlX8: metadata unavailable",
+          "trailer Gr_u_017_i4: metadata unavailable",
+          "trailer AUt0VFZeEb4: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Chupke Chupke",
-      "year": "1975",
-      "description": "A professor's elaborate prank on his in‑laws leads to comic chaos.",
-      "language": "Hindi",
-      "genre": "Comedy",
-      "quality": "720p",
-      "tags": [],
-      "director": "Hrishikesh Mukherjee",
-      "stars": "Dharmendra, Sharmila Tagore"
-    },
     {
       "title": "Mera Gaon Mera Desh",
       "year": "1971",
@@ -977,7 +977,8 @@
     "spiritedaway",
     "anand",
     "amadeus",
-    "thegoodthebadandtheugly"
+    "thegoodthebadandtheugly",
+    "chupkechupke"
   ],
   "accepted": [
     {
