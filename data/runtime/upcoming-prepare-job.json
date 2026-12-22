@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:24:09.685Z",
-  "expiresAt": "2026-12-22T09:44:09.685Z",
+  "updatedAt": "2026-12-22T09:24:14.316Z",
+  "expiresAt": "2026-12-22T09:44:14.316Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 13,
       "accepted": 0,
-      "rejected": 6,
+      "rejected": 7,
       "published": 0,
       "failed": 0
     },
@@ -98,22 +98,20 @@
         ],
         "trailerVideoId": "e2Ne2rPlt6U",
         "movieVideoId": "lQ-OEq0k75c"
+      },
+      {
+        "title": "Kabhie Kabhie",
+        "year": "1976",
+        "action": "rejected",
+        "reason": "Trailer not verified: no matching trailer found on YouTube",
+        "failures": [
+          "no matching trailer found on YouTube"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Kabhie Kabhie",
-      "year": "1976",
-      "description": "Poets and lovers navigate love, loss, and family across generations.",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Yash Chopra",
-      "stars": "Amitabh Bachchan, Shashi Kapoor"
-    },
     {
       "title": "Amar Akbar Anthony",
       "year": "1977",
@@ -1037,7 +1035,8 @@
     "deewar",
     "pakeezah",
     "chupkechupke",
-    "guide"
+    "guide",
+    "kabhiekabhie"
   ],
   "accepted": [],
   "usedVideoIds": [
