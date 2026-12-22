@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:27:38.774Z",
-  "expiresAt": "2026-12-22T09:47:38.774Z",
+  "updatedAt": "2026-12-22T09:27:42.675Z",
+  "expiresAt": "2026-12-22T09:47:42.675Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 45,
       "accepted": 0,
-      "rejected": 33,
+      "rejected": 34,
       "published": 0,
       "failed": 0
     },
@@ -392,6 +392,21 @@
         ],
         "trailerVideoId": "g9O2YTtdaZA",
         "movieVideoId": "IjOBXWz-wic"
+      },
+      {
+        "title": "Singh Is Kinng",
+        "year": "2008",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie 5O7awO4zJmo: video does not allow embedding; no Hindi title/description/audio signal for Hindi / * Hindi * Punjabi pick",
+        "failures": [
+          "movie 5O7awO4zJmo: video does not allow embedding; no Hindi title/description/audio signal for Hindi / * Hindi * Punjabi pick",
+          "movie 7GrD8DJIVro: video does not allow embedding",
+          "movie azaZ_4KK2Bw: video does not allow embedding",
+          "movie 2n-toScFxlo: video does not allow embedding",
+          "movie xLSR7GtMVsY: video does not allow embedding",
+          "movie CECIkii_WCM: video does not allow embedding"
+        ],
+        "trailerVideoId": "UxU2mzsBzIA"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1480,50 +1495,6 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Singh Is Kinng",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "Singh Is Kinng",
-      "year": "2008",
-      "description": "Singh Is Kinng is a 2008 Indian Hindi-language action comedy film directed by Anees Bazmee from a screenplay by Bazmee and Suresh Nair. The film stars Akshay Kumar, Katrina Kaif, Om Puri, Ranvir Shorey, Neha Dhupia, Javed Jaffrey, Sonu Sood, Kirron Kher, and Sudhanshu Pandey. In the film, Happy Singh (Kumar) is sent…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Anees Bazmee"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Singh Is Kinng",
-      "year": "2008",
-      "runtimeMinutes": 136,
-      "director": "Anees Bazmee",
-      "overview": "Singh Is Kinng is a 2008 Indian Hindi-language action comedy film directed by Anees Bazmee from a screenplay by Bazmee and Suresh Nair. The film stars Akshay Kumar, Katrina Kaif, Om Puri, Ranvir Shorey, Neha Dhupia, Javed Jaffrey, Sonu Sood, Kirron Kher, and Sudhanshu Pandey. In the film, Happy Singh (Kumar) is sent to…",
-      "language": "* Hindi * Punjabi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Singh_Is_Kinng",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/e/e4/Singhisking.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "UxU2mzsBzIA",
-        "title": "Akshay Kumar | Katrina Kaif | Sonu Sood | Om Puri | SINGH IS KINNG #2008 | Radio Trailer | Hindi",
-        "channel": "Brij Mittle",
-        "durationSeconds": 121,
-        "score": 115
-      },
-      "description": "Singh Is Kinng is a 2008 Indian Hindi-language action comedy film directed by Anees Bazmee\nThe story follows Happy Singh (Akshay Kumar), a fun-loving but accident-prone man from Punjab who sets out to bring back a fellow villager—Lucky Singh (Sonu Sood)—who has become the underworld kingpin in Australia.\nHappy’s journey turns chaotic and hilarious as he unintentionally becomes the new \"King\" of the underworld, but with his pure heart and Sikh values, he transforms the lives of the gangsters arou"
-    }
-  },
+  "pending": null,
   "phase": "candidates"
 }
