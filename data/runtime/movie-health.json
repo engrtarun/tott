@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T16:29:47.945Z",
+  "updatedAt": "2026-12-22T16:42:08.538Z",
   "lastRun": {
     "id": "35be6252-6879-4f33-b439-8e084fcbf5a4",
     "startedAt": "2026-12-22T10:58:30.150Z",
@@ -15,14 +15,14 @@
     "hidden": 18
   },
   "lastAuditRun": {
-    "id": "438e42a0-d3b6-4f5d-944e-e7c6c772296c",
-    "startedAt": "2026-12-22T16:29:43.837Z",
-    "finishedAt": "2026-12-22T16:29:47.945Z",
+    "id": "d4b6ded7-ceb7-4167-9ac4-ad29288ce994",
+    "startedAt": "2026-12-22T16:42:03.626Z",
+    "finishedAt": "2026-12-22T16:42:08.538Z",
     "trigger": "deploy",
     "checked": 293,
     "unlisted": 0,
     "restored": 0,
-    "suspects": 1,
+    "suspects": 0,
     "provider": "groq",
     "model": "openai/gpt-oss-120b",
     "items": [
@@ -162,7 +162,7 @@
         "id": "vqu4z34wENw_1",
         "title": "Alpha",
         "action": "kept",
-        "reason": "misleading: Video \"Pathaan Trailer | Shah Rukh Khan | Deepika Padukone | John Abraham | Siddharth A | YRF Spy Universe\" does not match the catalogue title — Pathaan trailer, not Alpha."
+        "reason": "misleading: Video \"Pathaan Trailer | Shah Rukh Khan | Deepika Padukone | John Abraham | Siddharth A | YRF Spy Universe\" does not match the catalogue title — Pathaan trailer, unrelated to Alpha."
       },
       {
         "id": "pathaan2-upcoming",
@@ -294,7 +294,7 @@
         "id": "A-rHNNS-bFU",
         "title": "The Spy Gone North",
         "action": "kept",
-        "reason": "misleading: Video \"The Spy Undercover Operation | Korean Movie in Hindi Dubbed Full Action HD | Kyung-gu Sol\" does not match the catalogue title — Different Korean movie, not The Spy Gone North."
+        "reason": "misleading: Video \"The Spy Undercover Operation | Korean Movie in Hindi Dubbed Full Action HD | Kyung-gu Sol\" does not match the catalogue title — Another Korean movie, not The Spy Gone North."
       },
       {
         "id": "HTFWQcLkRnY",
@@ -586,7 +586,7 @@
             "detail": "Video \"Tiger Zinda Hai | Official Trailer | Salman Khan | Katrina Kaif | Ali Abbas Zafar | YRF Spy Universe\" does not match the catalogue title — Trailer for Tiger Zinda Hai, not Ek Tha Tiger."
           }
         ],
-        "checkedAt": "2026-12-21T01:55:56.570Z"
+        "checkedAt": "2026-12-22T16:42:03.626Z"
       }
     },
     "ePO5M5DE01I_1": {
@@ -683,10 +683,10 @@
         "findings": [
           {
             "kind": "misleading",
-            "detail": "Video \"Pathaan Trailer | Shah Rukh Khan | Deepika Padukone | John Abraham | Siddharth A | YRF Spy Universe\" does not match the catalogue title — Pathaan trailer, not Alpha."
+            "detail": "Video \"Pathaan Trailer | Shah Rukh Khan | Deepika Padukone | John Abraham | Siddharth A | YRF Spy Universe\" does not match the catalogue title — Pathaan trailer, unrelated to Alpha."
           }
         ],
-        "checkedAt": "2026-12-21T01:55:56.570Z"
+        "checkedAt": "2026-12-22T16:42:03.626Z"
       }
     },
     "eKwcg4mveTg": {
@@ -756,7 +756,7 @@
             "detail": "Video \"The Gangster - Don Lee | Hindi Dubbed Full Movie | Korean Action Movie | Crime | IOF-Hindi\" does not match the catalogue title — Different Korean film, not The Gangster, the Cop, the Devil."
           }
         ],
-        "checkedAt": "2026-12-21T01:55:56.570Z"
+        "checkedAt": "2026-12-22T16:42:03.626Z"
       }
     },
     "NeYbrALqwq0": {
@@ -903,10 +903,10 @@
         "findings": [
           {
             "kind": "misleading",
-            "detail": "Video \"The Spy Undercover Operation | Korean Movie in Hindi Dubbed Full Action HD | Kyung-gu Sol\" does not match the catalogue title — Different Korean movie, not The Spy Gone North."
+            "detail": "Video \"The Spy Undercover Operation | Korean Movie in Hindi Dubbed Full Action HD | Kyung-gu Sol\" does not match the catalogue title — Another Korean movie, not The Spy Gone North."
           }
         ],
-        "checkedAt": "2026-12-21T01:55:56.570Z"
+        "checkedAt": "2026-12-22T16:42:03.626Z"
       }
     },
     "HTFWQcLkRnY": {
@@ -3460,5 +3460,5 @@
       }
     }
   },
-  "auditCursor": 1
+  "auditCursor": 41
 }
