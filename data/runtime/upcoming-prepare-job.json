@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:31:24.181Z",
-  "expiresAt": "2026-12-22T09:51:24.181Z",
+  "updatedAt": "2026-12-22T09:31:28.719Z",
+  "expiresAt": "2026-12-22T09:51:28.719Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 77,
       "accepted": 0,
-      "rejected": 66,
+      "rejected": 67,
       "published": 0,
       "failed": 0
     },
@@ -748,20 +748,19 @@
           "trailer RuyHIkXdYf8: metadata unavailable",
           "trailer ayi6VfCKBcA: metadata unavailable"
         ]
+      },
+      {
+        "title": "THE Forbidden Kingdom 🐻",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"THE Forbidden Kingdom 🐻\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"THE Forbidden Kingdom 🐻\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "THE Forbidden Kingdom 🐻",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "EP 1–12",
       "year": "",
@@ -1839,7 +1838,8 @@
     "aturtlestalesammysadventures",
     "asilentvoice",
     "booniebearsthehiddenprotector",
-    "yourname"
+    "yourname",
+    "theforbiddenkingdom"
   ],
   "accepted": [],
   "usedVideoIds": [
