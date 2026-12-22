@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:34:25.497Z",
-  "expiresAt": "2026-12-22T15:54:25.497Z",
+  "updatedAt": "2026-12-22T15:34:56.635Z",
+  "expiresAt": "2026-12-22T15:54:56.635Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -733,15 +733,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Mubarakan",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Ki & Ka",
       "year": "",
@@ -1755,7 +1746,8 @@
     "jaggajasoos",
     "beiimaanlove",
     "dishoom",
-    "ghayalonceagain"
+    "ghayalonceagain",
+    "mubarakan"
   ],
   "accepted": [
     {
@@ -2091,7 +2083,53 @@
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Mubarakan",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Mubarakan",
+      "year": "2017",
+      "description": "Mubarakan (transl. Congratulations) is a 2017 Indian Hindi-language romantic comedy film directed by Anees Bazmee. The film stars Anil Kapoor, Arjun Kapoor (in a dual role), Ileana D'Cruz, Athiya Shetty, Neha Sharma, Karan Kundra and Ratna Pathak Shah in the lead roles with Sanjay Kapoor in a special appearance. The…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Anees Bazmee",
+      "stars": "Anil Kapoor, Arjun Kapoor, Ileana D'Cruz, Athiya Shetty"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Mubarakan",
+      "year": "2017",
+      "runtimeMinutes": 156,
+      "director": "Anees Bazmee",
+      "stars": "Anil Kapoor, Arjun Kapoor, Ileana D'Cruz, Athiya Shetty",
+      "overview": "Mubarakan (transl. Congratulations) is a 2017 Indian Hindi-language romantic comedy film directed by Anees Bazmee. The film stars Anil Kapoor, Arjun Kapoor (in a dual role), Ileana D'Cruz, Athiya Shetty, Neha Sharma, Karan Kundra and Ratna Pathak Shah in the lead roles with Sanjay Kapoor in a special appearance. The…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Mubarakan",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/4/48/Mubarakan_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "aYXNMaBQrwU",
+        "title": "Mubarakan | Official Trailer | Anil Kapoor | Arjun Kapoor | Ileana D’Cruz | Athiya Shetty",
+        "channel": "Sony Pictures Films India",
+        "durationSeconds": 167,
+        "score": 110
+      },
+      "description": "Karan and Charan are identical twins who through a twist of fate end up becoming cousins. One brought up in Chandigarh and the other in London, they are as different as brothers can be. The fun starts when their families start searching for a bride for them, unknown to the fact that they already have girlfriends. Will their genius uncle, Kartar be able to get them out of this mess or create more confusion? Watch the madness unfold this monsoon. It’s time to meet the craziest family in town! It’s"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
