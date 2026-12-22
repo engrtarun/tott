@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:26:32.532Z",
-  "expiresAt": "2026-12-22T09:46:32.532Z",
+  "updatedAt": "2026-12-22T09:26:35.849Z",
+  "expiresAt": "2026-12-22T09:46:35.849Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 45,
       "accepted": 0,
-      "rejected": 25,
+      "rejected": 26,
       "published": 0,
       "failed": 0
     },
@@ -302,6 +302,21 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Fights Break Sphere\" (2025) on Wikipedia"
         ]
+      },
+      {
+        "title": "Dabangg 2",
+        "year": "2012",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie _JOhuFz6dX8: video does not allow embedding",
+        "failures": [
+          "movie _JOhuFz6dX8: video does not allow embedding",
+          "movie wyFPYhcB7Hc: video does not allow embedding",
+          "movie a050BjFjAVE: video does not allow embedding; runtime 92m is 75% of the verified 123m film runtime",
+          "movie oPQ5X4rhEnY: video does not allow embedding",
+          "movie bI4-UQ8lbQE: video does not allow embedding",
+          "movie YNuKFUkSdpU: video does not allow embedding"
+        ],
+        "trailerVideoId": "uZD7ziPpYHc"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1454,49 +1469,6 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Dabangg 2",
-      "year": "2012",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "Dabangg 2",
-      "year": "2012",
-      "description": "Dabangg 2 (transl. Fearless 2) is a 2012 Indian Hindi-language action comedy film directed and produced by Arbaaz Khan under Arbaaz Khan Productions. It is a sequel to Dabangg (2010), and the second installment of the Dabangg series. Salman Khan, Sonakshi Sinha, Arbaaz Khan, Mahie Gill and Vinod Khanna reprise their…",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Arbaaz Khan"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Dabangg 2",
-      "year": "2012",
-      "runtimeMinutes": 123,
-      "director": "Arbaaz Khan",
-      "overview": "Dabangg 2 (transl. Fearless 2) is a 2012 Indian Hindi-language action comedy film directed and produced by Arbaaz Khan under Arbaaz Khan Productions. It is a sequel to Dabangg (2010), and the second installment of the Dabangg series. Salman Khan, Sonakshi Sinha, Arbaaz Khan, Mahie Gill and Vinod Khanna reprise their…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Dabangg_2",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/93/DABANGG_2_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "uZD7ziPpYHc",
-        "title": "Dabangg 2: Official Trailer | Salman Khan | Sonakshi Sinha | Vinod Khanna | Pankaj Tripathi",
-        "channel": "Bollywood Trailers",
-        "durationSeconds": 99,
-        "score": 120
-      },
-      "description": "Subscribe for More Hindi Bollywood Movie Trailers - https://bit.ly/BollywoodTrailers\n\nCredits -\nMovie : Dabang 2\nSalman Khan as Inspector Chulbul Pandey\nSonakshi Sinha as Rajjo Pandey\nArbaaz Khan as Makhanchand \"Makkhi\" Pandey\nPrakash Raj as Thakur Bachcha Lal Singh, a politician, and the main antagonist (Voice dubbed by Rajesh Jolly)\nVinod Khanna as Prajapati Pandey\nMahie Gill as Nirmala Pandey\nPankaj Tripathi as Filawar\nNikitin Dheer as Chunni, the secondary antagonist\nDeepak Dobriyal as Genda"
-    }
-  },
+  "pending": null,
   "phase": "candidates"
 }
