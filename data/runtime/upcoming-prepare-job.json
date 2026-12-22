@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:25:11.175Z",
-  "expiresAt": "2026-12-22T09:45:11.175Z",
+  "updatedAt": "2026-12-22T09:25:14.258Z",
+  "expiresAt": "2026-12-22T09:45:14.258Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1116,7 +1116,7 @@
       "director": "Hrishikesh Mukherjee",
       "stars": "Vijay Arora, Jaya Bhaduri"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Koshish",
       "year": "1972",
@@ -1150,7 +1150,19 @@
         "score": 105
       },
       "description": "Movie Name :   Koshish (1972) \nCast:- Sanjeev Kumar, Jaya Bhaduri, Asrani, Om Shivpuri, Seema Deo\nDirecter:- Gulzar\nProducer : Raj N. Sippy, Romu N. Sippy\nSyonpsis : Romantic drama spaning nearly 20 years involving a deaf-mute couple, Haricharian and Aarti. Deaf and dumb bicycle messenger Haricharian meets equally deaf Aarti, and persuades her to go to sign language school to communicate with her mother and brother. The courtship leads to marriage and ultimately a child born to them. Years later"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "5R7Q51kIo2Q",
+        "title": "Koshish (1972) Hindi Comedy Full Movie | Sanjeev Kumar, Jaya Bachchan, Asrani, Urmila Bhatt",
+        "channel": "NH Studioz",
+        "durationSeconds": 6981,
+        "score": 100
+      },
+      "minutes": 116
+    },
+    "itemId": "up-mxyhx11fdgeiz4-koshish"
   },
   "phase": "candidates"
 }
