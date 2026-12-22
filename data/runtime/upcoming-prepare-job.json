@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:26:45.627Z",
-  "expiresAt": "2026-12-22T09:46:45.627Z",
+  "updatedAt": "2026-12-22T09:26:50.555Z",
+  "expiresAt": "2026-12-22T09:46:50.555Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -334,15 +334,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Joker",
-      "year": "2012",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Haal-e-Dil 💔",
       "year": "2008",
@@ -1407,7 +1398,8 @@
     "englishvinglish",
     "fightsbreaksphere",
     "dabangg2",
-    "3bachelors"
+    "3bachelors",
+    "joker"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1473,6 +1465,50 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Joker",
+      "year": "2012",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Joker",
+      "year": "2012",
+      "description": "Joker is a 2012 Indian Hindi-language science fiction comedy film written and directed by Shirish Kunder in his second directorial venture after Jaan-E-Mann. The film stars Akshay Kumar and Sonakshi Sinha. The film was released worldwide on 31 August 2012 to negative reviews and was a disaster at the box office.",
+      "language": "Hindi",
+      "genre": "Film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Shirish Kunder"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Joker",
+      "year": "2012",
+      "runtimeMinutes": 103,
+      "director": "Shirish Kunder",
+      "overview": "Joker is a 2012 Indian Hindi-language science fiction comedy film written and directed by Shirish Kunder in his second directorial venture after Jaan-E-Mann. The film stars Akshay Kumar and Sonakshi Sinha. The film was released worldwide on 31 August 2012 to negative reviews and was a disaster at the box office.",
+      "language": "Hindi",
+      "genre": "Film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Joker_(2012_film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/27/Joker_2012_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "61OISWhL5-w",
+        "title": "Joker | Official Trailer | Akshay, Sonakshi, Minisha | Shirish Kunder | 31 August",
+        "channel": "CapeOfGoodFilms LLP",
+        "durationSeconds": 115,
+        "score": 110
+      },
+      "description": "UTV Motion Pictures presents\nCapeOfGoodFilms \nIn association with Three's Company. \n\"Joker\"\n\nProduced by Farah Khan, Cape of Good Films. \n\nDirected by Shirish Kunder\nStarring - Akshay Kumar, Sonakshi Sinha, \nMinisha Lamba, Shreyas Talpade. \n\nRelease date - 31 August 2012\n\nWebsite: WWW.CapeofgoodFilms.CA\nFB: https://m.facebook.com/CapeOfGoodFilms\nTWITTER: https://twitter.com/CapeOfGoodFilm?s=09\n\n#JokertheFilm #AkshayKumar"
+    }
+  },
   "phase": "candidates"
 }
