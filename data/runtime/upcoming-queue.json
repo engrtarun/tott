@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T09:41:53.014Z",
+  "updatedAt": "2026-12-22T02:55:48.283Z",
   "settings": {
     "autoPrepare": true,
     "autoPublish": true,
@@ -1113,7 +1113,7 @@
       "movieVideoId": "-wiDqcU-JCA",
       "publishAt": "2026-12-22T02:30:00.000Z",
       "preparedAt": "2026-12-21T09:30:06.991Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-20b",
@@ -1146,7 +1146,9 @@
           "durationSeconds": 11831,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-22T02:55:46.306Z",
+      "publishedMovieId": "up-mxx2qia7ufzwpp-mughal-e-azam"
     },
     {
       "id": "up-mxx2qia7ufzwpp-hum-aapke-hain-koun",
@@ -1164,7 +1166,7 @@
       "movieVideoId": "rF7n61rwxGs",
       "publishAt": "2026-12-22T02:30:00.000Z",
       "preparedAt": "2026-12-21T09:30:06.991Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-20b",
@@ -1197,7 +1199,9 @@
           "durationSeconds": 10844,
           "score": 82
         }
-      }
+      },
+      "publishedAt": "2026-12-22T02:55:46.306Z",
+      "publishedMovieId": "up-mxx2qia7ufzwpp-hum-aapke-hain-koun"
     },
     {
       "id": "up-mxx2qia7ufzwpp-koi-mil-gaya",
@@ -1215,7 +1219,7 @@
       "movieVideoId": "Mhb4OOLk9W0",
       "publishAt": "2026-12-22T02:30:00.000Z",
       "preparedAt": "2026-12-21T09:30:06.991Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-20b",
@@ -1248,7 +1252,9 @@
           "durationSeconds": 9973,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-22T02:55:46.306Z",
+      "publishedMovieId": "up-mxx2qia7ufzwpp-koi-mil-gaya"
     },
     {
       "id": "up-mxx2qia7ufzwpp-airlift",
@@ -1266,7 +1272,7 @@
       "movieVideoId": "9uw7D0i55Og",
       "publishAt": "2026-12-22T02:30:00.000Z",
       "preparedAt": "2026-12-21T09:30:06.991Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-20b",
@@ -1299,7 +1305,9 @@
           "durationSeconds": 7229,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-22T02:55:46.306Z",
+      "publishedMovieId": "up-mxx2qia7ufzwpp-airlift"
     },
     {
       "id": "up-mxx2qia7ufzwpp-housefull-2",
@@ -1316,7 +1324,7 @@
       "movieVideoId": "3HoiKIM97CA",
       "publishAt": "2026-12-22T02:30:00.000Z",
       "preparedAt": "2026-12-21T09:30:06.991Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-20b",
@@ -1349,7 +1357,9 @@
           "durationSeconds": 9206,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-22T02:55:46.306Z",
+      "publishedMovieId": "up-mxx2qia7ufzwpp-housefull-2"
     },
     {
       "id": "up-mxx2qia7ufzwpp-black-and-white",
@@ -1367,7 +1377,7 @@
       "movieVideoId": "PYFmBmc4s-g",
       "publishAt": "2026-12-22T02:30:00.000Z",
       "preparedAt": "2026-12-21T09:30:06.991Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-20b",
@@ -1400,7 +1410,9 @@
           "durationSeconds": 8161,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-22T02:55:46.306Z",
+      "publishedMovieId": "up-mxx2qia7ufzwpp-black-and-white"
     },
     {
       "id": "up-mxx2qia7ufzwpp-baaghi",
@@ -1418,7 +1430,7 @@
       "movieVideoId": "Pqoeyj2GXFw",
       "publishAt": "2026-12-22T02:30:00.000Z",
       "preparedAt": "2026-12-21T09:30:06.991Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-20b",
@@ -1451,7 +1463,9 @@
           "durationSeconds": 7658,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-22T02:55:46.306Z",
+      "publishedMovieId": "up-mxx2qia7ufzwpp-baaghi"
     },
     {
       "id": "up-mxx2qia7ufzwpp-rustom",
@@ -1469,7 +1483,7 @@
       "movieVideoId": "jQ5R5KL7vXU",
       "publishAt": "2026-12-22T02:30:00.000Z",
       "preparedAt": "2026-12-21T09:30:06.991Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-20b",
@@ -1502,10 +1516,103 @@
           "durationSeconds": 8871,
           "score": 95
         }
-      }
+      },
+      "publishedAt": "2026-12-22T02:55:46.306Z",
+      "publishedMovieId": "up-mxx2qia7ufzwpp-rustom"
     }
   ],
   "runs": [
+    {
+      "id": "mxy4388y-svgcmn",
+      "kind": "publish",
+      "startedAt": "2026-12-22T02:55:46.306Z",
+      "finishedAt": "2026-12-22T02:55:48.283Z",
+      "trigger": "lazy",
+      "provider": "queue",
+      "status": "ok",
+      "summary": {
+        "requested": 8,
+        "proposed": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "published": 8,
+        "failed": 0
+      },
+      "items": [
+        {
+          "title": "Airlift",
+          "year": "2016",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mxx2qia7ufzwpp-airlift.jpg",
+          "trailerVideoId": "vb5xCMbMfZ0",
+          "movieVideoId": "9uw7D0i55Og"
+        },
+        {
+          "title": "Baaghi",
+          "year": "2016",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mxx2qia7ufzwpp-baaghi.jpg",
+          "trailerVideoId": "ZsSP0Qszt-U",
+          "movieVideoId": "Pqoeyj2GXFw"
+        },
+        {
+          "title": "Black & White",
+          "year": "2008",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mxx2qia7ufzwpp-black-and-white.jpg",
+          "trailerVideoId": "dm2kTfwT9HU",
+          "movieVideoId": "PYFmBmc4s-g"
+        },
+        {
+          "title": "Housefull 2",
+          "year": "2012",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mxx2qia7ufzwpp-housefull-2.jpg",
+          "trailerVideoId": "H40CULLKIyM",
+          "movieVideoId": "3HoiKIM97CA"
+        },
+        {
+          "title": "Hum Aapke Hain Koun..!",
+          "year": "1994",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mxx2qia7ufzwpp-hum-aapke-hain-koun.jpg",
+          "trailerVideoId": "45JY12a6zJA",
+          "movieVideoId": "rF7n61rwxGs"
+        },
+        {
+          "title": "Koi... Mil Gaya",
+          "year": "2003",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mxx2qia7ufzwpp-koi-mil-gaya.jpg",
+          "trailerVideoId": "IBpZH-CFgZ0",
+          "movieVideoId": "Mhb4OOLk9W0"
+        },
+        {
+          "title": "Mughal-e-Azam",
+          "year": "1960",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mxx2qia7ufzwpp-mughal-e-azam.jpg",
+          "trailerVideoId": "Wkr-vHiIzG4",
+          "movieVideoId": "-wiDqcU-JCA"
+        },
+        {
+          "title": "Rustom",
+          "year": "2016",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mxx2qia7ufzwpp-rustom.jpg",
+          "trailerVideoId": "L83qMnbJ198",
+          "movieVideoId": "jQ5R5KL7vXU"
+        }
+      ]
+    },
     {
       "id": "mxx2qia7-qvoovt",
       "kind": "prepare",
