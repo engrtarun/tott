@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:26:24.652Z",
-  "expiresAt": "2026-12-22T15:46:24.652Z",
+  "updatedAt": "2026-12-22T15:26:29.477Z",
+  "expiresAt": "2026-12-22T15:46:29.477Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 9,
       "accepted": 1,
-      "rejected": 2,
+      "rejected": 3,
       "published": 0,
       "failed": 0
     },
@@ -64,22 +64,23 @@
           "no matching full movie found on YouTube"
         ],
         "trailerVideoId": "ByXuk9QqQkk"
+      },
+      {
+        "title": "Anand",
+        "year": "1971",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer 4zu4blN745A: metadata unavailable",
+        "failures": [
+          "trailer 4zu4blN745A: metadata unavailable",
+          "trailer iInejHmIy3A: metadata unavailable",
+          "trailer ICA0FzFn1eE: metadata unavailable",
+          "trailer y2mei-eRw2s: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Anand",
-      "year": "1971",
-      "description": "A terminally ill man spreads optimism while forming a deep bond with his doctor.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "720p",
-      "tags": [],
-      "director": "Hrishikesh Mukherjee",
-      "stars": "Rajesh Khanna, Amitabh Bachchan"
-    },
     {
       "title": "Amadeus",
       "year": "1984",
@@ -975,7 +976,8 @@
   "processedKeys": [
     "sholay",
     "thelionking",
-    "spiritedaway"
+    "spiritedaway",
+    "anand"
   ],
   "accepted": [
     {
