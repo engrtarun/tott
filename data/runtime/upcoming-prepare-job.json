@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:30:53.695Z",
-  "expiresAt": "2026-12-22T09:50:53.695Z",
+  "updatedAt": "2026-12-22T09:30:57.335Z",
+  "expiresAt": "2026-12-22T09:50:57.335Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 77,
       "accepted": 0,
-      "rejected": 60,
+      "rejected": 61,
       "published": 0,
       "failed": 0
     },
@@ -678,20 +678,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Anime movie\" (2026) on Wikipedia"
         ]
+      },
+      {
+        "title": "3D",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"3D\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"3D\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "3D",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "A Whisker Away",
       "year": "",
@@ -1817,7 +1816,8 @@
     "thegoldencompass",
     "suzume",
     "दानव",
-    "animemovie"
+    "animemovie",
+    "3d"
   ],
   "accepted": [],
   "usedVideoIds": [
