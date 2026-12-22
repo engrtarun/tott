@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:34:03.649Z",
-  "expiresAt": "2026-12-22T15:54:03.649Z",
+  "updatedAt": "2026-12-22T15:34:07.860Z",
+  "expiresAt": "2026-12-22T15:54:07.860Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 73,
       "accepted": 4,
-      "rejected": 60,
+      "rejected": 61,
       "published": 0,
       "failed": 0
     },
@@ -692,6 +692,21 @@
           "trailer W9ypENoFQAM: metadata unavailable",
           "trailer Rrx9SIDNgG0: metadata unavailable"
         ]
+      },
+      {
+        "title": "Beiimaan Love",
+        "year": "2016",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie 6IStlbReXkg: metadata unavailable",
+        "failures": [
+          "movie 6IStlbReXkg: metadata unavailable",
+          "movie icJlHwdUPXE: metadata unavailable",
+          "movie KH0e9XlCznU: metadata unavailable",
+          "movie oRoQZ37GEdk: metadata unavailable",
+          "movie f7c_j3bZBu0: metadata unavailable",
+          "movie LdCMdHlSgOo: metadata unavailable"
+        ],
+        "trailerVideoId": "FbbiPPQMQWU"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -2017,52 +2032,7 @@
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Beiimaan Love",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "Beiimaan Love",
-      "year": "2016",
-      "description": "Beiimaan Love (transl. Dishonest Love) is a 2016 Indian Hindi-language thriller film directed and produced by Rajeev Chaudhari. It stars Sunny Leone and Rajneesh Duggal and marks the acting debut of Daniel Weber and Ziesha Nancy. The film was released on 14 October 2016 to negative reviews.",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Rajeev Chaudhari",
-      "stars": "Sunny Leone, Rajneesh Duggal, Daniel Weber, Ziesha Nancy"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Beiimaan Love",
-      "year": "2016",
-      "director": "Rajeev Chaudhari",
-      "stars": "Sunny Leone, Rajneesh Duggal, Daniel Weber, Ziesha Nancy",
-      "overview": "Beiimaan Love (transl. Dishonest Love) is a 2016 Indian Hindi-language thriller film directed and produced by Rajeev Chaudhari. It stars Sunny Leone and Rajneesh Duggal and marks the acting debut of Daniel Weber and Ziesha Nancy. The film was released on 14 October 2016 to negative reviews.",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Beiimaan_Love",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/a6/Beiimaan-love_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "FbbiPPQMQWU",
-        "title": "Beiimaan Love Trailer   (LOVE007)",
-        "channel": "ankey",
-        "durationSeconds": 78,
-        "score": 105
-      },
-      "description": ""
-    }
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
