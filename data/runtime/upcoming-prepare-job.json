@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:33:22.777Z",
-  "expiresAt": "2026-12-22T15:53:22.777Z",
+  "updatedAt": "2026-12-22T15:33:55.022Z",
+  "expiresAt": "2026-12-22T15:53:55.022Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 73,
       "accepted": 4,
-      "rejected": 58,
+      "rejected": 59,
       "published": 0,
       "failed": 0
     },
@@ -672,20 +672,19 @@
         "poster": "/api/artwork/posters/up-mxyuv8ddkvljg4-queen.jpg",
         "trailerVideoId": "M_HP8xgXhBU",
         "movieVideoId": "2PqiuqJ6Gtk"
+      },
+      {
+        "title": "New Anime Movie",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"New Anime Movie\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"New Anime Movie\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "New Anime Movie",
-      "year": "",
-      "description": "",
-      "language": "Japanese",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Jagga Jasoos",
       "year": "",
@@ -1739,7 +1738,8 @@
     "themovie",
     "bapass",
     "suzume",
-    "queen"
+    "queen",
+    "newanimemovie"
   ],
   "accepted": [
     {
