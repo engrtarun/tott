@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:30:10.461Z",
-  "expiresAt": "2026-12-22T15:50:10.461Z",
+  "updatedAt": "2026-12-22T15:30:14.349Z",
+  "expiresAt": "2026-12-22T15:50:14.349Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 41,
       "accepted": 3,
-      "rejected": 29,
+      "rejected": 30,
       "published": 0,
       "failed": 0
     },
@@ -356,6 +356,21 @@
           "trailer DCam9v78H-w: metadata unavailable",
           "trailer NWdasSZcvHY: metadata unavailable"
         ]
+      },
+      {
+        "title": "Sunday",
+        "year": "2008",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie f-PzeL__1zM: metadata unavailable",
+        "failures": [
+          "movie f-PzeL__1zM: metadata unavailable",
+          "movie V2sfHXD39N0: metadata unavailable",
+          "movie FEMHxBZFdoY: metadata unavailable",
+          "movie Kfq3IaRBC2s: metadata unavailable",
+          "movie 47f7QyWeyEQ: metadata unavailable",
+          "movie jbPEBoeYfj0: metadata unavailable"
+        ],
+        "trailerVideoId": "RTlZKNNIPMI"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1561,52 +1576,7 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Sunday",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "Sunday",
-      "year": "2008",
-      "description": "Sunday is a 2008 Indian Hindi-language mystery comedy film directed by Rohit Shetty. The film stars Ajay Devgan, Ayesha Takia, Arshad Warsi and Irrfan Khan. It is a remake of the 2005 Telugu film Anukokunda Oka Roju.",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Rohit Shetty",
-      "stars": "Ajay Devgn Ayesha Takia Arshad Warsi Irrfan Khan"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Sunday",
-      "year": "2008",
-      "runtimeMinutes": 130,
-      "director": "Rohit Shetty",
-      "stars": "Ajay Devgn Ayesha Takia Arshad Warsi Irrfan Khan",
-      "overview": "Sunday is a 2008 Indian Hindi-language mystery comedy film directed by Rohit Shetty. The film stars Ajay Devgan, Ayesha Takia, Arshad Warsi and Irrfan Khan. It is a remake of the 2005 Telugu film Anukokunda Oka Roju.",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Sunday_(2008_film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/4/45/Sunday_movieposter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "RTlZKNNIPMI",
-        "title": "Sunday (Theatrical Trailer) | Ajay Devgn, Ayesha Takia, Arshad Warsi & Irfan Khan",
-        "channel": "Eros Universe",
-        "durationSeconds": 122,
-        "score": 105
-      },
-      "description": "Stream & watch back to back Full Movies only on Eros Now - https://goo.gl/GfuYux\n\nDownload all the \"Sunday\" uncut Best Movie Scenes and songs here = http://tzeros.co/r7HTn6?Sunday\n\nCheck out the Theatrical Trailer of the movie Sunday.\n\nFilm – Sunday\nMusic – Sandeep Chowta, Shibani Kashyap, Daler Mehndi, Raghav Sachar \nActor –  Ajay Devgn, Ayesha Takia, Arshad Warsi & Irfan Khan\nProduced by – Dhillin Mehta, Kumar Mangat Pathak\nDirected by - Rohit Shetty\n\nTo watch more log on to http://www.erosnow"
-    }
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
