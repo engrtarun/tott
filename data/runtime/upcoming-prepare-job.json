@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:31:19.769Z",
-  "expiresAt": "2026-12-22T09:51:19.769Z",
+  "updatedAt": "2026-12-22T09:31:24.181Z",
+  "expiresAt": "2026-12-22T09:51:24.181Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 77,
       "accepted": 0,
-      "rejected": 65,
+      "rejected": 66,
       "published": 0,
       "failed": 0
     },
@@ -736,20 +736,23 @@
           "trailer M9S7YBQYmuc: metadata unavailable",
           "trailer gSZakxzZoV0: metadata unavailable"
         ]
+      },
+      {
+        "title": "Your Name",
+        "year": "2016",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer xU47nhruN-Q: metadata unavailable",
+        "failures": [
+          "trailer xU47nhruN-Q: metadata unavailable",
+          "trailer o4-URMnBOPU: metadata unavailable",
+          "trailer RuyHIkXdYf8: metadata unavailable",
+          "trailer ayi6VfCKBcA: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Your Name",
-      "year": "",
-      "description": "",
-      "language": "Japanese",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "THE Forbidden Kingdom 🐻",
       "year": "",
@@ -1835,7 +1838,8 @@
     "awhiskeraway",
     "aturtlestalesammysadventures",
     "asilentvoice",
-    "booniebearsthehiddenprotector"
+    "booniebearsthehiddenprotector",
+    "yourname"
   ],
   "accepted": [],
   "usedVideoIds": [
