@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:29:30.571Z",
-  "expiresAt": "2026-12-22T09:49:30.571Z",
+  "updatedAt": "2026-12-22T09:29:34.140Z",
+  "expiresAt": "2026-12-22T09:49:34.140Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -566,15 +566,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Fireworks",
-      "year": "",
-      "description": "",
-      "language": "Japanese",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Ghajini",
       "year": "2008",
@@ -1788,7 +1779,8 @@
     "theherosunnydeol",
     "2035steelsuperstorm",
     "newchinesemovies2024",
-    "jokerbollywoodmovie"
+    "jokerbollywoodmovie",
+    "fireworks"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1854,6 +1846,51 @@
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Fireworks",
+      "year": "",
+      "description": "",
+      "language": "Japanese",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Fireworks",
+      "year": "1947",
+      "description": "Fireworks is a 1947 homoerotic experimental short film by Kenneth Anger. Filmed in his parents' home in Beverly Hills, California, over a long weekend while they were away, the film stars Anger and explicitly explores themes of homosexuality and sadomasochism. It is the earliest of his works to survive. Fireworks is…",
+      "language": "Japanese",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Kenneth Anger",
+      "stars": "Kenneth Anger"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Fireworks",
+      "year": "1947",
+      "runtimeMinutes": 14,
+      "director": "Kenneth Anger",
+      "stars": "Kenneth Anger",
+      "overview": "Fireworks is a 1947 homoerotic experimental short film by Kenneth Anger. Filmed in his parents' home in Beverly Hills, California, over a long weekend while they were away, the film stars Anger and explicitly explores themes of homosexuality and sadomasochism. It is the earliest of his works to survive. Fireworks is…",
+      "language": "| budget =",
+      "url": "https://en.wikipedia.org/wiki/Fireworks_(1947_film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/e/e7/Fireworks-anger.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "zXha_8GUSlQ",
+        "title": "Fireworks - trailer",
+        "channel": "TLAgay",
+        "durationSeconds": 131,
+        "score": 105
+      },
+      "description": "June 1982, Sicily. While Italians dream of winning the World Cup, two teenage boys fall in love. -year-old Gianni is bullied because of his homosexuality but his life changes when he meets, by accident, Nino, a captivating and innocent boy. The profound friendship they develop soon turns into love, as they start working together for Nino's father, shooting fireworks. When their bond is discovered by their families, the consequences are as violent as the times and mores are conservative. The two "
+    }
+  },
   "phase": "candidates"
 }
