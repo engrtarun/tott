@@ -1,24 +1,23 @@
 {
-  "lastTickAt": "2026-12-22T17:04:36.355Z",
-  "lastOkAt": "2026-12-22T16:48:31.970Z",
-  "lastTickOk": false,
+  "lastTickAt": "2026-12-22T17:16:00.796Z",
+  "lastOkAt": "2026-12-22T17:16:00.796Z",
+  "lastTickOk": true,
   "lastSource": "cloudflare-cron",
   "lastTrigger": "tick",
-  "lastDurationMs": 220685,
+  "lastDurationMs": 5063,
   "lastTasks": [
     {
       "name": "publish",
       "ok": true,
-      "durationMs": 353,
+      "durationMs": 1188,
       "note": "published 0, failed 0, status ok"
     },
     {
       "name": "prepare",
-      "ok": false,
-      "durationMs": 220332,
-      "note": "steps 15, accepted 0, rejected 40",
-      "error": "No proposed title passed free/embeddable trailer + movie + poster verification."
+      "ok": true,
+      "durationMs": 3875,
+      "note": "done in 1 step(s); accepted 0, rejected 0"
     }
   ],
-  "updatedAt": "2026-12-22T17:04:36.355Z"
+  "updatedAt": "2026-12-22T17:16:00.796Z"
 }
