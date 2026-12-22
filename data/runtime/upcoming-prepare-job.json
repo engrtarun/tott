@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:27:55.632Z",
-  "expiresAt": "2026-12-22T15:47:55.632Z",
+  "updatedAt": "2026-12-22T15:28:00.117Z",
+  "expiresAt": "2026-12-22T15:48:00.117Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 41,
       "accepted": 2,
-      "rejected": 8,
+      "rejected": 9,
       "published": 0,
       "failed": 0
     },
@@ -141,22 +141,19 @@
           "trailer Qz_TznvtY-M: metadata unavailable",
           "trailer ZlVE6uIcUI4: metadata unavailable"
         ]
+      },
+      {
+        "title": "2035 Steel Superstorm",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"2035 Steel Superstorm\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"2035 Steel Superstorm\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "2035 Steel Superstorm",
-      "year": "",
-      "description": "",
-      "language": "English",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Hollywood"
-      ]
-    },
     {
       "title": "Tamasha",
       "year": "2015",
@@ -1312,7 +1309,8 @@
     "chupkechupke",
     "meragaonmeradesh",
     "karanarjun",
-    "sizezero"
+    "sizezero",
+    "2035steelsuperstorm"
   ],
   "accepted": [
     {
