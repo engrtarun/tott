@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:30:27.459Z",
-  "expiresAt": "2026-12-22T09:50:27.459Z",
+  "updatedAt": "2026-12-22T09:30:34.760Z",
+  "expiresAt": "2026-12-22T09:50:34.760Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -654,15 +654,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Suzume",
-      "year": "",
-      "description": "",
-      "language": "Japanese",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "दानव ( )",
       "year": "",
@@ -1812,7 +1803,8 @@
     "thegardenofwords",
     "sunday",
     "themovie",
-    "thegoldencompass"
+    "thegoldencompass",
+    "suzume"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1878,6 +1870,49 @@
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Suzume",
+      "year": "",
+      "description": "",
+      "language": "Japanese",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Suzume",
+      "year": "2022",
+      "description": "Suzume (Japanese: すずめの戸締まり, Hepburn: Suzume no Tojimari; lit. 'Suzume's Locking Up') is a 2022 Japanese animated coming-of-age fantasy adventure film written and directed by Makoto Shinkai. The third and final installment of Shinkai's Disaster trilogy, following Your Name (2016) and Weathering with You (2019), the…",
+      "language": "Japanese",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Makoto Shinkai"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Suzume",
+      "year": "2022",
+      "runtimeMinutes": 122,
+      "director": "Makoto Shinkai",
+      "overview": "Suzume (Japanese: すずめの戸締まり, Hepburn: Suzume no Tojimari; lit. 'Suzume's Locking Up') is a 2022 Japanese animated coming-of-age fantasy adventure film written and directed by Makoto Shinkai. The third and final installment of Shinkai's Disaster trilogy, following Your Name (2016) and Weathering with You (2019), the film…",
+      "language": "Japanese",
+      "url": "https://en.wikipedia.org/wiki/Suzume",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/7f/Suzume_no_Tojimari_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "IfKNOUUtyCA",
+        "title": "Suzume | OFFICIAL TRAILER",
+        "channel": "Crunchyroll",
+        "durationSeconds": 111,
+        "score": 110
+      },
+      "description": "Watch Suzume on Crunchyroll! https://got.cr/cc-suzumepv\n\nOn the other side of the door, was time in its entirety—\n\n“Suzume” is a coming-of-age story for the 17-year-old protagonist, Suzume, set in various disaster-stricken locations across Japan, where she must close the doors causing devastation.\n\nSuzume’s journey begins in a quiet town in Kyushu (located in southwestern Japan) when she encounters a young man who tells her, “I’m looking for a door.” What Suzume finds is a single weathered door "
+    }
+  },
   "phase": "candidates"
 }
