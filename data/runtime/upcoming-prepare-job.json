@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:28:23.765Z",
-  "expiresAt": "2026-12-22T15:48:23.765Z",
+  "updatedAt": "2026-12-22T15:28:26.899Z",
+  "expiresAt": "2026-12-22T15:48:26.899Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 41,
       "accepted": 2,
-      "rejected": 15,
+      "rejected": 16,
       "published": 0,
       "failed": 0
     },
@@ -206,20 +206,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Doomfall\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Phir Se 2015 Unreleased",
+        "year": "2015",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Phir Se 2015 Unreleased\" (2015) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Phir Se 2015 Unreleased\" (2015) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Phir Se 2015 Unreleased",
-      "year": "2015",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Rise of AI",
       "year": "2026",
@@ -1313,7 +1313,8 @@
     "luckynotimeforlovehindiromantic",
     "70iceage",
     "jazba",
-    "doomfall"
+    "doomfall",
+    "phirse2015unreleased"
   ],
   "accepted": [
     {
