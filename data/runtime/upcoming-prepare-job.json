@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:23:46.540Z",
-  "expiresAt": "2026-12-22T09:43:46.540Z",
+  "updatedAt": "2026-12-22T09:23:49.841Z",
+  "expiresAt": "2026-12-22T09:43:49.841Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -79,17 +79,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Chupke Chupke",
-      "year": "1975",
-      "description": "A professor's elaborate prank leads to comic misunderstandings.",
-      "language": "Hindi",
-      "genre": "Comedy",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Hrishikesh Mukherjee",
-      "stars": "Dharmendra, Sharmila Tagore"
-    },
     {
       "title": "Guide",
       "year": "1965",
@@ -1033,7 +1022,8 @@
     "sholay",
     "anand",
     "deewar",
-    "pakeezah"
+    "pakeezah",
+    "chupkechupke"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1099,6 +1089,53 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Chupke Chupke",
+      "year": "1975",
+      "description": "A professor's elaborate prank leads to comic misunderstandings.",
+      "language": "Hindi",
+      "genre": "Comedy",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Hrishikesh Mukherjee",
+      "stars": "Dharmendra, Sharmila Tagore"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Chupke Chupke",
+      "year": "1975",
+      "description": "Chupke Chupke (transl. Quietly) is a 1975 Indian Hindi-language romantic-comedy film directed by Hrishikesh Mukherjee. A remake of the Bengali film Chhadmabeshi, acted by Uttam Kumar. It stars Dharmendra, Sharmila Tagore, Amitabh Bachchan, Jaya Bhaduri and Om Prakash in lead roles, with Asrani, David, Usha Kiran, Lily…",
+      "language": "Hindi",
+      "genre": "Comedy",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Hrishikesh Mukherjee",
+      "stars": "Dharmendra, Sharmila Tagore"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Chupke Chupke",
+      "year": "1975",
+      "runtimeMinutes": 127,
+      "director": "Hrishikesh Mukherjee",
+      "overview": "Chupke Chupke (transl. Quietly) is a 1975 Indian Hindi-language romantic-comedy film directed by Hrishikesh Mukherjee. A remake of the Bengali film Chhadmabeshi, acted by Uttam Kumar. It stars Dharmendra, Sharmila Tagore, Amitabh Bachchan, Jaya Bhaduri and Om Prakash in lead roles, with Asrani, David, Usha Kiran, Lily…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Chupke_Chupke_(film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/0/09/Chupke_Chupke_1975.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "Gr_u_017_i4",
+        "title": "Chupke Chupke (1975) | Dharmendra, Amitabh Bachchan, Sharmila, Jaya | Official Trailer",
+        "channel": "NH LotPot Comedy ",
+        "durationSeconds": 158,
+        "score": 110
+      },
+      "description": "Movie Name : Chupke Chupke (1975)\nCast : Dharmendra, Amitabh Bachchan, Sharmila Tagore, Jaya Bachchan, Asrani, Om Prakash\nStarcast:- Dharmendra, Amitabh Bachchan, Sharmila Tagore, Jaya Bachchan, Asrani, Om Prakash\nDirected : Hrishikesh Mukherjee\nProducer : Hrishikesh Mukherjee\nMusic :  S.D. Burman \nSynopis : A newly wedded husband plays a practical joke on his wife's family with full support from his wife and friends.\n\n#drama #bollywoodmovies #dharmendra #amitabhbachchan #sharmilatagore #jayabac"
+    }
+  },
   "phase": "candidates"
 }
