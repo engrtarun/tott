@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:24:50.064Z",
-  "expiresAt": "2026-12-22T09:44:50.064Z",
+  "updatedAt": "2026-12-22T09:24:54.200Z",
+  "expiresAt": "2026-12-22T09:44:54.200Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -154,17 +154,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Chashme Buddoor",
-      "year": "1981",
-      "description": "Three friends compete for the affection of a charming girl, leading to comic chaos.",
-      "language": "Hindi",
-      "genre": "Comedy",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Sai Paranjpye",
-      "stars": "Farooq Sheikh, Deepti Naval"
-    },
     {
       "title": "Satyam Shivam Sundar",
       "year": "1978",
@@ -1048,7 +1037,8 @@
     "kabhiekabhie",
     "amarakbaranthony",
     "meranaamjoker",
-    "nadiyakepaar"
+    "nadiyakepaar",
+    "chashmebuddoor"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1114,6 +1104,53 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Chashme Buddoor",
+      "year": "1981",
+      "description": "Three friends compete for the affection of a charming girl, leading to comic chaos.",
+      "language": "Hindi",
+      "genre": "Comedy",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Sai Paranjpye",
+      "stars": "Farooq Sheikh, Deepti Naval"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Chashme Buddoor",
+      "year": "1981",
+      "description": "Chashme Buddoor (lit. 'Far be the evil eye', also known as Chashme Baddoor) is a 1981 Indian Hindi-language romantic comedy film written and directed by Sai Paranjpye, adapted from Paranjpye's teleplay Dhuan Dhuan. The film stars Farooq Sheikh, Deepti Naval, Saeed Jaffrey, Rakesh Bedi, Leela Mishra and Ravi Baswani.…",
+      "language": "Hindi",
+      "genre": "Comedy",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Sai Paranjpye",
+      "stars": "Farooq Sheikh, Deepti Naval"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Chashme Buddoor",
+      "year": "1981",
+      "runtimeMinutes": 145,
+      "director": "Sai Paranjpye",
+      "overview": "Chashme Buddoor (lit. 'Far be the evil eye', also known as Chashme Baddoor) is a 1981 Indian Hindi-language romantic comedy film written and directed by Sai Paranjpye, adapted from Paranjpye's teleplay Dhuan Dhuan. The film stars Farooq Sheikh, Deepti Naval, Saeed Jaffrey, Rakesh Bedi, Leela Mishra and Ravi Baswani.…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Chashme_Buddoor_(1981_film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/b/b9/Chashme_Buddoor_1981_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "B15e6g9-IQc",
+        "title": "Original Chashme Buddoor Official Re-release Trailer In Cinemas 5th April 2013",
+        "channel": "cinemaxindia",
+        "durationSeconds": 102,
+        "score": 120
+      },
+      "description": "Chashme Buddoor OLD CLASSIC back on the big screen.\nRereleasing on the 5th of APRIL. Fans make it work!!!\n\nMovie: Chashme Buddoor\nLanguage: Hindi\nDirector: Sai Paranjape\nCast: Farooq Shaikh, Deepti Naval, Saeed Jaffrey\nRelease Date: April 5, 2013\n\nTwo womanizing slackers, Omi and Jai (Rakesh Bedi and Ravi Baswani respectively) attempt to woo the new girl in the neighbourhood, and fail - miserably. Their third room-mate, shy, and a bookworm - succeeds, much to their chargin. The two scheme up com"
+    }
+  },
   "phase": "candidates"
 }
