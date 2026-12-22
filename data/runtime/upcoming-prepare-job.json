@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:28:48.365Z",
-  "expiresAt": "2026-12-22T09:48:48.365Z",
+  "updatedAt": "2026-12-22T09:28:51.550Z",
+  "expiresAt": "2026-12-22T09:48:51.550Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -493,15 +493,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Fitoor",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "अलीगढ़ - Aligarh",
       "year": "2016",
@@ -1454,7 +1445,8 @@
     "madaari",
     "2016theend",
     "housefull3",
-    "अलीगढ़aligarh8k"
+    "अलीगढ़aligarh8k",
+    "fitoor"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1520,6 +1512,52 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Fitoor",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Fitoor",
+      "year": "2016",
+      "description": "Fitoor (Madness, Obsession, Passion) is a 2016 Indian Hindi-language musical romantic drama directed by Abhishek Kapoor, produced by Siddharth Roy Kapur, and written by Kapoor and Supratik Sen based on Charles Dickens' 1861 novel Great Expectations. The film features Tabu, Katrina Kaif, and Aditya Roy Kapur in lead…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Abhishek Kapoor",
+      "stars": "Tabu Katrina Kaif Aditya Roy Kapur"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Fitoor",
+      "year": "2016",
+      "runtimeMinutes": 129,
+      "director": "Abhishek Kapoor",
+      "stars": "Tabu Katrina Kaif Aditya Roy Kapur",
+      "overview": "Fitoor (Madness, Obsession, Passion) is a 2016 Indian Hindi-language musical romantic drama directed by Abhishek Kapoor, produced by Siddharth Roy Kapur, and written by Kapoor and Supratik Sen based on Charles Dickens' 1861 novel Great Expectations. The film features Tabu, Katrina Kaif, and Aditya Roy Kapur in lead…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Fitoor",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/78/Fitoor_Hindi_Film_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "kUz-l2Ugc0g",
+        "title": "new hindi movie Fitoor new Trailer 2016 re 12 fre",
+        "channel": "hollywood Bollywood movie Trailer",
+        "durationSeconds": 133,
+        "score": 115
+      },
+      "description": "new hindi movie Fitoor Official Trailer 2016https://www.youtube.com/watch?v=LOHLF...\nFitoor is an upcoming Indian romantic drama film directed by Abhishek Kapoor and produced by Siddharth Roy Kapur and is based on Charles Dickens' novel Great Expectations. The film features Aditya Roy Kapur, Katrina Kaif and Tabu in leading roles \nHINDI MOVIE Trailer\nfollW  GOOGLE PLUS:\nhttps://plus.google.com/u/1/b/1001042...\n\nhttps://youtu.be/Aa7Yt0FdRB0\nmy wipsit \nhttp://khan233.blogspot.com/\nsubscribe on you"
+    }
+  },
   "phase": "candidates"
 }
