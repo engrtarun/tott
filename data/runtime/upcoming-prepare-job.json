@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:26:52.170Z",
-  "expiresAt": "2026-12-22T15:46:52.170Z",
+  "updatedAt": "2026-12-22T15:26:56.951Z",
+  "expiresAt": "2026-12-22T15:46:56.951Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 9,
       "accepted": 1,
-      "rejected": 6,
+      "rejected": 7,
       "published": 0,
       "failed": 0
     },
@@ -109,22 +109,22 @@
           "trailer Gr_u_017_i4: metadata unavailable",
           "trailer AUt0VFZeEb4: metadata unavailable"
         ]
+      },
+      {
+        "title": "Mera Gaon Mera Desh",
+        "year": "1971",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer f-1CpnJhSg0: metadata unavailable",
+        "failures": [
+          "trailer f-1CpnJhSg0: metadata unavailable",
+          "trailer PPNAUK8EjW4: metadata unavailable",
+          "trailer _TWIUX70e2M: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Mera Gaon Mera Desh",
-      "year": "1971",
-      "description": "A village fights against a ruthless dacoit with the help of a brave police officer.",
-      "language": "Hindi",
-      "genre": "Action",
-      "quality": "720p",
-      "tags": [],
-      "director": "Raj Khosla",
-      "stars": "Dharmendra, Asha Parekh"
-    },
     {
       "title": "Karan Arjun",
       "year": "1995",
@@ -978,7 +978,8 @@
     "anand",
     "amadeus",
     "thegoodthebadandtheugly",
-    "chupkechupke"
+    "chupkechupke",
+    "meragaonmeradesh"
   ],
   "accepted": [
     {
