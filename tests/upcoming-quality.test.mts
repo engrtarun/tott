@@ -13,6 +13,7 @@ import {
   hasHindiSignal,
   isSuspiciousDescription,
   isTitleExcluded,
+  isTransientRejectionReason,
   matchCandidateToFacts,
   normalizeTitleKey,
   parseDiscoveryUploadTitle,
@@ -172,6 +173,29 @@ test("transient quota/network rejections do not poison future planner history", 
   assert.equal(titles.recentRejected.includes("Dhoom 2"), false);
   assert.equal(titles.recentRejected.includes("Fake Review Movie"), true);
   assert.equal(titles.existing.includes("Dhoom 2"), false);
+});
+
+test("image-provider quota and auth failures do not blacklist proposed films", () => {
+  const now = Date.parse("2026-12-22T15:00:00.000Z");
+  const reason =
+    'Asset gate rejected: imdb 1000x1500 ref (quality 82): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare\'s Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (401: {"error":{"message":"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control."}})';
+  assert.equal(isTransientRejectionReason(reason), true);
+  assert.equal(
+    isTransientRejectionReason("Asset gate rejected: poster vision rejected generated image (score 31/100: cluttered)"),
+    false,
+  );
+  const runs = [
+    {
+      startedAt: "2026-12-22T09:22:51.651Z",
+      kind: "prepare",
+      items: [{ title: "Sholay", action: "rejected", reason }],
+    },
+  ];
+  const keys = buildHistoryExclusionKeys({ runs, nowMs: now });
+  assert.equal(isTitleExcluded("Sholay", keys), false);
+  const titles = collectPromptExclusionTitles({ runs, nowMs: now });
+  assert.equal(titles.recentRejected.includes("Sholay"), false);
+  assert.equal(titles.existing.includes("Sholay"), false);
 });
 
 test("candidate title validation rejects review/upload junk and keeps real film titles", () => {
@@ -775,11 +799,22 @@ test("poster quality decides keep vs Qwen generate vs skip", () => {
   const tmdb23 = evaluatePosterSource({ source: "tmdb", width: 1000, height: 1500, bytes: 180_000 });
   assert.equal(tmdb23.canKeepDirectly, false);
   assert.equal(tmdb23.usableAsReference, true);
+  assert.equal(tmdb23.canFallbackToPortrait, true);
   assert.equal(decidePosterAction({ assessment: tmdb23 }), "generate");
 
   const imdbHighRes = evaluatePosterSource({ source: "imdb", width: 2000, height: 3000, bytes: 500_000 });
   assert.equal(imdbHighRes.usableAsReference, true);
+  assert.equal(imdbHighRes.canFallbackToPortrait, true);
   assert.equal(decidePosterAction({ assessment: imdbHighRes }), "generate");
+
+  const imdbSmallPortrait = evaluatePosterSource({ source: "imdb", width: 439, height: 600, bytes: 30_000 });
+  assert.equal(imdbSmallPortrait.canFallbackToPortrait, true);
+
+  const youtubePortrait = evaluatePosterSource({ source: "youtube", width: 1000, height: 1500, bytes: 90_000 });
+  assert.equal(youtubePortrait.canFallbackToPortrait, false);
+
+  const blurryPortrait = evaluatePosterSource({ source: "imdb", width: 200, height: 300, bytes: 5_000 });
+  assert.equal(blurryPortrait.canFallbackToPortrait, false);
 
   const vertical = evaluatePosterSource({ source: "tmdb", width: 1080, height: 1920, bytes: 220_000 });
   assert.equal(vertical.canKeepDirectly, true);

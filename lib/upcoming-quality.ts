@@ -81,7 +81,7 @@ export type HistoryExclusionInput = {
  * blacklist perfectly good movies for a week.
  */
 const TRANSIENT_REJECTION_PATTERN =
-  /\b(?:429|403|500|502|503|504|timeout|timed\s*out|aborted|network|fetch\s*failed|econnreset|etimedout|rate[\s-]*limit|quota|too\s+many\s+requests|service\s+unavailable|temporarily\s+unavailable|metadata\s+unavailable|metadata\s+blocked|inner\s*tuple|innertube|page\s+scrape|scrape\s+blocked|bot[\s-]*verification|sign[\s-]*in|sign[\s-]*to[\s-]*confirm)\b/i;
+  /\b(?:4006|401|402|403|429|500|502|503|504|timeout|timed\s*out|aborted|network|fetch\s*failed|econnreset|etimedout|rate[\s-]*limit|quota|too\s+many\s+requests|service\s+unavailable|temporarily\s+unavailable|metadata\s+unavailable|metadata\s+blocked|inner\s*tuple|innertube|page\s+scrape|scrape\s+blocked|bot[\s-]*verification|sign[\s-]*in|sign[\s-]*to[\s-]*confirm|neurons?|allocation|exhausted|qwen[_\s-]*token|anonymous\s+guest|risk\s+control|authentication(?:_error)?|bridge\s+fallback|workers\s+ai\s+failed|poster\s+generation\s+failed|image\s+generator\s+returned)\b/i;
 
 export function isTransientRejectionReason(reason: unknown): boolean {
   return typeof reason === "string" && TRANSIENT_REJECTION_PATTERN.test(reason);
@@ -1213,6 +1213,12 @@ export type PosterAssessment = {
   isVertical: boolean;
   canKeepDirectly: boolean;
   usableAsReference: boolean;
+  /**
+   * A sharp official portrait poster (2:3 / 3:4, never YouTube) that can be
+   * kept temporarily when 9:16 generation is unavailable. The card crops it
+   * with `object-cover` and a later prepare run upgrades it to a 9:16 render.
+   */
+  canFallbackToPortrait: boolean;
   reasons: string[];
 };
 
@@ -1235,6 +1241,7 @@ export function evaluatePosterSource(input: {
       isVertical: false,
       canKeepDirectly: false,
       usableAsReference: false,
+      canFallbackToPortrait: false,
       reasons: ["image dimensions unavailable"],
     };
   }
@@ -1309,7 +1316,31 @@ export function evaluatePosterSource(input: {
     ((width >= 300 && height >= 300) ||
       (trustedPosterSource && width >= 220 && height >= 300));
 
-  return { score, isVertical: vertical, canKeepDirectly, usableAsReference, reasons };
+  // Official portrait artwork (typically 2:3) is a safe last-resort poster
+  // when every image-generation provider is down or out of quota. YouTube
+  // thumbnails stay excluded, and the bar is high enough (sharp pixels, real
+  // file size, trusted film-record source) that the cropped card still looks
+  // deliberate instead of blurry.
+  const canFallbackToPortrait =
+    trustedPosterSource &&
+    !vertical &&
+    !isLandscape &&
+    height > width &&
+    width >= 360 &&
+    height >= 540 &&
+    bytes >= 15000 &&
+    ratio >= 0.52 &&
+    ratio <= 0.82 &&
+    score >= 60;
+
+  return {
+    score,
+    isVertical: vertical,
+    canKeepDirectly,
+    usableAsReference,
+    canFallbackToPortrait,
+    reasons,
+  };
 }
 
 export type ImdbSuggestionPoster = {

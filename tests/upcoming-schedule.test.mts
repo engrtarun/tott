@@ -370,6 +370,49 @@ test("9:16 poster gate accepts verified vertical art and rejects other ratios", 
   assert.ok(missingDims.failures.some((failure) => failure.includes("dimensions are missing")));
 });
 
+test("asset gate accepts explicit official portrait fallbacks but never YouTube", () => {
+  const base = makeItem();
+  const fallbackPoster = {
+    ok: true,
+    url: "/api/artwork/posters/up-fallback.jpg",
+    source: "imdb",
+    aspectRatio: "portrait",
+    width: 1000,
+    height: 1500,
+    fallback: true,
+    reference: "https://m.media-amazon.com/images/M/poster.jpg",
+  };
+  const portrait = evaluateUpcomingAssets({
+    ...base.checks,
+    poster: fallbackPoster,
+  });
+  assert.equal(portrait.accepted, true, portrait.failures.join(", "));
+
+  const youtubeFallback = evaluateUpcomingAssets({
+    ...base.checks,
+    poster: {
+      ok: true,
+      url: "https://i.ytimg.com/vi/abcdefghijk/maxresdefault.jpg",
+      source: "youtube",
+      aspectRatio: "portrait",
+      width: 1000,
+      height: 1500,
+      fallback: true,
+    },
+  });
+  assert.equal(youtubeFallback.accepted, false);
+  assert.ok(youtubeFallback.failures.some((failure) => failure.includes("official poster source")));
+
+  const landscapeFallback = evaluateUpcomingAssets({
+    ...base.checks,
+    poster: { ...fallbackPoster, width: 1500, height: 1000 },
+  });
+  assert.equal(landscapeFallback.accepted, false);
+  assert.ok(
+    landscapeFallback.failures.some((failure) => failure.includes("not a valid portrait poster")),
+  );
+});
+
 test("legacy scheduled posters are flagged for upgrade but not failed on normalize", () => {
   const legacy = makeItem();
   assert.equal(posterNeedsVerticalUpgrade(legacy.checks.poster), true);
@@ -402,6 +445,29 @@ test("legacy scheduled posters are flagged for upgrade but not failed on normali
     normalizedVerified!.checks.poster.reference,
     "https://image.tmdb.org/t/p/w500/poster.jpg",
   );
+
+  const fallbackRow = normalizeUpcomingItem(
+    makeItem({
+      poster: "/api/artwork/posters/up-fallback.jpg",
+      checks: {
+        ...legacy.checks,
+        poster: {
+          ok: true,
+          url: "/api/artwork/posters/up-fallback.jpg",
+          source: "imdb",
+          aspectRatio: "portrait",
+          width: 1000,
+          height: 1500,
+          fallback: true,
+          reference: "https://m.media-amazon.com/images/M/poster.jpg",
+        },
+      },
+    }),
+  );
+  assert.ok(fallbackRow);
+  assert.equal(fallbackRow!.status, "scheduled");
+  assert.equal(fallbackRow!.checks.poster.fallback, true);
+  assert.equal(posterNeedsVerticalUpgrade(fallbackRow!.checks.poster), true);
 
   const bad = normalizeUpcomingItem(
     makeItem({

@@ -529,6 +529,12 @@ export type PosterCheck = {
   height?: number;
   /** Official poster used as the Qwen reference when it was not 9:16 itself. */
   reference?: string;
+  /**
+   * Set when this is a verified official portrait poster (not 9:16) kept as a
+   * last resort because image generation was unavailable. The homepage card
+   * crops it; the upgrade phase swaps in a 9:16 render once AI recovers.
+   */
+  fallback?: boolean;
 };
 
 /** True when a poster check is positively verified as 9:16 vertical. */
@@ -537,6 +543,17 @@ export function posterNeedsVerticalUpgrade(poster: PosterCheck | undefined): boo
   if (poster.aspectRatio !== "9:16") return true;
   if (typeof poster.width !== "number" || typeof poster.height !== "number") return true;
   return !isNineSixteenPoster(poster.width, poster.height);
+}
+
+/**
+ * A real portrait poster (2:3 / 3:4 / 4:5) has enough pixels and bytes to be
+ * safely cropped to the 9:16 card without turning into mush.
+ */
+export function isPortraitFallbackPoster(width: number, height: number): boolean {
+  if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) return false;
+  if (width < 360 || height < 540 || height <= width) return false;
+  const ratio = width / height;
+  return ratio >= 0.52 && ratio <= 0.82;
 }
 
 export type VideoAssetCheck = {
@@ -601,10 +618,24 @@ export function evaluateUpcomingAssets(checks: UpcomingChecks): {
   if (!/^https:\/\//i.test(posterUrl) && !/^\/(?!\/)/.test(posterUrl)) {
     failures.push("poster URL is missing or not a safe https/local path");
   }
-  if (checks.poster?.aspectRatio && checks.poster.aspectRatio !== "9:16") {
+  if (checks.poster?.fallback === true) {
+    if (!["imdb", "tmdb", "wikipedia", "omdb"].includes(checks.poster.source)) {
+      failures.push(`fallback poster source ${checks.poster.source || "unknown"} is not an official poster source`);
+    }
+    const width = checks.poster.width;
+    const height = checks.poster.height;
+    if (
+      typeof width !== "number" ||
+      typeof height !== "number" ||
+      !isPortraitFallbackPoster(width, height)
+    ) {
+      failures.push(
+        `fallback poster dimensions ${width ?? "?"}x${height ?? "?"} are not a valid portrait poster`,
+      );
+    }
+  } else if (checks.poster?.aspectRatio && checks.poster.aspectRatio !== "9:16") {
     failures.push(`poster aspect ratio is ${checks.poster.aspectRatio}, expected 9:16`);
-  }
-  if (checks.poster?.aspectRatio === "9:16") {
+  } else if (checks.poster?.aspectRatio === "9:16") {
     if (
       typeof checks.poster.width !== "number" ||
       typeof checks.poster.height !== "number"
@@ -814,6 +845,7 @@ export function normalizeUpcomingItem(value: unknown): UpcomingMovie | null {
     ...(typeof rawPoster.reference === "string" && rawPoster.reference
       ? { reference: rawPoster.reference.slice(0, 600) }
       : {}),
+    ...(rawPoster.fallback === true ? { fallback: true } : {}),
   };
 
   const status = ALLOWED_STATUSES.includes(raw.status as UpcomingStatus)

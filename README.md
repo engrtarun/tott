@@ -160,11 +160,19 @@ the queue.
   confirmation; paid/rental storefront channels and embedding-disabled videos
   are rejected), and a **9:16 poster**. The poster check uses the verified
   Wikipedia/OMDb poster when available (otherwise TMDB → OMDb) and then the
-  verified YouTube thumbnails; sharp native 9:16 art is kept after vision
+  verified IMDb suggestion poster; sharp native 9:16 art is kept after vision
   review, while other usable references are outpainted to 9:16 by Workers AI
   (`AI` binding, FLUX.2 klein) with the legacy Qwen bridge only as fallback. The
   output dimensions/bytes are verified, vision-checked when available, and the
-  bytes are stored via `storeMoviePoster`. Every candidate is verified across
+  bytes are stored via `storeMoviePoster`. When both generators fail (for
+  example Workers AI's daily free neuron allocation is exhausted and the Qwen
+  bridge token is missing), the sharpest verified official IMDb/Wikipedia/TMDB/
+  OMDb portrait poster is stored as an explicit `fallback: true` poster instead
+  of rejecting the title; the 9:16 card crops it with `object-cover` and the
+  row keeps `fallback: true` so a later upgrade pass can replace it with a
+  9:16 render once generation recovers. Quota/auth/provider outages
+  are classified as transient, so they never blacklist proposed films for a
+  week. Every candidate is verified across
   three small resumable Worker invocations so the 50-subrequest limit is never
   exceeded. Groq's prompt explicitly forbids upload-style junk, actor/credit
   titles, hashtags, wrong years and already-tried films, and rejects HTML
@@ -214,8 +222,8 @@ the queue.
   `OMDB_API_KEY` are optional extra poster sources; Wikipedia pageimages and
   verified YouTube thumbnails work without them. `QWEN_IMAGE_URL` (the legacy
   Qwen bridge) is only needed as a local-dev fallback when the `AI` binding is
-  unavailable; if both generators fail the title is rejected with the exact
-  error in the run history.
+  unavailable; if both generators fail and no verified official portrait poster
+  is available the title is rejected with the exact error in the run history.
   `YOUTUBE_API_KEY` is strongly recommended in production so search and
   metadata lookups stay within quota.
 

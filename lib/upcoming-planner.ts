@@ -6,7 +6,9 @@
 //   movie   → YouTube search + verifyReupload (lib/dead-link.ts)
 //   poster  → official 9:16 poster (IMDb / Wikipedia / TMDB / OMDb) kept when
 //             sharp, otherwise a 9:16 generation from the official poster
-//             reference; YouTube thumbnails are never used as posters
+//             reference, with a verified official portrait poster as the
+//             fallback when generation providers are unavailable; YouTube
+//             thumbnails are never used as posters
 // An item is only queued when all three pass lib/upcoming-schedule.ts's gate.
 
 import { generateStructuredText } from "./ai-providers";
@@ -824,6 +826,7 @@ async function resolvePoster(
   candidate: Pick<UpcomingCandidate, "title" | "year">,
   itemId: string,
   facts?: QualityFacts | null,
+  options: { existingPoster?: PosterCheck | null } = {},
 ): Promise<PosterCheck> {
   const notes: string[] = [];
   const sources: Array<{ url: string; source: string }> = [];
@@ -858,10 +861,18 @@ async function resolvePoster(
   //  2. Otherwise a sharp official portrait reference becomes the image
   //     generation input; the 9:16 result is dimension-checked and
   //     art-direction-checked before it can enter the queue.
-  //  3. If no official poster can be found the candidate fails poster checks
+  //  3. If image generation fails (quota exhaustion, bridge auth outage), keep
+  //     the sharpest verified official portrait poster as an explicit
+  //     fallback instead of rejecting the film. YouTube thumbnails are still
+  //     never accepted.
+  //  4. If no official poster can be found the candidate fails poster checks
   //     instead of shipping a blurry 16:9 YouTube thumbnail.
   const seen = new Set<string>();
   const generationPool: Array<{
+    reference: PosterReference;
+    assessment: PosterAssessment;
+  }> = [];
+  const portraitFallbacks: Array<{
     reference: PosterReference;
     assessment: PosterAssessment;
   }> = [];
@@ -923,6 +934,9 @@ async function resolvePoster(
     }
     if (action === "generate") {
       generationPool.push({ reference, assessment });
+      if (assessment.canFallbackToPortrait) {
+        portraitFallbacks.push({ reference, assessment });
+      }
     } else {
       notes.push(
         `${entry.source} ${reference.width}x${reference.height}: ${assessment.reasons.join(", ") || "unusable poster"}`,
@@ -932,12 +946,17 @@ async function resolvePoster(
 
   const officialPoster = (source: string) =>
     source === "wikipedia" || source === "imdb" || source === "tmdb" || source === "omdb" ? 1 : 0;
-  generationPool.sort(
-    (a, b) =>
-      officialPoster(b.reference.source) - officialPoster(a.reference.source) ||
-      b.assessment.score - a.assessment.score,
-  );
+  const rankPortrait = (
+    a: { reference: PosterReference; assessment: PosterAssessment },
+    b: { reference: PosterReference; assessment: PosterAssessment },
+  ) =>
+    officialPoster(b.reference.source) - officialPoster(a.reference.source) ||
+    b.assessment.score - a.assessment.score ||
+    b.reference.width * b.reference.height - a.reference.width * a.reference.height;
+  generationPool.sort(rankPortrait);
+  portraitFallbacks.sort(rankPortrait);
   const attempts = generationPool.slice(0, MAX_POSTER_GENERATION_ATTEMPTS);
+
   if (attempts.length === 0) {
     return {
       ok: false,
@@ -948,6 +967,7 @@ async function resolvePoster(
   }
 
   const item = { title: candidate.title, year: candidate.year };
+  const generationFailures: string[] = [];
   for (const { reference, assessment } of attempts) {
     const generated = await generateNineSixteenPosterFromReference({
       item,
@@ -958,6 +978,18 @@ async function resolvePoster(
     notes.push(
       `${reference.source} ${reference.width}x${reference.height} ref (quality ${assessment.score}): ${generated.note}`,
     );
+    generationFailures.push(generated.note);
+  }
+
+  const fallback = portraitFallbacks[0];
+  if (fallback) {
+    return persistPortraitFallbackPoster({
+      itemId,
+      reference: fallback.reference,
+      assessment: fallback.assessment,
+      failureNote: generationFailures[0] ?? "image generation unavailable",
+      existingPoster: options.existingPoster ?? null,
+    });
   }
 
   return {
@@ -968,12 +1000,72 @@ async function resolvePoster(
   };
 }
 
+/**
+ * Stores a verified official portrait poster as the queue's last-resort art
+ * when AI generation is unavailable. Persisting the bytes keeps the poster
+ * durable under `/api/artwork/posters/...`; if artwork storage fails we keep
+ * the already-fetched official https URL instead of dropping the film.
+ */
+async function persistPortraitFallbackPoster(input: {
+  itemId: string;
+  reference: PosterReference;
+  assessment: PosterAssessment;
+  failureNote: string;
+  existingPoster?: PosterCheck | null;
+}): Promise<PosterCheck> {
+  const { reference, assessment, existingPoster } = input;
+  // A retry for an already-scheduled fallback row must not commit the same
+  // bytes again. Reusing the existing artwork keeps the queue unchanged and
+  // lets the upgrade phase move on without a write.
+  if (
+    existingPoster?.ok &&
+    existingPoster.fallback &&
+    existingPoster.url &&
+    existingPoster.source === reference.source &&
+    existingPoster.reference === reference.url &&
+    existingPoster.width === reference.width &&
+    existingPoster.height === reference.height
+  ) {
+    return existingPoster;
+  }
+  let url = reference.url;
+  try {
+    url = await storeMoviePoster(
+      input.itemId,
+      {
+        url: "",
+        dataUrl: reference.dataUrl,
+        contentType: imageMimeType(reference.format),
+        bytes: reference.bytes,
+        provider: reference.source,
+      },
+      { unique: true },
+    );
+  } catch (error) {
+    console.warn(
+      `Portrait fallback poster could not be stored for ${input.itemId}: ${(error as Error).message}`,
+    );
+  }
+  const reason = input.failureNote.replace(/\s+/g, " ").trim().slice(0, 140);
+  return {
+    ok: true,
+    url,
+    source: reference.source,
+    aspectRatio: "portrait",
+    width: reference.width,
+    height: reference.height,
+    fallback: true,
+    reference: reference.url,
+    note: `official ${reference.source} ${reference.width}x${reference.height} portrait poster (quality ${assessment.score}/100) kept because 9:16 generation failed: ${reason}`,
+  };
+}
+
 function shouldUpgradeScheduledPoster(item: UpcomingMovie, targetPublishAt: string): boolean {
   return (
     item.status === "scheduled" &&
     item.publishAt === targetPublishAt &&
     posterNeedsVerticalUpgrade(item.checks.poster) &&
-    /^https:\/\//i.test(item.poster)
+    /^(?:https:\/\/|\/api\/artwork\/|\/artwork\/)/i.test(item.poster)
   );
 }
 
@@ -982,9 +1074,21 @@ async function upgradeScheduledPosterItem(
   item: UpcomingMovie,
 ): Promise<{ item: UpcomingMovie; changed: boolean }> {
   try {
-    const poster = await resolvePoster({ title: item.title, year: item.year }, item.id, null);
+    const poster = await resolvePoster({ title: item.title, year: item.year }, item.id, null, {
+      existingPoster: item.checks.poster,
+    });
     if (!poster.ok) {
       console.warn(`Legacy poster upgrade failed for ${item.title}: ${poster.note}`);
+      return { item, changed: false };
+    }
+    // Provider is still down: resolvePoster returned the exact same official
+    // portrait fallback. Skip the write (the hourly retry will try again).
+    if (
+      poster.fallback &&
+      item.checks.poster.fallback &&
+      poster.source === item.checks.poster.source &&
+      poster.reference === item.checks.poster.reference
+    ) {
       return { item, changed: false };
     }
     return {
@@ -1189,6 +1293,8 @@ type PrepareJob = {
   discoveryRounds: number;
   discoveryExhausted: boolean;
   upgradedIds: string[];
+  /** Set when any accepted title used the official portrait fallback. */
+  posterFallbackUsed?: boolean;
   pending: PendingCandidate | null;
   phase: PrepareJobPhase;
 };
@@ -1732,6 +1838,7 @@ async function advancePrepareJob(jobId: string): Promise<UpcomingPrepareOutcome>
       }
       job.accepted.push(item);
       job.run.summary.accepted = job.accepted.length;
+      if (poster.fallback) job.posterFallbackUsed = true;
 
       const posterSize =
         typeof poster.width === "number" && typeof poster.height === "number"
@@ -1743,7 +1850,7 @@ async function advancePrepareJob(jobId: string): Promise<UpcomingPrepareOutcome>
         title: item.title,
         year: item.year,
         action: "scheduled",
-        reason: `Verified 9:16 poster (${poster.source}${posterSize}), trailer (score ${trailerScore}) and free/embeddable full movie (${minutes}m, score ${movieScore})`,
+        reason: `Verified ${poster.fallback ? "official portrait fallback" : "9:16"} poster (${poster.source}${posterSize}), trailer (score ${trailerScore}) and free/embeddable full movie (${minutes}m, score ${movieScore})`,
         poster: poster.url,
         trailerVideoId: trailerCheck.videoId,
         movieVideoId: movieCheck.videoId,
@@ -1800,7 +1907,9 @@ async function advancePrepareJob(jobId: string): Promise<UpcomingPrepareOutcome>
   }
 
   if (job.phase === "upgrades") {
-    if (job.dryRun) {
+    // When generation was unavailable for this slate (fallback portraits were
+    // used), don't immediately retry the same dead providers for every row.
+    if (job.dryRun || job.posterFallbackUsed) {
       job.phase = "finish";
       await saveUpcomingPrepareJob(job);
       return jobInProgress(job);
@@ -1863,7 +1972,7 @@ async function advancePrepareJob(jobId: string): Promise<UpcomingPrepareOutcome>
         : "partial";
   if (job.accepted.length === 0 && !run.providerError) {
     run.providerError =
-      "No proposed title passed free/embeddable trailer + movie + 9:16 poster verification.";
+      "No proposed title passed free/embeddable trailer + movie + poster verification.";
   }
   const message =
     job.accepted.length > 0
