@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:31:01.264Z",
-  "expiresAt": "2026-12-22T09:51:01.264Z",
+  "updatedAt": "2026-12-22T09:31:05.577Z",
+  "expiresAt": "2026-12-22T09:51:05.577Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 77,
       "accepted": 0,
-      "rejected": 61,
+      "rejected": 62,
       "published": 0,
       "failed": 0
     },
@@ -686,6 +686,23 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"3D\" on Wikipedia"
         ]
+      },
+      {
+        "title": "A Whisker Away",
+        "year": "2020",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie 2jTWO8czSOE: runtime 77m is 74% of the verified 104m film runtime",
+        "failures": [
+          "movie 2jTWO8czSOE: runtime 77m is 74% of the verified 104m film runtime",
+          "movie DQx7Kkc8QFA: upload description admits it is not the full movie (\"movie explanation\"); runtime 68m is 65% of the verified 104m film runtime",
+          "movie QSXa_EJFcOs: upload description admits it is not the full movie (\"movie explanation\"); runtime 68m is 65% of the verified 104m film runtime",
+          "movie 1xKdLTDvteM: runtime 77m is 74% of the verified 104m film runtime",
+          "movie tgV4SJTJt5c: upload description admits it is not the full movie (\"movie explanation\"); runtime 72m is 70% of the verified 104m film runtime",
+          "movie bd9PzrCfK04: upload description admits it is not the full movie (\"movie explanation\"); runtime 72m is 70% of the verified 104m film runtime",
+          "movie ouxtzWHMzX0: runtime 77m is 74% of the verified 104m film runtime",
+          "movie yp1sQ2VbYiE: runtime 68m is 65% of the verified 104m film runtime"
+        ],
+        "trailerVideoId": "aXc9DVfLTGo"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1875,49 +1892,6 @@
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "A Whisker Away",
-      "year": "",
-      "description": "",
-      "language": "Japanese",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "A Whisker Away",
-      "year": "2020",
-      "description": "A Whisker Away (Japanese: 泣きたい私は猫をかぶる, Hepburn: Nakitai Watashi wa Neko o Kaburu; lit. 'Wanting to Cry, I Pretend to Be a Cat') is a 2020 Japanese animated romantic fantasy film produced by Studio Colorido, Toho Animation, and Twin Engine. Directed by Junichi Sato and Tomotaka Shibayama, with the latter being his…",
-      "language": "Japanese",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "{{Plainlist| * Junichi Sato * Tomotaka Shibayama"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "A Whisker Away",
-      "year": "2020",
-      "runtimeMinutes": 104,
-      "director": "{{Plainlist| * Junichi Sato * Tomotaka Shibayama",
-      "overview": "A Whisker Away (Japanese: 泣きたい私は猫をかぶる, Hepburn: Nakitai Watashi wa Neko o Kaburu; lit. 'Wanting to Cry, I Pretend to Be a Cat') is a 2020 Japanese animated romantic fantasy film produced by Studio Colorido, Toho Animation, and Twin Engine. Directed by Junichi Sato and Tomotaka Shibayama, with the latter being his…",
-      "language": "Japanese",
-      "url": "https://en.wikipedia.org/wiki/A_Whisker_Away",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/df/Nakitai_Watashi_wa_Neko_o_Kaburu_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "aXc9DVfLTGo",
-        "title": "A Whisker Away | Official Trailer | Netflix",
-        "channel": "Netflix Malaysia",
-        "durationSeconds": 74,
-        "score": 110
-      },
-      "description": "From Sailor Moon director Junichi Satoh and Anohana writer Mari Okada comes A Whisker Away, an anime film about love, magic, and cats premiering globally June 18th, only on Netflix.\n\nSubscribe: https://bit.ly/39caHHE\n\nAbout Netflix:\nNetflix is the world's leading streaming entertainment service with 183 million paid memberships in over 190 countries enjoying TV series, documentaries and feature films across a wide variety of genres and languages. Members can watch as much as they want, anytime, "
-    }
-  },
+  "pending": null,
   "phase": "candidates"
 }
