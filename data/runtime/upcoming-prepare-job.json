@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:32:11.974Z",
-  "expiresAt": "2026-12-22T09:52:11.974Z",
+  "updatedAt": "2026-12-22T09:32:16.428Z",
+  "expiresAt": "2026-12-22T09:52:16.428Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 77,
       "accepted": 0,
-      "rejected": 74,
+      "rejected": 75,
       "published": 0,
       "failed": 0
     },
@@ -816,6 +816,18 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Dashing CM Bharath\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Kingdom",
+        "year": "2019",
+        "action": "rejected",
+        "reason": "Asset gate rejected: imdb 852x1200 ref (quality 82): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message; wikipedia 265x375 ref (quality 58): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "imdb 852x1200 ref (quality 82): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message; wikipedia 265x375 ref (quality 58): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "vvKvou0alNo",
+        "movieVideoId": "6r98474ZzfQ"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1901,63 +1913,6 @@
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Kingdom",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Kingdom",
-      "year": "2019",
-      "description": "Kingdom (Japanese: キングダム, Hepburn: Kingudamu) is a 2019 Japanese historical action film directed by Shinsuke Sato and produced by Sony Pictures Japan. It is an adaptation of the manga series of the same name, created by Yasuhisa Hara and published by Shueisha. The screenplay was written by Tsutomu Kuroiwa, Shinsuke…",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Shinsuke Sato",
-      "stars": "Kento Yamazaki, Ryo Yoshizawa, Masami Nagasawa, Kanna Hashimoto, Kanata Hongō"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Kingdom",
-      "year": "2019",
-      "runtimeMinutes": 134,
-      "director": "Shinsuke Sato",
-      "stars": "Kento Yamazaki, Ryo Yoshizawa, Masami Nagasawa, Kanna Hashimoto, Kanata Hongō",
-      "overview": "Kingdom (Japanese: キングダム, Hepburn: Kingudamu) is a 2019 Japanese historical action film directed by Shinsuke Sato and produced by Sony Pictures Japan. It is an adaptation of the manga series of the same name, created by Yasuhisa Hara and published by Shueisha. The screenplay was written by Tsutomu Kuroiwa, Shinsuke…",
-      "language": "Japanese",
-      "url": "https://en.wikipedia.org/wiki/Kingdom_(2019_film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/a5/Kingdom_film_%28poster%29.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "vvKvou0alNo",
-        "title": "Kingdom (Season 1) Hindi Dubbed Trailer by KatMovieHD [Korean Zombie Series]",
-        "channel": "KatMovieHD",
-        "durationSeconds": 133,
-        "score": 115
-      },
-      "description": "Kingdom (South Korean TV series) !! \n\nDownload mpl pro earn money :- https://referral-mpl-pro.onelink.me/eMpV/f3838da6\n\nUse Refer Code: N6HYHDMI\n\nNote:  KatMovieHD Are not Asking for any Donations For Any Fandub if someone or any website ask u to donate [ Do Not Trust Them! ] they are fraud (Scam) ! For Better \n \n🔥🔥🔥 KatMovieHD Exclusive ! SuperHit Korean Zombie Series: Kingdom Season 1 [Hindi Dubbed] Trailer Its a High Quality Fan Dub Trailer For More Info Visit KatmovieHD Website ! [To find"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "6r98474ZzfQ",
-        "title": "Kingdom (2025) Full Hindi Movie | Vijay Deverakonda | Bhagyashri Borse | Hindi Spy Action Thriller",
-        "channel": "IG Entertainment Ventures",
-        "durationSeconds": 8270,
-        "score": 100
-      },
-      "minutes": 138
-    },
-    "itemId": "up-mxyhx11fdgeiz4-kingdom"
-  },
+  "pending": null,
   "phase": "candidates"
 }
