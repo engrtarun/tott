@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:33:19.152Z",
-  "expiresAt": "2026-12-22T15:53:19.152Z",
+  "updatedAt": "2026-12-22T15:33:22.777Z",
+  "expiresAt": "2026-12-22T15:53:22.777Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 73,
-      "accepted": 3,
+      "accepted": 4,
       "rejected": 58,
       "published": 0,
       "failed": 0
@@ -663,6 +663,15 @@
           "trailer g0JMPkn7Wuo: metadata unavailable",
           "trailer 6R6q2fAp2n4: metadata unavailable"
         ]
+      },
+      {
+        "title": "Queen",
+        "year": "2013",
+        "action": "scheduled",
+        "reason": "Verified official portrait fallback poster (imdb 1500x2167), trailer (score 110) and free/embeddable full movie (138m, score 92)",
+        "poster": "/api/artwork/posters/up-mxyuv8ddkvljg4-queen.jpg",
+        "trailerVideoId": "M_HP8xgXhBU",
+        "movieVideoId": "2PqiuqJ6Gtk"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1887,6 +1896,58 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-mxyuv8ddkvljg4-queen",
+      "title": "Queen",
+      "year": "2013",
+      "description": "Queen is a 2014 Indian Hindi-language comedy-drama film directed by Vikas Bahl and produced by Anurag Kashyap, Vikramaditya Motwane, and Madhu Mantena. The film stars Kangana Ranaut in the lead role, with Lisa Haydon and Rajkummar Rao playing supporting roles. The film follows the story of Rani Mehra, a diffident…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Vikas Bahl",
+      "stars": "Kangana Ranaut Rajkummar Rao Lisa Haydon",
+      "poster": "/api/artwork/posters/up-mxyuv8ddkvljg4-queen.jpg",
+      "trailerVideoId": "M_HP8xgXhBU",
+      "movieVideoId": "2PqiuqJ6Gtk",
+      "publishAt": "2026-12-23T02:30:00.000Z",
+      "preparedAt": "2026-12-22T15:25:22.849Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "workflow-dispatch"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxyuv8ddkvljg4-queen.jpg",
+          "source": "imdb",
+          "note": "official imdb 1500x2167 portrait poster (quality 82/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 1500,
+          "height": 2167,
+          "reference": "https://m.media-amazon.com/images/M/MV5BZWU0ZWFhODYtMWE5NC00YzNiLWJlZTctMjFhODhjNDdmZjFmXkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "M_HP8xgXhBU",
+          "title": "QUEEN - Official Trailer",
+          "channel": "FuhSePhantom",
+          "durationSeconds": 156,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "2PqiuqJ6Gtk",
+          "title": "Queen Full Movie | Kangana Ranaut | Rajkummar Rao | Lisa Haydon | Superhit Hindi Movie | 4K Movie",
+          "channel": "Star Studios",
+          "durationSeconds": 8269,
+          "score": 92
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1953,69 +2014,14 @@
     "0dPcNI7_gLo",
     "RvakIPvgIUQ",
     "5B9d1tpiQNY",
-    "tVe-cw_toEo"
+    "tVe-cw_toEo",
+    "M_HP8xgXhBU",
+    "2PqiuqJ6Gtk"
   ],
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Queen",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Queen",
-      "year": "2013",
-      "description": "Queen is a 2014 Indian Hindi-language comedy-drama film directed by Vikas Bahl and produced by Anurag Kashyap, Vikramaditya Motwane, and Madhu Mantena. The film stars Kangana Ranaut in the lead role, with Lisa Haydon and Rajkummar Rao playing supporting roles. The film follows the story of Rani Mehra, a diffident…",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Vikas Bahl",
-      "stars": "Kangana Ranaut Rajkummar Rao Lisa Haydon"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Queen",
-      "year": "2013",
-      "runtimeMinutes": 146,
-      "director": "Vikas Bahl",
-      "stars": "Kangana Ranaut Rajkummar Rao Lisa Haydon",
-      "overview": "Queen is a 2014 Indian Hindi-language comedy-drama film directed by Vikas Bahl and produced by Anurag Kashyap, Vikramaditya Motwane, and Madhu Mantena. The film stars Kangana Ranaut in the lead role, with Lisa Haydon and Rajkummar Rao playing supporting roles. The film follows the story of Rani Mehra, a diffident…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Queen_(2013_film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/4/45/QueenMoviePoster7thMarch.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "M_HP8xgXhBU",
-        "title": "QUEEN - Official Trailer",
-        "channel": "FuhSePhantom",
-        "durationSeconds": 156,
-        "score": 110
-      },
-      "description": "What happens when a simple, conservative Delhi girl gets dumped the day before her wedding? In the case of Rani, she uses the opportunity to go on her honeymoon anyway, setting off on a hilarious rollercoaster adventure through Paris and Amsterdam!\n\n'Queen', directed by Vikas Bahl (Chillar Party) and starring Kangana Ranaut releases on 28 February, 2014.\n\nSubscribe for Regular Updates:\n\nhttp://www.youtube.com/FuhSePhantom\n\nLike us on Facebook:\n\nhttps://www.facebook.com/FuhSe\n\nFollow us on Twitte"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "2PqiuqJ6Gtk",
-        "title": "Queen Full Movie | Kangana Ranaut | Rajkummar Rao | Lisa Haydon | Superhit Hindi Movie | 4K Movie",
-        "channel": "Star Studios",
-        "durationSeconds": 8269,
-        "score": 92
-      },
-      "minutes": 138
-    },
-    "itemId": "up-mxyuv8ddkvljg4-queen"
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
