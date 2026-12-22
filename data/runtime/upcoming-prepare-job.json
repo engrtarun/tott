@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:26:53.885Z",
-  "expiresAt": "2026-12-22T09:46:53.885Z",
+  "updatedAt": "2026-12-22T09:26:56.792Z",
+  "expiresAt": "2026-12-22T09:46:56.792Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 45,
       "accepted": 0,
-      "rejected": 27,
+      "rejected": 28,
       "published": 0,
       "failed": 0
     },
@@ -329,6 +329,18 @@
         ],
         "trailerVideoId": "pP8OeZ5eLAc",
         "movieVideoId": "YIA_Xa8hSps"
+      },
+      {
+        "title": "Joker",
+        "year": "2012",
+        "action": "rejected",
+        "reason": "Asset gate rejected: imdb 838x1119 ref (quality 70): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message; wikipedia 273x364 ref (quality 41): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "imdb 838x1119 ref (quality 70): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message; wikipedia 273x364 ref (quality 41): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "61OISWhL5-w",
+        "movieVideoId": "rhObMDH45Fw"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1465,62 +1477,6 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Joker",
-      "year": "2012",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Joker",
-      "year": "2012",
-      "description": "Joker is a 2012 Indian Hindi-language science fiction comedy film written and directed by Shirish Kunder in his second directorial venture after Jaan-E-Mann. The film stars Akshay Kumar and Sonakshi Sinha. The film was released worldwide on 31 August 2012 to negative reviews and was a disaster at the box office.",
-      "language": "Hindi",
-      "genre": "Film soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Shirish Kunder"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Joker",
-      "year": "2012",
-      "runtimeMinutes": 103,
-      "director": "Shirish Kunder",
-      "overview": "Joker is a 2012 Indian Hindi-language science fiction comedy film written and directed by Shirish Kunder in his second directorial venture after Jaan-E-Mann. The film stars Akshay Kumar and Sonakshi Sinha. The film was released worldwide on 31 August 2012 to negative reviews and was a disaster at the box office.",
-      "language": "Hindi",
-      "genre": "Film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Joker_(2012_film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/27/Joker_2012_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "61OISWhL5-w",
-        "title": "Joker | Official Trailer | Akshay, Sonakshi, Minisha | Shirish Kunder | 31 August",
-        "channel": "CapeOfGoodFilms LLP",
-        "durationSeconds": 115,
-        "score": 110
-      },
-      "description": "UTV Motion Pictures presents\nCapeOfGoodFilms \nIn association with Three's Company. \n\"Joker\"\n\nProduced by Farah Khan, Cape of Good Films. \n\nDirected by Shirish Kunder\nStarring - Akshay Kumar, Sonakshi Sinha, \nMinisha Lamba, Shreyas Talpade. \n\nRelease date - 31 August 2012\n\nWebsite: WWW.CapeofgoodFilms.CA\nFB: https://m.facebook.com/CapeOfGoodFilms\nTWITTER: https://twitter.com/CapeOfGoodFilm?s=09\n\n#JokertheFilm #AkshayKumar"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "rhObMDH45Fw",
-        "title": "Joker Full hindi movie 2012 | Akshay Kumar | Sunakshi Sihna |",
-        "channel": "Pak Channel",
-        "durationSeconds": 6188,
-        "score": 100
-      },
-      "minutes": 103
-    },
-    "itemId": "up-mxyhx11fdgeiz4-joker"
-  },
+  "pending": null,
   "phase": "candidates"
 }
