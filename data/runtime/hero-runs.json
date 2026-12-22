@@ -1,5 +1,80 @@
 [
   {
+    "id": "3fa69fcb-46e8-40fc-84d3-9f5bab1f6406",
+    "startedAt": "2026-12-22T02:55:52.519Z",
+    "finishedAt": "2026-12-22T02:55:53.162Z",
+    "trigger": "publish",
+    "kind": "movie-audit",
+    "scope": "Movie audit · 8 titles",
+    "provider": "none",
+    "status": "ok",
+    "summary": {
+      "total": 8,
+      "kept": 8,
+      "replaced": 0,
+      "pinned": 0,
+      "errors": 0
+    },
+    "items": [
+      {
+        "id": "up-mxx2qia7ufzwpp-mughal-e-azam",
+        "title": "Mughal-e-Azam",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-mxx2qia7ufzwpp-hum-aapke-hain-koun",
+        "title": "Hum Aapke Hain Koun..!",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-mxx2qia7ufzwpp-koi-mil-gaya",
+        "title": "Koi... Mil Gaya",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-mxx2qia7ufzwpp-airlift",
+        "title": "Airlift",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-mxx2qia7ufzwpp-housefull-2",
+        "title": "Housefull 2",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-mxx2qia7ufzwpp-black-and-white",
+        "title": "Black & White",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-mxx2qia7ufzwpp-baaghi",
+        "title": "Baaghi",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-mxx2qia7ufzwpp-rustom",
+        "title": "Rustom",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      }
+    ]
+  },
+  {
     "id": "4260fdda-7865-4bac-9f50-9809b4ffdf12",
     "startedAt": "2026-12-21T11:30:18.468Z",
     "finishedAt": "2026-12-21T11:30:19.427Z",
