@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:35:53.135Z",
-  "expiresAt": "2026-12-22T15:55:53.135Z",
+  "updatedAt": "2026-12-22T15:35:56.970Z",
+  "expiresAt": "2026-12-22T15:55:56.970Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 73,
-      "accepted": 6,
+      "accepted": 7,
       "rejected": 65,
       "published": 0,
       "failed": 0
@@ -770,6 +770,15 @@
           "trailer LfsdOml6Cck: metadata unavailable",
           "trailer IWbscCohdDQ: metadata unavailable"
         ]
+      },
+      {
+        "title": "The Golden Compass",
+        "year": "2007",
+        "action": "scheduled",
+        "reason": "Verified official portrait fallback poster (imdb 450x666), trailer (score 110) and free/embeddable full movie (115m, score 90)",
+        "poster": "/api/artwork/posters/up-mxyuv8ddkvljg4-the-golden-compass.jpg",
+        "trailerVideoId": "LHYoOGfBObU",
+        "movieVideoId": "UgdYBK1dnr0"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -2070,6 +2079,57 @@
           "score": 95
         }
       }
+    },
+    {
+      "id": "up-mxyuv8ddkvljg4-the-golden-compass",
+      "title": "The Golden Compass",
+      "year": "2007",
+      "description": "The Golden Compass is a 2007 fantasy adventure film written and directed by Chris Weitz, based on the 1995 novel Northern Lights by Philip Pullman. It stars Nicole Kidman, Sam Elliott, Eva Green, Dakota Blue Richards and Daniel Craig. In the film, Lyra joins a race of water-workers and seafarers on a trip to the far…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Chris Weitz",
+      "poster": "/api/artwork/posters/up-mxyuv8ddkvljg4-the-golden-compass.jpg",
+      "trailerVideoId": "LHYoOGfBObU",
+      "movieVideoId": "UgdYBK1dnr0",
+      "publishAt": "2026-12-23T02:30:00.000Z",
+      "preparedAt": "2026-12-22T15:25:22.849Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "workflow-dispatch"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxyuv8ddkvljg4-the-golden-compass.jpg",
+          "source": "imdb",
+          "note": "official imdb 450x666 portrait poster (quality 65/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 450,
+          "height": 666,
+          "reference": "https://m.media-amazon.com/images/M/MV5BMTM2NDkxMjQxMV5BMl5BanBnXkFtZTYwNTMxMDM4._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "LHYoOGfBObU",
+          "title": "The Golden Compass (2007) Official Trailer - Daniel Craig Movie",
+          "channel": "Rotten Tomatoes Classic Trailers",
+          "durationSeconds": 146,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "UgdYBK1dnr0",
+          "title": "The Golden Compass | Full Movie in Hindi | 2024 New Released Hindi Dubbed Movie | Nicole Kidman",
+          "channel": "phil1197",
+          "durationSeconds": 6899,
+          "score": 90
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -2142,67 +2202,14 @@
     "0UdxNxNArXU",
     "qnoD9SLKR80",
     "aYXNMaBQrwU",
-    "FEtHhRPpAnI"
+    "FEtHhRPpAnI",
+    "LHYoOGfBObU",
+    "UgdYBK1dnr0"
   ],
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "The Golden Compass",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "The Golden Compass",
-      "year": "2007",
-      "description": "The Golden Compass is a 2007 fantasy adventure film written and directed by Chris Weitz, based on the 1995 novel Northern Lights by Philip Pullman. It stars Nicole Kidman, Sam Elliott, Eva Green, Dakota Blue Richards and Daniel Craig. In the film, Lyra joins a race of water-workers and seafarers on a trip to the far…",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Chris Weitz"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "The Golden Compass",
-      "year": "2007",
-      "runtimeMinutes": 113,
-      "director": "Chris Weitz",
-      "overview": "The Golden Compass is a 2007 fantasy adventure film written and directed by Chris Weitz, based on the 1995 novel Northern Lights by Philip Pullman. It stars Nicole Kidman, Sam Elliott, Eva Green, Dakota Blue Richards and Daniel Craig. In the film, Lyra joins a race of water-workers and seafarers on a trip to the far…",
-      "language": "English",
-      "url": "https://en.wikipedia.org/wiki/The_Golden_Compass_(film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/b/b6/The_Golden_Compass.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "LHYoOGfBObU",
-        "title": "The Golden Compass (2007) Official Trailer - Daniel Craig Movie",
-        "channel": "Rotten Tomatoes Classic Trailers",
-        "durationSeconds": 146,
-        "score": 110
-      },
-      "description": "Starring: Nicole Kidman, Daniel Craig and Eva Green\nThe Golden Compass (2007) Official Trailer - Daniel Craig Movie\n\nIn a parallel universe, young Lyra Belacqua journeys to the far North to save her best friend and other kidnapped children from terrible experiments by a mysterious organization.\n\nSubscribe to CLASSIC TRAILERS: http://bit.ly/1u43jDe\nSubscribe to TRAILERS: http://bit.ly/sxaw6h\nSubscribe to COMING SOON: http://bit.ly/H2vZUn\nWe're on SNAPCHAT: http://bit.ly/2cOzfcy\nLike us on FACEBOO"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "UgdYBK1dnr0",
-        "title": "The Golden Compass | Full Movie in Hindi | 2024 New Released Hindi Dubbed Movie | Nicole Kidman",
-        "channel": "phil1197",
-        "durationSeconds": 6899,
-        "score": 90
-      },
-      "minutes": 115
-    },
-    "itemId": "up-mxyuv8ddkvljg4-the-golden-compass"
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
