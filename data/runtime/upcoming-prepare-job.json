@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:35:04.242Z",
-  "expiresAt": "2026-12-22T15:55:04.242Z",
+  "updatedAt": "2026-12-22T15:35:35.417Z",
+  "expiresAt": "2026-12-22T15:55:35.417Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 73,
       "accepted": 6,
-      "rejected": 62,
+      "rejected": 63,
       "published": 0,
       "failed": 0
     },
@@ -737,20 +737,23 @@
         "poster": "/api/artwork/posters/up-mxyuv8ddkvljg4-mubarakan.jpg",
         "trailerVideoId": "aYXNMaBQrwU",
         "movieVideoId": "FEtHhRPpAnI"
+      },
+      {
+        "title": "Ki & Ka",
+        "year": "2016",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer 54XvFN2Kh_E: metadata unavailable",
+        "failures": [
+          "trailer 54XvFN2Kh_E: metadata unavailable",
+          "trailer 270MZPllzsE: metadata unavailable",
+          "trailer dnG0WoGlaTo: metadata unavailable",
+          "trailer wNouXvLm354: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Ki & Ka",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "John Abraham Blockbuster Action Dishoom 2016",
       "year": "2016",
@@ -1756,7 +1759,8 @@
     "beiimaanlove",
     "dishoom",
     "ghayalonceagain",
-    "mubarakan"
+    "mubarakan",
+    "kiandka"
   ],
   "accepted": [
     {
