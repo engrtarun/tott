@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:28:15.988Z",
-  "expiresAt": "2026-12-22T15:48:15.988Z",
+  "updatedAt": "2026-12-22T15:28:19.477Z",
+  "expiresAt": "2026-12-22T15:48:19.477Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 41,
       "accepted": 2,
-      "rejected": 13,
+      "rejected": 14,
       "published": 0,
       "failed": 0
     },
@@ -186,20 +186,23 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"-70° ICE AGE\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Jazba",
+        "year": "2015",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer nx7z1enCLWs: metadata unavailable",
+        "failures": [
+          "trailer nx7z1enCLWs: metadata unavailable",
+          "trailer e7hNR4OTgYg: metadata unavailable",
+          "trailer CdAs35rqqqQ: metadata unavailable",
+          "trailer 00wzsX9rkd0: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Jazba",
-      "year": "2015",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Doomfall",
       "year": "",
@@ -1311,7 +1314,8 @@
     "tamasha",
     "2030megastorm",
     "luckynotimeforlovehindiromantic",
-    "70iceage"
+    "70iceage",
+    "jazba"
   ],
   "accepted": [
     {
