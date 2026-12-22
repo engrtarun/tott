@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:25:01.290Z",
-  "expiresAt": "2026-12-22T09:45:01.290Z",
+  "updatedAt": "2026-12-22T09:25:07.697Z",
+  "expiresAt": "2026-12-22T09:45:07.697Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 13,
       "accepted": 0,
-      "rejected": 11,
+      "rejected": 12,
       "published": 0,
       "failed": 0
     },
@@ -161,22 +161,20 @@
         ],
         "trailerVideoId": "B15e6g9-IQc",
         "movieVideoId": "KMh-Sn2Fu3U"
+      },
+      {
+        "title": "Satyam Shivam Sundar",
+        "year": "1978",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Satyam Shivam Sundar\" (1978) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Satyam Shivam Sundar\" (1978) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Satyam Shivam Sundar",
-      "year": "1978",
-      "description": "A disfigured man and a beautiful woman confront societal prejudice and love.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Raj Kapoor",
-      "stars": "Shashi Kapoor, Zeenat Aman"
-    },
     {
       "title": "Koshish",
       "year": "1972",
@@ -1050,7 +1048,8 @@
     "amarakbaranthony",
     "meranaamjoker",
     "nadiyakepaar",
-    "chashmebuddoor"
+    "chashmebuddoor",
+    "satyamshivamsundar"
   ],
   "accepted": [],
   "usedVideoIds": [
