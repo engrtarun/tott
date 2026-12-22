@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T15:36:34.758Z",
+  "updatedAt": "2026-12-22T17:04:31.503Z",
   "settings": {
     "autoPrepare": true,
     "autoPublish": true,
@@ -1884,6 +1884,244 @@
     }
   ],
   "runs": [
+    {
+      "id": "mxyxfsyj-70achh",
+      "kind": "prepare",
+      "startedAt": "2026-12-22T16:37:21.883Z",
+      "finishedAt": "2026-12-22T17:04:29.569Z",
+      "trigger": "workflow-dispatch",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "targetPublishAt": "2026-12-23T02:30:00.000Z",
+      "status": "error",
+      "summary": {
+        "requested": 1,
+        "proposed": 40,
+        "accepted": 0,
+        "rejected": 40,
+        "published": 0,
+        "failed": 0
+      },
+      "providerError": "No proposed title passed free/embeddable trailer + movie + poster verification.",
+      "items": [
+        {
+          "title": "Kabhi Alvida Naa Kehna",
+          "year": "2006",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie wfBfl7bijOk: metadata unavailable",
+          "trailerVideoId": "h9fIHRGZKM0",
+          "failures": [
+            "movie wfBfl7bijOk: metadata unavailable",
+            "movie 5ea1DqRkQC4: metadata unavailable"
+          ]
+        },
+        {
+          "title": "The Lion King",
+          "year": "1994",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer lFzVJEksoDY: metadata unavailable",
+          "failures": [
+            "trailer lFzVJEksoDY: metadata unavailable",
+            "trailer eHcZlPpNt0Q: metadata unavailable",
+            "trailer 7TavVZMewpY: metadata unavailable",
+            "trailer BT3aBUBlEno: metadata unavailable"
+          ]
+        },
+        {
+          "title": "Swades",
+          "year": "2004",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer vc7AZNWvs0M: metadata unavailable",
+          "failures": [
+            "trailer vc7AZNWvs0M: metadata unavailable",
+            "trailer sKVkvv_i-3o: metadata unavailable",
+            "trailer u2FFiubaV58: metadata unavailable",
+            "trailer 505lD8-GK3o: metadata unavailable"
+          ]
+        },
+        {
+          "title": "Memento",
+          "year": "2000",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer 4CV41hoyS8A: metadata unavailable",
+          "failures": [
+            "trailer 4CV41hoyS8A: metadata unavailable",
+            "trailer UFuFFdK7i44: metadata unavailable",
+            "trailer Wyc9TpJxf4A: metadata unavailable",
+            "trailer xpmSH3nx6Sw: metadata unavailable"
+          ]
+        },
+        {
+          "title": "Jazba",
+          "year": "2015",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer nx7z1enCLWs: metadata unavailable",
+          "failures": [
+            "trailer nx7z1enCLWs: metadata unavailable",
+            "trailer e7hNR4OTgYg: metadata unavailable",
+            "trailer CdAs35rqqqQ: metadata unavailable",
+            "trailer 00wzsX9rkd0: metadata unavailable"
+          ]
+        },
+        {
+          "title": "Tamasha",
+          "year": "2015",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer o-e5eWVCzx8: metadata unavailable",
+          "failures": [
+            "trailer o-e5eWVCzx8: metadata unavailable",
+            "trailer f9gWiTXJSP8: metadata unavailable",
+            "trailer Vo8OqyijI_M: metadata unavailable",
+            "trailer KO84oB0EFSk: metadata unavailable"
+          ]
+        },
+        {
+          "title": "Welcome Back",
+          "year": "2015",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer 4IkdncldNi4: metadata unavailable",
+          "failures": [
+            "trailer 4IkdncldNi4: metadata unavailable",
+            "trailer hKET9dFPnzI: metadata unavailable",
+            "trailer -goiXwqC8yE: metadata unavailable",
+            "trailer P2IqOJmq25M: metadata unavailable"
+          ]
+        },
+        {
+          "title": "Rockstar",
+          "year": "2011",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer bD5FShPZdpw: metadata unavailable",
+          "failures": [
+            "trailer bD5FShPZdpw: metadata unavailable",
+            "trailer rHsesDDDaa4: metadata unavailable",
+            "trailer -NIXXXzzyiY: metadata unavailable",
+            "trailer k1EUBQx38pk: metadata unavailable"
+          ]
+        },
+        {
+          "title": "Hamari Adhuri Kahani",
+          "year": "2015",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer h4u-tOc4pAY: metadata unavailable",
+          "failures": [
+            "trailer h4u-tOc4pAY: metadata unavailable",
+            "trailer 2fiT_TJlySk: metadata unavailable",
+            "trailer JtgFUrAQM_4: metadata unavailable",
+            "trailer ENVBeAhNz1c: metadata unavailable"
+          ]
+        },
+        {
+          "title": "Madaari 2016 Thriller",
+          "year": "2016",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Madaari 2016 Thriller\" (2016) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Madaari 2016 Thriller\" (2016) on Wikipedia"
+          ]
+        },
+        {
+          "title": "A. R. Rahman Musical Hit",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"A. R. Rahman Musical Hit\" on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"A. R. Rahman Musical Hit\" on Wikipedia"
+          ]
+        },
+        {
+          "title": "Joker",
+          "year": "2012",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer BH6bwSr6S6A: metadata unavailable",
+          "failures": [
+            "trailer BH6bwSr6S6A: metadata unavailable",
+            "trailer R_oWBKrFC2c: metadata unavailable",
+            "trailer zAGVQLHvwOY: metadata unavailable",
+            "trailer t433PEQGErc: metadata unavailable"
+          ]
+        },
+        {
+          "title": "Tere Naal Love Ho Gaya 2012",
+          "year": "2012",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Tere Naal Love Ho Gaya 2012\" (2012) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Tere Naal Love Ho Gaya 2012\" (2012) on Wikipedia"
+          ]
+        },
+        {
+          "title": "Agneepath",
+          "year": "2012",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer z0KPQstwMQw: metadata unavailable",
+          "failures": [
+            "trailer z0KPQstwMQw: metadata unavailable",
+            "trailer 2BggaM_bC_w: metadata unavailable",
+            "trailer tOAbpHEjXeA: metadata unavailable",
+            "trailer cjkJe__s314: metadata unavailable"
+          ]
+        },
+        {
+          "title": "Chakravyuh {चक्रव्यूह}",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Chakravyuh {चक्रव्यूह}\" on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Chakravyuh {चक्रव्यूह}\" on Wikipedia"
+          ]
+        },
+        {
+          "title": "Joker Bollywood Movie",
+          "year": "2012",
+          "action": "rejected",
+          "reason": "Trailer not verified: no matching trailer found on YouTube",
+          "failures": [
+            "no matching trailer found on YouTube"
+          ]
+        },
+        {
+          "title": "Haal-e-Dil 💔",
+          "year": "2008",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Haal-e-Dil 💔\" (2008) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Haal-e-Dil 💔\" (2008) on Wikipedia"
+          ]
+        },
+        {
+          "title": "God Tussi Great Ho",
+          "year": "2008",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer REVa2yT8AQk: metadata unavailable",
+          "failures": [
+            "trailer REVa2yT8AQk: metadata unavailable",
+            "trailer 4Ltcbqj2FHM: metadata unavailable",
+            "trailer KN2v9cGCWN8: metadata unavailable",
+            "trailer iQbulC1M1Yo: metadata unavailable"
+          ]
+        },
+        {
+          "title": "Guzarish - Ghajini",
+          "year": "2008",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Guzarish - Ghajini\" (2008) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Guzarish - Ghajini\" (2008) on Wikipedia"
+          ]
+        },
+        {
+          "title": "Wanted",
+          "year": "2009",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer dpsts8CZf8w: metadata unavailable",
+          "failures": [
+            "trailer dpsts8CZf8w: metadata unavailable",
+            "trailer PerwO4HRetE: metadata unavailable",
+            "trailer edpEspHOeVU: metadata unavailable",
+            "trailer b9YEdjEKme0: metadata unavailable"
+          ]
+        }
+      ]
+    },
     {
       "id": "mxyuv8dd-5nqmn5",
       "kind": "prepare",
