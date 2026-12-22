@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:31:19.615Z",
-  "expiresAt": "2026-12-22T15:51:19.615Z",
+  "updatedAt": "2026-12-22T15:31:22.686Z",
+  "expiresAt": "2026-12-22T15:51:22.686Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 73,
       "accepted": 3,
-      "rejected": 41,
+      "rejected": 42,
       "published": 0,
       "failed": 0
     },
@@ -489,20 +489,19 @@
         "failures": [
           "release year mismatch: planner said 2026, web says 1987 (wikipedia-en)"
         ]
+      },
+      {
+        "title": "Quick Acting",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Quick Acting\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Quick Acting\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Quick Acting",
-      "year": "",
-      "description": "",
-      "language": "Chinese",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Shahid",
       "year": "2012",
@@ -1700,7 +1699,8 @@
     "inkheart",
     "joker",
     "guardianforce",
-    "rampage"
+    "rampage",
+    "quickacting"
   ],
   "accepted": [
     {
