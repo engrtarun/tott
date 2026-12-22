@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:31:45.267Z",
-  "expiresAt": "2026-12-22T09:51:45.267Z",
+  "updatedAt": "2026-12-22T09:31:50.539Z",
+  "expiresAt": "2026-12-22T09:51:50.539Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 77,
       "accepted": 0,
-      "rejected": 69,
+      "rejected": 70,
       "published": 0,
       "failed": 0
     },
@@ -776,20 +776,19 @@
         ],
         "trailerVideoId": "EjmZQkSYqss",
         "movieVideoId": "ZYkdkl6BZ9A"
+      },
+      {
+        "title": "Premastra",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Premastra\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Premastra\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Premastra",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Express",
       "year": "",
@@ -1843,7 +1842,8 @@
     "yourname",
     "theforbiddenkingdom",
     "ep112",
-    "saheb"
+    "saheb",
+    "premastra"
   ],
   "accepted": [],
   "usedVideoIds": [
