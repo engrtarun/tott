@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:26:43.348Z",
-  "expiresAt": "2026-12-22T15:46:43.348Z",
+  "updatedAt": "2026-12-22T15:26:47.415Z",
+  "expiresAt": "2026-12-22T15:46:47.415Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 9,
       "accepted": 1,
-      "rejected": 4,
+      "rejected": 5,
       "published": 0,
       "failed": 0
     },
@@ -86,6 +86,18 @@
           "no matching full movie found on YouTube"
         ],
         "trailerVideoId": "r7kWQj9FCGY"
+      },
+      {
+        "title": "The Good, the Bad and the Ugly",
+        "year": "1966",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie IUeXAG2l0qg: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for Italian / {{Plainlist| * English * Italian * Spanish pick",
+        "failures": [
+          "movie IUeXAG2l0qg: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for Italian / {{Plainlist| * English * Italian * Spanish pick",
+          "movie IFaNlr6qGQ0: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for Italian / {{Plainlist| * English * Italian * Spanish pick",
+          "movie Fn0m5aaVOFM: upload title has no explicit Full Movie marker; runtime 90m is 52% of the verified 174m film runtime; no Hindi title/description/audio signal for Italian / {{Plainlist| * English * Italian * Spanish pick"
+        ],
+        "trailerVideoId": "IFNUGzCOQoI"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1086,53 +1098,7 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "The Good, the Bad and the Ugly",
-      "year": "1966",
-      "description": "Three gunslingers race to find a buried cache of Confederate gold during the Civil War.",
-      "language": "Italian",
-      "genre": "Western",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Sergio Leone",
-      "stars": "Clint Eastwood, Eli Wallach"
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "The Good, the Bad and the Ugly",
-      "year": "1966",
-      "description": "The Good, the Bad and the Ugly (Italian: Il buono, il brutto, il cattivo, lit. 'The good, the ugly, the bad') is a 1966 Italian epic spaghetti Western film directed by Sergio Leone and starring Clint Eastwood as \"the Good\", Lee Van Cleef as \"the Bad\", and Eli Wallach as \"the Ugly\". Its screenplay was written by Age &…",
-      "language": "Italian",
-      "genre": "Western",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Sergio Leone",
-      "stars": "Clint Eastwood, Eli Wallach"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "The Good, the Bad and the Ugly",
-      "year": "1966",
-      "runtimeMinutes": 174,
-      "director": "Sergio Leone",
-      "overview": "The Good, the Bad and the Ugly (Italian: Il buono, il brutto, il cattivo, lit. 'The good, the ugly, the bad') is a 1966 Italian epic spaghetti Western film directed by Sergio Leone and starring Clint Eastwood as \"the Good\", Lee Van Cleef as \"the Bad\", and Eli Wallach as \"the Ugly\". Its screenplay was written by Age &…",
-      "language": "{{Plainlist| * English * Italian * Spanish",
-      "url": "https://en.wikipedia.org/wiki/The_Good%2C_the_Bad_and_the_Ugly",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/4/45/Good_the_bad_and_the_ugly_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "IFNUGzCOQoI",
-        "title": "The Good, The Bad, and the Ugly (1966) | Official Trailer | MGM Studios",
-        "channel": "Amazon MGM Studios",
-        "durationSeconds": 195,
-        "score": 110
-      },
-      "description": "In the Southwest during the Civil War, a mysterious stranger, Joe (Clint Eastwood), and a Mexican outlaw, Tuco (Eli Wallach), form an uneasy partnership -- Joe turns in the bandit for the reward money, then rescues him just as he is being hanged. When Joe's shot at the noose goes awry during one escapade, a furious Tuco tries to have him murdered. The men re-team abruptly, however, to beat out a sadistic criminal and the Union army and find $20,000 that a soldier has buried in the desert.\n\nSubsc"
-    }
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
