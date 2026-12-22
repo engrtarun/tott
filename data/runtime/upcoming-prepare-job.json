@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:31:36.807Z",
-  "expiresAt": "2026-12-22T09:51:36.807Z",
+  "updatedAt": "2026-12-22T09:31:40.791Z",
+  "expiresAt": "2026-12-22T09:51:40.791Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1907,7 +1907,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Saheb",
       "year": "1981",
@@ -1938,7 +1938,19 @@
         "score": 110
       },
       "description": "આવી ગયું છે 'સાહેબ' નું ટ્રેલર....!  એન્ટરટેઇનમેન્ટ પાક્કા પાયે... \nજુઓ, શેર કરો ને મોજ કરો......|\n\nDirected by : Shailesh Prajapati \n\nCast : Malhar Thakar, Kinjal Rajpriya, Nisarg Trivedi, Archan Trivedi \n\nReleasing on 8th February 2019\n\n#SahebFilm #NewGujaratiMovies #MalharThakar\n \n#SAHEB #SahebFilm #Trailer #SahebTrailer #TrailerOutNow #MalharThakar #KinjalRajpriya  #DwarkeshMotionPicture #SparshFilms #TicketWindowEntertainment #GujaratiFilm #8thFeb #MalharThakarNewUpcomingFilm #ChaalJeeviLai"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "ZYkdkl6BZ9A",
+        "title": "Saheb Full Movie In Hindi Dubbed | Allu Arjun | Sreeleela | New South Indian Hindi Dubbed Movies",
+        "channel": "Cine Movies Duniya",
+        "durationSeconds": 6874,
+        "score": 92
+      },
+      "minutes": 115
+    },
+    "itemId": "up-mxyhx11fdgeiz4-saheb"
   },
   "phase": "candidates"
 }
