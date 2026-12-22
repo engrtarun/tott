@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:25:39.203Z",
-  "expiresAt": "2026-12-22T15:45:39.203Z",
+  "updatedAt": "2026-12-22T15:26:11.447Z",
+  "expiresAt": "2026-12-22T15:46:11.447Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -43,19 +43,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "The Lion King",
-      "year": "1994",
-      "description": "A young lion prince flees his kingdom after his father's death, only to return as king.",
-      "language": "English",
-      "genre": "Animation",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Roger Allers, Rob Minkoff",
-      "stars": "Matthew Broderick, James Earl Jones"
-    },
     {
       "title": "Spirited Away",
       "year": "2001",
@@ -971,7 +958,8 @@
     "amadeus"
   ],
   "processedKeys": [
-    "sholay"
+    "sholay",
+    "thelionking"
   ],
   "accepted": [
     {
@@ -1092,7 +1080,57 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "The Lion King",
+      "year": "1994",
+      "description": "A young lion prince flees his kingdom after his father's death, only to return as king.",
+      "language": "English",
+      "genre": "Animation",
+      "quality": "1080p",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "Roger Allers, Rob Minkoff",
+      "stars": "Matthew Broderick, James Earl Jones"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "The Lion King",
+      "year": "1994",
+      "description": "The Lion King is a 1994 American animated musical drama film directed by Roger Allers and Rob Minkoff and written by Irene Mecchi, Jonathan Roberts, and Linda Woolverton. Produced by Walt Disney Feature Animation, it features an ensemble voice cast consisting of Matthew Broderick, James Earl Jones, Jeremy Irons…",
+      "language": "English",
+      "genre": "Animation",
+      "quality": "1080p",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "{{Plainlist| * Roger Allers * Rob Minkoff",
+      "stars": "Matthew Broderick, James Earl Jones"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "The Lion King",
+      "year": "1994",
+      "runtimeMinutes": 88,
+      "director": "{{Plainlist| * Roger Allers * Rob Minkoff",
+      "overview": "The Lion King is a 1994 American animated musical drama film directed by Roger Allers and Rob Minkoff and written by Irene Mecchi, Jonathan Roberts, and Linda Woolverton. Produced by Walt Disney Feature Animation, it features an ensemble voice cast consisting of Matthew Broderick, James Earl Jones, Jeremy Irons…",
+      "language": "English",
+      "url": "https://en.wikipedia.org/wiki/The_Lion_King",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/3/3d/The_Lion_King_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "lFzVJEksoDY",
+        "title": "The Lion King | Original Trailer | Disney+",
+        "channel": "Disney Plus",
+        "durationSeconds": 142,
+        "score": 105
+      },
+      "description": "Remember who you were… when you first saw #TheLionKing. Watch this original trailer for the @DisneyAnimation classic and start streaming now on #DisneyPlus.\n \nFor more updates, subscribe to Disney, Pixar, Marvel, Star Wars, and National Geographic.\n \nDisney+ is the ultimate streaming destination for entertainment from Disney, Pixar, Marvel, Star Wars, and National Geographic. Disney+ will launch in the U.S. on November 12, 2019 for $6.99 per month.\n \nVisit DisneyPlus.com to learn more.\n \nFollow "
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
