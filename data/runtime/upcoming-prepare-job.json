@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:24:46.750Z",
-  "expiresAt": "2026-12-22T09:44:46.750Z",
+  "updatedAt": "2026-12-22T09:24:50.064Z",
+  "expiresAt": "2026-12-22T09:44:50.064Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 13,
       "accepted": 0,
-      "rejected": 9,
+      "rejected": 10,
       "published": 0,
       "failed": 0
     },
@@ -134,6 +134,21 @@
           "movie AQLj8pH7VWE: video does not allow embedding; runtime 179m is 72% of the verified 248m film runtime"
         ],
         "trailerVideoId": "P8C6LZx_eoY"
+      },
+      {
+        "title": "Nadiya Ke Paar",
+        "year": "1982",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie D4dsSqRuQsg: video does not allow embedding",
+        "failures": [
+          "movie D4dsSqRuQsg: video does not allow embedding",
+          "movie UcAicfEdAE0: runtime 0m is too short for a feature film (>=45m required); runtime 0m is 0% of the verified 143m film runtime; too short to be a full movie",
+          "movie 3MpTA5jvkMI: upload description admits it is not the full movie (\"movie explanation\")",
+          "movie 7muWhAoW7Bg: upload description admits it is not the full movie (\"movie explanation\")",
+          "movie M-i0H_f9Epk: upload description admits it is not the full movie (\"movie review\")",
+          "movie TxugQyKUM80: runtime 99m is 69% of the verified 143m film runtime"
+        ],
+        "trailerVideoId": "MgYIdy53QZY"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1099,53 +1114,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Nadiya Ke Paar",
-      "year": "1982",
-      "description": "A young man returns to his village and falls in love amidst family feuds.",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Govind Moonis",
-      "stars": "Sachin Pilgaonkar, Sadhana Singh"
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "Nadiya Ke Paar",
-      "year": "1982",
-      "description": "Nadiya Ke Paar (Hindi pronunciation: ['nədɪjɑː 'keː 'paːr]; transl. Across The River) is a 1982 Indian drama film directed by Govind Moonis. Based on the first half of the novel Kohbar Ki Shart by Keshav Prasad Mishra. It featured an ensemble cast comprising Sachin, Sadhana Singh, Inder Thakur, Mitali, Savita Bajaj…",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Govind Moonis",
-      "stars": "Sachin Pilgaonkar Sadhana Singh"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Nadiya Ke Paar",
-      "year": "1982",
-      "runtimeMinutes": 143,
-      "director": "Govind Moonis",
-      "stars": "Sachin Pilgaonkar Sadhana Singh",
-      "overview": "Nadiya Ke Paar (Hindi pronunciation: ['nədɪjɑː 'keː 'paːr]; transl. Across The River) is a 1982 Indian drama film directed by Govind Moonis. Based on the first half of the novel Kohbar Ki Shart by Keshav Prasad Mishra. It featured an ensemble cast comprising Sachin, Sadhana Singh, Inder Thakur, Mitali, Savita Bajaj…",
-      "language": "HindiSpoken with/in a strong Bhojpuri language Bhojpuri and Awadhi language Awad",
-      "url": "https://en.wikipedia.org/wiki/Nadiya_Ke_Paar_(1982_film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/1/1b/Nadiya_Ke_Paar_%281982%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "MgYIdy53QZY",
-        "title": "Nadiya Ke Paar - Trailer | Sachin & Sadhana Singh",
-        "channel": "Trailer Showcase",
-        "durationSeconds": 93,
-        "score": 105
-      },
-      "description": "Watch Nadiya Ke paar movie trailer. star cast Sachin Sadhana Singh Mitali Inder Thakur Shila David Leela Mishra Ranjan Sachdev Beena Shyam Abha Sharma Ram Mohan Vishnu Kumar Vyas and this film directed by Govind Moonis"
-    }
-  },
+  "pending": null,
   "phase": "candidates"
 }
