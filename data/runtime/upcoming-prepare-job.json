@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:29:47.999Z",
-  "expiresAt": "2026-12-22T09:49:47.999Z",
+  "updatedAt": "2026-12-22T09:29:53.688Z",
+  "expiresAt": "2026-12-22T09:49:53.688Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 77,
       "accepted": 0,
-      "rejected": 51,
+      "rejected": 52,
       "published": 0,
       "failed": 0
     },
@@ -589,20 +589,19 @@
         ],
         "trailerVideoId": "_I0xx8Oj3Ww",
         "movieVideoId": "1heSGaIFaVc"
+      },
+      {
+        "title": "New Anime Movie",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"New Anime Movie\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"New Anime Movie\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "New Anime Movie",
-      "year": "",
-      "description": "",
-      "language": "Japanese",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Jodhaa Akbar",
       "year": "2008",
@@ -1800,7 +1799,8 @@
     "newchinesemovies2024",
     "jokerbollywoodmovie",
     "fireworks",
-    "ghajini"
+    "ghajini",
+    "newanimemovie"
   ],
   "accepted": [],
   "usedVideoIds": [
