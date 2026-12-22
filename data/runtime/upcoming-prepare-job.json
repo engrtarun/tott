@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:29:47.461Z",
-  "expiresAt": "2026-12-22T15:49:47.461Z",
+  "updatedAt": "2026-12-22T15:29:52.546Z",
+  "expiresAt": "2026-12-22T15:49:52.546Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 41,
       "accepted": 3,
-      "rejected": 25,
+      "rejected": 26,
       "published": 0,
       "failed": 0
     },
@@ -311,20 +311,23 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Sonam Kapoor, Imran Khan\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Ghanchakkar",
+        "year": "2013",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer 4KZLe9wAE-Q: metadata unavailable",
+        "failures": [
+          "trailer 4KZLe9wAE-Q: metadata unavailable",
+          "trailer OM42ZFaWKpw: metadata unavailable",
+          "trailer YjjCmUVS5A4: metadata unavailable",
+          "trailer OEMav_aOq-U: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Ghanchakkar",
-      "year": "2013",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Chanda Taare - Yaadein 2001",
       "year": "2001",
@@ -1328,7 +1331,8 @@
     "tezz",
     "hello",
     "haaledil",
-    "sonamkapoorimrankhan"
+    "sonamkapoorimrankhan",
+    "ghanchakkar"
   ],
   "accepted": [
     {
