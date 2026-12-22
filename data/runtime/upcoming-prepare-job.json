@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:28:31.271Z",
-  "expiresAt": "2026-12-22T09:48:31.271Z",
+  "updatedAt": "2026-12-22T09:28:35.860Z",
+  "expiresAt": "2026-12-22T09:48:35.860Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -472,15 +472,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Housefull 3",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "अलीगढ़ - Aligarh /8K",
       "year": "2016",
@@ -1449,7 +1440,8 @@
     "aatank2",
     "mohenjodaro",
     "madaari",
-    "2016theend"
+    "2016theend",
+    "housefull3"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1515,6 +1507,50 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Housefull 3",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Housefull 3",
+      "year": "2016",
+      "description": "Housefull 3 is a 2016 Indian Hindi-language action comedy film co-written and directed by Sajid-Farhad and produced by Nadiadwala Grandson Entertainment. It is the third installment of the Housefull series and stars an ensemble cast consisting of Akshay Kumar, Abhishek Bachchan, Riteish Deshmukh, Jacqueline Fernandez…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Sajid-Farhad"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Housefull 3",
+      "year": "2016",
+      "runtimeMinutes": 134,
+      "director": "Sajid-Farhad",
+      "overview": "Housefull 3 is a 2016 Indian Hindi-language action comedy film co-written and directed by Sajid-Farhad and produced by Nadiadwala Grandson Entertainment. It is the third installment of the Housefull series and stars an ensemble cast consisting of Akshay Kumar, Abhishek Bachchan, Riteish Deshmukh, Jacqueline Fernandez…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Housefull_3",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/a4/Akshay_Kumar%27s_Housefull_3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "yvFceyyEqlM",
+        "title": "Housefull 3 Official Trailer (2016)",
+        "channel": "Saga Films",
+        "durationSeconds": 184,
+        "score": 110
+      },
+      "description": ""
+    }
+  },
   "phase": "candidates"
 }
