@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:29:57.099Z",
-  "expiresAt": "2026-12-22T15:49:57.099Z",
+  "updatedAt": "2026-12-22T15:30:00.900Z",
+  "expiresAt": "2026-12-22T15:50:00.900Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 41,
       "accepted": 3,
-      "rejected": 27,
+      "rejected": 28,
       "published": 0,
       "failed": 0
     },
@@ -332,20 +332,23 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Chanda Taare - Yaadein 2001\" (2001) on Wikipedia"
         ]
+      },
+      {
+        "title": "Oye Lucky! Lucky Oye!",
+        "year": "2008",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer Siq5wdFuOt4: metadata unavailable",
+        "failures": [
+          "trailer Siq5wdFuOt4: metadata unavailable",
+          "trailer O-O4GjCbDeY: metadata unavailable",
+          "trailer E4NMExogkIk: metadata unavailable",
+          "trailer PDfz-bPwGdg: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Oye Lucky! Lucky Oye!",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Yuvvraaj",
       "year": "",
@@ -1333,7 +1336,8 @@
     "haaledil",
     "sonamkapoorimrankhan",
     "ghanchakkar",
-    "chandataareyaadein2001"
+    "chandataareyaadein2001",
+    "oyeluckyluckyoye"
   ],
   "accepted": [
     {
