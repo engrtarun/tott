@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:28:03.598Z",
-  "expiresAt": "2026-12-22T15:48:03.598Z",
+  "updatedAt": "2026-12-22T15:28:08.080Z",
+  "expiresAt": "2026-12-22T15:48:08.080Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 41,
       "accepted": 2,
-      "rejected": 10,
+      "rejected": 11,
       "published": 0,
       "failed": 0
     },
@@ -161,22 +161,19 @@
           "trailer QWpxLqnFC30: metadata unavailable",
           "trailer 7mTDBsdfw88: metadata unavailable"
         ]
+      },
+      {
+        "title": "2030 Megastorm",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"2030 Megastorm\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"2030 Megastorm\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "2030 Megastorm",
-      "year": "",
-      "description": "",
-      "language": "English",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Hollywood"
-      ]
-    },
     {
       "title": "Lucky: No Time for Love Hindi Romantic",
       "year": "",
@@ -1314,7 +1311,8 @@
     "karanarjun",
     "sizezero",
     "2035steelsuperstorm",
-    "tamasha"
+    "tamasha",
+    "2030megastorm"
   ],
   "accepted": [
     {
