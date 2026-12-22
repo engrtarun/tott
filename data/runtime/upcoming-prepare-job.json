@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:29:18.539Z",
-  "expiresAt": "2026-12-22T15:49:18.539Z",
+  "updatedAt": "2026-12-22T15:29:21.930Z",
+  "expiresAt": "2026-12-22T15:49:21.930Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 41,
       "accepted": 3,
-      "rejected": 19,
+      "rejected": 20,
       "published": 0,
       "failed": 0
     },
@@ -253,20 +253,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Nitin Ki Superhit\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Tere Naal Love Ho Gaya 2012",
+        "year": "2012",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Tere Naal Love Ho Gaya 2012\" (2012) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Tere Naal Love Ho Gaya 2012\" (2012) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Tere Naal Love Ho Gaya 2012",
-      "year": "2012",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Chakravyuh {चक्रव्यूह}",
       "year": "",
@@ -1318,7 +1318,8 @@
     "riseofai",
     "rockstar",
     "gangsofwasseypur",
-    "nitinkisuperhit"
+    "nitinkisuperhit",
+    "terenaallovehogaya2012"
   ],
   "accepted": [
     {
