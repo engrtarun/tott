@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:31:47.824Z",
-  "expiresAt": "2026-12-22T15:51:47.824Z",
+  "updatedAt": "2026-12-22T15:32:12.664Z",
+  "expiresAt": "2026-12-22T15:52:12.664Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 73,
       "accepted": 3,
-      "rejected": 45,
+      "rejected": 46,
       "published": 0,
       "failed": 0
     },
@@ -529,20 +529,20 @@
         ],
         "trailerVideoId": "REVa2yT8AQk",
         "movieVideoId": "QRGmIV9K__E"
+      },
+      {
+        "title": "Return Of Heroes",
+        "year": "2024",
+        "action": "rejected",
+        "reason": "Trailer not verified: no matching trailer found on YouTube",
+        "failures": [
+          "no matching trailer found on YouTube"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Return Of Heroes",
-      "year": "",
-      "description": "",
-      "language": "Chinese",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Guzarish - Ghajini",
       "year": "2008",
@@ -1708,7 +1708,8 @@
     "quickacting",
     "shahid",
     "mystronggirl",
-    "godtussigreatho"
+    "godtussigreatho",
+    "returnofheroes"
   ],
   "accepted": [
     {
