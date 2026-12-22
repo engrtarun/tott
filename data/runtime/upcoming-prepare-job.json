@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:30:41.527Z",
-  "expiresAt": "2026-12-22T15:50:41.527Z",
+  "updatedAt": "2026-12-22T15:30:45.205Z",
+  "expiresAt": "2026-12-22T15:50:45.205Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 41,
       "accepted": 3,
-      "rejected": 35,
+      "rejected": 36,
       "published": 0,
       "failed": 0
     },
@@ -428,20 +428,23 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Dangal 2016\" (2016) on Wikipedia"
         ]
+      },
+      {
+        "title": "Azhar",
+        "year": "2016",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer C1MOI8vaQos: metadata unavailable",
+        "failures": [
+          "trailer C1MOI8vaQos: metadata unavailable",
+          "trailer Z8-vETX67gs: metadata unavailable",
+          "trailer QZmZaUU9soE: metadata unavailable",
+          "trailer YGf8j9Fxn4w: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Azhar",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "दानव ( )",
       "year": "",
@@ -1365,7 +1368,8 @@
     "madaari",
     "2016theend",
     "mohenjodaro",
-    "dangal2016"
+    "dangal2016",
+    "azhar"
   ],
   "accepted": [
     {
