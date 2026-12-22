@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T17:04:31.503Z",
+  "updatedAt": "2026-12-22T18:02:31.069Z",
   "settings": {
     "autoPrepare": true,
     "autoPublish": true,
@@ -1881,9 +1881,91 @@
           "score": 90
         }
       }
+    },
+    {
+      "id": "up-mxz0faquwrj4iq-anand",
+      "title": "Anand",
+      "year": "1971",
+      "description": "Anand (transl. Joy) is a 1971 Indian Hindi-language drama film co-written and directed by Hrishikesh Mukherjee, with dialogues written by Gulzar. It stars Rajesh Khanna in the lead role, with a supporting cast including Amitabh Bachchan, Sumita Sanyal, Ramesh Deo and Seema Deo. The film won several awards, including…",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "720p",
+      "tags": [],
+      "director": "Hrishikesh Mukherjee",
+      "stars": "Rajesh Khanna Amitabh Bachchan Sumita Sanyal Ramesh Deo",
+      "poster": "/api/artwork/posters/up-mxz0faquwrj4iq-anand.jpg",
+      "trailerVideoId": "4zu4blN745A",
+      "movieVideoId": "FVE439h9FK0",
+      "publishAt": "2026-12-23T02:30:00.000Z",
+      "preparedAt": "2026-12-22T18:00:57.126Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxz0faquwrj4iq-anand.jpg",
+          "source": "imdb",
+          "note": "official imdb 1706x2560 portrait poster (quality 82/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 1706,
+          "height": 2560,
+          "reference": "https://m.media-amazon.com/images/M/MV5BN2M5YjUyOTktNTQxNC00MzQ2LTk2NDAtMTFkMjBlODlhOGRlXkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "4zu4blN745A",
+          "title": "Anand | Trailer | Hand - Made Trailer | Rajesh Khanna  Amitabh Bachchan | Hrishikesh Mukherjee",
+          "channel": "Retouch Retro",
+          "durationSeconds": 185,
+          "score": 105
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "FVE439h9FK0",
+          "title": "ANAND (1971) Full Hindi Movie 4K | Rajesh Khanna, Amitabh Bachchan | Classic Hit | English Subtitles",
+          "channel": "NH BOLLY FLIX",
+          "durationSeconds": 7052,
+          "score": 100
+        }
+      }
     }
   ],
   "runs": [
+    {
+      "id": "mxz0faqu-fgt2ht",
+      "kind": "prepare",
+      "startedAt": "2026-12-22T18:00:57.126Z",
+      "finishedAt": "2026-12-22T18:02:29.267Z",
+      "trigger": "cron",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "targetPublishAt": "2026-12-23T02:30:00.000Z",
+      "status": "ok",
+      "summary": {
+        "requested": 1,
+        "proposed": 6,
+        "accepted": 1,
+        "rejected": 0,
+        "published": 0,
+        "failed": 0
+      },
+      "items": [
+        {
+          "title": "Anand",
+          "year": "1971",
+          "action": "scheduled",
+          "reason": "Verified official portrait fallback poster (imdb 1706x2560), trailer (score 105) and free/embeddable full movie (118m, score 100)",
+          "poster": "/api/artwork/posters/up-mxz0faquwrj4iq-anand.jpg",
+          "trailerVideoId": "4zu4blN745A",
+          "movieVideoId": "FVE439h9FK0"
+        }
+      ]
+    },
     {
       "id": "mxyxfsyj-70achh",
       "kind": "prepare",
