@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:27:06.032Z",
-  "expiresAt": "2026-12-22T15:47:06.032Z",
+  "updatedAt": "2026-12-22T15:27:10.087Z",
+  "expiresAt": "2026-12-22T15:47:10.087Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 9,
-      "accepted": 1,
+      "accepted": 2,
       "rejected": 7,
       "published": 0,
       "failed": 0
@@ -120,6 +120,15 @@
           "trailer PPNAUK8EjW4: metadata unavailable",
           "trailer _TWIUX70e2M: metadata unavailable"
         ]
+      },
+      {
+        "title": "Karan Arjun",
+        "year": "1995",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 110) and free/embeddable full movie (172m, score 100)",
+        "poster": "/api/artwork/posters/up-mxyuv8ddkvljg4-karan-arjun.jpg",
+        "trailerVideoId": "0dPcNI7_gLo",
+        "movieVideoId": "RvakIPvgIUQ"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1022,6 +1031,57 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-mxyuv8ddkvljg4-karan-arjun",
+      "title": "Karan Arjun",
+      "year": "1995",
+      "description": "Karan Arjun is a 1995 Indian Hindi-language fantasy action drama film directed and produced by Rakesh Roshan. The film stars Rakhee Gulzar, Salman Khan, Shah Rukh Khan, Amrish Puri, Kajol, and Mamta Kulkarni. The film follows two brothers who are murdered by their greedy uncle while seeking revenge for their father's…",
+      "language": "Hindi",
+      "genre": "Action",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Rakesh Roshan",
+      "stars": "Shah Rukh Khan, Salman Khan",
+      "poster": "/api/artwork/posters/up-mxyuv8ddkvljg4-karan-arjun.jpg",
+      "trailerVideoId": "0dPcNI7_gLo",
+      "movieVideoId": "RvakIPvgIUQ",
+      "publishAt": "2026-12-23T02:30:00.000Z",
+      "preparedAt": "2026-12-22T15:25:22.849Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "workflow-dispatch"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxyuv8ddkvljg4-karan-arjun.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (225x300)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/8/8b/Karan_Arjun.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "0dPcNI7_gLo",
+          "title": "Karan Arjun (Official Trailer): Salman Khan | Shahrukh Khan | Kajol | Rakesh Roshan | Hrithik Roshan",
+          "channel": "Pen Movies",
+          "durationSeconds": 107,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "RvakIPvgIUQ",
+          "title": "Karan Arjun (1995) - Full Hindi Movie 4K | Salman Khan, Shah Rukh Khan, Kajol, Mamta Kulkarni",
+          "channel": "Ultra Filmy",
+          "durationSeconds": 10318,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1084,70 +1144,14 @@
     "L83qMnbJ198",
     "jQ5R5KL7vXU",
     "fefaxq2nXoE",
-    "ruz-3qV6Sb4"
+    "ruz-3qV6Sb4",
+    "0dPcNI7_gLo",
+    "RvakIPvgIUQ"
   ],
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Karan Arjun",
-      "year": "1995",
-      "description": "Two brothers reborn to avenge their murder and reunite with their mother.",
-      "language": "Hindi",
-      "genre": "Action",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Rakesh Roshan",
-      "stars": "Shah Rukh Khan, Salman Khan"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Karan Arjun",
-      "year": "1995",
-      "description": "Karan Arjun is a 1995 Indian Hindi-language fantasy action drama film directed and produced by Rakesh Roshan. The film stars Rakhee Gulzar, Salman Khan, Shah Rukh Khan, Amrish Puri, Kajol, and Mamta Kulkarni. The film follows two brothers who are murdered by their greedy uncle while seeking revenge for their father's…",
-      "language": "Hindi",
-      "genre": "Action",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Rakesh Roshan",
-      "stars": "Shah Rukh Khan, Salman Khan"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Karan Arjun",
-      "year": "1995",
-      "runtimeMinutes": 175,
-      "director": "Rakesh Roshan",
-      "overview": "Karan Arjun is a 1995 Indian Hindi-language fantasy action drama film directed and produced by Rakesh Roshan. The film stars Rakhee Gulzar, Salman Khan, Shah Rukh Khan, Amrish Puri, Kajol, and Mamta Kulkarni. The film follows two brothers who are murdered by their greedy uncle while seeking revenge for their father's…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Karan_Arjun",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/8b/Karan_Arjun.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "0dPcNI7_gLo",
-        "title": "Karan Arjun (Official Trailer): Salman Khan | Shahrukh Khan | Kajol | Rakesh Roshan | Hrithik Roshan",
-        "channel": "Pen Movies",
-        "durationSeconds": 107,
-        "score": 110
-      },
-      "description": "#SalmanKhan #ShahrukhKhan #karanarjun \n\nWorldwide Re-release on Nov 22, 2024\n\nSet against a backdrop of reincarnation and revenge, the movie follows the journey of two brothers, Karan and Arjun, who are separated due to a family feud. Fate reunites them in their next lives as they seek justice and redemption.\n\nProducer: Rakesh Roshan\nDirector: Rakesh Roshan \nStarring: Salman Khan, Shah Rukh Khan, Kajol, Mamta Kulkarni, Amrish Puri, Rakhee\nMusic: Tips \nMusic Director: Rajesh Roshan\nRe-Release Mar"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "RvakIPvgIUQ",
-        "title": "Karan Arjun (1995) - Full Hindi Movie 4K | Salman Khan, Shah Rukh Khan, Kajol, Mamta Kulkarni",
-        "channel": "Ultra Filmy",
-        "durationSeconds": 10318,
-        "score": 100
-      },
-      "minutes": 172
-    },
-    "itemId": "up-mxyuv8ddkvljg4-karan-arjun"
-  },
-  "phase": "candidates",
+  "pending": null,
+  "phase": "discover",
   "posterFallbackUsed": true
 }
