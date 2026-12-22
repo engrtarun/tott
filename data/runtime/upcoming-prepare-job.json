@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:31:05.577Z",
-  "expiresAt": "2026-12-22T09:51:05.577Z",
+  "updatedAt": "2026-12-22T09:31:10.709Z",
+  "expiresAt": "2026-12-22T09:51:10.709Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 77,
       "accepted": 0,
-      "rejected": 62,
+      "rejected": 63,
       "published": 0,
       "failed": 0
     },
@@ -703,20 +703,20 @@
           "movie yp1sQ2VbYiE: runtime 68m is 65% of the verified 104m film runtime"
         ],
         "trailerVideoId": "aXc9DVfLTGo"
+      },
+      {
+        "title": "A Turtle's Tale: Sammy's Adventures",
+        "year": "2010",
+        "action": "rejected",
+        "reason": "Trailer not verified: no matching trailer found on YouTube",
+        "failures": [
+          "no matching trailer found on YouTube"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "A Turtle's Tale: Sammy's Adventures",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "A silent voice",
       "year": "",
@@ -1826,7 +1826,8 @@
     "दानव",
     "animemovie",
     "3d",
-    "awhiskeraway"
+    "awhiskeraway",
+    "aturtlestalesammysadventures"
   ],
   "accepted": [],
   "usedVideoIds": [
