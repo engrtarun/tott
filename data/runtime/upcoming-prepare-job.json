@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:32:16.903Z",
-  "expiresAt": "2026-12-22T15:52:16.903Z",
+  "updatedAt": "2026-12-22T15:32:20.694Z",
+  "expiresAt": "2026-12-22T15:52:20.694Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 73,
       "accepted": 3,
-      "rejected": 47,
+      "rejected": 48,
       "published": 0,
       "failed": 0
     },
@@ -547,20 +547,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Guzarish - Ghajini\" (2008) on Wikipedia"
         ]
+      },
+      {
+        "title": "Fights Break Sphere",
+        "year": "2025",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Fights Break Sphere\" (2025) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Fights Break Sphere\" (2025) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Fights Break Sphere",
-      "year": "2025",
-      "description": "",
-      "language": "Chinese",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Hari Puttar",
       "year": "2008",
@@ -1710,7 +1710,8 @@
     "mystronggirl",
     "godtussigreatho",
     "returnofheroes",
-    "guzarishghajini"
+    "guzarishghajini",
+    "fightsbreaksphere"
   ],
   "accepted": [
     {
