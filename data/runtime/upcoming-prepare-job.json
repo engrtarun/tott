@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T16:37:21.883Z",
   "now": "2026-12-22T16:37:21.883Z",
-  "updatedAt": "2026-12-22T17:01:38.185Z",
-  "expiresAt": "2026-12-22T17:21:38.185Z",
+  "updatedAt": "2026-12-22T17:01:41.883Z",
+  "expiresAt": "2026-12-22T17:21:41.883Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 1,
   "wantFromModel": 9,
@@ -25,7 +25,7 @@
       "requested": 1,
       "proposed": 40,
       "accepted": 0,
-      "rejected": 36,
+      "rejected": 37,
       "published": 0,
       "failed": 0
     },
@@ -406,20 +406,21 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Dangal 2016\" (2016) on Wikipedia"
         ]
+      },
+      {
+        "title": "Mohenjo Daro",
+        "year": "2016",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+        "failures": [
+          "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+          "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Mohenjo Daro",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "दानव ( )",
       "year": "",
@@ -1387,7 +1388,8 @@
     "yuvvraaj",
     "aatank2",
     "madaari",
-    "dangal2016"
+    "dangal2016",
+    "mohenjodaro"
   ],
   "accepted": [],
   "usedVideoIds": [
