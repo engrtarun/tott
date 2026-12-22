@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:34:12.386Z",
-  "expiresAt": "2026-12-22T15:54:12.386Z",
+  "updatedAt": "2026-12-22T15:34:17.852Z",
+  "expiresAt": "2026-12-22T15:54:17.852Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -724,15 +724,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Ghayal Once Again",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Mubarakan",
       "year": "",
@@ -1754,7 +1745,8 @@
     "newanimemovie",
     "jaggajasoos",
     "beiimaanlove",
-    "dishoom"
+    "dishoom",
+    "ghayalonceagain"
   ],
   "accepted": [
     {
@@ -2036,7 +2028,53 @@
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Ghayal Once Again",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Ghayal Once Again",
+      "year": "2016",
+      "description": "Ghayal: Once Again (transl. Wounded: Once again) is a 2016 Indian Hindi-language action drama film written and directed by Sunny Deol and produced by Dharmendra under Vijayta Films. The film, a direct sequel to Ghayal, stars Sunny Deol, Soha Ali Khan, Om Puri, Shivam Patil, Rishabh Arora, Abhilash Kumar, Neha Khan…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Sunny Deol",
+      "stars": "Sunny Deol, Soha Ali Khan, Om Puri, Shivam Patil, Rishabh Arora"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Ghayal: Once Again",
+      "year": "2016",
+      "runtimeMinutes": 127,
+      "director": "Sunny Deol",
+      "stars": "Sunny Deol, Soha Ali Khan, Om Puri, Shivam Patil, Rishabh Arora",
+      "overview": "Ghayal: Once Again (transl. Wounded: Once again) is a 2016 Indian Hindi-language action drama film written and directed by Sunny Deol and produced by Dharmendra under Vijayta Films. The film, a direct sequel to Ghayal, stars Sunny Deol, Soha Ali Khan, Om Puri, Shivam Patil, Rishabh Arora, Abhilash Kumar, Neha Khan…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Ghayal%3A_Once_Again",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/3/33/Ghayal_Once_Again_%282016%29_-_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "0UdxNxNArXU",
+        "title": "Ghayal Once Again Official Trailer | Sunny Deol | 5th Feb 2016",
+        "channel": "Vijayta Films",
+        "durationSeconds": 96,
+        "score": 110
+      },
+      "description": "Sequel to blockbuster \"Ghayal\" \nWritten and directed by Sunny Deol\nSet to release worldwide on 5th Feb 2016.\n\nFor all updates on this movie click here:\n\nFacebook: https://www.facebook.com/ghayalagain/\n\nTwitter: https://twitter.com/Ghayalagain\n\nInstagram: https://www.instagram.com/ghayalagain/\n\nSubscribe: https://goo.gl/Gugp9H"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
