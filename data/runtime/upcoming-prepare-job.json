@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:24:54.200Z",
-  "expiresAt": "2026-12-22T09:44:54.200Z",
+  "updatedAt": "2026-12-22T09:24:57.673Z",
+  "expiresAt": "2026-12-22T09:44:57.673Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1116,7 +1116,7 @@
       "director": "Sai Paranjpye",
       "stars": "Farooq Sheikh, Deepti Naval"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Chashme Buddoor",
       "year": "1981",
@@ -1150,7 +1150,19 @@
         "score": 120
       },
       "description": "Chashme Buddoor OLD CLASSIC back on the big screen.\nRereleasing on the 5th of APRIL. Fans make it work!!!\n\nMovie: Chashme Buddoor\nLanguage: Hindi\nDirector: Sai Paranjape\nCast: Farooq Shaikh, Deepti Naval, Saeed Jaffrey\nRelease Date: April 5, 2013\n\nTwo womanizing slackers, Omi and Jai (Rakesh Bedi and Ravi Baswani respectively) attempt to woo the new girl in the neighbourhood, and fail - miserably. Their third room-mate, shy, and a bookworm - succeeds, much to their chargin. The two scheme up com"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "KMh-Sn2Fu3U",
+        "title": "Chashme Buddoor | Old Classic Hit Romantic Comedy Full Movie | Farooq Shaikh, Deepti Naval",
+        "channel": "Ultra Movie World",
+        "durationSeconds": 8370,
+        "score": 95
+      },
+      "minutes": 140
+    },
+    "itemId": "up-mxyhx11fdgeiz4-chashme-buddoor"
   },
   "phase": "candidates"
 }
