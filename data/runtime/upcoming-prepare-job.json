@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:29:34.140Z",
-  "expiresAt": "2026-12-22T09:49:34.140Z",
+  "updatedAt": "2026-12-22T09:29:37.520Z",
+  "expiresAt": "2026-12-22T09:49:37.520Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 77,
       "accepted": 0,
-      "rejected": 49,
+      "rejected": 50,
       "published": 0,
       "failed": 0
     },
@@ -561,6 +561,22 @@
         "failures": [
           "no matching trailer found on YouTube"
         ]
+      },
+      {
+        "title": "Fireworks",
+        "year": "1947",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie t7ehplgYf0w: upload title has no explicit Full Movie marker; runtime 0m is too short for a feature film (>=45m required); runtime 0m is 1% of the verified 14m film runtime; no Hindi title/description/audio signal for Japanese / | budget = pick",
+        "failures": [
+          "movie t7ehplgYf0w: upload title has no explicit Full Movie marker; runtime 0m is too short for a feature film (>=45m required); runtime 0m is 1% of the verified 14m film runtime; no Hindi title/description/audio signal for Japanese / | budget = pick",
+          "movie qOkvPiOiD-M: upload description admits it is not the full movie (\"movie review\"); runtime 86m is 611% of the verified 14m film runtime",
+          "movie 3ki2VsiBc_8: runtime 86m is 611% of the verified 14m film runtime",
+          "movie sMvsuUkVF3c: runtime 86m is 611% of the verified 14m film runtime",
+          "movie PTRjoCuv9hI: runtime 90m is 643% of the verified 14m film runtime; no Hindi title/description/audio signal for Japanese / | budget = pick",
+          "movie G72IQXwO7BM: upload title has no explicit Full Movie marker; runtime 134m is 956% of the verified 14m film runtime; no Hindi title/description/audio signal for Japanese / | budget = pick",
+          "movie NfaaM50wURs: upload title has no explicit Full Movie marker; runtime 134m is 959% of the verified 14m film runtime; no Hindi title/description/audio signal for Japanese / | budget = pick"
+        ],
+        "trailerVideoId": "zXha_8GUSlQ"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1846,51 +1862,6 @@
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Fireworks",
-      "year": "",
-      "description": "",
-      "language": "Japanese",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "Fireworks",
-      "year": "1947",
-      "description": "Fireworks is a 1947 homoerotic experimental short film by Kenneth Anger. Filmed in his parents' home in Beverly Hills, California, over a long weekend while they were away, the film stars Anger and explicitly explores themes of homosexuality and sadomasochism. It is the earliest of his works to survive. Fireworks is…",
-      "language": "Japanese",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Kenneth Anger",
-      "stars": "Kenneth Anger"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Fireworks",
-      "year": "1947",
-      "runtimeMinutes": 14,
-      "director": "Kenneth Anger",
-      "stars": "Kenneth Anger",
-      "overview": "Fireworks is a 1947 homoerotic experimental short film by Kenneth Anger. Filmed in his parents' home in Beverly Hills, California, over a long weekend while they were away, the film stars Anger and explicitly explores themes of homosexuality and sadomasochism. It is the earliest of his works to survive. Fireworks is…",
-      "language": "| budget =",
-      "url": "https://en.wikipedia.org/wiki/Fireworks_(1947_film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/e/e7/Fireworks-anger.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "zXha_8GUSlQ",
-        "title": "Fireworks - trailer",
-        "channel": "TLAgay",
-        "durationSeconds": 131,
-        "score": 105
-      },
-      "description": "June 1982, Sicily. While Italians dream of winning the World Cup, two teenage boys fall in love. -year-old Gianni is bullied because of his homosexuality but his life changes when he meets, by accident, Nino, a captivating and innocent boy. The profound friendship they develop soon turns into love, as they start working together for Nino's father, shooting fireworks. When their bond is discovered by their families, the consequences are as violent as the times and mores are conservative. The two "
-    }
-  },
+  "pending": null,
   "phase": "candidates"
 }
