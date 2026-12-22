@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T18:00:57.126Z",
   "now": "2026-12-22T18:00:57.126Z",
-  "updatedAt": "2026-12-22T18:01:04.234Z",
-  "expiresAt": "2026-12-22T18:21:04.234Z",
+  "updatedAt": "2026-12-22T18:01:25.126Z",
+  "expiresAt": "2026-12-22T18:21:25.126Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 1,
   "wantFromModel": 9,
@@ -1066,7 +1066,7 @@
       "director": "Hrishikesh Mukherjee",
       "stars": "Rajesh Khanna, Amitabh Bachchan"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Anand",
       "year": "1971",
@@ -1100,7 +1100,19 @@
         "score": 105
       },
       "description": ""
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "FVE439h9FK0",
+        "title": "ANAND (1971) Full Hindi Movie 4K | Rajesh Khanna, Amitabh Bachchan | Classic Hit | English Subtitles",
+        "channel": "NH BOLLY FLIX",
+        "durationSeconds": 7052,
+        "score": 100
+      },
+      "minutes": 118
+    },
+    "itemId": "up-mxz0faquwrj4iq-anand"
   },
   "phase": "candidates"
 }
