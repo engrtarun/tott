@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:32:07.829Z",
-  "expiresAt": "2026-12-22T09:52:07.829Z",
+  "updatedAt": "2026-12-22T09:32:11.974Z",
+  "expiresAt": "2026-12-22T09:52:11.974Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1911,7 +1911,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Kingdom",
       "year": "2019",
@@ -1945,7 +1945,19 @@
         "score": 115
       },
       "description": "Kingdom (South Korean TV series) !! \n\nDownload mpl pro earn money :- https://referral-mpl-pro.onelink.me/eMpV/f3838da6\n\nUse Refer Code: N6HYHDMI\n\nNote:  KatMovieHD Are not Asking for any Donations For Any Fandub if someone or any website ask u to donate [ Do Not Trust Them! ] they are fraud (Scam) ! For Better \n \n🔥🔥🔥 KatMovieHD Exclusive ! SuperHit Korean Zombie Series: Kingdom Season 1 [Hindi Dubbed] Trailer Its a High Quality Fan Dub Trailer For More Info Visit KatmovieHD Website ! [To find"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "6r98474ZzfQ",
+        "title": "Kingdom (2025) Full Hindi Movie | Vijay Deverakonda | Bhagyashri Borse | Hindi Spy Action Thriller",
+        "channel": "IG Entertainment Ventures",
+        "durationSeconds": 8270,
+        "score": 100
+      },
+      "minutes": 138
+    },
+    "itemId": "up-mxyhx11fdgeiz4-kingdom"
   },
   "phase": "candidates"
 }
