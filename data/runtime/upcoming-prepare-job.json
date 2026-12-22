@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:32:04.545Z",
-  "expiresAt": "2026-12-22T09:52:04.545Z",
+  "updatedAt": "2026-12-22T09:32:07.829Z",
+  "expiresAt": "2026-12-22T09:52:07.829Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -821,15 +821,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Kingdom",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Odela 3",
       "year": "",
@@ -1843,7 +1834,8 @@
     "express",
     "life2",
     "ipssathya",
-    "dashingcmbharath"
+    "dashingcmbharath",
+    "kingdom"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1909,6 +1901,51 @@
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Kingdom",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Kingdom",
+      "year": "2019",
+      "description": "Kingdom (Japanese: キングダム, Hepburn: Kingudamu) is a 2019 Japanese historical action film directed by Shinsuke Sato and produced by Sony Pictures Japan. It is an adaptation of the manga series of the same name, created by Yasuhisa Hara and published by Shueisha. The screenplay was written by Tsutomu Kuroiwa, Shinsuke…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Shinsuke Sato",
+      "stars": "Kento Yamazaki, Ryo Yoshizawa, Masami Nagasawa, Kanna Hashimoto, Kanata Hongō"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Kingdom",
+      "year": "2019",
+      "runtimeMinutes": 134,
+      "director": "Shinsuke Sato",
+      "stars": "Kento Yamazaki, Ryo Yoshizawa, Masami Nagasawa, Kanna Hashimoto, Kanata Hongō",
+      "overview": "Kingdom (Japanese: キングダム, Hepburn: Kingudamu) is a 2019 Japanese historical action film directed by Shinsuke Sato and produced by Sony Pictures Japan. It is an adaptation of the manga series of the same name, created by Yasuhisa Hara and published by Shueisha. The screenplay was written by Tsutomu Kuroiwa, Shinsuke…",
+      "language": "Japanese",
+      "url": "https://en.wikipedia.org/wiki/Kingdom_(2019_film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/a5/Kingdom_film_%28poster%29.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "vvKvou0alNo",
+        "title": "Kingdom (Season 1) Hindi Dubbed Trailer by KatMovieHD [Korean Zombie Series]",
+        "channel": "KatMovieHD",
+        "durationSeconds": 133,
+        "score": 115
+      },
+      "description": "Kingdom (South Korean TV series) !! \n\nDownload mpl pro earn money :- https://referral-mpl-pro.onelink.me/eMpV/f3838da6\n\nUse Refer Code: N6HYHDMI\n\nNote:  KatMovieHD Are not Asking for any Donations For Any Fandub if someone or any website ask u to donate [ Do Not Trust Them! ] they are fraud (Scam) ! For Better \n \n🔥🔥🔥 KatMovieHD Exclusive ! SuperHit Korean Zombie Series: Kingdom Season 1 [Hindi Dubbed] Trailer Its a High Quality Fan Dub Trailer For More Info Visit KatmovieHD Website ! [To find"
+    }
+  },
   "phase": "candidates"
 }
