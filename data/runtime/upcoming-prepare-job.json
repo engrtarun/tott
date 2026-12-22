@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:27:01.978Z",
-  "expiresAt": "2026-12-22T15:47:01.978Z",
+  "updatedAt": "2026-12-22T15:27:06.032Z",
+  "expiresAt": "2026-12-22T15:47:06.032Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1101,7 +1101,7 @@
       "director": "Rakesh Roshan",
       "stars": "Shah Rukh Khan, Salman Khan"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Karan Arjun",
       "year": "1995",
@@ -1134,7 +1134,19 @@
         "score": 110
       },
       "description": "#SalmanKhan #ShahrukhKhan #karanarjun \n\nWorldwide Re-release on Nov 22, 2024\n\nSet against a backdrop of reincarnation and revenge, the movie follows the journey of two brothers, Karan and Arjun, who are separated due to a family feud. Fate reunites them in their next lives as they seek justice and redemption.\n\nProducer: Rakesh Roshan\nDirector: Rakesh Roshan \nStarring: Salman Khan, Shah Rukh Khan, Kajol, Mamta Kulkarni, Amrish Puri, Rakhee\nMusic: Tips \nMusic Director: Rajesh Roshan\nRe-Release Mar"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "RvakIPvgIUQ",
+        "title": "Karan Arjun (1995) - Full Hindi Movie 4K | Salman Khan, Shah Rukh Khan, Kajol, Mamta Kulkarni",
+        "channel": "Ultra Filmy",
+        "durationSeconds": 10318,
+        "score": 100
+      },
+      "minutes": 172
+    },
+    "itemId": "up-mxyuv8ddkvljg4-karan-arjun"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
