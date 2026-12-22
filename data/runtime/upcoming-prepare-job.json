@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:23:49.841Z",
-  "expiresAt": "2026-12-22T09:43:49.841Z",
+  "updatedAt": "2026-12-22T09:23:53.239Z",
+  "expiresAt": "2026-12-22T09:43:53.239Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1101,7 +1101,7 @@
       "director": "Hrishikesh Mukherjee",
       "stars": "Dharmendra, Sharmila Tagore"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Chupke Chupke",
       "year": "1975",
@@ -1135,7 +1135,19 @@
         "score": 110
       },
       "description": "Movie Name : Chupke Chupke (1975)\nCast : Dharmendra, Amitabh Bachchan, Sharmila Tagore, Jaya Bachchan, Asrani, Om Prakash\nStarcast:- Dharmendra, Amitabh Bachchan, Sharmila Tagore, Jaya Bachchan, Asrani, Om Prakash\nDirected : Hrishikesh Mukherjee\nProducer : Hrishikesh Mukherjee\nMusic :  S.D. Burman \nSynopis : A newly wedded husband plays a practical joke on his wife's family with full support from his wife and friends.\n\n#drama #bollywoodmovies #dharmendra #amitabhbachchan #sharmilatagore #jayabac"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "khAB4UHSXAk",
+        "title": "Chupke Chupke (1975) Hindi Comedy Full Movie | Dharmendra, Amitabh Bachchan, Sharmila Tagore, Asrani",
+        "channel": "NH Studioz",
+        "durationSeconds": 8745,
+        "score": 100
+      },
+      "minutes": 146
+    },
+    "itemId": "up-mxyhx11fdgeiz4-chupke-chupke"
   },
   "phase": "candidates"
 }
