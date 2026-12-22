@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:24:22.803Z",
-  "expiresAt": "2026-12-22T09:44:22.803Z",
+  "updatedAt": "2026-12-22T09:24:28.314Z",
+  "expiresAt": "2026-12-22T09:44:28.314Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1104,7 +1104,7 @@
       "director": "Manmohan Desai",
       "stars": "Rishi Kapoor, Amitabh Bachchan"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Amar Akbar Anthony",
       "year": "1977",
@@ -1138,7 +1138,19 @@
         "score": 105
       },
       "description": ""
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "EFUIquMGtRY",
+        "title": "Amar Akbar Anthony (1977) – अमिताभ, ऋषि और विनोद खन्ना की सुपरहिट फ़िल्म! - Full Movie HD",
+        "channel": "Deewana Films",
+        "durationSeconds": 10088,
+        "score": 100
+      },
+      "minutes": 168
+    },
+    "itemId": "up-mxyhx11fdgeiz4-amar-akbar-anthony"
   },
   "phase": "candidates"
 }
