@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:24:02.758Z",
-  "expiresAt": "2026-12-22T09:44:02.758Z",
+  "updatedAt": "2026-12-22T09:24:06.600Z",
+  "expiresAt": "2026-12-22T09:44:06.600Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1103,7 +1103,7 @@
       "director": "Vijay Anand",
       "stars": "Dev Anand, Waheeda Rehman"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Guide",
       "year": "1965",
@@ -1138,7 +1138,19 @@
         "score": 130
       },
       "description": "🎬 Guide एक प्रेम कहानी (2026) | Bundeli Feature Film | Movie Making & Behind The Scenes\n\nDiscover the making of Guide एक प्रेम कहानी, a Bundeli feature film starring Jay Yadav and Anita Sahu. Presented by Suraj Shah Production, this film brings the charm of Bundeli culture and the emotions of a love story to the screen.\n\nIn this video, watch exclusive glimpses of the movie-making process, shooting moments, behind-the-scenes footage, and highlights from the film's production. Get a closer look a"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "lQ-OEq0k75c",
+        "title": "Guide (1965) Full Movie | Dev Anand & Waheeda Rehman | Evergreen Bollywood Classic",
+        "channel": "Shemaroo Movies",
+        "durationSeconds": 10013,
+        "score": 100
+      },
+      "minutes": 167
+    },
+    "itemId": "up-mxyhx11fdgeiz4-guide"
   },
   "phase": "candidates"
 }
