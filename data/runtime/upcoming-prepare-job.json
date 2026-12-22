@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:34:56.635Z",
-  "expiresAt": "2026-12-22T15:54:56.635Z",
+  "updatedAt": "2026-12-22T15:35:00.744Z",
+  "expiresAt": "2026-12-22T15:55:00.744Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -2093,7 +2093,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Mubarakan",
       "year": "2017",
@@ -2128,7 +2128,19 @@
         "score": 110
       },
       "description": "Karan and Charan are identical twins who through a twist of fate end up becoming cousins. One brought up in Chandigarh and the other in London, they are as different as brothers can be. The fun starts when their families start searching for a bride for them, unknown to the fact that they already have girlfriends. Will their genius uncle, Kartar be able to get them out of this mess or create more confusion? Watch the madness unfold this monsoon. It’s time to meet the craziest family in town! It’s"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "FEtHhRPpAnI",
+        "title": "Mubarakan | Full Movie | Bollywood Comedy Movie | Anil Kapoor, Arjun Kapoor, Ileana D'Cruz, Athiya",
+        "channel": "Sony WAH",
+        "durationSeconds": 8958,
+        "score": 95
+      },
+      "minutes": 149
+    },
+    "itemId": "up-mxyuv8ddkvljg4-mubarakan"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
