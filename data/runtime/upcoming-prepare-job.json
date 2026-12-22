@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:28:42.545Z",
-  "expiresAt": "2026-12-22T09:48:42.545Z",
+  "updatedAt": "2026-12-22T09:28:48.365Z",
+  "expiresAt": "2026-12-22T09:48:48.365Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 45,
       "accepted": 0,
-      "rejected": 40,
+      "rejected": 41,
       "published": 0,
       "failed": 0
     },
@@ -479,20 +479,20 @@
         ],
         "trailerVideoId": "yvFceyyEqlM",
         "movieVideoId": "UMe0mz7kRr0"
+      },
+      {
+        "title": "अलीगढ़ - Aligarh /8K",
+        "year": "2016",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"अलीगढ़ - Aligarh /8K\" (2016) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"अलीगढ़ - Aligarh /8K\" (2016) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "अलीगढ़ - Aligarh /8K",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Fitoor",
       "year": "",
@@ -1453,7 +1453,8 @@
     "mohenjodaro",
     "madaari",
     "2016theend",
-    "housefull3"
+    "housefull3",
+    "अलीगढ़aligarh8k"
   ],
   "accepted": [],
   "usedVideoIds": [
