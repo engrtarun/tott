@@ -373,6 +373,30 @@ test("heartbeat writes are throttled but flip immediately on failure", () => {
     true,
   );
   assert.equal(shouldWriteHeartbeat({ now: NOW, previous: null, tickOk: true }), true);
+  // Task evidence fills in a heartbeat that was stored without any tasks
+  // (for example a manual probe with an empty body), even inside the 2h window.
+  assert.equal(
+    shouldWriteHeartbeat({
+      now: NOW,
+      previous: { lastTickAt: isoAgo(10 * MIN), lastTickOk: true, lastTasks: [] },
+      tickOk: true,
+      hasTasks: true,
+    }),
+    true,
+  );
+  assert.equal(
+    shouldWriteHeartbeat({
+      now: NOW,
+      previous: {
+        lastTickAt: isoAgo(10 * MIN),
+        lastTickOk: true,
+        lastTasks: [{ name: "publish", ok: true }],
+      },
+      tickOk: true,
+      hasTasks: true,
+    }),
+    false,
+  );
 });
 
 test("formatAge renders readable durations", () => {

@@ -152,14 +152,25 @@ export function opsDigestGate(input: {
  */
 export function shouldWriteHeartbeat(input: {
   now: number;
-  previous?: { lastTickAt?: string | null; lastTickOk?: boolean } | null;
+  previous?: {
+    lastTickAt?: string | null;
+    lastTickOk?: boolean;
+    lastTasks?: unknown[];
+  } | null;
   tickOk: boolean;
+  /** Incoming task evidence; a stored heartbeat without tasks is incomplete. */
+  hasTasks?: boolean;
 }): boolean {
   const previous = input.previous;
   if (!previous) return true;
   const last = parseMs(previous.lastTickAt);
   if (last === null) return true;
   if (typeof previous.lastTickOk === "boolean" && previous.lastTickOk !== input.tickOk) {
+    return true;
+  }
+  // A heartbeat without per-task evidence (for example a manual probe that
+  // posted an empty body) is replaced as soon as a tick brings real tasks.
+  if (input.hasTasks && Array.isArray(previous.lastTasks) && previous.lastTasks.length === 0) {
     return true;
   }
   return input.now - last >= HEARTBEAT_WRITE_INTERVAL_MS;

@@ -170,7 +170,7 @@ export async function recordSchedulerHeartbeat(
   }));
   const tickOk = tasks.every((task) => task.ok);
 
-  if (!shouldWriteHeartbeat({ now: now.getTime(), previous, tickOk })) {
+  if (!shouldWriteHeartbeat({ now: now.getTime(), previous, tickOk, hasTasks: tasks.length > 0 })) {
     return {
       recorded: false,
       heartbeat:
