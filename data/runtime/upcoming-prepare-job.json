@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:30:06.416Z",
-  "expiresAt": "2026-12-22T09:50:06.416Z",
+  "updatedAt": "2026-12-22T09:30:09.732Z",
+  "expiresAt": "2026-12-22T09:50:09.732Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1872,7 +1872,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Sunday",
       "year": "2008",
@@ -1906,7 +1906,19 @@
         "score": 105
       },
       "description": "Stream & watch back to back Full Movies only on Eros Now - https://goo.gl/GfuYux\n\nDownload all the \"Sunday\" uncut Best Movie Scenes and songs here = http://tzeros.co/r7HTn6?Sunday\n\nCheck out the Theatrical Trailer of the movie Sunday.\n\nFilm – Sunday\nMusic – Sandeep Chowta, Shibani Kashyap, Daler Mehndi, Raghav Sachar \nActor –  Ajay Devgn, Ayesha Takia, Arshad Warsi & Irfan Khan\nProduced by – Dhillin Mehta, Kumar Mangat Pathak\nDirected by - Rohit Shetty\n\nTo watch more log on to http://www.erosnow"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "17JIgfzlZEM",
+        "title": "Sunday Hindi Full Movie -  Ajay Devgan - Ayesha Takia - Arshad Warsi - Irrfan Khan - Comedy Movie",
+        "channel": "Shemaroo Movies",
+        "durationSeconds": 7476,
+        "score": 100
+      },
+      "minutes": 125
+    },
+    "itemId": "up-mxyhx11fdgeiz4-sunday"
   },
   "phase": "candidates"
 }
