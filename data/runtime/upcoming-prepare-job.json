@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T16:37:21.883Z",
   "now": "2026-12-22T16:37:21.883Z",
-  "updatedAt": "2026-12-22T16:47:24.948Z",
-  "expiresAt": "2026-12-22T17:07:24.948Z",
+  "updatedAt": "2026-12-22T16:47:28.196Z",
+  "expiresAt": "2026-12-22T17:07:28.196Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 1,
   "wantFromModel": 9,
@@ -25,7 +25,7 @@
       "requested": 1,
       "proposed": 22,
       "accepted": 0,
-      "rejected": 19,
+      "rejected": 20,
       "published": 0,
       "failed": 0
     },
@@ -233,20 +233,23 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Guzarish - Ghajini\" (2008) on Wikipedia"
         ]
+      },
+      {
+        "title": "Wanted",
+        "year": "2009",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer dpsts8CZf8w: metadata unavailable",
+        "failures": [
+          "trailer dpsts8CZf8w: metadata unavailable",
+          "trailer PerwO4HRetE: metadata unavailable",
+          "trailer edpEspHOeVU: metadata unavailable",
+          "trailer b9YEdjEKme0: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Wanted",
-      "year": "2009",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Mission Istaanbul",
       "year": "",
@@ -1169,7 +1172,8 @@
     "jokerbollywoodmovie",
     "haaledil",
     "godtussigreatho",
-    "guzarishghajini"
+    "guzarishghajini",
+    "wanted"
   ],
   "accepted": [],
   "usedVideoIds": [
