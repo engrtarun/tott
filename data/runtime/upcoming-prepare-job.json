@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:28:54.870Z",
-  "expiresAt": "2026-12-22T09:48:54.870Z",
+  "updatedAt": "2026-12-22T09:28:58.164Z",
+  "expiresAt": "2026-12-22T09:48:58.164Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 45,
       "accepted": 0,
-      "rejected": 41,
+      "rejected": 42,
       "published": 0,
       "failed": 0
     },
@@ -488,6 +488,18 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"अलीगढ़ - Aligarh /8K\" (2016) on Wikipedia"
         ]
+      },
+      {
+        "title": "Fitoor",
+        "year": "2016",
+        "action": "rejected",
+        "reason": "Asset gate rejected: imdb 1280x1853 ref (quality 82): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message; wikipedia 249x360 ref (quality 53): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "imdb 1280x1853 ref (quality 82): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message; wikipedia 249x360 ref (quality 53): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "kUz-l2Ugc0g",
+        "movieVideoId": "dg6wmcl4U60"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1512,64 +1524,6 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Fitoor",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Fitoor",
-      "year": "2016",
-      "description": "Fitoor (Madness, Obsession, Passion) is a 2016 Indian Hindi-language musical romantic drama directed by Abhishek Kapoor, produced by Siddharth Roy Kapur, and written by Kapoor and Supratik Sen based on Charles Dickens' 1861 novel Great Expectations. The film features Tabu, Katrina Kaif, and Aditya Roy Kapur in lead…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Abhishek Kapoor",
-      "stars": "Tabu Katrina Kaif Aditya Roy Kapur"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Fitoor",
-      "year": "2016",
-      "runtimeMinutes": 129,
-      "director": "Abhishek Kapoor",
-      "stars": "Tabu Katrina Kaif Aditya Roy Kapur",
-      "overview": "Fitoor (Madness, Obsession, Passion) is a 2016 Indian Hindi-language musical romantic drama directed by Abhishek Kapoor, produced by Siddharth Roy Kapur, and written by Kapoor and Supratik Sen based on Charles Dickens' 1861 novel Great Expectations. The film features Tabu, Katrina Kaif, and Aditya Roy Kapur in lead…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Fitoor",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/78/Fitoor_Hindi_Film_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "kUz-l2Ugc0g",
-        "title": "new hindi movie Fitoor new Trailer 2016 re 12 fre",
-        "channel": "hollywood Bollywood movie Trailer",
-        "durationSeconds": 133,
-        "score": 115
-      },
-      "description": "new hindi movie Fitoor Official Trailer 2016https://www.youtube.com/watch?v=LOHLF...\nFitoor is an upcoming Indian romantic drama film directed by Abhishek Kapoor and produced by Siddharth Roy Kapur and is based on Charles Dickens' novel Great Expectations. The film features Aditya Roy Kapur, Katrina Kaif and Tabu in leading roles \nHINDI MOVIE Trailer\nfollW  GOOGLE PLUS:\nhttps://plus.google.com/u/1/b/1001042...\n\nhttps://youtu.be/Aa7Yt0FdRB0\nmy wipsit \nhttp://khan233.blogspot.com/\nsubscribe on you"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "dg6wmcl4U60",
-        "title": "Fitoor | Full Hindi Movie | Aditya Roy Kapur & Katrina Kaif | Romantic Bollywood Movie | 4K Film",
-        "channel": "Star Studios Romance",
-        "durationSeconds": 7442,
-        "score": 100
-      },
-      "minutes": 124
-    },
-    "itemId": "up-mxyhx11fdgeiz4-fitoor"
-  },
+  "pending": null,
   "phase": "candidates"
 }
