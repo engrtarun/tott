@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:35:00.744Z",
-  "expiresAt": "2026-12-22T15:55:00.744Z",
+  "updatedAt": "2026-12-22T15:35:04.242Z",
+  "expiresAt": "2026-12-22T15:55:04.242Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 73,
-      "accepted": 5,
+      "accepted": 6,
       "rejected": 62,
       "published": 0,
       "failed": 0
@@ -728,6 +728,15 @@
         "poster": "/api/artwork/posters/up-mxyuv8ddkvljg4-ghayal-once-again.jpg",
         "trailerVideoId": "0UdxNxNArXU",
         "movieVideoId": "qnoD9SLKR80"
+      },
+      {
+        "title": "Mubarakan",
+        "year": "2017",
+        "action": "scheduled",
+        "reason": "Verified official portrait fallback poster (imdb 1384x2000), trailer (score 110) and free/embeddable full movie (149m, score 95)",
+        "poster": "/api/artwork/posters/up-mxyuv8ddkvljg4-mubarakan.jpg",
+        "trailerVideoId": "aYXNMaBQrwU",
+        "movieVideoId": "FEtHhRPpAnI"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -2008,6 +2017,58 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-mxyuv8ddkvljg4-mubarakan",
+      "title": "Mubarakan",
+      "year": "2017",
+      "description": "Mubarakan (transl. Congratulations) is a 2017 Indian Hindi-language romantic comedy film directed by Anees Bazmee. The film stars Anil Kapoor, Arjun Kapoor (in a dual role), Ileana D'Cruz, Athiya Shetty, Neha Sharma, Karan Kundra and Ratna Pathak Shah in the lead roles with Sanjay Kapoor in a special appearance. The…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Anees Bazmee",
+      "stars": "Anil Kapoor, Arjun Kapoor, Ileana D'Cruz, Athiya Shetty",
+      "poster": "/api/artwork/posters/up-mxyuv8ddkvljg4-mubarakan.jpg",
+      "trailerVideoId": "aYXNMaBQrwU",
+      "movieVideoId": "FEtHhRPpAnI",
+      "publishAt": "2026-12-23T02:30:00.000Z",
+      "preparedAt": "2026-12-22T15:25:22.849Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "workflow-dispatch"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxyuv8ddkvljg4-mubarakan.jpg",
+          "source": "imdb",
+          "note": "official imdb 1384x2000 portrait poster (quality 82/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 1384,
+          "height": 2000,
+          "reference": "https://m.media-amazon.com/images/M/MV5BYzcyZjQ3MGUtZjY3Yi00ZmM3LTliZWItYzdlZjhiZmFlZWI5XkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "aYXNMaBQrwU",
+          "title": "Mubarakan | Official Trailer | Anil Kapoor | Arjun Kapoor | Ileana D’Cruz | Athiya Shetty",
+          "channel": "Sony Pictures Films India",
+          "durationSeconds": 167,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "FEtHhRPpAnI",
+          "title": "Mubarakan | Full Movie | Bollywood Comedy Movie | Anil Kapoor, Arjun Kapoor, Ileana D'Cruz, Athiya",
+          "channel": "Sony WAH",
+          "durationSeconds": 8958,
+          "score": 95
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -2078,70 +2139,14 @@
     "M_HP8xgXhBU",
     "2PqiuqJ6Gtk",
     "0UdxNxNArXU",
-    "qnoD9SLKR80"
+    "qnoD9SLKR80",
+    "aYXNMaBQrwU",
+    "FEtHhRPpAnI"
   ],
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Mubarakan",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Mubarakan",
-      "year": "2017",
-      "description": "Mubarakan (transl. Congratulations) is a 2017 Indian Hindi-language romantic comedy film directed by Anees Bazmee. The film stars Anil Kapoor, Arjun Kapoor (in a dual role), Ileana D'Cruz, Athiya Shetty, Neha Sharma, Karan Kundra and Ratna Pathak Shah in the lead roles with Sanjay Kapoor in a special appearance. The…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Anees Bazmee",
-      "stars": "Anil Kapoor, Arjun Kapoor, Ileana D'Cruz, Athiya Shetty"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Mubarakan",
-      "year": "2017",
-      "runtimeMinutes": 156,
-      "director": "Anees Bazmee",
-      "stars": "Anil Kapoor, Arjun Kapoor, Ileana D'Cruz, Athiya Shetty",
-      "overview": "Mubarakan (transl. Congratulations) is a 2017 Indian Hindi-language romantic comedy film directed by Anees Bazmee. The film stars Anil Kapoor, Arjun Kapoor (in a dual role), Ileana D'Cruz, Athiya Shetty, Neha Sharma, Karan Kundra and Ratna Pathak Shah in the lead roles with Sanjay Kapoor in a special appearance. The…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Mubarakan",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/4/48/Mubarakan_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "aYXNMaBQrwU",
-        "title": "Mubarakan | Official Trailer | Anil Kapoor | Arjun Kapoor | Ileana D’Cruz | Athiya Shetty",
-        "channel": "Sony Pictures Films India",
-        "durationSeconds": 167,
-        "score": 110
-      },
-      "description": "Karan and Charan are identical twins who through a twist of fate end up becoming cousins. One brought up in Chandigarh and the other in London, they are as different as brothers can be. The fun starts when their families start searching for a bride for them, unknown to the fact that they already have girlfriends. Will their genius uncle, Kartar be able to get them out of this mess or create more confusion? Watch the madness unfold this monsoon. It’s time to meet the craziest family in town! It’s"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "FEtHhRPpAnI",
-        "title": "Mubarakan | Full Movie | Bollywood Comedy Movie | Anil Kapoor, Arjun Kapoor, Ileana D'Cruz, Athiya",
-        "channel": "Sony WAH",
-        "durationSeconds": 8958,
-        "score": 95
-      },
-      "minutes": 149
-    },
-    "itemId": "up-mxyuv8ddkvljg4-mubarakan"
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
