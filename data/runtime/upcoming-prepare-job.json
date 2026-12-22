@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:23:31.165Z",
-  "expiresAt": "2026-12-22T09:43:31.165Z",
+  "updatedAt": "2026-12-22T09:23:35.284Z",
+  "expiresAt": "2026-12-22T09:43:35.284Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1098,7 +1098,7 @@
       "director": "Hrishikesh Mukherjee",
       "stars": "Rajesh Khanna, Amitabh Bachchan"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Anand",
       "year": "1971",
@@ -1132,7 +1132,19 @@
         "score": 105
       },
       "description": ""
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "nK_SmZrjMPU",
+        "title": "Anand (1971) Full Movie | Rajesh Khanna, Amitabh Bachchan, Sumita Sanyal | Bollywood Film",
+        "channel": "NH Studioz",
+        "durationSeconds": 6906,
+        "score": 100
+      },
+      "minutes": 115
+    },
+    "itemId": "up-mxyhx11fdgeiz4-anand"
   },
   "phase": "candidates"
 }
