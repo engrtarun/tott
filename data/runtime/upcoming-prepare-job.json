@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T16:37:21.883Z",
   "now": "2026-12-22T16:37:21.883Z",
-  "updatedAt": "2026-12-22T16:47:05.737Z",
-  "expiresAt": "2026-12-22T17:07:05.737Z",
+  "updatedAt": "2026-12-22T16:47:08.768Z",
+  "expiresAt": "2026-12-22T17:07:08.768Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 1,
   "wantFromModel": 9,
@@ -25,7 +25,7 @@
       "requested": 1,
       "proposed": 22,
       "accepted": 0,
-      "rejected": 13,
+      "rejected": 14,
       "published": 0,
       "failed": 0
     },
@@ -174,20 +174,23 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Tere Naal Love Ho Gaya 2012\" (2012) on Wikipedia"
         ]
+      },
+      {
+        "title": "Agneepath",
+        "year": "2012",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer z0KPQstwMQw: metadata unavailable",
+        "failures": [
+          "trailer z0KPQstwMQw: metadata unavailable",
+          "trailer 2BggaM_bC_w: metadata unavailable",
+          "trailer tOAbpHEjXeA: metadata unavailable",
+          "trailer cjkJe__s314: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Agneepath",
-      "year": "2012",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Chakravyuh {चक्रव्यूह}",
       "year": "",
@@ -1158,7 +1161,8 @@
     "madaari2016thriller",
     "arrahmanmusicalhit",
     "joker",
-    "terenaallovehogaya2012"
+    "terenaallovehogaya2012",
+    "agneepath"
   ],
   "accepted": [],
   "usedVideoIds": [
