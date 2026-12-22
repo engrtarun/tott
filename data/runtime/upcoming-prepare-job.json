@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T16:37:21.883Z",
   "now": "2026-12-22T16:37:21.883Z",
-  "updatedAt": "2026-12-22T17:02:16.719Z",
-  "expiresAt": "2026-12-22T17:22:16.719Z",
+  "updatedAt": "2026-12-22T17:02:19.453Z",
+  "expiresAt": "2026-12-22T17:22:19.453Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 1,
   "wantFromModel": 9,
@@ -25,7 +25,7 @@
       "requested": 1,
       "proposed": 40,
       "accepted": 0,
-      "rejected": 39,
+      "rejected": 40,
       "published": 0,
       "failed": 0
     },
@@ -433,21 +433,21 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Inkheart\" (2026) on Wikipedia"
         ]
+      },
+      {
+        "title": "20th century girl",
+        "year": "2022",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+        "failures": [
+          "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+          "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [
-    {
-      "title": "20th century girl",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    }
-  ],
+  "candidates": [],
   "proposedCount": 40,
   "historyKeys": [
     "mughaleazam",
@@ -1390,7 +1390,8 @@
     "dangal2016",
     "mohenjodaro",
     "दानव",
-    "inkheart"
+    "inkheart",
+    "20thcenturygirl"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1471,5 +1472,5 @@
   "discoveryExhausted": false,
   "upgradedIds": [],
   "pending": null,
-  "phase": "candidates"
+  "phase": "upgrades"
 }
