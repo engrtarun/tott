@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:24:06.600Z",
-  "expiresAt": "2026-12-22T09:44:06.600Z",
+  "updatedAt": "2026-12-22T09:24:09.685Z",
+  "expiresAt": "2026-12-22T09:44:09.685Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 13,
       "accepted": 0,
-      "rejected": 5,
+      "rejected": 6,
       "published": 0,
       "failed": 0
     },
@@ -86,6 +86,18 @@
         ],
         "trailerVideoId": "Gr_u_017_i4",
         "movieVideoId": "khAB4UHSXAk"
+      },
+      {
+        "title": "Guide",
+        "year": "1965",
+        "action": "rejected",
+        "reason": "Asset gate rejected: imdb 1024x1536 ref (quality 82): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message; wikipedia 256x388 ref (quality 48): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "imdb 1024x1536 ref (quality 82): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message; wikipedia 256x388 ref (quality 48): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "e2Ne2rPlt6U",
+        "movieVideoId": "lQ-OEq0k75c"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1091,66 +1103,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Guide",
-      "year": "1965",
-      "description": "A tourist guide transforms into a spiritual guru after love and loss.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Vijay Anand",
-      "stars": "Dev Anand, Waheeda Rehman"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Guide",
-      "year": "1965",
-      "description": "Guide (titled as The Guide in the English version) is a 1965 Indian bilingual romantic drama film directed by Vijay Anand and produced by Dev Anand, who co-starred in the film with Waheeda Rehman. Based on R. K. Narayan's 1958 novel The Guide, the film narrates the story of Raju (Anand), a freelance tour guide and…",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Vijay Anand",
-      "stars": "{{Plainlist| * Dev Anand * Waheeda Rehman"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Guide",
-      "year": "1965",
-      "runtimeMinutes": 183,
-      "director": "Vijay Anand",
-      "stars": "{{Plainlist| * Dev Anand * Waheeda Rehman",
-      "overview": "Guide (titled as The Guide in the English version) is a 1965 Indian bilingual romantic drama film directed by Vijay Anand and produced by Dev Anand, who co-starred in the film with Waheeda Rehman. Based on R. K. Narayan's 1958 novel The Guide, the film narrates the story of Raju (Anand), a freelance tour guide and…",
-      "language": "Hindi English",
-      "genre": "Film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Guide_(film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/4/43/Guide_1965_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "e2Ne2rPlt6U",
-        "title": "Guide एक प्रेम कहानी | Official Trailer 2026 | Jay Yadav, Anita Sahu | New Bundeli Love Story",
-        "channel": "Bundeli Music World",
-        "durationSeconds": 165,
-        "score": 130
-      },
-      "description": "🎬 Guide एक प्रेम कहानी (2026) | Bundeli Feature Film | Movie Making & Behind The Scenes\n\nDiscover the making of Guide एक प्रेम कहानी, a Bundeli feature film starring Jay Yadav and Anita Sahu. Presented by Suraj Shah Production, this film brings the charm of Bundeli culture and the emotions of a love story to the screen.\n\nIn this video, watch exclusive glimpses of the movie-making process, shooting moments, behind-the-scenes footage, and highlights from the film's production. Get a closer look a"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "lQ-OEq0k75c",
-        "title": "Guide (1965) Full Movie | Dev Anand & Waheeda Rehman | Evergreen Bollywood Classic",
-        "channel": "Shemaroo Movies",
-        "durationSeconds": 10013,
-        "score": 100
-      },
-      "minutes": 167
-    },
-    "itemId": "up-mxyhx11fdgeiz4-guide"
-  },
+  "pending": null,
   "phase": "candidates"
 }
