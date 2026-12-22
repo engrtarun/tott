@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T16:37:21.883Z",
   "now": "2026-12-22T16:37:21.883Z",
-  "updatedAt": "2026-12-22T16:46:02.434Z",
-  "expiresAt": "2026-12-22T17:06:02.434Z",
+  "updatedAt": "2026-12-22T16:46:06.836Z",
+  "expiresAt": "2026-12-22T17:06:06.836Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 1,
   "wantFromModel": 9,
@@ -25,7 +25,7 @@
       "requested": 1,
       "proposed": 4,
       "accepted": 0,
-      "rejected": 1,
+      "rejected": 2,
       "published": 0,
       "failed": 0
     },
@@ -40,22 +40,23 @@
           "movie 5ea1DqRkQC4: metadata unavailable"
         ],
         "trailerVideoId": "h9fIHRGZKM0"
+      },
+      {
+        "title": "The Lion King",
+        "year": "1994",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer lFzVJEksoDY: metadata unavailable",
+        "failures": [
+          "trailer lFzVJEksoDY: metadata unavailable",
+          "trailer eHcZlPpNt0Q: metadata unavailable",
+          "trailer 7TavVZMewpY: metadata unavailable",
+          "trailer BT3aBUBlEno: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "The Lion King",
-      "year": "1994",
-      "description": "A young lion prince flees his kingdom after the murder of his father, only to learn the true meaning of responsibility.",
-      "language": "English",
-      "genre": "Animation",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Roger Allers, Rob Minkoff",
-      "stars": "Matthew Broderick, James Earl Jones"
-    },
     {
       "title": "Swades",
       "year": "2004",
@@ -948,7 +949,8 @@
     "memento"
   ],
   "processedKeys": [
-    "kabhialvidanaakehna"
+    "kabhialvidanaakehna",
+    "thelionking"
   ],
   "accepted": [],
   "usedVideoIds": [
