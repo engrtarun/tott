@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T16:37:21.883Z",
   "now": "2026-12-22T16:37:21.883Z",
-  "updatedAt": "2026-12-22T16:48:20.971Z",
-  "expiresAt": "2026-12-22T17:08:20.971Z",
+  "updatedAt": "2026-12-22T16:48:25.325Z",
+  "expiresAt": "2026-12-22T17:08:25.325Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 1,
   "wantFromModel": 9,
@@ -25,7 +25,7 @@
       "requested": 1,
       "proposed": 40,
       "accepted": 0,
-      "rejected": 32,
+      "rejected": 33,
       "published": 0,
       "failed": 0
     },
@@ -365,20 +365,23 @@
           "trailer jZK3EtaP8vo: metadata unavailable",
           "trailer 8FV773r_zB4: metadata unavailable"
         ]
+      },
+      {
+        "title": "Yuvvraaj",
+        "year": "2008",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer N4OYxuUvpng: metadata unavailable",
+        "failures": [
+          "trailer N4OYxuUvpng: metadata unavailable",
+          "trailer U_qFWt0guB8: metadata unavailable",
+          "trailer DCam9v78H-w: metadata unavailable",
+          "trailer NWdasSZcvHY: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Yuvvraaj",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Aatank 2",
       "year": "2016",
@@ -1378,7 +1381,8 @@
     "chamku",
     "dilmaangemore",
     "hijackहाईजैक",
-    "singhiskinng"
+    "singhiskinng",
+    "yuvvraaj"
   ],
   "accepted": [],
   "usedVideoIds": [
