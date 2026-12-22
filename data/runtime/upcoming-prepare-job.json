@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:32:16.428Z",
-  "expiresAt": "2026-12-22T09:52:16.428Z",
+  "updatedAt": "2026-12-22T09:32:24.010Z",
+  "expiresAt": "2026-12-22T09:52:24.010Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 77,
       "accepted": 0,
-      "rejected": 75,
+      "rejected": 76,
       "published": 0,
       "failed": 0
     },
@@ -828,20 +828,19 @@
         ],
         "trailerVideoId": "vvKvou0alNo",
         "movieVideoId": "6r98474ZzfQ"
+      },
+      {
+        "title": "Odela 3",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Odela 3\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Odela 3\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Odela 3",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Sarrainodu ( ULTRA )",
       "year": "",
@@ -1847,7 +1846,8 @@
     "life2",
     "ipssathya",
     "dashingcmbharath",
-    "kingdom"
+    "kingdom",
+    "odela3"
   ],
   "accepted": [],
   "usedVideoIds": [
