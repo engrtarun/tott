@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:31:57.178Z",
-  "expiresAt": "2026-12-22T09:51:57.178Z",
+  "updatedAt": "2026-12-22T09:32:01.506Z",
+  "expiresAt": "2026-12-22T09:52:01.506Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 77,
       "accepted": 0,
-      "rejected": 72,
+      "rejected": 73,
       "published": 0,
       "failed": 0
     },
@@ -800,20 +800,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Life 2\" on Wikipedia"
         ]
+      },
+      {
+        "title": "IPS Sathya",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"IPS Sathya\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"IPS Sathya\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "IPS Sathya",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Dashing CM Bharath",
       "year": "",
@@ -1843,7 +1842,8 @@
     "saheb",
     "premastra",
     "express",
-    "life2"
+    "life2",
+    "ipssathya"
   ],
   "accepted": [],
   "usedVideoIds": [
