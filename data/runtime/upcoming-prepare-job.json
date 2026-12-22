@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:31:50.539Z",
-  "expiresAt": "2026-12-22T09:51:50.539Z",
+  "updatedAt": "2026-12-22T09:31:53.434Z",
+  "expiresAt": "2026-12-22T09:51:53.434Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 77,
       "accepted": 0,
-      "rejected": 70,
+      "rejected": 71,
       "published": 0,
       "failed": 0
     },
@@ -784,20 +784,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Premastra\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Express",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Express\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Express\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Express",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Life 2",
       "year": "",
@@ -1843,7 +1842,8 @@
     "theforbiddenkingdom",
     "ep112",
     "saheb",
-    "premastra"
+    "premastra",
+    "express"
   ],
   "accepted": [],
   "usedVideoIds": [
