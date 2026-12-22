@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:27:49.568Z",
-  "expiresAt": "2026-12-22T15:47:49.568Z",
+  "updatedAt": "2026-12-22T15:27:55.632Z",
+  "expiresAt": "2026-12-22T15:47:55.632Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 41,
       "accepted": 2,
-      "rejected": 7,
+      "rejected": 8,
       "published": 0,
       "failed": 0
     },
@@ -129,20 +129,23 @@
         "poster": "/api/artwork/posters/up-mxyuv8ddkvljg4-karan-arjun.jpg",
         "trailerVideoId": "0dPcNI7_gLo",
         "movieVideoId": "RvakIPvgIUQ"
+      },
+      {
+        "title": "Size Zero",
+        "year": "2015",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer GiSZkzoIfgE: metadata unavailable",
+        "failures": [
+          "trailer GiSZkzoIfgE: metadata unavailable",
+          "trailer ELUUM3W8MDE: metadata unavailable",
+          "trailer Qz_TznvtY-M: metadata unavailable",
+          "trailer ZlVE6uIcUI4: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Size Zero",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "2035 Steel Superstorm",
       "year": "",
@@ -1308,7 +1311,8 @@
     "thegoodthebadandtheugly",
     "chupkechupke",
     "meragaonmeradesh",
-    "karanarjun"
+    "karanarjun",
+    "sizezero"
   ],
   "accepted": [
     {
