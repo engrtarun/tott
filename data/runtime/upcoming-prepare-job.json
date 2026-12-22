@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T18:00:57.126Z",
   "now": "2026-12-22T18:00:57.126Z",
-  "updatedAt": "2026-12-22T18:01:01.336Z",
-  "expiresAt": "2026-12-22T18:21:01.336Z",
+  "updatedAt": "2026-12-22T18:01:04.234Z",
+  "expiresAt": "2026-12-22T18:21:04.234Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 1,
   "wantFromModel": 9,
@@ -33,17 +33,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Anand",
-      "year": "1971",
-      "description": "A terminally ill man spreads joy and optimism while his doctor grapples with his own life choices.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "720p",
-      "tags": [],
-      "director": "Hrishikesh Mukherjee",
-      "stars": "Rajesh Khanna, Amitabh Bachchan"
-    },
     {
       "title": "The Lion King",
       "year": "1994",
@@ -984,7 +973,9 @@
     "thelionking",
     "lionking"
   ],
-  "processedKeys": [],
+  "processedKeys": [
+    "anand"
+  ],
   "accepted": [],
   "usedVideoIds": [
     "Kz-ymKdSMTQ",
@@ -1063,6 +1054,53 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Anand",
+      "year": "1971",
+      "description": "A terminally ill man spreads joy and optimism while his doctor grapples with his own life choices.",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "720p",
+      "tags": [],
+      "director": "Hrishikesh Mukherjee",
+      "stars": "Rajesh Khanna, Amitabh Bachchan"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Anand",
+      "year": "1971",
+      "description": "Anand (transl. Joy) is a 1971 Indian Hindi-language drama film co-written and directed by Hrishikesh Mukherjee, with dialogues written by Gulzar. It stars Rajesh Khanna in the lead role, with a supporting cast including Amitabh Bachchan, Sumita Sanyal, Ramesh Deo and Seema Deo. The film won several awards, including…",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "720p",
+      "tags": [],
+      "director": "Hrishikesh Mukherjee",
+      "stars": "Rajesh Khanna Amitabh Bachchan Sumita Sanyal Ramesh Deo"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Anand",
+      "year": "1971",
+      "runtimeMinutes": 122,
+      "director": "Hrishikesh Mukherjee",
+      "stars": "Rajesh Khanna Amitabh Bachchan Sumita Sanyal Ramesh Deo",
+      "overview": "Anand (transl. Joy) is a 1971 Indian Hindi-language drama film co-written and directed by Hrishikesh Mukherjee, with dialogues written by Gulzar. It stars Rajesh Khanna in the lead role, with a supporting cast including Amitabh Bachchan, Sumita Sanyal, Ramesh Deo and Seema Deo. The film won several awards, including…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Anand_(1971_film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/c/c9/Anand_film.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "4zu4blN745A",
+        "title": "Anand | Trailer | Hand - Made Trailer | Rajesh Khanna  Amitabh Bachchan | Hrishikesh Mukherjee",
+        "channel": "Retouch Retro",
+        "durationSeconds": 185,
+        "score": 105
+      },
+      "description": ""
+    }
+  },
   "phase": "candidates"
 }
