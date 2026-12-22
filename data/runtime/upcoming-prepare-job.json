@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T16:37:21.883Z",
   "now": "2026-12-22T16:37:21.883Z",
-  "updatedAt": "2026-12-22T16:46:32.691Z",
-  "expiresAt": "2026-12-22T17:06:32.691Z",
+  "updatedAt": "2026-12-22T16:46:37.034Z",
+  "expiresAt": "2026-12-22T17:06:37.034Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 1,
   "wantFromModel": 9,
@@ -25,7 +25,7 @@
       "requested": 1,
       "proposed": 22,
       "accepted": 0,
-      "rejected": 6,
+      "rejected": 7,
       "published": 0,
       "failed": 0
     },
@@ -100,20 +100,23 @@
           "trailer Vo8OqyijI_M: metadata unavailable",
           "trailer KO84oB0EFSk: metadata unavailable"
         ]
+      },
+      {
+        "title": "Welcome Back",
+        "year": "2015",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer 4IkdncldNi4: metadata unavailable",
+        "failures": [
+          "trailer 4IkdncldNi4: metadata unavailable",
+          "trailer hKET9dFPnzI: metadata unavailable",
+          "trailer -goiXwqC8yE: metadata unavailable",
+          "trailer P2IqOJmq25M: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Welcome Back",
-      "year": "2015",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Rockstar",
       "year": "",
@@ -1140,7 +1143,8 @@
     "swades",
     "memento",
     "jazba",
-    "tamasha"
+    "tamasha",
+    "welcomeback"
   ],
   "accepted": [],
   "usedVideoIds": [
