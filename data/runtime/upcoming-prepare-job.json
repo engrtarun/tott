@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T16:37:21.883Z",
   "now": "2026-12-22T16:37:21.883Z",
-  "updatedAt": "2026-12-22T16:48:18.752Z",
-  "expiresAt": "2026-12-22T17:08:18.752Z",
+  "updatedAt": "2026-12-22T16:48:20.971Z",
+  "expiresAt": "2026-12-22T17:08:20.971Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 1,
   "wantFromModel": 9,
@@ -25,7 +25,7 @@
       "requested": 1,
       "proposed": 40,
       "accepted": 0,
-      "rejected": 31,
+      "rejected": 32,
       "published": 0,
       "failed": 0
     },
@@ -353,20 +353,23 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"hijack\" हाईजैक\" (2008) on Wikipedia"
         ]
+      },
+      {
+        "title": "Singh Is Kinng",
+        "year": "2008",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer F4ZPRwDPEEw: metadata unavailable",
+        "failures": [
+          "trailer F4ZPRwDPEEw: metadata unavailable",
+          "trailer sK0iiiUKAS0: metadata unavailable",
+          "trailer jZK3EtaP8vo: metadata unavailable",
+          "trailer 8FV773r_zB4: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Singh Is Kinng",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Yuvvraaj",
       "year": "",
@@ -1374,7 +1377,8 @@
     "theprisonwarrior",
     "chamku",
     "dilmaangemore",
-    "hijackहाईजैक"
+    "hijackहाईजैक",
+    "singhiskinng"
   ],
   "accepted": [],
   "usedVideoIds": [
