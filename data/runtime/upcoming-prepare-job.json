@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:24:42.867Z",
-  "expiresAt": "2026-12-22T09:44:42.867Z",
+  "updatedAt": "2026-12-22T09:24:46.750Z",
+  "expiresAt": "2026-12-22T09:44:46.750Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -139,17 +139,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Nadiya Ke Paar",
-      "year": "1982",
-      "description": "A young man returns to his village and falls in love amidst family feuds.",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Govind Moonis",
-      "stars": "Sachin Pilgaonkar, Sadhana Singh"
-    },
     {
       "title": "Chashme Buddoor",
       "year": "1981",
@@ -1043,7 +1032,8 @@
     "guide",
     "kabhiekabhie",
     "amarakbaranthony",
-    "meranaamjoker"
+    "meranaamjoker",
+    "nadiyakepaar"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1109,6 +1099,53 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Nadiya Ke Paar",
+      "year": "1982",
+      "description": "A young man returns to his village and falls in love amidst family feuds.",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Govind Moonis",
+      "stars": "Sachin Pilgaonkar, Sadhana Singh"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Nadiya Ke Paar",
+      "year": "1982",
+      "description": "Nadiya Ke Paar (Hindi pronunciation: ['nədɪjɑː 'keː 'paːr]; transl. Across The River) is a 1982 Indian drama film directed by Govind Moonis. Based on the first half of the novel Kohbar Ki Shart by Keshav Prasad Mishra. It featured an ensemble cast comprising Sachin, Sadhana Singh, Inder Thakur, Mitali, Savita Bajaj…",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Govind Moonis",
+      "stars": "Sachin Pilgaonkar Sadhana Singh"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Nadiya Ke Paar",
+      "year": "1982",
+      "runtimeMinutes": 143,
+      "director": "Govind Moonis",
+      "stars": "Sachin Pilgaonkar Sadhana Singh",
+      "overview": "Nadiya Ke Paar (Hindi pronunciation: ['nədɪjɑː 'keː 'paːr]; transl. Across The River) is a 1982 Indian drama film directed by Govind Moonis. Based on the first half of the novel Kohbar Ki Shart by Keshav Prasad Mishra. It featured an ensemble cast comprising Sachin, Sadhana Singh, Inder Thakur, Mitali, Savita Bajaj…",
+      "language": "HindiSpoken with/in a strong Bhojpuri language Bhojpuri and Awadhi language Awad",
+      "url": "https://en.wikipedia.org/wiki/Nadiya_Ke_Paar_(1982_film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/1/1b/Nadiya_Ke_Paar_%281982%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "MgYIdy53QZY",
+        "title": "Nadiya Ke Paar - Trailer | Sachin & Sadhana Singh",
+        "channel": "Trailer Showcase",
+        "durationSeconds": 93,
+        "score": 105
+      },
+      "description": "Watch Nadiya Ke paar movie trailer. star cast Sachin Sadhana Singh Mitali Inder Thakur Shila David Leela Mishra Ranjan Sachdev Beena Shyam Abha Sharma Ram Mohan Vishnu Kumar Vyas and this film directed by Govind Moonis"
+    }
+  },
   "phase": "candidates"
 }
