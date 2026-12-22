@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:24:31.340Z",
-  "expiresAt": "2026-12-22T09:44:31.340Z",
+  "updatedAt": "2026-12-22T09:24:39.224Z",
+  "expiresAt": "2026-12-22T09:44:39.224Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -124,17 +124,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Mera Naam Joker",
-      "year": "1970",
-      "description": "A circus clown sacrifices his own happiness for his art and audience.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Raj Kapoor",
-      "stars": "Raj Kapoor, Simi Garewal"
-    },
     {
       "title": "Nadiya Ke Paar",
       "year": "1982",
@@ -1038,7 +1027,8 @@
     "chupkechupke",
     "guide",
     "kabhiekabhie",
-    "amarakbaranthony"
+    "amarakbaranthony",
+    "meranaamjoker"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1104,6 +1094,52 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Mera Naam Joker",
+      "year": "1970",
+      "description": "A circus clown sacrifices his own happiness for his art and audience.",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Raj Kapoor",
+      "stars": "Raj Kapoor, Simi Garewal"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Mera Naam Joker",
+      "year": "1970",
+      "description": "Mera Naam Joker (transl. My Name Is Joker) is a 1970 Indian epic romantic drama film, directed, edited and produced by Raj Kapoor under his banner R. K. Films, and written by Khwaja Ahmad Abbas. The film stars Raj Kapoor as the eponymous character, with his son Rishi Kapoor making his screen debut playing his younger…",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Raj Kapoor",
+      "stars": "Raj Kapoor, Simi Garewal"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Mera Naam Joker",
+      "year": "1970",
+      "runtimeMinutes": 248,
+      "director": "Raj Kapoor",
+      "overview": "Mera Naam Joker (transl. My Name Is Joker) is a 1970 Indian epic romantic drama film, directed, edited and produced by Raj Kapoor under his banner R. K. Films, and written by Khwaja Ahmad Abbas. The film stars Raj Kapoor as the eponymous character, with his son Rishi Kapoor making his screen debut playing his younger…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Mera_Naam_Joker",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/b/be/Mera_Naam_Joker_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "P8C6LZx_eoY",
+        "title": "Mera Naam Joker  1970  Trailer",
+        "channel": "Old-Bollywood Trailer",
+        "durationSeconds": 144,
+        "score": 115
+      },
+      "description": "Mera Naam Joker is a 1970 Indian Hindi drama film directed by Raj Kapoor."
+    }
+  },
   "phase": "candidates"
 }
