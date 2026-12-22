@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:23:38.483Z",
-  "expiresAt": "2026-12-22T09:43:38.483Z",
+  "updatedAt": "2026-12-22T09:23:42.793Z",
+  "expiresAt": "2026-12-22T09:43:42.793Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 13,
       "accepted": 0,
-      "rejected": 2,
+      "rejected": 3,
       "published": 0,
       "failed": 0
     },
@@ -53,22 +53,20 @@
         ],
         "trailerVideoId": "4zu4blN745A",
         "movieVideoId": "nK_SmZrjMPU"
+      },
+      {
+        "title": "Deewar",
+        "year": "1975",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Deewar\" (1975) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Deewar\" (1975) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Deewar",
-      "year": "1975",
-      "description": "Two brothers take opposite paths—one a policeman, the other a criminal.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Yash Chopra",
-      "stars": "Amitabh Bachchan, Shashi Kapoor"
-    },
     {
       "title": "Pakeezah",
       "year": "1972",
@@ -1032,7 +1030,8 @@
   ],
   "processedKeys": [
     "sholay",
-    "anand"
+    "anand",
+    "deewar"
   ],
   "accepted": [],
   "usedVideoIds": [
