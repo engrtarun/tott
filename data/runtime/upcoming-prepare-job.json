@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:29:43.946Z",
-  "expiresAt": "2026-12-22T15:49:43.946Z",
+  "updatedAt": "2026-12-22T15:29:47.461Z",
+  "expiresAt": "2026-12-22T15:49:47.461Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 41,
       "accepted": 3,
-      "rejected": 24,
+      "rejected": 25,
       "published": 0,
       "failed": 0
     },
@@ -303,20 +303,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Haal-e-Dil 💔\" (2008) on Wikipedia"
         ]
+      },
+      {
+        "title": "Sonam Kapoor, Imran Khan",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Sonam Kapoor, Imran Khan\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Sonam Kapoor, Imran Khan\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Sonam Kapoor, Imran Khan",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Ghanchakkar",
       "year": "2013",
@@ -1328,7 +1327,8 @@
     "chakravyuhचक्रव्यूह",
     "tezz",
     "hello",
-    "haaledil"
+    "haaledil",
+    "sonamkapoorimrankhan"
   ],
   "accepted": [
     {
