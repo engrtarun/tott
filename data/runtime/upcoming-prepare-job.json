@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:27:10.087Z",
-  "expiresAt": "2026-12-22T15:47:10.087Z",
+  "updatedAt": "2026-12-22T15:27:49.568Z",
+  "expiresAt": "2026-12-22T15:47:49.568Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -23,7 +23,7 @@
     "status": "error",
     "summary": {
       "requested": 8,
-      "proposed": 9,
+      "proposed": 41,
       "accepted": 2,
       "rejected": 7,
       "published": 0,
@@ -133,8 +133,307 @@
     ],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [],
-  "proposedCount": 9,
+  "candidates": [
+    {
+      "title": "Size Zero",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "2035 Steel Superstorm",
+      "year": "",
+      "description": "",
+      "language": "English",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Hollywood"
+      ]
+    },
+    {
+      "title": "Tamasha",
+      "year": "2015",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "2030 Megastorm",
+      "year": "",
+      "description": "",
+      "language": "English",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Hollywood"
+      ]
+    },
+    {
+      "title": "Lucky: No Time for Love Hindi Romantic",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "-70° ICE AGE",
+      "year": "",
+      "description": "",
+      "language": "English",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Hollywood"
+      ]
+    },
+    {
+      "title": "Jazba",
+      "year": "2015",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Doomfall",
+      "year": "",
+      "description": "",
+      "language": "English",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Hollywood"
+      ]
+    },
+    {
+      "title": "Phir Se 2015 Unreleased",
+      "year": "2015",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Rise of AI",
+      "year": "2026",
+      "description": "",
+      "language": "English",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Hollywood"
+      ]
+    },
+    {
+      "title": "Rockstar",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Gangs of Wasseypur",
+      "year": "2012",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Nitin Ki Superhit",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Tere Naal Love Ho Gaya 2012",
+      "year": "2012",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Chakravyuh {चक्रव्यूह}",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Tezz ( )",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Hello",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Haal-e-Dil 💔",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Sonam Kapoor, Imran Khan",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Ghanchakkar",
+      "year": "2013",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Chanda Taare - Yaadein 2001",
+      "year": "2001",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Oye Lucky! Lucky Oye!",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Yuvvraaj",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Sunday",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Aatank 2",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Madaari",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "2016 The End",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Mohenjo Daro",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Dangal 2016",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Azhar",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "दानव ( )",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Inkheart",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    }
+  ],
+  "proposedCount": 41,
   "historyKeys": [
     "mughaleazam",
     "humaapkehainkoun",
@@ -966,7 +1265,39 @@
     "spiritedaway",
     "thegoodthebadandtheugly",
     "goodthebadandtheugly",
-    "amadeus"
+    "amadeus",
+    "sizezero",
+    "tamasha",
+    "luckynotimeforlovehindiromantic",
+    "jazba",
+    "phirse2015unreleased",
+    "rockstar",
+    "gangsofwasseypur",
+    "nitinkisuperhit",
+    "terenaallovehogaya2012",
+    "2035steelsuperstorm",
+    "chakravyuhचक्रव्यूह",
+    "tezz",
+    "hello",
+    "haaledil",
+    "sonamkapoorimrankhan",
+    "ghanchakkar",
+    "chandataareyaadein2001",
+    "oyeluckyluckyoye",
+    "yuvvraaj",
+    "sunday",
+    "aatank2",
+    "madaari",
+    "2016theend",
+    "mohenjodaro",
+    "dangal2016",
+    "azhar",
+    "2030megastorm",
+    "70iceage",
+    "दानव",
+    "inkheart",
+    "doomfall",
+    "riseofai"
   ],
   "processedKeys": [
     "sholay",
@@ -1148,10 +1479,10 @@
     "0dPcNI7_gLo",
     "RvakIPvgIUQ"
   ],
-  "discoveryRounds": 0,
+  "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
   "pending": null,
-  "phase": "discover",
+  "phase": "candidates",
   "posterFallbackUsed": true
 }
