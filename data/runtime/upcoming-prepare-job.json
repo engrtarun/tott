@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:25:07.697Z",
-  "expiresAt": "2026-12-22T09:45:07.697Z",
+  "updatedAt": "2026-12-22T09:25:11.175Z",
+  "expiresAt": "2026-12-22T09:45:11.175Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -174,19 +174,7 @@
     ],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [
-    {
-      "title": "Koshish",
-      "year": "1972",
-      "description": "A deaf-mute couple struggles against social stigma while raising their children.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Hrishikesh Mukherjee",
-      "stars": "Vijay Arora, Jaya Bhaduri"
-    }
-  ],
+  "candidates": [],
   "proposedCount": 13,
   "historyKeys": [
     "mughaleazam",
@@ -1049,7 +1037,8 @@
     "meranaamjoker",
     "nadiyakepaar",
     "chashmebuddoor",
-    "satyamshivamsundar"
+    "satyamshivamsundar",
+    "koshish"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1115,6 +1104,53 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Koshish",
+      "year": "1972",
+      "description": "A deaf-mute couple struggles against social stigma while raising their children.",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Hrishikesh Mukherjee",
+      "stars": "Vijay Arora, Jaya Bhaduri"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Koshish",
+      "year": "1972",
+      "description": "Koshish (transl. Effort) is a 1972 Indian Hindi-language romantic drama film starring Sanjeev Kumar and Jaya Bhaduri, written and directed by Gulzar. The film depicts a deaf and mute couple and their conflicts, pain and struggle to carve out a niche for themselves in a desensitized society. It was inspired by the 1961…",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Gulzar",
+      "stars": "Sanjeev Kumar Jaya Bhaduri"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Koshish",
+      "year": "1972",
+      "runtimeMinutes": 125,
+      "director": "Gulzar",
+      "stars": "Sanjeev Kumar Jaya Bhaduri",
+      "overview": "Koshish (transl. Effort) is a 1972 Indian Hindi-language romantic drama film starring Sanjeev Kumar and Jaya Bhaduri, written and directed by Gulzar. The film depicts a deaf and mute couple and their conflicts, pain and struggle to carve out a niche for themselves in a desensitized society. It was inspired by the 1961…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Koshish",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/3/30/KoshishFilmPoster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "CJWXKJmtBi0",
+        "title": "Koshish (1972) Sanjeev Kumar, Jaya Bhaduri, Asrani | Offical Trailer",
+        "channel": "NH LotPot Comedy ",
+        "durationSeconds": 88,
+        "score": 105
+      },
+      "description": "Movie Name :   Koshish (1972) \nCast:- Sanjeev Kumar, Jaya Bhaduri, Asrani, Om Shivpuri, Seema Deo\nDirecter:- Gulzar\nProducer : Raj N. Sippy, Romu N. Sippy\nSyonpsis : Romantic drama spaning nearly 20 years involving a deaf-mute couple, Haricharian and Aarti. Deaf and dumb bicycle messenger Haricharian meets equally deaf Aarti, and persuades her to go to sign language school to communicate with her mother and brother. The courtship leads to marriage and ultimately a child born to them. Years later"
+    }
+  },
   "phase": "candidates"
 }
