@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:33:15.313Z",
-  "expiresAt": "2026-12-22T15:53:15.313Z",
+  "updatedAt": "2026-12-22T15:33:19.152Z",
+  "expiresAt": "2026-12-22T15:53:19.152Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1968,7 +1968,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Queen",
       "year": "2013",
@@ -2002,7 +2002,19 @@
         "score": 110
       },
       "description": "What happens when a simple, conservative Delhi girl gets dumped the day before her wedding? In the case of Rani, she uses the opportunity to go on her honeymoon anyway, setting off on a hilarious rollercoaster adventure through Paris and Amsterdam!\n\n'Queen', directed by Vikas Bahl (Chillar Party) and starring Kangana Ranaut releases on 28 February, 2014.\n\nSubscribe for Regular Updates:\n\nhttp://www.youtube.com/FuhSePhantom\n\nLike us on Facebook:\n\nhttps://www.facebook.com/FuhSe\n\nFollow us on Twitte"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "2PqiuqJ6Gtk",
+        "title": "Queen Full Movie | Kangana Ranaut | Rajkummar Rao | Lisa Haydon | Superhit Hindi Movie | 4K Movie",
+        "channel": "Star Studios",
+        "durationSeconds": 8269,
+        "score": 92
+      },
+      "minutes": 138
+    },
+    "itemId": "up-mxyuv8ddkvljg4-queen"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
