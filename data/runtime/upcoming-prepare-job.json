@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:30:36.670Z",
-  "expiresAt": "2026-12-22T15:50:36.670Z",
+  "updatedAt": "2026-12-22T15:30:41.527Z",
+  "expiresAt": "2026-12-22T15:50:41.527Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 41,
       "accepted": 3,
-      "rejected": 34,
+      "rejected": 35,
       "published": 0,
       "failed": 0
     },
@@ -419,20 +419,20 @@
           "trailer XlT-MmTwbJA: metadata unavailable",
           "trailer ldQfh6lC8UE: metadata unavailable"
         ]
+      },
+      {
+        "title": "Dangal 2016",
+        "year": "2016",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Dangal 2016\" (2016) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Dangal 2016\" (2016) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Dangal 2016",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Azhar",
       "year": "",
@@ -1364,7 +1364,8 @@
     "aatank2",
     "madaari",
     "2016theend",
-    "mohenjodaro"
+    "mohenjodaro",
+    "dangal2016"
   ],
   "accepted": [
     {
