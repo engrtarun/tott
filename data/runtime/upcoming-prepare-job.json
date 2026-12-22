@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:24:14.316Z",
-  "expiresAt": "2026-12-22T09:44:14.316Z",
+  "updatedAt": "2026-12-22T09:24:22.803Z",
+  "expiresAt": "2026-12-22T09:44:22.803Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -112,17 +112,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Amar Akbar Anthony",
-      "year": "1977",
-      "description": "Three brothers, separated in childhood, reunite as adults with contrasting lives.",
-      "language": "Hindi",
-      "genre": "Comedy",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Manmohan Desai",
-      "stars": "Rishi Kapoor, Amitabh Bachchan"
-    },
     {
       "title": "Mera Naam Joker",
       "year": "1970",
@@ -1036,7 +1025,8 @@
     "pakeezah",
     "chupkechupke",
     "guide",
-    "kabhiekabhie"
+    "kabhiekabhie",
+    "amarakbaranthony"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1102,6 +1092,53 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Amar Akbar Anthony",
+      "year": "1977",
+      "description": "Three brothers, separated in childhood, reunite as adults with contrasting lives.",
+      "language": "Hindi",
+      "genre": "Comedy",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Manmohan Desai",
+      "stars": "Rishi Kapoor, Amitabh Bachchan"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Amar Akbar Anthony",
+      "year": "1977",
+      "description": "Amar Akbar Anthony is a 1977 Indian Hindi-language masala film directed and produced by Manmohan Desai and written by Kader Khan. Released in India on 27 May 1977, the film stars an ensemble cast of Vinod Khanna, Rishi Kapoor, Amitabh Bachchan, Neetu Singh, Parveen Babi, Shabana Azmi, Nirupa Roy and Pran. The plot…",
+      "language": "Hindi",
+      "genre": "Comedy",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Manmohan Desai",
+      "stars": "Rishi Kapoor, Amitabh Bachchan"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Amar Akbar Anthony",
+      "year": "1977",
+      "runtimeMinutes": 184,
+      "director": "Manmohan Desai",
+      "overview": "Amar Akbar Anthony is a 1977 Indian Hindi-language masala film directed and produced by Manmohan Desai and written by Kader Khan. Released in India on 27 May 1977, the film stars an ensemble cast of Vinod Khanna, Rishi Kapoor, Amitabh Bachchan, Neetu Singh, Parveen Babi, Shabana Azmi, Nirupa Roy and Pran. The plot…",
+      "language": "Hindi Urdu",
+      "genre": "Feature Film Soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Amar_Akbar_Anthony",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/0/09/Amar_Akbar_Anthony_1977_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "pi7dpC0ZeYI",
+        "title": "Amar Akbar Anthony Trailer",
+        "channel": "Namit Kotak",
+        "durationSeconds": 130,
+        "score": 105
+      },
+      "description": ""
+    }
+  },
   "phase": "candidates"
 }
