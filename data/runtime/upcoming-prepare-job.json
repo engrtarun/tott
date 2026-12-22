@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:26:17.037Z",
-  "expiresAt": "2026-12-22T09:46:17.037Z",
+  "updatedAt": "2026-12-22T09:26:20.277Z",
+  "expiresAt": "2026-12-22T09:46:20.277Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1459,7 +1459,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "English Vinglish",
       "year": "2012",
@@ -1493,7 +1493,19 @@
         "score": 120
       },
       "description": "Stream & watch back to back Full Movies only on Eros Now - https://goo.gl/GfuYux\n\nCheck out the official trailer of 'English Vinglish' featuring the gorgeous Sridevi who made a comeback after 14 years. English Vinglish is a tri-lingual movie shot in three languages i.e. Hindi, Tamil & Telugu\n\nDirected By: Gauri Shinde\nProduced By: Sunil Lulla, R. Balki, Rakesh Jhunjhunwala & R. K. Damani\nWritten By: Gauri Shinde\n\nTo watch more log on to http://www.erosnow.com\nFor all the updates on our movies an"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "kXRTlTBr7lE",
+        "title": "English Vinglish (2012) | Telugu Dubbed Full Movie | Sridevi, Adil Hussain | Emotional, Drama (HD)",
+        "channel": "Eros Universe South",
+        "durationSeconds": 7694,
+        "score": 100
+      },
+      "minutes": 128
+    },
+    "itemId": "up-mxyhx11fdgeiz4-english-vinglish"
   },
   "phase": "candidates"
 }
