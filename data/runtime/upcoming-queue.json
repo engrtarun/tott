@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T02:55:48.283Z",
+  "updatedAt": "2026-12-22T09:32:35.239Z",
   "settings": {
     "autoPrepare": true,
     "autoPublish": true,
@@ -1522,6 +1522,254 @@
     }
   ],
   "runs": [
+    {
+      "id": "mxyhx11f-fxlrtp",
+      "kind": "prepare",
+      "startedAt": "2026-12-22T09:22:51.651Z",
+      "finishedAt": "2026-12-22T09:32:33.617Z",
+      "trigger": "cron",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "targetPublishAt": "2026-12-23T02:30:00.000Z",
+      "status": "error",
+      "summary": {
+        "requested": 8,
+        "proposed": 77,
+        "accepted": 0,
+        "rejected": 77,
+        "published": 0,
+        "failed": 0
+      },
+      "providerError": "No proposed title passed free/embeddable trailer + movie + 9:16 poster verification.",
+      "items": [
+        {
+          "title": "Sholay",
+          "year": "1975",
+          "action": "rejected",
+          "reason": "Asset gate rejected: imdb 1000x1500 ref (quality 82): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<h; wikipedia 276x361 ref (quality 41): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare",
+          "trailerVideoId": "fefaxq2nXoE",
+          "movieVideoId": "ruz-3qV6Sb4",
+          "failures": [
+            "imdb 1000x1500 ref (quality 82): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<h; wikipedia 276x361 ref (quality 41): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message",
+            "poster URL is missing or not a safe https/local path"
+          ]
+        },
+        {
+          "title": "Anand",
+          "year": "1971",
+          "action": "rejected",
+          "reason": "Asset gate rejected: imdb 1706x2560 ref (quality 82): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message; wikipedia 271x367 ref (quality 41): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare",
+          "trailerVideoId": "4zu4blN745A",
+          "movieVideoId": "nK_SmZrjMPU",
+          "failures": [
+            "imdb 1706x2560 ref (quality 82): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message; wikipedia 271x367 ref (quality 41): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message",
+            "poster URL is missing or not a safe https/local path"
+          ]
+        },
+        {
+          "title": "Deewar",
+          "year": "1975",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Deewar\" (1975) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Deewar\" (1975) on Wikipedia"
+          ]
+        },
+        {
+          "title": "Pakeezah",
+          "year": "1972",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer vcEEQ-i7Lcs: title does not identify a trailer",
+          "failures": [
+            "trailer vcEEQ-i7Lcs: title does not identify a trailer",
+            "trailer j-zIgDUiDm0: title does not identify a trailer",
+            "trailer UqKgaYaSnJQ: teaser, not a trailer",
+            "trailer d0b48hQQfO0: teaser, not a trailer"
+          ]
+        },
+        {
+          "title": "Chupke Chupke",
+          "year": "1975",
+          "action": "rejected",
+          "reason": "Asset gate rejected: imdb 439x600 ref (quality 70): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message; wikipedia 220x315 ref (quality 58): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's",
+          "trailerVideoId": "Gr_u_017_i4",
+          "movieVideoId": "khAB4UHSXAk",
+          "failures": [
+            "imdb 439x600 ref (quality 70): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message; wikipedia 220x315 ref (quality 58): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message",
+            "poster URL is missing or not a safe https/local path"
+          ]
+        },
+        {
+          "title": "Guide",
+          "year": "1965",
+          "action": "rejected",
+          "reason": "Asset gate rejected: imdb 1024x1536 ref (quality 82): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message; wikipedia 256x388 ref (quality 48): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare",
+          "trailerVideoId": "e2Ne2rPlt6U",
+          "movieVideoId": "lQ-OEq0k75c",
+          "failures": [
+            "imdb 1024x1536 ref (quality 82): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message; wikipedia 256x388 ref (quality 48): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message",
+            "poster URL is missing or not a safe https/local path"
+          ]
+        },
+        {
+          "title": "Kabhie Kabhie",
+          "year": "1976",
+          "action": "rejected",
+          "reason": "Trailer not verified: no matching trailer found on YouTube",
+          "failures": [
+            "no matching trailer found on YouTube"
+          ]
+        },
+        {
+          "title": "Amar Akbar Anthony",
+          "year": "1977",
+          "action": "rejected",
+          "reason": "Asset gate rejected: imdb 1085x1500 ref (quality 82): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message; wikipedia 263x378 ref (quality 53): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare",
+          "trailerVideoId": "pi7dpC0ZeYI",
+          "movieVideoId": "EFUIquMGtRY",
+          "failures": [
+            "imdb 1085x1500 ref (quality 82): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message; wikipedia 263x378 ref (quality 53): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message",
+            "poster URL is missing or not a safe https/local path"
+          ]
+        },
+        {
+          "title": "Mera Naam Joker",
+          "year": "1970",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie ZUr9Q_jjhHw: video does not allow embedding; runtime 178m is 72% of the verified 248m film runtime",
+          "trailerVideoId": "P8C6LZx_eoY",
+          "failures": [
+            "movie ZUr9Q_jjhHw: video does not allow embedding; runtime 178m is 72% of the verified 248m film runtime",
+            "movie l7LwidLkjVw: video does not allow embedding; runtime 179m is 72% of the verified 248m film runtime",
+            "movie wKUok1C5XFM: runtime 111m is 45% of the verified 248m film runtime",
+            "movie Se7RKskSIOM: video does not allow embedding; runtime 179m is 72% of the verified 248m film runtime",
+            "movie i9xjpWMJp3M: video does not allow embedding; runtime is too long for a single movie upload; too long to be a single movie upload",
+            "movie AQLj8pH7VWE: video does not allow embedding; runtime 179m is 72% of the verified 248m film runtime"
+          ]
+        },
+        {
+          "title": "Nadiya Ke Paar",
+          "year": "1982",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie D4dsSqRuQsg: video does not allow embedding",
+          "trailerVideoId": "MgYIdy53QZY",
+          "failures": [
+            "movie D4dsSqRuQsg: video does not allow embedding",
+            "movie UcAicfEdAE0: runtime 0m is too short for a feature film (>=45m required); runtime 0m is 0% of the verified 143m film runtime; too short to be a full movie",
+            "movie 3MpTA5jvkMI: upload description admits it is not the full movie (\"movie explanation\")",
+            "movie 7muWhAoW7Bg: upload description admits it is not the full movie (\"movie explanation\")",
+            "movie M-i0H_f9Epk: upload description admits it is not the full movie (\"movie review\")",
+            "movie TxugQyKUM80: runtime 99m is 69% of the verified 143m film runtime"
+          ]
+        },
+        {
+          "title": "Chashme Buddoor",
+          "year": "1981",
+          "action": "rejected",
+          "reason": "Asset gate rejected: imdb 1127x1500 ref (quality 70): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message; wikipedia 220x300 ref (quality 58): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare",
+          "trailerVideoId": "B15e6g9-IQc",
+          "movieVideoId": "KMh-Sn2Fu3U",
+          "failures": [
+            "imdb 1127x1500 ref (quality 70): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message; wikipedia 220x300 ref (quality 58): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message",
+            "poster URL is missing or not a safe https/local path"
+          ]
+        },
+        {
+          "title": "Satyam Shivam Sundar",
+          "year": "1978",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Satyam Shivam Sundar\" (1978) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Satyam Shivam Sundar\" (1978) on Wikipedia"
+          ]
+        },
+        {
+          "title": "Koshish",
+          "year": "1972",
+          "action": "rejected",
+          "reason": "Asset gate rejected: imdb 1016x1416 ref (quality 82): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message; wikipedia 261x350 ref (quality 46): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare",
+          "trailerVideoId": "CJWXKJmtBi0",
+          "movieVideoId": "5R7Q51kIo2Q",
+          "failures": [
+            "imdb 1016x1416 ref (quality 82): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message; wikipedia 261x350 ref (quality 46): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message",
+            "poster URL is missing or not a safe https/local path"
+          ]
+        },
+        {
+          "title": "Size Zero",
+          "year": "2015",
+          "action": "rejected",
+          "reason": "Asset gate rejected: imdb 700x1094 ref (quality 82): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message; wikipedia 252x393 ref (quality 48): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare'",
+          "trailerVideoId": "GiSZkzoIfgE",
+          "movieVideoId": "gz1cgGucyUU",
+          "failures": [
+            "imdb 700x1094 ref (quality 82): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message; wikipedia 252x393 ref (quality 48): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message",
+            "poster URL is missing or not a safe https/local path"
+          ]
+        },
+        {
+          "title": "First Love",
+          "year": "1977",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie gMCmXAIThGc: upload title has no explicit Full Movie marker; runtime 1m is too short for a feature film (>=45m required); runtime 1m is 1% of the verified 91m film runtime; no Hindi title/description/audio signal for Korean / English pick",
+          "trailerVideoId": "xJ0ejbT8fRM",
+          "failures": [
+            "movie gMCmXAIThGc: upload title has no explicit Full Movie marker; runtime 1m is too short for a feature film (>=45m required); runtime 1m is 1% of the verified 91m film runtime; no Hindi title/description/audio signal for Korean / English pick",
+            "movie prWEtfo4JBw: runtime 115m is 127% of the verified 91m film runtime",
+            "movie kG3Kx4PtjfM: runtime 206m is 226% of the verified 91m film runtime",
+            "movie KTov7W_iQUU: runtime 131m is 144% of the verified 91m film runtime",
+            "movie ktel1slgoUk: no Hindi title/description/audio signal for Korean / English pick",
+            "movie qsy9dGkUQs8: runtime 117m is 129% of the verified 91m film runtime; no Hindi title/description/audio signal for Korean / English pick",
+            "movie YNrFFhp8i6I: runtime 188m is 207% of the verified 91m film runtime; no Hindi title/description/audio signal for Korean / English pick"
+          ]
+        },
+        {
+          "title": "Rebels",
+          "year": "2019",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer xg5YN3LAGw4: published in 2014, outside the 2018–2020 release window",
+          "failures": [
+            "trailer xg5YN3LAGw4: published in 2014, outside the 2018–2020 release window",
+            "trailer _soLH5MWGOg: published in 2014, outside the 2018–2020 release window",
+            "trailer xmXp802sFgQ: published in 2016, outside the 2018–2020 release window",
+            "trailer Av8GjpGK98A: published in 2015, outside the 2018–2020 release window"
+          ]
+        },
+        {
+          "title": "Pyar Ka Comeback 【",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Pyar Ka Comeback 【\" on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Pyar Ka Comeback 【\" on Wikipedia"
+          ]
+        },
+        {
+          "title": "Players 2012",
+          "year": "2012",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Players 2012\" (2012) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Players 2012\" (2012) on Wikipedia"
+          ]
+        },
+        {
+          "title": "Troll",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Troll\" on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Troll\" on Wikipedia"
+          ]
+        },
+        {
+          "title": "My Cruel Husband",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"My Cruel Husband\" on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"My Cruel Husband\" on Wikipedia"
+          ]
+        }
+      ]
+    },
     {
       "id": "mxy4388y-svgcmn",
       "kind": "publish",
