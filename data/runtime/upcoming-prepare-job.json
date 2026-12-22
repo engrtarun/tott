@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T09:22:51.651Z",
   "now": "2026-12-22T09:22:51.651Z",
-  "updatedAt": "2026-12-22T09:25:44.575Z",
-  "expiresAt": "2026-12-22T09:45:44.575Z",
+  "updatedAt": "2026-12-22T09:25:48.643Z",
+  "expiresAt": "2026-12-22T09:45:48.643Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 45,
       "accepted": 0,
-      "rejected": 15,
+      "rejected": 16,
       "published": 0,
       "failed": 0
     },
@@ -210,22 +210,23 @@
           "movie YNrFFhp8i6I: runtime 188m is 207% of the verified 91m film runtime; no Hindi title/description/audio signal for Korean / English pick"
         ],
         "trailerVideoId": "xJ0ejbT8fRM"
+      },
+      {
+        "title": "Rebels",
+        "year": "2019",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer xg5YN3LAGw4: published in 2014, outside the 2018–2020 release window",
+        "failures": [
+          "trailer xg5YN3LAGw4: published in 2014, outside the 2018–2020 release window",
+          "trailer _soLH5MWGOg: published in 2014, outside the 2018–2020 release window",
+          "trailer xmXp802sFgQ: published in 2016, outside the 2018–2020 release window",
+          "trailer Av8GjpGK98A: published in 2015, outside the 2018–2020 release window"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Rebels",
-      "year": "",
-      "description": "",
-      "language": "English",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Hollywood"
-      ]
-    },
     {
       "title": "Pyar Ka Comeback 【",
       "year": "",
@@ -1390,7 +1391,8 @@
     "satyamshivamsundar",
     "koshish",
     "sizezero",
-    "firstlove"
+    "firstlove",
+    "rebels"
   ],
   "accepted": [],
   "usedVideoIds": [
