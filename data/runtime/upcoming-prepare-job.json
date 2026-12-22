@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T16:37:21.883Z",
   "now": "2026-12-22T16:37:21.883Z",
-  "updatedAt": "2026-12-22T16:46:06.836Z",
-  "expiresAt": "2026-12-22T17:06:06.836Z",
+  "updatedAt": "2026-12-22T16:46:11.735Z",
+  "expiresAt": "2026-12-22T17:06:11.735Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 1,
   "wantFromModel": 9,
@@ -25,7 +25,7 @@
       "requested": 1,
       "proposed": 4,
       "accepted": 0,
-      "rejected": 2,
+      "rejected": 3,
       "published": 0,
       "failed": 0
     },
@@ -52,22 +52,23 @@
           "trailer 7TavVZMewpY: metadata unavailable",
           "trailer BT3aBUBlEno: metadata unavailable"
         ]
+      },
+      {
+        "title": "Swades",
+        "year": "2004",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer vc7AZNWvs0M: metadata unavailable",
+        "failures": [
+          "trailer vc7AZNWvs0M: metadata unavailable",
+          "trailer sKVkvv_i-3o: metadata unavailable",
+          "trailer u2FFiubaV58: metadata unavailable",
+          "trailer 505lD8-GK3o: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Swades",
-      "year": "2004",
-      "description": "An NRI NASA engineer returns to India and works to bring electricity to his village.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Ashutosh Gowariker",
-      "stars": "Shah Rukh Khan, Gayatri Joshi"
-    },
     {
       "title": "Memento",
       "year": "2000",
@@ -950,7 +951,8 @@
   ],
   "processedKeys": [
     "kabhialvidanaakehna",
-    "thelionking"
+    "thelionking",
+    "swades"
   ],
   "accepted": [],
   "usedVideoIds": [
