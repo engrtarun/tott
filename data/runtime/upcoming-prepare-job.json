@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-22T15:25:22.849Z",
   "now": "2026-12-22T15:25:22.849Z",
-  "updatedAt": "2026-12-22T15:31:43.647Z",
-  "expiresAt": "2026-12-22T15:51:43.647Z",
+  "updatedAt": "2026-12-22T15:31:47.824Z",
+  "expiresAt": "2026-12-22T15:51:47.824Z",
   "targetPublishAt": "2026-12-23T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 73,
       "accepted": 3,
-      "rejected": 44,
+      "rejected": 45,
       "published": 0,
       "failed": 0
     },
@@ -517,6 +517,18 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"My Strong Girl\" on Wikipedia"
         ]
+      },
+      {
+        "title": "God Tussi Great Ho",
+        "year": "2008",
+        "action": "rejected",
+        "reason": "Asset gate rejected: imdb 411x500 ref (quality 53): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 262x379 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "imdb 411x500 ref (quality 53): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 262x379 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "REVa2yT8AQk",
+        "movieVideoId": "QRGmIV9K__E"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1924,65 +1936,7 @@
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "God Tussi Great Ho",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "God Tussi Great Ho",
-      "year": "2008",
-      "description": "God Tussi Great Ho (transl. God you are great) is a 2008 Indian Hindi-language fantasy comedy film written and directed by Rumi Jaffery. The film stars Amitabh Bachchan, Salman Khan, Priyanka Chopra, and Sohail Khan. It is loosely based on the 2003 film Bruce Almighty. The film was released on 15 August 2008 and was a…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Rumi Jaffery",
-      "stars": "Amitabh BachchanSalman Khan, Priyanka Chopra, Sohail Khan"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "God Tussi Great Ho",
-      "year": "2008",
-      "runtimeMinutes": 153,
-      "director": "Rumi Jaffery",
-      "stars": "Amitabh BachchanSalman Khan, Priyanka Chopra, Sohail Khan",
-      "overview": "God Tussi Great Ho (transl. God you are great) is a 2008 Indian Hindi-language fantasy comedy film written and directed by Rumi Jaffery. The film stars Amitabh Bachchan, Salman Khan, Priyanka Chopra, and Sohail Khan. It is loosely based on the 2003 film Bruce Almighty. The film was released on 15 August 2008 and was a…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/God_Tussi_Great_Ho",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/9e/Godtussigreatho.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "REVa2yT8AQk",
-        "title": "God Tussi Great Ho 2008 promo",
-        "channel": "ZeeCinemaME",
-        "durationSeconds": 64,
-        "score": 105
-      },
-      "description": "God (Amitabh Bachchan) gives a constant complainer (Salman Khan) divine powers and challenges him to run the universe."
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "QRGmIV9K__E",
-        "title": "God Tussi Great Ho (2008) Hindi Full Movie | Salman Khan, Priyanka Chopra",
-        "channel": "Goldmines Bollywood",
-        "durationSeconds": 9145,
-        "score": 100
-      },
-      "minutes": 152
-    },
-    "itemId": "up-mxyuv8ddkvljg4-god-tussi-great-ho"
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
