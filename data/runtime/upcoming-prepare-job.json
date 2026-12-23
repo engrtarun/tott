@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T03:30:56.654Z",
   "now": "2026-12-23T03:30:56.654Z",
-  "updatedAt": "2026-12-23T03:33:37.291Z",
-  "expiresAt": "2026-12-23T03:53:37.291Z",
+  "updatedAt": "2026-12-23T03:33:42.171Z",
+  "expiresAt": "2026-12-23T03:53:42.171Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 36,
       "accepted": 0,
-      "rejected": 27,
+      "rejected": 28,
       "published": 0,
       "failed": 0
     },
@@ -321,20 +321,19 @@
           "trailer ud0jXAK5Uls: metadata unavailable",
           "trailer wZheAzHOLcM: metadata unavailable"
         ]
+      },
+      {
+        "title": "Lucky: No Time for Love Superhit",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Lucky: No Time for Love Superhit\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Lucky: No Time for Love Superhit\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Lucky: No Time for Love Superhit",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "One Two Three",
       "year": "",
@@ -1349,7 +1348,8 @@
     "bobbydeolactionchamku2008",
     "shahidkapoorsuperhitdilmaangemore2004",
     "singhiskinng",
-    "sunday"
+    "sunday",
+    "luckynotimeforlovesuperhit"
   ],
   "accepted": [],
   "usedVideoIds": [
