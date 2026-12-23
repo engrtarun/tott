@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T03:30:56.654Z",
   "now": "2026-12-23T03:30:56.654Z",
-  "updatedAt": "2026-12-23T03:32:19.748Z",
-  "expiresAt": "2026-12-23T03:52:19.748Z",
+  "updatedAt": "2026-12-23T03:32:28.295Z",
+  "expiresAt": "2026-12-23T03:52:28.295Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 36,
       "accepted": 0,
-      "rejected": 14,
+      "rejected": 15,
       "published": 0,
       "failed": 0
     },
@@ -178,20 +178,22 @@
           "trailer zAGVQLHvwOY: metadata unavailable",
           "trailer t433PEQGErc: metadata unavailable"
         ]
+      },
+      {
+        "title": "B.A. Pass",
+        "year": "2012",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer UOZVJNBd8MI: Sign in to confirm your age; video is not playable",
+        "failures": [
+          "trailer UOZVJNBd8MI: Sign in to confirm your age; video is not playable",
+          "trailer MM2f4fTY_GI: metadata unavailable",
+          "trailer 2IEAOKoiDNs: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "B.A. Pass",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Dabangg 2",
       "year": "2012",
@@ -1310,7 +1312,8 @@
     "yehjawaanihaideewani",
     "welcome",
     "shivam",
-    "joker"
+    "joker",
+    "bapass"
   ],
   "accepted": [],
   "usedVideoIds": [
