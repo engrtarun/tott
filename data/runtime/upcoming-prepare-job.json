@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T06:00:56.157Z",
   "now": "2026-12-23T06:00:56.157Z",
-  "updatedAt": "2026-12-23T06:25:18.238Z",
-  "expiresAt": "2026-12-23T06:45:18.238Z",
+  "updatedAt": "2026-12-23T06:25:52.793Z",
+  "expiresAt": "2026-12-23T06:45:52.793Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 7,
   "wantFromModel": 15,
@@ -25,7 +25,7 @@
       "requested": 7,
       "proposed": 33,
       "accepted": 4,
-      "rejected": 18,
+      "rejected": 19,
       "published": 0,
       "failed": 0
     },
@@ -245,20 +245,21 @@
           "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
           "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
         ]
+      },
+      {
+        "title": "Yuvvraaj",
+        "year": "2008",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+        "failures": [
+          "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+          "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Yuvvraaj",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Aatank 2",
       "year": "2016",
@@ -1297,7 +1298,8 @@
     "dilmaangemore",
     "missionistaanbul",
     "hariputtar",
-    "singhiskinng"
+    "singhiskinng",
+    "yuvvraaj"
   ],
   "accepted": [
     {
