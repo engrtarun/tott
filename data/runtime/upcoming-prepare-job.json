@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T03:30:56.654Z",
   "now": "2026-12-23T03:30:56.654Z",
-  "updatedAt": "2026-12-23T03:33:31.222Z",
-  "expiresAt": "2026-12-23T03:53:31.222Z",
+  "updatedAt": "2026-12-23T03:33:37.291Z",
+  "expiresAt": "2026-12-23T03:53:37.291Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 36,
       "accepted": 0,
-      "rejected": 26,
+      "rejected": 27,
       "published": 0,
       "failed": 0
     },
@@ -309,20 +309,23 @@
           "trailer iCE7EVho-Tc: metadata unavailable",
           "trailer jZK3EtaP8vo: metadata unavailable"
         ]
+      },
+      {
+        "title": "Sunday",
+        "year": "2008",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer RTlZKNNIPMI: metadata unavailable",
+        "failures": [
+          "trailer RTlZKNNIPMI: metadata unavailable",
+          "trailer mhrNZYA4Cyc: metadata unavailable",
+          "trailer ud0jXAK5Uls: metadata unavailable",
+          "trailer wZheAzHOLcM: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Sunday",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Lucky: No Time for Love Superhit",
       "year": "",
@@ -1345,7 +1348,8 @@
     "heroes",
     "bobbydeolactionchamku2008",
     "shahidkapoorsuperhitdilmaangemore2004",
-    "singhiskinng"
+    "singhiskinng",
+    "sunday"
   ],
   "accepted": [],
   "usedVideoIds": [
