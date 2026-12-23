@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T03:30:56.654Z",
   "now": "2026-12-23T03:30:56.654Z",
-  "updatedAt": "2026-12-23T03:54:25.821Z",
-  "expiresAt": "2026-12-23T04:14:25.821Z",
+  "updatedAt": "2026-12-23T03:54:58.106Z",
+  "expiresAt": "2026-12-23T04:14:58.106Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 68,
       "accepted": 1,
-      "rejected": 56,
+      "rejected": 57,
       "published": 0,
       "failed": 0
     },
@@ -614,20 +614,20 @@
           "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
           "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
         ]
+      },
+      {
+        "title": "Dostana 2008",
+        "year": "2008",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Dostana 2008\" (2008) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Dostana 2008\" (2008) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Dostana 2008",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Welcome to Sajjanpur",
       "year": "2008",
@@ -1724,7 +1724,8 @@
     "englishvinglish",
     "newanimemovie",
     "agneepath",
-    "3bachelors"
+    "3bachelors",
+    "dostana2008"
   ],
   "accepted": [
     {
