@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T03:30:56.654Z",
   "now": "2026-12-23T03:30:56.654Z",
-  "updatedAt": "2026-12-23T03:33:17.922Z",
-  "expiresAt": "2026-12-23T03:53:17.922Z",
+  "updatedAt": "2026-12-23T03:33:23.401Z",
+  "expiresAt": "2026-12-23T03:53:23.401Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 36,
       "accepted": 0,
-      "rejected": 24,
+      "rejected": 25,
       "published": 0,
       "failed": 0
     },
@@ -288,20 +288,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Bobby Deol Action CHAMKU 2008\" (2008) on Wikipedia"
         ]
+      },
+      {
+        "title": "Shahid Kapoor Superhit Dil Maange More 2004",
+        "year": "2004",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Shahid Kapoor Superhit Dil Maange More 2004\" (2004) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Shahid Kapoor Superhit Dil Maange More 2004\" (2004) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Shahid Kapoor Superhit Dil Maange More 2004",
-      "year": "2004",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Singh Is Kinng",
       "year": "2008",
@@ -1340,7 +1340,8 @@
     "dilmaangemore",
     "godtussigreatho",
     "heroes",
-    "bobbydeolactionchamku2008"
+    "bobbydeolactionchamku2008",
+    "shahidkapoorsuperhitdilmaangemore2004"
   ],
   "accepted": [],
   "usedVideoIds": [
