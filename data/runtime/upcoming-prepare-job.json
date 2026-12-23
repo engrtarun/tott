@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T03:30:56.654Z",
   "now": "2026-12-23T03:30:56.654Z",
-  "updatedAt": "2026-12-23T03:52:37.974Z",
-  "expiresAt": "2026-12-23T04:12:37.974Z",
+  "updatedAt": "2026-12-23T03:53:14.228Z",
+  "expiresAt": "2026-12-23T04:13:14.228Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 68,
       "accepted": 1,
-      "rejected": 53,
+      "rejected": 54,
       "published": 0,
       "failed": 0
     },
@@ -586,20 +586,19 @@
           "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
           "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
         ]
+      },
+      {
+        "title": "New Anime Movie",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"New Anime Movie\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"New Anime Movie\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "New Anime Movie",
-      "year": "",
-      "description": "",
-      "language": "Japanese",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Agneepath",
       "year": "2012",
@@ -1720,7 +1719,8 @@
     "thewhitelotus",
     "tezz",
     "fireworks",
-    "englishvinglish"
+    "englishvinglish",
+    "newanimemovie"
   ],
   "accepted": [
     {
