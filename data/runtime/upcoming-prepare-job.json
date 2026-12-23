@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T06:00:56.157Z",
   "now": "2026-12-23T06:00:56.157Z",
-  "updatedAt": "2026-12-23T06:01:04.011Z",
-  "expiresAt": "2026-12-23T06:21:04.011Z",
+  "updatedAt": "2026-12-23T06:01:21.276Z",
+  "expiresAt": "2026-12-23T06:21:21.276Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 7,
   "wantFromModel": 15,
@@ -1050,7 +1050,7 @@
       "director": "Satyen Bose",
       "stars": "Kishore Kumar, Madhubala, Ashok Kumar"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Chalti Ka Naam Gaadi",
       "year": "1958",
@@ -1085,7 +1085,19 @@
         "score": 105
       },
       "description": "Trailer of the classic rom com Chalti Ka Naam Gaadi released in 1958 starring Madhubala, Kishore Kumar, Anup Kumar and Ashok Kumar. Fan Made trailer by @blackwhitebollywood\n\nfollow @blackwhitebollywood on instagram for more."
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "wbSnQMwtZX8",
+        "title": "Chalti Ka Naam Gaadi (1958) Full Comedy Movie HD Color | चलती का नाम गाड़ी | Kishore Kumar,Madhubala.",
+        "channel": "Gold Vintage",
+        "durationSeconds": 9863,
+        "score": 100
+      },
+      "minutes": 164
+    },
+    "itemId": "up-mxzq57bxx36z5h-chalti-ka-naam-gaadi"
   },
   "phase": "candidates"
 }
