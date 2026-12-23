@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T06:00:56.157Z",
   "now": "2026-12-23T06:00:56.157Z",
-  "updatedAt": "2026-12-23T06:23:43.602Z",
-  "expiresAt": "2026-12-23T06:43:43.602Z",
+  "updatedAt": "2026-12-23T06:23:46.190Z",
+  "expiresAt": "2026-12-23T06:43:46.190Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 7,
   "wantFromModel": 15,
@@ -25,7 +25,7 @@
       "requested": 7,
       "proposed": 33,
       "accepted": 4,
-      "rejected": 14,
+      "rejected": 15,
       "published": 0,
       "failed": 0
     },
@@ -205,20 +205,21 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"hijack\" हाईजैक\" (2008) on Wikipedia"
         ]
+      },
+      {
+        "title": "Dil Maange More",
+        "year": "2004",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+        "failures": [
+          "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+          "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Dil Maange More",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Mission Istaanbul",
       "year": "",
@@ -1289,7 +1290,8 @@
     "chamku",
     "sunday",
     "wanted",
-    "hijackहाईजैक"
+    "hijackहाईजैक",
+    "dilmaangemore"
   ],
   "accepted": [
     {
