@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T06:00:56.157Z",
   "now": "2026-12-23T06:00:56.157Z",
-  "updatedAt": "2026-12-23T06:16:38.321Z",
-  "expiresAt": "2026-12-23T06:36:38.321Z",
+  "updatedAt": "2026-12-23T06:16:41.975Z",
+  "expiresAt": "2026-12-23T06:36:41.975Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 7,
   "wantFromModel": 15,
@@ -25,7 +25,7 @@
       "requested": 7,
       "proposed": 33,
       "accepted": 4,
-      "rejected": 0,
+      "rejected": 1,
       "published": 0,
       "failed": 0
     },
@@ -65,6 +65,18 @@
         "poster": "/api/artwork/posters/up-mxzq57bxx36z5h-tamasha.jpg",
         "trailerVideoId": "o-e5eWVCzx8",
         "movieVideoId": "f6kEfbdN6Qs"
+      },
+      {
+        "title": "Guardian Force",
+        "year": "2006",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie 4fjBIT3lCM8: metadata unavailable",
+        "failures": [
+          "movie 4fjBIT3lCM8: metadata unavailable",
+          "movie search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+          "movie search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
+        ],
+        "trailerVideoId": "eWJdR56D2sA"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1556,55 +1568,7 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Guardian Force",
-      "year": "",
-      "description": "",
-      "language": "Korean",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Korean"
-      ]
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "Guardian Force",
-      "year": "2006",
-      "description": "The Guardian is a 2006 American action-adventure drama film directed by Andrew Davis. The film stars Kevin Costner and Ashton Kutcher. The title of the film refers to a legendary figure within the film which protects people lost at sea: \"the Guardian\". The film focuses on the United States Coast Guard and their…",
-      "language": "Korean",
-      "genre": "| length =",
-      "quality": "HD",
-      "tags": [
-        "Korean"
-      ],
-      "director": "Andrew Davis"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "The Guardian",
-      "year": "2006",
-      "runtimeMinutes": 139,
-      "director": "Andrew Davis",
-      "overview": "The Guardian is a 2006 American action-adventure drama film directed by Andrew Davis. The film stars Kevin Costner and Ashton Kutcher. The title of the film refers to a legendary figure within the film which protects people lost at sea: \"the Guardian\". The film focuses on the United States Coast Guard and their…",
-      "language": "English",
-      "genre": "| length =",
-      "url": "https://en.wikipedia.org/wiki/The_Guardian_(2006_film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/a6/The_Guardian_%282006_film%29_promotional_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "eWJdR56D2sA",
-        "title": "Angel wars guardian force￼￼/the messengers double feature DVD trailer spring 2009 ￼",
-        "channel": "Brendenthesproutfan66k!",
-        "durationSeconds": 116,
-        "score": 105
-      },
-      "description": ""
-    }
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
