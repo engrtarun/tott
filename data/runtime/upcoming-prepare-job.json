@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T06:00:56.157Z",
   "now": "2026-12-23T06:00:56.157Z",
-  "updatedAt": "2026-12-23T06:17:32.563Z",
-  "expiresAt": "2026-12-23T06:37:32.563Z",
+  "updatedAt": "2026-12-23T06:17:34.953Z",
+  "expiresAt": "2026-12-23T06:37:34.953Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 7,
   "wantFromModel": 15,
@@ -25,7 +25,7 @@
       "requested": 7,
       "proposed": 33,
       "accepted": 4,
-      "rejected": 2,
+      "rejected": 3,
       "published": 0,
       "failed": 0
     },
@@ -86,20 +86,21 @@
         "failures": [
           "release year mismatch: planner said 2026, web says 1987 (wikipedia-en)"
         ]
+      },
+      {
+        "title": "Size Zero",
+        "year": "2015",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+        "failures": [
+          "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+          "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Size Zero",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Jazba",
       "year": "2015",
@@ -1266,7 +1267,8 @@
     "pyaasa",
     "tamasha",
     "guardianforce",
-    "rampage"
+    "rampage",
+    "sizezero"
   ],
   "accepted": [
     {
