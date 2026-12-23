@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T03:30:56.654Z",
   "now": "2026-12-23T03:30:56.654Z",
-  "updatedAt": "2026-12-23T03:31:18.093Z",
-  "expiresAt": "2026-12-23T03:51:18.093Z",
+  "updatedAt": "2026-12-23T03:31:23.003Z",
+  "expiresAt": "2026-12-23T03:51:23.003Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 4,
       "accepted": 0,
-      "rejected": 3,
+      "rejected": 4,
       "published": 0,
       "failed": 0
     },
@@ -63,23 +63,23 @@
           "trailer rHSERKYv3GQ: metadata unavailable",
           "trailer 9an9oWKfpIA: metadata unavailable"
         ]
+      },
+      {
+        "title": "Guide",
+        "year": "1965",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer kEA2YFHrFWg: metadata unavailable",
+        "failures": [
+          "trailer kEA2YFHrFWg: metadata unavailable",
+          "trailer Hj5WVEuB-eU: metadata unavailable",
+          "trailer IyIuXMCjQMk: metadata unavailable",
+          "trailer VCQJCnAq01Y: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [
-    {
-      "title": "Guide",
-      "year": "1965",
-      "description": "A tourist guide becomes a spiritual guru after a tragic love affair with a married woman.",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "720p",
-      "tags": [],
-      "director": "Vijay Anand",
-      "stars": "Dev Anand, Waheeda Rehman"
-    }
-  ],
+  "candidates": [],
   "proposedCount": 4,
   "historyKeys": [
     "sholay",
@@ -965,7 +965,8 @@
   "processedKeys": [
     "chaltikanaamgaadi",
     "thelionking",
-    "pyaasa"
+    "pyaasa",
+    "guide"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1048,5 +1049,5 @@
   "discoveryExhausted": false,
   "upgradedIds": [],
   "pending": null,
-  "phase": "candidates"
+  "phase": "discover"
 }
