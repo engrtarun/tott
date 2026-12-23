@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T06:00:56.157Z",
   "now": "2026-12-23T06:00:56.157Z",
-  "updatedAt": "2026-12-23T06:27:49.324Z",
-  "expiresAt": "2026-12-23T06:47:49.324Z",
+  "updatedAt": "2026-12-23T06:28:07.904Z",
+  "expiresAt": "2026-12-23T06:48:07.904Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 7,
   "wantFromModel": 15,
@@ -1660,7 +1660,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Mohenjo Daro",
       "year": "2016",
@@ -1692,7 +1692,19 @@
         "score": 110
       },
       "description": "UTV Motion Pictures and Ashutosh Gowariker Productions Present Mohenjo Daro starring Hrithik Roshan and Pooja Hegde The film is directed by Ashutosh Gowariker and releases on August 12, 2016. \n\nDuring the Pre-historic Indus Valley, in 2016 BC, the evil greed of a man is about to destroy one of the oldest cities in the ancient world, Mohenjo Daro. A young indigo farmer, Sarman, enters the city and meets Chaani, the daughter of the Priest, predicted to be the Origin of a New Society. Sarman, in hi"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "cueAMZoK0QU",
+        "title": "Mohenjo Daro Full Movie | Hrithik Roshan, Pooja Hegde | Drama | Hindi 4K Movie (2016)",
+        "channel": "Star Studios Premiere",
+        "durationSeconds": 10138,
+        "score": 100
+      },
+      "minutes": 169
+    },
+    "itemId": "up-mxzq57bxx36z5h-mohenjo-daro"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
