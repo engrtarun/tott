@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T06:00:56.157Z",
   "now": "2026-12-23T06:00:56.157Z",
-  "updatedAt": "2026-12-23T06:29:13.454Z",
-  "expiresAt": "2026-12-23T06:49:13.454Z",
+  "updatedAt": "2026-12-23T06:31:00.898Z",
+  "expiresAt": "2026-12-23T06:51:00.898Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 7,
   "wantFromModel": 15,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 7,
       "proposed": 33,
-      "accepted": 6,
+      "accepted": 7,
       "rejected": 22,
       "published": 0,
       "failed": 0
@@ -301,6 +301,15 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Force 2016\" (2016) on Wikipedia"
         ]
+      },
+      {
+        "title": "Te3n",
+        "year": "2016",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 110) and free/embeddable full movie (129m, score 100)",
+        "poster": "/api/artwork/posters/up-mxzq57bxx36z5h-te3n.jpg",
+        "trailerVideoId": "SeBCB5ERnps",
+        "movieVideoId": "ipgVncZlU8g"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1610,6 +1619,56 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-mxzq57bxx36z5h-te3n",
+      "title": "Te3n",
+      "year": "2016",
+      "description": "Teen (stylised as Te3n; transl. 'Three') is a 2016 Indian Hindi-language thriller film written and directed by Ribhu Dasgupta. This remake of the 2013 South Korean film Montage stars Amitabh Bachchan, Nawazuddin Siddiqui, Sabyasachi Chakraborty, Padmavati Rao, and Vidya Balan in the lead roles. It was released on 10…",
+      "language": "Hindi",
+      "genre": "Film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Ribhu Dasgupta",
+      "poster": "/api/artwork/posters/up-mxzq57bxx36z5h-te3n.jpg",
+      "trailerVideoId": "SeBCB5ERnps",
+      "movieVideoId": "ipgVncZlU8g",
+      "publishAt": "2026-12-24T02:30:00.000Z",
+      "preparedAt": "2026-12-23T06:00:56.157Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxzq57bxx36z5h-te3n.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (263x380)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/2/20/Te3n_official_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "SeBCB5ERnps",
+          "title": "TE3N | Official Trailer | Amitabh Bachchan, Nawazuddin Siddiqui, Vidya Balan | Ribhu Dasgupta",
+          "channel": "RelianceEntertainment",
+          "durationSeconds": 143,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "ipgVncZlU8g",
+          "title": "Te3n Full Movie | Amitabh Bachchan | Thriller | 8 Years Later… The Killer Returns",
+          "channel": "RelianceEntertainment",
+          "durationSeconds": 7752,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1700,68 +1759,14 @@
     "SC19UH-pIdI",
     "utV17c-KwOA",
     "UPZ5FKEB02I",
-    "cueAMZoK0QU"
+    "cueAMZoK0QU",
+    "SeBCB5ERnps",
+    "ipgVncZlU8g"
   ],
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Te3n",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Te3n",
-      "year": "2016",
-      "description": "Teen (stylised as Te3n; transl. 'Three') is a 2016 Indian Hindi-language thriller film written and directed by Ribhu Dasgupta. This remake of the 2013 South Korean film Montage stars Amitabh Bachchan, Nawazuddin Siddiqui, Sabyasachi Chakraborty, Padmavati Rao, and Vidya Balan in the lead roles. It was released on 10…",
-      "language": "Hindi",
-      "genre": "Film soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Ribhu Dasgupta"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Te3n",
-      "year": "2016",
-      "runtimeMinutes": 136,
-      "director": "Ribhu Dasgupta",
-      "overview": "Teen (stylised as Te3n; transl. 'Three') is a 2016 Indian Hindi-language thriller film written and directed by Ribhu Dasgupta. This remake of the 2013 South Korean film Montage stars Amitabh Bachchan, Nawazuddin Siddiqui, Sabyasachi Chakraborty, Padmavati Rao, and Vidya Balan in the lead roles. It was released on 10…",
-      "language": "Hindi",
-      "genre": "Film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Te3n",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/20/Te3n_official_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "SeBCB5ERnps",
-        "title": "TE3N | Official Trailer | Amitabh Bachchan, Nawazuddin Siddiqui, Vidya Balan | Ribhu Dasgupta",
-        "channel": "RelianceEntertainment",
-        "durationSeconds": 143,
-        "score": 110
-      },
-      "description": "Watch Full Movie on Prime Video:\nhttps://bit.ly/Te3n_AmazonPrimeVideo\n\nIt’s been 8 years since John Biswas (Amitabh Bachchan) lost his granddaughter, Angela, in a tragic kidnapping incident that scarred him & his wife Nancy forever. But eight years later, while the world has moved, John hasn’t given up his relentless quest for justice.\nHe continues to visit the police station where he’s shunned & ignored every day. The only person whose help he seeks is Martin Das (Nawazuddin Siddiqui), an ex-co"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "ipgVncZlU8g",
-        "title": "Te3n Full Movie | Amitabh Bachchan | Thriller | 8 Years Later… The Killer Returns",
-        "channel": "RelianceEntertainment",
-        "durationSeconds": 7752,
-        "score": 100
-      },
-      "minutes": 129
-    },
-    "itemId": "up-mxzq57bxx36z5h-te3n"
-  },
-  "phase": "candidates",
+  "pending": null,
+  "phase": "upgrades",
   "posterFallbackUsed": true
 }
