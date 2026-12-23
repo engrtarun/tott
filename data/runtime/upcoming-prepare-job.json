@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T06:00:56.157Z",
   "now": "2026-12-23T06:00:56.157Z",
-  "updatedAt": "2026-12-23T06:02:55.002Z",
-  "expiresAt": "2026-12-23T06:22:55.002Z",
+  "updatedAt": "2026-12-23T06:03:10.701Z",
+  "expiresAt": "2026-12-23T06:23:10.701Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 7,
   "wantFromModel": 15,
@@ -1156,7 +1156,7 @@
       "director": "Guru Dutt",
       "stars": "Guru Dutt, Waheeda Rehman, Mala Sinha"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Pyaasa",
       "year": "1957",
@@ -1189,7 +1189,19 @@
         "score": 115
       },
       "description": "Watch Old Classic Hindi Movie Pyaasa (1957) With English Subtitles.\nStar cast: Guru Dutt, Mala Sinha, Waheeda Rehman, Rehman, Johnny Walker, Mehmood, Tun Tun.\nProducer: Guru Dutt\nDirector: Guru Dutt\n\n► Please Subscribe to Our Channel Bollywood Trailers - https://bit.ly/subscribeBollywoodTrailers\n\n► Watch Full Movie - https://www.youtube.com/watch?v=WJK45r-j6TU\n\n► Website: http://www.ultraindia.com\n\n#trailer #OldHindiMovie #OldHindiClassicMovie #pyaasa"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "iUasWB2ZPG8",
+        "title": "Guru Dutt Superhit PYAASA 1957 HinDi Full Movie 4K | 50s Classic Waheeda Rehman | Award Winning Film",
+        "channel": "Ultra 4K Movies",
+        "durationSeconds": 9005,
+        "score": 100
+      },
+      "minutes": 150
+    },
+    "itemId": "up-mxzq57bxx36z5h-pyaasa"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
