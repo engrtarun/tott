@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T03:30:56.654Z",
   "now": "2026-12-23T03:30:56.654Z",
-  "updatedAt": "2026-12-23T03:50:13.842Z",
-  "expiresAt": "2026-12-23T04:10:13.842Z",
+  "updatedAt": "2026-12-23T03:50:49.016Z",
+  "expiresAt": "2026-12-23T04:10:49.016Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 68,
       "accepted": 1,
-      "rejected": 44,
+      "rejected": 45,
       "published": 0,
       "failed": 0
     },
@@ -505,22 +505,20 @@
           "movie search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
         ],
         "trailerVideoId": "f9gWiTXJSP8"
+      },
+      {
+        "title": "BOSS Korean Movie in",
+        "year": "2025",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"BOSS Korean Movie in\" (2025) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"BOSS Korean Movie in\" (2025) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "BOSS Korean Movie in",
-      "year": "2025",
-      "description": "",
-      "language": "Korean",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Korean"
-      ]
-    },
     {
       "title": "Thor: Ragnarok",
       "year": "2017",
@@ -1717,7 +1715,8 @@
     "20thcenturygirl",
     "theprisonwarrior",
     "fightsbreaksphere",
-    "tamasha"
+    "tamasha",
+    "bosskoreanmoviein"
   ],
   "accepted": [
     {
