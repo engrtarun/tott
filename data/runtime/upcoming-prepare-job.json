@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T03:30:56.654Z",
   "now": "2026-12-23T03:30:56.654Z",
-  "updatedAt": "2026-12-23T03:49:54.634Z",
-  "expiresAt": "2026-12-23T04:09:54.634Z",
+  "updatedAt": "2026-12-23T03:50:13.842Z",
+  "expiresAt": "2026-12-23T04:10:13.842Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 68,
       "accepted": 1,
-      "rejected": 43,
+      "rejected": 44,
       "published": 0,
       "failed": 0
     },
@@ -492,6 +492,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Fights Break Sphere\" (2025) on Wikipedia"
         ]
+      },
+      {
+        "title": "Tamasha",
+        "year": "2015",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie JPg-UPxhdoE: metadata unavailable",
+        "failures": [
+          "movie JPg-UPxhdoE: metadata unavailable",
+          "movie TmKQ8eMZVfs: metadata unavailable",
+          "movie 6Iw-gyvs49I: metadata unavailable",
+          "movie search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
+        ],
+        "trailerVideoId": "f9gWiTXJSP8"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1840,51 +1853,6 @@
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Tamasha",
-      "year": "2015",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "Tamasha",
-      "year": "2015",
-      "description": "Tamasha (transl. Scene/Drama) is a 2015 Indian Hindi-language coming-of-age romantic drama film written and directed by Imtiaz Ali and produced by Sajid Nadiadwala from his studio, Nadiadwala Grandson Entertainment. It stars Ranbir Kapoor and Deepika Padukone. The film score and soundtrack album were composed by A. R.…",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Imtiaz Ali",
-      "stars": "Ranbir Kapoor Deepika Padukone"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Tamasha",
-      "year": "2015",
-      "runtimeMinutes": 139,
-      "director": "Imtiaz Ali",
-      "stars": "Ranbir Kapoor Deepika Padukone",
-      "overview": "Tamasha (transl. Scene/Drama) is a 2015 Indian Hindi-language coming-of-age romantic drama film written and directed by Imtiaz Ali and produced by Sajid Nadiadwala from his studio, Nadiadwala Grandson Entertainment. It stars Ranbir Kapoor and Deepika Padukone. The film score and soundtrack album were composed by A. R.…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Tamasha_(2015_film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/0/0c/Tamasha_%28film_poster%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "f9gWiTXJSP8",
-        "title": "Tamasha Movie Trailer 2015 | Starring Ranbir Kapoor, Deepika Padukone |HD",
-        "channel": "V Saraswathi",
-        "durationSeconds": 180,
-        "score": 115
-      },
-      "description": "After giving the critically acclaimed Highway, Imtiaz Ali is now all set to entertain the audiences with his next directorial venture Tamasha, which is slated to release on November 27.\n\nThe film stars Bollywood’s popular jodi and once real life couple- Deepika Padukone and Ranbir Kapoor in the lead roles. Considering that the duo has previously given two super hit films- Bachna Ae Haseena and Ye Jawaani Hai Deewani, expectations are high from this one as well. \n\nTamasha is an upcoming Hindi rom"
-    }
-  },
+  "pending": null,
   "phase": "candidates"
 }
