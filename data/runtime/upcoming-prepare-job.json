@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T03:30:56.654Z",
   "now": "2026-12-23T03:30:56.654Z",
-  "updatedAt": "2026-12-23T03:32:38.854Z",
-  "expiresAt": "2026-12-23T03:52:38.854Z",
+  "updatedAt": "2026-12-23T03:32:49.233Z",
+  "expiresAt": "2026-12-23T03:52:49.233Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 36,
       "accepted": 0,
-      "rejected": 17,
+      "rejected": 18,
       "published": 0,
       "failed": 0
     },
@@ -210,20 +210,23 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Ghost 2012\" (2012) on Wikipedia"
         ]
+      },
+      {
+        "title": "Bodyguard",
+        "year": "2011",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer FzlWYkckA24: metadata unavailable",
+        "failures": [
+          "trailer FzlWYkckA24: metadata unavailable",
+          "trailer sJaKwNPKLwI: metadata unavailable",
+          "trailer tLfLU6-9lxY: metadata unavailable",
+          "trailer 4JFRdJTszRM: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Bodyguard",
-      "year": "2011",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Rab Ne Bana Di Jodi",
       "year": "2008",
@@ -1318,7 +1321,8 @@
     "joker",
     "bapass",
     "dabangg2",
-    "ghost2012"
+    "ghost2012",
+    "bodyguard"
   ],
   "accepted": [],
   "usedVideoIds": [
