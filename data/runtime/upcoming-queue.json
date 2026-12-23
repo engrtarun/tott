@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T04:01:02.048Z",
+  "updatedAt": "2026-12-23T06:31:23.476Z",
   "settings": {
     "autoPrepare": true,
     "autoPublish": true,
@@ -2000,9 +2000,587 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-mxzq57bxx36z5h-chalti-ka-naam-gaadi",
+      "title": "Chalti Ka Naam Gaadi",
+      "year": "1958",
+      "description": "Chalti Ka Naam Gaadi (transl. That which moves is called a car) is a 1958 Indian musical comedy film directed by Satyen Bose. Starring Madhubala with the Ganguly brothers —Ashok Kumar, Anoop Kumar, and Kishore Kumar— the film revolves around a middle-aged man who resents women due to some misunderstandings and forbids…",
+      "language": "Hindi",
+      "genre": "Comedy",
+      "quality": "720p",
+      "tags": [],
+      "director": "Satyen Bose",
+      "stars": "Ashok Kumar Madhubala Anoop Kumar Kishore Kumar",
+      "poster": "/api/artwork/posters/up-mxzq57bxx36z5h-chalti-ka-naam-gaadi.jpg",
+      "trailerVideoId": "o3g1AIJxxHg",
+      "movieVideoId": "wbSnQMwtZX8",
+      "publishAt": "2026-12-24T02:30:00.000Z",
+      "preparedAt": "2026-12-23T06:00:56.157Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxzq57bxx36z5h-chalti-ka-naam-gaadi.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from imdb reference (990x1513)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://m.media-amazon.com/images/M/MV5BMjcxNGMwMTctMjhkNi00MWU5LWIwMjAtZjg1MDk0MmY2MDhlXkEyXkFqcGc@._V1_.jpg"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "o3g1AIJxxHg",
+          "title": "Chalti Ka Naam Gaadi Trailer | 1958",
+          "channel": "blackwhitebollywood",
+          "durationSeconds": 75,
+          "score": 105
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "wbSnQMwtZX8",
+          "title": "Chalti Ka Naam Gaadi (1958) Full Comedy Movie HD Color | चलती का नाम गाड़ी | Kishore Kumar,Madhubala.",
+          "channel": "Gold Vintage",
+          "durationSeconds": 9863,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-mxzq57bxx36z5h-the-lion-king",
+      "title": "The Lion King",
+      "year": "1994",
+      "description": "The Lion King is a 1994 American animated musical drama film directed by Roger Allers and Rob Minkoff and written by Irene Mecchi, Jonathan Roberts, and Linda Woolverton. Produced by Walt Disney Feature Animation, it features an ensemble voice cast consisting of Matthew Broderick, James Earl Jones, Jeremy Irons…",
+      "language": "English",
+      "genre": "Animation",
+      "quality": "1080p",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "{{Plainlist| * Roger Allers * Rob Minkoff",
+      "stars": "Matthew Broderick, James Earl Jones, Jeremy Irons",
+      "poster": "/api/artwork/posters/up-mxzq57bxx36z5h-the-lion-king.jpg",
+      "trailerVideoId": "eHcZlPpNt0Q",
+      "movieVideoId": "hkqJVl_Ipr8",
+      "publishAt": "2026-12-24T02:30:00.000Z",
+      "preparedAt": "2026-12-23T06:00:56.157Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxzq57bxx36z5h-the-lion-king.jpg",
+          "source": "imdb",
+          "note": "official imdb 1995x2964 portrait poster (quality 82/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 1995,
+          "height": 2964,
+          "reference": "https://m.media-amazon.com/images/M/MV5BZGRiZDZhZjItM2M3ZC00Y2IyLTk3Y2MtMWY5YjliNDFkZTJlXkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "eHcZlPpNt0Q",
+          "title": "The Lion King (1994) Trailer #1 | Movieclips Classic Trailers",
+          "channel": "Rotten Tomatoes Classic Trailers",
+          "durationSeconds": 82,
+          "score": 105
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "hkqJVl_Ipr8",
+          "title": "The lion king full movie in hindi dubbed",
+          "channel": "NV Movies HD",
+          "durationSeconds": 5157,
+          "score": 95
+        }
+      }
+    },
+    {
+      "id": "up-mxzq57bxx36z5h-pyaasa",
+      "title": "Pyaasa",
+      "year": "1957",
+      "description": "Pyaasa (Hindi pronunciation: [pjɑːsɑː]; transl. Thirsty) is a 1957 Indian Hindi drama film directed and produced by Guru Dutt, who also stars in the film alongside Waheeda Rehman, Mala Sinha, Rehman, and Johnny Walker. Set in Calcutta, the film tells the story of Vijay (played by Dutt), a disillusioned poet whose…",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "720p",
+      "tags": [],
+      "director": "Guru Dutt",
+      "stars": "Guru Dutt, Waheeda Rehman, Mala Sinha",
+      "poster": "/api/artwork/posters/up-mxzq57bxx36z5h-pyaasa.jpg",
+      "trailerVideoId": "IjlQJjmTIcM",
+      "movieVideoId": "iUasWB2ZPG8",
+      "publishAt": "2026-12-24T02:30:00.000Z",
+      "preparedAt": "2026-12-23T06:00:56.157Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxzq57bxx36z5h-pyaasa.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (225x300)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/9/93/Pyaasa_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "IjlQJjmTIcM",
+          "title": "Pyaasa Movie Trailer | Guru Dutt, Waheeda Rehman, Mala Sinha | Old Hindi Movie Trailer",
+          "channel": "Bollywood Trailers",
+          "durationSeconds": 180,
+          "score": 115
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "iUasWB2ZPG8",
+          "title": "Guru Dutt Superhit PYAASA 1957 HinDi Full Movie 4K | 50s Classic Waheeda Rehman | Award Winning Film",
+          "channel": "Ultra 4K Movies",
+          "durationSeconds": 9005,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-mxzq57bxx36z5h-tamasha",
+      "title": "Tamasha",
+      "year": "2015",
+      "description": "Tamasha (transl. Scene/Drama) is a 2015 Indian Hindi-language coming-of-age romantic drama film written and directed by Imtiaz Ali and produced by Sajid Nadiadwala from his studio, Nadiadwala Grandson Entertainment. It stars Ranbir Kapoor and Deepika Padukone. The film score and soundtrack album were composed by A. R.…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Imtiaz Ali",
+      "stars": "Ranbir Kapoor Deepika Padukone",
+      "poster": "/api/artwork/posters/up-mxzq57bxx36z5h-tamasha.jpg",
+      "trailerVideoId": "o-e5eWVCzx8",
+      "movieVideoId": "f6kEfbdN6Qs",
+      "publishAt": "2026-12-24T02:30:00.000Z",
+      "preparedAt": "2026-12-23T06:00:56.157Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxzq57bxx36z5h-tamasha.jpg",
+          "source": "imdb",
+          "note": "official imdb 600x869 portrait poster (quality 77/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 600,
+          "height": 869,
+          "reference": "https://m.media-amazon.com/images/M/MV5BMzg4NzE4NDMtMGNmOC00MTc1LTk2NTItMmFlMjNjMDgxN2Y5XkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "o-e5eWVCzx8",
+          "title": "Tamasha Official Trailer #1 (2015) - Deepika Padukone, Ranbir Kapoor Movie HD",
+          "channel": "Rotten Tomatoes Trailers",
+          "durationSeconds": 173,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "f6kEfbdN6Qs",
+          "title": "Tamasha (2015) Full Movie | Ranbir Kapoor | Deepika Padukone | Romantic Drama | A.R. Rahman | HD",
+          "channel": "Revere Records",
+          "durationSeconds": 8258,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-mxzq57bxx36z5h-2016-the-end",
+      "title": "2016 The End",
+      "year": "2017",
+      "description": "2016 The End is a 2017 apocalyptic Hindi comedy film written, produced and directed by Jaideep Chopra. It stars Harshad Chopda, Priya Banerjee, Divyendu Sharma and Kiku Sharda.",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Jaideep Chopra",
+      "stars": "Harshad Chopda Priya Banerjee Divyendu Sharma Kiku Sharda",
+      "poster": "/api/artwork/posters/up-mxzq57bxx36z5h-2016-the-end.jpg",
+      "trailerVideoId": "SC19UH-pIdI",
+      "movieVideoId": "utV17c-KwOA",
+      "publishAt": "2026-12-24T02:30:00.000Z",
+      "preparedAt": "2026-12-23T06:00:56.157Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxzq57bxx36z5h-2016-the-end.jpg",
+          "source": "imdb",
+          "note": "official imdb 840x1140 portrait poster (quality 70/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 840,
+          "height": 1140,
+          "reference": "https://m.media-amazon.com/images/M/MV5BNDkyYmNjYzUtMGEwOS00MGU4LWIyN2YtOTUyYTA3OGU3M2FhXkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "SC19UH-pIdI",
+          "title": "2016 The End   Official Movie Trailer   Divyendu Sharma, Kiku Sharda, Priya Banerjee, Harshad Chopda",
+          "channel": "HD Movies",
+          "durationSeconds": 107,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "utV17c-KwOA",
+          "title": "2016 The End - Full Movie - Superhit Comedy Movie - Divyenndu Sharma - Kiku Sharda - Harshad Chopda",
+          "channel": "Shemaroo Comedy",
+          "durationSeconds": 7096,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-mxzq57bxx36z5h-mohenjo-daro",
+      "title": "Mohenjo Daro",
+      "year": "2016",
+      "description": "Mohenjo Daro is a 2016 Indian Hindi-language period action-adventure film written and directed by Ashutosh Gowariker. It was produced by Siddharth Roy Kapur for UTV Motion Pictures and The Walt Disney Company India and Sunita Gowariker for Ashutosh Gowariker Productions (AGPPL), and stars Hrithik Roshan and Pooja…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Ashutosh Gowariker",
+      "poster": "/api/artwork/posters/up-mxzq57bxx36z5h-mohenjo-daro.jpg",
+      "trailerVideoId": "UPZ5FKEB02I",
+      "movieVideoId": "cueAMZoK0QU",
+      "publishAt": "2026-12-24T02:30:00.000Z",
+      "preparedAt": "2026-12-23T06:00:56.157Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxzq57bxx36z5h-mohenjo-daro.jpg",
+          "source": "imdb",
+          "note": "official imdb 709x1024 portrait poster (quality 82/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 709,
+          "height": 1024,
+          "reference": "https://m.media-amazon.com/images/M/MV5BNmYxZGNjMzQtZWY1Yy00ODMxLTg0ODktOTQ4OTZkZWFlNmFmXkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "UPZ5FKEB02I",
+          "title": "Mohenjo Daro | Official Trailer | Hrithik Roshan & Pooja Hegde | In Cinemas Aug 12",
+          "channel": "UTV Motion Pictures",
+          "durationSeconds": 211,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "cueAMZoK0QU",
+          "title": "Mohenjo Daro Full Movie | Hrithik Roshan, Pooja Hegde | Drama | Hindi 4K Movie (2016)",
+          "channel": "Star Studios Premiere",
+          "durationSeconds": 10138,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-mxzq57bxx36z5h-te3n",
+      "title": "Te3n",
+      "year": "2016",
+      "description": "Teen (stylised as Te3n; transl. 'Three') is a 2016 Indian Hindi-language thriller film written and directed by Ribhu Dasgupta. This remake of the 2013 South Korean film Montage stars Amitabh Bachchan, Nawazuddin Siddiqui, Sabyasachi Chakraborty, Padmavati Rao, and Vidya Balan in the lead roles. It was released on 10…",
+      "language": "Hindi",
+      "genre": "Film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Ribhu Dasgupta",
+      "poster": "/api/artwork/posters/up-mxzq57bxx36z5h-te3n.jpg",
+      "trailerVideoId": "SeBCB5ERnps",
+      "movieVideoId": "ipgVncZlU8g",
+      "publishAt": "2026-12-24T02:30:00.000Z",
+      "preparedAt": "2026-12-23T06:00:56.157Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxzq57bxx36z5h-te3n.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (263x380)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/2/20/Te3n_official_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "SeBCB5ERnps",
+          "title": "TE3N | Official Trailer | Amitabh Bachchan, Nawazuddin Siddiqui, Vidya Balan | Ribhu Dasgupta",
+          "channel": "RelianceEntertainment",
+          "durationSeconds": 143,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "ipgVncZlU8g",
+          "title": "Te3n Full Movie | Amitabh Bachchan | Thriller | 8 Years Later… The Killer Returns",
+          "channel": "RelianceEntertainment",
+          "durationSeconds": 7752,
+          "score": 100
+        }
+      }
     }
   ],
   "runs": [
+    {
+      "id": "mxzq57bx-k2401t",
+      "kind": "prepare",
+      "startedAt": "2026-12-23T06:00:56.157Z",
+      "finishedAt": "2026-12-23T06:31:22.065Z",
+      "trigger": "cron",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "targetPublishAt": "2026-12-24T02:30:00.000Z",
+      "status": "ok",
+      "summary": {
+        "requested": 7,
+        "proposed": 33,
+        "accepted": 7,
+        "rejected": 22,
+        "published": 0,
+        "failed": 0
+      },
+      "items": [
+        {
+          "title": "Chalti Ka Naam Gaadi",
+          "year": "1958",
+          "action": "scheduled",
+          "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 105) and free/embeddable full movie (164m, score 100)",
+          "poster": "/api/artwork/posters/up-mxzq57bxx36z5h-chalti-ka-naam-gaadi.jpg",
+          "trailerVideoId": "o3g1AIJxxHg",
+          "movieVideoId": "wbSnQMwtZX8"
+        },
+        {
+          "title": "The Lion King",
+          "year": "1994",
+          "action": "scheduled",
+          "reason": "Verified official portrait fallback poster (imdb 1995x2964), trailer (score 105) and free/embeddable full movie (86m, score 95)",
+          "poster": "/api/artwork/posters/up-mxzq57bxx36z5h-the-lion-king.jpg",
+          "trailerVideoId": "eHcZlPpNt0Q",
+          "movieVideoId": "hkqJVl_Ipr8"
+        },
+        {
+          "title": "Pyaasa",
+          "year": "1957",
+          "action": "scheduled",
+          "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 115) and free/embeddable full movie (150m, score 100)",
+          "poster": "/api/artwork/posters/up-mxzq57bxx36z5h-pyaasa.jpg",
+          "trailerVideoId": "IjlQJjmTIcM",
+          "movieVideoId": "iUasWB2ZPG8"
+        },
+        {
+          "title": "Tamasha",
+          "year": "2015",
+          "action": "scheduled",
+          "reason": "Verified official portrait fallback poster (imdb 600x869), trailer (score 110) and free/embeddable full movie (138m, score 100)",
+          "poster": "/api/artwork/posters/up-mxzq57bxx36z5h-tamasha.jpg",
+          "trailerVideoId": "o-e5eWVCzx8",
+          "movieVideoId": "f6kEfbdN6Qs"
+        },
+        {
+          "title": "Guardian Force",
+          "year": "2006",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie 4fjBIT3lCM8: metadata unavailable",
+          "trailerVideoId": "eWJdR56D2sA",
+          "failures": [
+            "movie 4fjBIT3lCM8: metadata unavailable",
+            "movie search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+            "movie search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
+          ]
+        },
+        {
+          "title": "Rampage",
+          "year": "2026",
+          "action": "rejected",
+          "reason": "Web check failed: release year mismatch: planner said 2026, web says 1987 (wikipedia-en)",
+          "failures": [
+            "release year mismatch: planner said 2026, web says 1987 (wikipedia-en)"
+          ]
+        },
+        {
+          "title": "Size Zero",
+          "year": "2015",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+          "failures": [
+            "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+            "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
+          ]
+        },
+        {
+          "title": "Jazba",
+          "year": "2015",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+          "failures": [
+            "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+            "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
+          ]
+        },
+        {
+          "title": "Rockstar",
+          "year": "2011",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+          "failures": [
+            "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+            "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
+          ]
+        },
+        {
+          "title": "Avengers Doomsday",
+          "year": "2026",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+          "failures": [
+            "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+            "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
+          ]
+        },
+        {
+          "title": "Shahid",
+          "year": "2012",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+          "failures": [
+            "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+            "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
+          ]
+        },
+        {
+          "title": "Joker",
+          "year": "2012",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+          "failures": [
+            "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+            "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
+          ]
+        },
+        {
+          "title": "Oye Lucky! Lucky Oye!",
+          "year": "2008",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+          "failures": [
+            "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+            "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
+          ]
+        },
+        {
+          "title": "God Tussi Great Ho",
+          "year": "2008",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+          "failures": [
+            "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+            "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
+          ]
+        },
+        {
+          "title": "Chamku",
+          "year": "2008",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+          "failures": [
+            "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+            "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
+          ]
+        },
+        {
+          "title": "Sunday",
+          "year": "2008",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+          "failures": [
+            "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+            "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
+          ]
+        },
+        {
+          "title": "Wanted",
+          "year": "2009",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+          "failures": [
+            "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+            "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
+          ]
+        },
+        {
+          "title": "hijack\" हाईजैक",
+          "year": "2008",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"hijack\" हाईजैक\" (2008) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"hijack\" हाईजैक\" (2008) on Wikipedia"
+          ]
+        },
+        {
+          "title": "Dil Maange More",
+          "year": "2004",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+          "failures": [
+            "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+            "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
+          ]
+        },
+        {
+          "title": "Mission Istaanbul",
+          "year": "2008",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+          "failures": [
+            "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+            "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
+          ]
+        }
+      ]
+    },
     {
       "id": "mxzksb9q-hiu0lj",
       "kind": "prepare",
