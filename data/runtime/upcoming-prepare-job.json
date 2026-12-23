@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T03:30:56.654Z",
   "now": "2026-12-23T03:30:56.654Z",
-  "updatedAt": "2026-12-23T03:46:00.126Z",
-  "expiresAt": "2026-12-23T04:06:00.126Z",
+  "updatedAt": "2026-12-23T03:46:21.686Z",
+  "expiresAt": "2026-12-23T04:06:21.686Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 68,
       "accepted": 0,
-      "rejected": 36,
+      "rejected": 37,
       "published": 0,
       "failed": 0
     },
@@ -410,6 +410,21 @@
           "trailer o3JxFP6I9U8: metadata unavailable",
           "trailer Ezsb5afVXQQ: metadata unavailable"
         ]
+      },
+      {
+        "title": "Size Zero",
+        "year": "2015",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie z2Fx5VS_efU: runtime 103m is 79% of the verified 131m film runtime",
+        "failures": [
+          "movie z2Fx5VS_efU: runtime 103m is 79% of the verified 131m film runtime",
+          "movie jwOFzyZVAhE: runtime 113m is 86% of the verified 131m film runtime",
+          "movie 8-_HPOU-1aE: upload title has no explicit Full Movie marker; match score 60 is below the 65 threshold",
+          "movie jK627QEhHz8: upload title has no explicit Full Movie marker; runtime 114m is 87% of the verified 131m film runtime",
+          "movie w0xbSukK3HU: upload title has no explicit Full Movie marker; runtime 112m is 85% of the verified 131m film runtime",
+          "movie zzl8IHXA-Kw: upload title has no explicit Full Movie marker; runtime 111m is 85% of the verified 131m film runtime; match score 55 is below the 65 threshold"
+        ],
+        "trailerVideoId": "GiSZkzoIfgE"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1776,52 +1791,6 @@
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Size Zero",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "Size Zero",
-      "year": "2015",
-      "description": "Size Zero is a 2015 Indian romantic comedy film directed by Prakash Kovelamudi and written by Kanika Dhillon. The film was simultaneously shot in Telugu and Tamil language versions, the latter titled Inji Iduppazhagi. Produced by Prasad V. Potluri, the film features Anushka Shetty in the lead role while Arya, Prakash…",
-      "language": "Hindi",
-      "genre": "Soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Prakash Kovelamudi",
-      "stars": "Anushka Shetty * Arya (actor), Arya * Prakash Raj * Urvashi (actress), Urvashi * Sonal Chauhan"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Size Zero",
-      "year": "2015",
-      "runtimeMinutes": 131,
-      "director": "Prakash Kovelamudi",
-      "stars": "Anushka Shetty * Arya (actor), Arya * Prakash Raj * Urvashi (actress), Urvashi * Sonal Chauhan",
-      "overview": "Size Zero is a 2015 Indian romantic comedy film directed by Prakash Kovelamudi and written by Kanika Dhillon. The film was simultaneously shot in Telugu and Tamil language versions, the latter titled Inji Iduppazhagi. Produced by Prasad V. Potluri, the film features Anushka Shetty in the lead role while Arya, Prakash…",
-      "language": "* Telugu * Tamil",
-      "genre": "Soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Size_Zero",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/1/1a/Size_Zero_Telugu_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "GiSZkzoIfgE",
-        "title": "Size Zero Hindi Trailer | Anushka Shetty, Arya | 21st March | Colors Cineplex | 12 PM",
-        "channel": "RKD Studios",
-        "durationSeconds": 121,
-        "score": 115
-      },
-      "description": "Check out the Official Trailer of Our Upcoming Movie \"Size Zero\". It is the Hindi dubbed version of the Telugu Blockbuster Movie \"Size Zero\". The film stars Anushka Shetty, Arya, Prakash Raj in the lead roles. \n\n#SizeZero #MovieTrailer #Arya #AnushkaShetty\n\nMovie (Hindi Dubbed):- Size Zero \nOriginal Movie Name: Size Zero in Telugu\nStarCast:- Anushka Shetty, Arya, Prakash Raj, Sonal Chauhan \nMusic:- M. M. Keeravani\nProducer:- Prasad V Potluri\nDirector:- Prakash Kovelamudi \n\nDisclaimer:- We are on"
-    }
-  },
+  "pending": null,
   "phase": "candidates"
 }
