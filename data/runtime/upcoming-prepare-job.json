@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T03:30:56.654Z",
   "now": "2026-12-23T03:30:56.654Z",
-  "updatedAt": "2026-12-23T03:33:56.539Z",
-  "expiresAt": "2026-12-23T03:53:56.539Z",
+  "updatedAt": "2026-12-23T03:34:00.963Z",
+  "expiresAt": "2026-12-23T03:54:00.963Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 36,
       "accepted": 0,
-      "rejected": 31,
+      "rejected": 32,
       "published": 0,
       "failed": 0
     },
@@ -359,20 +359,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Salman Khan Hello 2008\" (2008) on Wikipedia"
         ]
+      },
+      {
+        "title": "Aatank 2",
+        "year": "2016",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Aatank 2\" (2016) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Aatank 2\" (2016) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Aatank 2",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Mohenjo Daro",
       "year": "2016",
@@ -1355,7 +1355,8 @@
     "luckynotimeforlovesuperhit",
     "onetwothree",
     "chamkuhindiaction",
-    "salmankhanhello2008"
+    "salmankhanhello2008",
+    "aatank2"
   ],
   "accepted": [],
   "usedVideoIds": [
