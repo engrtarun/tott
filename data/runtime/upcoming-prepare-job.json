@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T06:00:56.157Z",
   "now": "2026-12-23T06:00:56.157Z",
-  "updatedAt": "2026-12-23T06:27:13.515Z",
-  "expiresAt": "2026-12-23T06:47:13.515Z",
+  "updatedAt": "2026-12-23T06:27:32.096Z",
+  "expiresAt": "2026-12-23T06:47:32.096Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 7,
   "wantFromModel": 15,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 7,
       "proposed": 33,
-      "accepted": 4,
+      "accepted": 5,
       "rejected": 21,
       "published": 0,
       "failed": 0
@@ -274,6 +274,15 @@
           "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
           "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
         ]
+      },
+      {
+        "title": "2016 The End",
+        "year": "2017",
+        "action": "scheduled",
+        "reason": "Verified official portrait fallback poster (imdb 840x1140), trailer (score 110) and free/embeddable full movie (118m, score 100)",
+        "poster": "/api/artwork/posters/up-mxzq57bxx36z5h-2016-the-end.jpg",
+        "trailerVideoId": "SC19UH-pIdI",
+        "movieVideoId": "utV17c-KwOA"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1504,6 +1513,58 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-mxzq57bxx36z5h-2016-the-end",
+      "title": "2016 The End",
+      "year": "2017",
+      "description": "2016 The End is a 2017 apocalyptic Hindi comedy film written, produced and directed by Jaideep Chopra. It stars Harshad Chopda, Priya Banerjee, Divyendu Sharma and Kiku Sharda.",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Jaideep Chopra",
+      "stars": "Harshad Chopda Priya Banerjee Divyendu Sharma Kiku Sharda",
+      "poster": "/api/artwork/posters/up-mxzq57bxx36z5h-2016-the-end.jpg",
+      "trailerVideoId": "SC19UH-pIdI",
+      "movieVideoId": "utV17c-KwOA",
+      "publishAt": "2026-12-24T02:30:00.000Z",
+      "preparedAt": "2026-12-23T06:00:56.157Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxzq57bxx36z5h-2016-the-end.jpg",
+          "source": "imdb",
+          "note": "official imdb 840x1140 portrait poster (quality 70/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 840,
+          "height": 1140,
+          "reference": "https://m.media-amazon.com/images/M/MV5BNDkyYmNjYzUtMGEwOS00MGU4LWIyN2YtOTUyYTA3OGU3M2FhXkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "SC19UH-pIdI",
+          "title": "2016 The End   Official Movie Trailer   Divyendu Sharma, Kiku Sharda, Priya Banerjee, Harshad Chopda",
+          "channel": "HD Movies",
+          "durationSeconds": 107,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "utV17c-KwOA",
+          "title": "2016 The End - Full Movie - Superhit Comedy Movie - Divyenndu Sharma - Kiku Sharda - Harshad Chopda",
+          "channel": "Shemaroo Comedy",
+          "durationSeconds": 7096,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1590,68 +1651,14 @@
     "IjlQJjmTIcM",
     "iUasWB2ZPG8",
     "o-e5eWVCzx8",
-    "f6kEfbdN6Qs"
+    "f6kEfbdN6Qs",
+    "SC19UH-pIdI",
+    "utV17c-KwOA"
   ],
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "2016 The End",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "2016 The End",
-      "year": "2017",
-      "description": "2016 The End is a 2017 apocalyptic Hindi comedy film written, produced and directed by Jaideep Chopra. It stars Harshad Chopda, Priya Banerjee, Divyendu Sharma and Kiku Sharda.",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Jaideep Chopra",
-      "stars": "Harshad Chopda Priya Banerjee Divyendu Sharma Kiku Sharda"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "2016 The End",
-      "year": "2017",
-      "director": "Jaideep Chopra",
-      "stars": "Harshad Chopda Priya Banerjee Divyendu Sharma Kiku Sharda",
-      "overview": "2016 The End is a 2017 apocalyptic Hindi comedy film written, produced and directed by Jaideep Chopra. It stars Harshad Chopda, Priya Banerjee, Divyendu Sharma and Kiku Sharda.",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/2016_The_End",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/0/09/2016_The_End.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "SC19UH-pIdI",
-        "title": "2016 The End   Official Movie Trailer   Divyendu Sharma, Kiku Sharda, Priya Banerjee, Harshad Chopda",
-        "channel": "HD Movies",
-        "durationSeconds": 107,
-        "score": 110
-      },
-      "description": ""
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "utV17c-KwOA",
-        "title": "2016 The End - Full Movie - Superhit Comedy Movie - Divyenndu Sharma - Kiku Sharda - Harshad Chopda",
-        "channel": "Shemaroo Comedy",
-        "durationSeconds": 7096,
-        "score": 100
-      },
-      "minutes": 118
-    },
-    "itemId": "up-mxzq57bxx36z5h-2016-the-end"
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
