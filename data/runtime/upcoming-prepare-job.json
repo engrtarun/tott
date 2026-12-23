@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T03:30:56.654Z",
   "now": "2026-12-23T03:30:56.654Z",
-  "updatedAt": "2026-12-23T03:48:35.536Z",
-  "expiresAt": "2026-12-23T04:08:35.536Z",
+  "updatedAt": "2026-12-23T03:48:46.425Z",
+  "expiresAt": "2026-12-23T04:08:46.425Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -467,17 +467,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "20TH Century Girl",
-      "year": "",
-      "description": "",
-      "language": "Korean",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Korean"
-      ]
-    },
     {
       "title": "The Prison Warrior",
       "year": "2026",
@@ -1710,7 +1699,8 @@
     "guardianforce",
     "rampage",
     "quickacting",
-    "hamariadhurikahani"
+    "hamariadhurikahani",
+    "20thcenturygirl"
   ],
   "accepted": [
     {
@@ -1846,6 +1836,53 @@
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "20TH Century Girl",
+      "year": "",
+      "description": "",
+      "language": "Korean",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Korean"
+      ]
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "20TH Century Girl",
+      "year": "2022",
+      "description": "20th Century Girl (Korean: 20세기 소녀) is a South Korean coming-of-age romantic drama film written and directed by Bang Woo-ri in her feature film debut, starring Kim You-jung, Byeon Woo-seok, Park Jung-woo, and Roh Yoon-seo. The film depicts the friendship and love between high-schoolers in 1999. It was released on…",
+      "language": "Korean",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Korean"
+      ],
+      "director": "Bang Woo-ri"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "20th Century Girl",
+      "year": "2022",
+      "runtimeMinutes": 119,
+      "director": "Bang Woo-ri",
+      "overview": "20th Century Girl (Korean: 20세기 소녀) is a South Korean coming-of-age romantic drama film written and directed by Bang Woo-ri in her feature film debut, starring Kim You-jung, Byeon Woo-seok, Park Jung-woo, and Roh Yoon-seo. The film depicts the friendship and love between high-schoolers in 1999. It was released on…",
+      "language": "Korean",
+      "url": "https://en.wikipedia.org/wiki/20th_Century_Girl",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/4/4d/20th_Century_Girl.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "KFS4_qevE7M",
+        "title": "20th Century Girl | Official Trailer | Netflix [ENG SUB]",
+        "channel": "Netflix K-Content",
+        "durationSeconds": 105,
+        "score": 110
+      },
+      "description": "\"I want to see you in the 21st century\"\n\nWe were 17\nIt was first love at first sight\n\nThis fall, feel your heart beat again\n\n20TH CENTURY GIRL | October 21, only on Netflix\n\nSubscribe to The Swoon: https://bit.ly/2IiIXqV\nFollow The Swoon on Instagram: https://www.instagram.com/theswoonnetflix/\n\n#20thCenturyGirl #20세기소녀 #KimYoujung #TheSwoon #Kdrama\n\n\nABOUT THE SWOON\n\nWelcome to The Swoon, your all-access pass behind the scenes of your favorite Korean and Asian dramas. Get up close and personal w"
+    }
+  },
   "phase": "candidates"
 }
