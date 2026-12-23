@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T03:30:56.654Z",
   "now": "2026-12-23T03:30:56.654Z",
-  "updatedAt": "2026-12-23T03:49:04.059Z",
-  "expiresAt": "2026-12-23T04:09:04.059Z",
+  "updatedAt": "2026-12-23T03:49:49.728Z",
+  "expiresAt": "2026-12-23T04:09:49.728Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 68,
       "accepted": 1,
-      "rejected": 41,
+      "rejected": 42,
       "published": 0,
       "failed": 0
     },
@@ -474,22 +474,20 @@
           "movie zLEqTefwGQc: upload title has no explicit Full Movie marker; upload title looks like a \"Explanation\" clip, not the full movie; upload description admits it is not the full movie (\"story explained\"); runtime 49m is 41% of the verified 119m film runtime"
         ],
         "trailerVideoId": "KFS4_qevE7M"
+      },
+      {
+        "title": "The Prison Warrior",
+        "year": "2026",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"The Prison Warrior\" (2026) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"The Prison Warrior\" (2026) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "The Prison Warrior",
-      "year": "2026",
-      "description": "",
-      "language": "English",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Hollywood"
-      ]
-    },
     {
       "title": "Fights Break Sphere",
       "year": "2025",
@@ -1712,7 +1710,8 @@
     "rampage",
     "quickacting",
     "hamariadhurikahani",
-    "20thcenturygirl"
+    "20thcenturygirl",
+    "theprisonwarrior"
   ],
   "accepted": [
     {
