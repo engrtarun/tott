@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T06:00:56.157Z",
   "now": "2026-12-23T06:00:56.157Z",
-  "updatedAt": "2026-12-23T06:28:22.972Z",
-  "expiresAt": "2026-12-23T06:48:22.972Z",
+  "updatedAt": "2026-12-23T06:28:53.209Z",
+  "expiresAt": "2026-12-23T06:48:53.209Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 7,
   "wantFromModel": 15,
@@ -25,7 +25,7 @@
       "requested": 7,
       "proposed": 33,
       "accepted": 6,
-      "rejected": 21,
+      "rejected": 22,
       "published": 0,
       "failed": 0
     },
@@ -292,20 +292,20 @@
         "poster": "/api/artwork/posters/up-mxzq57bxx36z5h-mohenjo-daro.jpg",
         "trailerVideoId": "UPZ5FKEB02I",
         "movieVideoId": "cueAMZoK0QU"
+      },
+      {
+        "title": "Force 2016",
+        "year": "2016",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Force 2016\" (2016) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Force 2016\" (2016) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Force 2016",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Te3n",
       "year": "",
@@ -1304,7 +1304,8 @@
     "aatank2",
     "madaari",
     "2016theend",
-    "mohenjodaro"
+    "mohenjodaro",
+    "force2016"
   ],
   "accepted": [
     {
