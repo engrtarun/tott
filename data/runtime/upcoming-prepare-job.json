@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T03:30:56.654Z",
   "now": "2026-12-23T03:30:56.654Z",
-  "updatedAt": "2026-12-23T03:48:18.884Z",
-  "expiresAt": "2026-12-23T04:08:18.884Z",
+  "updatedAt": "2026-12-23T03:48:35.536Z",
+  "expiresAt": "2026-12-23T04:08:35.536Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 68,
-      "accepted": 0,
+      "accepted": 1,
       "rejected": 40,
       "published": 0,
       "failed": 0
@@ -453,6 +453,15 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Quick Acting\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Hamari Adhuri Kahani",
+        "year": "2015",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 110) and free/embeddable full movie (129m, score 100)",
+        "poster": "/api/artwork/posters/up-mxzksb9q1pqgn1-hamari-adhuri-kahani.jpg",
+        "trailerVideoId": "h4u-tOc4pAY",
+        "movieVideoId": "jV5trh1aYI0"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1703,7 +1712,59 @@
     "quickacting",
     "hamariadhurikahani"
   ],
-  "accepted": [],
+  "accepted": [
+    {
+      "id": "up-mxzksb9q1pqgn1-hamari-adhuri-kahani",
+      "title": "Hamari Adhuri Kahani",
+      "year": "2015",
+      "description": "Hamari Adhuri Kahani (transl. 'Our incomplete story') is a 2015 Indian Hindi-language musical romantic drama film directed by Mohit Suri and produced by Mahesh Bhatt under the banners of Vishesh Films and Fox Star Studios. The film stars Emraan Hashmi, Vidya Balan and Rajkummar Rao in lead roles. The film is inspired…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Mohit Suri",
+      "stars": "Emraan Hashmi * Vidya Balan * Rajkummar Rao *Madhurima Tuli",
+      "poster": "/api/artwork/posters/up-mxzksb9q1pqgn1-hamari-adhuri-kahani.jpg",
+      "trailerVideoId": "h4u-tOc4pAY",
+      "movieVideoId": "jV5trh1aYI0",
+      "publishAt": "2026-12-24T02:30:00.000Z",
+      "preparedAt": "2026-12-23T03:30:56.654Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxzksb9q1pqgn1-hamari-adhuri-kahani.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from imdb reference (1988x2850)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://m.media-amazon.com/images/M/MV5BYWIzM2E5YTItNzZmYi00ODVlLTgyNTEtNTZjZjUwYWUzNzUxXkEyXkFqcGc@._V1_.jpg"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "h4u-tOc4pAY",
+          "title": "Hamari Adhuri Kahani - Official Trailer - Vidya Balan - Emraan Hashmi - Rajkummar Rao",
+          "channel": "Hindi Movie Trailer",
+          "durationSeconds": 116,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "jV5trh1aYI0",
+          "title": "Hamari Adhuri Kahani Full Hindi Movie | Emraan Hashmi | Vidya Balan | Bollywood Love Story",
+          "channel": "Star Studios Premiere",
+          "durationSeconds": 7726,
+          "score": 100
+        }
+      }
+    }
+  ],
   "usedVideoIds": [
     "Kz-ymKdSMTQ",
     "EfNAOr9pg8Q",
@@ -1778,69 +1839,13 @@
     "LHYoOGfBObU",
     "UgdYBK1dnr0",
     "4zu4blN745A",
-    "FVE439h9FK0"
+    "FVE439h9FK0",
+    "h4u-tOc4pAY",
+    "jV5trh1aYI0"
   ],
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Hamari Adhuri Kahani",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Hamari Adhuri Kahani",
-      "year": "2015",
-      "description": "Hamari Adhuri Kahani (transl. 'Our incomplete story') is a 2015 Indian Hindi-language musical romantic drama film directed by Mohit Suri and produced by Mahesh Bhatt under the banners of Vishesh Films and Fox Star Studios. The film stars Emraan Hashmi, Vidya Balan and Rajkummar Rao in lead roles. The film is inspired…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Mohit Suri",
-      "stars": "Emraan Hashmi * Vidya Balan * Rajkummar Rao *Madhurima Tuli"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Hamari Adhuri Kahani",
-      "year": "2015",
-      "runtimeMinutes": 129,
-      "director": "Mohit Suri",
-      "stars": "Emraan Hashmi * Vidya Balan * Rajkummar Rao *Madhurima Tuli",
-      "overview": "Hamari Adhuri Kahani (transl. 'Our incomplete story') is a 2015 Indian Hindi-language musical romantic drama film directed by Mohit Suri and produced by Mahesh Bhatt under the banners of Vishesh Films and Fox Star Studios. The film stars Emraan Hashmi, Vidya Balan and Rajkummar Rao in lead roles. The film is inspired…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Hamari_Adhuri_Kahani",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/9a/Hamari_Adhuri_Kahani_official_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "h4u-tOc4pAY",
-        "title": "Hamari Adhuri Kahani - Official Trailer - Vidya Balan - Emraan Hashmi - Rajkummar Rao",
-        "channel": "Hindi Movie Trailer",
-        "durationSeconds": 116,
-        "score": 110
-      },
-      "description": "Hamari Adhuri Kahani - Official Trailer - Vidya Balan - Emraan Hashmi - Rajkummar Rao"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "jV5trh1aYI0",
-        "title": "Hamari Adhuri Kahani Full Hindi Movie | Emraan Hashmi | Vidya Balan | Bollywood Love Story",
-        "channel": "Star Studios Premiere",
-        "durationSeconds": 7726,
-        "score": 100
-      },
-      "minutes": 129
-    },
-    "itemId": "up-mxzksb9q1pqgn1-hamari-adhuri-kahani"
-  },
+  "pending": null,
   "phase": "candidates"
 }
