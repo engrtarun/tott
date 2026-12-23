@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T03:30:56.654Z",
   "now": "2026-12-23T03:30:56.654Z",
-  "updatedAt": "2026-12-23T03:49:49.728Z",
-  "expiresAt": "2026-12-23T04:09:49.728Z",
+  "updatedAt": "2026-12-23T03:49:52.414Z",
+  "expiresAt": "2026-12-23T04:09:52.414Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 68,
       "accepted": 1,
-      "rejected": 42,
+      "rejected": 43,
       "published": 0,
       "failed": 0
     },
@@ -483,20 +483,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"The Prison Warrior\" (2026) on Wikipedia"
         ]
+      },
+      {
+        "title": "Fights Break Sphere",
+        "year": "2025",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Fights Break Sphere\" (2025) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Fights Break Sphere\" (2025) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Fights Break Sphere",
-      "year": "2025",
-      "description": "",
-      "language": "Chinese",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Tamasha",
       "year": "2015",
@@ -1711,7 +1711,8 @@
     "quickacting",
     "hamariadhurikahani",
     "20thcenturygirl",
-    "theprisonwarrior"
+    "theprisonwarrior",
+    "fightsbreaksphere"
   ],
   "accepted": [
     {
