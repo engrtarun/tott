@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T03:30:56.654Z",
   "now": "2026-12-23T03:30:56.654Z",
-  "updatedAt": "2026-12-23T03:31:11.685Z",
-  "expiresAt": "2026-12-23T03:51:11.685Z",
+  "updatedAt": "2026-12-23T03:31:18.093Z",
+  "expiresAt": "2026-12-23T03:51:18.093Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 4,
       "accepted": 0,
-      "rejected": 2,
+      "rejected": 3,
       "published": 0,
       "failed": 0
     },
@@ -51,22 +51,23 @@
           "trailer 7TavVZMewpY: metadata unavailable",
           "trailer BT3aBUBlEno: metadata unavailable"
         ]
+      },
+      {
+        "title": "Pyaasa",
+        "year": "1957",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer IjlQJjmTIcM: metadata unavailable",
+        "failures": [
+          "trailer IjlQJjmTIcM: metadata unavailable",
+          "trailer pBZYJAzz5ys: metadata unavailable",
+          "trailer rHSERKYv3GQ: metadata unavailable",
+          "trailer 9an9oWKfpIA: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Pyaasa",
-      "year": "1957",
-      "description": "A disillusioned poet struggles with poverty and unrequited love in post‑independence India.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "720p",
-      "tags": [],
-      "director": "Guru Dutt",
-      "stars": "Guru Dutt, Waheeda Rehman"
-    },
     {
       "title": "Guide",
       "year": "1965",
@@ -963,7 +964,8 @@
   ],
   "processedKeys": [
     "chaltikanaamgaadi",
-    "thelionking"
+    "thelionking",
+    "pyaasa"
   ],
   "accepted": [],
   "usedVideoIds": [
