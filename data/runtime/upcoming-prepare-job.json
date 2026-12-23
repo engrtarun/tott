@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T06:00:56.157Z",
   "now": "2026-12-23T06:00:56.157Z",
-  "updatedAt": "2026-12-23T06:16:08.180Z",
-  "expiresAt": "2026-12-23T06:36:08.180Z",
+  "updatedAt": "2026-12-23T06:16:13.391Z",
+  "expiresAt": "2026-12-23T06:36:13.391Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 7,
   "wantFromModel": 15,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 7,
       "proposed": 33,
-      "accepted": 3,
+      "accepted": 4,
       "rejected": 0,
       "published": 0,
       "failed": 0
@@ -56,6 +56,15 @@
         "poster": "/api/artwork/posters/up-mxzq57bxx36z5h-pyaasa.jpg",
         "trailerVideoId": "IjlQJjmTIcM",
         "movieVideoId": "iUasWB2ZPG8"
+      },
+      {
+        "title": "Tamasha",
+        "year": "2015",
+        "action": "scheduled",
+        "reason": "Verified official portrait fallback poster (imdb 600x869), trailer (score 110) and free/embeddable full movie (138m, score 100)",
+        "poster": "/api/artwork/posters/up-mxzq57bxx36z5h-tamasha.jpg",
+        "trailerVideoId": "o-e5eWVCzx8",
+        "movieVideoId": "f6kEfbdN6Qs"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1414,6 +1423,58 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-mxzq57bxx36z5h-tamasha",
+      "title": "Tamasha",
+      "year": "2015",
+      "description": "Tamasha (transl. Scene/Drama) is a 2015 Indian Hindi-language coming-of-age romantic drama film written and directed by Imtiaz Ali and produced by Sajid Nadiadwala from his studio, Nadiadwala Grandson Entertainment. It stars Ranbir Kapoor and Deepika Padukone. The film score and soundtrack album were composed by A. R.…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Imtiaz Ali",
+      "stars": "Ranbir Kapoor Deepika Padukone",
+      "poster": "/api/artwork/posters/up-mxzq57bxx36z5h-tamasha.jpg",
+      "trailerVideoId": "o-e5eWVCzx8",
+      "movieVideoId": "f6kEfbdN6Qs",
+      "publishAt": "2026-12-24T02:30:00.000Z",
+      "preparedAt": "2026-12-23T06:00:56.157Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxzq57bxx36z5h-tamasha.jpg",
+          "source": "imdb",
+          "note": "official imdb 600x869 portrait poster (quality 77/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 600,
+          "height": 869,
+          "reference": "https://m.media-amazon.com/images/M/MV5BMzg4NzE4NDMtMGNmOC00MTc1LTk2NTItMmFlMjNjMDgxN2Y5XkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "o-e5eWVCzx8",
+          "title": "Tamasha Official Trailer #1 (2015) - Deepika Padukone, Ranbir Kapoor Movie HD",
+          "channel": "Rotten Tomatoes Trailers",
+          "durationSeconds": 173,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "f6kEfbdN6Qs",
+          "title": "Tamasha (2015) Full Movie | Ranbir Kapoor | Deepika Padukone | Romantic Drama | A.R. Rahman | HD",
+          "channel": "Revere Records",
+          "durationSeconds": 8258,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1498,69 +1559,14 @@
     "eHcZlPpNt0Q",
     "hkqJVl_Ipr8",
     "IjlQJjmTIcM",
-    "iUasWB2ZPG8"
+    "iUasWB2ZPG8",
+    "o-e5eWVCzx8",
+    "f6kEfbdN6Qs"
   ],
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Tamasha",
-      "year": "2015",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Tamasha",
-      "year": "2015",
-      "description": "Tamasha (transl. Scene/Drama) is a 2015 Indian Hindi-language coming-of-age romantic drama film written and directed by Imtiaz Ali and produced by Sajid Nadiadwala from his studio, Nadiadwala Grandson Entertainment. It stars Ranbir Kapoor and Deepika Padukone. The film score and soundtrack album were composed by A. R.…",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Imtiaz Ali",
-      "stars": "Ranbir Kapoor Deepika Padukone"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Tamasha",
-      "year": "2015",
-      "runtimeMinutes": 139,
-      "director": "Imtiaz Ali",
-      "stars": "Ranbir Kapoor Deepika Padukone",
-      "overview": "Tamasha (transl. Scene/Drama) is a 2015 Indian Hindi-language coming-of-age romantic drama film written and directed by Imtiaz Ali and produced by Sajid Nadiadwala from his studio, Nadiadwala Grandson Entertainment. It stars Ranbir Kapoor and Deepika Padukone. The film score and soundtrack album were composed by A. R.…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Tamasha_(2015_film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/0/0c/Tamasha_%28film_poster%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "o-e5eWVCzx8",
-        "title": "Tamasha Official Trailer #1 (2015) - Deepika Padukone, Ranbir Kapoor Movie HD",
-        "channel": "Rotten Tomatoes Trailers",
-        "durationSeconds": 173,
-        "score": 110
-      },
-      "description": "Subscribe to TRAILERS: http://bit.ly/sxaw6h\nSubscribe to COMING SOON: http://bit.ly/H2vZUn\nLike us on FACEBOOK: http://bit.ly/1QyRMsE\nFollow us on TWITTER: http://bit.ly/1ghOWmt\nTamasha Official Trailer #1 (2015) - Deepika Padukone, Ranbir Kapoor Movie HD\n\nTara (Deepika Padukone), a young Indian girl finds herself stranded on the French island of Corsica after she loses all her possessions.  In this time of distress, she meets Ved (Ranbir Kapoor) an Indian backpacker who extends to help her. Ved"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "f6kEfbdN6Qs",
-        "title": "Tamasha (2015) Full Movie | Ranbir Kapoor | Deepika Padukone | Romantic Drama | A.R. Rahman | HD",
-        "channel": "Revere Records",
-        "durationSeconds": 8258,
-        "score": 100
-      },
-      "minutes": 138
-    },
-    "itemId": "up-mxzq57bxx36z5h-tamasha"
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
