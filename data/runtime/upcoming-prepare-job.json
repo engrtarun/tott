@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T03:30:56.654Z",
   "now": "2026-12-23T03:30:56.654Z",
-  "updatedAt": "2026-12-23T03:32:32.717Z",
-  "expiresAt": "2026-12-23T03:52:32.717Z",
+  "updatedAt": "2026-12-23T03:32:38.854Z",
+  "expiresAt": "2026-12-23T03:52:38.854Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 36,
       "accepted": 0,
-      "rejected": 16,
+      "rejected": 17,
       "published": 0,
       "failed": 0
     },
@@ -201,20 +201,20 @@
           "trailer wfDaydrMwwg: metadata unavailable",
           "trailer a2Dzc7ENj88: metadata unavailable"
         ]
+      },
+      {
+        "title": "Ghost 2012",
+        "year": "2012",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Ghost 2012\" (2012) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Ghost 2012\" (2012) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Ghost 2012",
-      "year": "2012",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Bodyguard",
       "year": "2011",
@@ -1317,7 +1317,8 @@
     "shivam",
     "joker",
     "bapass",
-    "dabangg2"
+    "dabangg2",
+    "ghost2012"
   ],
   "accepted": [],
   "usedVideoIds": [
