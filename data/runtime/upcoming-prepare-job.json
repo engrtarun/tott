@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T03:30:56.654Z",
   "now": "2026-12-23T03:30:56.654Z",
-  "updatedAt": "2026-12-23T03:31:01.908Z",
-  "expiresAt": "2026-12-23T03:51:01.908Z",
+  "updatedAt": "2026-12-23T03:31:05.125Z",
+  "expiresAt": "2026-12-23T03:51:05.125Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,25 +25,25 @@
       "requested": 8,
       "proposed": 4,
       "accepted": 0,
-      "rejected": 0,
+      "rejected": 1,
       "published": 0,
       "failed": 0
     },
-    "items": [],
+    "items": [
+      {
+        "title": "Chalti Ka Naam Gaadi",
+        "year": "1958",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer o3g1AIJxxHg: metadata unavailable",
+        "failures": [
+          "trailer o3g1AIJxxHg: metadata unavailable",
+          "trailer WNJdkz_1oqk: metadata unavailable"
+        ]
+      }
+    ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Chalti Ka Naam Gaadi",
-      "year": "1958",
-      "description": "Three carefree brothers run a garage and get tangled in love and rivalry with a wealthy family.",
-      "language": "Hindi",
-      "genre": "Comedy",
-      "quality": "720p",
-      "tags": [],
-      "director": "Satyen Bose",
-      "stars": "Kishore Kumar, Madhubala"
-    },
     {
       "title": "The Lion King",
       "year": "1994",
@@ -962,7 +962,9 @@
     "thelionking",
     "lionking"
   ],
-  "processedKeys": [],
+  "processedKeys": [
+    "chaltikanaamgaadi"
+  ],
   "accepted": [],
   "usedVideoIds": [
     "Kz-ymKdSMTQ",
