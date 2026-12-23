@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T03:30:56.654Z",
   "now": "2026-12-23T03:30:56.654Z",
-  "updatedAt": "2026-12-23T03:33:42.171Z",
-  "expiresAt": "2026-12-23T03:53:42.171Z",
+  "updatedAt": "2026-12-23T03:33:47.949Z",
+  "expiresAt": "2026-12-23T03:53:47.949Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 36,
       "accepted": 0,
-      "rejected": 28,
+      "rejected": 29,
       "published": 0,
       "failed": 0
     },
@@ -329,20 +329,23 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Lucky: No Time for Love Superhit\" on Wikipedia"
         ]
+      },
+      {
+        "title": "One Two Three",
+        "year": "1961",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer mqT_kN2t76U: metadata unavailable",
+        "failures": [
+          "trailer mqT_kN2t76U: metadata unavailable",
+          "trailer nlACPB8ytSM: metadata unavailable",
+          "trailer y1YGWjYyDLw: metadata unavailable",
+          "trailer V49xE3uu9RU: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "One Two Three",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Chamku - Hindi Action",
       "year": "2008",
@@ -1349,7 +1352,8 @@
     "shahidkapoorsuperhitdilmaangemore2004",
     "singhiskinng",
     "sunday",
-    "luckynotimeforlovesuperhit"
+    "luckynotimeforlovesuperhit",
+    "onetwothree"
   ],
   "accepted": [],
   "usedVideoIds": [
