@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T02:30:57.863Z",
+  "updatedAt": "2026-12-23T04:01:02.048Z",
   "settings": {
     "autoPrepare": true,
     "autoPublish": true,
@@ -1949,9 +1949,297 @@
       },
       "publishedAt": "2026-12-23T02:30:55.960Z",
       "publishedMovieId": "up-mxz0faquwrj4iq-anand"
+    },
+    {
+      "id": "up-mxzksb9q1pqgn1-hamari-adhuri-kahani",
+      "title": "Hamari Adhuri Kahani",
+      "year": "2015",
+      "description": "Hamari Adhuri Kahani (transl. 'Our incomplete story') is a 2015 Indian Hindi-language musical romantic drama film directed by Mohit Suri and produced by Mahesh Bhatt under the banners of Vishesh Films and Fox Star Studios. The film stars Emraan Hashmi, Vidya Balan and Rajkummar Rao in lead roles. The film is inspired…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Mohit Suri",
+      "stars": "Emraan Hashmi * Vidya Balan * Rajkummar Rao *Madhurima Tuli",
+      "poster": "/api/artwork/posters/up-mxzksb9q1pqgn1-hamari-adhuri-kahani.jpg",
+      "trailerVideoId": "h4u-tOc4pAY",
+      "movieVideoId": "jV5trh1aYI0",
+      "publishAt": "2026-12-24T02:30:00.000Z",
+      "preparedAt": "2026-12-23T03:30:56.654Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxzksb9q1pqgn1-hamari-adhuri-kahani.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from imdb reference (1988x2850)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://m.media-amazon.com/images/M/MV5BYWIzM2E5YTItNzZmYi00ODVlLTgyNTEtNTZjZjUwYWUzNzUxXkEyXkFqcGc@._V1_.jpg"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "h4u-tOc4pAY",
+          "title": "Hamari Adhuri Kahani - Official Trailer - Vidya Balan - Emraan Hashmi - Rajkummar Rao",
+          "channel": "Hindi Movie Trailer",
+          "durationSeconds": 116,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "jV5trh1aYI0",
+          "title": "Hamari Adhuri Kahani Full Hindi Movie | Emraan Hashmi | Vidya Balan | Bollywood Love Story",
+          "channel": "Star Studios Premiere",
+          "durationSeconds": 7726,
+          "score": 100
+        }
+      }
     }
   ],
   "runs": [
+    {
+      "id": "mxzksb9q-hiu0lj",
+      "kind": "prepare",
+      "startedAt": "2026-12-23T03:30:56.654Z",
+      "finishedAt": "2026-12-23T04:01:00.865Z",
+      "trigger": "cron",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "targetPublishAt": "2026-12-24T02:30:00.000Z",
+      "status": "partial",
+      "summary": {
+        "requested": 8,
+        "proposed": 68,
+        "accepted": 1,
+        "rejected": 67,
+        "published": 0,
+        "failed": 0
+      },
+      "items": [
+        {
+          "title": "Chalti Ka Naam Gaadi",
+          "year": "1958",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer o3g1AIJxxHg: metadata unavailable",
+          "failures": [
+            "trailer o3g1AIJxxHg: metadata unavailable",
+            "trailer WNJdkz_1oqk: metadata unavailable"
+          ]
+        },
+        {
+          "title": "The Lion King",
+          "year": "1994",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer lFzVJEksoDY: metadata unavailable",
+          "failures": [
+            "trailer lFzVJEksoDY: metadata unavailable",
+            "trailer 7Esi1BJq7ng: metadata unavailable",
+            "trailer 7TavVZMewpY: metadata unavailable",
+            "trailer BT3aBUBlEno: metadata unavailable"
+          ]
+        },
+        {
+          "title": "Pyaasa",
+          "year": "1957",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer IjlQJjmTIcM: metadata unavailable",
+          "failures": [
+            "trailer IjlQJjmTIcM: metadata unavailable",
+            "trailer pBZYJAzz5ys: metadata unavailable",
+            "trailer rHSERKYv3GQ: metadata unavailable",
+            "trailer 9an9oWKfpIA: metadata unavailable"
+          ]
+        },
+        {
+          "title": "Guide",
+          "year": "1965",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer kEA2YFHrFWg: metadata unavailable",
+          "failures": [
+            "trailer kEA2YFHrFWg: metadata unavailable",
+            "trailer Hj5WVEuB-eU: metadata unavailable",
+            "trailer IyIuXMCjQMk: metadata unavailable",
+            "trailer VCQJCnAq01Y: metadata unavailable"
+          ]
+        },
+        {
+          "title": "Welcome Back",
+          "year": "2015",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer _JdJCQg_jCw: metadata unavailable",
+          "failures": [
+            "trailer _JdJCQg_jCw: metadata unavailable",
+            "trailer 4IkdncldNi4: metadata unavailable",
+            "trailer -goiXwqC8yE: metadata unavailable",
+            "trailer P2IqOJmq25M: metadata unavailable"
+          ]
+        },
+        {
+          "title": "Welcome To Karachi",
+          "year": "2015",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Welcome To Karachi\" (2015) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Welcome To Karachi\" (2015) on Wikipedia"
+          ]
+        },
+        {
+          "title": "Maria IPS",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Maria IPS\" on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Maria IPS\" on Wikipedia"
+          ]
+        },
+        {
+          "title": "Laila Majnu (लैला मजनू)",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Laila Majnu (लैला मजनू)\" on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Laila Majnu (लैला मजनू)\" on Wikipedia"
+          ]
+        },
+        {
+          "title": "Bahubali: The Beginning",
+          "year": "2015",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Bahubali: The Beginning\" (2015) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Bahubali: The Beginning\" (2015) on Wikipedia"
+          ]
+        },
+        {
+          "title": "Looter",
+          "year": "2026",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Looter\" (2026) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Looter\" (2026) on Wikipedia"
+          ]
+        },
+        {
+          "title": "Yeh Jawaani Hai Deewani",
+          "year": "2013",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer 7d9nGTpNz6M: metadata unavailable",
+          "failures": [
+            "trailer 7d9nGTpNz6M: metadata unavailable",
+            "trailer MTgUXxT9JLU: metadata unavailable",
+            "trailer Rbp2XUSeUNE: metadata unavailable",
+            "trailer 6kI2tBCLwRo: metadata unavailable"
+          ]
+        },
+        {
+          "title": "Welcome",
+          "year": "2007",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer MIfMuGSIzag: metadata unavailable",
+          "failures": [
+            "trailer MIfMuGSIzag: metadata unavailable",
+            "trailer QJCMdzuLG0I: metadata unavailable",
+            "trailer DUC_5LbydqU: metadata unavailable",
+            "trailer dEjN98Io4gs: metadata unavailable"
+          ]
+        },
+        {
+          "title": "Shivam",
+          "year": "2015",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer BAi8Ea9ftls: metadata unavailable",
+          "failures": [
+            "trailer BAi8Ea9ftls: metadata unavailable",
+            "trailer xxQ1gneLvms: metadata unavailable",
+            "trailer CawptvcOZuc: metadata unavailable",
+            "trailer rWrKQbJTtHc: metadata unavailable"
+          ]
+        },
+        {
+          "title": "Joker",
+          "year": "2012",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer BH6bwSr6S6A: metadata unavailable",
+          "failures": [
+            "trailer BH6bwSr6S6A: metadata unavailable",
+            "trailer R_oWBKrFC2c: metadata unavailable",
+            "trailer zAGVQLHvwOY: metadata unavailable",
+            "trailer t433PEQGErc: metadata unavailable"
+          ]
+        },
+        {
+          "title": "B.A. Pass",
+          "year": "2012",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer UOZVJNBd8MI: Sign in to confirm your age; video is not playable",
+          "failures": [
+            "trailer UOZVJNBd8MI: Sign in to confirm your age; video is not playable",
+            "trailer MM2f4fTY_GI: metadata unavailable",
+            "trailer 2IEAOKoiDNs: metadata unavailable"
+          ]
+        },
+        {
+          "title": "Dabangg 2",
+          "year": "2012",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer 7nPN1M9zVcI: metadata unavailable",
+          "failures": [
+            "trailer 7nPN1M9zVcI: metadata unavailable",
+            "trailer uZD7ziPpYHc: metadata unavailable",
+            "trailer wfDaydrMwwg: metadata unavailable",
+            "trailer a2Dzc7ENj88: metadata unavailable"
+          ]
+        },
+        {
+          "title": "Ghost 2012",
+          "year": "2012",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Ghost 2012\" (2012) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Ghost 2012\" (2012) on Wikipedia"
+          ]
+        },
+        {
+          "title": "Bodyguard",
+          "year": "2011",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer FzlWYkckA24: metadata unavailable",
+          "failures": [
+            "trailer FzlWYkckA24: metadata unavailable",
+            "trailer sJaKwNPKLwI: metadata unavailable",
+            "trailer tLfLU6-9lxY: metadata unavailable",
+            "trailer 4JFRdJTszRM: metadata unavailable"
+          ]
+        },
+        {
+          "title": "Rab Ne Bana Di Jodi",
+          "year": "2008",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer eBi8syxPd14: metadata unavailable",
+          "failures": [
+            "trailer eBi8syxPd14: metadata unavailable",
+            "trailer E9XJGUEecyE: metadata unavailable",
+            "trailer s5AV_qtMuLQ: metadata unavailable",
+            "trailer QB2fZsBZGYs: metadata unavailable"
+          ]
+        },
+        {
+          "title": "Chamku",
+          "year": "2008",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer nBFIdOUcrRY: metadata unavailable",
+          "failures": [
+            "trailer nBFIdOUcrRY: metadata unavailable",
+            "trailer BfhJosZsQak: metadata unavailable",
+            "trailer xIpEkFuQehM: metadata unavailable"
+          ]
+        }
+      ]
+    },
     {
       "id": "mxzin4yg-mse13f",
       "kind": "publish",
