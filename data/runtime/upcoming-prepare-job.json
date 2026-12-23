@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T06:00:56.157Z",
   "now": "2026-12-23T06:00:56.157Z",
-  "updatedAt": "2026-12-23T06:28:57.058Z",
-  "expiresAt": "2026-12-23T06:48:57.058Z",
+  "updatedAt": "2026-12-23T06:29:13.454Z",
+  "expiresAt": "2026-12-23T06:49:13.454Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 7,
   "wantFromModel": 15,
@@ -1715,7 +1715,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Te3n",
       "year": "2016",
@@ -1748,7 +1748,19 @@
         "score": 110
       },
       "description": "Watch Full Movie on Prime Video:\nhttps://bit.ly/Te3n_AmazonPrimeVideo\n\nIt’s been 8 years since John Biswas (Amitabh Bachchan) lost his granddaughter, Angela, in a tragic kidnapping incident that scarred him & his wife Nancy forever. But eight years later, while the world has moved, John hasn’t given up his relentless quest for justice.\nHe continues to visit the police station where he’s shunned & ignored every day. The only person whose help he seeks is Martin Das (Nawazuddin Siddiqui), an ex-co"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "ipgVncZlU8g",
+        "title": "Te3n Full Movie | Amitabh Bachchan | Thriller | 8 Years Later… The Killer Returns",
+        "channel": "RelianceEntertainment",
+        "durationSeconds": 7752,
+        "score": 100
+      },
+      "minutes": 129
+    },
+    "itemId": "up-mxzq57bxx36z5h-te3n"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
