@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T06:00:56.157Z",
   "now": "2026-12-23T06:00:56.157Z",
-  "updatedAt": "2026-12-23T06:26:23.042Z",
-  "expiresAt": "2026-12-23T06:46:23.042Z",
+  "updatedAt": "2026-12-23T06:26:53.863Z",
+  "expiresAt": "2026-12-23T06:46:53.863Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 7,
   "wantFromModel": 15,
@@ -279,15 +279,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "2016 The End",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Mohenjo Daro",
       "year": "2016",
@@ -1302,7 +1293,8 @@
     "singhiskinng",
     "yuvvraaj",
     "aatank2",
-    "madaari"
+    "madaari",
+    "2016theend"
   ],
   "accepted": [
     {
@@ -1603,7 +1595,51 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "2016 The End",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "2016 The End",
+      "year": "2017",
+      "description": "2016 The End is a 2017 apocalyptic Hindi comedy film written, produced and directed by Jaideep Chopra. It stars Harshad Chopda, Priya Banerjee, Divyendu Sharma and Kiku Sharda.",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Jaideep Chopra",
+      "stars": "Harshad Chopda Priya Banerjee Divyendu Sharma Kiku Sharda"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "2016 The End",
+      "year": "2017",
+      "director": "Jaideep Chopra",
+      "stars": "Harshad Chopda Priya Banerjee Divyendu Sharma Kiku Sharda",
+      "overview": "2016 The End is a 2017 apocalyptic Hindi comedy film written, produced and directed by Jaideep Chopra. It stars Harshad Chopda, Priya Banerjee, Divyendu Sharma and Kiku Sharda.",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/2016_The_End",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/0/09/2016_The_End.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "SC19UH-pIdI",
+        "title": "2016 The End   Official Movie Trailer   Divyendu Sharma, Kiku Sharda, Priya Banerjee, Harshad Chopda",
+        "channel": "HD Movies",
+        "durationSeconds": 107,
+        "score": 110
+      },
+      "description": ""
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
