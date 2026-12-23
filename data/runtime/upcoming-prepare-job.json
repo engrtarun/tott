@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T03:30:56.654Z",
   "now": "2026-12-23T03:30:56.654Z",
-  "updatedAt": "2026-12-23T03:48:46.425Z",
-  "expiresAt": "2026-12-23T04:08:46.425Z",
+  "updatedAt": "2026-12-23T03:49:04.059Z",
+  "expiresAt": "2026-12-23T04:09:04.059Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 68,
       "accepted": 1,
-      "rejected": 40,
+      "rejected": 41,
       "published": 0,
       "failed": 0
     },
@@ -462,6 +462,18 @@
         "poster": "/api/artwork/posters/up-mxzksb9q1pqgn1-hamari-adhuri-kahani.jpg",
         "trailerVideoId": "h4u-tOc4pAY",
         "movieVideoId": "jV5trh1aYI0"
+      },
+      {
+        "title": "20TH Century Girl",
+        "year": "2022",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie bFfRNFMPeNo: embedding is disabled or video is paid/restricted",
+        "failures": [
+          "movie bFfRNFMPeNo: embedding is disabled or video is paid/restricted",
+          "movie 3PAMvpsa5-o: upload title has no explicit Full Movie marker; match score 55 is below the 65 threshold",
+          "movie zLEqTefwGQc: upload title has no explicit Full Movie marker; upload title looks like a \"Explanation\" clip, not the full movie; upload description admits it is not the full movie (\"story explained\"); runtime 49m is 41% of the verified 119m film runtime"
+        ],
+        "trailerVideoId": "KFS4_qevE7M"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1836,53 +1848,6 @@
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "20TH Century Girl",
-      "year": "",
-      "description": "",
-      "language": "Korean",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Korean"
-      ]
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "20TH Century Girl",
-      "year": "2022",
-      "description": "20th Century Girl (Korean: 20세기 소녀) is a South Korean coming-of-age romantic drama film written and directed by Bang Woo-ri in her feature film debut, starring Kim You-jung, Byeon Woo-seok, Park Jung-woo, and Roh Yoon-seo. The film depicts the friendship and love between high-schoolers in 1999. It was released on…",
-      "language": "Korean",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Korean"
-      ],
-      "director": "Bang Woo-ri"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "20th Century Girl",
-      "year": "2022",
-      "runtimeMinutes": 119,
-      "director": "Bang Woo-ri",
-      "overview": "20th Century Girl (Korean: 20세기 소녀) is a South Korean coming-of-age romantic drama film written and directed by Bang Woo-ri in her feature film debut, starring Kim You-jung, Byeon Woo-seok, Park Jung-woo, and Roh Yoon-seo. The film depicts the friendship and love between high-schoolers in 1999. It was released on…",
-      "language": "Korean",
-      "url": "https://en.wikipedia.org/wiki/20th_Century_Girl",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/4/4d/20th_Century_Girl.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "KFS4_qevE7M",
-        "title": "20th Century Girl | Official Trailer | Netflix [ENG SUB]",
-        "channel": "Netflix K-Content",
-        "durationSeconds": 105,
-        "score": 110
-      },
-      "description": "\"I want to see you in the 21st century\"\n\nWe were 17\nIt was first love at first sight\n\nThis fall, feel your heart beat again\n\n20TH CENTURY GIRL | October 21, only on Netflix\n\nSubscribe to The Swoon: https://bit.ly/2IiIXqV\nFollow The Swoon on Instagram: https://www.instagram.com/theswoonnetflix/\n\n#20thCenturyGirl #20세기소녀 #KimYoujung #TheSwoon #Kdrama\n\n\nABOUT THE SWOON\n\nWelcome to The Swoon, your all-access pass behind the scenes of your favorite Korean and Asian dramas. Get up close and personal w"
-    }
-  },
+  "pending": null,
   "phase": "candidates"
 }
