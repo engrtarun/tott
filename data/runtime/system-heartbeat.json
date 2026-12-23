@@ -1,32 +1,24 @@
 {
-  "lastTickAt": "2026-12-23T04:00:11.848Z",
+  "lastTickAt": "2026-12-23T06:05:08.850Z",
   "lastOkAt": "2026-12-23T04:00:11.848Z",
-  "lastTickOk": true,
+  "lastTickOk": false,
   "lastSource": "cloudflare-cron",
-  "lastTrigger": "maintenance",
-  "lastDurationMs": 3677,
+  "lastTrigger": "tick",
+  "lastDurationMs": 253198,
   "lastTasks": [
     {
-      "name": "hero",
+      "name": "publish",
       "ok": true,
-      "skipped": true,
-      "durationMs": 2241,
-      "note": "Last refresh completed recently; next automatic refresh in about 9h 1m."
+      "durationMs": 503,
+      "note": "published 0, failed 0, status ok"
     },
     {
-      "name": "movies",
-      "ok": true,
-      "skipped": true,
-      "durationMs": 1006,
-      "note": "Last link check was under 20 hours ago."
-    },
-    {
-      "name": "digest",
-      "ok": true,
-      "skipped": true,
-      "durationMs": 430,
-      "note": "Ops brief was generated under 20 hours ago."
+      "name": "prepare",
+      "ok": false,
+      "durationMs": 252695,
+      "note": "job mxzq57bx-x36z5h",
+      "error": "paused at step 11 (will resume next tick): timeout after 90000ms"
     }
   ],
-  "updatedAt": "2026-12-23T04:00:11.848Z"
+  "updatedAt": "2026-12-23T06:05:08.850Z"
 }
