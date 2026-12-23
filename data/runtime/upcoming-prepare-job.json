@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T06:00:56.157Z",
   "now": "2026-12-23T06:00:56.157Z",
-  "updatedAt": "2026-12-23T06:01:21.276Z",
-  "expiresAt": "2026-12-23T06:21:21.276Z",
+  "updatedAt": "2026-12-23T06:01:40.292Z",
+  "expiresAt": "2026-12-23T06:21:40.292Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 7,
   "wantFromModel": 15,
@@ -24,12 +24,22 @@
     "summary": {
       "requested": 7,
       "proposed": 3,
-      "accepted": 0,
+      "accepted": 1,
       "rejected": 0,
       "published": 0,
       "failed": 0
     },
-    "items": [],
+    "items": [
+      {
+        "title": "Chalti Ka Naam Gaadi",
+        "year": "1958",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 105) and free/embeddable full movie (164m, score 100)",
+        "poster": "/api/artwork/posters/up-mxzq57bxx36z5h-chalti-ka-naam-gaadi.jpg",
+        "trailerVideoId": "o3g1AIJxxHg",
+        "movieVideoId": "wbSnQMwtZX8"
+      }
+    ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
@@ -956,7 +966,59 @@
   "processedKeys": [
     "chaltikanaamgaadi"
   ],
-  "accepted": [],
+  "accepted": [
+    {
+      "id": "up-mxzq57bxx36z5h-chalti-ka-naam-gaadi",
+      "title": "Chalti Ka Naam Gaadi",
+      "year": "1958",
+      "description": "Chalti Ka Naam Gaadi (transl. That which moves is called a car) is a 1958 Indian musical comedy film directed by Satyen Bose. Starring Madhubala with the Ganguly brothers —Ashok Kumar, Anoop Kumar, and Kishore Kumar— the film revolves around a middle-aged man who resents women due to some misunderstandings and forbids…",
+      "language": "Hindi",
+      "genre": "Comedy",
+      "quality": "720p",
+      "tags": [],
+      "director": "Satyen Bose",
+      "stars": "Ashok Kumar Madhubala Anoop Kumar Kishore Kumar",
+      "poster": "/api/artwork/posters/up-mxzq57bxx36z5h-chalti-ka-naam-gaadi.jpg",
+      "trailerVideoId": "o3g1AIJxxHg",
+      "movieVideoId": "wbSnQMwtZX8",
+      "publishAt": "2026-12-24T02:30:00.000Z",
+      "preparedAt": "2026-12-23T06:00:56.157Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxzq57bxx36z5h-chalti-ka-naam-gaadi.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from imdb reference (990x1513)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://m.media-amazon.com/images/M/MV5BMjcxNGMwMTctMjhkNi00MWU5LWIwMjAtZjg1MDk0MmY2MDhlXkEyXkFqcGc@._V1_.jpg"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "o3g1AIJxxHg",
+          "title": "Chalti Ka Naam Gaadi Trailer | 1958",
+          "channel": "blackwhitebollywood",
+          "durationSeconds": 75,
+          "score": 105
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "wbSnQMwtZX8",
+          "title": "Chalti Ka Naam Gaadi (1958) Full Comedy Movie HD Color | चलती का नाम गाड़ी | Kishore Kumar,Madhubala.",
+          "channel": "Gold Vintage",
+          "durationSeconds": 9863,
+          "score": 100
+        }
+      }
+    }
+  ],
   "usedVideoIds": [
     "Kz-ymKdSMTQ",
     "EfNAOr9pg8Q",
@@ -1033,71 +1095,13 @@
     "4zu4blN745A",
     "FVE439h9FK0",
     "h4u-tOc4pAY",
-    "jV5trh1aYI0"
+    "jV5trh1aYI0",
+    "o3g1AIJxxHg",
+    "wbSnQMwtZX8"
   ],
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Chalti Ka Naam Gaadi",
-      "year": "1958",
-      "description": "Three carefree brothers run a garage and fall in love, leading to comic mishaps and heartfelt moments.",
-      "language": "Hindi",
-      "genre": "Comedy",
-      "quality": "720p",
-      "tags": [],
-      "director": "Satyen Bose",
-      "stars": "Kishore Kumar, Madhubala, Ashok Kumar"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Chalti Ka Naam Gaadi",
-      "year": "1958",
-      "description": "Chalti Ka Naam Gaadi (transl. That which moves is called a car) is a 1958 Indian musical comedy film directed by Satyen Bose. Starring Madhubala with the Ganguly brothers —Ashok Kumar, Anoop Kumar, and Kishore Kumar— the film revolves around a middle-aged man who resents women due to some misunderstandings and forbids…",
-      "language": "Hindi",
-      "genre": "Comedy",
-      "quality": "720p",
-      "tags": [],
-      "director": "Satyen Bose",
-      "stars": "Ashok Kumar Madhubala Anoop Kumar Kishore Kumar"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Chalti Ka Naam Gaadi",
-      "year": "1958",
-      "runtimeMinutes": 173,
-      "director": "Satyen Bose",
-      "stars": "Ashok Kumar Madhubala Anoop Kumar Kishore Kumar",
-      "overview": "Chalti Ka Naam Gaadi (transl. That which moves is called a car) is a 1958 Indian musical comedy film directed by Satyen Bose. Starring Madhubala with the Ganguly brothers —Ashok Kumar, Anoop Kumar, and Kishore Kumar— the film revolves around a middle-aged man who resents women due to some misunderstandings and forbids…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Chalti_Ka_Naam_Gaadi",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/5/5e/Chalti_ka_Naam_Gaadi.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "o3g1AIJxxHg",
-        "title": "Chalti Ka Naam Gaadi Trailer | 1958",
-        "channel": "blackwhitebollywood",
-        "durationSeconds": 75,
-        "score": 105
-      },
-      "description": "Trailer of the classic rom com Chalti Ka Naam Gaadi released in 1958 starring Madhubala, Kishore Kumar, Anup Kumar and Ashok Kumar. Fan Made trailer by @blackwhitebollywood\n\nfollow @blackwhitebollywood on instagram for more."
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "wbSnQMwtZX8",
-        "title": "Chalti Ka Naam Gaadi (1958) Full Comedy Movie HD Color | चलती का नाम गाड़ी | Kishore Kumar,Madhubala.",
-        "channel": "Gold Vintage",
-        "durationSeconds": 9863,
-        "score": 100
-      },
-      "minutes": 164
-    },
-    "itemId": "up-mxzq57bxx36z5h-chalti-ka-naam-gaadi"
-  },
+  "pending": null,
   "phase": "candidates"
 }
