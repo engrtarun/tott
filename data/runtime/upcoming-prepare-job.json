@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T06:00:56.157Z",
   "now": "2026-12-23T06:00:56.157Z",
-  "updatedAt": "2026-12-23T06:01:40.292Z",
-  "expiresAt": "2026-12-23T06:21:40.292Z",
+  "updatedAt": "2026-12-23T06:01:57.627Z",
+  "expiresAt": "2026-12-23T06:21:57.627Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 7,
   "wantFromModel": 15,
@@ -43,19 +43,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "The Lion King",
-      "year": "1994",
-      "description": "A young lion prince flees his kingdom after his father's death, only to return and claim his throne.",
-      "language": "English",
-      "genre": "Animation",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Roger Allers, Rob Minkoff",
-      "stars": "Matthew Broderick, James Earl Jones, Jeremy Irons"
-    },
     {
       "title": "Pyaasa",
       "year": "1957",
@@ -964,7 +951,8 @@
     "lionking"
   ],
   "processedKeys": [
-    "chaltikanaamgaadi"
+    "chaltikanaamgaadi",
+    "thelionking"
   ],
   "accepted": [
     {
@@ -1102,6 +1090,56 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "The Lion King",
+      "year": "1994",
+      "description": "A young lion prince flees his kingdom after his father's death, only to return and claim his throne.",
+      "language": "English",
+      "genre": "Animation",
+      "quality": "1080p",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "Roger Allers, Rob Minkoff",
+      "stars": "Matthew Broderick, James Earl Jones, Jeremy Irons"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "The Lion King",
+      "year": "1994",
+      "description": "The Lion King is a 1994 American animated musical drama film directed by Roger Allers and Rob Minkoff and written by Irene Mecchi, Jonathan Roberts, and Linda Woolverton. Produced by Walt Disney Feature Animation, it features an ensemble voice cast consisting of Matthew Broderick, James Earl Jones, Jeremy Irons…",
+      "language": "English",
+      "genre": "Animation",
+      "quality": "1080p",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "{{Plainlist| * Roger Allers * Rob Minkoff",
+      "stars": "Matthew Broderick, James Earl Jones, Jeremy Irons"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "The Lion King",
+      "year": "1994",
+      "runtimeMinutes": 88,
+      "director": "{{Plainlist| * Roger Allers * Rob Minkoff",
+      "overview": "The Lion King is a 1994 American animated musical drama film directed by Roger Allers and Rob Minkoff and written by Irene Mecchi, Jonathan Roberts, and Linda Woolverton. Produced by Walt Disney Feature Animation, it features an ensemble voice cast consisting of Matthew Broderick, James Earl Jones, Jeremy Irons…",
+      "language": "English",
+      "url": "https://en.wikipedia.org/wiki/The_Lion_King",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/3/3d/The_Lion_King_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "eHcZlPpNt0Q",
+        "title": "The Lion King (1994) Trailer #1 | Movieclips Classic Trailers",
+        "channel": "Rotten Tomatoes Classic Trailers",
+        "durationSeconds": 82,
+        "score": 105
+      },
+      "description": "Check out the official The Lion King (1994) trailer starring Jeremy Irons! Let us know what you think in the comments below.\n► Buy or Rent on FandangoNOW: https://www.fandangonow.com/details/movie/the-lion-king-1994/MMV5DF656708512A1C614278ED7DDB4F91FB?ele=searchresult&elc=the%20lion%20king&eli=0&eci=movies?cmp=MCYT_YouTube_Desc \n\nStarring: Matthew Broderick, Jeremy Irons, James Earl Jones\nDirected By: Roger Allers, Rob Minkoff\nSynopsis: A Lion cub crown prince is tricked by a treacherous uncle "
+    }
+  },
   "phase": "candidates"
 }
