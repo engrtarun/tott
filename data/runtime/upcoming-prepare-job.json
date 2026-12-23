@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T06:00:56.157Z",
   "now": "2026-12-23T06:00:56.157Z",
-  "updatedAt": "2026-12-23T06:28:53.209Z",
-  "expiresAt": "2026-12-23T06:48:53.209Z",
+  "updatedAt": "2026-12-23T06:28:57.058Z",
+  "expiresAt": "2026-12-23T06:48:57.058Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 7,
   "wantFromModel": 15,
@@ -306,15 +306,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Te3n",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Azhar",
       "year": "",
@@ -1305,7 +1296,8 @@
     "madaari",
     "2016theend",
     "mohenjodaro",
-    "force2016"
+    "force2016",
+    "te3n"
   ],
   "accepted": [
     {
@@ -1713,7 +1705,51 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Te3n",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Te3n",
+      "year": "2016",
+      "description": "Teen (stylised as Te3n; transl. 'Three') is a 2016 Indian Hindi-language thriller film written and directed by Ribhu Dasgupta. This remake of the 2013 South Korean film Montage stars Amitabh Bachchan, Nawazuddin Siddiqui, Sabyasachi Chakraborty, Padmavati Rao, and Vidya Balan in the lead roles. It was released on 10…",
+      "language": "Hindi",
+      "genre": "Film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Ribhu Dasgupta"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Te3n",
+      "year": "2016",
+      "runtimeMinutes": 136,
+      "director": "Ribhu Dasgupta",
+      "overview": "Teen (stylised as Te3n; transl. 'Three') is a 2016 Indian Hindi-language thriller film written and directed by Ribhu Dasgupta. This remake of the 2013 South Korean film Montage stars Amitabh Bachchan, Nawazuddin Siddiqui, Sabyasachi Chakraborty, Padmavati Rao, and Vidya Balan in the lead roles. It was released on 10…",
+      "language": "Hindi",
+      "genre": "Film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Te3n",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/20/Te3n_official_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "SeBCB5ERnps",
+        "title": "TE3N | Official Trailer | Amitabh Bachchan, Nawazuddin Siddiqui, Vidya Balan | Ribhu Dasgupta",
+        "channel": "RelianceEntertainment",
+        "durationSeconds": 143,
+        "score": 110
+      },
+      "description": "Watch Full Movie on Prime Video:\nhttps://bit.ly/Te3n_AmazonPrimeVideo\n\nIt’s been 8 years since John Biswas (Amitabh Bachchan) lost his granddaughter, Angela, in a tragic kidnapping incident that scarred him & his wife Nancy forever. But eight years later, while the world has moved, John hasn’t given up his relentless quest for justice.\nHe continues to visit the police station where he’s shunned & ignored every day. The only person whose help he seeks is Martin Das (Nawazuddin Siddiqui), an ex-co"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
