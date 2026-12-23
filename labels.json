@@ -1,0 +1,577 @@
+[
+  {
+    "name": "a11y",
+    "color": "f143ab",
+    "description": "Accessibility audit or fix"
+  },
+  {
+    "name": "accessibility",
+    "color": "f143ab",
+    "description": "Barrier affecting people with disabilities"
+  },
+  {
+    "name": "analytics",
+    "color": "ededed",
+    "description": "Usage metrics and reporting"
+  },
+  {
+    "name": "area/admin",
+    "color": "0075ca",
+    "description": "Admin Studio and /admin pages"
+  },
+  {
+    "name": "area/admin-assistant",
+    "color": "0075ca",
+    "description": "AdminAssistant chat, tools and proposals"
+  },
+  {
+    "name": "area/ai-providers",
+    "color": "0075ca",
+    "description": "lib/ai-providers.ts provider chain and model fallback"
+  },
+  {
+    "name": "area/api",
+    "color": "0075ca",
+    "description": "Next.js API route handlers"
+  },
+  {
+    "name": "area/artwork",
+    "color": "0075ca",
+    "description": "Poster, hero and squash artwork generation"
+  },
+  {
+    "name": "area/auth",
+    "color": "0075ca",
+    "description": "Admin auth gate, cookies and tokens"
+  },
+  {
+    "name": "area/catalog",
+    "color": "0075ca",
+    "description": "Movie catalogue data and validation"
+  },
+  {
+    "name": "area/config",
+    "color": "0075ca",
+    "description": "Settings store and environment configuration"
+  },
+  {
+    "name": "area/cron",
+    "color": "0075ca",
+    "description": "Scheduled jobs and tott-cron-scheduler"
+  },
+  {
+    "name": "area/data",
+    "color": "0075ca",
+    "description": "JSON catalogs and runtime state files"
+  },
+  {
+    "name": "area/dead-links",
+    "color": "0075ca",
+    "description": "Dead link detection and reupload repair"
+  },
+  {
+    "name": "area/deploy",
+    "color": "0075ca",
+    "description": "Cloudflare Pages, OpenNext and build output"
+  },
+  {
+    "name": "area/hero",
+    "color": "0075ca",
+    "description": "Hero slate automation and trailer verifier"
+  },
+  {
+    "name": "area/home",
+    "color": "0075ca",
+    "description": "Home rails and section ordering"
+  },
+  {
+    "name": "area/movie-player",
+    "color": "0075ca",
+    "description": "Player UX, gestures and keyboard shortcuts"
+  },
+  {
+    "name": "area/movies",
+    "color": "0075ca",
+    "description": "Movie detail pages and metadata"
+  },
+  {
+    "name": "area/posters",
+    "color": "0075ca",
+    "description": "MoviePosters 4K assets and resolution"
+  },
+  {
+    "name": "area/qwen-bridge",
+    "color": "0075ca",
+    "description": "scripts/qwen-bridge.py and Qwen session"
+  },
+  {
+    "name": "area/search",
+    "color": "0075ca",
+    "description": "Web search providers and discovery"
+  },
+  {
+    "name": "area/settings",
+    "color": "0075ca",
+    "description": "Admin settings UI and persistence"
+  },
+  {
+    "name": "area/testing",
+    "color": "0075ca",
+    "description": "Unit, integration and E2E test suites"
+  },
+  {
+    "name": "area/ui",
+    "color": "0075ca",
+    "description": "Shared components, styling and navigation"
+  },
+  {
+    "name": "area/upcoming",
+    "color": "0075ca",
+    "description": "Next on ToTT planner and release queue"
+  },
+  {
+    "name": "area/workers",
+    "color": "0075ca",
+    "description": "Cloudflare Workers bindings and handlers"
+  },
+  {
+    "name": "broken-link",
+    "color": "d73a4a",
+    "description": "Broken trailer, poster or external link"
+  },
+  {
+    "name": "bug",
+    "color": "d73a4a",
+    "description": "Something isn't working"
+  },
+  {
+    "name": "build",
+    "color": "fbca04",
+    "description": "Build or bundling failure"
+  },
+  {
+    "name": "cache",
+    "color": "ededed",
+    "description": "Caching, stale data or invalidation"
+  },
+  {
+    "name": "ci/actions",
+    "color": "1d76db",
+    "description": ".github/workflows automation"
+  },
+  {
+    "name": "ci/codeql",
+    "color": "1d76db",
+    "description": "CodeQL code scanning"
+  },
+  {
+    "name": "ci/deploy",
+    "color": "1d76db",
+    "description": "Deployment pipeline and pages:build"
+  },
+  {
+    "name": "ci/hero-refresh",
+    "color": "1d76db",
+    "description": "update-hero-trailers workflow"
+  },
+  {
+    "name": "ci/lint",
+    "color": "1d76db",
+    "description": "ESLint and TypeScript checks"
+  },
+  {
+    "name": "ci/monitor-links",
+    "color": "1d76db",
+    "description": "monitor-movie-links workflow"
+  },
+  {
+    "name": "ci/skip-ci",
+    "color": "1d76db",
+    "description": "[Skip CI] chore and queue-lock commits"
+  },
+  {
+    "name": "ci/tests",
+    "color": "1d76db",
+    "description": "npm test / node:test coverage"
+  },
+  {
+    "name": "dependencies",
+    "color": "0366d6",
+    "description": "Pull requests that update a dependency file"
+  },
+  {
+    "name": "design",
+    "color": "d876e3",
+    "description": "Visual design or layout work"
+  },
+  {
+    "name": "discussion",
+    "color": "7057ff",
+    "description": "Feature request, proposal or open discussion"
+  },
+  {
+    "name": "documentation",
+    "color": "0075ca",
+    "description": "Improvements or additions to documentation"
+  },
+  {
+    "name": "duplicate",
+    "color": "cfd3d7",
+    "description": "This issue or pull request already exists"
+  },
+  {
+    "name": "enhancement",
+    "color": "a2eeef",
+    "description": "New feature or request"
+  },
+  {
+    "name": "error-handling",
+    "color": "ededed",
+    "description": "Error paths, retries and fallbacks"
+  },
+  {
+    "name": "good first issue",
+    "color": "7057ff",
+    "description": "Good for newcomers"
+  },
+  {
+    "name": "help wanted",
+    "color": "008672",
+    "description": "Extra attention is needed"
+  },
+  {
+    "name": "hindi",
+    "color": "0e8a16",
+    "description": "Hindi trailers, dubs or language rules"
+  },
+  {
+    "name": "i18n",
+    "color": "ededed",
+    "description": "Localization and language handling"
+  },
+  {
+    "name": "invalid",
+    "color": "e4e669",
+    "description": "This doesn't seem right"
+  },
+  {
+    "name": "javascript",
+    "color": "168700",
+    "description": "Pull requests that update javascript code"
+  },
+  {
+    "name": "mobile",
+    "color": "5319e7",
+    "description": "Mobile layout and touch UX"
+  },
+  {
+    "name": "needs:approval",
+    "color": "d876e3",
+    "description": "Requires maintainer approval before merge"
+  },
+  {
+    "name": "needs:compliance",
+    "color": "d876e3",
+    "description": "Must meet issue/PR standards"
+  },
+  {
+    "name": "needs:issue",
+    "color": "d876e3",
+    "description": "Linked issue required"
+  },
+  {
+    "name": "needs:repro",
+    "color": "d876e3",
+    "description": "Minimal reproduction required"
+  },
+  {
+    "name": "needs:title",
+    "color": "d876e3",
+    "description": "Descriptive title required"
+  },
+  {
+    "name": "needs:verification",
+    "color": "d876e3",
+    "description": "Live E2E verification required"
+  },
+  {
+    "name": "performance",
+    "color": "fbca04",
+    "description": "Loading speed, Core Web Vitals or memory"
+  },
+  {
+    "name": "platform/android",
+    "color": "5319e7",
+    "description": "Android / mobile browsers"
+  },
+  {
+    "name": "platform/cloudflare-pages",
+    "color": "5319e7",
+    "description": "Cloudflare Pages deployment"
+  },
+  {
+    "name": "platform/ios",
+    "color": "5319e7",
+    "description": "iOS / Safari"
+  },
+  {
+    "name": "platform/linux",
+    "color": "5319e7",
+    "description": "Linux"
+  },
+  {
+    "name": "platform/macos",
+    "color": "5319e7",
+    "description": "macOS"
+  },
+  {
+    "name": "platform/render",
+    "color": "5319e7",
+    "description": "Render sidecar (qwen-bridge)"
+  },
+  {
+    "name": "platform/windows",
+    "color": "5319e7",
+    "description": "Windows / local dev"
+  },
+  {
+    "name": "platform/wsl",
+    "color": "5319e7",
+    "description": "Windows Subsystem for Linux"
+  },
+  {
+    "name": "priority/critical",
+    "color": "b60205",
+    "description": "Blocks core site or deployment"
+  },
+  {
+    "name": "priority/high",
+    "color": "b60205",
+    "description": "Schedule in the current cycle"
+  },
+  {
+    "name": "priority/low",
+    "color": "b60205",
+    "description": "Nice to have when time permits"
+  },
+  {
+    "name": "priority/medium",
+    "color": "b60205",
+    "description": "Schedule after high priority work"
+  },
+  {
+    "name": "provider/copilot",
+    "color": "0e8a16",
+    "description": "GitHub / Microsoft Copilot SDK"
+  },
+  {
+    "name": "provider/deepseek",
+    "color": "0e8a16",
+    "description": "DeepSeek API adapter"
+  },
+  {
+    "name": "provider/gemini",
+    "color": "0e8a16",
+    "description": "Gemini API / OpenAI compatibility"
+  },
+  {
+    "name": "provider/grok",
+    "color": "0e8a16",
+    "description": "xAI Grok API"
+  },
+  {
+    "name": "provider/groq",
+    "color": "0e8a16",
+    "description": "Groq provider chain"
+  },
+  {
+    "name": "provider/openai-chatgpt",
+    "color": "0e8a16",
+    "description": "OpenAI / ChatGPT API"
+  },
+  {
+    "name": "provider/openrouter",
+    "color": "0e8a16",
+    "description": "OpenRouter provider"
+  },
+  {
+    "name": "provider/pollinations",
+    "color": "0e8a16",
+    "description": "Pollinations keyless fallback"
+  },
+  {
+    "name": "provider/qwen",
+    "color": "0e8a16",
+    "description": "Qwen bridge and DashScope"
+  },
+  {
+    "name": "question",
+    "color": "d876e3",
+    "description": "Further information is requested"
+  },
+  {
+    "name": "seo",
+    "color": "ededed",
+    "description": "Metadata, sitemaps and search visibility"
+  },
+  {
+    "name": "severity:critical",
+    "color": "d93f0b",
+    "description": "Production outage or data loss"
+  },
+  {
+    "name": "severity:high",
+    "color": "d93f0b",
+    "description": "Major functionality or security impact"
+  },
+  {
+    "name": "severity:low",
+    "color": "d93f0b",
+    "description": "Minor or cosmetic impact"
+  },
+  {
+    "name": "severity:medium",
+    "color": "d93f0b",
+    "description": "Moderate user-facing impact"
+  },
+  {
+    "name": "status/blocked",
+    "color": "7057ff",
+    "description": "Work cannot proceed until dependency clears"
+  },
+  {
+    "name": "status/done",
+    "color": "7057ff",
+    "description": "Implemented and verified"
+  },
+  {
+    "name": "status/in-progress",
+    "color": "7057ff",
+    "description": "Actively being worked on"
+  },
+  {
+    "name": "status/in-review",
+    "color": "7057ff",
+    "description": "Ready for or under review"
+  },
+  {
+    "name": "status/needs-design",
+    "color": "7057ff",
+    "description": "Design decision required before coding"
+  },
+  {
+    "name": "status/needs-info",
+    "color": "7057ff",
+    "description": "More information requested from reporter"
+  },
+  {
+    "name": "status/needs-repro",
+    "color": "7057ff",
+    "description": "Reproduction steps not yet confirmed"
+  },
+  {
+    "name": "status/needs-triage",
+    "color": "7057ff",
+    "description": "Awaiting initial triage"
+  },
+  {
+    "name": "status/regression",
+    "color": "7057ff",
+    "description": "Previously working behaviour broke"
+  },
+  {
+    "name": "status/reproduced",
+    "color": "7057ff",
+    "description": "Issue confirmed locally or in production"
+  },
+  {
+    "name": "status/stale",
+    "color": "7057ff",
+    "description": "No activity for an extended period"
+  },
+  {
+    "name": "status/triaging",
+    "color": "7057ff",
+    "description": "Currently being triaged"
+  },
+  {
+    "name": "status/verified",
+    "color": "7057ff",
+    "description": "Verified on live deployment"
+  },
+  {
+    "name": "status/wontfix",
+    "color": "7057ff",
+    "description": "Will not be worked on"
+  },
+  {
+    "name": "telemetry",
+    "color": "ededed",
+    "description": "Logging, traces and observability"
+  },
+  {
+    "name": "type/bug",
+    "color": "d73a4a",
+    "description": "Something is broken"
+  },
+  {
+    "name": "type/chore",
+    "color": "d73a4a",
+    "description": "Maintenance with no user-facing change"
+  },
+  {
+    "name": "type/docs",
+    "color": "d73a4a",
+    "description": "Documentation additions or fixes"
+  },
+  {
+    "name": "type/feature",
+    "color": "d73a4a",
+    "description": "New behaviour or an improvement"
+  },
+  {
+    "name": "type/perf",
+    "color": "d73a4a",
+    "description": "Performance issue or optimization"
+  },
+  {
+    "name": "type/refactor",
+    "color": "d73a4a",
+    "description": "Internal restructuring without behaviour change"
+  },
+  {
+    "name": "type/security",
+    "color": "d73a4a",
+    "description": "Security hardening or vulnerability"
+  },
+  {
+    "name": "type/support",
+    "color": "d73a4a",
+    "description": "Question, setup or account help"
+  },
+  {
+    "name": "ux",
+    "color": "d876e3",
+    "description": "User experience and interaction polish"
+  },
+  {
+    "name": "verification",
+    "color": "0e8a16",
+    "description": "Requires local or live verification"
+  },
+  {
+    "name": "web-security",
+    "color": "b60205",
+    "description": "SSRF, secrets, XSS or auth hardening"
+  },
+  {
+    "name": "wontfix",
+    "color": "ffffff",
+    "description": "This will not be worked on"
+  },
+  {
+    "name": "youtube",
+    "color": "ff0000",
+    "description": "YouTube embeds, oEmbed and API rules"
+  }
+]
