@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T03:30:56.654Z",
   "now": "2026-12-23T03:30:56.654Z",
-  "updatedAt": "2026-12-23T03:33:13.012Z",
-  "expiresAt": "2026-12-23T03:53:13.012Z",
+  "updatedAt": "2026-12-23T03:33:17.922Z",
+  "expiresAt": "2026-12-23T03:53:17.922Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 36,
       "accepted": 0,
-      "rejected": 23,
+      "rejected": 24,
       "published": 0,
       "failed": 0
     },
@@ -279,20 +279,20 @@
           "trailer 9AX6aXFdTkc: metadata unavailable",
           "trailer N4e0QrsV15Q: metadata unavailable"
         ]
+      },
+      {
+        "title": "Bobby Deol Action CHAMKU 2008",
+        "year": "2008",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Bobby Deol Action CHAMKU 2008\" (2008) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Bobby Deol Action CHAMKU 2008\" (2008) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Bobby Deol Action CHAMKU 2008",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Shahid Kapoor Superhit Dil Maange More 2004",
       "year": "2004",
@@ -1339,7 +1339,8 @@
     "chamku",
     "dilmaangemore",
     "godtussigreatho",
-    "heroes"
+    "heroes",
+    "bobbydeolactionchamku2008"
   ],
   "accepted": [],
   "usedVideoIds": [
