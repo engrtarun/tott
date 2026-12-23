@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T06:00:56.157Z",
   "now": "2026-12-23T06:00:56.157Z",
-  "updatedAt": "2026-12-23T06:03:39.042Z",
-  "expiresAt": "2026-12-23T06:23:39.042Z",
+  "updatedAt": "2026-12-23T06:15:59.696Z",
+  "expiresAt": "2026-12-23T06:35:59.696Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 7,
   "wantFromModel": 15,
@@ -61,15 +61,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Tamasha",
-      "year": "2015",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Guardian Force",
       "year": "",
@@ -1264,7 +1255,8 @@
   "processedKeys": [
     "chaltikanaamgaadi",
     "thelionking",
-    "pyaasa"
+    "pyaasa",
+    "tamasha"
   ],
   "accepted": [
     {
@@ -1511,7 +1503,52 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Tamasha",
+      "year": "2015",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Tamasha",
+      "year": "2015",
+      "description": "Tamasha (transl. Scene/Drama) is a 2015 Indian Hindi-language coming-of-age romantic drama film written and directed by Imtiaz Ali and produced by Sajid Nadiadwala from his studio, Nadiadwala Grandson Entertainment. It stars Ranbir Kapoor and Deepika Padukone. The film score and soundtrack album were composed by A. R.…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Imtiaz Ali",
+      "stars": "Ranbir Kapoor Deepika Padukone"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Tamasha",
+      "year": "2015",
+      "runtimeMinutes": 139,
+      "director": "Imtiaz Ali",
+      "stars": "Ranbir Kapoor Deepika Padukone",
+      "overview": "Tamasha (transl. Scene/Drama) is a 2015 Indian Hindi-language coming-of-age romantic drama film written and directed by Imtiaz Ali and produced by Sajid Nadiadwala from his studio, Nadiadwala Grandson Entertainment. It stars Ranbir Kapoor and Deepika Padukone. The film score and soundtrack album were composed by A. R.…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Tamasha_(2015_film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/0/0c/Tamasha_%28film_poster%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "o-e5eWVCzx8",
+        "title": "Tamasha Official Trailer #1 (2015) - Deepika Padukone, Ranbir Kapoor Movie HD",
+        "channel": "Rotten Tomatoes Trailers",
+        "durationSeconds": 173,
+        "score": 110
+      },
+      "description": "Subscribe to TRAILERS: http://bit.ly/sxaw6h\nSubscribe to COMING SOON: http://bit.ly/H2vZUn\nLike us on FACEBOOK: http://bit.ly/1QyRMsE\nFollow us on TWITTER: http://bit.ly/1ghOWmt\nTamasha Official Trailer #1 (2015) - Deepika Padukone, Ranbir Kapoor Movie HD\n\nTara (Deepika Padukone), a young Indian girl finds herself stranded on the French island of Corsica after she loses all her possessions.  In this time of distress, she meets Ved (Ranbir Kapoor) an Indian backpacker who extends to help her. Ved"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
