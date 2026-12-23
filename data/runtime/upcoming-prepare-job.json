@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T06:00:56.157Z",
   "now": "2026-12-23T06:00:56.157Z",
-  "updatedAt": "2026-12-23T06:27:32.096Z",
-  "expiresAt": "2026-12-23T06:47:32.096Z",
+  "updatedAt": "2026-12-23T06:27:49.324Z",
+  "expiresAt": "2026-12-23T06:47:49.324Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 7,
   "wantFromModel": 15,
@@ -288,15 +288,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Mohenjo Daro",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Force 2016",
       "year": "2016",
@@ -1303,7 +1294,8 @@
     "yuvvraaj",
     "aatank2",
     "madaari",
-    "2016theend"
+    "2016theend",
+    "mohenjodaro"
   ],
   "accepted": [
     {
@@ -1658,7 +1650,50 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Mohenjo Daro",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Mohenjo Daro",
+      "year": "2016",
+      "description": "Mohenjo Daro is a 2016 Indian Hindi-language period action-adventure film written and directed by Ashutosh Gowariker. It was produced by Siddharth Roy Kapur for UTV Motion Pictures and The Walt Disney Company India and Sunita Gowariker for Ashutosh Gowariker Productions (AGPPL), and stars Hrithik Roshan and Pooja…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Ashutosh Gowariker"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Mohenjo Daro",
+      "year": "2016",
+      "runtimeMinutes": 169,
+      "director": "Ashutosh Gowariker",
+      "overview": "Mohenjo Daro is a 2016 Indian Hindi-language period action-adventure film written and directed by Ashutosh Gowariker. It was produced by Siddharth Roy Kapur for UTV Motion Pictures and The Walt Disney Company India and Sunita Gowariker for Ashutosh Gowariker Productions (AGPPL), and stars Hrithik Roshan and Pooja…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Mohenjo_Daro_(film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/e/e4/Mohenjo_Daro_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "UPZ5FKEB02I",
+        "title": "Mohenjo Daro | Official Trailer | Hrithik Roshan & Pooja Hegde | In Cinemas Aug 12",
+        "channel": "UTV Motion Pictures",
+        "durationSeconds": 211,
+        "score": 110
+      },
+      "description": "UTV Motion Pictures and Ashutosh Gowariker Productions Present Mohenjo Daro starring Hrithik Roshan and Pooja Hegde The film is directed by Ashutosh Gowariker and releases on August 12, 2016. \n\nDuring the Pre-historic Indus Valley, in 2016 BC, the evil greed of a man is about to destroy one of the oldest cities in the ancient world, Mohenjo Daro. A young indigo farmer, Sarman, enters the city and meets Chaani, the daughter of the Priest, predicted to be the Origin of a New Society. Sarman, in hi"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
