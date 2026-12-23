@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T06:00:56.157Z",
   "now": "2026-12-23T06:00:56.157Z",
-  "updatedAt": "2026-12-23T06:02:16.085Z",
-  "expiresAt": "2026-12-23T06:22:16.085Z",
+  "updatedAt": "2026-12-23T06:02:28.572Z",
+  "expiresAt": "2026-12-23T06:22:28.572Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 7,
   "wantFromModel": 15,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 7,
       "proposed": 3,
-      "accepted": 1,
+      "accepted": 2,
       "rejected": 0,
       "published": 0,
       "failed": 0
@@ -38,6 +38,15 @@
         "poster": "/api/artwork/posters/up-mxzq57bxx36z5h-chalti-ka-naam-gaadi.jpg",
         "trailerVideoId": "o3g1AIJxxHg",
         "movieVideoId": "wbSnQMwtZX8"
+      },
+      {
+        "title": "The Lion King",
+        "year": "1994",
+        "action": "scheduled",
+        "reason": "Verified official portrait fallback poster (imdb 1995x2964), trailer (score 105) and free/embeddable full movie (86m, score 95)",
+        "poster": "/api/artwork/posters/up-mxzq57bxx36z5h-the-lion-king.jpg",
+        "trailerVideoId": "eHcZlPpNt0Q",
+        "movieVideoId": "hkqJVl_Ipr8"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1005,6 +1014,60 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-mxzq57bxx36z5h-the-lion-king",
+      "title": "The Lion King",
+      "year": "1994",
+      "description": "The Lion King is a 1994 American animated musical drama film directed by Roger Allers and Rob Minkoff and written by Irene Mecchi, Jonathan Roberts, and Linda Woolverton. Produced by Walt Disney Feature Animation, it features an ensemble voice cast consisting of Matthew Broderick, James Earl Jones, Jeremy Irons…",
+      "language": "English",
+      "genre": "Animation",
+      "quality": "1080p",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "{{Plainlist| * Roger Allers * Rob Minkoff",
+      "stars": "Matthew Broderick, James Earl Jones, Jeremy Irons",
+      "poster": "/api/artwork/posters/up-mxzq57bxx36z5h-the-lion-king.jpg",
+      "trailerVideoId": "eHcZlPpNt0Q",
+      "movieVideoId": "hkqJVl_Ipr8",
+      "publishAt": "2026-12-24T02:30:00.000Z",
+      "preparedAt": "2026-12-23T06:00:56.157Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxzq57bxx36z5h-the-lion-king.jpg",
+          "source": "imdb",
+          "note": "official imdb 1995x2964 portrait poster (quality 82/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 1995,
+          "height": 2964,
+          "reference": "https://m.media-amazon.com/images/M/MV5BZGRiZDZhZjItM2M3ZC00Y2IyLTk3Y2MtMWY5YjliNDFkZTJlXkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "eHcZlPpNt0Q",
+          "title": "The Lion King (1994) Trailer #1 | Movieclips Classic Trailers",
+          "channel": "Rotten Tomatoes Classic Trailers",
+          "durationSeconds": 82,
+          "score": 105
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "hkqJVl_Ipr8",
+          "title": "The lion king full movie in hindi dubbed",
+          "channel": "NV Movies HD",
+          "durationSeconds": 5157,
+          "score": 95
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1085,73 +1148,14 @@
     "h4u-tOc4pAY",
     "jV5trh1aYI0",
     "o3g1AIJxxHg",
-    "wbSnQMwtZX8"
+    "wbSnQMwtZX8",
+    "eHcZlPpNt0Q",
+    "hkqJVl_Ipr8"
   ],
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "The Lion King",
-      "year": "1994",
-      "description": "A young lion prince flees his kingdom after his father's death, only to return and claim his throne.",
-      "language": "English",
-      "genre": "Animation",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Roger Allers, Rob Minkoff",
-      "stars": "Matthew Broderick, James Earl Jones, Jeremy Irons"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "The Lion King",
-      "year": "1994",
-      "description": "The Lion King is a 1994 American animated musical drama film directed by Roger Allers and Rob Minkoff and written by Irene Mecchi, Jonathan Roberts, and Linda Woolverton. Produced by Walt Disney Feature Animation, it features an ensemble voice cast consisting of Matthew Broderick, James Earl Jones, Jeremy Irons…",
-      "language": "English",
-      "genre": "Animation",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "{{Plainlist| * Roger Allers * Rob Minkoff",
-      "stars": "Matthew Broderick, James Earl Jones, Jeremy Irons"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "The Lion King",
-      "year": "1994",
-      "runtimeMinutes": 88,
-      "director": "{{Plainlist| * Roger Allers * Rob Minkoff",
-      "overview": "The Lion King is a 1994 American animated musical drama film directed by Roger Allers and Rob Minkoff and written by Irene Mecchi, Jonathan Roberts, and Linda Woolverton. Produced by Walt Disney Feature Animation, it features an ensemble voice cast consisting of Matthew Broderick, James Earl Jones, Jeremy Irons…",
-      "language": "English",
-      "url": "https://en.wikipedia.org/wiki/The_Lion_King",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/3/3d/The_Lion_King_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "eHcZlPpNt0Q",
-        "title": "The Lion King (1994) Trailer #1 | Movieclips Classic Trailers",
-        "channel": "Rotten Tomatoes Classic Trailers",
-        "durationSeconds": 82,
-        "score": 105
-      },
-      "description": "Check out the official The Lion King (1994) trailer starring Jeremy Irons! Let us know what you think in the comments below.\n► Buy or Rent on FandangoNOW: https://www.fandangonow.com/details/movie/the-lion-king-1994/MMV5DF656708512A1C614278ED7DDB4F91FB?ele=searchresult&elc=the%20lion%20king&eli=0&eci=movies?cmp=MCYT_YouTube_Desc \n\nStarring: Matthew Broderick, Jeremy Irons, James Earl Jones\nDirected By: Roger Allers, Rob Minkoff\nSynopsis: A Lion cub crown prince is tricked by a treacherous uncle "
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "hkqJVl_Ipr8",
-        "title": "The lion king full movie in hindi dubbed",
-        "channel": "NV Movies HD",
-        "durationSeconds": 5157,
-        "score": 95
-      },
-      "minutes": 86
-    },
-    "itemId": "up-mxzq57bxx36z5h-the-lion-king"
-  },
-  "phase": "candidates"
+  "pending": null,
+  "phase": "candidates",
+  "posterFallbackUsed": true
 }
