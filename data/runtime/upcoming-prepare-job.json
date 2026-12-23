@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T03:30:56.654Z",
   "now": "2026-12-23T03:30:56.654Z",
-  "updatedAt": "2026-12-23T03:34:00.963Z",
-  "expiresAt": "2026-12-23T03:54:00.963Z",
+  "updatedAt": "2026-12-23T03:34:06.295Z",
+  "expiresAt": "2026-12-23T03:54:06.295Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 36,
       "accepted": 0,
-      "rejected": 32,
+      "rejected": 33,
       "published": 0,
       "failed": 0
     },
@@ -368,20 +368,23 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Aatank 2\" (2016) on Wikipedia"
         ]
+      },
+      {
+        "title": "Mohenjo Daro",
+        "year": "2016",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer UPZ5FKEB02I: metadata unavailable",
+        "failures": [
+          "trailer UPZ5FKEB02I: metadata unavailable",
+          "trailer K8HgHNQoev0: metadata unavailable",
+          "trailer XlT-MmTwbJA: metadata unavailable",
+          "trailer ldQfh6lC8UE: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Mohenjo Daro",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Shivaay (शिवाय)",
       "year": "",
@@ -1356,7 +1359,8 @@
     "onetwothree",
     "chamkuhindiaction",
     "salmankhanhello2008",
-    "aatank2"
+    "aatank2",
+    "mohenjodaro"
   ],
   "accepted": [],
   "usedVideoIds": [
