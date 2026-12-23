@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T06:00:56.157Z",
   "now": "2026-12-23T06:00:56.157Z",
-  "updatedAt": "2026-12-23T06:21:03.178Z",
-  "expiresAt": "2026-12-23T06:41:03.178Z",
+  "updatedAt": "2026-12-23T06:21:35.086Z",
+  "expiresAt": "2026-12-23T06:41:35.086Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 7,
   "wantFromModel": 15,
@@ -25,7 +25,7 @@
       "requested": 7,
       "proposed": 33,
       "accepted": 4,
-      "rejected": 9,
+      "rejected": 10,
       "published": 0,
       "failed": 0
     },
@@ -156,20 +156,21 @@
           "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
           "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
         ]
+      },
+      {
+        "title": "God Tussi Great Ho",
+        "year": "2008",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+        "failures": [
+          "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+          "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "God Tussi Great Ho",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Chamku",
       "year": "2008",
@@ -1280,7 +1281,8 @@
     "avengersdoomsday",
     "shahid",
     "joker",
-    "oyeluckyluckyoye"
+    "oyeluckyluckyoye",
+    "godtussigreatho"
   ],
   "accepted": [
     {
