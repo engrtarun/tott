@@ -12,11 +12,13 @@
 import catalogJson from "@/data/youtube-movies.json";
 import { proposeReuploads } from "./ai-providers";
 import {
+  classifyRestrictions,
   effectiveVideoId,
   healthCounts,
   isCatalogVideoCheckable,
   isMovieHidden,
   needsDecision,
+  primaryRestriction,
   resolveCatalogVideoId,
   verifyReupload,
   withCarriedAuditState,
@@ -25,6 +27,7 @@ import {
   type MovieHealthEntry,
   type MovieHealthRun,
   type MovieHealthState,
+  type MovieRestriction,
   type ReplacementCandidate,
 } from "./dead-link";
 import { devStorageAvailable, readDevJson, writeDevJson } from "./dev-store";
@@ -62,6 +65,8 @@ export type CatalogMovie = {
   year?: number | string;
   studio?: string;
   runtime?: string;
+  tags?: string[];
+  language?: string;
 };
 
 type CatalogMovieJson = {
@@ -70,6 +75,8 @@ type CatalogMovieJson = {
   year?: number | string;
   studio?: string;
   runtime?: string;
+  tags?: string[];
+  language?: string;
 };
 
 const catalog = catalogJson as unknown as CatalogMovieJson[];
@@ -84,6 +91,7 @@ type Candidate = {
 type MetaCheck = {
   status: MovieCheckStatus;
   reason: string;
+  restriction?: MovieRestriction;
 };
 
 type HealthDoc = MovieHealthState & { _id: string };
@@ -192,22 +200,67 @@ function checkableMovies(): CatalogMovie[] {
   return catalog.filter((movie) => isCatalogVideoCheckable(movie.id));
 }
 
-function classifyMeta(meta: VideoMeta | undefined): MetaCheck {
+function classifyMeta(meta: VideoMeta | undefined, movie?: CatalogMovie): MetaCheck {
   if (!meta) {
     return { status: "unverified", reason: "YouTube returned no metadata for this video" };
+  }
+  const restrictions = classifyRestrictions({
+    videoId: meta.videoId,
+    title: meta.title,
+    channel: meta.channel,
+    durationSeconds: meta.durationSeconds,
+    playable: meta.playable,
+    ...(meta.embeddable !== undefined ? { embeddable: meta.embeddable } : {}),
+    ...(meta.error ? { error: meta.error } : {}),
+    ...(meta.ageRestricted ? { ageRestricted: true } : {}),
+    ...(meta.requiresSignIn ? { requiresSignIn: true } : {}),
+    ...(meta.botBlocked ? { botBlocked: true } : {}),
+    ...(meta.regionBlocked ? { regionBlocked: true } : {}),
+    ...(meta.defaultAudioLanguage
+      ? { defaultAudioLanguage: meta.defaultAudioLanguage }
+      : {}),
+    ...(movie?.tags ? { tags: movie.tags } : {}),
+    ...(movie?.language ? { language: movie.language } : {}),
+  });
+  const primary = primaryRestriction(restrictions);
+  const blocking = restrictions.filter((restriction) => restriction.blocking);
+  if (blocking.length > 0) {
+    const failures = blocking.map((restriction) => restriction.detail);
+    if (!meta.playable && meta.error) failures.push(meta.error);
+    if (meta.embeddable === false) failures.push("video does not allow embedding");
+    return {
+      status: "dead",
+      reason: failures.join("; "),
+      restriction: blocking[0],
+    };
+  }
+  if (restrictions.some((restriction) => restriction.kind === "bot-check")) {
+    return {
+      status: "unverified",
+      reason:
+        primary?.detail ??
+        "YouTube bot check blocked verification — not hidden, retry later",
+      ...(primary ? { restriction: primary } : {}),
+    };
   }
   const failures: string[] = [];
   if (!meta.playable) failures.push(meta.error || "video is not playable");
   if (meta.embeddable === false) failures.push("video does not allow embedding");
-  if (failures.length > 0) return { status: "dead", reason: failures.join("; ") };
+  if (failures.length > 0) {
+    return {
+      status: "dead",
+      reason: failures.join("; "),
+      ...(primary ? { restriction: primary } : {}),
+    };
+  }
   return { status: "ok", reason: "Playable and embeddable" };
 }
 
-async function checkOne(videoId: string): Promise<MetaCheck> {
+async function checkOne(videoId: string, movie?: CatalogMovie): Promise<MetaCheck> {
   if (usesYouTubeApi()) {
     try {
       const metas = await fetchVideoMetas([videoId]);
-      return classifyMeta(metas.get(videoId));
+      return classifyMeta(metas.get(videoId), movie);
     } catch (error) {
       return { status: "unverified", reason: `YouTube API failed: ${(error as Error).message}` };
     }
@@ -404,14 +457,25 @@ function buildEntry(
   };
 
   if (result.status === "unverified") {
-    return (
-      previous ?? {
+    if (!previous) {
+      return {
         ...base,
         status: "unverified",
         reason: result.reason,
         decision: "pending",
-      }
-    );
+        ...(result.restriction ? { restriction: result.restriction } : {}),
+      };
+    }
+    const next: MovieHealthEntry = {
+      ...previous,
+      ...base,
+      status: "unverified",
+      reason: result.reason,
+      decision: previous.decision,
+    };
+    if (result.restriction) next.restriction = result.restriction;
+    else if (previous.restriction?.kind === "bot-check") delete next.restriction;
+    return next;
   }
 
   if (result.status === "ok") {
@@ -445,19 +509,20 @@ function buildEntry(
       ? previous.decision
       : "pending";
 
-  return {
-    ...base,
-    status: replacement ? "ok" : "dead",
-    reason: replacement
-      ? `Original link is down (${result.reason}); healed with re-upload "${replacement.title}"`
-      : result.reason,
-    ...(replacement ? { replacement } : {}),
-    decision,
-    ...(decision !== "pending" && previous?.decidedAt
-      ? { decidedAt: previous.decidedAt }
-      : {}),
-    ...(previous?.audit ? { audit: previous.audit } : {}),
-  };
+    return {
+      ...base,
+      status: replacement ? "ok" : "dead",
+      reason: replacement
+        ? `Original link is blocked (${result.reason}); healed with re-upload "${replacement.title}"`
+        : result.reason,
+      ...(replacement ? { replacement } : {}),
+      ...(!replacement && result.restriction ? { restriction: result.restriction } : {}),
+      decision,
+      ...(decision !== "pending" && previous?.decidedAt
+        ? { decidedAt: previous.decidedAt }
+        : {}),
+      ...(previous?.audit ? { audit: previous.audit } : {}),
+    };
 }
 
 export type HealthCheckOptions = {
@@ -503,7 +568,7 @@ export async function runMovieHealthCheck(
       const metas = await fetchVideoMetas([...new Set(targets.values())]);
       for (const movie of moviesToCheck) {
         const videoId = targets.get(movie.id) ?? resolveCatalogVideoId(movie.id);
-        results.set(movie.id, classifyMeta(metas.get(videoId)));
+        results.set(movie.id, classifyMeta(metas.get(videoId), movie));
       }
     } catch (error) {
       providerError = `YouTube API failed: ${(error as Error).message}`;
@@ -516,7 +581,7 @@ export async function runMovieHealthCheck(
     const window = moviesToCheck.slice(start, start + NO_KEY_CHECK_LIMIT);
     for (const movie of window) {
       const videoId = targets.get(movie.id) ?? resolveCatalogVideoId(movie.id);
-      results.set(movie.id, await checkOne(videoId));
+      results.set(movie.id, await checkOne(videoId, movie));
     }
     checkedCursor =
       moviesToCheck.length > 0 ? (start + window.length) % moviesToCheck.length : 0;
@@ -767,7 +832,7 @@ export async function recheckMovie(id: string): Promise<MovieHealthEntry> {
   const state = await getHealthState();
   const previousEntry = state.movies[id];
   const target = previousEntry?.replacement?.videoId ?? resolveCatalogVideoId(movie.id);
-  const result = await checkOne(target);
+  const result = await checkOne(target, movie);
   if (result.status === "unverified") throw new Error(result.reason);
 
   let replacement: ReplacementCandidate | undefined;

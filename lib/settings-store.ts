@@ -18,9 +18,18 @@ import {
   type PromptTemplates,
 } from "./image-gen";
 
-export type ProviderId = "gemini" | "grok" | "groq";
+export type ProviderId = "openrouter" | "qwen" | "gemini" | "grok" | "groq";
 export type ActiveProvider = "auto" | ProviderId;
 export type StorageKind = "mongodb" | "github" | "dev-file" | "unavailable" | "error";
+
+/** Providers that appear in the admin settings cards, in display order. */
+export const PROVIDER_IDS: ProviderId[] = [
+  "openrouter",
+  "qwen",
+  "groq",
+  "gemini",
+  "grok",
+];
 
 export type StoredProvider = {
   key?: EncryptedSecret;
@@ -33,6 +42,8 @@ export type StoredSettings = {
   _id?: string;
   activeProvider: ActiveProvider;
   autoRefresh: boolean;
+  openrouter: StoredProvider;
+  qwen: StoredProvider;
   gemini: StoredProvider;
   grok: StoredProvider;
   groq: StoredProvider;
@@ -74,6 +85,8 @@ export type ResolvedProvider = {
   apiKey: string;
   model: string;
   source: "admin" | "env";
+  /** OpenAI-compatible base URL for providers that are not hardcoded in ai-providers.ts. */
+  baseUrl?: string;
 };
 
 export class SettingsStorageError extends Error {
@@ -91,25 +104,94 @@ const COLLECTION = "app_settings";
 type SettingsDoc = Omit<StoredSettings, "_id"> & { _id: string };
 
 export const DEFAULT_MODELS: Record<ProviderId, string> = {
+  openrouter: "openrouter/auto",
+  qwen: "qwen3.8-max",
   gemini: "gemini-3.5-flash",
   grok: "grok-4.7",
   groq: "openai/gpt-oss-120b",
 };
 
 const ENV_KEYS: Record<ProviderId, string[]> = {
+  openrouter: ["OPENROUTER_API_KEY"],
+  qwen: ["QWEN_API_KEY", "DASHSCOPE_API_KEY"],
   gemini: ["GEMINI_API_KEY", "GOOGLE_API_KEY"],
   grok: ["XAI_API_KEY", "GROK_API_KEY"],
   groq: ["GROQ_API_KEY"],
 };
 
+const MODEL_ENV_KEYS: Record<ProviderId, string> = {
+  openrouter: "OPENROUTER_MODEL",
+  qwen: "QWEN_CHAT_MODEL",
+  gemini: "GEMINI_MODEL",
+  grok: "XAI_MODEL",
+  groq: "GROQ_MODEL",
+};
+
+/** The Qwen chat bridge (scripts/qwen-bridge.py or the Render deployment). */
+export function qwenBridgeBaseUrl(): string | undefined {
+  const raw = process.env.QWEN_IMAGE_URL ?? process.env.QWEN_BRIDGE_URL;
+  const trimmed = raw?.trim();
+  return trimmed ? trimmed.replace(/\/+$/, "") : undefined;
+}
+
+export function qwenChatEnabled(): boolean {
+  return process.env.QWEN_CHAT_ENABLED === "true";
+}
+
+export function qwenBridgeConfigured(): boolean {
+  return Boolean(qwenBridgeBaseUrl() && qwenChatEnabled());
+}
+
+function qwenBridgeAuthToken(): string {
+  return (
+    process.env.QWEN_BRIDGE_TOKEN?.trim() ||
+    process.env.QWEN_IMAGE_TOKEN?.trim() ||
+    ""
+  );
+}
+
+/**
+ * Provider order for an automatic run. OpenRouter, Qwen, Groq and Gemini are
+ * the primary chain; xAI Grok stays at the end for older setups that still
+ * carry an XAI_API_KEY. AUTOMATION_PROVIDER_ORDER can override the order.
+ */
+const AUTO_PROVIDER_ORDER: ProviderId[] = [
+  "openrouter",
+  "qwen",
+  "groq",
+  "gemini",
+  "grok",
+];
+
+function automationProviderOrder(): ProviderId[] {
+  const raw = process.env.AUTOMATION_PROVIDER_ORDER?.trim();
+  if (!raw) return AUTO_PROVIDER_ORDER;
+  const configured = raw
+    .split(",")
+    .map((name) => name.trim().toLowerCase())
+    .filter((name): name is ProviderId => (PROVIDER_IDS as string[]).includes(name));
+  if (configured.length === 0) return AUTO_PROVIDER_ORDER;
+  const ordered = [...new Set(configured)];
+  for (const provider of AUTO_PROVIDER_ORDER) {
+    if (!ordered.includes(provider)) ordered.push(provider);
+  }
+  return ordered;
+}
+
 function defaultStoredSettings(): StoredSettings {
   return {
     activeProvider: "auto",
     autoRefresh: true,
+    openrouter: {},
+    qwen: {},
     gemini: {},
     grok: {},
     groq: {},
   };
+}
+
+function isProviderId(value: unknown): value is ProviderId {
+  return typeof value === "string" && (PROVIDER_IDS as string[]).includes(value);
 }
 
 function normalizeProvider(value: unknown): StoredProvider {
@@ -137,17 +219,14 @@ function normalizePromptTemplates(value: unknown): PromptTemplates | undefined {
 function normalizeStored(value: unknown): StoredSettings {
   if (!value || typeof value !== "object") return defaultStoredSettings();
   const raw = value as Record<string, unknown>;
-  const active =
-    raw.activeProvider === "gemini" ||
-    raw.activeProvider === "grok" ||
-    raw.activeProvider === "groq"
-      ? raw.activeProvider
-      : "auto";
+  const active = isProviderId(raw.activeProvider) ? raw.activeProvider : "auto";
   const promptTemplates = normalizePromptTemplates(raw.promptTemplates);
   return {
     _id: "global",
     activeProvider: active,
     autoRefresh: raw.autoRefresh !== false,
+    openrouter: normalizeProvider(raw.openrouter),
+    qwen: normalizeProvider(raw.qwen),
     gemini: normalizeProvider(raw.gemini),
     grok: normalizeProvider(raw.grok),
     groq: normalizeProvider(raw.groq),
@@ -167,15 +246,24 @@ export function envKey(provider: ProviderId): string {
   return "";
 }
 
+/** True when the provider has an env key or (for Qwen) a chat-enabled bridge. */
+export function providerConfiguredFromEnv(provider: ProviderId): boolean {
+  if (envKey(provider)) return true;
+  return provider === "qwen" && qwenBridgeConfigured();
+}
+
+const OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1";
+const DASHSCOPE_BASE_URL = "https://dashscope-intl.aliyuncs.com/compatible-mode/v1";
+
+function qwenDashScopeBaseUrl(): string {
+  const configured = process.env.QWEN_API_BASE_URL?.trim();
+  return (configured || DASHSCOPE_BASE_URL).replace(/\/+$/, "");
+}
+
 function defaultModel(provider: ProviderId): string {
   // Read process.env per call: on Cloudflare the Worker env may not be
   // populated yet while this module is first evaluated.
-  const configured =
-    provider === "gemini"
-      ? process.env.GEMINI_MODEL
-      : provider === "grok"
-        ? process.env.XAI_MODEL
-        : process.env.GROQ_MODEL;
+  const configured = process.env[MODEL_ENV_KEYS[provider]];
   return configured?.trim() || DEFAULT_MODELS[provider];
 }
 
@@ -276,18 +364,25 @@ export async function getSettingsView(): Promise<SettingsView> {
   }
 
   const providers = {} as Record<ProviderId, ProviderView>;
-  for (const provider of ["gemini", "grok", "groq"] as ProviderId[]) {
+  for (const provider of PROVIDER_IDS) {
     const stored = settings[provider];
     const fromEnv = envKey(provider);
+    const bridge = provider === "qwen" && qwenBridgeConfigured();
     const source: ProviderView["source"] = stored.key
       ? "admin"
-      : fromEnv
+      : fromEnv || bridge
         ? "env"
         : "none";
     providers[provider] = {
-      configured: Boolean(stored.key || fromEnv),
+      configured: Boolean(stored.key || fromEnv || bridge),
       source,
-      hint: stored.key ? stored.hint || "••••••••" : maskSecret(fromEnv),
+      hint: stored.key
+        ? stored.hint || "••••••••"
+        : fromEnv
+          ? maskSecret(fromEnv)
+          : bridge
+            ? "Qwen bridge"
+            : "",
       model: stored.model || defaultModel(provider),
       updatedAt: stored.updatedAt,
     };
@@ -304,6 +399,8 @@ export async function getSettingsView(): Promise<SettingsView> {
     promptOverrides: overriddenStyles(settings.promptTemplates),
     providers,
     env: {
+      openrouter: Boolean(envKey("openrouter")),
+      qwen: providerConfiguredFromEnv("qwen"),
       gemini: Boolean(envKey("gemini")),
       grok: Boolean(envKey("grok")),
       groq: Boolean(envKey("groq")),
@@ -348,17 +445,14 @@ export async function saveSettings(input: SaveSettingsInput): Promise<SettingsVi
   const { settings } = await readStoredSettings();
   const next: StoredSettings = {
     ...settings,
+    openrouter: { ...settings.openrouter },
+    qwen: { ...settings.qwen },
     gemini: { ...settings.gemini },
     grok: { ...settings.grok },
     groq: { ...settings.groq },
   };
 
-  if (
-    input.activeProvider === "auto" ||
-    input.activeProvider === "gemini" ||
-    input.activeProvider === "grok" ||
-    input.activeProvider === "groq"
-  ) {
+  if (input.activeProvider === "auto" || isProviderId(input.activeProvider)) {
     next.activeProvider = input.activeProvider;
   }
   if (typeof input.autoRefresh === "boolean") next.autoRefresh = input.autoRefresh;
@@ -380,7 +474,7 @@ export async function saveSettings(input: SaveSettingsInput): Promise<SettingsVi
     else delete next.promptTemplates;
   }
 
-  if (input.provider === "gemini" || input.provider === "grok" || input.provider === "groq") {
+  if (isProviderId(input.provider)) {
     const provider = input.provider;
     const current = next[provider];
     if (input.apiKey !== undefined) {
@@ -439,8 +533,76 @@ export async function readHomeSectionOrder(): Promise<string[]> {
 }
 
 function providerCandidates(active: ActiveProvider): ProviderId[] {
-  if (active === "gemini" || active === "grok" || active === "groq") return [active];
-  return ["gemini", "grok", "groq"];
+  if (active !== "auto" && isProviderId(active)) return [active];
+  return automationProviderOrder();
+}
+
+/**
+ * Base URL for providers that speak the OpenAI-compatible chat protocol.
+ * Groq and Gemini have their own dedicated request paths in lib/ai-providers.ts.
+ */
+function providerBaseUrl(
+  provider: ProviderId,
+  source: "admin" | "env" | "bridge",
+): string | undefined {
+  if (provider === "openrouter") return OPENROUTER_BASE_URL;
+  if (provider === "qwen") {
+    if (source === "bridge") {
+      const base = qwenBridgeBaseUrl();
+      return base ? `${base}/v1` : undefined;
+    }
+    return qwenDashScopeBaseUrl();
+  }
+  return undefined;
+}
+
+async function resolveOneProvider(
+  provider: ProviderId,
+  settings: StoredSettings,
+): Promise<ResolvedProvider | null> {
+  const stored = settings[provider];
+  const model = stored.model || defaultModel(provider);
+
+  if (stored.key) {
+    try {
+      return {
+        provider,
+        apiKey: await decryptSecret(stored.key),
+        model,
+        source: "admin",
+        baseUrl: providerBaseUrl(provider, "admin"),
+      };
+    } catch {
+      // A rotated ADMIN_SESSION_SECRET makes old keys unreadable. Fall back
+      // to an env key instead of taking the whole refresh down.
+    }
+  }
+
+  const fallbackEnv = envKey(provider);
+  if (fallbackEnv) {
+    return {
+      provider,
+      apiKey: fallbackEnv,
+      model,
+      source: "env",
+      baseUrl: providerBaseUrl(provider, "env"),
+    };
+  }
+
+  if (provider === "qwen" && qwenBridgeConfigured()) {
+    const baseUrl = providerBaseUrl("qwen", "bridge");
+    if (baseUrl) {
+      return {
+        provider,
+        apiKey: qwenBridgeAuthToken(),
+        model,
+        source: "env",
+        baseUrl,
+      };
+    }
+  }
+
+  return null;
 }
 
 export async function resolveProviders(): Promise<ResolvedProvider[]> {
@@ -453,34 +615,9 @@ export async function resolveProviders(): Promise<ResolvedProvider[]> {
 
   const resolved: ResolvedProvider[] = [];
   for (const provider of providerCandidates(settings.activeProvider)) {
-    const stored = settings[provider];
-    const fallbackEnv = envKey(provider);
-    const model = stored.model || defaultModel(provider);
-
-    if (stored.key) {
-      try {
-        resolved.push({
-          provider,
-          apiKey: await decryptSecret(stored.key),
-          model,
-          source: "admin",
-        });
-        continue;
-      } catch {
-        // A rotated ADMIN_SESSION_SECRET makes old keys unreadable. Fall back
-        // to an env key instead of taking the whole refresh down.
-        if (fallbackEnv) {
-          resolved.push({ provider, apiKey: fallbackEnv, model, source: "env" });
-        }
-        continue;
-      }
-    }
-
-    if (fallbackEnv) {
-      resolved.push({ provider, apiKey: fallbackEnv, model, source: "env" });
-    }
+    const entry = await resolveOneProvider(provider, settings);
+    if (entry) resolved.push(entry);
   }
-
   return resolved;
 }
 
@@ -500,6 +637,21 @@ export async function resolveGroqFirstProvider(): Promise<ResolvedProvider | nul
   return (await resolveProviders())[0] ?? null;
 }
 
+/**
+ * Provider chain for "Next on ToTT": Groq first when configured (existing
+ * behaviour), then every other configured provider in automation order. The
+ * planner walks the whole list so one provider's outage never stops a slate.
+ */
+export async function resolveUpcomingProviders(): Promise<ResolvedProvider[]> {
+  const chain = await resolveProviders();
+  const groq = chain.find((entry) => entry.provider === "groq");
+  if (groq) {
+    return [groq, ...chain.filter((entry) => entry.provider !== "groq")];
+  }
+  const standaloneGroq = await resolveProviderKey("groq");
+  return standaloneGroq ? [standaloneGroq, ...chain] : chain;
+}
+
 export async function resolveProviderKey(provider: ProviderId): Promise<ResolvedProvider | null> {
   let settings = defaultStoredSettings();
   try {
@@ -507,20 +659,7 @@ export async function resolveProviderKey(provider: ProviderId): Promise<Resolved
   } catch {
     // Ignore, env fallback below.
   }
-  const stored = settings[provider];
-  const model = stored.model || defaultModel(provider);
-  if (stored.key) {
-    try {
-      return { provider, apiKey: await decryptSecret(stored.key), model, source: "admin" };
-    } catch {
-      // fall through
-    }
-  }
-  const fallbackEnv = envKey(provider);
-  if (fallbackEnv) {
-    return { provider, apiKey: fallbackEnv, model, source: "env" };
-  }
-  return null;
+  return resolveOneProvider(provider, settings);
 }
 
 async function errorMessage(response: Response): Promise<string> {
@@ -538,6 +677,27 @@ async function errorMessage(response: Response): Promise<string> {
 
 function preferredModelSort(provider: ProviderId, models: string[]): string[] {
   const unique = [...new Set(models.filter(Boolean))];
+  if (provider === "openrouter") {
+    const score = (name: string) => {
+      let value = 0;
+      if (name === "openrouter/auto") value += 60;
+      if (/free/i.test(name)) value += 15;
+      if (/claude|gpt-|gemini|deepseek|qwen/i.test(name)) value += 10;
+      if (/embed|whisper|tts|image|moderation/i.test(name)) value -= 40;
+      return value;
+    };
+    return unique.sort((a, b) => score(b) - score(a) || a.localeCompare(b));
+  }
+  if (provider === "qwen") {
+    const score = (name: string) => {
+      let value = 0;
+      if (/qwen/i.test(name)) value += 20;
+      if (/max/i.test(name)) value += 10;
+      if (/image|video|audio|tts|embed/i.test(name)) value -= 40;
+      return value;
+    };
+    return unique.sort((a, b) => score(b) - score(a) || a.localeCompare(b));
+  }
   if (provider === "gemini") {
     const score = (name: string) => {
       let value = 0;
@@ -611,6 +771,45 @@ export async function listModels(
       .map((model) => model.id ?? "")
       .filter(Boolean)
       .filter((id) => !/whisper|tts|guard|embed|orpheus|playai/i.test(id));
+    return preferredModelSort(provider, models).slice(0, 40);
+  }
+
+  if (provider === "openrouter") {
+    const response = await fetch(`${OPENROUTER_BASE_URL}/models`, {
+      signal,
+      headers: {
+        Accept: "application/json",
+        Authorization: `Bearer ${apiKey}`,
+      },
+    });
+    if (!response.ok) throw new Error(await errorMessage(response));
+    const body = (await response.json()) as {
+      data?: Array<{ id?: string }>;
+    };
+    const models = (body.data ?? []).map((model) => model.id ?? "").filter(Boolean);
+    return preferredModelSort(provider, models).slice(0, 40);
+  }
+
+  if (provider === "qwen") {
+    const url = apiKey
+      ? `${qwenDashScopeBaseUrl()}/models`
+      : `${(qwenBridgeBaseUrl() ?? "").replace(/\/+$/, "")}/v1/models`;
+    if (!url || url === "/v1/models") throw new Error("QWEN_BRIDGE_URL is not configured");
+    const response = await fetch(url, {
+      signal,
+      headers: {
+        Accept: "application/json",
+        ...(apiKey ? { Authorization: `Bearer ${apiKey}` } : {}),
+      },
+    });
+    if (!response.ok) throw new Error(await errorMessage(response));
+    const body = (await response.json()) as {
+      data?: Array<{ id?: string; name?: string }>;
+    };
+    const models = (body.data ?? [])
+      .map((model) => model.id ?? model.name ?? "")
+      .filter(Boolean);
+    if (models.length === 0) models.push(defaultModel("qwen"));
     return preferredModelSort(provider, models).slice(0, 40);
   }
 

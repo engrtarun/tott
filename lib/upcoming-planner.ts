@@ -19,7 +19,8 @@ import { verifyReupload } from "./dead-link";
 import { generateImage, posterPrompt } from "./image-gen";
 import { imageMimeType, readImageDimensions } from "./image-meta";
 import { lookupMovieFacts, type FactsLookupResult } from "./movie-facts";
-import { resolveGroqFirstProvider } from "./settings-store";
+import type { ResolvedProvider } from "./settings-store";
+import { resolveUpcomingProviders } from "./settings-store";
 import {
   DEFAULT_EXCLUDE,
   verifyCandidate,
@@ -1488,17 +1489,10 @@ async function startPrepareJob(input: {
       : undefined;
 
   let rawText = "";
-  let provider = "groq";
+  let provider = "search";
   let model = "";
-  let resolvedProvider: Awaited<ReturnType<typeof resolveGroqFirstProvider>> = null;
-
-  const recordImmediateFailure = async (message: string): Promise<UpcomingPrepareOutcome> => {
-    run.finishedAt = new Date().toISOString();
-    await saveFinishedRun(run, state, [], dryRun, message).catch((error) =>
-      console.warn("Upcoming run could not be recorded:", (error as Error).message),
-    );
-    return { run, queued: 0, items: [], targetPublishAt, done: true };
-  };
+  let resolvedProvider: ResolvedProvider | null = null;
+  const providerFailures: string[] = [];
 
   if (devFixture !== undefined) {
     provider = "dev-fixture";
@@ -1507,34 +1501,83 @@ async function startPrepareJob(input: {
       Array.isArray(devFixture) ? { items: devFixture } : devFixture,
     );
   } else {
+    // Walk the whole provider chain (Groq first, then OpenRouter, Qwen, Gemini,
+    // Grok via AUTOMATION_PROVIDER_ORDER). One provider's outage or stale slate
+    // never stops the run: after all providers fail the job walks straight on
+    // to deterministic YouTube discovery below.
+    let chain: ResolvedProvider[] = [];
     try {
-      resolvedProvider = await resolveGroqFirstProvider();
+      chain = await resolveUpcomingProviders();
     } catch (error) {
-      run.providerError = (error as Error).message.slice(0, 500);
+      providerFailures.push((error as Error).message);
+    }
+    if (chain.length === 0) {
+      providerFailures.push(
+        "No AI provider key is configured. Add OpenRouter, Qwen, Groq, Gemini or Grok in Admin settings, or set OPENROUTER_API_KEY / QWEN_API_KEY / GROQ_API_KEY.",
+      );
+    }
+    for (const candidateProvider of chain) {
+      const prompt = buildSlatePrompt({
+        count: wantFromModel,
+        targetPublishAt,
+        existingTitles: promptTitles.existing,
+        recentRejected: promptTitles.recentRejected,
+      });
+      try {
+        const result = await generateStructuredText(candidateProvider, prompt);
+        const providerModel = result.model || candidateProvider.model;
+        const candidateParsed = parseSlate(result.text, wantFromModel);
+        const candidateFresh = filterNewCandidates(candidateParsed, existingKeys).filter(
+          (candidate) => !isTitleExcluded(candidate.title, existingKeys),
+        );
+        if (candidateFresh.length > 0) {
+          provider = candidateProvider.provider;
+          model = providerModel;
+          rawText = result.text;
+          resolvedProvider = candidateProvider;
+          break;
+        }
+        // Stale/duplicate slate: push this provider once more with everything
+        // it just proposed listed as rejected before moving to the next one.
+        const retry = await generateStructuredText(
+          candidateProvider,
+          buildSlatePrompt({
+            count: wantFromModel,
+            targetPublishAt,
+            existingTitles: [
+              ...promptTitles.existing,
+              ...candidateParsed.map((candidate) => candidate.title),
+            ],
+            recentRejected: [
+              ...promptTitles.recentRejected,
+              ...candidateParsed.map((candidate) => candidate.title),
+            ],
+            retryAttempt: 1,
+          }),
+        );
+        const retryParsed = parseSlate(retry.text, wantFromModel);
+        const retryFresh = filterNewCandidates(retryParsed, existingKeys).filter(
+          (candidate) => !isTitleExcluded(candidate.title, existingKeys),
+        );
+        if (retryFresh.length > 0) {
+          provider = candidateProvider.provider;
+          model = retry.model || providerModel;
+          rawText = retry.text;
+          resolvedProvider = candidateProvider;
+          break;
+        }
+        providerFailures.push(
+          `${candidateProvider.provider} (${providerModel}): returned no new usable titles`,
+        );
+      } catch (error) {
+        providerFailures.push(
+          `${candidateProvider.provider}${candidateProvider.model ? ` (${candidateProvider.model})` : ""}: ${(error as Error).message}`,
+        );
+      }
     }
     if (!resolvedProvider) {
-      run.providerError =
-        run.providerError ||
-        "No AI provider key is configured. Add a Groq key in Admin settings or set GROQ_API_KEY.";
-      return recordImmediateFailure("chore(upcoming): record failed prepare run");
-    }
-    provider = resolvedProvider.provider;
-    model = resolvedProvider.model;
-    const prompt = buildSlatePrompt({
-      count: wantFromModel,
-      targetPublishAt,
-      existingTitles: promptTitles.existing,
-      recentRejected: promptTitles.recentRejected,
-    });
-    try {
-      const result = await generateStructuredText(resolvedProvider, prompt);
-      rawText = result.text;
-      model = result.model || model;
-    } catch (error) {
-      run.provider = resolvedProvider.provider;
-      run.model = model;
-      run.providerError = (error as Error).message.slice(0, 500);
-      return recordImmediateFailure("chore(upcoming): record failed prepare run");
+      provider = "search";
+      run.providerError = providerFailures.join(" | ").slice(0, 500);
     }
   }
 
@@ -1542,48 +1585,10 @@ async function startPrepareJob(input: {
   if (model) run.model = model;
 
   // 2) Parse + filter the model's titles (the model never supplies URLs).
-  let parsed = parseSlate(rawText, wantFromModel);
-  let fresh = filterNewCandidates(parsed, existingKeys).filter(
+  const parsed = parseSlate(rawText, wantFromModel);
+  const fresh = filterNewCandidates(parsed, existingKeys).filter(
     (candidate) => !isTitleExcluded(candidate.title, existingKeys),
   );
-
-  // Stale/duplicate slate: push the model once more with every title it
-  // just proposed listed as rejected before falling back to discovery.
-  if (fresh.length === 0 && devFixture === undefined && resolvedProvider) {
-    try {
-      const retry = await generateStructuredText(
-        resolvedProvider,
-        buildSlatePrompt({
-          count: wantFromModel,
-          targetPublishAt,
-          existingTitles: [
-            ...promptTitles.existing,
-            ...parsed.map((candidate) => candidate.title),
-          ],
-          recentRejected: [
-            ...promptTitles.recentRejected,
-            ...parsed.map((candidate) => candidate.title),
-          ],
-          retryAttempt: 1,
-        }),
-      );
-      model = retry.model || model;
-      const retryParsed = parseSlate(retry.text, wantFromModel);
-      const retryFresh = filterNewCandidates(retryParsed, existingKeys).filter(
-        (candidate) => !isTitleExcluded(candidate.title, existingKeys),
-      );
-      parsed = [...parsed, ...retryParsed];
-      if (retryFresh.length > 0) {
-        fresh = retryFresh;
-        rawText = retry.text;
-      }
-    } catch (error) {
-      console.warn("Upcoming slate retry failed:", (error as Error).message);
-    }
-  }
-
-  if (model) run.model = model;
-  run.summary.proposed = fresh.length;
 
   const historyKeys = [...existingKeys];
   const knownKeys = new Set<string>(existingKeys);

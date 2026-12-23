@@ -25,12 +25,50 @@ type PlayerResponse = {
       publishDate?: string;
       uploadDate?: string;
       ownerChannelName?: string;
+      availableCountries?: string[];
       liveBroadcastDetails?: {
         isLiveNow?: boolean;
       };
     };
   };
 };
+
+type RestrictionFlags = {
+  ageRestricted?: boolean;
+  requiresSignIn?: boolean;
+  botBlocked?: boolean;
+  regionBlocked?: boolean;
+};
+
+/** Map YouTube playability status/reason text onto explicit restriction flags. */
+export function restrictionFlagsFromStatus(
+  status?: string,
+  reason?: string,
+): RestrictionFlags {
+  const text = `${status ?? ""} ${reason ?? ""}`;
+  const botText = /not a bot|bot check|captcha|too many requests/i.test(text);
+  const loginStatus = /LOGIN_REQUIRED/i.test(status ?? "");
+  const ageText = /AGE_CHECK_REQUIRED|AGE_VERIFICATION_REQUIRED/i.test(status ?? "");
+  return {
+    ...(botText && (loginStatus || /sign in/i.test(text)) ? { botBlocked: true } : {}),
+    ...(ageText || /age[- ]restrict|confirm your age|age verification|18\+/i.test(text)
+      ? { ageRestricted: true }
+      : {}),
+    ...(loginStatus && !botText ? { requiresSignIn: true } : {}),
+    ...(/not available in your country|not made this video available in your country|blocked it in your country|not available in your region/i.test(
+      text,
+    )
+      ? { regionBlocked: true }
+      : {}),
+  };
+}
+
+function metaNumber(value: string | number | undefined): number | undefined {
+  if (typeof value === "number" && Number.isFinite(value)) return value;
+  if (typeof value !== "string" || !value.trim()) return undefined;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : undefined;
+}
 
 function extractJson(html: string, marker: string): unknown {
   const start = html.indexOf(marker);
@@ -177,8 +215,18 @@ type ApiVideo = {
     publishedAt?: string;
     description?: string;
     liveBroadcastContent?: string;
+    defaultAudioLanguage?: string;
   };
-  contentDetails?: { duration?: string };
+  contentDetails?: {
+    duration?: string;
+    contentRating?: { ytRating?: string };
+    regionRestriction?: { allowed?: string[]; blocked?: string[] };
+  };
+  statistics?: {
+    viewCount?: string;
+    likeCount?: string;
+    commentCount?: string;
+  };
   status?: {
     uploadStatus?: string;
     privacyStatus?: string;
@@ -213,6 +261,16 @@ function metaFromApi(video: ApiVideo): VideoMeta {
     uploadStatus !== "rejected" &&
     uploadStatus !== "deleted";
 
+  const regionRestriction = video.contentDetails?.regionRestriction;
+  const regionBlocked = Boolean(
+    regionRestriction?.blocked?.includes("IN") ||
+      (Array.isArray(regionRestriction?.allowed) &&
+        regionRestriction.allowed.length > 0 &&
+        !regionRestriction.allowed.includes("IN")),
+  );
+  const ageRestricted =
+    video.contentDetails?.contentRating?.ytRating === "ytAgeRestricted";
+
   return {
     videoId: typeof video.id === "string" ? video.id : "",
     title: snippet.title ?? "",
@@ -220,9 +278,22 @@ function metaFromApi(video: ApiVideo): VideoMeta {
     durationSeconds: iso8601DurationSeconds(video.contentDetails?.duration ?? ""),
     publishedAt: snippet.publishedAt ?? "",
     description: snippet.description,
+    defaultAudioLanguage: snippet.defaultAudioLanguage,
     playable,
     live: liveContent === "live" || liveContent === "upcoming",
     embeddable: typeof status.embeddable === "boolean" ? status.embeddable : undefined,
+    ...(metaNumber(video.statistics?.viewCount) !== undefined
+      ? { viewCount: metaNumber(video.statistics?.viewCount) }
+      : {}),
+    ...(metaNumber(video.statistics?.likeCount) !== undefined
+      ? { likeCount: metaNumber(video.statistics?.likeCount) }
+      : {}),
+    ...(metaNumber(video.statistics?.commentCount) !== undefined
+      ? { commentCount: metaNumber(video.statistics?.commentCount) }
+      : {}),
+    ...(ageRestricted ? { ageRestricted: true } : {}),
+    ...(regionBlocked ? { regionBlocked: true } : {}),
+    ...(regionRestriction ? { regionRestriction } : {}),
     error: playable
       ? undefined
       : `video is not available (privacy: ${privacy || "unknown"}, upload: ${uploadStatus || "unknown"})`,
@@ -237,7 +308,7 @@ async function fetchVideoMetasViaApi(
   for (let index = 0; index < ids.length; index += 50) {
     const chunk = ids.slice(index, index + 50);
     const url = new URL(`${YOUTUBE_API_BASE}/videos`);
-    url.searchParams.set("part", "snippet,contentDetails,status,liveStreamingDetails");
+    url.searchParams.set("part", "snippet,contentDetails,statistics,status,liveStreamingDetails");
     url.searchParams.set("id", chunk.join(","));
     url.searchParams.set("key", key);
     const response = await fetch(url, {
@@ -392,6 +463,8 @@ async function fetchVideoMetaFromWatchPage(videoId: string): Promise<VideoMeta> 
   }
   const details = player.videoDetails;
   const status = player.playabilityStatus?.status;
+  const reason = player.playabilityStatus?.reason;
+  const flags = restrictionFlagsFromStatus(status, reason);
   if (!details) {
     return {
       videoId,
@@ -403,13 +476,21 @@ async function fetchVideoMetaFromWatchPage(videoId: string): Promise<VideoMeta> 
       playable: false,
       live: false,
       embeddable: false,
-      error: player.playabilityStatus?.reason || `YouTube status: ${status || "unknown"}`,
+      ...flags,
+      error: reason || `YouTube status: ${status || "unknown"}`,
     };
   }
 
   const micro = player.microformat?.playerMicroformatRenderer;
   const publishedAt = micro?.publishDate || micro?.uploadDate || "";
-  const playable = status === "OK";
+  const availableCountries = micro?.availableCountries;
+  const regionBlocked = Boolean(
+    flags.regionBlocked ||
+      (Array.isArray(availableCountries) &&
+        availableCountries.length > 0 &&
+        !availableCountries.includes("IN")),
+  );
+  const playable = status === "OK" && !flags.ageRestricted && !flags.requiresSignIn;
 
   return {
     videoId,
@@ -429,9 +510,11 @@ async function fetchVideoMetaFromWatchPage(videoId: string): Promise<VideoMeta> 
       typeof player.playabilityStatus?.playableInEmbed === "boolean"
         ? player.playabilityStatus.playableInEmbed
         : undefined,
+    ...flags,
+    ...(regionBlocked ? { regionBlocked: true } : {}),
     error: playable
       ? undefined
-      : player.playabilityStatus?.reason || `YouTube status: ${status || "unknown"}`,
+      : reason || `YouTube status: ${status || "unknown"}`,
   };
 }
 

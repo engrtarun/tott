@@ -1,5 +1,5 @@
 import type { HeroItem } from "./hero-types";
-import type { ResolvedProvider } from "./settings-store";
+import type { ProviderId, ResolvedProvider } from "./settings-store";
 import { listModels } from "./settings-store";
 import { groqFallbackChain, isGroqModelRetryableError } from "./groq-models";
 
@@ -11,7 +11,7 @@ export type AiCandidate = {
 
 export type AiProposal = {
   ok: boolean;
-  provider: "gemini" | "grok" | "groq";
+  provider: ProviderId;
   model: string;
   candidates: Map<string, AiCandidate[]>;
   error?: string;
@@ -505,18 +505,204 @@ async function proposeWithGroq(
   return { text: attempt.text, model };
 }
 
+type OpenAiCompatResponse = {
+  choices?: Array<{
+    finish_reason?: string;
+    message?: {
+      content?: string | Array<{ type?: string; text?: string }>;
+    };
+  }>;
+  error?: { message?: string } | string;
+};
+
+function openAiCompatText(body: OpenAiCompatResponse): string {
+  const content = body.choices?.[0]?.message?.content;
+  if (typeof content === "string") return content.trim();
+  if (Array.isArray(content)) {
+    return content
+      .filter((part) => part && typeof part === "object" && (part.type === "text" || !part.type))
+      .map((part) => (typeof part.text === "string" ? part.text : ""))
+      .join("\n")
+      .trim();
+  }
+  return "";
+}
+
 /**
- * One-shot text completion on the resolved provider (gemini/grok/groq), with
- * each provider's model-retirement fallback intact. The propose* wrappers
- * build JSON on top of this; the admin prompt builder uses it directly.
+ * Plain OpenAI-compatible chat completion for OpenRouter and Qwen (bridge or
+ * DashScope). Every failure is returned as `{ ok: false }` instead of thrown so
+ * the caller's provider chain can move on to the next provider.
+ */
+async function openAiCompatRequest(
+  resolved: ResolvedProvider,
+  prompt: string,
+  options: { useSearch?: boolean; maxTokens?: number; timeoutMs?: number } = {},
+): Promise<{ ok: boolean; status: number; text: string; error?: string }> {
+  const baseUrl = resolved.baseUrl?.replace(/\/+$/, "");
+  if (!baseUrl) {
+    return {
+      ok: false,
+      status: 0,
+      text: "",
+      error: `${resolved.provider}: base URL is not configured`,
+    };
+  }
+  const isOpenRouter = resolved.provider === "openrouter";
+  const body: Record<string, unknown> = {
+    model: resolved.model,
+    messages: [{ role: "user", content: prompt }],
+    temperature: 0.1,
+    max_tokens: options.maxTokens ?? 4096,
+  };
+  if (resolved.provider === "qwen") body.stream = false;
+  if (isOpenRouter && options.useSearch) {
+    // OpenRouter's web plugin lets the model look up real trailer ids; if the
+    // plugin is unavailable the retry below drops it and deterministic
+    // YouTube search still runs.
+    body.plugins = [{ id: "web" }];
+  }
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+    Accept: "application/json",
+  };
+  if (resolved.apiKey) headers.Authorization = `Bearer ${resolved.apiKey}`;
+  if (isOpenRouter) {
+    headers["HTTP-Referer"] = process.env.OPENROUTER_SITE_URL ?? "https://tottorignal.pages.dev";
+    headers["X-Title"] = "TOTT Automation";
+  }
+
+  const response = await fetch(`${baseUrl}/chat/completions`, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(options.timeoutMs ?? 120_000),
+  });
+
+  const raw = await response.text();
+  if (!response.ok) {
+    let detail = raw.slice(0, 400);
+    try {
+      const parsed = JSON.parse(raw) as { error?: { message?: string } | string };
+      if (typeof parsed.error === "string") detail = parsed.error;
+      else if (parsed.error?.message) detail = parsed.error.message;
+    } catch {
+      // keep the raw prefix
+    }
+    return {
+      ok: false,
+      status: response.status,
+      text: "",
+      error: `${resolved.provider} ${response.status}: ${detail.slice(0, 400)}`,
+    };
+  }
+
+  let payload: OpenAiCompatResponse;
+  try {
+    payload = JSON.parse(raw) as OpenAiCompatResponse;
+  } catch {
+    return {
+      ok: false,
+      status: response.status,
+      text: "",
+      error: `${resolved.provider} returned invalid JSON`,
+    };
+  }
+  if (payload.error) {
+    const message =
+      typeof payload.error === "string" ? payload.error : payload.error.message ?? "provider error";
+    return { ok: false, status: response.status, text: "", error: message };
+  }
+  const finishReason = payload.choices?.[0]?.finish_reason;
+  const text = openAiCompatText(payload);
+  if (finishReason === "length") {
+    return {
+      ok: false,
+      status: response.status,
+      text: "",
+      error: `${resolved.provider} response was truncated (finish_reason=length)`,
+    };
+  }
+  if (!text) {
+    return {
+      ok: false,
+      status: response.status,
+      text: "",
+      error: `${resolved.provider} returned no text${finishReason ? ` (finish_reason=${finishReason})` : ""}`,
+    };
+  }
+  return { ok: true, status: response.status, text };
+}
+
+async function proposeWithOpenRouter(
+  resolved: ResolvedProvider,
+  prompt: string,
+  useSearch: boolean,
+): Promise<{ text: string; model: string }> {
+  let model = resolved.model || "openrouter/auto";
+  const target = { ...resolved, model };
+  let attempt = await openAiCompatRequest(target, prompt, { useSearch });
+
+  if (!attempt.ok && modelUnavailable(attempt.error ?? "") && model !== "openrouter/auto") {
+    model = "openrouter/auto";
+    attempt = await openAiCompatRequest({ ...target, model }, prompt, { useSearch });
+  }
+  if (!attempt.ok && useSearch && /plugin|web|tool|search/i.test(attempt.error ?? "")) {
+    attempt = await openAiCompatRequest({ ...target, model }, prompt, { useSearch: false });
+  }
+  if (!attempt.ok) throw new Error(attempt.error);
+  return { text: attempt.text, model };
+}
+
+async function proposeWithQwen(
+  resolved: ResolvedProvider,
+  prompt: string,
+): Promise<{ text: string; model: string }> {
+  let model = resolved.model || "qwen3.8-max";
+  let target = { ...resolved, model };
+  let attempt = await openAiCompatRequest(target, prompt, { useSearch: false });
+
+  if (!attempt.ok && modelUnavailable(attempt.error ?? "")) {
+    const available = await listModels("qwen", resolved.apiKey).catch(() => []);
+    const fallback = available.find((name) => name !== model);
+    if (fallback) {
+      model = fallback;
+      target = { ...resolved, model };
+      attempt = await openAiCompatRequest(target, prompt, { useSearch: false });
+    }
+  }
+  if (!attempt.ok) throw new Error(attempt.error);
+  return { text: attempt.text, model };
+}
+
+type CompletionMode = "propose" | "text" | "structured";
+
+async function completeWithProvider(
+  resolved: ResolvedProvider,
+  prompt: string,
+  mode: CompletionMode,
+): Promise<{ text: string; model: string }> {
+  if (resolved.provider === "gemini") return proposeWithGemini(resolved, prompt);
+  if (resolved.provider === "grok") return proposeWithGrok(resolved, prompt);
+  if (resolved.provider === "openrouter") {
+    return proposeWithOpenRouter(resolved, prompt, mode !== "structured");
+  }
+  if (resolved.provider === "qwen") return proposeWithQwen(resolved, prompt);
+  return mode === "structured"
+    ? proposeWithGroqPlain(resolved, prompt)
+    : proposeWithGroq(resolved, prompt);
+}
+
+/**
+ * One-shot text completion on the resolved provider (OpenRouter/Qwen/Groq/
+ * Gemini/Grok), with each provider's model-retirement fallback intact. The
+ * propose* wrappers build JSON on top of this; the admin prompt builder uses it
+ * directly.
  */
 export async function generateText(
   resolved: ResolvedProvider,
   prompt: string,
 ): Promise<{ text: string; model: string }> {
-  if (resolved.provider === "gemini") return proposeWithGemini(resolved, prompt);
-  if (resolved.provider === "grok") return proposeWithGrok(resolved, prompt);
-  return proposeWithGroq(resolved, prompt);
+  return completeWithProvider(resolved, prompt, "text");
 }
 
 /**
@@ -556,9 +742,7 @@ export async function generateStructuredText(
   resolved: ResolvedProvider,
   prompt: string,
 ): Promise<{ text: string; model: string }> {
-  if (resolved.provider === "gemini") return proposeWithGemini(resolved, prompt);
-  if (resolved.provider === "grok") return proposeWithGrok(resolved, prompt);
-  return proposeWithGroqPlain(resolved, prompt);
+  return completeWithProvider(resolved, prompt, "structured");
 }
 
 export async function proposeTrailers(
@@ -567,12 +751,7 @@ export async function proposeTrailers(
 ): Promise<AiProposal> {
   const prompt = buildTrailerPrompt(items);
   try {
-    const result =
-      resolved.provider === "gemini"
-        ? await proposeWithGemini(resolved, prompt)
-        : resolved.provider === "grok"
-          ? await proposeWithGrok(resolved, prompt)
-          : await proposeWithGroq(resolved, prompt);
+    const result = await completeWithProvider(resolved, prompt, "propose");
     return {
       ok: true,
       provider: resolved.provider,
@@ -606,12 +785,7 @@ export async function proposeReuploads(
 
   const prompt = buildReuploadPrompt(items);
   try {
-    const result =
-      resolved.provider === "gemini"
-        ? await proposeWithGemini(resolved, prompt)
-        : resolved.provider === "grok"
-          ? await proposeWithGrok(resolved, prompt)
-          : await proposeWithGroq(resolved, prompt);
+    const result = await completeWithProvider(resolved, prompt, "propose");
     return {
       ok: true,
       provider: resolved.provider,

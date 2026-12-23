@@ -12,6 +12,7 @@ import {
 import type { HeroItem, HeroRun, HeroRunItem, RejectedCandidate } from "./hero-types";
 import { resolveProviders } from "./settings-store";
 import {
+  channelRank,
   pickSearchCandidates,
   shouldReplace,
   verifyCandidate,
@@ -22,6 +23,12 @@ import { checkEmbeddable, fetchVideoMeta, fetchVideoMetas, usesYouTubeApi } from
 import { searchQueryFor, searchYouTube } from "./youtube-search";
 import { heroSearchTurn } from "./hero-search-plan";
 import { heroArtworkTargets } from "./hero-artwork-plan";
+import {
+  HERO_DISCOVERY_CHANNELS,
+  buildDiscoveredHeroItem,
+  heroDiscoveryQueries,
+  planHeroSlate,
+} from "./hero-slate";
 
 const CURRENT_TRUST_MS = 3 * 24 * 60 * 60 * 1000;
 const METADATA_BUDGET = 48;
@@ -82,8 +89,23 @@ function sameTrailer(a: HeroItem["trailer"], b: HeroItem["trailer"]): boolean {
     a.durationSeconds === b.durationSeconds &&
     a.publishedAt === b.publishedAt &&
     a.verifiedAt === b.verifiedAt &&
-    a.score === b.score
+    a.score === b.score &&
+    a.viewCount === b.viewCount &&
+    a.likeCount === b.likeCount
   );
+}
+
+function statsFields(meta: VideoMeta, now: string) {
+  const hasStats =
+    typeof meta.viewCount === "number" ||
+    typeof meta.likeCount === "number" ||
+    typeof meta.commentCount === "number";
+  return {
+    ...(typeof meta.viewCount === "number" ? { viewCount: meta.viewCount } : {}),
+    ...(typeof meta.likeCount === "number" ? { likeCount: meta.likeCount } : {}),
+    ...(typeof meta.commentCount === "number" ? { commentCount: meta.commentCount } : {}),
+    ...(hasStats ? { statsFetchedAt: now } : {}),
+  };
 }
 
 function updateFromMeta(item: HeroItem, meta: VideoMeta, verification: Verification, now: string) {
@@ -98,6 +120,7 @@ function updateFromMeta(item: HeroItem, meta: VideoMeta, verification: Verificat
     verifiedAt: now,
     score: verification.score,
     source: item.trailer.source ?? "seed",
+    ...statsFields(meta, now),
   };
 }
 
@@ -118,11 +141,12 @@ function replaceTrailer(
     verifiedAt: now,
     score: checked.verification.score,
     source: checked.candidate.source,
+    ...statsFields(checked.meta, now),
   };
 }
 
-function emptySummary(total: number) {
-  return { total, kept: 0, replaced: 0, pinned: 0, errors: 0 };
+function emptySummary(total: number): HeroRun["summary"] {
+  return { total, kept: 0, replaced: 0, pinned: 0, errors: 0, added: 0, removed: 0 };
 }
 
 /**
@@ -198,7 +222,7 @@ export async function runHeroRefresh(options: RefreshOptions = {}): Promise<Hero
 
   try {
     const state = await getHeroState();
-    const items: HeroItem[] = structuredClone(state.items);
+    let items: HeroItem[] = structuredClone(state.items);
     const chain = await resolveProviders();
     let provider = "search";
     let model: string | undefined;
@@ -364,7 +388,7 @@ export async function runHeroRefresh(options: RefreshOptions = {}): Promise<Hero
       let usedSearch = false;
       if (
         candidates.length === 0 &&
-        searchBudget > 0 &&
+        searchBudget > 1 &&
         (searchEligible.has(item.id) || !currentValid) &&
         metadataBudget > 4 &&
         !(apiMode && youtubeApiDown)
@@ -466,7 +490,7 @@ export async function runHeroRefresh(options: RefreshOptions = {}): Promise<Hero
         checked.length === 0 &&
         !usedSearch &&
         !sawCurrentCandidate &&
-        searchBudget > 0 &&
+        searchBudget > 1 &&
         (searchEligible.has(item.id) || !currentValid) &&
         metadataBudget > 2 &&
         !(apiMode && youtubeApiDown)
@@ -586,6 +610,247 @@ export async function runHeroRefresh(options: RefreshOptions = {}): Promise<Hero
       });
     }
 
+    // Daily auto-discovery + slate rotation/expiry/ranking.
+    //
+    // One rotating YouTube query finds fresh official trailers on approved
+    // channels; every candidate is checked by the same deterministic guard as
+    // AI proposals before it can enter the lineup. The pure slate planner then
+    // expires stale slides, adds winners, rotates the weakest slide when the
+    // cap is hit, ranks by audience fit + YouTube hype and records explicit
+    // keep/remove reasons for the run log.
+    const discoveryNotes: string[] = [];
+    const discovered: HeroItem[] = [];
+    let discovery: HeroRun["discovery"];
+    const discoveryNow = Date.now();
+    const discoveryQuery = heroDiscoveryQueries({ now: discoveryNow, count: 1 })[0];
+    if (discoveryQuery && searchBudget > 0 && !(apiMode && youtubeApiDown)) {
+      searchBudget -= 1;
+      try {
+        const found = await searchYouTube(discoveryQuery, 10);
+        const approved = found.filter(
+          (video) =>
+            /^[\w-]{11}$/.test(video.videoId) &&
+            channelRank(video.channel, HERO_DISCOVERY_CHANNELS) >= 0 &&
+            !/live/i.test(video.length),
+        );
+        const shortlist = approved.slice(0, 4);
+        await fillCache(shortlist.map((video) => video.videoId));
+        let skipped = 0;
+        for (const video of shortlist) {
+          if (discovered.length >= 2) break;
+          if (apiMode && youtubeApiDown) break;
+          const provisional = buildDiscoveredHeroItem({
+            meta: {
+              videoId: video.videoId,
+              title: video.title,
+              channel: video.channel,
+              publishedAt: video.published || "",
+              durationSeconds: 0,
+            },
+            now: discoveryNow,
+            query: discoveryQuery,
+            channels: HERO_DISCOVERY_CHANNELS,
+          });
+          if (!provisional) {
+            skipped += 1;
+            discoveryNotes.push(`${video.videoId}: could not derive a title`);
+            continue;
+          }
+          if (
+            items.some(
+              (item) =>
+                item.id === provisional.id ||
+                item.trailer.youtubeId === video.videoId ||
+                item.title.toUpperCase() === provisional.title,
+            ) ||
+            discovered.some(
+              (item) =>
+                item.id === provisional.id ||
+                item.trailer.youtubeId === video.videoId ||
+                item.title === provisional.title,
+            )
+          ) {
+            skipped += 1;
+            continue;
+          }
+          let meta = metaCache.get(video.videoId) ?? null;
+          if (!meta) {
+            if (metadataBudget <= 0) {
+              skipped += 1;
+              discoveryNotes.push(`${video.videoId}: metadata budget exhausted`);
+              continue;
+            }
+            metadataBudget -= 1;
+            try {
+              meta = await fetchVideoMeta(video.videoId);
+              if (apiMode) metaCache.set(video.videoId, meta);
+            } catch (error) {
+              skipped += 1;
+              discoveryNotes.push(`${video.videoId}: ${(error as Error).message}`);
+              continue;
+            }
+          }
+          const verification = verifyCandidate(provisional, meta, {
+            now: new Date(discoveryNow),
+            confidence: 0.6,
+            source: "search",
+          });
+          if (!verification.accepted) {
+            skipped += 1;
+            discoveryNotes.push(
+              `${video.videoId}: ${verification.failures.slice(0, 2).join("; ")}`,
+            );
+            continue;
+          }
+          const candidate = buildDiscoveredHeroItem({
+            meta: {
+              videoId: meta.videoId,
+              title: meta.title,
+              channel: meta.channel,
+              publishedAt: meta.publishedAt,
+              durationSeconds: meta.durationSeconds,
+              ...(typeof meta.viewCount === "number" ? { viewCount: meta.viewCount } : {}),
+              ...(typeof meta.likeCount === "number" ? { likeCount: meta.likeCount } : {}),
+              ...(typeof meta.commentCount === "number" ? { commentCount: meta.commentCount } : {}),
+            },
+            now: discoveryNow,
+            query: discoveryQuery,
+            verificationScore: verification.score,
+            source: "search",
+            channels: HERO_DISCOVERY_CHANNELS,
+          });
+          if (!candidate) {
+            skipped += 1;
+            continue;
+          }
+          if (
+            items.some(
+              (item) =>
+                item.id === candidate.id ||
+                item.trailer.youtubeId === candidate.trailer.youtubeId ||
+                item.title.toUpperCase() === candidate.title,
+            ) ||
+            discovered.some(
+              (item) =>
+                item.id === candidate.id ||
+                item.trailer.youtubeId === candidate.trailer.youtubeId ||
+                item.title === candidate.title,
+            )
+          ) {
+            skipped += 1;
+            continue;
+          }
+          discovered.push(candidate);
+        }
+        discovery = {
+          query: discoveryQuery,
+          found: found.length,
+          added: 0,
+          skipped,
+          ...(discoveryNotes.length > 0
+            ? { reason: discoveryNotes.join(" | ").slice(0, 400) }
+            : {}),
+        };
+      } catch (error) {
+        discovery = {
+          query: discoveryQuery,
+          found: 0,
+          added: 0,
+          skipped: 0,
+          reason: `Discovery search failed: ${(error as Error).message}`.slice(0, 400),
+        };
+      }
+    } else if (discoveryQuery && apiMode && youtubeApiDown) {
+      discovery = {
+        query: discoveryQuery,
+        found: 0,
+        added: 0,
+        skipped: 0,
+        reason: "YouTube API unavailable this run; discovery deferred",
+      };
+    }
+
+    const plan = planHeroSlate({
+      current: items,
+      discovered,
+      now: discoveryNow,
+    });
+    const decisionById = new Map(
+      plan.decisions.map((decision) => [decision.id, decision] as const),
+    );
+    const addedDecisions = plan.decisions.filter(
+      (decision) => decision.action === "added",
+    );
+    const skippedDecisions = plan.decisions.filter(
+      (decision) => decision.action === "skipped",
+    );
+    for (const decision of addedDecisions) {
+      const addedItem = plan.items.find((item) => item.id === decision.id);
+      itemResults.push({
+        id: decision.id,
+        title: decision.title,
+        action: "added",
+        to: addedItem?.trailer.youtubeId,
+        stage: decision.stage,
+        score: decision.score,
+        keepReasons: decision.keepReasons ?? decision.reasons,
+        reason: `Added by daily auto-discovery: score ${decision.score} (${decision.stage}). ${(
+          decision.keepReasons ?? decision.reasons
+        )
+          .slice(0, 2)
+          .join("; ")}`,
+        rejected: [],
+        proposed: [],
+      });
+    }
+    for (const decision of skippedDecisions) {
+      const removeReasons = decision.removeReasons ?? decision.reasons;
+      itemResults.push({
+        id: decision.id,
+        title: decision.title,
+        action: "skipped",
+        to: discovered.find((item) => item.id === decision.id)?.trailer.youtubeId,
+        stage: decision.stage,
+        score: decision.score,
+        removeReasons,
+        reason: `Not added by daily auto-discovery: ${removeReasons.join("; ")}`,
+        rejected: [],
+        proposed: [],
+      });
+    }
+    for (const result of itemResults) {
+      const decision = decisionById.get(result.id);
+      if (!decision) continue;
+      result.stage = decision.stage;
+      result.score = decision.score;
+      if (decision.action === "removed" && result.action !== "added") {
+        result.action = "removed";
+        result.removeReasons = decision.removeReasons ?? decision.reasons;
+        result.keepReasons = decision.keepReasons;
+        result.reason = `${result.reason}. Removed from lineup: ${(
+          decision.removeReasons ?? decision.reasons
+        ).join("; ")}`;
+      } else if (result.action === "kept") {
+        const keepReasons = decision.keepReasons ?? decision.reasons;
+        result.keepReasons = keepReasons;
+        result.reason = `${result.reason}. Slate: ${decision.stage} · score ${decision.score}${
+          keepReasons[0] ? ` (${keepReasons[0]})` : ""
+        }`;
+      } else if (result.action === "pinned") {
+        result.keepReasons = decision.keepReasons ?? decision.reasons;
+      }
+    }
+    summary.kept = itemResults.filter((result) => result.action === "kept").length;
+    summary.replaced = itemResults.filter((result) => result.action === "replaced").length;
+    summary.pinned = itemResults.filter((result) => result.action === "pinned").length;
+    summary.errors = itemResults.filter((result) => result.action === "error").length;
+    summary.added = addedDecisions.length;
+    summary.removed = itemResults.filter((result) => result.action === "removed").length;
+    summary.total = plan.items.length;
+    if (discovery) discovery.added = addedDecisions.length;
+    items = plan.items;
+    if (plan.changed) changed = true;
+
     let artworkGenerated = 0;
     if (!dryRun) {
       artworkGenerated = await ensureHeroArtwork(items);
@@ -612,6 +877,7 @@ export async function runHeroRefresh(options: RefreshOptions = {}): Promise<Hero
             : "ok",
       summary,
       providerError,
+      ...(discovery ? { discovery } : {}),
       ...(artworkGenerated > 0 ? { artwork: { generated: artworkGenerated } } : {}),
       items: itemResults,
     };

@@ -9,7 +9,7 @@ import {
   type PosterStyle,
   type PromptTemplates,
 } from "@/lib/image-gen";
-import { readStoredSettings, resolveProvider } from "@/lib/settings-store";
+import { readStoredSettings, resolveProviders } from "@/lib/settings-store";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -82,14 +82,14 @@ export async function POST(request: Request) {
       ? posterPrompt({ title, year }, style, ratio, overrides)
       : DEFAULT_PROMPT_TEMPLATES[style];
 
-  const resolved = await resolveProvider().catch(() => null);
-  if (!resolved) {
+  const chain = await resolveProviders().catch(() => []);
+  if (chain.length === 0) {
     return NextResponse.json(
       {
         ok: true,
         prompt: staticPrompt,
         source: "static",
-        reason: "Koi AI provider configured nahi hai — built-in prompt dikhaya ja raha hai.",
+        reason: "Koi AI provider configured nahi hai - built-in prompt dikhaya ja raha hai.",
       },
       { headers: NO_STORE },
     );
@@ -100,26 +100,29 @@ export async function POST(request: Request) {
       ? posterMetaPrompt({ title, year, style, ratio, rules: effective[style] })
       : templateMetaPrompt({ style, current: effective[style] });
 
-  try {
-    const { text, model } = await generateText(resolved, meta);
-    const prompt = cleanModelText(text, mode === "poster" ? MAX_POSTER_PROMPT : MAX_TEMPLATE);
-    if (prompt.length < 40) throw new Error("Model ne khali prompt bheja");
-    return NextResponse.json(
-      { ok: true, prompt, source: "llm", provider: resolved.provider, model },
-      { headers: NO_STORE },
-    );
-  } catch (error) {
-    return NextResponse.json(
-      {
-        ok: true,
-        prompt: staticPrompt,
-        source: "static",
-        provider: resolved.provider,
-        reason: (error as Error).message,
-      },
-      { headers: NO_STORE },
-    );
+  const errors: string[] = [];
+  for (const resolved of chain) {
+    try {
+      const { text, model } = await generateText(resolved, meta);
+      const prompt = cleanModelText(text, mode === "poster" ? MAX_POSTER_PROMPT : MAX_TEMPLATE);
+      if (prompt.length < 40) throw new Error("Model ne khali prompt bheja");
+      return NextResponse.json(
+        { ok: true, prompt, source: "llm", provider: resolved.provider, model },
+        { headers: NO_STORE },
+      );
+    } catch (error) {
+      errors.push(`${resolved.provider}: ${(error as Error).message}`);
+    }
   }
+  return NextResponse.json(
+    {
+      ok: true,
+      prompt: staticPrompt,
+      source: "static",
+      reason: errors.join(" | ").slice(0, 400) || "Har provider fail hua",
+    },
+    { headers: NO_STORE },
+  );
 }
 
 function shapeFor(ratio: ImageAspectRatio): string {

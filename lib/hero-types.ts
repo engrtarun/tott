@@ -1,3 +1,5 @@
+export type HeroReleaseStage = "upcoming" | "theatrical" | "ott" | "catalog";
+
 export type TrailerConfig = {
   youtubeId: string;
   title?: string;
@@ -27,6 +29,11 @@ export type TrailerConfig = {
   allowTeaser?: boolean;
   /** Reject anything published before this ISO date. */
   minPublishedAt?: string;
+  /** YouTube Data API statistics for hype ranking (view/like counts). */
+  viewCount?: number;
+  likeCount?: number;
+  commentCount?: number;
+  statsFetchedAt?: string;
 };
 
 export type HeroItem = {
@@ -48,6 +55,20 @@ export type HeroItem = {
   poster?: string;
   /** Pinned slides are never replaced automatically. */
   pin?: boolean;
+  /** Release awareness (ISO date + kind); drives upcoming/theatrical/OTT stage. */
+  releaseDate?: string;
+  releaseType?: "theatrical" | "ott" | "series";
+  stage?: HeroReleaseStage;
+  /** Auto-expiry timestamp (computed from stage/release when omitted). */
+  expiresAt?: string;
+  discoveredAt?: string;
+  source?: "seed" | "ai" | "search" | "discovery" | "upcoming";
+  /** Optional audience telemetry score (0-100); fallback is audience-fit derived. */
+  audienceScore?: number;
+  viewCount?: number;
+  likeCount?: number;
+  /** Latest keep/remove explanation written by the slate planner. */
+  slateReason?: string;
   trailer: TrailerConfig;
 };
 
@@ -65,7 +86,9 @@ export type RunAction =
   | "error"
   | "unlisted"
   | "restored"
-  | "suspect";
+  | "suspect"
+  | "added"
+  | "removed";
 
 export type RejectedCandidate = {
   videoId: string;
@@ -94,6 +117,13 @@ export type HeroRunItem = {
   rejected: RejectedCandidate[];
   /** Candidates examined for this slide — the actual work the provider did. */
   proposed?: ProposedCandidate[];
+  /** Slate ranking / keep-remove reasons. */
+  stage?: HeroReleaseStage;
+  score?: number;
+  audienceScore?: number;
+  hypeScore?: number;
+  keepReasons?: string[];
+  removeReasons?: string[];
 };
 
 export type HeroRun = {
@@ -114,10 +144,20 @@ export type HeroRun = {
     replaced: number;
     pinned: number;
     errors: number;
+    added?: number;
+    removed?: number;
   };
   providerError?: string;
   /** Hero backdrops generated during this run, when a bridge was configured. */
   artwork?: { generated: number };
+  /** Daily discovery step outcome (search query + accepted/skipped counts). */
+  discovery?: {
+    query?: string;
+    found: number;
+    added: number;
+    skipped: number;
+    reason?: string;
+  };
   items: HeroRunItem[];
 };
 

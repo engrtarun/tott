@@ -21,7 +21,7 @@ import {
   Trash2,
 } from "lucide-react";
 
-type ProviderId = "gemini" | "grok" | "groq";
+type ProviderId = "openrouter" | "qwen" | "groq" | "gemini" | "grok";
 
 type ProviderView = {
   configured: boolean;
@@ -53,11 +53,25 @@ type Rejected = {
 type RunItem = {
   id: string;
   title: string;
-  action: "kept" | "replaced" | "pinned" | "skipped" | "error";
+  action:
+    | "kept"
+    | "replaced"
+    | "pinned"
+    | "skipped"
+    | "error"
+    | "added"
+    | "removed"
+    | "unlisted"
+    | "restored"
+    | "suspect";
   from?: string;
   to?: string;
   currentScore?: number;
   candidateScore?: number;
+  stage?: "upcoming" | "theatrical" | "ott" | "catalog";
+  score?: number;
+  keepReasons?: string[];
+  removeReasons?: string[];
   reason: string;
   rejected: Rejected[];
 };
@@ -76,6 +90,15 @@ type Run = {
     replaced: number;
     pinned: number;
     errors: number;
+    added?: number;
+    removed?: number;
+  };
+  discovery?: {
+    query?: string;
+    found: number;
+    added: number;
+    skipped: number;
+    reason?: string;
   };
   providerError?: string;
   items: RunItem[];
@@ -85,15 +108,46 @@ type HeroInfo = {
   source: string;
   updatedAt: string;
   count: number;
+  slate?: {
+    limit: number;
+    total: number;
+    stages: Record<"upcoming" | "theatrical" | "ott" | "catalog", number>;
+    expiringSoon: Array<{
+      id: string;
+      title: string;
+      expiresAt: string;
+      daysLeft: number;
+      stage: "upcoming" | "theatrical" | "ott" | "catalog";
+    }>;
+    ranked: Array<{
+      id: string;
+      title: string;
+      stage: "upcoming" | "theatrical" | "ott" | "catalog";
+      stageLabel: string;
+      score: number;
+      audienceScore: number;
+      hypeScore: number;
+      keepReasons: string[];
+      expiresAt?: string;
+    }>;
+  };
   items: Array<{
     id: string;
     title: string;
+    badge?: string;
     pinned: boolean;
     youtubeId: string;
     durationSeconds?: number;
     verifiedAt?: string;
     score?: number;
     channel?: string;
+    stage?: "upcoming" | "theatrical" | "ott" | "catalog";
+    releaseDate?: string;
+    releaseType?: string;
+    expiresAt?: string;
+    viewCount?: number;
+    likeCount?: number;
+    slateReason?: string;
   }>;
 };
 
@@ -114,16 +168,20 @@ type TestResult = {
 
 const BRAND = "#ff9800";
 
-const PROVIDERS: ProviderId[] = ["gemini", "grok", "groq"];
+const PROVIDERS: ProviderId[] = ["openrouter", "qwen", "groq", "gemini", "grok"];
 const PROVIDER_LABELS: Record<ProviderId, string> = {
+  openrouter: "OpenRouter",
+  qwen: "Qwen",
+  groq: "Groq",
   gemini: "Google Gemini",
   grok: "xAI Grok",
-  groq: "Groq",
 };
 const PROVIDER_PLACEHOLDERS: Record<ProviderId, string> = {
+  openrouter: "sk-or-... (OpenRouter API key)",
+  qwen: "sk-... (DashScope / Qwen API key)",
+  groq: "gsk_... (Groq API key)",
   gemini: "AIza... (Gemini API key)",
   grok: "xai-... (Grok API key)",
-  groq: "gsk_... (Groq API key)",
 };
 
 function formatDate(value?: string): string {
@@ -152,14 +210,38 @@ const ACTION_STYLE: Record<RunItem["action"], string> = {
   pinned: "border-sky-500/30 bg-sky-500/10 text-sky-300",
   skipped: "border-zinc-700 bg-zinc-900 text-zinc-400",
   error: "border-red-500/30 bg-red-500/10 text-red-300",
+  added: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
+  removed: "border-amber-500/30 bg-amber-500/10 text-amber-300",
+  unlisted: "border-amber-500/30 bg-amber-500/10 text-amber-300",
+  restored: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
+  suspect: "border-amber-500/30 bg-amber-500/10 text-amber-300",
+};
+
+const STAGE_LABELS: Record<string, string> = {
+  upcoming: "Upcoming",
+  theatrical: "In theatres",
+  ott: "Streaming",
+  catalog: "Catalogue",
 };
 
 export default function TrailerAutomationPage() {
   const [status, setStatus] = useState<StatusResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [authRequired, setAuthRequired] = useState(false);
-  const [models, setModels] = useState<Record<ProviderId, string>>({ gemini: "", grok: "", groq: "" });
-  const [keys, setKeys] = useState<Record<ProviderId, string>>({ gemini: "", grok: "", groq: "" });
+  const [models, setModels] = useState<Record<ProviderId, string>>({
+    openrouter: "",
+    qwen: "",
+    groq: "",
+    gemini: "",
+    grok: "",
+  });
+  const [keys, setKeys] = useState<Record<ProviderId, string>>({
+    openrouter: "",
+    qwen: "",
+    groq: "",
+    gemini: "",
+    grok: "",
+  });
   const [activeProvider, setActiveProvider] = useState<"auto" | ProviderId>("auto");
   const [autoRefresh, setAutoRefresh] = useState(true);
   const [busy, setBusy] = useState<string | null>(null);
@@ -181,9 +263,12 @@ export default function TrailerAutomationPage() {
       setStatus(data);
       setAuthRequired(false);
       setModels((previous) => ({
+        ...previous,
+        openrouter: previous.openrouter || data.settings.providers.openrouter.model,
+        qwen: previous.qwen || data.settings.providers.qwen.model,
+        groq: previous.groq || data.settings.providers.groq.model,
         gemini: previous.gemini || data.settings.providers.gemini.model,
         grok: previous.grok || data.settings.providers.grok.model,
-        groq: previous.groq || data.settings.providers.groq.model,
       }));
       setActiveProvider(data.settings.activeProvider);
       setAutoRefresh(data.settings.autoRefresh);
@@ -425,7 +510,7 @@ export default function TrailerAutomationPage() {
               <Sparkles className="w-4 h-4" /> Provider
             </div>
             <p className="mt-2 font-bold capitalize">{latest?.provider || "Not run yet"}</p>
-            <p className="text-xs text-zinc-500 mt-1">{latest?.model || "Add a Gemini, Grok or Groq key"}</p>
+            <p className="text-xs text-zinc-500 mt-1">{latest?.model || "Add an OpenRouter, Qwen, Groq, Gemini or Grok key"}</p>
           </div>
           <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-4">
             <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-zinc-500">
@@ -433,7 +518,11 @@ export default function TrailerAutomationPage() {
             </div>
             <p className="mt-2 font-bold">{formatDate(latest?.startedAt)}</p>
             <p className="text-xs text-zinc-500 mt-1">
-              {latest ? `${latest.summary.replaced} replaced · ${latest.summary.kept} kept` : "No runs yet"}
+              {latest
+                ? `${latest.summary.replaced} replaced · ${latest.summary.kept} kept${
+                    latest.summary.added ? ` · ${latest.summary.added} added` : ""
+                  }${latest.summary.removed ? ` · ${latest.summary.removed} removed` : ""}`
+                : "No runs yet"}
             </p>
           </div>
           <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-4">
@@ -448,6 +537,83 @@ export default function TrailerAutomationPage() {
             </p>
           </div>
         </div>
+
+        {status?.hero.slate && (
+          <section className="rounded-xl border border-zinc-800 bg-zinc-900 p-5">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-3">
+              <div>
+                <h2 className="text-lg font-bold flex items-center gap-2">
+                  <Sparkles className="w-5 h-5" style={{ color: BRAND }} />
+                  Hero slate (release-aware)
+                </h2>
+                <p className="text-xs text-zinc-500 mt-1">
+                  Har slide ka stage, audience + YouTube hype score, expiry aur keep reason daily
+                  planner se aata hai. Pinned slides kabhi auto-remove nahi hote.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-1.5 text-[11px] font-bold uppercase">
+                {(["upcoming", "theatrical", "ott", "catalog"] as const).map((stage) => (
+                  <span
+                    key={stage}
+                    className="rounded border border-zinc-700 bg-zinc-950 px-2 py-1 text-zinc-300"
+                  >
+                    {STAGE_LABELS[stage]} {status.hero.slate?.stages[stage] ?? 0}
+                  </span>
+                ))}
+              </div>
+            </div>
+            {status.hero.slate.expiringSoon.length > 0 && (
+              <p className="mb-3 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
+                Expiring within 7 days:{" "}
+                {status.hero.slate.expiringSoon
+                  .map((entry) => `${entry.title} (${entry.daysLeft}d)`)
+                  .join(", ")}
+              </p>
+            )}
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-sm">
+                <thead>
+                  <tr className="text-xs uppercase tracking-wider text-zinc-500 border-b border-zinc-800">
+                    <th className="py-2 pr-3">Slide</th>
+                    <th className="py-2 pr-3">Stage</th>
+                    <th className="py-2 pr-3">Score</th>
+                    <th className="py-2">Why it is in the hero</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {status.hero.slate.ranked.map((entry) => (
+                    <tr key={entry.id} className="border-b border-zinc-800/60 align-top">
+                      <td className="py-2 pr-3">
+                        <div className="font-semibold">{entry.title}</div>
+                        <div className="text-[11px] text-zinc-500">
+                          {entry.id}
+                          {entry.expiresAt
+                            ? ` · expires ${entry.expiresAt.slice(0, 10)}`
+                            : " · no expiry"}
+                        </div>
+                      </td>
+                      <td className="py-2 pr-3 text-xs text-zinc-300">{entry.stageLabel}</td>
+                      <td className="py-2 pr-3 text-xs text-zinc-400">
+                        {entry.score}
+                        <span className="text-zinc-600">
+                          {" "}
+                          ({entry.audienceScore} aud + {entry.hypeScore} hype)
+                        </span>
+                      </td>
+                      <td className="py-2 text-xs text-zinc-400 max-w-xl">
+                        <ul className="space-y-0.5">
+                          {entry.keepReasons.map((reason, index) => (
+                            <li key={index}>· {reason}</li>
+                          ))}
+                        </ul>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
 
         {(!settings?.writable || !settings?.encryptionReady) && (
           <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-200">
@@ -617,10 +783,12 @@ export default function TrailerAutomationPage() {
                 onChange={(event) => setActiveProvider(event.target.value as "auto" | ProviderId)}
                 className="w-full rounded-lg border border-zinc-700 bg-black px-3 py-2.5 text-sm text-white outline-none focus:border-[#ff9800]"
               >
-                <option value="auto">Auto (Gemini first, then Grok / Groq)</option>
+                <option value="auto">Auto (OpenRouter → Qwen → Groq → Gemini → Grok, then search)</option>
+                <option value="openrouter">OpenRouter only</option>
+                <option value="qwen">Qwen only</option>
+                <option value="groq">Groq only</option>
                 <option value="gemini">Gemini only</option>
                 <option value="grok">xAI Grok only</option>
-                <option value="groq">Groq only</option>
               </select>
             </div>
             <label className="flex items-start gap-3 rounded-lg border border-zinc-800 bg-black/40 p-4 cursor-pointer">
@@ -633,8 +801,10 @@ export default function TrailerAutomationPage() {
               <span>
                 <span className="block text-sm font-semibold">Daily automatic refresh</span>
                 <span className="block text-xs text-zinc-500 mt-1">
-                  GitHub Action hits <code>/api/hero/refresh</code> with CRON_SECRET and the run is
-                  throttled to once per 48 hours. Disable this only if you want runs to be manual.
+                  The scheduler Worker calls <code>/api/hero/refresh</code> every 15 minutes and the
+                  run is throttled to once per ~20 hours. Auto mode tries OpenRouter, Qwen, Groq,
+                  Gemini and Grok in order, then falls back to deterministic YouTube search.
+                  Disable this only if you want runs to be manual.
                 </span>
               </span>
             </label>
@@ -678,6 +848,15 @@ export default function TrailerAutomationPage() {
               </p>
             )}
 
+            {latest.discovery && (
+              <p className="mb-4 rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-xs text-zinc-300">
+                Auto-discovery: &ldquo;{latest.discovery.query ?? "none"}&rdquo; ·{" "}
+                {latest.discovery.found} found · {latest.discovery.added} added ·{" "}
+                {latest.discovery.skipped} skipped
+                {latest.discovery.reason ? ` · ${latest.discovery.reason}` : ""}
+              </p>
+            )}
+
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
@@ -696,7 +875,10 @@ export default function TrailerAutomationPage() {
                       <tr key={item.id} className="border-b border-zinc-800/60 align-top">
                         <td className="py-3 pr-3">
                           <div className="font-semibold">{item.title}</div>
-                          <div className="text-[11px] text-zinc-500">{item.id}</div>
+                          <div className="text-[11px] text-zinc-500">
+                            {item.id}
+                            {item.stage ? ` · ${STAGE_LABELS[item.stage] ?? item.stage}` : ""}
+                          </div>
                         </td>
                         <td className="py-3 pr-3">
                           <span className={`inline-flex rounded border px-2 py-0.5 text-[11px] font-bold uppercase ${ACTION_STYLE[item.action]}`}>
@@ -722,13 +904,27 @@ export default function TrailerAutomationPage() {
                           )}
                         </td>
                         <td className="py-3 pr-3 text-xs text-zinc-400">
-                          {item.candidateScore ?? "—"}
+                          {item.candidateScore ?? item.score ?? "—"}
                           {item.currentScore !== undefined && (
                             <span className="text-zinc-600"> / {item.currentScore}</span>
                           )}
                         </td>
                         <td className="py-3 text-xs text-zinc-400 max-w-md">
                           <div>{item.reason}</div>
+                          {item.keepReasons && item.keepReasons.length > 0 && (
+                            <ul className="mt-1.5 space-y-0.5 text-[11px] text-emerald-300/80">
+                              {item.keepReasons.slice(0, 4).map((reason, index) => (
+                                <li key={`keep-${index}`}>+ {reason}</li>
+                              ))}
+                            </ul>
+                          )}
+                          {item.removeReasons && item.removeReasons.length > 0 && (
+                            <ul className="mt-1.5 space-y-0.5 text-[11px] text-amber-300/80">
+                              {item.removeReasons.slice(0, 4).map((reason, index) => (
+                                <li key={`remove-${index}`}>- {reason}</li>
+                              ))}
+                            </ul>
+                          )}
                           {item.rejected.length > 0 && (
                             <details className="mt-2">
                               <summary className="cursor-pointer text-zinc-500 hover:text-zinc-300">
@@ -818,6 +1014,8 @@ export default function TrailerAutomationPage() {
                     <div className="text-xs text-zinc-500 mt-1">
                       {run.provider} · {run.summary.replaced} replaced · {run.summary.kept} kept ·{" "}
                       {run.summary.errors} errors
+                      {run.summary.added ? ` · ${run.summary.added} added` : ""}
+                      {run.summary.removed ? ` · ${run.summary.removed} removed` : ""}
                     </div>
                   </li>
                 ))}

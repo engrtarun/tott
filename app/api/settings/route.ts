@@ -3,6 +3,7 @@ import { isAdminRequest } from "@/lib/admin-auth";
 import {
   clearProviderKey,
   getSettingsView,
+  PROVIDER_IDS,
   saveSettings,
   SettingsStorageError,
   testProviderKey,
@@ -17,11 +18,11 @@ export const revalidate = 0;
 const NO_STORE = { "Cache-Control": "no-store" };
 
 function isProvider(value: unknown): value is ProviderId {
-  return value === "gemini" || value === "grok" || value === "groq";
+  return typeof value === "string" && (PROVIDER_IDS as string[]).includes(value);
 }
 
 function isActive(value: unknown): value is ActiveProvider {
-  return value === "auto" || value === "gemini" || value === "grok" || value === "groq";
+  return value === "auto" || isProvider(value);
 }
 
 function storageError(error: unknown) {
@@ -58,7 +59,10 @@ export async function POST(request: Request) {
   try {
     if (body.action === "test") {
       if (!isProvider(body.provider)) {
-        return NextResponse.json({ error: "Choose gemini, grok or groq" }, { status: 400, headers: NO_STORE });
+        return NextResponse.json(
+          { error: "Choose openrouter, qwen, groq, gemini or grok" },
+          { status: 400, headers: NO_STORE },
+        );
       }
       const result = await testProviderKey(
         body.provider,
@@ -125,7 +129,10 @@ export async function DELETE(request: Request) {
   }
   const provider = new URL(request.url).searchParams.get("provider");
   if (!isProvider(provider)) {
-    return NextResponse.json({ error: "Choose gemini, grok or groq" }, { status: 400, headers: NO_STORE });
+    return NextResponse.json(
+      { error: "Choose openrouter, qwen, groq, gemini or grok" },
+      { status: 400, headers: NO_STORE },
+    );
   }
   try {
     return NextResponse.json(await clearProviderKey(provider), { headers: NO_STORE });

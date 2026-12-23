@@ -1,5 +1,10 @@
 import type { HeroItem, RejectedCandidate } from "./hero-types";
 
+export type RegionRestriction = {
+  allowed?: string[];
+  blocked?: string[];
+};
+
 export type VideoMeta = {
   videoId: string;
   title: string;
@@ -12,6 +17,16 @@ export type VideoMeta = {
   live?: boolean;
   embeddable?: boolean;
   error?: string;
+  /** YouTube Data API statistics (also scraped when present). */
+  viewCount?: number;
+  likeCount?: number;
+  commentCount?: number;
+  /** Playability / policy restrictions detected from the API or player. */
+  ageRestricted?: boolean;
+  requiresSignIn?: boolean;
+  botBlocked?: boolean;
+  regionBlocked?: boolean;
+  regionRestriction?: RegionRestriction;
 };
 
 export type VerifyOptions = {
@@ -173,6 +188,10 @@ export function verifyCandidate(
 
   if (!/^[\w-]{11}$/.test(meta.videoId)) failures.push("invalid YouTube id");
   if (meta.error) failures.push(meta.error);
+  if (meta.botBlocked) failures.push("YouTube bot check blocked verification");
+  if (meta.ageRestricted) failures.push("video is age-restricted");
+  if (meta.requiresSignIn) failures.push("video requires sign-in");
+  if (meta.regionBlocked) failures.push("video is region-blocked in India");
   if (!meta.playable) failures.push("video is not playable");
   if (meta.embeddable === false) failures.push("video does not allow embedding");
   if (meta.live) failures.push("live stream, not a trailer");

@@ -41,6 +41,16 @@ type HealthEntry = {
   effectiveVideoId: string;
   status: "ok" | "dead" | "unverified";
   reason: string;
+  restriction?: {
+    kind:
+      | "age-restricted"
+      | "sign-in-required"
+      | "bot-check"
+      | "region-blocked"
+      | "wrong-language";
+    blocking: boolean;
+    detail: string;
+  };
   checkedAt: string;
   replacement?: Replacement;
   decision: "pending" | "keep" | "hide";
@@ -158,6 +168,14 @@ const STATUS_STYLE: Record<string, string> = {
   ok: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
   dead: "border-red-500/30 bg-red-500/10 text-red-300",
   unverified: "border-amber-500/30 bg-amber-500/10 text-amber-300",
+};
+
+const RESTRICTION_LABELS: Record<string, string> = {
+  "age-restricted": "Age restricted",
+  "sign-in-required": "Sign-in required",
+  "bot-check": "Bot check (retry)",
+  "region-blocked": "Region blocked",
+  "wrong-language": "Wrong language",
 };
 
 const SEVERITY_STYLE: Record<string, string> = {
@@ -708,6 +726,17 @@ export default function LinkHealthPage() {
                       healed
                     </span>
                   )}
+                  {entry.restriction && (
+                    <span
+                      className={`px-2 py-0.5 rounded text-[11px] font-bold uppercase border ${
+                        entry.restriction.blocking
+                          ? "border-red-500/40 bg-red-500/10 text-red-300"
+                          : "border-amber-500/40 bg-amber-500/10 text-amber-300"
+                      }`}
+                    >
+                      {RESTRICTION_LABELS[entry.restriction.kind] ?? entry.restriction.kind}
+                    </span>
+                  )}
                   {entry.audit?.unlisted && (
                     <span className="px-2 py-0.5 rounded text-[11px] font-bold uppercase border border-amber-500/40 bg-amber-500/10 text-amber-300">
                       audit unlisted
@@ -750,6 +779,14 @@ export default function LinkHealthPage() {
                 </div>
 
                 <p className="text-sm text-zinc-300">{entry.reason}</p>
+                {entry.restriction && (
+                  <p className="text-xs text-zinc-500">
+                    YouTube restriction: <span className="text-zinc-300">{entry.restriction.kind}</span> ·{" "}
+                    {entry.restriction.blocking
+                      ? "blocking — auto-hidden until healed or admin decides"
+                      : "non-blocking — left visible and retried next run"}
+                  </p>
+                )}
 
                 {entry.audit && entry.audit.findings.length > 0 && (
                   <div className="rounded-lg border border-amber-500/20 bg-amber-500/5 p-3 space-y-1.5">

@@ -47,10 +47,11 @@ Open http://localhost:3000. Admin panel: http://localhost:3000/admin
 | `GITHUB_TOKEN`, `GITHUB_REPO` | GitHub repo used as cloud storage for the hero lineup, run history, refresh lock and saved API keys when MongoDB is absent. `GITHUB_REPO` is `owner/name`; optional `GITHUB_BRANCH` (default: the repo default branch) and `GITHUB_STATE_PATH` (default: `data/runtime`). The token needs **Contents: Read and write** on that repo. State commits are prefixed `[Skip CI]` so Cloudflare Pages never rebuilds on them. |
 | `YOUTUBE_API_KEY` | Official YouTube Data API v3 key. strongly recommended in production: verification and search then run through the API (one `videos.list` per 50 ids), avoiding YouTube 429s on Cloudflare IPs and the Workers 50-subrequest limit. Falls back to scraping without it. |
 | `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET` | Admin login and signed 8-hour session cookie; the session secret also encrypts saved API keys when `SETTINGS_SECRET` is absent |
-| `SETTINGS_SECRET` | Encrypts Gemini/Grok/Groq keys saved in the admin panel (falls back to `ADMIN_SESSION_SECRET`) |
-| `GEMINI_API_KEY`, `XAI_API_KEY`, `GROQ_API_KEY` | Optional fallback AI keys when none is saved in the admin panel |
-| `GEMINI_MODEL`, `XAI_MODEL`, `GROQ_MODEL` | Optional model overrides (defaults: `gemini-3.5-flash`, `grok-4.7`, `openai/gpt-oss-120b`) |
-| `CRON_SECRET` | Bearer token that lets the GitHub Actions call `/api/hero/refresh`, `/api/upcoming/publish`, `/api/upcoming/prepare`, `/api/movies/health`, `/api/movies/audit` and `/api/ops/digest` |
+| `SETTINGS_SECRET` | Encrypts saved provider keys (OpenRouter/Qwen/Groq/Gemini/Grok) in the admin panel (falls back to `ADMIN_SESSION_SECRET`) |
+| `OPENROUTER_API_KEY`, `QWEN_API_KEY` (or `DASHSCOPE_API_KEY`), `GROQ_API_KEY`, `GEMINI_API_KEY`, `XAI_API_KEY` | Optional fallback AI keys for the automation chain when none is saved in the admin panel. `QWEN_API_BASE_URL` overrides the DashScope-compatible base URL; Qwen can also use the chat bridge (`QWEN_IMAGE_URL` + `QWEN_CHAT_ENABLED=true`). |
+| `OPENROUTER_MODEL`, `QWEN_CHAT_MODEL`, `GROQ_MODEL`, `GEMINI_MODEL`, `XAI_MODEL` | Optional model overrides (defaults: `openrouter/auto`, `qwen3.8-max`, `openai/gpt-oss-120b`, `gemini-3.5-flash`, `grok-4.7`) |
+| `AUTOMATION_PROVIDER_ORDER` | Optional comma-separated order override (default `openrouter,qwen,groq,gemini,grok`; deterministic search/rules always runs last) |
+| `CRON_SECRET`, `SCHEDULER_SECRET` | Bearer tokens for the GitHub Actions and the `tott-cron-scheduler` Worker (either works for `/api/hero/refresh`, `/api/upcoming/publish`, `/api/upcoming/prepare`, `/api/movies/health`, `/api/movies/audit`, `/api/ops/digest` and `/api/ops/heartbeat`) |
 | `QWEN_IMAGE_URL` | Base URL of the legacy image bridge (default `http://127.0.0.1:8090`). Only a fallback for local dev or when the Workers AI `AI` binding fails; the deployed Worker generates posters with Workers AI first. |
 | `QWEN_IMAGE_TOKEN` | Optional bearer token the bridge expects (`QWEN_BRIDGE_TOKEN` on the Python side) |
 | `QWEN_ARTWORK_LIMIT` | Backdrops generated per automation run (default `1`, max `3`) |
@@ -78,11 +79,13 @@ the seed/fallback, and during local development the app uses `.data/` so admin
 screens work with no external service at all. Day-to-day trailer changes
 therefore do not need a commit or redeploy.
 
-**Admin panel.** Sign in at `/admin`, open **Trailer Automation**, and paste a
-Gemini, Grok or Groq API key. Keys are encrypted with AES-256-GCM before they are stored
-and only a masked hint is ever returned to the browser. The panel also has Test
-key, model pickers, a provider preference, a daily-refresh switch, Run now, and
-the audit log of the last runs (which candidates were rejected and why).
+**Admin panel.** Sign in at `/admin`, open **Trailer Automation**, and paste an
+OpenRouter, Qwen (DashScope), Groq, Gemini or Grok API key. Keys are encrypted
+with AES-256-GCM before they are stored and only a masked hint is ever returned
+to the browser. The panel also has Test key, model pickers, a provider
+preference, a daily-refresh switch, Run now, the release-aware hero slate view
+(stage, score, expiry, keep reasons) and the audit log of the last runs (which
+candidates were rejected and why).
 
 **Fake / old trailer guard.** AI is only allowed to propose an 11-character video
 id. Every candidate is then fetched directly from YouTube and must pass all of
@@ -95,24 +98,46 @@ these deterministic checks before it can go live:
   AI trailer, or full movie
 - duration and publish date fit the title (a 2026 release cannot use a 2023 upload)
 - English-origin titles must have a Hindi signal in the audio, title or description
+- playable without restrictions: age-restricted, sign-in-required, region-blocked
+  and wrong-audio-language candidates are rejected. A YouTube bot check is
+  reported as "bot check" and retried later instead of hiding anything.
+
+**Daily discovery and slate rotation.** Each run also runs one rotating YouTube
+search (Bollywood, OTT, regional-dubbed, Hollywood-Hindi) restricted to the
+official studio/label channel allow-list in `lib/hero-slate.ts`. Candidates pass
+the same guard, then the pure slate planner:
+
+- derives the release stage (`upcoming`, `theatrical`, `ott`, `catalog`) from
+  `releaseDate`/`releaseType`/tags and applies expiry windows (30d after an
+  upcoming release, 56d/60d after release, 45d for undated discoveries)
+- ranks by audience fit (telemetry or Hindi/Indian/genre heuristic) + YouTube
+  hype (views, likes, recency) + release relevance
+- fills the 18-slide cap, rotates out the weakest non-pinned slide only when a
+  new discovery beats it by a 4-point margin, and never drops pinned slides
+- records explicit keep/remove reasons and stage/score on every run item, and
+  surfaces the live slate in `/admin/automation` and `/api/hero/status`
 
 An existing verified trailer is sticky: a candidate must score at least 10 points
 higher (and ≥ 90) to replace it. If a re-check is blocked by YouTube, the current
 slide is kept instead of being treated as broken. Pinned slides are never touched.
 Every run is recorded with per-slide decisions and reject reasons.
 
-**Refresh schedule.** `.github/workflows/update-hero-trailers.yml` calls
-`POST /api/hero/refresh` with `Authorization: Bearer $CRON_SECRET` every 12
-hours, and the endpoint only acts when the last run is **48 hours or older**, so
-the effective automatic cadence is every 2 days (a manual Run now is never
-followed by an immediate automatic re-run). The admin **Daily automatic
-refresh** switch is honored by that endpoint. Auto mode
-tries Gemini, then xAI Grok, then Groq before falling back to YouTube search, so
-one provider's quota error does not stop the run. If no AI key is configured (or
-every provider fails), the run falls back to YouTube search plus the same
-validator. The old `scripts/update-trailers.mjs` remains available as a
-manual tool (`npm run trailers:update` / `npm run trailers:check`), but it is no
-longer the automation path.
+**Refresh schedule.** The `tott-cron-scheduler` Worker (separate from the
+BlackStudy cron) is the primary trigger: its 15-minute tick calls publish +
+prepare, and its hourly maintenance pass calls `/api/hero/refresh`,
+`/api/movies/health`, `/api/ops/digest` and `/api/ops/heartbeat`. The endpoints
+gate themselves: an ok hero run permits the next automatic run after ~20 hours
+(shorter retries for error/partial/locked), the planner has its own IST window,
+and the ops brief runs once per 20 hours. `GET /api/ops/health` and the System
+Trust card on `/admin/health` show freshness SLAs, heartbeat age and outcomes.
+The GitHub workflows (`update-hero-trailers.yml`, `next-on-tott.yml`,
+`ai-ops-digest.yml`) remain as backup triggers and accept either `CRON_SECRET`
+or `SCHEDULER_SECRET`. Auto mode tries OpenRouter, then Qwen, Groq, Gemini and
+Grok; if every provider fails or no key is configured, it falls back to
+deterministic YouTube search plus the same validator. The old
+`scripts/update-trailers.mjs` remains available as a manual tool
+(`npm run trailers:update` / `npm run trailers:check`), but is no longer the
+automation path.
 
 To enable the scheduled job, set `TOTT_SITE_URL` as a GitHub Actions **variable**
 (e.g. `https://tottorignal.pages.dev`) and `CRON_SECRET` as a repository
@@ -125,11 +150,30 @@ The old MP4 files in `public/trailers/` are no longer used by the carousel. They
 are left in the repo for now, and `scripts/build-pages.mjs` still excludes them
 from the Pages output.
 
+### Daily movie link and restriction health
+
+`POST /api/movies/health` checks every checkable catalog title (scheduled by the
+scheduler Worker and `.github/workflows/...` backup) and classifies what YouTube
+returns:
+
+- `age-restricted`, `sign-in-required`, `region-blocked` and `wrong-audio-language`
+  are blocking: the entry becomes `dead`, stays hidden from users, and the run
+  searches for a verified full-movie re-upload. If a re-upload passes the guard
+  (`verifyReupload`) it is stored as `replacement` and healed automatically;
+  otherwise it waits for Keep/Hide on `/admin/health`.
+- A `bot-check` probe is **not** treated as a dead link: the entry becomes
+  `unverified`, stays visible, and is retried on the next run. Bot checks also
+  never reject a replacement candidate as a policy violation.
+- The expected audio language comes from catalog tags/language (Hindi, Haryanvi,
+  Bollywood, etc. → `hi`/regional code; untagged Hollywood/Korean originals are
+  unconstrained). `/admin/health` shows a restriction badge and detail for every
+  affected entry, and `/api/ops/health` includes active restriction counts.
+
 ### Next on ToTT (day-ahead premiere queue)
 
 The homepage has a "Next on ToTT" band (right under the hero) that previews the
 next slate of movies and flips cards to **NOW LIVE** at the scheduled drop. The
-planner runs a day ahead: Groq only proposes titles + metadata, and every link
+planner runs a day ahead: AI proposes titles + metadata only, and every link
 is then found and verified deterministically by code before a title can enter
 the queue.
 
@@ -138,15 +182,15 @@ the queue.
   (`GITHUB_STATE_PATH/upcoming-queue.json`) → `.data/upcoming-queue.json` during
   local development. Locks use `upcoming_locks` / `upcoming-lock.json` with a
   short TTL so overlapping cron/manual runs do not duplicate work.
-- **Planner (Groq daily).** `lib/upcoming-planner.ts` asks Groq first whenever
-  any Groq key exists (saved in Admin → Settings or `GROQ_API_KEY`), even when
-  another provider is active for the rest of the site, and only falls back to
-  the active provider when no Groq key is configured. Slate calls skip the
-  browser-search tool and, if the configured Groq model is rate-limited or
-  retired, rotate through other available Groq chat models before recording a
-  failed run. The prompt asks for a mixed slate across Bollywood, Hollywood,
-  Haryanvi, Korean and other regional cinema, and code round-robins those
-  buckets while verifying. The model proposes titles
+- **Planner (provider chain).** `lib/upcoming-planner.ts` walks the whole
+  resolved provider chain in order — OpenRouter, Qwen, Groq, Gemini, Grok (any
+  saved admin key or env key) with per-provider model retries — instead of
+  stopping at the first missing/rate-limited key. If every AI provider fails it
+  still continues with deterministic YouTube search and verification, records
+  the provider errors, and produces a slate. Slate calls skip the
+  browser-search tool. The prompt asks for a mixed slate across Bollywood,
+  Hollywood, Haryanvi, Korean and other regional cinema, and code round-robins
+  those buckets while verifying. The model proposes titles
   + metadata only; code drops titles already in the catalog or queue, then
   verifies each one: exact-title Wikipedia lookup (search + `titles=`
   fallback, with the film's pageimage poster carried along at zero extra
@@ -227,12 +271,13 @@ the queue.
   `YOUTUBE_API_KEY` is strongly recommended in production so search and
   metadata lookups stay within quota.
 
-### Daily Groq automation checklist
+### Daily Groq / Next on ToTT automation checklist
 
-- Cloudflare Pages production env: `GROQ_API_KEY` (or a Groq key saved in
-  Admin → Settings) + `SETTINGS_SECRET`, `YOUTUBE_API_KEY` (recommended),
-  `CRON_SECRET`, `ADMIN_PASSWORD` + `ADMIN_SESSION_SECRET`, and the GitHub
-  storage vars (`GITHUB_TOKEN`, `GITHUB_REPO`) so queue updates persist.
+- Cloudflare Pages production env: one or more provider keys (`OPENROUTER_API_KEY`,
+  `QWEN_API_KEY`/`DASHSCOPE_API_KEY`, `GROQ_API_KEY`, `GEMINI_API_KEY` — or keys
+  saved in Admin → Settings) + `SETTINGS_SECRET`, `YOUTUBE_API_KEY` (recommended),
+  `CRON_SECRET`/`SCHEDULER_SECRET`, `ADMIN_PASSWORD` + `ADMIN_SESSION_SECRET`, and
+  the GitHub storage vars (`GITHUB_TOKEN`, `GITHUB_REPO`) so queue updates persist.
 - GitHub repo settings: Actions **variable** `TOTT_SITE_URL`
   (`https://tottorignal.pages.dev`) and Actions **secret** `CRON_SECRET`
   (same value as the Pages secret). `.github/workflows/next-on-tott.yml` runs

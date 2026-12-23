@@ -4,6 +4,7 @@
 import { MAX_RUNS } from "./activity-log";
 import { healthCounts } from "./dead-link";
 import { getHeroState, getRuns, storageKind } from "./hero-store";
+import { summarizeHeroSlate } from "./hero-slate";
 import { getHealthState } from "./movie-health";
 import { getOpsDigest } from "./ops-digest-run";
 import { readSchedulerHeartbeat } from "./scheduler-heartbeat";
@@ -39,6 +40,12 @@ export async function getSystemHealth(now = new Date()): Promise<SystemHealthSna
   const pendingAudit = healthEntries.filter(
     (entry) => entry.decision === "pending" && entry.audit?.unlisted === true,
   ).length;
+  const restrictionCounts: Record<string, number> = {};
+  for (const entry of healthEntries) {
+    const kind = entry.restriction?.kind;
+    if (kind) restrictionCounts[kind] = (restrictionCounts[kind] ?? 0) + 1;
+  }
+  const heroSlate = summarizeHeroSlate(heroState.items, now);
 
   return buildSystemHealth({
     now: now.getTime(),
@@ -93,6 +100,13 @@ export async function getSystemHealth(now = new Date()): Promise<SystemHealthSna
             kept: lastHero.summary?.kept ?? null,
           }
         : null,
+      slate: {
+        stages: heroSlate.stages,
+        expiringSoon: heroSlate.expiringSoon.map((entry) => ({
+          title: entry.title,
+          daysLeft: entry.daysLeft,
+        })),
+      },
     },
     movies: {
       lastRun: healthState.lastRun
@@ -129,6 +143,7 @@ export async function getSystemHealth(now = new Date()): Promise<SystemHealthSna
         pendingDecision: healthCountsValue.pendingDecision,
         pendingAudit,
       },
+      restrictions: restrictionCounts,
     },
     digest: digest
       ? { generatedAt: digest.generatedAt, source: digest.source, trigger: digest.trigger }

@@ -10,6 +10,25 @@ export type MovieCheckStatus = "ok" | "dead" | "unverified";
 /** Admin's call when the original video is gone and no re-upload was found. */
 export type HealthDecision = "pending" | "keep" | "hide";
 
+export type MovieRestrictionKind =
+  | "age-restricted"
+  | "sign-in-required"
+  | "bot-check"
+  | "region-blocked"
+  | "wrong-language";
+
+/**
+ * A playability/policy problem detected from YouTube metadata. Blocking
+ * restrictions (age gate, sign-in wall, region block, wrong audio language)
+ * quarantine the title and trigger replacement search; a bot check only makes
+ * verification unverified (never dead, never hidden on a failed probe).
+ */
+export type MovieRestriction = {
+  kind: MovieRestrictionKind;
+  detail: string;
+  blocking: boolean;
+};
+
 export type ReplacementCandidate = {
   videoId: string;
   title: string;
@@ -37,6 +56,8 @@ export type MovieHealthEntry = {
   decidedAt?: string;
   /** Quality-audit verdict (no watch link / English-only / misleading). */
   audit?: MovieAuditState;
+  /** Latest policy/playability restriction seen on this video. */
+  restriction?: MovieRestriction;
 };
 
 /** One reason the movie quality audit (lib/movie-audit-run.ts) flagged a title. */
@@ -127,6 +148,10 @@ export type MovieIdentity = {
   title: string;
   year?: number | string;
   studio?: string;
+  /** Catalog tags (language/dub signals) used for wrong-language checks. */
+  tags?: string[];
+  /** Explicit catalog language when present. */
+  language?: string;
 };
 
 /** The subset of YouTube metadata the re-upload guard needs. */
@@ -138,7 +163,142 @@ export type ReuploadMeta = {
   playable: boolean;
   embeddable?: boolean;
   error?: string;
+  ageRestricted?: boolean;
+  requiresSignIn?: boolean;
+  botBlocked?: boolean;
+  regionBlocked?: boolean;
+  defaultAudioLanguage?: string;
 };
+
+/**
+ * What YouTube metadata can tell us for restriction checks. Shared by the
+ * catalog health check and the re-upload guard so both agree on the rules.
+ */
+export type RestrictionProbe = ReuploadMeta & {
+  tags?: string[];
+  language?: string;
+};
+
+const INDIAN_LANGUAGE_RE =
+  /\b(hindi|haryanvi|bhojpuri|punjabi|bollywood|tamil|telugu|malayalam|kannada|marathi|bengali|bangla|urdu|oriya|assamese|konkani)\b/i;
+
+const LANGUAGE_SIGNAL_CODES: Array<[RegExp, string[]]> = [
+  [/\bharyanvi\b/i, ["hi"]],
+  [/\bhindi\b/i, ["hi"]],
+  [/\bbhojpuri\b/i, ["hi"]],
+  [/\bpunjabi\b/i, ["pa"]],
+  [/\btamil\b/i, ["ta"]],
+  [/\btelugu\b/i, ["te"]],
+  [/\bmalayalam\b/i, ["ml"]],
+  [/\bkannada\b/i, ["kn"]],
+  [/\bmarathi\b/i, ["mr"]],
+  [/\bbengali\b|\bbangla\b/i, ["bn"]],
+  [/\burdu\b/i, ["ur"]],
+];
+
+/**
+ * Audio languages the site's audience expects for a title. Only titles with an
+ * explicit Indian-language/dubbed signal are constrained; an untagged
+ * Hollywood/Korean original is allowed in its original language.
+ */
+export function expectedAudioLanguages(movie: {
+  tags?: string[];
+  language?: string;
+}): string[] {
+  const text = [movie.language ?? "", ...(movie.tags ?? [])].join(" ");
+  if (!INDIAN_LANGUAGE_RE.test(text)) return [];
+  const codes = new Set<string>();
+  for (const [pattern, values] of LANGUAGE_SIGNAL_CODES) {
+    if (pattern.test(text)) for (const code of values) codes.add(code);
+  }
+  // "Hollywood + Hindi Dubbed" is still a Hindi-dubbed upload; if the tags
+  // only say Bollywood/Indian without naming a language, Hindi is the default.
+  if (codes.size === 0) codes.add("hi");
+  return [...codes];
+}
+
+/**
+ * Pure restriction classifier. Deterministic order: bot check first (it
+ * explains a sign-in wall), then age gate, sign-in, region block and finally
+ * wrong audio language. Never treats a failed/bot-checked probe as dead.
+ */
+export function classifyRestrictions(
+  meta: RestrictionProbe,
+): MovieRestriction[] {
+  const text = `${meta.error ?? ""}`;
+  const botSignal =
+    Boolean(meta.botBlocked) ||
+    /not a bot|bot check|captcha|too many requests|unusual traffic/i.test(text);
+  const out: MovieRestriction[] = [];
+
+  if (botSignal) {
+    out.push({
+      kind: "bot-check",
+      blocking: false,
+      detail:
+        "YouTube bot check blocked verification (Sign in to confirm you're not a bot) — not hidden, retry later",
+    });
+  }
+
+  const ageSignal =
+    Boolean(meta.ageRestricted) ||
+    /age[- ]restrict|confirm your age|age verification|18\+/i.test(text);
+  if (ageSignal) {
+    out.push({
+      kind: "age-restricted",
+      blocking: true,
+      detail: "YouTube age restriction blocks playback for signed-out viewers",
+    });
+  }
+
+  const signInSignal =
+    Boolean(meta.requiresSignIn) ||
+    (!botSignal && /sign[- ]?in|login required|login_required|members[- ]only/i.test(text));
+  if (signInSignal) {
+    out.push({
+      kind: "sign-in-required",
+      blocking: true,
+      detail: "YouTube requires sign-in (LOGIN_REQUIRED) — embed fails for visitors",
+    });
+  }
+
+  const regionSignal =
+    Boolean(meta.regionBlocked) ||
+    /not available in your country|not available in your region|blocked it in your country|not made this video available/i.test(
+      text,
+    );
+  if (regionSignal) {
+    out.push({
+      kind: "region-blocked",
+      blocking: true,
+      detail: "Video is region-blocked / not available in India",
+    });
+  }
+
+  const expected = expectedAudioLanguages({
+    ...(meta.tags ? { tags: meta.tags } : {}),
+    ...(meta.language ? { language: meta.language } : {}),
+  });
+  const audio = (meta.defaultAudioLanguage ?? "").trim().toLowerCase();
+  if (expected.length > 0 && audio && !expected.includes(audio.split("-")[0])) {
+    out.push({
+      kind: "wrong-language",
+      blocking: true,
+      detail: `YouTube audio language "${audio}" does not match expected ${expected
+        .map((code) => `"${code}"`)
+        .join("/")}`,
+    });
+  }
+
+  return out;
+}
+
+/** Pick the most important restriction: blocking first, else first found. */
+export function primaryRestriction(
+  restrictions: MovieRestriction[],
+): MovieRestriction | undefined {
+  return restrictions.find((item) => item.blocking) ?? restrictions[0];
+}
 
 export type ReuploadVerdict = {
   accepted: boolean;
@@ -241,7 +401,21 @@ export function verifyReupload(
   const lower = meta.title.toLowerCase();
 
   if (!/^[\w-]{11}$/.test(meta.videoId)) failures.push("invalid YouTube id");
-  if (!meta.playable) failures.push(meta.error || "video is not playable");
+  const restrictions = classifyRestrictions({
+    ...meta,
+    ...(movie.tags ? { tags: movie.tags } : {}),
+    ...(movie.language ? { language: movie.language } : {}),
+  });
+  for (const restriction of restrictions) {
+    if (restriction.kind === "bot-check") {
+      failures.push("verification blocked by YouTube bot check");
+    } else {
+      failures.push(restriction.detail);
+    }
+  }
+  if (!meta.playable && restrictions.length === 0) {
+    failures.push(meta.error || "video is not playable");
+  }
   if (meta.embeddable === false) failures.push("video does not allow embedding");
 
   if (!Number.isFinite(duration) || duration < FULL_MOVIE_MIN_SECONDS) {

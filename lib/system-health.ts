@@ -253,6 +253,11 @@ export type SystemHealthInput = {
       replaced?: number | null;
       kept?: number | null;
     } | null;
+    /** Daily slate summary (release stages + upcoming expiries). */
+    slate?: {
+      stages?: Record<string, number>;
+      expiringSoon?: Array<{ title: string; daysLeft: number }>;
+    } | null;
   };
   movies: {
     lastRun?: {
@@ -285,6 +290,8 @@ export type SystemHealthInput = {
       pendingDecision?: number;
       pendingAudit?: number;
     } | null;
+    /** Active policy/playability restriction counts by kind. */
+    restrictions?: Record<string, number> | null;
   };
   digest?: { generatedAt?: string | null; source?: string | null; trigger?: string | null } | null;
   scheduler?: {
@@ -485,6 +492,21 @@ function checkHero(input: SystemHealthInput): SystemCheck {
   const run = input.hero.lastRun ?? null;
   const slides = input.hero.slides;
   const evidence: string[] = [`slides: ${input.hero.itemCount}`];
+  if (input.hero.slate) {
+    const stages = Object.entries(input.hero.slate.stages ?? {})
+      .filter(([, count]) => typeof count === "number" && count > 0)
+      .map(([stage, count]) => `${count} ${stage}`);
+    if (stages.length > 0) evidence.push(`slate stages: ${stages.join(", ")}`);
+    const expiring = input.hero.slate.expiringSoon ?? [];
+    if (expiring.length > 0) {
+      evidence.push(
+        `expiring within 7d: ${expiring
+          .slice(0, 4)
+          .map((entry) => `${entry.title} (${entry.daysLeft}d)`)
+          .join(", ")}`,
+      );
+    }
+  }
 
   let runStatus: SystemCheckStatus = "ok";
   let runSummary = "";
@@ -612,6 +634,14 @@ function checkMovieHealth(input: SystemHealthInput): SystemCheck {
     evidence.push("last check: never");
   }
   if (typeof counts.dead === "number") evidence.push(`catalog entries with dead status: ${counts.dead}`);
+  const restrictions = Object.entries(input.movies.restrictions ?? {}).filter(
+    ([, count]) => typeof count === "number" && count > 0,
+  );
+  if (restrictions.length > 0) {
+    evidence.push(
+      `policy restrictions: ${restrictions.map(([kind, count]) => `${kind} ${count}`).join(", ")}`,
+    );
+  }
   const lastSuccessAt = run ? run.finishedAt ?? run.startedAt ?? null : null;
 
   if (!run || at === null) {
