@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T18:02:31.069Z",
+  "updatedAt": "2026-12-23T02:30:57.863Z",
   "settings": {
     "autoPrepare": true,
     "autoPublish": true,
@@ -1536,7 +1536,7 @@
       "movieVideoId": "ruz-3qV6Sb4",
       "publishAt": "2026-12-23T02:30:00.000Z",
       "preparedAt": "2026-12-22T15:25:22.849Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -1570,7 +1570,9 @@
           "durationSeconds": 11741,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-23T02:30:55.960Z",
+      "publishedMovieId": "up-mxyuv8ddkvljg4-sholay"
     },
     {
       "id": "up-mxyuv8ddkvljg4-karan-arjun",
@@ -1588,7 +1590,7 @@
       "movieVideoId": "RvakIPvgIUQ",
       "publishAt": "2026-12-23T02:30:00.000Z",
       "preparedAt": "2026-12-22T15:25:22.849Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -1621,7 +1623,9 @@
           "durationSeconds": 10318,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-23T02:30:55.960Z",
+      "publishedMovieId": "up-mxyuv8ddkvljg4-karan-arjun"
     },
     {
       "id": "up-mxyuv8ddkvljg4-gangs-of-wasseypur",
@@ -1639,7 +1643,7 @@
       "movieVideoId": "tVe-cw_toEo",
       "publishAt": "2026-12-23T02:30:00.000Z",
       "preparedAt": "2026-12-22T15:25:22.849Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -1673,7 +1677,9 @@
           "durationSeconds": 9667,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-23T02:30:55.960Z",
+      "publishedMovieId": "up-mxyuv8ddkvljg4-gangs-of-wasseypur"
     },
     {
       "id": "up-mxyuv8ddkvljg4-queen",
@@ -1691,7 +1697,7 @@
       "movieVideoId": "2PqiuqJ6Gtk",
       "publishAt": "2026-12-23T02:30:00.000Z",
       "preparedAt": "2026-12-22T15:25:22.849Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -1725,7 +1731,9 @@
           "durationSeconds": 8269,
           "score": 92
         }
-      }
+      },
+      "publishedAt": "2026-12-23T02:30:55.960Z",
+      "publishedMovieId": "up-mxyuv8ddkvljg4-queen"
     },
     {
       "id": "up-mxyuv8ddkvljg4-ghayal-once-again",
@@ -1743,7 +1751,7 @@
       "movieVideoId": "qnoD9SLKR80",
       "publishAt": "2026-12-23T02:30:00.000Z",
       "preparedAt": "2026-12-22T15:25:22.849Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -1777,7 +1785,9 @@
           "durationSeconds": 7477,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-23T02:30:55.960Z",
+      "publishedMovieId": "up-mxyuv8ddkvljg4-ghayal-once-again"
     },
     {
       "id": "up-mxyuv8ddkvljg4-mubarakan",
@@ -1795,7 +1805,7 @@
       "movieVideoId": "FEtHhRPpAnI",
       "publishAt": "2026-12-23T02:30:00.000Z",
       "preparedAt": "2026-12-22T15:25:22.849Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -1829,7 +1839,9 @@
           "durationSeconds": 8958,
           "score": 95
         }
-      }
+      },
+      "publishedAt": "2026-12-23T02:30:55.960Z",
+      "publishedMovieId": "up-mxyuv8ddkvljg4-mubarakan"
     },
     {
       "id": "up-mxyuv8ddkvljg4-the-golden-compass",
@@ -1846,7 +1858,7 @@
       "movieVideoId": "UgdYBK1dnr0",
       "publishAt": "2026-12-23T02:30:00.000Z",
       "preparedAt": "2026-12-22T15:25:22.849Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -1880,7 +1892,9 @@
           "durationSeconds": 6899,
           "score": 90
         }
-      }
+      },
+      "publishedAt": "2026-12-23T02:30:55.960Z",
+      "publishedMovieId": "up-mxyuv8ddkvljg4-the-golden-compass"
     },
     {
       "id": "up-mxz0faquwrj4iq-anand",
@@ -1898,7 +1912,7 @@
       "movieVideoId": "FVE439h9FK0",
       "publishAt": "2026-12-23T02:30:00.000Z",
       "preparedAt": "2026-12-22T18:00:57.126Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -1932,10 +1946,103 @@
           "durationSeconds": 7052,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-23T02:30:55.960Z",
+      "publishedMovieId": "up-mxz0faquwrj4iq-anand"
     }
   ],
   "runs": [
+    {
+      "id": "mxzin4yg-mse13f",
+      "kind": "publish",
+      "startedAt": "2026-12-23T02:30:55.960Z",
+      "finishedAt": "2026-12-23T02:30:57.863Z",
+      "trigger": "cron",
+      "provider": "queue",
+      "status": "ok",
+      "summary": {
+        "requested": 8,
+        "proposed": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "published": 8,
+        "failed": 0
+      },
+      "items": [
+        {
+          "title": "Anand",
+          "year": "1971",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mxz0faquwrj4iq-anand.jpg",
+          "trailerVideoId": "4zu4blN745A",
+          "movieVideoId": "FVE439h9FK0"
+        },
+        {
+          "title": "Gangs of Wasseypur",
+          "year": "2012",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mxyuv8ddkvljg4-gangs-of-wasseypur.jpg",
+          "trailerVideoId": "5B9d1tpiQNY",
+          "movieVideoId": "tVe-cw_toEo"
+        },
+        {
+          "title": "Ghayal Once Again",
+          "year": "2016",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mxyuv8ddkvljg4-ghayal-once-again.jpg",
+          "trailerVideoId": "0UdxNxNArXU",
+          "movieVideoId": "qnoD9SLKR80"
+        },
+        {
+          "title": "Karan Arjun",
+          "year": "1995",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mxyuv8ddkvljg4-karan-arjun.jpg",
+          "trailerVideoId": "0dPcNI7_gLo",
+          "movieVideoId": "RvakIPvgIUQ"
+        },
+        {
+          "title": "Mubarakan",
+          "year": "2017",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mxyuv8ddkvljg4-mubarakan.jpg",
+          "trailerVideoId": "aYXNMaBQrwU",
+          "movieVideoId": "FEtHhRPpAnI"
+        },
+        {
+          "title": "Queen",
+          "year": "2013",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mxyuv8ddkvljg4-queen.jpg",
+          "trailerVideoId": "M_HP8xgXhBU",
+          "movieVideoId": "2PqiuqJ6Gtk"
+        },
+        {
+          "title": "Sholay",
+          "year": "1975",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mxyuv8ddkvljg4-sholay.jpg",
+          "trailerVideoId": "fefaxq2nXoE",
+          "movieVideoId": "ruz-3qV6Sb4"
+        },
+        {
+          "title": "The Golden Compass",
+          "year": "2007",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mxyuv8ddkvljg4-the-golden-compass.jpg",
+          "trailerVideoId": "LHYoOGfBObU",
+          "movieVideoId": "UgdYBK1dnr0"
+        }
+      ]
+    },
     {
       "id": "mxz0faqu-fgt2ht",
       "kind": "prepare",
