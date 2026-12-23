@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T03:30:56.654Z",
   "now": "2026-12-23T03:30:56.654Z",
-  "updatedAt": "2026-12-23T03:51:27.646Z",
-  "expiresAt": "2026-12-23T04:11:27.646Z",
+  "updatedAt": "2026-12-23T03:51:29.737Z",
+  "expiresAt": "2026-12-23T04:11:29.737Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 68,
       "accepted": 1,
-      "rejected": 49,
+      "rejected": 50,
       "published": 0,
       "failed": 0
     },
@@ -548,20 +548,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Drug Mafia\" on Wikipedia"
         ]
+      },
+      {
+        "title": "The White Lotus",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"The White Lotus\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"The White Lotus\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "The White Lotus",
-      "year": "",
-      "description": "",
-      "language": "Chinese",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Tezz ( )",
       "year": "",
@@ -1714,7 +1713,8 @@
     "thorragnarok",
     "youdbetterrun",
     "nagachaitanyakritisanonsouthblockbuster",
-    "drugmafia"
+    "drugmafia",
+    "thewhitelotus"
   ],
   "accepted": [
     {
