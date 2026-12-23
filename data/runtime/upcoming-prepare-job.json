@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T03:30:56.654Z",
   "now": "2026-12-23T03:30:56.654Z",
-  "updatedAt": "2026-12-23T03:34:06.295Z",
-  "expiresAt": "2026-12-23T03:54:06.295Z",
+  "updatedAt": "2026-12-23T03:34:11.141Z",
+  "expiresAt": "2026-12-23T03:54:11.141Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 36,
       "accepted": 0,
-      "rejected": 33,
+      "rejected": 34,
       "published": 0,
       "failed": 0
     },
@@ -380,20 +380,20 @@
           "trailer XlT-MmTwbJA: metadata unavailable",
           "trailer ldQfh6lC8UE: metadata unavailable"
         ]
+      },
+      {
+        "title": "Shivaay (शिवाय)",
+        "year": "2016",
+        "action": "rejected",
+        "reason": "Trailer not verified: no matching trailer found on YouTube",
+        "failures": [
+          "no matching trailer found on YouTube"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Shivaay (शिवाय)",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Raaz Reboot 2016",
       "year": "2016",
@@ -1360,7 +1360,8 @@
     "chamkuhindiaction",
     "salmankhanhello2008",
     "aatank2",
-    "mohenjodaro"
+    "mohenjodaro",
+    "shivaayशिवाय"
   ],
   "accepted": [],
   "usedVideoIds": [
