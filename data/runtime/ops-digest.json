@@ -1,13 +1,13 @@
 {
-  "id": "6f4d0e1e-5089-4037-b305-adac76d42bc5",
-  "generatedAt": "2026-12-22T12:53:45.677Z",
-  "dateIst": "2026-12-22",
-  "trigger": "cron",
+  "id": "fe551633-d42b-482f-892a-6f051cd78d62",
+  "generatedAt": "2026-12-23T09:00:10.425Z",
+  "dateIst": "2026-12-23",
+  "trigger": "scheduler",
   "source": "ai",
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
-  "headline": "Urgent admin action needed on pending title decisions and recent hero job quota error",
-  "summary": "TOTT has 18 titles awaiting keep/hide decisions from audit and 18 pending audits, all requiring human review. The hero sync job ran partially yesterday due to a Gemini quota exceed error. Queue is healthy with all 29 items published. No dead entries detected.",
+  "headline": "Urgent admin actions needed for pending decisions and upcoming publish",
+  "summary": "Health shows 19 titles awaiting keep/hide decisions and 19 pending audits, all requiring human review. Next scheduled publish is tomorrow at 8:00 AM IST, so ensure queue is ready. Recent hero run had a partial failure due to Gemini quota limit, monitor billing. Otherwise, entries are healthy with no dead items.",
   "priorities": [
     {
       "title": "1 recent automation failure(s)",
@@ -16,24 +16,29 @@
     },
     {
       "title": "Review pending keep/hide decisions",
-      "detail": "18 titles are in pendingDecision and pendingAudit states; admin must manually decide to keep or hide each.",
+      "detail": "19 titles are in pendingDecision and pendingAudit; a human admin must approve or hide them.",
       "severity": "high"
     },
     {
-      "title": "Investigate hero job quota error",
-      "detail": "The hero run failed partially because Gemini exceeded its quota; check plan/billing and consider switching provider or adjusting limits.",
+      "title": "Prepare for next publish",
+      "detail": "Next publish scheduled for 24 Dec 2026, 8:00 AM IST; verify queue (45 total, 37 published) is set.",
       "severity": "medium"
     },
     {
-      "title": "Monitor audit unlisted titles",
-      "detail": "12 titles flagged as audit unlisted (misleading or no-watch-link) need verification before any action.",
-      "severity": "low"
+      "title": "Address hero quota error",
+      "detail": "Partial hero run failed due to Gemini quota exceed; check plan/billing to avoid future disruptions.",
+      "severity": "medium"
+    },
+    {
+      "title": "Monitor overall health",
+      "detail": "All entries are OK with no dead items; continue regular checks.",
+      "severity": "info"
     }
   ],
   "facts": {
-    "generatedAt": "2026-12-22T12:53:45.677Z",
-    "dateIst": "2026-12-22",
-    "timeIst": "18:23 IST",
+    "generatedAt": "2026-12-23T09:00:10.425Z",
+    "dateIst": "2026-12-23",
+    "timeIst": "14:30 IST",
     "storage": "github",
     "activeProvider": "auto",
     "configuredProviders": [
@@ -41,13 +46,13 @@
       "groq"
     ],
     "queue": {
-      "total": 29,
-      "scheduled": 0,
-      "published": 29,
+      "total": 45,
+      "scheduled": 8,
+      "published": 37,
       "other": 0,
       "overdue": 0,
-      "nextPublishAt": null,
-      "nextPublishAtIst": null
+      "nextPublishAt": "2026-12-24T02:30:00.000Z",
+      "nextPublishAtIst": "24 Dec 2026, 8:00 AM IST"
     },
     "health": {
       "entries": 264,
@@ -55,24 +60,24 @@
       "dead": 0,
       "healed": 12,
       "unverified": 14,
-      "hidden": 18,
-      "pendingDecision": 18,
-      "pendingAudit": 18,
+      "hidden": 19,
+      "pendingDecision": 19,
+      "pendingAudit": 19,
       "pendingDead": 0,
       "lastRun": {
-        "finishedAt": "2026-12-22T10:58:38.819Z",
+        "finishedAt": "2026-12-23T07:00:10.433Z",
         "checked": 250,
         "ok": 238,
         "dead": 0,
         "healed": 12,
         "unverified": 14,
-        "hidden": 18,
-        "provider": "groq"
+        "hidden": 19,
+        "provider": "search"
       }
     },
     "audit": {
       "lastRun": {
-        "finishedAt": "2026-12-22T02:55:53.162Z",
+        "finishedAt": "2026-12-23T02:31:01.166Z",
         "checked": 8,
         "unlisted": 0,
         "restored": 0,
@@ -81,10 +86,10 @@
       }
     },
     "hero": {
-      "lastRunAt": "2026-12-21T02:52:28.241Z",
-      "lastRunAtIst": "21 Dec 2026, 8:22 AM IST",
-      "hoursSinceLastRun": 34,
-      "runs24h": 2,
+      "lastRunAt": "2026-12-22T17:01:31.396Z",
+      "lastRunAtIst": "22 Dec 2026, 10:31 PM IST",
+      "hoursSinceLastRun": 16,
+      "runs24h": 4,
       "failed24h": 0
     },
     "pendingTitles": [
@@ -109,6 +114,12 @@
       {
         "id": "A-rHNNS-bFU",
         "title": "The Spy Gone North",
+        "source": "audit",
+        "reason": "audit unlisted: misleading"
+      },
+      {
+        "id": "WEyt1xFuzI8",
+        "title": "Christmas Killer",
         "source": "audit",
         "reason": "audit unlisted: misleading"
       },
@@ -151,12 +162,6 @@
       {
         "id": "bhediya2",
         "title": "Bhediya 2",
-        "source": "audit",
-        "reason": "audit unlisted: no-watch-link"
-      },
-      {
-        "id": "stree3",
-        "title": "Stree 3",
         "source": "audit",
         "reason": "audit unlisted: no-watch-link"
       }
