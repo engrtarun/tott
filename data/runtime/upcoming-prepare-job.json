@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T03:30:56.654Z",
   "now": "2026-12-23T03:30:56.654Z",
-  "updatedAt": "2026-12-23T03:34:11.141Z",
-  "expiresAt": "2026-12-23T03:54:11.141Z",
+  "updatedAt": "2026-12-23T03:34:14.693Z",
+  "expiresAt": "2026-12-23T03:54:14.693Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 36,
       "accepted": 0,
-      "rejected": 34,
+      "rejected": 35,
       "published": 0,
       "failed": 0
     },
@@ -389,20 +389,20 @@
         "failures": [
           "no matching trailer found on YouTube"
         ]
+      },
+      {
+        "title": "Raaz Reboot 2016",
+        "year": "2016",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Raaz Reboot 2016\" (2016) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Raaz Reboot 2016\" (2016) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Raaz Reboot 2016",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Udta Punjab",
       "year": "2016",
@@ -1361,7 +1361,8 @@
     "salmankhanhello2008",
     "aatank2",
     "mohenjodaro",
-    "shivaayशिवाय"
+    "shivaayशिवाय",
+    "raazreboot2016"
   ],
   "accepted": [],
   "usedVideoIds": [
