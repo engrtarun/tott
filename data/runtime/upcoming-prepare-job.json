@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T06:00:56.157Z",
   "now": "2026-12-23T06:00:56.157Z",
-  "updatedAt": "2026-12-23T06:16:13.391Z",
-  "expiresAt": "2026-12-23T06:36:13.391Z",
+  "updatedAt": "2026-12-23T06:16:38.321Z",
+  "expiresAt": "2026-12-23T06:36:38.321Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 7,
   "wantFromModel": 15,
@@ -70,17 +70,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Guardian Force",
-      "year": "",
-      "description": "",
-      "language": "Korean",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Korean"
-      ]
-    },
     {
       "title": "Rampage",
       "year": "2026",
@@ -1265,7 +1254,8 @@
     "chaltikanaamgaadi",
     "thelionking",
     "pyaasa",
-    "tamasha"
+    "tamasha",
+    "guardianforce"
   ],
   "accepted": [
     {
@@ -1566,7 +1556,55 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Guardian Force",
+      "year": "",
+      "description": "",
+      "language": "Korean",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Korean"
+      ]
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Guardian Force",
+      "year": "2006",
+      "description": "The Guardian is a 2006 American action-adventure drama film directed by Andrew Davis. The film stars Kevin Costner and Ashton Kutcher. The title of the film refers to a legendary figure within the film which protects people lost at sea: \"the Guardian\". The film focuses on the United States Coast Guard and their…",
+      "language": "Korean",
+      "genre": "| length =",
+      "quality": "HD",
+      "tags": [
+        "Korean"
+      ],
+      "director": "Andrew Davis"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "The Guardian",
+      "year": "2006",
+      "runtimeMinutes": 139,
+      "director": "Andrew Davis",
+      "overview": "The Guardian is a 2006 American action-adventure drama film directed by Andrew Davis. The film stars Kevin Costner and Ashton Kutcher. The title of the film refers to a legendary figure within the film which protects people lost at sea: \"the Guardian\". The film focuses on the United States Coast Guard and their…",
+      "language": "English",
+      "genre": "| length =",
+      "url": "https://en.wikipedia.org/wiki/The_Guardian_(2006_film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/a6/The_Guardian_%282006_film%29_promotional_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "eWJdR56D2sA",
+        "title": "Angel wars guardian force￼￼/the messengers double feature DVD trailer spring 2009 ￼",
+        "channel": "Brendenthesproutfan66k!",
+        "durationSeconds": 116,
+        "score": 105
+      },
+      "description": ""
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
