@@ -1,6 +1,410 @@
 {
   "items": [
     {
+      "id": "maalik-movie",
+      "title": "MAALIK",
+      "pin": true,
+      "badge": "CLASSIC MOVIE",
+      "genre": "Hindi | Action, Thriller",
+      "description": "A TOTT STUDIOS PRODUCTION",
+      "certification": "U/A 18+",
+      "trailer": {
+        "youtubeId": "4tUkrRrXl2Q",
+        "title": "Maalik Trailer | Rajkummar Rao, Manushi Chhillar, Prosenjit |Pulkit, Kumar Taurani & Jay S|11th July",
+        "channel": "Tips Official",
+        "published": "1y ago",
+        "verified": true,
+        "query": "Maalik Official Trailer Rajkummar Rao Tips",
+        "match": [
+          "maalik"
+        ],
+        "channels": [
+          "Tips Official",
+          "Tips Films"
+        ],
+        "prefer": [
+          "hindi"
+        ],
+        "exclude": [
+          "rap",
+          "song",
+          "lyrical",
+          "teaser",
+          "making"
+        ],
+        "durationSeconds": 166
+      },
+      "year": 2025,
+      "director": "Pulkit",
+      "stars": "Rajkummar Rao, Manushi Chhillar, Prosenjit Chatterjee",
+      "synopsis": "In 1980s Allahabad, a farmer's son avenges his family and rises as the feared don Maalik.",
+      "tags": [
+        "Action",
+        "Thriller",
+        "Drama"
+      ],
+      "stage": "catalog",
+      "slateReason": "Catalogue",
+      "poster": "/api/artwork/hero/maalik-movie.jpg"
+    },
+    {
+      "id": "love-aaj-kal-2-movie",
+      "title": "LOVE AAJ KAL 2",
+      "pin": true,
+      "badge": "ROMANCE",
+      "genre": "Hindi | Romance, Drama",
+      "description": "A TOTT EXCLUSIVE PRESENTATION",
+      "certification": "U/A 13+",
+      "trailer": {
+        "youtubeId": "4QvqHwH_je8",
+        "title": "Love Aaj Kal - Official Trailer | Kartik, Sara, Randeep, Arushi | Imtiaz Ali | Dinesh Vijan | 14 Feb",
+        "channel": "Maddock Films",
+        "published": "6y ago",
+        "verified": true,
+        "query": "Love Aaj Kal Official Trailer Kartik Sara Maddock",
+        "match": [
+          "love aaj kal"
+        ],
+        "channels": [
+          "Maddock Films",
+          "Reliance Entertainment",
+          "Jio Studios"
+        ],
+        "prefer": [
+          "hindi"
+        ],
+        "exclude": [
+          "song",
+          "lyrical",
+          "music video",
+          "teaser"
+        ],
+        "durationSeconds": 181
+      },
+      "year": 2020,
+      "director": "Imtiaz Ali",
+      "stars": "Kartik Aaryan, Sara Ali Khan, Randeep Hooda",
+      "synopsis": "Two love stories, decades apart, explore how the idea of love has changed — and what stays the same.",
+      "tags": [
+        "Romance",
+        "Drama"
+      ],
+      "stage": "catalog",
+      "slateReason": "Catalogue"
+    },
+    {
+      "id": "an-action-hero-movie",
+      "title": "AN ACTION HERO",
+      "pin": true,
+      "badge": "ACTION COMEDY",
+      "genre": "Hindi | Action, Comedy, Thriller",
+      "description": "A TOTT ORIGINAL PRODUCTION",
+      "certification": "U/A 13+",
+      "trailer": {
+        "youtubeId": "vCTt_PnWHPg",
+        "title": "An Action Hero (Official Trailer) Ayushmann Khurrana, Jaideep A | Aanand L Rai, Anirudh | Bhushan K",
+        "channel": "T-Series",
+        "published": "4y ago",
+        "verified": true,
+        "query": "An Action Hero Official Trailer Ayushmann T-Series",
+        "match": [
+          "an action hero"
+        ],
+        "channels": [
+          "T-Series",
+          "Netflix India"
+        ],
+        "prefer": [
+          "hindi"
+        ],
+        "exclude": [
+          "scene",
+          "reaction",
+          "review",
+          "song",
+          "teaser"
+        ],
+        "durationSeconds": 165
+      },
+      "year": 2022,
+      "director": "Anirudh Iyer",
+      "stars": "Ayushmann Khurrana, Jaideep Ahlawat",
+      "synopsis": "A film star goes on the run after accidentally killing the brother of a ruthless politician.",
+      "tags": [
+        "Action",
+        "Comedy",
+        "Thriller"
+      ],
+      "stage": "catalog",
+      "slateReason": "Catalogue"
+    },
+    {
+      "id": "mysaa-movie",
+      "title": "MYSAA",
+      "badge": "UPCOMING",
+      "genre": "Hindi | Auto Discovered",
+      "description": "Auto-discovered from YouTube search",
+      "certification": "U/A 13+",
+      "year": 2026,
+      "tags": [
+        "Auto Discovered",
+        "Upcoming"
+      ],
+      "stage": "upcoming",
+      "expiresAt": "2027-02-06T14:00:18.775Z",
+      "discoveredAt": "2026-12-23T14:00:18.775Z",
+      "source": "search",
+      "viewCount": 3191950,
+      "likeCount": 29164,
+      "slateReason": "Upcoming",
+      "trailer": {
+        "youtubeId": "gEAcPM_d3kw",
+        "title": "MYSAA Trailer (Hindi) | Rashmika | Rawindra Pulle | Jakes Bejoy | UnFormula Films",
+        "channel": "T-Series",
+        "publishedAt": "2026-12-20T14:41:30Z",
+        "durationSeconds": 170,
+        "verified": true,
+        "verifiedAt": "2026-12-23T14:00:18.775Z",
+        "score": 126,
+        "source": "search",
+        "query": "new hindi movie official trailer December 2026",
+        "channels": [
+          "T-Series",
+          "T-Series Bollywood Classics",
+          "Saregama Music",
+          "Saregama",
+          "Sony Music India",
+          "Sony Pictures Entertainment India",
+          "Sony Pictures India",
+          "Sony Pictures Networks India",
+          "Zee Music Company",
+          "Zee Studios",
+          "Zee TV",
+          "ZEE5",
+          "Maddock Films",
+          "Excel Movies",
+          "Excel Entertainment",
+          "Dharma Productions",
+          "Dharma Movies",
+          "Yash Raj Films",
+          "YRF",
+          "Salman Khan Films",
+          "Salman Khan Television",
+          "Rajshri",
+          "Rajshri Productions",
+          "Tips Official",
+          "Tips Films",
+          "Tips Industries",
+          "TIPS",
+          "Viacom18 Studios",
+          "Jio Studios",
+          "JioHotstar",
+          "Disney+ Hotstar",
+          "Hotstar",
+          "Netflix India",
+          "Prime Video India",
+          "Amazon Prime Video India",
+          "SonyLIV",
+          "MX Player",
+          "Amazon MX Player",
+          "B4U Movies",
+          "Goldmines",
+          "Goldmines Telefilms",
+          "Hombale Films",
+          "Pen Studios",
+          "Pen Marudhar",
+          "PVR INOX Pictures",
+          "PVR Pictures",
+          "AA Films",
+          "Nadiadwala Grandson",
+          "Nadiadwala Grandson Entertainment",
+          "Cape of Good Films",
+          "Rajkumar Hirani Films",
+          "Warner Bros. India",
+          "Warner Bros. Pictures India",
+          "Universal Pictures India",
+          "Paramount Pictures India",
+          "IndiaMarvel",
+          "Marvel India",
+          "Bhansali Music",
+          "Bhansali Productions",
+          "Star Studios",
+          "Fox Star Studios",
+          "Balaji Telefilms",
+          "ALTBalaji",
+          "The Viral Fever",
+          "TVF",
+          "Dharmatic Entertainment",
+          "Aha",
+          "Eros Now",
+          "Shemaroo",
+          "Shemaroo Movies",
+          "Ultra Bollywood",
+          "B4U"
+        ],
+        "match": [
+          "MYSAA"
+        ],
+        "requireHindi": true,
+        "viewCount": 3191950,
+        "likeCount": 29164,
+        "commentCount": 799,
+        "statsFetchedAt": "2026-12-23T14:00:18.775Z"
+      }
+    },
+    {
+      "id": "avengers-doomsday-movie",
+      "title": "AVENGERS: DOOMSDAY",
+      "badge": "MARVEL EVENT",
+      "genre": "English | Hindi | Action, Sci-Fi, Superhero",
+      "description": "A TOTT BLOCKBUSTER PRESENTATION",
+      "certification": "U/A 13+",
+      "year": 2026,
+      "director": "Anthony Russo, Joe Russo",
+      "stars": "Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal",
+      "synopsis": "Earth's mightiest heroes unite against Doctor Doom as the multiverse collapses.",
+      "tags": [
+        "Action",
+        "Sci-Fi",
+        "Superhero",
+        "Upcoming"
+      ],
+      "trailer": {
+        "youtubeId": "WwXD5OTlyHg",
+        "title": "Avengers: Doomsday | Final Trailer Hindi | In Cinemas December 17",
+        "channel": "IndiaMarvel",
+        "published": "3w ago",
+        "durationSeconds": 196,
+        "verified": true,
+        "requireHindi": true,
+        "query": "Avengers Doomsday Final Trailer Hindi IndiaMarvel",
+        "match": [
+          "avengers",
+          "doomsday"
+        ],
+        "channels": [
+          "IndiaMarvel",
+          "Marvel Entertainment",
+          "Marvel India"
+        ],
+        "prefer": [
+          "hindi"
+        ],
+        "exclude": [
+          "teaser",
+          "clip",
+          "scene"
+        ],
+        "publishedAt": "2026-11-23T15:56:13Z",
+        "verifiedAt": "2026-12-21T02:52:22.030Z",
+        "score": 120,
+        "source": "seed"
+      },
+      "poster": "/artwork/hero/avengers-doomsday-movie.jpg",
+      "stage": "upcoming",
+      "slateReason": "Upcoming"
+    },
+    {
+      "id": "call-me-bae-2-series",
+      "title": "CALL ME BAE S2",
+      "badge": "PRIME SERIES",
+      "genre": "Hindi | Comedy, Drama, Romance",
+      "description": "A TOTT ORIGINAL SERIES PRESENTATION",
+      "certification": "U/A 16+",
+      "year": 2026,
+      "director": "Collin D'Cunha",
+      "stars": "Ananya Panday, Vir Das, Shruti Haasan, Gurfateh Pirzada",
+      "synopsis": "Bae is back with a bigger career, a messier love life and a scoop that could ruin it all.",
+      "tags": [
+        "Comedy",
+        "Drama",
+        "Romance",
+        "Upcoming"
+      ],
+      "trailer": {
+        "youtubeId": "7NvpvLDMDss",
+        "title": "Call Me Bae Season 2 - Official Trailer | Ananya Panday | Prime Video India",
+        "channel": "Prime Video India",
+        "published": "1w ago",
+        "durationSeconds": 177,
+        "verified": true,
+        "query": "Call Me Bae Season 2 Official Trailer Prime Video India",
+        "match": [
+          "call me bae",
+          "season 2"
+        ],
+        "channels": [
+          "Prime Video India"
+        ],
+        "prefer": [
+          "hindi"
+        ],
+        "exclude": [
+          "reaction",
+          "first look",
+          "teaser",
+          "launch"
+        ],
+        "publishedAt": "2026-12-07T06:42:01Z",
+        "verifiedAt": "2026-12-21T02:52:23.622Z",
+        "score": 115,
+        "source": "seed"
+      },
+      "stage": "upcoming",
+      "slateReason": "Upcoming"
+    },
+    {
+      "id": "jumanji-open-world-movie",
+      "title": "JUMANJI: OPEN WORLD",
+      "badge": "CHRISTMAS EVENT",
+      "genre": "English | Hindi | Adventure, Fantasy, Comedy",
+      "description": "A TOTT HOLIDAY PRESENTATION",
+      "certification": "U/A 13+",
+      "year": 2026,
+      "director": "Jake Kasdan",
+      "stars": "Dwayne Johnson, Kevin Hart, Jack Black, Karen Gillan",
+      "synopsis": "The game returns with new rules, and the gang faces one final round.",
+      "tags": [
+        "Adventure",
+        "Fantasy",
+        "Comedy",
+        "Upcoming"
+      ],
+      "trailer": {
+        "youtubeId": "70HigVtQ3cU",
+        "title": "Jumanji: Open World - New Trailer - Hindi | Exclusively In Cinemas This Christmas",
+        "channel": "Sony Pictures India",
+        "published": "1mo ago",
+        "durationSeconds": 150,
+        "verified": true,
+        "requireHindi": true,
+        "query": "Jumanji Open World New Trailer Hindi Sony Pictures India",
+        "match": [
+          "jumanji",
+          "open world"
+        ],
+        "channels": [
+          "Sony Pictures India",
+          "Sony Pictures Entertainment",
+          "Sony Pictures Entertainment - Hindi"
+        ],
+        "prefer": [
+          "hindi"
+        ],
+        "exclude": [
+          "teaser",
+          "clip",
+          "scene"
+        ],
+        "publishedAt": "2026-10-30T04:30:33Z",
+        "verifiedAt": "2026-12-21T02:52:23.231Z",
+        "score": 120,
+        "source": "seed"
+      },
+      "stage": "upcoming",
+      "slateReason": "Upcoming"
+    },
+    {
       "id": "love-and-war-movie",
       "title": "LOVE & WAR",
       "badge": "MOST AWAITED",
@@ -52,57 +456,9 @@
         "score": 115,
         "source": "seed"
       },
-      "poster": "/artwork/hero/love-and-war-movie.jpg"
-    },
-    {
-      "id": "avengers-doomsday-movie",
-      "title": "AVENGERS: DOOMSDAY",
-      "badge": "MARVEL EVENT",
-      "genre": "English | Hindi | Action, Sci-Fi, Superhero",
-      "description": "A TOTT BLOCKBUSTER PRESENTATION",
-      "certification": "U/A 13+",
-      "year": 2026,
-      "director": "Anthony Russo, Joe Russo",
-      "stars": "Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal",
-      "synopsis": "Earth's mightiest heroes unite against Doctor Doom as the multiverse collapses.",
-      "tags": [
-        "Action",
-        "Sci-Fi",
-        "Superhero",
-        "Upcoming"
-      ],
-      "trailer": {
-        "youtubeId": "WwXD5OTlyHg",
-        "title": "Avengers: Doomsday | Final Trailer Hindi | In Cinemas December 17",
-        "channel": "IndiaMarvel",
-        "published": "3w ago",
-        "durationSeconds": 196,
-        "verified": true,
-        "requireHindi": true,
-        "query": "Avengers Doomsday Final Trailer Hindi IndiaMarvel",
-        "match": [
-          "avengers",
-          "doomsday"
-        ],
-        "channels": [
-          "IndiaMarvel",
-          "Marvel Entertainment",
-          "Marvel India"
-        ],
-        "prefer": [
-          "hindi"
-        ],
-        "exclude": [
-          "teaser",
-          "clip",
-          "scene"
-        ],
-        "publishedAt": "2026-11-23T15:56:13Z",
-        "verifiedAt": "2026-12-21T02:52:22.030Z",
-        "score": 120,
-        "source": "seed"
-      },
-      "poster": "/artwork/hero/avengers-doomsday-movie.jpg"
+      "poster": "/artwork/hero/love-and-war-movie.jpg",
+      "stage": "upcoming",
+      "slateReason": "Upcoming"
     },
     {
       "id": "dune-part-three-movie",
@@ -151,7 +507,9 @@
         "score": 120,
         "source": "seed"
       },
-      "poster": "/artwork/hero/dune-part-three-movie.jpg"
+      "poster": "/artwork/hero/dune-part-three-movie.jpg",
+      "stage": "upcoming",
+      "slateReason": "Upcoming"
     },
     {
       "id": "chor-nikal-ke-bhaga-2-movie",
@@ -201,103 +559,189 @@
         "score": 115,
         "source": "seed"
       },
-      "poster": "/api/artwork/hero/chor-nikal-ke-bhaga-2-movie.jpg"
+      "poster": "/api/artwork/hero/chor-nikal-ke-bhaga-2-movie.jpg",
+      "stage": "upcoming",
+      "slateReason": "Upcoming"
     },
     {
-      "id": "jumanji-open-world-movie",
-      "title": "JUMANJI: OPEN WORLD",
-      "badge": "CHRISTMAS EVENT",
-      "genre": "English | Hindi | Adventure, Fantasy, Comedy",
-      "description": "A TOTT HOLIDAY PRESENTATION",
-      "certification": "U/A 13+",
-      "year": 2026,
-      "director": "Jake Kasdan",
-      "stars": "Dwayne Johnson, Kevin Hart, Jack Black, Karen Gillan",
-      "synopsis": "The game returns with new rules, and the gang faces one final round.",
-      "tags": [
-        "Adventure",
-        "Fantasy",
-        "Comedy",
-        "Upcoming"
-      ],
-      "trailer": {
-        "youtubeId": "70HigVtQ3cU",
-        "title": "Jumanji: Open World - New Trailer - Hindi | Exclusively In Cinemas This Christmas",
-        "channel": "Sony Pictures India",
-        "published": "1mo ago",
-        "durationSeconds": 150,
-        "verified": true,
-        "requireHindi": true,
-        "query": "Jumanji Open World New Trailer Hindi Sony Pictures India",
-        "match": [
-          "jumanji",
-          "open world"
-        ],
-        "channels": [
-          "Sony Pictures India",
-          "Sony Pictures Entertainment",
-          "Sony Pictures Entertainment - Hindi"
-        ],
-        "prefer": [
-          "hindi"
-        ],
-        "exclude": [
-          "teaser",
-          "clip",
-          "scene"
-        ],
-        "publishedAt": "2026-10-30T04:30:33Z",
-        "verifiedAt": "2026-12-21T02:52:23.231Z",
-        "score": 120,
-        "source": "seed"
-      }
-    },
-    {
-      "id": "call-me-bae-2-series",
-      "title": "CALL ME BAE S2",
-      "badge": "PRIME SERIES",
-      "genre": "Hindi | Comedy, Drama, Romance",
-      "description": "A TOTT ORIGINAL SERIES PRESENTATION",
+      "id": "tokyo-revengers-s4-series",
+      "title": "TOKYO REVENGERS S4",
+      "badge": "ANIME PICK",
+      "genre": "Japanese Anime | Hindi Dubbed | Action, Drama",
+      "description": "HINDI DUBBED ANIME",
       "certification": "U/A 16+",
       "year": 2026,
-      "director": "Collin D'Cunha",
-      "stars": "Ananya Panday, Vir Das, Shruti Haasan, Gurfateh Pirzada",
-      "synopsis": "Bae is back with a bigger career, a messier love life and a scoop that could ruin it all.",
+      "synopsis": "The gang wars escalate as the timeline's future hangs on one last fight.",
       "tags": [
-        "Comedy",
+        "Anime",
+        "Action",
         "Drama",
-        "Romance",
-        "Upcoming"
+        "Hindi Dubbed"
       ],
       "trailer": {
-        "youtubeId": "7NvpvLDMDss",
-        "title": "Call Me Bae Season 2 - Official Trailer | Ananya Panday | Prime Video India",
-        "channel": "Prime Video India",
-        "published": "1w ago",
-        "durationSeconds": 177,
-        "verified": true,
-        "query": "Call Me Bae Season 2 Official Trailer Prime Video India",
+        "youtubeId": "J1oK9fvbOKc",
+        "title": "Tokyo Revengers Season 4 “War of the Three Titans Arc” —Trailer In Hindi Dub |",
+        "channel": "HitDub Studio",
+        "durationSeconds": 99,
+        "query": "Tokyo Revengers season4 official trailer hindi dub",
         "match": [
-          "call me bae",
-          "season 2"
+          "Tokyo Revengers"
         ],
         "channels": [
-          "Prime Video India"
+          "HitDub Studio"
         ],
-        "prefer": [
-          "hindi"
-        ],
+        "requireHindi": true,
+        "origin": "Japanese anime",
         "exclude": [
+          "song",
           "reaction",
-          "first look",
-          "teaser",
-          "launch"
+          "review",
+          "teaser"
         ],
-        "publishedAt": "2026-12-07T06:42:01Z",
+        "published": "7mo ago",
+        "publishedAt": "2026-05-22T12:38:06Z",
+        "verified": true,
+        "verifiedAt": "2026-12-21T02:52:23.622Z",
+        "score": 110,
+        "source": "seed"
+      },
+      "stage": "catalog",
+      "slateReason": "Catalogue"
+    },
+    {
+      "id": "hope-movie",
+      "title": "HOPE",
+      "badge": "K-MOVIE PICK",
+      "genre": "Korean | Hindi Dubbed | Sci-Fi, Thriller",
+      "description": "HINDI DUBBED KOREAN BLOCKBUSTER",
+      "certification": "U/A 16+",
+      "year": 2026,
+      "synopsis": "A gripping Korean sci-fi thriller where a fragile hope stands between humanity and catastrophe.",
+      "tags": [
+        "K-Movie",
+        "Sci-Fi",
+        "Thriller",
+        "Hindi Dubbed"
+      ],
+      "trailer": {
+        "youtubeId": "5zlfPKPmAjM",
+        "title": "HOPE Official Hindi Trailer (2026) | Na Hongjin | Hwang Jungmin, Zo Insung | Korean Sci-Fi Thriller",
+        "channel": "Star Entertainment Hindi",
+        "durationSeconds": 103,
+        "query": "HOPE Korean movie official hindi trailer2026",
+        "match": [
+          "HOPE"
+        ],
+        "channels": [
+          "Star Entertainment Hindi"
+        ],
+        "requireHindi": true,
+        "origin": "Korean",
+        "exclude": [
+          "song",
+          "reaction",
+          "review",
+          "teaser"
+        ],
+        "published": "4mo ago",
+        "publishedAt": "2026-08-21T06:31:20Z",
+        "verified": true,
         "verifiedAt": "2026-12-21T02:52:23.622Z",
         "score": 115,
         "source": "seed"
-      }
+      },
+      "stage": "catalog",
+      "slateReason": "Catalogue"
+    },
+    {
+      "id": "lovely-runner-series",
+      "title": "LOVELY RUNNER",
+      "badge": "K-DRAMA PICK",
+      "genre": "Korean | Hindi Dubbed | Romance, Fantasy",
+      "description": "HINDI DUBBED K-DRAMA",
+      "certification": "U/A 13+",
+      "year": 2025,
+      "synopsis": "A fan travels back in time to save her idol, rewriting fate one moment at a time.",
+      "tags": [
+        "K-Drama",
+        "Romance",
+        "Fantasy",
+        "Hindi Dubbed"
+      ],
+      "trailer": {
+        "youtubeId": "lKjQUFK8cWA",
+        "title": "Lovely Runner - Official Trailer | Korean Drama In Hindi Dubbed | Amazon MX Player",
+        "channel": "MX Player by Prime Video",
+        "durationSeconds": 72,
+        "query": "Lovely Runner official trailer hindi dubbed",
+        "match": [
+          "Lovely Runner"
+        ],
+        "channels": [
+          "MX Player by Prime Video"
+        ],
+        "requireHindi": true,
+        "origin": "Korean",
+        "exclude": [
+          "song",
+          "reaction",
+          "review",
+          "teaser"
+        ],
+        "published": "1y ago",
+        "publishedAt": "2025-09-08T15:30:36Z",
+        "verified": true,
+        "verifiedAt": "2026-12-21T02:52:23.622Z",
+        "score": 115,
+        "source": "seed"
+      },
+      "stage": "catalog",
+      "slateReason": "Catalogue"
+    },
+    {
+      "id": "sunshine-through-the-rain-series",
+      "title": "SUNSHINE THROUGH THE RAIN",
+      "badge": "C-DRAMA PICK",
+      "genre": "Chinese | Hindi Dubbed | Drama, Romance",
+      "description": "HINDI DUBBED CHINESE DRAMA",
+      "certification": "U/A 13+",
+      "year": 2026,
+      "synopsis": "Two souls caught between duty and desire find each other after the storm.",
+      "tags": [
+        "C-Drama",
+        "Drama",
+        "Romance",
+        "Hindi Dubbed"
+      ],
+      "trailer": {
+        "youtubeId": "oFXNZmaq984",
+        "title": "Sunshine Through The Rain - Official Hindi Trailer | Chinese Drama In Hindi | Amazon MX Player",
+        "channel": "KWave Insider",
+        "durationSeconds": 112,
+        "query": "Sunshine Through The Rain official trailer hindi chinese drama",
+        "match": [
+          "Sunshine Through The Rain"
+        ],
+        "channels": [
+          "KWave Insider"
+        ],
+        "requireHindi": true,
+        "origin": "Chinese",
+        "exclude": [
+          "song",
+          "reaction",
+          "review",
+          "teaser"
+        ],
+        "published": "1w ago",
+        "publishedAt": "2026-12-13T08:30:36Z",
+        "verified": true,
+        "verifiedAt": "2026-12-21T02:52:23.622Z",
+        "score": 125,
+        "source": "seed"
+      },
+      "stage": "catalog",
+      "slateReason": "Catalogue"
     },
     {
       "id": "maatrubhumi-movie",
@@ -344,55 +788,9 @@
         "verifiedAt": "2026-12-21T02:52:23.622Z",
         "score": 110,
         "source": "seed"
-      }
-    },
-    {
-      "id": "eetha-movie",
-      "title": "EETHA",
-      "badge": "NEW RELEASE",
-      "genre": "Hindi | Musical, Biography, Drama",
-      "description": "A TOTT EXCLUSIVE PRESENTATION",
-      "certification": "U/A 13+",
-      "year": 2026,
-      "director": "Laxman Utekar",
-      "stars": "Shraddha Kapoor, Randeep Hooda, Mohammed Zeeshan Ayyub",
-      "synopsis": "The story of Tamasha and Lavani artist Vithabai Narayangaonkar.",
-      "tags": [
-        "Musical",
-        "Biography",
-        "Drama"
-      ],
-      "trailer": {
-        "youtubeId": "nCa4BGy3MJ8",
-        "title": "Eetha | Official Trailer | Shraddha Kapoor | Randeep H | Dinesh V | Laxman U | In Cinemas 4th Dec ",
-        "channel": "Maddock Films",
-        "published": "1mo ago",
-        "durationSeconds": 183,
-        "verified": true,
-        "query": "Eetha Official Trailer Shraddha Kapoor Maddock Laxman Utekar",
-        "match": [
-          "eetha"
-        ],
-        "channels": [
-          "Maddock Films",
-          "Kathputli Creations"
-        ],
-        "prefer": [
-          "hindi"
-        ],
-        "exclude": [
-          "teaser",
-          "song",
-          "lyrical",
-          "reaction",
-          "review",
-          "making"
-        ],
-        "publishedAt": "2026-10-30T08:10:28Z",
-        "verifiedAt": "2026-12-21T02:52:23.622Z",
-        "score": 115,
-        "source": "seed"
-      }
+      },
+      "stage": "catalog",
+      "slateReason": "Catalogue"
     },
     {
       "id": "yeh-prem-mol-liya-movie",
@@ -440,310 +838,9 @@
         "verifiedAt": "2026-12-21T02:52:23.622Z",
         "score": 115,
         "source": "seed"
-      }
-    },
-    {
-      "id": "maalik-movie",
-      "title": "MAALIK",
-      "pin": true,
-      "badge": "CLASSIC MOVIE",
-      "genre": "Hindi | Action, Thriller",
-      "description": "A TOTT STUDIOS PRODUCTION",
-      "certification": "U/A 18+",
-      "trailer": {
-        "youtubeId": "4tUkrRrXl2Q",
-        "title": "Maalik Trailer | Rajkummar Rao, Manushi Chhillar, Prosenjit |Pulkit, Kumar Taurani & Jay S|11th July",
-        "channel": "Tips Official",
-        "published": "1y ago",
-        "verified": true,
-        "query": "Maalik Official Trailer Rajkummar Rao Tips",
-        "match": [
-          "maalik"
-        ],
-        "channels": [
-          "Tips Official",
-          "Tips Films"
-        ],
-        "prefer": [
-          "hindi"
-        ],
-        "exclude": [
-          "rap",
-          "song",
-          "lyrical",
-          "teaser",
-          "making"
-        ],
-        "durationSeconds": 166
       },
-      "year": 2025,
-      "director": "Pulkit",
-      "stars": "Rajkummar Rao, Manushi Chhillar, Prosenjit Chatterjee",
-      "synopsis": "In 1980s Allahabad, a farmer's son avenges his family and rises as the feared don Maalik.",
-      "tags": [
-        "Action",
-        "Thriller",
-        "Drama"
-      ]
-    },
-    {
-      "id": "love-aaj-kal-2-movie",
-      "title": "LOVE AAJ KAL 2",
-      "pin": true,
-      "badge": "ROMANCE",
-      "genre": "Hindi | Romance, Drama",
-      "description": "A TOTT EXCLUSIVE PRESENTATION",
-      "certification": "U/A 13+",
-      "trailer": {
-        "youtubeId": "4QvqHwH_je8",
-        "title": "Love Aaj Kal - Official Trailer | Kartik, Sara, Randeep, Arushi | Imtiaz Ali | Dinesh Vijan | 14 Feb",
-        "channel": "Maddock Films",
-        "published": "6y ago",
-        "verified": true,
-        "query": "Love Aaj Kal Official Trailer Kartik Sara Maddock",
-        "match": [
-          "love aaj kal"
-        ],
-        "channels": [
-          "Maddock Films",
-          "Reliance Entertainment",
-          "Jio Studios"
-        ],
-        "prefer": [
-          "hindi"
-        ],
-        "exclude": [
-          "song",
-          "lyrical",
-          "music video",
-          "teaser"
-        ],
-        "durationSeconds": 181
-      },
-      "year": 2020,
-      "director": "Imtiaz Ali",
-      "stars": "Kartik Aaryan, Sara Ali Khan, Randeep Hooda",
-      "synopsis": "Two love stories, decades apart, explore how the idea of love has changed — and what stays the same.",
-      "tags": [
-        "Romance",
-        "Drama"
-      ]
-    },
-    {
-      "id": "an-action-hero-movie",
-      "title": "AN ACTION HERO",
-      "pin": true,
-      "badge": "ACTION COMEDY",
-      "genre": "Hindi | Action, Comedy, Thriller",
-      "description": "A TOTT ORIGINAL PRODUCTION",
-      "certification": "U/A 13+",
-      "trailer": {
-        "youtubeId": "vCTt_PnWHPg",
-        "title": "An Action Hero (Official Trailer) Ayushmann Khurrana, Jaideep A | Aanand L Rai, Anirudh | Bhushan K",
-        "channel": "T-Series",
-        "published": "4y ago",
-        "verified": true,
-        "query": "An Action Hero Official Trailer Ayushmann T-Series",
-        "match": [
-          "an action hero"
-        ],
-        "channels": [
-          "T-Series",
-          "Netflix India"
-        ],
-        "prefer": [
-          "hindi"
-        ],
-        "exclude": [
-          "scene",
-          "reaction",
-          "review",
-          "song",
-          "teaser"
-        ],
-        "durationSeconds": 165
-      },
-      "year": 2022,
-      "director": "Anirudh Iyer",
-      "stars": "Ayushmann Khurrana, Jaideep Ahlawat",
-      "synopsis": "A film star goes on the run after accidentally killing the brother of a ruthless politician.",
-      "tags": [
-        "Action",
-        "Comedy",
-        "Thriller"
-      ]
-    },
-    {
-      "id": "lovely-runner-series",
-      "title": "LOVELY RUNNER",
-      "badge": "K-DRAMA PICK",
-      "genre": "Korean | Hindi Dubbed | Romance, Fantasy",
-      "description": "HINDI DUBBED K-DRAMA",
-      "certification": "U/A 13+",
-      "year": 2025,
-      "synopsis": "A fan travels back in time to save her idol, rewriting fate one moment at a time.",
-      "tags": [
-        "K-Drama",
-        "Romance",
-        "Fantasy",
-        "Hindi Dubbed"
-      ],
-      "trailer": {
-        "youtubeId": "lKjQUFK8cWA",
-        "title": "Lovely Runner - Official Trailer | Korean Drama In Hindi Dubbed | Amazon MX Player",
-        "channel": "MX Player by Prime Video",
-        "durationSeconds": 72,
-        "query": "Lovely Runner official trailer hindi dubbed",
-        "match": [
-          "Lovely Runner"
-        ],
-        "channels": [
-          "MX Player by Prime Video"
-        ],
-        "requireHindi": true,
-        "origin": "Korean",
-        "exclude": [
-          "song",
-          "reaction",
-          "review",
-          "teaser"
-        ],
-        "published": "1y ago",
-        "publishedAt": "2025-09-08T15:30:36Z",
-        "verified": true,
-        "verifiedAt": "2026-12-21T02:52:23.622Z",
-        "score": 115,
-        "source": "seed"
-      }
-    },
-    {
-      "id": "hope-movie",
-      "title": "HOPE",
-      "badge": "K-MOVIE PICK",
-      "genre": "Korean | Hindi Dubbed | Sci-Fi, Thriller",
-      "description": "HINDI DUBBED KOREAN BLOCKBUSTER",
-      "certification": "U/A 16+",
-      "year": 2026,
-      "synopsis": "A gripping Korean sci-fi thriller where a fragile hope stands between humanity and catastrophe.",
-      "tags": [
-        "K-Movie",
-        "Sci-Fi",
-        "Thriller",
-        "Hindi Dubbed"
-      ],
-      "trailer": {
-        "youtubeId": "5zlfPKPmAjM",
-        "title": "HOPE Official Hindi Trailer (2026) | Na Hongjin | Hwang Jungmin, Zo Insung | Korean Sci-Fi Thriller",
-        "channel": "Star Entertainment Hindi",
-        "durationSeconds": 103,
-        "query": "HOPE Korean movie official hindi trailer2026",
-        "match": [
-          "HOPE"
-        ],
-        "channels": [
-          "Star Entertainment Hindi"
-        ],
-        "requireHindi": true,
-        "origin": "Korean",
-        "exclude": [
-          "song",
-          "reaction",
-          "review",
-          "teaser"
-        ],
-        "published": "4mo ago",
-        "publishedAt": "2026-08-21T06:31:20Z",
-        "verified": true,
-        "verifiedAt": "2026-12-21T02:52:23.622Z",
-        "score": 115,
-        "source": "seed"
-      }
-    },
-    {
-      "id": "tokyo-revengers-s4-series",
-      "title": "TOKYO REVENGERS S4",
-      "badge": "ANIME PICK",
-      "genre": "Japanese Anime | Hindi Dubbed | Action, Drama",
-      "description": "HINDI DUBBED ANIME",
-      "certification": "U/A 16+",
-      "year": 2026,
-      "synopsis": "The gang wars escalate as the timeline's future hangs on one last fight.",
-      "tags": [
-        "Anime",
-        "Action",
-        "Drama",
-        "Hindi Dubbed"
-      ],
-      "trailer": {
-        "youtubeId": "J1oK9fvbOKc",
-        "title": "Tokyo Revengers Season 4 “War of the Three Titans Arc” —Trailer In Hindi Dub |",
-        "channel": "HitDub Studio",
-        "durationSeconds": 99,
-        "query": "Tokyo Revengers season4 official trailer hindi dub",
-        "match": [
-          "Tokyo Revengers"
-        ],
-        "channels": [
-          "HitDub Studio"
-        ],
-        "requireHindi": true,
-        "origin": "Japanese anime",
-        "exclude": [
-          "song",
-          "reaction",
-          "review",
-          "teaser"
-        ],
-        "published": "7mo ago",
-        "publishedAt": "2026-05-22T12:38:06Z",
-        "verified": true,
-        "verifiedAt": "2026-12-21T02:52:23.622Z",
-        "score": 110,
-        "source": "seed"
-      }
-    },
-    {
-      "id": "sunshine-through-the-rain-series",
-      "title": "SUNSHINE THROUGH THE RAIN",
-      "badge": "C-DRAMA PICK",
-      "genre": "Chinese | Hindi Dubbed | Drama, Romance",
-      "description": "HINDI DUBBED CHINESE DRAMA",
-      "certification": "U/A 13+",
-      "year": 2026,
-      "synopsis": "Two souls caught between duty and desire find each other after the storm.",
-      "tags": [
-        "C-Drama",
-        "Drama",
-        "Romance",
-        "Hindi Dubbed"
-      ],
-      "trailer": {
-        "youtubeId": "oFXNZmaq984",
-        "title": "Sunshine Through The Rain - Official Hindi Trailer | Chinese Drama In Hindi | Amazon MX Player",
-        "channel": "KWave Insider",
-        "durationSeconds": 112,
-        "query": "Sunshine Through The Rain official trailer hindi chinese drama",
-        "match": [
-          "Sunshine Through The Rain"
-        ],
-        "channels": [
-          "KWave Insider"
-        ],
-        "requireHindi": true,
-        "origin": "Chinese",
-        "exclude": [
-          "song",
-          "reaction",
-          "review",
-          "teaser"
-        ],
-        "published": "1w ago",
-        "publishedAt": "2026-12-13T08:30:36Z",
-        "verified": true,
-        "verifiedAt": "2026-12-21T02:52:23.622Z",
-        "score": 125,
-        "source": "seed"
-      }
+      "stage": "catalog",
+      "slateReason": "Catalogue"
     },
     {
       "id": "tumm-se-tumm-tak-series",
@@ -784,7 +881,9 @@
         "verifiedAt": "2026-12-21T02:52:24.020Z",
         "score": 120,
         "source": "seed"
-      }
+      },
+      "stage": "catalog",
+      "slateReason": "Catalogue"
     },
     {
       "id": "bigg-boss-show",
@@ -826,9 +925,11 @@
         "verifiedAt": "2026-12-21T02:52:24.409Z",
         "score": 105,
         "source": "seed"
-      }
+      },
+      "stage": "catalog",
+      "slateReason": "Catalogue"
     }
   ],
-  "source": "agent:groq",
-  "updatedAt": "2026-12-22T17:01:29.480Z"
+  "source": "agent:openrouter",
+  "updatedAt": "2026-12-23T14:00:24.351Z"
 }
