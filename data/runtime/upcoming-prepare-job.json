@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T03:30:56.654Z",
   "now": "2026-12-23T03:30:56.654Z",
-  "updatedAt": "2026-12-23T03:51:22.815Z",
-  "expiresAt": "2026-12-23T04:11:22.815Z",
+  "updatedAt": "2026-12-23T03:51:24.929Z",
+  "expiresAt": "2026-12-23T04:11:24.929Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 68,
       "accepted": 1,
-      "rejected": 47,
+      "rejected": 48,
       "published": 0,
       "failed": 0
     },
@@ -532,20 +532,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"You’d Better Run\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Naga Chaitanya, Kriti Sanon SOUTH BLOCKBUSTER",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Naga Chaitanya, Kriti Sanon SOUTH BLOCKBUSTER\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Naga Chaitanya, Kriti Sanon SOUTH BLOCKBUSTER\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Naga Chaitanya, Kriti Sanon SOUTH BLOCKBUSTER",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Drug Mafia",
       "year": "",
@@ -1716,7 +1715,8 @@
     "tamasha",
     "bosskoreanmoviein",
     "thorragnarok",
-    "youdbetterrun"
+    "youdbetterrun",
+    "nagachaitanyakritisanonsouthblockbuster"
   ],
   "accepted": [
     {
