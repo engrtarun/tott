@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T03:30:56.654Z",
   "now": "2026-12-23T03:30:56.654Z",
-  "updatedAt": "2026-12-23T03:31:52.140Z",
-  "expiresAt": "2026-12-23T03:51:52.140Z",
+  "updatedAt": "2026-12-23T03:31:57.476Z",
+  "expiresAt": "2026-12-23T03:51:57.476Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 36,
       "accepted": 0,
-      "rejected": 9,
+      "rejected": 10,
       "published": 0,
       "failed": 0
     },
@@ -121,20 +121,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Bahubali: The Beginning\" (2015) on Wikipedia"
         ]
+      },
+      {
+        "title": "Looter",
+        "year": "2026",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Looter\" (2026) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Looter\" (2026) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Looter",
-      "year": "2026",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Yeh Jawaani Hai Deewani",
       "year": "",
@@ -1293,7 +1293,8 @@
     "welcometokarachi",
     "mariaips",
     "lailamajnuलैलामजनू",
-    "bahubalithebeginning"
+    "bahubalithebeginning",
+    "looter"
   ],
   "accepted": [],
   "usedVideoIds": [
