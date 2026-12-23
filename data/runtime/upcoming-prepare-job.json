@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T06:00:56.157Z",
   "now": "2026-12-23T06:00:56.157Z",
-  "updatedAt": "2026-12-23T06:15:59.696Z",
-  "expiresAt": "2026-12-23T06:35:59.696Z",
+  "updatedAt": "2026-12-23T06:16:08.180Z",
+  "expiresAt": "2026-12-23T06:36:08.180Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 7,
   "wantFromModel": 15,
@@ -1513,7 +1513,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Tamasha",
       "year": "2015",
@@ -1547,7 +1547,19 @@
         "score": 110
       },
       "description": "Subscribe to TRAILERS: http://bit.ly/sxaw6h\nSubscribe to COMING SOON: http://bit.ly/H2vZUn\nLike us on FACEBOOK: http://bit.ly/1QyRMsE\nFollow us on TWITTER: http://bit.ly/1ghOWmt\nTamasha Official Trailer #1 (2015) - Deepika Padukone, Ranbir Kapoor Movie HD\n\nTara (Deepika Padukone), a young Indian girl finds herself stranded on the French island of Corsica after she loses all her possessions.  In this time of distress, she meets Ved (Ranbir Kapoor) an Indian backpacker who extends to help her. Ved"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "f6kEfbdN6Qs",
+        "title": "Tamasha (2015) Full Movie | Ranbir Kapoor | Deepika Padukone | Romantic Drama | A.R. Rahman | HD",
+        "channel": "Revere Records",
+        "durationSeconds": 8258,
+        "score": 100
+      },
+      "minutes": 138
+    },
+    "itemId": "up-mxzq57bxx36z5h-tamasha"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
