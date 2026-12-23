@@ -23,6 +23,7 @@ export const HOME_SECTIONS: HomeSectionDef[] = [
   { id: "hollywood", label: "Popcorn Ready? Hollywood", tag: "Hollywood" },
   { id: "apna-haryana", label: "Apna Haryana", tag: "Haryanvi" },
   { id: "bold-animated-movies", label: "Bold Animated Movies", tag: "Bold Animated" },
+  { id: "bollywood-classics", label: "Bollywood Classics", tag: "Bollywood Classics" },
   { id: "korean", label: "Popular Korean Movies", tag: "Korean" },
   // Next on ToTT is the queue-driven premiere strip (no tag): it hides itself
   // when the queue is empty and sits after the tag rails, just above Latest

@@ -195,6 +195,10 @@ test("title keys / slug / tags", () => {
     "Hollywood",
     "Haryanvi",
   ]);
+  assert.deepEqual(normalizeRailTags(["bollywood classics", "BOLD ANIMATED"]), [
+    "Bollywood Classics",
+    "Bold Animated",
+  ]);
   assert.deepEqual(normalizeRailTags("nope"), []);
 });
 

@@ -50,7 +50,14 @@ export const TERMINAL_ITEM_RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
 export const MAX_RUNS = 30;
 export const IST_OFFSET_MS = 330 * 60 * 1000;
 
-export const RAIL_TAGS = ["Christmas", "Hollywood", "Haryanvi", "Korean", "Bold Animated"] as const;
+export const RAIL_TAGS = [
+  "Christmas",
+  "Hollywood",
+  "Haryanvi",
+  "Korean",
+  "Bold Animated",
+  "Bollywood Classics",
+] as const;
 export const ALLOWED_STATUSES: UpcomingStatus[] = [
   "scheduled",
   "published",

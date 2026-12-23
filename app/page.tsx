@@ -107,7 +107,9 @@ export default async function YouTubeGoldmine({
         id={id}
         label={definition.label}
         movies={movies}
-        posterAspect={id === "bold-animated-movies" ? "9/16" : "2/3"}
+        posterAspect={
+          id === "bold-animated-movies" || id === "bollywood-classics" ? "9/16" : "2/3"
+        }
       />,
     );
   }

@@ -4,6 +4,7 @@
 // always used.
 
 import jsonMovies from "@/data/youtube-movies.json";
+import { withBollywoodClassicsTag } from "@/lib/bollywood-classics";
 import { isMovieHidden } from "@/lib/dead-link";
 import { getMovieHealth } from "@/lib/movie-health";
 import { getMongoClient } from "@/lib/mongodb";
@@ -71,5 +72,7 @@ export async function loadArchiveMovies(): Promise<ArchiveMovie[]> {
   }
 
   const health = await getMovieHealth();
-  return merged.filter((movie) => !isMovieHidden(health[movie.id]));
+  return merged
+    .map((movie) => withBollywoodClassicsTag(movie))
+    .filter((movie) => !isMovieHidden(health[movie.id]));
 }

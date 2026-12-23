@@ -168,7 +168,7 @@ export function buildSlatePrompt(input: {
     "- description must be a realistic spoiler-free 1-2 sentence synopsis (max 220 chars) of the actual film, not a review/explainer/upload description, not clickbait and not invented awards/box-office claims.",
     "- Return titles + metadata only. Never invent URLs; the server resolves and verifies poster, trailer and movie links itself and rejects anything that is not free and embeddable on YouTube.",
     '- language must be the film\'s original language (not its dub language), e.g. "Hindi", "English", "Korean", "Chinese", "Japanese", "Tamil", "Telugu", "Haryanvi", "Punjabi", "Malayalam".',
-    '- tags may contain only: "Christmas", "Hollywood", "Haryanvi", "Korean" (optional; use only when accurate: mark Korean films with "Korean", English/Hollywood films with "Hollywood", Haryanvi films with "Haryanvi", Christmas films with "Christmas").',
+    '- tags may contain only: "Christmas", "Hollywood", "Haryanvi", "Korean", "Bollywood Classics" (optional; use only when accurate: mark Korean films with "Korean", English/Hollywood films with "Hollywood", Haryanvi films with "Haryanvi", Christmas films with "Christmas", and old Hindi-language Bollywood classics released in 2009 or earlier with "Bollywood Classics").',
     '- quality must be one of: "4K", "1080p", "720p", "HD".',
     ...(input.retryAttempt && input.retryAttempt > 0
       ? [

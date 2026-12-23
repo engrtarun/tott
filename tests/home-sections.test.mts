@@ -19,10 +19,16 @@ test("default order is the registry order, Latest Releases last", () => {
     "hollywood",
     "apna-haryana",
     "bold-animated-movies",
+    "bollywood-classics",
     "korean",
     "next-on-tott",
     "latest",
   ]);
+});
+
+test("Bollywood Classics sits directly after Bold Animated Movies", () => {
+  const ids = defaultSectionOrder();
+  assert.equal(ids.indexOf("bollywood-classics"), ids.indexOf("bold-animated-movies") + 1);
 });
 
 test("an admin-saved order wins over the registry order", () => {
@@ -32,6 +38,7 @@ test("an admin-saved order wins over the registry order", () => {
     "christmas",
     "apna-haryana",
     "bold-animated-movies",
+    "bollywood-classics",
     "next-on-tott",
     "latest",
     "hollywood",
@@ -47,6 +54,7 @@ test("sections removed from the registry are dropped from a saved order", () => 
     "hollywood",
     "apna-haryana",
     "bold-animated-movies",
+    "bollywood-classics",
     "next-on-tott",
     "latest",
   ]);
@@ -61,6 +69,7 @@ test("a section added after the save joins above the Latest strip", () => {
     "hollywood",
     "apna-haryana",
     "bold-animated-movies",
+    "bollywood-classics",
     "next-on-tott",
     "latest",
   ]);
@@ -74,6 +83,7 @@ test("a saved order without 'latest' still ends with the Latest strip", () => {
     "christmas",
     "apna-haryana",
     "bold-animated-movies",
+    "bollywood-classics",
     "next-on-tott",
     "latest",
   ]);
@@ -85,6 +95,7 @@ test("duplicates collapse to the first occurrence", () => {
     "hollywood",
     "apna-haryana",
     "bold-animated-movies",
+    "bollywood-classics",
     "next-on-tott",
     "latest",
     "korean",
@@ -99,6 +110,13 @@ test("garbage input falls back to the default order", () => {
 });
 
 test("sectionTags lists only tag-backed sections", () => {
-  assert.deepEqual(sectionTags(), ["Christmas", "Hollywood", "Haryanvi", "Bold Animated", "Korean"]);
+  assert.deepEqual(sectionTags(), [
+    "Christmas",
+    "Hollywood",
+    "Haryanvi",
+    "Bold Animated",
+    "Bollywood Classics",
+    "Korean",
+  ]);
   assert.ok(!sectionTags().includes("latest"), "latest has no tag");
 });
