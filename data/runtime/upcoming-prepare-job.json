@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T06:00:56.157Z",
   "now": "2026-12-23T06:00:56.157Z",
-  "updatedAt": "2026-12-23T06:03:10.701Z",
-  "expiresAt": "2026-12-23T06:23:10.701Z",
+  "updatedAt": "2026-12-23T06:03:28.879Z",
+  "expiresAt": "2026-12-23T06:23:28.879Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 7,
   "wantFromModel": 15,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 7,
       "proposed": 3,
-      "accepted": 2,
+      "accepted": 3,
       "rejected": 0,
       "published": 0,
       "failed": 0
@@ -47,6 +47,15 @@
         "poster": "/api/artwork/posters/up-mxzq57bxx36z5h-the-lion-king.jpg",
         "trailerVideoId": "eHcZlPpNt0Q",
         "movieVideoId": "hkqJVl_Ipr8"
+      },
+      {
+        "title": "Pyaasa",
+        "year": "1957",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 115) and free/embeddable full movie (150m, score 100)",
+        "poster": "/api/artwork/posters/up-mxzq57bxx36z5h-pyaasa.jpg",
+        "trailerVideoId": "IjlQJjmTIcM",
+        "movieVideoId": "iUasWB2ZPG8"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1057,6 +1066,57 @@
           "score": 95
         }
       }
+    },
+    {
+      "id": "up-mxzq57bxx36z5h-pyaasa",
+      "title": "Pyaasa",
+      "year": "1957",
+      "description": "Pyaasa (Hindi pronunciation: [pjɑːsɑː]; transl. Thirsty) is a 1957 Indian Hindi drama film directed and produced by Guru Dutt, who also stars in the film alongside Waheeda Rehman, Mala Sinha, Rehman, and Johnny Walker. Set in Calcutta, the film tells the story of Vijay (played by Dutt), a disillusioned poet whose…",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "720p",
+      "tags": [],
+      "director": "Guru Dutt",
+      "stars": "Guru Dutt, Waheeda Rehman, Mala Sinha",
+      "poster": "/api/artwork/posters/up-mxzq57bxx36z5h-pyaasa.jpg",
+      "trailerVideoId": "IjlQJjmTIcM",
+      "movieVideoId": "iUasWB2ZPG8",
+      "publishAt": "2026-12-24T02:30:00.000Z",
+      "preparedAt": "2026-12-23T06:00:56.157Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mxzq57bxx36z5h-pyaasa.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (225x300)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/9/93/Pyaasa_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "IjlQJjmTIcM",
+          "title": "Pyaasa Movie Trailer | Guru Dutt, Waheeda Rehman, Mala Sinha | Old Hindi Movie Trailer",
+          "channel": "Bollywood Trailers",
+          "durationSeconds": 180,
+          "score": 115
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "iUasWB2ZPG8",
+          "title": "Guru Dutt Superhit PYAASA 1957 HinDi Full Movie 4K | 50s Classic Waheeda Rehman | Award Winning Film",
+          "channel": "Ultra 4K Movies",
+          "durationSeconds": 9005,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1139,70 +1199,14 @@
     "o3g1AIJxxHg",
     "wbSnQMwtZX8",
     "eHcZlPpNt0Q",
-    "hkqJVl_Ipr8"
+    "hkqJVl_Ipr8",
+    "IjlQJjmTIcM",
+    "iUasWB2ZPG8"
   ],
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Pyaasa",
-      "year": "1957",
-      "description": "A disillusioned poet struggles with poverty and unrequited love in a materialistic society.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "720p",
-      "tags": [],
-      "director": "Guru Dutt",
-      "stars": "Guru Dutt, Waheeda Rehman, Mala Sinha"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Pyaasa",
-      "year": "1957",
-      "description": "Pyaasa (Hindi pronunciation: [pjɑːsɑː]; transl. Thirsty) is a 1957 Indian Hindi drama film directed and produced by Guru Dutt, who also stars in the film alongside Waheeda Rehman, Mala Sinha, Rehman, and Johnny Walker. Set in Calcutta, the film tells the story of Vijay (played by Dutt), a disillusioned poet whose…",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "720p",
-      "tags": [],
-      "director": "Guru Dutt",
-      "stars": "Guru Dutt, Waheeda Rehman, Mala Sinha"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Pyaasa",
-      "year": "1957",
-      "runtimeMinutes": 153,
-      "director": "Guru Dutt",
-      "overview": "Pyaasa (Hindi pronunciation: [pjɑːsɑː]; transl. Thirsty) is a 1957 Indian Hindi drama film directed and produced by Guru Dutt, who also stars in the film alongside Waheeda Rehman, Mala Sinha, Rehman, and Johnny Walker. Set in Calcutta, the film tells the story of Vijay (played by Dutt), a disillusioned poet whose works…",
-      "language": "Hindi Urdu",
-      "url": "https://en.wikipedia.org/wiki/Pyaasa",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/93/Pyaasa_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "IjlQJjmTIcM",
-        "title": "Pyaasa Movie Trailer | Guru Dutt, Waheeda Rehman, Mala Sinha | Old Hindi Movie Trailer",
-        "channel": "Bollywood Trailers",
-        "durationSeconds": 180,
-        "score": 115
-      },
-      "description": "Watch Old Classic Hindi Movie Pyaasa (1957) With English Subtitles.\nStar cast: Guru Dutt, Mala Sinha, Waheeda Rehman, Rehman, Johnny Walker, Mehmood, Tun Tun.\nProducer: Guru Dutt\nDirector: Guru Dutt\n\n► Please Subscribe to Our Channel Bollywood Trailers - https://bit.ly/subscribeBollywoodTrailers\n\n► Watch Full Movie - https://www.youtube.com/watch?v=WJK45r-j6TU\n\n► Website: http://www.ultraindia.com\n\n#trailer #OldHindiMovie #OldHindiClassicMovie #pyaasa"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "iUasWB2ZPG8",
-        "title": "Guru Dutt Superhit PYAASA 1957 HinDi Full Movie 4K | 50s Classic Waheeda Rehman | Award Winning Film",
-        "channel": "Ultra 4K Movies",
-        "durationSeconds": 9005,
-        "score": 100
-      },
-      "minutes": 150
-    },
-    "itemId": "up-mxzq57bxx36z5h-pyaasa"
-  },
-  "phase": "candidates",
+  "pending": null,
+  "phase": "discover",
   "posterFallbackUsed": true
 }
