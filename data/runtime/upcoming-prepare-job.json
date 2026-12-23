@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T06:00:56.157Z",
   "now": "2026-12-23T06:00:56.157Z",
-  "updatedAt": "2026-12-23T06:01:57.627Z",
-  "expiresAt": "2026-12-23T06:21:57.627Z",
+  "updatedAt": "2026-12-23T06:02:16.085Z",
+  "expiresAt": "2026-12-23T06:22:16.085Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 7,
   "wantFromModel": 15,
@@ -1104,7 +1104,7 @@
       "director": "Roger Allers, Rob Minkoff",
       "stars": "Matthew Broderick, James Earl Jones, Jeremy Irons"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "The Lion King",
       "year": "1994",
@@ -1139,7 +1139,19 @@
         "score": 105
       },
       "description": "Check out the official The Lion King (1994) trailer starring Jeremy Irons! Let us know what you think in the comments below.\n► Buy or Rent on FandangoNOW: https://www.fandangonow.com/details/movie/the-lion-king-1994/MMV5DF656708512A1C614278ED7DDB4F91FB?ele=searchresult&elc=the%20lion%20king&eli=0&eci=movies?cmp=MCYT_YouTube_Desc \n\nStarring: Matthew Broderick, Jeremy Irons, James Earl Jones\nDirected By: Roger Allers, Rob Minkoff\nSynopsis: A Lion cub crown prince is tricked by a treacherous uncle "
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "hkqJVl_Ipr8",
+        "title": "The lion king full movie in hindi dubbed",
+        "channel": "NV Movies HD",
+        "durationSeconds": 5157,
+        "score": 95
+      },
+      "minutes": 86
+    },
+    "itemId": "up-mxzq57bxx36z5h-the-lion-king"
   },
   "phase": "candidates"
 }
