@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T06:00:56.157Z",
   "now": "2026-12-23T06:00:56.157Z",
-  "updatedAt": "2026-12-23T06:03:28.879Z",
-  "expiresAt": "2026-12-23T06:23:28.879Z",
+  "updatedAt": "2026-12-23T06:03:39.042Z",
+  "expiresAt": "2026-12-23T06:23:39.042Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 7,
   "wantFromModel": 15,
@@ -23,7 +23,7 @@
     "status": "error",
     "summary": {
       "requested": 7,
-      "proposed": 3,
+      "proposed": 33,
       "accepted": 3,
       "rejected": 0,
       "published": 0,
@@ -60,8 +60,283 @@
     ],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [],
-  "proposedCount": 3,
+  "candidates": [
+    {
+      "title": "Tamasha",
+      "year": "2015",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Guardian Force",
+      "year": "",
+      "description": "",
+      "language": "Korean",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Korean"
+      ]
+    },
+    {
+      "title": "Rampage",
+      "year": "2026",
+      "description": "",
+      "language": "English",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Hollywood"
+      ]
+    },
+    {
+      "title": "Size Zero",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Jazba",
+      "year": "2015",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Rockstar",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Avengers Doomsday",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Shahid",
+      "year": "2012",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Joker",
+      "year": "2012",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Oye Lucky! Lucky Oye!",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "God Tussi Great Ho",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Chamku",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Sunday",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Wanted",
+      "year": "2009",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "hijack\" हाईजैक",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Dil Maange More",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Mission Istaanbul",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Hari Puttar",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Singh Is Kinng",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Yuvvraaj",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Aatank 2",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Madaari",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "2016 The End",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Mohenjo Daro",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Force 2016",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Te3n",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Azhar",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Danav",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Inkheart",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "दानव ( )",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    }
+  ],
+  "proposedCount": 33,
   "historyKeys": [
     "sholay",
     "karanarjun",
@@ -954,7 +1229,37 @@
     "chaltikanaamgaadi",
     "pyaasa",
     "thelionking",
-    "lionking"
+    "lionking",
+    "tamasha",
+    "sizezero",
+    "jazba",
+    "rockstar",
+    "avengersdoomsday",
+    "shahid",
+    "joker",
+    "oyeluckyluckyoye",
+    "godtussigreatho",
+    "chamku",
+    "sunday",
+    "wanted",
+    "hijackहाईजैक",
+    "dilmaangemore",
+    "missionistaanbul",
+    "hariputtar",
+    "singhiskinng",
+    "yuvvraaj",
+    "aatank2",
+    "madaari",
+    "2016theend",
+    "mohenjodaro",
+    "force2016",
+    "te3n",
+    "azhar",
+    "danav",
+    "inkheart",
+    "rampage",
+    "दानव",
+    "guardianforce"
   ],
   "processedKeys": [
     "chaltikanaamgaadi",
@@ -1203,10 +1508,10 @@
     "IjlQJjmTIcM",
     "iUasWB2ZPG8"
   ],
-  "discoveryRounds": 0,
+  "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
   "pending": null,
-  "phase": "discover",
+  "phase": "candidates",
   "posterFallbackUsed": true
 }
