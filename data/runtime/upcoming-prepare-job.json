@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T03:30:56.654Z",
   "now": "2026-12-23T03:30:56.654Z",
-  "updatedAt": "2026-12-23T03:33:52.463Z",
-  "expiresAt": "2026-12-23T03:53:52.463Z",
+  "updatedAt": "2026-12-23T03:33:56.539Z",
+  "expiresAt": "2026-12-23T03:53:56.539Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 36,
       "accepted": 0,
-      "rejected": 30,
+      "rejected": 31,
       "published": 0,
       "failed": 0
     },
@@ -350,20 +350,20 @@
         "failures": [
           "no matching trailer found on YouTube"
         ]
+      },
+      {
+        "title": "Salman Khan Hello 2008",
+        "year": "2008",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Salman Khan Hello 2008\" (2008) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Salman Khan Hello 2008\" (2008) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Salman Khan Hello 2008",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Aatank 2",
       "year": "2016",
@@ -1354,7 +1354,8 @@
     "sunday",
     "luckynotimeforlovesuperhit",
     "onetwothree",
-    "chamkuhindiaction"
+    "chamkuhindiaction",
+    "salmankhanhello2008"
   ],
   "accepted": [],
   "usedVideoIds": [
