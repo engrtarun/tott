@@ -1,5 +1,80 @@
 [
   {
+    "id": "123752c8-a799-4e2c-adcb-8d091d94555a",
+    "startedAt": "2026-12-23T02:31:00.723Z",
+    "finishedAt": "2026-12-23T02:31:01.166Z",
+    "trigger": "publish",
+    "kind": "movie-audit",
+    "scope": "Movie audit · 8 titles",
+    "provider": "none",
+    "status": "ok",
+    "summary": {
+      "total": 8,
+      "kept": 8,
+      "replaced": 0,
+      "pinned": 0,
+      "errors": 0
+    },
+    "items": [
+      {
+        "id": "up-mxyuv8ddkvljg4-sholay",
+        "title": "Sholay",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-mxyuv8ddkvljg4-karan-arjun",
+        "title": "Karan Arjun",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-mxyuv8ddkvljg4-gangs-of-wasseypur",
+        "title": "Gangs of Wasseypur",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-mxyuv8ddkvljg4-queen",
+        "title": "Queen",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-mxyuv8ddkvljg4-ghayal-once-again",
+        "title": "Ghayal Once Again",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-mxyuv8ddkvljg4-mubarakan",
+        "title": "Mubarakan",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-mxyuv8ddkvljg4-the-golden-compass",
+        "title": "The Golden Compass",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-mxz0faquwrj4iq-anand",
+        "title": "Anand",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      }
+    ]
+  },
+  {
     "id": "009f58b2-fadf-4283-8f76-11e27645c2fb",
     "startedAt": "2026-12-22T17:00:09.529Z",
     "finishedAt": "2026-12-22T17:01:31.396Z",
