@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T03:30:56.654Z",
   "now": "2026-12-23T03:30:56.654Z",
-  "updatedAt": "2026-12-23T03:32:01.981Z",
-  "expiresAt": "2026-12-23T03:52:01.981Z",
+  "updatedAt": "2026-12-23T03:32:07.971Z",
+  "expiresAt": "2026-12-23T03:52:07.971Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 36,
       "accepted": 0,
-      "rejected": 11,
+      "rejected": 12,
       "published": 0,
       "failed": 0
     },
@@ -142,20 +142,23 @@
           "trailer Rbp2XUSeUNE: metadata unavailable",
           "trailer 6kI2tBCLwRo: metadata unavailable"
         ]
+      },
+      {
+        "title": "Welcome",
+        "year": "2007",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer MIfMuGSIzag: metadata unavailable",
+        "failures": [
+          "trailer MIfMuGSIzag: metadata unavailable",
+          "trailer QJCMdzuLG0I: metadata unavailable",
+          "trailer DUC_5LbydqU: metadata unavailable",
+          "trailer dEjN98Io4gs: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Welcome",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Shivam",
       "year": "",
@@ -1298,7 +1301,8 @@
     "lailamajnuलैलामजनू",
     "bahubalithebeginning",
     "looter",
-    "yehjawaanihaideewani"
+    "yehjawaanihaideewani",
+    "welcome"
   ],
   "accepted": [],
   "usedVideoIds": [
