@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-23T03:30:56.654Z",
   "now": "2026-12-23T03:30:56.654Z",
-  "updatedAt": "2026-12-23T03:47:13.218Z",
-  "expiresAt": "2026-12-23T04:07:13.218Z",
+  "updatedAt": "2026-12-23T03:47:57.558Z",
+  "expiresAt": "2026-12-23T04:07:57.558Z",
   "targetPublishAt": "2026-12-24T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 68,
       "accepted": 0,
-      "rejected": 38,
+      "rejected": 39,
       "published": 0,
       "failed": 0
     },
@@ -436,22 +436,20 @@
           "movie U4M0e_VdCpA: upload title has no explicit Full Movie marker; runtime 45m is 32% of the verified 139m film runtime; no Hindi title/description/audio signal for Korean / English pick; match score 50 is below the 65 threshold"
         ],
         "trailerVideoId": "eWJdR56D2sA"
+      },
+      {
+        "title": "Rampage",
+        "year": "2026",
+        "action": "rejected",
+        "reason": "Web check failed: release year mismatch: planner said 2026, web says 1987 (wikipedia-en)",
+        "failures": [
+          "release year mismatch: planner said 2026, web says 1987 (wikipedia-en)"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Rampage",
-      "year": "2026",
-      "description": "",
-      "language": "English",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Hollywood"
-      ]
-    },
     {
       "title": "Quick Acting",
       "year": "",
@@ -1710,7 +1708,8 @@
     "raazreboot2016",
     "udtapunjab",
     "sizezero",
-    "guardianforce"
+    "guardianforce",
+    "rampage"
   ],
   "accepted": [],
   "usedVideoIds": [
