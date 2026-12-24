@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-24T03:30:56.590Z",
   "now": "2026-12-24T03:30:56.590Z",
-  "updatedAt": "2026-12-24T03:31:15.166Z",
-  "expiresAt": "2026-12-24T03:51:15.166Z",
+  "updatedAt": "2026-12-24T03:31:17.196Z",
+  "expiresAt": "2026-12-24T03:51:17.196Z",
   "targetPublishAt": "2026-12-25T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 0,
-      "accepted": 0,
+      "accepted": 1,
       "rejected": 2,
       "published": 0,
       "failed": 0
@@ -53,6 +53,15 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Dil\" (1990) on Wikipedia"
         ]
+      },
+      {
+        "title": "Kuch Kuch Hota Hai",
+        "year": "1998",
+        "action": "scheduled",
+        "reason": "Verified official portrait fallback poster (imdb 1080x1536), trailer (score 120) and free/embeddable full movie (185m, score 95)",
+        "poster": "/api/artwork/posters/up-my1085vy7aivre-kuch-kuch-hota-hai.jpg",
+        "trailerVideoId": "pGnkWAB6_KU",
+        "movieVideoId": "7QX1jSpgw_Q"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1098,7 +1107,62 @@
     "dil",
     "kuchkuchhotahai"
   ],
-  "accepted": [],
+  "accepted": [
+    {
+      "id": "up-my1085vy7aivre-kuch-kuch-hota-hai",
+      "title": "Kuch Kuch Hota Hai",
+      "year": "1998",
+      "description": "Kuch Kuch Hota Hai (transl. Something Happens) is a 1998 Indian Hindi-language romantic comedy-drama film written and directed by Karan Johar (in his directorial debut) and produced by his father Yash Johar. It stars Shah Rukh Khan, Kajol, Rani Mukerji, Salman Khan and Sana Saeed. Set primarily across two time periods…",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Karan Johar",
+      "stars": "Shah Rukh Khan, Kajol",
+      "poster": "/api/artwork/posters/up-my1085vy7aivre-kuch-kuch-hota-hai.jpg",
+      "trailerVideoId": "pGnkWAB6_KU",
+      "movieVideoId": "7QX1jSpgw_Q",
+      "publishAt": "2026-12-25T02:30:00.000Z",
+      "preparedAt": "2026-12-24T03:30:56.590Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my1085vy7aivre-kuch-kuch-hota-hai.jpg",
+          "source": "imdb",
+          "note": "official imdb 1080x1536 portrait poster (quality 82/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 1080,
+          "height": 1536,
+          "reference": "https://m.media-amazon.com/images/M/MV5BMmQ0ZjliZTgtMjQ3NC00N2NiLTkxNjktY2VkOTQ2N2QyODNkXkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "pGnkWAB6_KU",
+          "title": "Kuch Kuch Hota Hai Official Trailer | Shah Rukh Khan, Kajol, Rani Mukerji",
+          "channel": "Triangle Gallery",
+          "durationSeconds": 197,
+          "score": 120
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "7QX1jSpgw_Q",
+          "title": "Kuch Kuch Hota Hai (1998) Sub Indon/Malay Full movie",
+          "channel": "NontonFlim",
+          "durationSeconds": 11104,
+          "score": 95
+        }
+      }
+    }
+  ],
   "usedVideoIds": [
     "Kz-ymKdSMTQ",
     "EfNAOr9pg8Q",
@@ -1189,74 +1253,14 @@
     "UPZ5FKEB02I",
     "cueAMZoK0QU",
     "SeBCB5ERnps",
-    "ipgVncZlU8g"
+    "ipgVncZlU8g",
+    "pGnkWAB6_KU",
+    "7QX1jSpgw_Q"
   ],
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Kuch Kuch Hota Hai",
-      "year": "1998",
-      "description": "College friends reunite years later, sparking old feelings and new misunderstandings.",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Karan Johar",
-      "stars": "Shah Rukh Khan, Kajol"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Kuch Kuch Hota Hai",
-      "year": "1998",
-      "description": "Kuch Kuch Hota Hai (transl. Something Happens) is a 1998 Indian Hindi-language romantic comedy-drama film written and directed by Karan Johar (in his directorial debut) and produced by his father Yash Johar. It stars Shah Rukh Khan, Kajol, Rani Mukerji, Salman Khan and Sana Saeed. Set primarily across two time periods…",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Karan Johar",
-      "stars": "Shah Rukh Khan, Kajol"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Kuch Kuch Hota Hai",
-      "year": "1998",
-      "runtimeMinutes": 185,
-      "director": "Karan Johar",
-      "overview": "Kuch Kuch Hota Hai (transl. Something Happens) is a 1998 Indian Hindi-language romantic comedy-drama film written and directed by Karan Johar (in his directorial debut) and produced by his father Yash Johar. It stars Shah Rukh Khan, Kajol, Rani Mukerji, Salman Khan and Sana Saeed. Set primarily across two time periods…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Kuch_Kuch_Hota_Hai",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/0/07/Kuch_Kuch_Hota_Hai_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "pGnkWAB6_KU",
-        "title": "Kuch Kuch Hota Hai Official Trailer | Shah Rukh Khan, Kajol, Rani Mukerji",
-        "channel": "Triangle Gallery",
-        "durationSeconds": 197,
-        "score": 120
-      },
-      "description": "Watch the official trailer of Kuch Kuch Hota Hai, a classic Bollywood romance directed by Karan Johar. Starring Shah Rukh Khan, Kajol, and Rani Mukerji, this film takes you through a heartwarming journey of love, friendship, and destiny. A story of Rahul, Tina, and the unforgettable moments that change their lives forever. Don't miss out on this iconic love story!\n\nStarring: Shah Rukh Khan, Kajol, Rani Mukerji\nDirected by: Karan Johar\nGenre: Romance, Drama, Family\nRelease Year: 1998\n\nIf you love"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "7QX1jSpgw_Q",
-        "title": "Kuch Kuch Hota Hai (1998) Sub Indon/Malay Full movie",
-        "channel": "NontonFlim",
-        "durationSeconds": 11104,
-        "score": 95
-      },
-      "minutes": 185
-    },
-    "itemId": "up-my1085vy7aivre-kuch-kuch-hota-hai"
-  },
-  "phase": "candidates"
+  "pending": null,
+  "phase": "candidates",
+  "posterFallbackUsed": true
 }
