@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-24T03:30:56.590Z",
   "now": "2026-12-24T03:30:56.590Z",
-  "updatedAt": "2026-12-24T03:33:39.594Z",
-  "expiresAt": "2026-12-24T03:53:39.594Z",
+  "updatedAt": "2026-12-24T03:33:41.878Z",
+  "expiresAt": "2026-12-24T03:53:41.878Z",
   "targetPublishAt": "2026-12-25T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1420,7 +1420,7 @@
       "director": "Ramesh Sippy",
       "stars": "Aamir Khan, Ayesha Jhulka"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Jo Jeeta Wohi Sikandar",
       "year": "1992",
@@ -1456,7 +1456,19 @@
         "score": 115
       },
       "description": ""
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "96W5RFXy2P4",
+        "title": "JO JEETA WOHI SIKANDAR 1992 FULL MOVIE DIGITALLY RESTORED IN 1080p FULL HD |Aamir Khan,Ayesha Jhulka",
+        "channel": "HD MOVIES",
+        "durationSeconds": 9545,
+        "score": 97
+      },
+      "minutes": 159
+    },
+    "itemId": "up-my1085vy7aivre-jo-jeeta-wohi-sikandar"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
