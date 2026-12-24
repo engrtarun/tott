@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-24T03:30:56.590Z",
   "now": "2026-12-24T03:30:56.590Z",
-  "updatedAt": "2026-12-24T03:32:20.305Z",
-  "expiresAt": "2026-12-24T03:52:20.305Z",
+  "updatedAt": "2026-12-24T03:32:43.573Z",
+  "expiresAt": "2026-12-24T03:52:43.573Z",
   "targetPublishAt": "2026-12-25T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -88,19 +88,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Dil Se…",
-      "year": "1998",
-      "description": "An investigative journalist falls for a mysterious woman linked to a terrorist plot.",
-      "language": "Hindi",
-      "genre": "Thriller",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Mani Ratnam",
-      "stars": "Shah Rukh Khan, Manisha Koirala"
-    },
     {
       "title": "Andaz Apna Apna",
       "year": "1994",
@@ -1102,7 +1089,8 @@
     "dil",
     "kuchkuchhotahai",
     "humdildechukesanam",
-    "kabhikhushikabhiegham"
+    "kabhikhushikabhiegham",
+    "dilse"
   ],
   "accepted": [
     {
@@ -1313,7 +1301,59 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Dil Se…",
+      "year": "1998",
+      "description": "An investigative journalist falls for a mysterious woman linked to a terrorist plot.",
+      "language": "Hindi",
+      "genre": "Thriller",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Mani Ratnam",
+      "stars": "Shah Rukh Khan, Manisha Koirala"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Dil Se…",
+      "year": "1998",
+      "description": "Dil Se.. (transl. From the heart..) is a 1998 Indian Hindi-language romantic thriller film written and directed by Mani Ratnam who produced it with Ram Gopal Varma and Shekhar Kapur. Set against the backdrop of Insurgency in Assam, the film stars Shah Rukh Khan and Manisha Koirala, while Preity Zinta makes her film…",
+      "language": "Hindi",
+      "genre": "Thriller",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Mani Ratnam",
+      "stars": "Shah Rukh Khan Manisha Koirala Preity Zinta"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Dil Se..",
+      "year": "1998",
+      "runtimeMinutes": 167,
+      "director": "Mani Ratnam",
+      "stars": "Shah Rukh Khan Manisha Koirala Preity Zinta",
+      "overview": "Dil Se.. (transl. From the heart..) is a 1998 Indian Hindi-language romantic thriller film written and directed by Mani Ratnam who produced it with Ram Gopal Varma and Shekhar Kapur. Set against the backdrop of Insurgency in Assam, the film stars Shah Rukh Khan and Manisha Koirala, while Preity Zinta makes her film…",
+      "language": "Hindi",
+      "genre": "World Music",
+      "url": "https://en.wikipedia.org/wiki/Dil_Se..",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/7a/Dil_Se_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "5C-8ScWuquw",
+        "title": "Dil Se.. - Official Trailer |ShahRukh Khan, ManishaKoirala | Mani Ratnam | A.R. Rahman | H1 Creation",
+        "channel": "H1 Creation",
+        "durationSeconds": 133,
+        "score": 120
+      },
+      "description": "This is a fan made trailer of #DilSe...  is a 1998 Indian Hindi epic adventure film co written, co produced, and directed by #ManiRatnam and #ARRahman composed the soundtrack with #Gulzar 's lyrics. The film features #ShahRukhKhan , #ManishaKoirala  and #PreityZinta in the lead roles, with a supporting cast led by #MitaVasisht  , #ArundhatiRao and #RaghuvirYadav  . \nThe film was also made simultaneously in Tamil as #Uyire.. &  in Telugu as #Premato film was dubbed and released .\n\n\nCast : Shah Ru"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
