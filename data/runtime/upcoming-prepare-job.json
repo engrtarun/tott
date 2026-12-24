@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-24T03:30:56.590Z",
   "now": "2026-12-24T03:30:56.590Z",
-  "updatedAt": "2026-12-24T03:31:02.019Z",
-  "expiresAt": "2026-12-24T03:51:02.019Z",
+  "updatedAt": "2026-12-24T03:31:04.805Z",
+  "expiresAt": "2026-12-24T03:51:04.805Z",
   "targetPublishAt": "2026-12-25T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -33,19 +33,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Maine Pyar Kiya",
-      "year": "1989",
-      "description": "A young man falls in love with his classmate, but must win over her strict father to be together.",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Sooraj R. Barjatya",
-      "stars": "Salman Khan, Bhagyashree"
-    },
     {
       "title": "Dil",
       "year": "1990",
@@ -1107,7 +1094,9 @@
     "dilwale",
     "ghayal"
   ],
-  "processedKeys": [],
+  "processedKeys": [
+    "mainepyarkiya"
+  ],
   "accepted": [],
   "usedVideoIds": [
     "Kz-ymKdSMTQ",
@@ -1204,6 +1193,57 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Maine Pyar Kiya",
+      "year": "1989",
+      "description": "A young man falls in love with his classmate, but must win over her strict father to be together.",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Sooraj R. Barjatya",
+      "stars": "Salman Khan, Bhagyashree"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Maine Pyar Kiya",
+      "year": "1989",
+      "description": "Maine Pyar Kiya (transl. 'I've loved'), also known by the initialism MPK, is a 1989 Indian Hindi-language romantic action drama film directed by Sooraj Barjatya in his directorial debut. Produced by Tarachand Barjatya, the film was co-written by S. M. Ahale, and Sooraj Barjatya, and distributed by Rajshri Productions.…",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Sooraj Barjatya",
+      "stars": "Salman Khan Bhagyashree"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Maine Pyar Kiya",
+      "year": "1989",
+      "runtimeMinutes": 192,
+      "director": "Sooraj Barjatya",
+      "stars": "Salman Khan Bhagyashree",
+      "overview": "Maine Pyar Kiya (transl. 'I've loved'), also known by the initialism MPK, is a 1989 Indian Hindi-language romantic action drama film directed by Sooraj Barjatya in his directorial debut. Produced by Tarachand Barjatya, the film was co-written by S. M. Ahale, and Sooraj Barjatya, and distributed by Rajshri Productions.…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Maine_Pyar_Kiya",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/96/Maine_Pyar_Kiya.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "kW3gjVoXv9I",
+        "title": "Maine Pyar Kiya - Trailer - Salman Khan & Bhagyashree",
+        "channel": "Rajshri",
+        "durationSeconds": 231,
+        "score": 105
+      },
+      "description": "Watch Maine Pyar Kiya - Trailer starring Salman Khan & Bhagyashree. Visit us at http://www.rajshri.com for the latest bollywood film reviews, makings & trailers. Subscribe to Rajshri - https://bit.ly/2NFOiwm\n\nSubscribe To Our Channel : http://bit.ly/SubscribeToRajshri\n\n\n\nLike us on Facebook - https://www.facebook.com/rajshri\n\nFollow us on Twitter - https://twitter.com/Rajshri\n\n\n\nVisit Rajshri's Website - http://www.rajshri.com .\n\nFor brand collaborations and inquiries, reach out to us at : colla"
+    }
+  },
   "phase": "candidates"
 }
