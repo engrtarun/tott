@@ -1,5 +1,80 @@
 [
   {
+    "id": "cca3a1c7-6774-466a-9860-6efbe857de3c",
+    "startedAt": "2026-12-24T02:31:00.761Z",
+    "finishedAt": "2026-12-24T02:31:03.690Z",
+    "trigger": "publish",
+    "kind": "movie-audit",
+    "scope": "Movie audit · 8 titles",
+    "provider": "none",
+    "status": "partial",
+    "summary": {
+      "total": 8,
+      "kept": 7,
+      "replaced": 1,
+      "pinned": 0,
+      "errors": 0
+    },
+    "items": [
+      {
+        "id": "up-mxzq57bxx36z5h-the-lion-king",
+        "title": "The Lion King",
+        "action": "unlisted",
+        "reason": "english-only: English-only title (1080p, Hollywood, English, Animation) — no Hindi/regional language signal",
+        "rejected": []
+      },
+      {
+        "id": "up-mxzksb9q1pqgn1-hamari-adhuri-kahani",
+        "title": "Hamari Adhuri Kahani",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-mxzq57bxx36z5h-chalti-ka-naam-gaadi",
+        "title": "Chalti Ka Naam Gaadi",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-mxzq57bxx36z5h-pyaasa",
+        "title": "Pyaasa",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-mxzq57bxx36z5h-tamasha",
+        "title": "Tamasha",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-mxzq57bxx36z5h-2016-the-end",
+        "title": "2016 The End",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-mxzq57bxx36z5h-mohenjo-daro",
+        "title": "Mohenjo Daro",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-mxzq57bxx36z5h-te3n",
+        "title": "Te3n",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      }
+    ]
+  },
+  {
     "id": "95965c1f-31da-4307-9381-8fe6f0ab96d5",
     "startedAt": "2026-12-23T17:21:03.929Z",
     "finishedAt": "2026-12-23T17:21:11.330Z",
