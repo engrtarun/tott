@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-24T03:30:56.590Z",
   "now": "2026-12-24T03:30:56.590Z",
-  "updatedAt": "2026-12-24T03:34:14.491Z",
-  "expiresAt": "2026-12-24T03:54:14.491Z",
+  "updatedAt": "2026-12-24T03:34:16.852Z",
+  "expiresAt": "2026-12-24T03:54:16.852Z",
   "targetPublishAt": "2026-12-25T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1472,7 +1472,7 @@
       "director": "Lawrence D'Souza",
       "stars": "Sanjay Dutt, Salman Khan, Madhuri Dixit"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Saajan",
       "year": "1991",
@@ -1509,7 +1509,19 @@
         "score": 120
       },
       "description": "All Credits 👇🏻\n\nSaajan (lit. 'Beloved') is a 1991 Indian Hindi-language romantic drama film directed by Lawrence D'Souza and produced by Sudhakar Bokade. Loosely based on the classic French play Cyrano de Bergerac (1897),[2] it stars Sanjay Dutt, Madhuri Dixit, and Salman Khan in lead roles, with Kader Khan, Reema Lagoo and Laxmikant Berde in supporting roles. Nadeem–Shravan composed the film's music whereas Sameer wrote the lyrics of the songs."
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "6syqTCfxrOc",
+        "title": "Saajan - Full Movie - साजन (1991) - Sanjay Dutt - Salman Khan - Madhuri Dixit - Kader Khan",
+        "channel": "Shemaroo",
+        "durationSeconds": 10312,
+        "score": 100
+      },
+      "minutes": 172
+    },
+    "itemId": "up-my1085vy7aivre-saajan"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
