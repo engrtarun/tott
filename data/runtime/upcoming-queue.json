@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T06:31:23.476Z",
+  "updatedAt": "2026-12-24T02:30:58.003Z",
   "settings": {
     "autoPrepare": true,
     "autoPublish": true,
@@ -1966,7 +1966,7 @@
       "movieVideoId": "jV5trh1aYI0",
       "publishAt": "2026-12-24T02:30:00.000Z",
       "preparedAt": "2026-12-23T03:30:56.654Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -1999,7 +1999,9 @@
           "durationSeconds": 7726,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-24T02:30:55.996Z",
+      "publishedMovieId": "up-mxzksb9q1pqgn1-hamari-adhuri-kahani"
     },
     {
       "id": "up-mxzq57bxx36z5h-chalti-ka-naam-gaadi",
@@ -2017,7 +2019,7 @@
       "movieVideoId": "wbSnQMwtZX8",
       "publishAt": "2026-12-24T02:30:00.000Z",
       "preparedAt": "2026-12-23T06:00:56.157Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -2050,7 +2052,9 @@
           "durationSeconds": 9863,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-24T02:30:55.996Z",
+      "publishedMovieId": "up-mxzq57bxx36z5h-chalti-ka-naam-gaadi"
     },
     {
       "id": "up-mxzq57bxx36z5h-the-lion-king",
@@ -2070,7 +2074,7 @@
       "movieVideoId": "hkqJVl_Ipr8",
       "publishAt": "2026-12-24T02:30:00.000Z",
       "preparedAt": "2026-12-23T06:00:56.157Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -2104,7 +2108,9 @@
           "durationSeconds": 5157,
           "score": 95
         }
-      }
+      },
+      "publishedAt": "2026-12-24T02:30:55.996Z",
+      "publishedMovieId": "up-mxzq57bxx36z5h-the-lion-king"
     },
     {
       "id": "up-mxzq57bxx36z5h-pyaasa",
@@ -2122,7 +2128,7 @@
       "movieVideoId": "iUasWB2ZPG8",
       "publishAt": "2026-12-24T02:30:00.000Z",
       "preparedAt": "2026-12-23T06:00:56.157Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -2155,7 +2161,9 @@
           "durationSeconds": 9005,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-24T02:30:55.996Z",
+      "publishedMovieId": "up-mxzq57bxx36z5h-pyaasa"
     },
     {
       "id": "up-mxzq57bxx36z5h-tamasha",
@@ -2173,7 +2181,7 @@
       "movieVideoId": "f6kEfbdN6Qs",
       "publishAt": "2026-12-24T02:30:00.000Z",
       "preparedAt": "2026-12-23T06:00:56.157Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -2207,7 +2215,9 @@
           "durationSeconds": 8258,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-24T02:30:55.996Z",
+      "publishedMovieId": "up-mxzq57bxx36z5h-tamasha"
     },
     {
       "id": "up-mxzq57bxx36z5h-2016-the-end",
@@ -2225,7 +2235,7 @@
       "movieVideoId": "utV17c-KwOA",
       "publishAt": "2026-12-24T02:30:00.000Z",
       "preparedAt": "2026-12-23T06:00:56.157Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -2259,7 +2269,9 @@
           "durationSeconds": 7096,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-24T02:30:55.996Z",
+      "publishedMovieId": "up-mxzq57bxx36z5h-2016-the-end"
     },
     {
       "id": "up-mxzq57bxx36z5h-mohenjo-daro",
@@ -2276,7 +2288,7 @@
       "movieVideoId": "cueAMZoK0QU",
       "publishAt": "2026-12-24T02:30:00.000Z",
       "preparedAt": "2026-12-23T06:00:56.157Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -2310,7 +2322,9 @@
           "durationSeconds": 10138,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-24T02:30:55.996Z",
+      "publishedMovieId": "up-mxzq57bxx36z5h-mohenjo-daro"
     },
     {
       "id": "up-mxzq57bxx36z5h-te3n",
@@ -2327,7 +2341,7 @@
       "movieVideoId": "ipgVncZlU8g",
       "publishAt": "2026-12-24T02:30:00.000Z",
       "preparedAt": "2026-12-23T06:00:56.157Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -2360,10 +2374,103 @@
           "durationSeconds": 7752,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-24T02:30:55.996Z",
+      "publishedMovieId": "up-mxzq57bxx36z5h-te3n"
     }
   ],
   "runs": [
+    {
+      "id": "my0y2zng-2va335",
+      "kind": "publish",
+      "startedAt": "2026-12-24T02:30:55.996Z",
+      "finishedAt": "2026-12-24T02:30:58.003Z",
+      "trigger": "cron",
+      "provider": "queue",
+      "status": "ok",
+      "summary": {
+        "requested": 8,
+        "proposed": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "published": 8,
+        "failed": 0
+      },
+      "items": [
+        {
+          "title": "2016 The End",
+          "year": "2017",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mxzq57bxx36z5h-2016-the-end.jpg",
+          "trailerVideoId": "SC19UH-pIdI",
+          "movieVideoId": "utV17c-KwOA"
+        },
+        {
+          "title": "Chalti Ka Naam Gaadi",
+          "year": "1958",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mxzq57bxx36z5h-chalti-ka-naam-gaadi.jpg",
+          "trailerVideoId": "o3g1AIJxxHg",
+          "movieVideoId": "wbSnQMwtZX8"
+        },
+        {
+          "title": "Hamari Adhuri Kahani",
+          "year": "2015",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mxzksb9q1pqgn1-hamari-adhuri-kahani.jpg",
+          "trailerVideoId": "h4u-tOc4pAY",
+          "movieVideoId": "jV5trh1aYI0"
+        },
+        {
+          "title": "Mohenjo Daro",
+          "year": "2016",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mxzq57bxx36z5h-mohenjo-daro.jpg",
+          "trailerVideoId": "UPZ5FKEB02I",
+          "movieVideoId": "cueAMZoK0QU"
+        },
+        {
+          "title": "Pyaasa",
+          "year": "1957",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mxzq57bxx36z5h-pyaasa.jpg",
+          "trailerVideoId": "IjlQJjmTIcM",
+          "movieVideoId": "iUasWB2ZPG8"
+        },
+        {
+          "title": "Tamasha",
+          "year": "2015",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mxzq57bxx36z5h-tamasha.jpg",
+          "trailerVideoId": "o-e5eWVCzx8",
+          "movieVideoId": "f6kEfbdN6Qs"
+        },
+        {
+          "title": "Te3n",
+          "year": "2016",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mxzq57bxx36z5h-te3n.jpg",
+          "trailerVideoId": "SeBCB5ERnps",
+          "movieVideoId": "ipgVncZlU8g"
+        },
+        {
+          "title": "The Lion King",
+          "year": "1994",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mxzq57bxx36z5h-the-lion-king.jpg",
+          "trailerVideoId": "eHcZlPpNt0Q",
+          "movieVideoId": "hkqJVl_Ipr8"
+        }
+      ]
+    },
     {
       "id": "mxzq57bx-k2401t",
       "kind": "prepare",
