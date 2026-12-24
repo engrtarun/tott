@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-24T03:30:56.590Z",
   "now": "2026-12-24T03:30:56.590Z",
-  "updatedAt": "2026-12-24T03:35:22.700Z",
-  "expiresAt": "2026-12-24T03:55:22.700Z",
+  "updatedAt": "2026-12-24T03:35:26.656Z",
+  "expiresAt": "2026-12-24T03:55:26.656Z",
   "targetPublishAt": "2026-12-25T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 0,
-      "accepted": 7,
+      "accepted": 8,
       "rejected": 4,
       "published": 0,
       "failed": 0
@@ -137,6 +137,15 @@
         "poster": "/api/artwork/posters/up-my1085vy7aivre-dilwale.jpg",
         "trailerVideoId": "AHuOo1DLcRc",
         "movieVideoId": "15oeO05QkiM"
+      },
+      {
+        "title": "Ghayal",
+        "year": "1990",
+        "action": "scheduled",
+        "reason": "Verified official portrait fallback poster (imdb 1163x1500), trailer (score 120) and free/embeddable full movie (150m, score 77)",
+        "poster": "/api/artwork/posters/up-my1085vy7aivre-ghayal.jpg",
+        "trailerVideoId": "R-GPfqxErUE",
+        "movieVideoId": "3LY-FTyfVys"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1449,6 +1458,60 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-my1085vy7aivre-ghayal",
+      "title": "Ghayal",
+      "year": "1990",
+      "description": "Ghayal (transl. Wounded) is a 1990 Indian Hindi-language vigilante action film written and directed by Rajkumar Santoshi in his directorial debut and produced by Dharmendra. The film stars Sunny Deol and Meenakshi Seshadri, alongside an ensemble cast of Amrish Puri, Om Puri, Kulbhushan Kharbanda, Shafi Inamdar…",
+      "language": "Hindi",
+      "genre": "Action",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Rajkumar Santoshi",
+      "stars": "Sunny Deol, Meenakshi Seshadri",
+      "poster": "/api/artwork/posters/up-my1085vy7aivre-ghayal.jpg",
+      "trailerVideoId": "R-GPfqxErUE",
+      "movieVideoId": "3LY-FTyfVys",
+      "publishAt": "2026-12-25T02:30:00.000Z",
+      "preparedAt": "2026-12-24T03:30:56.590Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my1085vy7aivre-ghayal.jpg",
+          "source": "imdb",
+          "note": "official imdb 1163x1500 portrait poster (quality 70/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 1163,
+          "height": 1500,
+          "reference": "https://m.media-amazon.com/images/M/MV5BNDJiN2M4M2ItYjE4ZS00MGMzLTk3NjQtNzI1NzhmMTllYjY1XkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "R-GPfqxErUE",
+          "title": "GHAYAL (Official Trailer) Sunny Deol, Amrish Puri, Meenakshi Sheshadri | Blockbuster Hindi Movie",
+          "channel": "Bollywood Trailers",
+          "durationSeconds": 63,
+          "score": 120
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "3LY-FTyfVys",
+          "title": "Sunny Deol's Ghayal Full Movie (4K) सनी देओल, Meenakshi Seshadri | 90s Action Movie",
+          "channel": "90s Ke Hero",
+          "durationSeconds": 9000,
+          "score": 77
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1555,74 +1618,14 @@
     "E5O4LZ8tQ8E",
     "6syqTCfxrOc",
     "AHuOo1DLcRc",
-    "15oeO05QkiM"
+    "15oeO05QkiM",
+    "R-GPfqxErUE",
+    "3LY-FTyfVys"
   ],
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Ghayal",
-      "year": "1990",
-      "description": "A man seeks vengeance after his brother is falsely implicated in a crime.",
-      "language": "Hindi",
-      "genre": "Action",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Rajkumar Sanjay",
-      "stars": "Sunny Deol, Meenakshi Seshadri"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Ghayal",
-      "year": "1990",
-      "description": "Ghayal (transl. Wounded) is a 1990 Indian Hindi-language vigilante action film written and directed by Rajkumar Santoshi in his directorial debut and produced by Dharmendra. The film stars Sunny Deol and Meenakshi Seshadri, alongside an ensemble cast of Amrish Puri, Om Puri, Kulbhushan Kharbanda, Shafi Inamdar…",
-      "language": "Hindi",
-      "genre": "Action",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Rajkumar Santoshi",
-      "stars": "Sunny Deol, Meenakshi Seshadri"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Ghayal",
-      "year": "1990",
-      "runtimeMinutes": 163,
-      "director": "Rajkumar Santoshi",
-      "overview": "Ghayal (transl. Wounded) is a 1990 Indian Hindi-language vigilante action film written and directed by Rajkumar Santoshi in his directorial debut and produced by Dharmendra. The film stars Sunny Deol and Meenakshi Seshadri, alongside an ensemble cast of Amrish Puri, Om Puri, Kulbhushan Kharbanda, Shafi Inamdar…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Ghayal_(1990_film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/95/Ghayal%2C_1990_film.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "R-GPfqxErUE",
-        "title": "GHAYAL (Official Trailer) Sunny Deol, Amrish Puri, Meenakshi Sheshadri | Blockbuster Hindi Movie",
-        "channel": "Bollywood Trailers",
-        "durationSeconds": 63,
-        "score": 120
-      },
-      "description": "GHAYAL (Official Trailer) Sunny Deol, Amrish Puri, Meenakshi Sheshadri | Blockbuster Hindi Movie\n\nCast :\nSunny Deol as Ajay Mehra\nMeenakshi Seshadri as Varsha Sahay\nRaj Babbar as Ashok Mehra\nMoushumi Chatterjee as Indu Mehra\nAmrish Puri as Balwant Rai\nOm Puri as ACP Joe D'Souza\nKulbhushan Kharbanda as Police Commissioner Ashok Pradhan\nShabbir Khan as Vardha Rajan\nSudesh Berry as Rajan Berry\nAnnu Kapoor as Ashok's friend\nSharat Saxena as Captain Deka\nViju Khote as Boxing Coach\n\nDirector : Rajkuma"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "3LY-FTyfVys",
-        "title": "Sunny Deol's Ghayal Full Movie (4K) सनी देओल, Meenakshi Seshadri | 90s Action Movie",
-        "channel": "90s Ke Hero",
-        "durationSeconds": 9000,
-        "score": 77
-      },
-      "minutes": 150
-    },
-    "itemId": "up-my1085vy7aivre-ghayal"
-  },
-  "phase": "candidates",
+  "pending": null,
+  "phase": "upgrades",
   "posterFallbackUsed": true
 }
