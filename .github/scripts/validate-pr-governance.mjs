@@ -65,7 +65,7 @@ export function validateLabelFacets(labels = []) {
     );
   } else if (typeNames.length === 0 && legacyTypes.length === 0) {
     errors.push(
-      "Missing title type facet: add one type/* label (for example type/feature, type/bug, type/chore, type/docs) or a legacy bug/enhancement label.",
+      "Missing type facet: add one type/* label (for example type/feature, type/bug, type/chore, type/docs) or a legacy bug/enhancement label.",
     );
   }
 
