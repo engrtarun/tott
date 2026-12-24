@@ -97,12 +97,20 @@ the trusted base commit, uses read-only permissions, and never prints secrets.
 
 ### Branch protection / ruleset
 
-`main` should require the `Issue & label gate` status check. Because the
-repository also has automated workflows and agents that push commits directly
-to `main`, the required-check rule applies a narrow bypass for the repository
-admin and the GitHub Actions integration while those direct pushes exist; PR
-merges are still evaluated by the check. Remove the admin bypass and move
-direct pushes to PRs if a hard lock is desired.
+`main` is protected by the active repository ruleset **Protect main: issue & label gate**:
+
+- required status check `Issue & label gate` (from GitHub Actions, integration ID `15368`);
+- `non_fast_forward` (no force-pushes);
+- `deletion` (the branch cannot be deleted).
+
+Because this is a personal repository, GitHub rejects adding the GitHub Actions
+`Integration` as a bypass actor for repository rulesets. Automated Cloudflare
+Worker cron commits to `data/runtime/**` authenticate as the repository admin,
+and no workflow currently pushes to `main`. The ruleset therefore grants
+`always` bypass only to the repository admin role while those direct pushes
+exist. The required check still runs on every PR and is listed as required, but
+an admin can bypass it; remove the admin bypass and move direct pushes to PRs
+when a hard lock is desired.
 
 ## 5. Sources
 
