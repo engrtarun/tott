@@ -1,32 +1,32 @@
 {
-  "lastTickAt": "2026-12-24T12:00:09.750Z",
-  "lastOkAt": "2026-12-24T12:00:09.750Z",
+  "lastTickAt": "2026-12-24T14:00:09.804Z",
+  "lastOkAt": "2026-12-24T14:00:09.804Z",
   "lastTickOk": true,
   "lastSource": "cloudflare-cron",
   "lastTrigger": "maintenance",
-  "lastDurationMs": 1591,
+  "lastDurationMs": 1738,
   "lastTasks": [
     {
       "name": "hero",
       "ok": true,
       "skipped": true,
-      "durationMs": 1229,
-      "note": "Last refresh completed recently; next automatic refresh in about 19h."
+      "durationMs": 1220,
+      "note": "Last refresh completed recently; next automatic refresh in about 17h."
     },
     {
       "name": "movies",
       "ok": true,
       "skipped": true,
-      "durationMs": 206,
+      "durationMs": 270,
       "note": "Last link check was under 20 hours ago."
     },
     {
       "name": "digest",
       "ok": true,
       "skipped": true,
-      "durationMs": 156,
+      "durationMs": 248,
       "note": "Ops brief was generated under 20 hours ago."
     }
   ],
-  "updatedAt": "2026-12-24T12:00:09.750Z"
+  "updatedAt": "2026-12-24T14:00:09.804Z"
 }
