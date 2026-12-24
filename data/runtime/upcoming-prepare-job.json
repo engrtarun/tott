@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-24T03:30:56.590Z",
   "now": "2026-12-24T03:30:56.590Z",
-  "updatedAt": "2026-12-24T03:33:15.546Z",
-  "expiresAt": "2026-12-24T03:53:15.546Z",
+  "updatedAt": "2026-12-24T03:33:18.185Z",
+  "expiresAt": "2026-12-24T03:53:18.185Z",
   "targetPublishAt": "2026-12-25T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1368,7 +1368,7 @@
       "director": "Rajkumar Rao",
       "stars": "Aamir Khan, Salman Khan, Raveena Tandon"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Andaz Apna Apna",
       "year": "1994",
@@ -1404,7 +1404,19 @@
         "score": 115
       },
       "description": "Aaila! Ooi Maa! The madness is back! Sirf dosti ka bonus nahin, comedy ka jackpot bhi milega! \n\nPresenting the Official #AndazApnaApnaReRelease Trailer! ♥️\n\n#AndazApnaApna Re-releasing In Cinemas on 25th April 2025 Nationwide\n\nStay updated with the latest videos from Tips Official, Subscribe on the below link.\nhttp://youtube.com/tipsofficial\n\nMovie Details:\nProduction House - Vinay Pictures\nProducer: Vinay Kumar Sinha \nDirector: Rajkumar Santoshi\nCast: Aamir Khan, Salman Khan, Raveena Tandon, Ka"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "f6RIEN0rNaY",
+        "title": "Andaz Apna Apna (1994) | Full Hindi Movie | Aamir Khan, Salman Khan",
+        "channel": "Film City HD",
+        "durationSeconds": 9650,
+        "score": 100
+      },
+      "minutes": 161
+    },
+    "itemId": "up-my1085vy7aivre-andaz-apna-apna"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
