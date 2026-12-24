@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-24T03:30:56.590Z",
   "now": "2026-12-24T03:30:56.590Z",
-  "updatedAt": "2026-12-24T03:32:51.056Z",
-  "expiresAt": "2026-12-24T03:52:51.056Z",
+  "updatedAt": "2026-12-24T03:33:15.546Z",
+  "expiresAt": "2026-12-24T03:53:15.546Z",
   "targetPublishAt": "2026-12-25T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -97,19 +97,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Andaz Apna Apna",
-      "year": "1994",
-      "description": "Two goofy friends compete for a rich heiress’s love, leading to comic chaos.",
-      "language": "Hindi",
-      "genre": "Comedy",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Rajkumar Rao",
-      "stars": "Aamir Khan, Salman Khan, Raveena Tandon"
-    },
     {
       "title": "Jo Jeeta Wohi Sikandar",
       "year": "1992",
@@ -1099,7 +1086,8 @@
     "kuchkuchhotahai",
     "humdildechukesanam",
     "kabhikhushikabhiegham",
-    "dilse"
+    "dilse",
+    "andazapnaapna"
   ],
   "accepted": [
     {
@@ -1366,7 +1354,58 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Andaz Apna Apna",
+      "year": "1994",
+      "description": "Two goofy friends compete for a rich heiress’s love, leading to comic chaos.",
+      "language": "Hindi",
+      "genre": "Comedy",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Rajkumar Rao",
+      "stars": "Aamir Khan, Salman Khan, Raveena Tandon"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Andaz Apna Apna",
+      "year": "1994",
+      "description": "Andaz Apna Apna (transl. Everyone Has Their Own Style) is a 1994 Indian Hindi-language action comedy film written and directed by Rajkumar Santoshi and produced by Vinay Kumar Sinha. It stars Aamir Khan, Salman Khan, Raveena Tandon, Karisma Kapoor, Paresh Rawal (in a dual role), Shakti Kapoor, and Tiku Talsania. The…",
+      "language": "Hindi",
+      "genre": "Comedy",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Rajkumar Santoshi",
+      "stars": "Aamir Khan, Salman Khan, Raveena Tandon"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Andaz Apna Apna",
+      "year": "1994",
+      "runtimeMinutes": 160,
+      "director": "Rajkumar Santoshi",
+      "overview": "Andaz Apna Apna (transl. Everyone Has Their Own Style) is a 1994 Indian Hindi-language action comedy film written and directed by Rajkumar Santoshi and produced by Vinay Kumar Sinha. It stars Aamir Khan, Salman Khan, Raveena Tandon, Karisma Kapoor, Paresh Rawal (in a dual role), Shakti Kapoor, and Tiku Talsania. The…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Andaz_Apna_Apna",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/1/15/Andaz_Apna_Apna.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "ggGMb7oVEHc",
+        "title": "Andaz Apna Apna | Re-Release Trailer | Aamir Khan, Salman Khan | Vinay Sinha, Rajkumar Santoshi",
+        "channel": "Tips Official",
+        "durationSeconds": 138,
+        "score": 115
+      },
+      "description": "Aaila! Ooi Maa! The madness is back! Sirf dosti ka bonus nahin, comedy ka jackpot bhi milega! \n\nPresenting the Official #AndazApnaApnaReRelease Trailer! ♥️\n\n#AndazApnaApna Re-releasing In Cinemas on 25th April 2025 Nationwide\n\nStay updated with the latest videos from Tips Official, Subscribe on the below link.\nhttp://youtube.com/tipsofficial\n\nMovie Details:\nProduction House - Vinay Pictures\nProducer: Vinay Kumar Sinha \nDirector: Rajkumar Santoshi\nCast: Aamir Khan, Salman Khan, Raveena Tandon, Ka"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
