@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-24T03:30:56.590Z",
   "now": "2026-12-24T03:30:56.590Z",
-  "updatedAt": "2026-12-24T03:31:09.343Z",
-  "expiresAt": "2026-12-24T03:51:09.343Z",
+  "updatedAt": "2026-12-24T03:31:12.588Z",
+  "expiresAt": "2026-12-24T03:51:12.588Z",
   "targetPublishAt": "2026-12-25T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -58,19 +58,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Kuch Kuch Hota Hai",
-      "year": "1998",
-      "description": "College friends reunite years later, sparking old feelings and new misunderstandings.",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Karan Johar",
-      "stars": "Shah Rukh Khan, Kajol"
-    },
     {
       "title": "Hum Dil De Chuke Sanam",
       "year": "1999",
@@ -1108,7 +1095,8 @@
   ],
   "processedKeys": [
     "mainepyarkiya",
-    "dil"
+    "dil",
+    "kuchkuchhotahai"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1206,6 +1194,57 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Kuch Kuch Hota Hai",
+      "year": "1998",
+      "description": "College friends reunite years later, sparking old feelings and new misunderstandings.",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Karan Johar",
+      "stars": "Shah Rukh Khan, Kajol"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Kuch Kuch Hota Hai",
+      "year": "1998",
+      "description": "Kuch Kuch Hota Hai (transl. Something Happens) is a 1998 Indian Hindi-language romantic comedy-drama film written and directed by Karan Johar (in his directorial debut) and produced by his father Yash Johar. It stars Shah Rukh Khan, Kajol, Rani Mukerji, Salman Khan and Sana Saeed. Set primarily across two time periods…",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Karan Johar",
+      "stars": "Shah Rukh Khan, Kajol"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Kuch Kuch Hota Hai",
+      "year": "1998",
+      "runtimeMinutes": 185,
+      "director": "Karan Johar",
+      "overview": "Kuch Kuch Hota Hai (transl. Something Happens) is a 1998 Indian Hindi-language romantic comedy-drama film written and directed by Karan Johar (in his directorial debut) and produced by his father Yash Johar. It stars Shah Rukh Khan, Kajol, Rani Mukerji, Salman Khan and Sana Saeed. Set primarily across two time periods…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Kuch_Kuch_Hota_Hai",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/0/07/Kuch_Kuch_Hota_Hai_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "pGnkWAB6_KU",
+        "title": "Kuch Kuch Hota Hai Official Trailer | Shah Rukh Khan, Kajol, Rani Mukerji",
+        "channel": "Triangle Gallery",
+        "durationSeconds": 197,
+        "score": 120
+      },
+      "description": "Watch the official trailer of Kuch Kuch Hota Hai, a classic Bollywood romance directed by Karan Johar. Starring Shah Rukh Khan, Kajol, and Rani Mukerji, this film takes you through a heartwarming journey of love, friendship, and destiny. A story of Rahul, Tina, and the unforgettable moments that change their lives forever. Don't miss out on this iconic love story!\n\nStarring: Shah Rukh Khan, Kajol, Rani Mukerji\nDirected by: Karan Johar\nGenre: Romance, Drama, Family\nRelease Year: 1998\n\nIf you love"
+    }
+  },
   "phase": "candidates"
 }
