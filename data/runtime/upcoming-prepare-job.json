@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-24T03:30:56.590Z",
   "now": "2026-12-24T03:30:56.590Z",
-  "updatedAt": "2026-12-24T03:34:53.645Z",
-  "expiresAt": "2026-12-24T03:54:53.645Z",
+  "updatedAt": "2026-12-24T03:35:19.944Z",
+  "expiresAt": "2026-12-24T03:55:19.944Z",
   "targetPublishAt": "2026-12-25T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -141,21 +141,7 @@
     ],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [
-    {
-      "title": "Ghayal",
-      "year": "1990",
-      "description": "A man seeks vengeance after his brother is falsely implicated in a crime.",
-      "language": "Hindi",
-      "genre": "Action",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Rajkumar Sanjay",
-      "stars": "Sunny Deol, Meenakshi Seshadri"
-    }
-  ],
+  "candidates": [],
   "proposedCount": 12,
   "historyKeys": [
     "hamariadhurikahani",
@@ -1084,7 +1070,8 @@
     "jojeetawohisikandar",
     "saajan",
     "chandnikumari",
-    "dilwale"
+    "dilwale",
+    "ghayal"
   ],
   "accepted": [
     {
@@ -1573,7 +1560,57 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Ghayal",
+      "year": "1990",
+      "description": "A man seeks vengeance after his brother is falsely implicated in a crime.",
+      "language": "Hindi",
+      "genre": "Action",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Rajkumar Sanjay",
+      "stars": "Sunny Deol, Meenakshi Seshadri"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Ghayal",
+      "year": "1990",
+      "description": "Ghayal (transl. Wounded) is a 1990 Indian Hindi-language vigilante action film written and directed by Rajkumar Santoshi in his directorial debut and produced by Dharmendra. The film stars Sunny Deol and Meenakshi Seshadri, alongside an ensemble cast of Amrish Puri, Om Puri, Kulbhushan Kharbanda, Shafi Inamdar…",
+      "language": "Hindi",
+      "genre": "Action",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Rajkumar Santoshi",
+      "stars": "Sunny Deol, Meenakshi Seshadri"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Ghayal",
+      "year": "1990",
+      "runtimeMinutes": 163,
+      "director": "Rajkumar Santoshi",
+      "overview": "Ghayal (transl. Wounded) is a 1990 Indian Hindi-language vigilante action film written and directed by Rajkumar Santoshi in his directorial debut and produced by Dharmendra. The film stars Sunny Deol and Meenakshi Seshadri, alongside an ensemble cast of Amrish Puri, Om Puri, Kulbhushan Kharbanda, Shafi Inamdar…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Ghayal_(1990_film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/95/Ghayal%2C_1990_film.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "R-GPfqxErUE",
+        "title": "GHAYAL (Official Trailer) Sunny Deol, Amrish Puri, Meenakshi Sheshadri | Blockbuster Hindi Movie",
+        "channel": "Bollywood Trailers",
+        "durationSeconds": 63,
+        "score": 120
+      },
+      "description": "GHAYAL (Official Trailer) Sunny Deol, Amrish Puri, Meenakshi Sheshadri | Blockbuster Hindi Movie\n\nCast :\nSunny Deol as Ajay Mehra\nMeenakshi Seshadri as Varsha Sahay\nRaj Babbar as Ashok Mehra\nMoushumi Chatterjee as Indu Mehra\nAmrish Puri as Balwant Rai\nOm Puri as ACP Joe D'Souza\nKulbhushan Kharbanda as Police Commissioner Ashok Pradhan\nShabbir Khan as Vardha Rajan\nSudesh Berry as Rajan Berry\nAnnu Kapoor as Ashok's friend\nSharat Saxena as Captain Deka\nViju Khote as Boxing Coach\n\nDirector : Rajkuma"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
