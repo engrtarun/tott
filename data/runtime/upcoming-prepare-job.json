@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-24T03:30:56.590Z",
   "now": "2026-12-24T03:30:56.590Z",
-  "updatedAt": "2026-12-24T03:32:01.164Z",
-  "expiresAt": "2026-12-24T03:52:01.164Z",
+  "updatedAt": "2026-12-24T03:32:03.109Z",
+  "expiresAt": "2026-12-24T03:52:03.109Z",
   "targetPublishAt": "2026-12-25T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 0,
       "accepted": 1,
-      "rejected": 2,
+      "rejected": 3,
       "published": 0,
       "failed": 0
     },
@@ -62,6 +62,18 @@
         "poster": "/api/artwork/posters/up-my1085vy7aivre-kuch-kuch-hota-hai.jpg",
         "trailerVideoId": "pGnkWAB6_KU",
         "movieVideoId": "7QX1jSpgw_Q"
+      },
+      {
+        "title": "Hum Dil De Chuke Sanam",
+        "year": "1999",
+        "action": "rejected",
+        "reason": "Asset gate rejected: wikipedia 264x376 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "wikipedia 264x376 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "woc3b6Leszs",
+        "movieVideoId": "n3YwHhKVYAM"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1248,71 +1260,7 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Hum Dil De Chuke Sanam",
-      "year": "1999",
-      "description": "A love triangle tests loyalty, tradition, and the power of forgiveness.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Sanjay Leela Bhansali",
-      "stars": "Aishwarya Rai, Salman Khan, Ajay Devgn"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Hum Dil De Chuke Sanam",
-      "year": "1999",
-      "description": "Hum Dil De Chuke Sanam, released internationally as Straight From the Heart, is a 1999 Indian Hindi-language romantic drama musical film directed, co-written, and produced by Sanjay Leela Bhansali. The film stars Salman Khan, Ajay Devgn, and Aishwarya Rai. Based on Jhaverchand Meghani's play Shetal ne Kathe, the film…",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Sanjay Leela Bhansali",
-      "stars": "Salman Khan Ajay Devgn Aishwarya Rai"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Hum Dil De Chuke Sanam",
-      "year": "1999",
-      "runtimeMinutes": 188,
-      "director": "Sanjay Leela Bhansali",
-      "stars": "Salman Khan Ajay Devgn Aishwarya Rai",
-      "overview": "Hum Dil De Chuke Sanam, released internationally as Straight From the Heart, is a 1999 Indian Hindi-language romantic drama musical film directed, co-written, and produced by Sanjay Leela Bhansali. The film stars Salman Khan, Ajay Devgn, and Aishwarya Rai. Based on Jhaverchand Meghani's play Shetal ne Kathe, the film…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Hum_Dil_De_Chuke_Sanam",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/2f/Hum_Dil_De_Chuke_Sanam.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "woc3b6Leszs",
-        "title": "HUM DIL DE CHUKE SANAM - Hindi Trailer | Salman Khan, Aishwarya Rai, Ajay Devgan | Bollywood Movie",
-        "channel": "Grand Master Movies",
-        "durationSeconds": 183,
-        "score": 115
-      },
-      "description": "Presenting Hindi Trailer of Superhit Blockbuster Bollywood Romantic Movie (Full Hindi Movie, हिंदी कॉमेडी मूवी, बॉलीवुड मूवी) \"HUM DIL DE CHUKE SANAM हम दिल दे चुके सनम (1999)\" Starring Salman Khan, Ajay Devgan, Aishwarya Rai, Vikram Gokhale, Smita Jayakar, Rekha Rao, Rajeev Verma, Kenneth Desai, Ghanshyam Nayak, Vinay Pathak & Sheeba Chaddha. Exclusively on  @GrandMasterMoviesOfficial \n\nSubscribe To  @GrandMasterMoviesOfficial For Our New Movie Release Notification.\nhttps://bit.ly/GrandMasterMo"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "n3YwHhKVYAM",
-        "title": "Hum Dil De Chuke Sanam(1999) Full Movie in 8K/4K Ultra HD | Salman Khan | Aishwarya Rai | Ajay Devgn",
-        "channel": "Eros Universe",
-        "durationSeconds": 11314,
-        "score": 100
-      },
-      "minutes": 189
-    },
-    "itemId": "up-my1085vy7aivre-hum-dil-de-chuke-sanam"
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
