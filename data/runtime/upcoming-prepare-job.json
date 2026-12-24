@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-24T03:30:56.590Z",
   "now": "2026-12-24T03:30:56.590Z",
-  "updatedAt": "2026-12-24T03:34:48.149Z",
-  "expiresAt": "2026-12-24T03:54:48.149Z",
+  "updatedAt": "2026-12-24T03:34:51.949Z",
+  "expiresAt": "2026-12-24T03:54:51.949Z",
   "targetPublishAt": "2026-12-25T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1522,7 +1522,7 @@
       "director": "Harry Bhosle",
       "stars": "Ajay Devgn, Suniel Shetty, Raveena Tandon"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Dilwale",
       "year": "1994",
@@ -1559,7 +1559,19 @@
         "score": 115
       },
       "description": "Unveiling the official trailer of the most awaited film Dilwale starring Kajol, Shah Rukh Khan, Varun Dhawan & Kriti Sanon in the lead roles. #Dilwale #OfficialTrailer #ShahRukhKhan #Kajol #KritiSanon #VarunDhawan #RohitShetty\n\nThe film is directed by Rohit Shetty & produced by Gauri Khan\n\nDilwale is set to release on 18th December 2015.\n\nMusic: Pritam\n\nFor more updates on Dilwale, click on the links below:\n\nhttp://www.twitter.com/RedChilliesEnt \nhttp://www.Facebook.com/DilwaleTheFilm \nhttp://ww"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "15oeO05QkiM",
+        "title": "Dilwale (HD) (1994) Full Hindi Movie | Ajay Devgn, Suniel Shetty, Raveena Tandon,Paresh Rawal",
+        "channel": "Goldmines Bollywood",
+        "durationSeconds": 9778,
+        "score": 100
+      },
+      "minutes": 163
+    },
+    "itemId": "up-my1085vy7aivre-dilwale"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
