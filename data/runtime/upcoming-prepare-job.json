@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-24T03:30:56.590Z",
   "now": "2026-12-24T03:30:56.590Z",
-  "updatedAt": "2026-12-24T03:34:51.949Z",
-  "expiresAt": "2026-12-24T03:54:51.949Z",
+  "updatedAt": "2026-12-24T03:34:53.645Z",
+  "expiresAt": "2026-12-24T03:54:53.645Z",
   "targetPublishAt": "2026-12-25T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 0,
-      "accepted": 6,
+      "accepted": 7,
       "rejected": 4,
       "published": 0,
       "failed": 0
@@ -128,6 +128,15 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Chandni Kumari\" (1993) on Wikipedia"
         ]
+      },
+      {
+        "title": "Dilwale",
+        "year": "1994",
+        "action": "scheduled",
+        "reason": "Verified official portrait fallback poster (imdb 1096x1461), trailer (score 115) and free/embeddable full movie (163m, score 100)",
+        "poster": "/api/artwork/posters/up-my1085vy7aivre-dilwale.jpg",
+        "trailerVideoId": "AHuOo1DLcRc",
+        "movieVideoId": "15oeO05QkiM"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1399,6 +1408,60 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-my1085vy7aivre-dilwale",
+      "title": "Dilwale",
+      "year": "1994",
+      "description": "Dilwale (transl. Big-Hearted) is a 1994 Indian Hindi-language romantic action film directed by Harry Baweja. It stars Ajay Devgn, Sunil Shetty, Raveena Tandon, and Paresh Rawal as the main antagonist. Originally Divya Bharti signed for the lead, but due to her sudden demise, Tandon was cast. Released on 4 February…",
+      "language": "Hindi",
+      "genre": "Action",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Harry Baweja",
+      "stars": "Ajay Devgn Sunil Shetty Raveena Tandon Paresh Rawal",
+      "poster": "/api/artwork/posters/up-my1085vy7aivre-dilwale.jpg",
+      "trailerVideoId": "AHuOo1DLcRc",
+      "movieVideoId": "15oeO05QkiM",
+      "publishAt": "2026-12-25T02:30:00.000Z",
+      "preparedAt": "2026-12-24T03:30:56.590Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my1085vy7aivre-dilwale.jpg",
+          "source": "imdb",
+          "note": "official imdb 1096x1461 portrait poster (quality 70/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 1096,
+          "height": 1461,
+          "reference": "https://m.media-amazon.com/images/M/MV5BYjU5MGU1MjQtNzg4Ni00OWQ3LTgzODctNmU3MzZiNDM3MTI5XkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "AHuOo1DLcRc",
+          "title": "Dilwale Trailer | Kajol, Shah Rukh Khan, Varun Dhawan, Kriti Sanon | A Rohit Shetty Film",
+          "channel": "Red Chillies Entertainment",
+          "durationSeconds": 198,
+          "score": 115
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "15oeO05QkiM",
+          "title": "Dilwale (HD) (1994) Full Hindi Movie | Ajay Devgn, Suniel Shetty, Raveena Tandon,Paresh Rawal",
+          "channel": "Goldmines Bollywood",
+          "durationSeconds": 9778,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1503,76 +1566,14 @@
     "9MeWjDECi_8",
     "96W5RFXy2P4",
     "E5O4LZ8tQ8E",
-    "6syqTCfxrOc"
+    "6syqTCfxrOc",
+    "AHuOo1DLcRc",
+    "15oeO05QkiM"
   ],
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Dilwale",
-      "year": "1994",
-      "description": "Two estranged brothers reunite to protect their family’s honor and love.",
-      "language": "Hindi",
-      "genre": "Action",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Harry Bhosle",
-      "stars": "Ajay Devgn, Suniel Shetty, Raveena Tandon"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Dilwale",
-      "year": "1994",
-      "description": "Dilwale (transl. Big-Hearted) is a 1994 Indian Hindi-language romantic action film directed by Harry Baweja. It stars Ajay Devgn, Sunil Shetty, Raveena Tandon, and Paresh Rawal as the main antagonist. Originally Divya Bharti signed for the lead, but due to her sudden demise, Tandon was cast. Released on 4 February…",
-      "language": "Hindi",
-      "genre": "Action",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Harry Baweja",
-      "stars": "Ajay Devgn Sunil Shetty Raveena Tandon Paresh Rawal"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Dilwale",
-      "year": "1994",
-      "runtimeMinutes": 165,
-      "director": "Harry Baweja",
-      "stars": "Ajay Devgn Sunil Shetty Raveena Tandon Paresh Rawal",
-      "overview": "Dilwale (transl. Big-Hearted) is a 1994 Indian Hindi-language romantic action film directed by Harry Baweja. It stars Ajay Devgn, Sunil Shetty, Raveena Tandon, and Paresh Rawal as the main antagonist. Originally Divya Bharti signed for the lead, but due to her sudden demise, Tandon was cast. Released on 4 February…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Dilwale_(1994_film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/4/42/Dilwale_1994_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "AHuOo1DLcRc",
-        "title": "Dilwale Trailer | Kajol, Shah Rukh Khan, Varun Dhawan, Kriti Sanon | A Rohit Shetty Film",
-        "channel": "Red Chillies Entertainment",
-        "durationSeconds": 198,
-        "score": 115
-      },
-      "description": "Unveiling the official trailer of the most awaited film Dilwale starring Kajol, Shah Rukh Khan, Varun Dhawan & Kriti Sanon in the lead roles. #Dilwale #OfficialTrailer #ShahRukhKhan #Kajol #KritiSanon #VarunDhawan #RohitShetty\n\nThe film is directed by Rohit Shetty & produced by Gauri Khan\n\nDilwale is set to release on 18th December 2015.\n\nMusic: Pritam\n\nFor more updates on Dilwale, click on the links below:\n\nhttp://www.twitter.com/RedChilliesEnt \nhttp://www.Facebook.com/DilwaleTheFilm \nhttp://ww"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "15oeO05QkiM",
-        "title": "Dilwale (HD) (1994) Full Hindi Movie | Ajay Devgn, Suniel Shetty, Raveena Tandon,Paresh Rawal",
-        "channel": "Goldmines Bollywood",
-        "durationSeconds": 9778,
-        "score": 100
-      },
-      "minutes": 163
-    },
-    "itemId": "up-my1085vy7aivre-dilwale"
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
