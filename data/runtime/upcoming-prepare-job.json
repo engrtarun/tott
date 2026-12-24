@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-24T03:30:56.590Z",
   "now": "2026-12-24T03:30:56.590Z",
-  "updatedAt": "2026-12-24T03:32:43.573Z",
-  "expiresAt": "2026-12-24T03:52:43.573Z",
+  "updatedAt": "2026-12-24T03:32:49.086Z",
+  "expiresAt": "2026-12-24T03:52:49.086Z",
   "targetPublishAt": "2026-12-25T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1315,7 +1315,7 @@
       "director": "Mani Ratnam",
       "stars": "Shah Rukh Khan, Manisha Koirala"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Dil Se…",
       "year": "1998",
@@ -1352,7 +1352,19 @@
         "score": 120
       },
       "description": "This is a fan made trailer of #DilSe...  is a 1998 Indian Hindi epic adventure film co written, co produced, and directed by #ManiRatnam and #ARRahman composed the soundtrack with #Gulzar 's lyrics. The film features #ShahRukhKhan , #ManishaKoirala  and #PreityZinta in the lead roles, with a supporting cast led by #MitaVasisht  , #ArundhatiRao and #RaghuvirYadav  . \nThe film was also made simultaneously in Tamil as #Uyire.. &  in Telugu as #Premato film was dubbed and released .\n\n\nCast : Shah Ru"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "IFZiOprffnw",
+        "title": "Dil Se..(1998) Full Hindi Romantic Thriller Movie _ Shahrukh Khan_ Manisha Koirala _ Priety Zinta",
+        "channel": "AK Movie ",
+        "durationSeconds": 9956,
+        "score": 100
+      },
+      "minutes": 166
+    },
+    "itemId": "up-my1085vy7aivre-dil-se"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
