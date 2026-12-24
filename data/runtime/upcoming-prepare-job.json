@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-24T03:30:56.590Z",
   "now": "2026-12-24T03:30:56.590Z",
-  "updatedAt": "2026-12-24T03:32:03.109Z",
-  "expiresAt": "2026-12-24T03:52:03.109Z",
+  "updatedAt": "2026-12-24T03:32:15.880Z",
+  "expiresAt": "2026-12-24T03:52:15.880Z",
   "targetPublishAt": "2026-12-25T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -79,19 +79,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Kabhi Khushi Kabhie Gham…",
-      "year": "2001",
-      "description": "A wealthy family grapples with love, estrangement, and the desire for reconciliation.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Karan Johar",
-      "stars": "Shah Rukh Khan, Kajol, Hrithik Roshan"
-    },
     {
       "title": "Dil Se…",
       "year": "1998",
@@ -1105,7 +1092,8 @@
     "mainepyarkiya",
     "dil",
     "kuchkuchhotahai",
-    "humdildechukesanam"
+    "humdildechukesanam",
+    "kabhikhushikabhiegham"
   ],
   "accepted": [
     {
@@ -1260,7 +1248,57 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Kabhi Khushi Kabhie Gham…",
+      "year": "2001",
+      "description": "A wealthy family grapples with love, estrangement, and the desire for reconciliation.",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Karan Johar",
+      "stars": "Shah Rukh Khan, Kajol, Hrithik Roshan"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Kabhi Khushi Kabhie Gham…",
+      "year": "2001",
+      "description": "Kabhi Khushi Kabhie Gham... (transl. Sometimes Happiness Sometimes Sadness...), also abbreviated as K3G, is a 2001 Indian Hindi-language family drama film written and directed by Karan Johar and produced by his father Yash Johar. Inspired by Yash Chopra's 1976 film Kabhi Kabhie, the core plot of the film is based on…",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Karan Johar",
+      "stars": "Shah Rukh Khan, Kajol, Hrithik Roshan"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Kabhi Khushi Kabhie Gham",
+      "year": "2001",
+      "runtimeMinutes": 210,
+      "director": "Karan Johar",
+      "overview": "Kabhi Khushi Kabhie Gham... (transl. Sometimes Happiness Sometimes Sadness...), also abbreviated as K3G, is a 2001 Indian Hindi-language family drama film written and directed by Karan Johar and produced by his father Yash Johar. Inspired by Yash Chopra's 1976 film Kabhi Kabhie, the core plot of the film is based on…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Kabhi_Khushi_Kabhie_Gham",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/4/4d/Kabhi_Khushi_Kabhie_Gham..._poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "7uY1JbWZKPA",
+        "title": "Kabhi Khushi Kabhie Gham - Official Trailer - Amitabh Bachchan, Shahrukh Khan, Hrithik Roshan, Kajol",
+        "channel": "Dharma Productions",
+        "durationSeconds": 138,
+        "score": 120
+      },
+      "description": "Kabhi Khushi Kabhie Gham 'It's all about loving your parents' - a beautiful film by Karan Johar about relationships and bringing families together.\n\nSubscribe for Regular Updates\nhttp://goo.gl/tBtxtt\n\nLike us on \nhttp://www.facebook.com/DharmaProductions\n\nFollow us on\nhttp://www.twitter.com/DharmaMovies\n\nCircle us on Google+\nhttps://plus.google.com/+DharmaMovies"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
