@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T02:56:30.725Z",
+  "updatedAt": "2026-12-24T03:38:29.855Z",
   "lastRun": {
     "id": "6808410f-21df-4344-b6b5-5828bf78ae65",
     "startedAt": "2026-12-23T07:00:09.490Z",
@@ -14,15 +14,16 @@
     "hidden": 19
   },
   "lastAuditRun": {
-    "id": "12d0e499-513b-484b-86f5-5d8e2c183408",
-    "startedAt": "2026-12-24T02:56:27.346Z",
-    "finishedAt": "2026-12-24T02:56:30.725Z",
+    "id": "415109fe-7af8-49d4-8c28-4e6d5686abce",
+    "startedAt": "2026-12-24T03:38:22.780Z",
+    "finishedAt": "2026-12-24T03:38:29.855Z",
     "trigger": "deploy",
     "checked": 309,
     "unlisted": 0,
     "restored": 0,
-    "suspects": 0,
-    "provider": "none",
+    "suspects": 3,
+    "provider": "openrouter",
+    "model": "openrouter/auto",
     "items": [
       {
         "id": "J1r5hG9Z91E",
@@ -3478,5 +3479,5 @@
       }
     }
   },
-  "auditCursor": 161
+  "auditCursor": 201
 }
