@@ -1,5 +1,491 @@
 [
   {
+    "id": "923d0806-07bb-4cdc-8998-ffe186ebc278",
+    "startedAt": "2026-12-24T04:00:09.663Z",
+    "finishedAt": "2026-12-24T04:00:22.403Z",
+    "trigger": "scheduler",
+    "kind": "dead-link",
+    "scope": "Movie catalog · 250 titles",
+    "provider": "openrouter",
+    "model": "openrouter/auto",
+    "status": "partial",
+    "summary": {
+      "total": 250,
+      "kept": 185,
+      "replaced": 4,
+      "pinned": 15,
+      "errors": 61
+    },
+    "items": [
+      {
+        "id": "J1r5hG9Z91E",
+        "title": "Hera Pheri",
+        "action": "kept",
+        "from": "J1r5hG9Z91E",
+        "to": "TIQ5hrfermg",
+        "reason": "Replacement re-upload is still playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "e_z2zH5mS5k",
+        "title": "Chup Chup Ke",
+        "action": "replaced",
+        "from": "e_z2zH5mS5k",
+        "to": "dZRwGG9LW84",
+        "candidateScore": 100,
+        "reason": "Dead link healed: Chup Chup Ke (2006) Hindi Full Movie HD 1080p - Shahid Kapoor & Kareena Kapoor & Sunil Shetty (Movie Night, score 100)",
+        "rejected": [
+          {
+            "videoId": "ko9v0_S16C4",
+            "title": "Chup Chup Ke (2006) Full Movie | Shahid Kapoor | Kareena Kapoor | Paresh Rawal | Comedy | HD",
+            "channel": "Revere Records",
+            "reason": "YouTube audio language \"en-us\" does not match expected \"hi\""
+          },
+          {
+            "videoId": "6xOMF2Gdyco",
+            "title": "Superhit Blockbuster Full Hindi Comedy Movie | Shahid Kapoor, Paresh Rawal, Rajpal Yadav Comedy",
+            "channel": "BollywoodWala Adda",
+            "reason": "Video is region-blocked / not available in India; title is missing \"Chup Chup Ke\""
+          },
+          {
+            "videoId": "uTV-CqDgO8o",
+            "title": "Rajpal Yadav Comedy scenes | chup chup ke",
+            "channel": "Comedy Kart",
+            "reason": "title looks like a \"scene\" upload, not the full movie"
+          },
+          {
+            "videoId": "xJPO9eFN-Rk",
+            "title": "Chup Chup Ke Full Movie | Shahid Kapoor, Kareena Kapoor | Bollywood Comedy | 4K Movie",
+            "channel": "Star Studios",
+            "reason": "YouTube audio language \"en\" does not match expected \"hi\""
+          },
+          {
+            "videoId": "zm8ICUqaJGI",
+            "title": "Chup Chup Ke | Full Hindi Comedy Movie | Shahid Kapoor, Kareena Kapoor, Paresh Rawal, Rajpal Yadav",
+            "channel": "Goldmovies World",
+            "reason": "YouTube audio language \"en-in\" does not match expected \"hi\""
+          }
+        ],
+        "proposed": []
+      },
+      {
+        "id": "GBs2XIW9Dnw",
+        "title": "Pyaar Ka Punchnama",
+        "action": "replaced",
+        "from": "GBs2XIW9Dnw",
+        "to": "51uZytTLgCU",
+        "candidateScore": 85,
+        "reason": "Dead link healed: Pyaar Ka Punchnama Full Movie (24 Hours Movies, score 85)",
+        "rejected": [
+          {
+            "videoId": "GBs2XIW9Dnw",
+            "title": "Pyaar Ka Punchnama (Full Movie) | Kartik, Divyenndu, Raayo, Nushrratt, Sonnalli, Ishita | Luv Ranjan",
+            "channel": "Luv Films",
+            "reason": "YouTube audio language \"en-in\" does not match expected \"hi\""
+          },
+          {
+            "videoId": "nTyOeq1OF8Q",
+            "title": "Pyar Ka Panchanama I Kartik Aryan | Nushrat Barucha | Divyendu | Sonnaili Seygall Munna Bhayya I",
+            "channel": "Collection",
+            "reason": "YouTube audio language \"en-in\" does not match expected \"hi\"; title is missing \"Pyaar Ka Punchnama\""
+          },
+          {
+            "videoId": "DbNsEXLKSkA",
+            "title": "Pyaar Ka Punchnama 2 (Full Movie) | Kartik, Nushrratt, Sunny, Sonnalli, Omkar, Ishita | Luv Ranjan",
+            "channel": "Luv Films",
+            "reason": "YouTube audio language \"en-in\" does not match expected \"hi\""
+          },
+          {
+            "videoId": "9xutilLSk5c",
+            "title": "पहली बार किसी लड़की ने बात की | Kartik Aaryan,Divyendu Sharma| PyaarKa Punchnama Bollywood Scenes",
+            "channel": "Bollywood Junction",
+            "reason": "too short to be a full movie; title looks like a \"scene\" upload, not the full movie"
+          },
+          {
+            "videoId": "T76joMy1XJc",
+            "title": "Pyaar Ka Punchnama Movie Cast Then&Now   #bollywood #kartikaaryan  #mikasingh",
+            "channel": " NowTv",
+            "reason": "too short to be a full movie"
+          }
+        ],
+        "proposed": []
+      },
+      {
+        "id": "DbNsEXLKSkA",
+        "title": "Pyaar Ka Punchnama 2",
+        "action": "replaced",
+        "from": "DbNsEXLKSkA",
+        "to": "-nVkJvaEHBA",
+        "candidateScore": 85,
+        "reason": "Dead link healed: Pyaar ka punchnama 2 Full movie Hd (Arham Tahir, score 85)",
+        "rejected": [
+          {
+            "videoId": "DbNsEXLKSkA",
+            "title": "Pyaar Ka Punchnama 2 (Full Movie) | Kartik, Nushrratt, Sunny, Sonnalli, Omkar, Ishita | Luv Ranjan",
+            "channel": "Luv Films",
+            "reason": "YouTube audio language \"en-in\" does not match expected \"hi\""
+          },
+          {
+            "videoId": "_J7QLObm6HI",
+            "title": "Pyaar Ka Punchnama 2 (प्यार का पंचनामा 2)  full movie hd || Kartik Aaryan new  bollywood new  movie",
+            "channel": "evergreen song & movie",
+            "reason": "YouTube audio language \"en-gb\" does not match expected \"hi\""
+          },
+          {
+            "videoId": "GBs2XIW9Dnw",
+            "title": "Pyaar Ka Punchnama (Full Movie) | Kartik, Divyenndu, Raayo, Nushrratt, Sonnalli, Ishita | Luv Ranjan",
+            "channel": "Luv Films",
+            "reason": "YouTube audio language \"en-in\" does not match expected \"hi\"; title is missing \"Pyaar Ka Punchnama 2\""
+          },
+          {
+            "videoId": "fcUYuM6CdiM",
+            "title": "PYAR KA PANCHNAMA 2 FULL HINDI MOVISE",
+            "channel": "GANESH KUMAR ",
+            "reason": "title is missing \"Pyaar Ka Punchnama 2\""
+          },
+          {
+            "videoId": "PqGn1GTmEJs",
+            "title": "Sharabi - Pyaar Ka Punchnama 2 | Kartik Aaryan, Omkar Kapoor, Sunny Singh | Sharib Toshi, Raja Hasan",
+            "channel": "Zee Music Company",
+            "reason": "too short to be a full movie"
+          },
+          {
+            "videoId": "51uZytTLgCU",
+            "title": "Pyaar Ka Punchnama Full Movie",
+            "channel": "24 Hours Movies",
+            "reason": "title is missing \"Pyaar Ka Punchnama 2\""
+          },
+          {
+            "videoId": "j5TsVmTK5og",
+            "title": "Kartik Aaryan's Most VIRAL Dialogue | PYAR KA PUNCHNAMA 2",
+            "channel": "Shemaroo Movie in Parts",
+            "reason": "too short to be a full movie; title is missing \"Pyaar Ka Punchnama 2\""
+          },
+          {
+            "videoId": "nTyOeq1OF8Q",
+            "title": "Pyar Ka Panchanama I Kartik Aryan | Nushrat Barucha | Divyendu | Sonnaili Seygall Munna Bhayya I",
+            "channel": "Collection",
+            "reason": "YouTube audio language \"en-in\" does not match expected \"hi\"; title is missing \"Pyaar Ka Punchnama 2\""
+          }
+        ],
+        "proposed": []
+      },
+      {
+        "id": "ePO5M5DE01I",
+        "title": "Ek Tha Tiger",
+        "action": "kept",
+        "from": "ePO5M5DE01I",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "ePO5M5DE01I_1",
+        "title": "Tiger Zinda Hai",
+        "action": "kept",
+        "from": "ePO5M5DE01I",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "tQ0yjYUVDnI",
+        "title": "War",
+        "action": "kept",
+        "from": "tQ0yjYUVDnI",
+        "to": "5kpOnndb72g",
+        "reason": "Replacement re-upload is still playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "vqu4z34wENw",
+        "title": "Pathaan",
+        "action": "kept",
+        "from": "vqu4z34wENw",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "J1r5hG9Z91E_1",
+        "title": "Tiger 3",
+        "action": "kept",
+        "from": "J1r5hG9Z91E",
+        "to": "08-D6JXCax4",
+        "reason": "Replacement re-upload is still playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "tQ0yjYUVDnI_1",
+        "title": "War 2",
+        "action": "kept",
+        "from": "tQ0yjYUVDnI",
+        "to": "gRYFM4aQnrU",
+        "reason": "Replacement re-upload is still playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "vqu4z34wENw_1",
+        "title": "Alpha",
+        "action": "kept",
+        "from": "vqu4z34wENw",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "eKwcg4mveTg",
+        "title": "Train to Busan",
+        "action": "replaced",
+        "from": "eKwcg4mveTg",
+        "to": "zRE9dMh47T8",
+        "candidateScore": 100,
+        "reason": "Dead link healed: Train to Busan™ (2016) Full Movie Streaming HD 1080P (The shorts king, score 100)",
+        "rejected": [
+          {
+            "videoId": "CftH-Tc2his",
+            "title": "Train To Busan full movie train to busan full movieTrain To Busan Full Movie",
+            "channel": "Hamza Khan ",
+            "reason": "YouTube audio language \"ko\" does not match expected \"hi\""
+          },
+          {
+            "videoId": "25m_gv5TQJE",
+            "title": "train to busan full movie train to busan full movieTrain To Busan Full Movie",
+            "channel": "Ayan islami Hub",
+            "reason": "YouTube audio language \"ko\" does not match expected \"hi\""
+          },
+          {
+            "videoId": "LyvGrTwH79A",
+            "title": "DERNIER TRAIN POUR BUSAN (2016) | Train to Busan | Film complet VF | Horreur – Zombies | 1080p",
+            "channel": "Atelier Reforge",
+            "reason": "YouTube audio language \"fr\" does not match expected \"hi\""
+          },
+          {
+            "videoId": "1ovgxN2VWNc",
+            "title": "Train to Busan Official Trailer 1 (2016) - Yoo Gong Movie",
+            "channel": "Rotten Tomatoes Indie",
+            "reason": "YouTube audio language \"en\" does not match expected \"hi\"; too short to be a full movie; title looks like a \"trailer\" upload, not the full movie"
+          },
+          {
+            "videoId": "Hi66LpWGeNI",
+            "title": "TOP \"Emotional Ending\" Reactions! Train to Busan (2016) Movie Reaction *First Time Watching*",
+            "channel": "First Time Watching",
+            "reason": "YouTube audio language \"en-us\" does not match expected \"hi\"; title looks like a \"reaction\" upload, not the full movie"
+          },
+          {
+            "videoId": "FISj6RoT1KQ",
+            "title": "Train to Busan (2016) Cast Then and Now  #shorts #gongyoo  #movie #koreanmovie #zombie #shorts",
+            "channel": "JKPLUSK",
+            "reason": "too short to be a full movie"
+          },
+          {
+            "videoId": "SMkT3bRp6G0",
+            "title": "TRAIN TO BUSAN (2016) - Movie Reaction - First Time Watching!",
+            "channel": "LET’S TUNE IN ",
+            "reason": "YouTube audio language \"en-us\" does not match expected \"hi\"; title looks like a \"reaction\" upload, not the full movie"
+          },
+          {
+            "videoId": "Z8Uxzx-34JA",
+            "title": "Train To Busan TAGALOG DUBBED 🎥 ",
+            "channel": "MOVIE RECAP",
+            "reason": "YouTube audio language \"en\" does not match expected \"hi\""
+          }
+        ],
+        "proposed": []
+      },
+      {
+        "id": "L53aCiLDzQg",
+        "title": "The Outlaws",
+        "action": "kept",
+        "from": "L53aCiLDzQg",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "tmdz1rmiDRg",
+        "title": "The Roundup",
+        "action": "kept",
+        "from": "tmdz1rmiDRg",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "gDSeacknLPg",
+        "title": "The Roundup: No Way Out",
+        "action": "kept",
+        "from": "gDSeacknLPg",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "nv06DwO0MYg",
+        "title": "The Roundup: Punishment",
+        "action": "kept",
+        "from": "nv06DwO0MYg",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "pdYteeK5s1s",
+        "title": "The Gangster, the Cop, the Devil",
+        "action": "kept",
+        "from": "pdYteeK5s1s",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "NeYbrALqwq0",
+        "title": "Confidential Assignment",
+        "action": "kept",
+        "from": "NeYbrALqwq0",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "C36Z8qS2xNc",
+        "title": "Hard Hit",
+        "action": "kept",
+        "from": "C36Z8qS2xNc",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "_wZj-hP1I-8",
+        "title": "I Saw the Devil",
+        "action": "kept",
+        "from": "_wZj-hP1I-8",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "OPr-hCxRTvU",
+        "title": "The Chaser",
+        "action": "kept",
+        "from": "OPr-hCxRTvU",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "wJ8Nrsn3eZM",
+        "title": "The Host",
+        "action": "kept",
+        "from": "wJ8Nrsn3eZM",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "99YfpPyyvYo",
+        "title": "A Tale of Two Sisters",
+        "action": "kept",
+        "from": "99YfpPyyvYo",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "gHy76EzLsao",
+        "title": "Tunnel",
+        "action": "kept",
+        "from": "gHy76EzLsao",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "Fl6ysePG3hU",
+        "title": "Memories of Murder",
+        "action": "kept",
+        "from": "Fl6ysePG3hU",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "YixiI3gXbFQ",
+        "title": "The Good, the Bad, the Weird",
+        "action": "kept",
+        "from": "YixiI3gXbFQ",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "M4w4dLiGjTQ",
+        "title": "A Taxi Driver",
+        "action": "kept",
+        "from": "M4w4dLiGjTQ",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "h0w4DG7goNQ",
+        "title": "War of the Arrows",
+        "action": "kept",
+        "from": "h0w4DG7goNQ",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "GEAiO3YGxfw",
+        "title": "The Villainess",
+        "action": "kept",
+        "from": "GEAiO3YGxfw",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "Uqhge1Mh69w",
+        "title": "The Negotiation",
+        "action": "error",
+        "from": "Uqhge1Mh69w",
+        "reason": "YouTube audio language \"zxx\" does not match expected \"hi\"; no safe re-upload found — hidden from users until admin decides",
+        "rejected": [
+          {
+            "videoId": "ijwiXS9_Gr4",
+            "title": "|Korean  Movie | Negotiation | Full movie Dubbed in Hindi   #koreanmovie #dubbedmovies",
+            "channel": "DUBBED GURU",
+            "reason": "title is missing \"The Negotiation\""
+          },
+          {
+            "videoId": "j07gzJYtAyM",
+            "title": "The Negotiation 2018 Crime/Thriller Full Movie Facts & Review | Hyun Bin, Son Ye-jin, Choi Byung-mo",
+            "channel": "Plot Pro Movies",
+            "reason": "YouTube audio language \"en\" does not match expected \"hi\"; title looks like a \"review\" upload, not the full movie"
+          },
+          {
+            "videoId": "Knh7Yk0EUOM",
+            "title": "The Negotiation Movie Review | The Negotiation Review In Hindi | The Negotiation 2018 Review |",
+            "channel": "Filmi World",
+            "reason": "too short to be a full movie; title looks like a \"review\" upload, not the full movie"
+          },
+          {
+            "videoId": "4xIaVKyO6L8",
+            "title": "The Negotiation Trailer #1 (2018) | Movieclips Indie",
+            "channel": "Rotten Tomatoes Indie",
+            "reason": "YouTube audio language \"en\" does not match expected \"hi\"; too short to be a full movie; title looks like a \"trailer\" upload, not the full movie"
+          },
+          {
+            "videoId": "hGb1cQJIvCA",
+            "title": "The Negotiation | tvN Movies",
+            "channel": "tvN Movies",
+            "reason": "too short to be a full movie"
+          },
+          {
+            "videoId": "vbJEiTCR0Ys",
+            "title": "#The #Negotiation 2018 #movie in #Hindi #dubbed part1 🎬👍🏻💬",
+            "channel": "POPCORN CINEMA07",
+            "reason": "too short to be a full movie; looks like a multi-part upload"
+          },
+          {
+            "videoId": "H4Qmrk6hZVs",
+            "title": "2018-MOVIE: THE NEGOTIATION #koreandrama #kdrama #koreanmovie #Netflix#viral#trending#shorts#short",
+            "channel": "The Review Room",
+            "reason": "YouTube audio language \"en-us\" does not match expected \"hi\"; too short to be a full movie"
+          },
+          {
+            "videoId": "JU4QQzPaDuY",
+            "title": "the negotiation #hyunbin #hyunbinsonyejin #hyunbinactor #negotiation #thenegotiation #kdrama #korea",
+            "channel": "Nilawati Dwi Apriyani",
+            "reason": "too short to be a full movie"
+          }
+        ],
+        "proposed": []
+      }
+    ]
+  },
+  {
     "id": "415109fe-7af8-49d4-8c28-4e6d5686abce",
     "startedAt": "2026-12-24T03:38:22.780Z",
     "finishedAt": "2026-12-24T03:38:29.855Z",
