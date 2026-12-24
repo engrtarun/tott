@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-24T03:30:56.590Z",
   "now": "2026-12-24T03:30:56.590Z",
-  "updatedAt": "2026-12-24T03:33:19.980Z",
-  "expiresAt": "2026-12-24T03:53:19.980Z",
+  "updatedAt": "2026-12-24T03:33:39.594Z",
+  "expiresAt": "2026-12-24T03:53:39.594Z",
   "targetPublishAt": "2026-12-25T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -106,19 +106,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Jo Jeeta Wohi Sikandar",
-      "year": "1992",
-      "description": "College rivals battle for love, friendship, and the title of campus champion.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Ramesh Sippy",
-      "stars": "Aamir Khan, Ayesha Jhulka"
-    },
     {
       "title": "Saajan",
       "year": "1991",
@@ -1096,7 +1083,8 @@
     "humdildechukesanam",
     "kabhikhushikabhiegham",
     "dilse",
-    "andazapnaapna"
+    "andazapnaapna",
+    "jojeetawohisikandar"
   ],
   "accepted": [
     {
@@ -1418,7 +1406,58 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Jo Jeeta Wohi Sikandar",
+      "year": "1992",
+      "description": "College rivals battle for love, friendship, and the title of campus champion.",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Ramesh Sippy",
+      "stars": "Aamir Khan, Ayesha Jhulka"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Jo Jeeta Wohi Sikandar",
+      "year": "1992",
+      "description": "Jo Jeeta Wohi Sikandar (transl. The one who wins is the king) also abbreviated as JJWS is a 1992 Indian Hindi-language coming-of-age sports action film, directed and co-written by Mansoor Khan, and produced and co-written by Nasir Hussain. It stars Aamir Khan, Ayesha Jhulka, Deepak Tijori, Mamik Singh, Pooja Bedi and…",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Mansoor Khan",
+      "stars": "Aamir Khan, Ayesha Jhulka"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Jo Jeeta Wohi Sikandar",
+      "year": "1992",
+      "runtimeMinutes": 169,
+      "director": "Mansoor Khan",
+      "overview": "Jo Jeeta Wohi Sikandar (transl. The one who wins is the king) also abbreviated as JJWS is a 1992 Indian Hindi-language coming-of-age sports action film, directed and co-written by Mansoor Khan, and produced and co-written by Nasir Hussain. It stars Aamir Khan, Ayesha Jhulka, Deepak Tijori, Mamik Singh, Pooja Bedi and…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Jo_Jeeta_Wohi_Sikandar",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/ae/Jo_Jeeta_Wohi_Sikandar_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "9MeWjDECi_8",
+        "title": "Jo Jeeta Wohi Sikandar - TRAILER [1992]",
+        "channel": "DJ KAZ",
+        "durationSeconds": 161,
+        "score": 115
+      },
+      "description": ""
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
