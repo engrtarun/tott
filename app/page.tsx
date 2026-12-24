@@ -6,6 +6,8 @@ import LatestMoviesGrid from '@/components/LatestMoviesGrid';
 import PersonalizedRails from '@/components/PersonalizedRails';
 import SectionRail from '@/components/SectionRail';
 import NextOnTott from '@/components/NextOnTott';
+import LiveNews from '@/components/live/LiveNews';
+import { getLiveFeed } from '@/lib/live-resolver';
 import { HOME_SECTIONS, sectionTags } from '@/lib/home-sections';
 import { readHomeSectionOrder } from '@/lib/settings-store';
 import { getHeroItems } from '@/lib/hero-store';
@@ -69,6 +71,9 @@ export default async function YouTubeGoldmine({
   // and data/hero-trailers.json as the seed/fallback.
   const heroItems = await getHeroItems();
 
+  // Live Hindi news rail: uses the cached live IDs (no external request on SSR).
+  const liveFeed = await getLiveFeed(0);
+
   // Admin-controlled section order (lib/home-sections.ts documents the rules).
   const sectionOrder = await readHomeSectionOrder();
 
@@ -123,6 +128,9 @@ export default async function YouTubeGoldmine({
           <HeroCarousel items={heroItems} />
         </div>
       )}
+
+      {/* Zee5-inspired live Hindi news strip, embedded one stream at a time */}
+      {!searchQuery && <LiveNews initial={liveFeed} variant="rail" />}
 
       {/* History-driven rails: hidden until the viewer has watched something */}
       {!searchQuery && <PersonalizedRails movies={railArchive} />}

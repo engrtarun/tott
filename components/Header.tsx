@@ -53,6 +53,10 @@ export default function Header() {
         {/* Nav Links */}
         <nav className="hidden md:flex items-center gap-6 text-sm font-semibold text-[var(--foreground)] h-full">
           <Link href="/" className="hover:text-[#ff9800] transition-colors py-4">Home</Link>
+          <Link href="/live" className="flex items-center gap-1.5 hover:text-[#ff9800] transition-colors py-4">
+            <span className="h-1.5 w-1.5 rounded-full bg-red-500 shadow-[0_0_6px_rgba(239,68,68,0.9)]" />
+            Live News
+          </Link>
           
           <div className="relative group h-full flex items-center">
             <button className="flex items-center gap-1 hover:text-[#ff9800] transition-colors py-4">
