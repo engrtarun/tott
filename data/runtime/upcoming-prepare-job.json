@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-24T03:30:56.590Z",
   "now": "2026-12-24T03:30:56.590Z",
-  "updatedAt": "2026-12-24T03:34:44.295Z",
-  "expiresAt": "2026-12-24T03:54:44.295Z",
+  "updatedAt": "2026-12-24T03:34:48.149Z",
+  "expiresAt": "2026-12-24T03:54:48.149Z",
   "targetPublishAt": "2026-12-25T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -133,19 +133,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Dilwale",
-      "year": "1994",
-      "description": "Two estranged brothers reunite to protect their family’s honor and love.",
-      "language": "Hindi",
-      "genre": "Action",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Harry Bhosle",
-      "stars": "Ajay Devgn, Suniel Shetty, Raveena Tandon"
-    },
     {
       "title": "Ghayal",
       "year": "1990",
@@ -1087,7 +1074,8 @@
     "andazapnaapna",
     "jojeetawohisikandar",
     "saajan",
-    "chandnikumari"
+    "chandnikumari",
+    "dilwale"
   ],
   "accepted": [
     {
@@ -1520,7 +1508,59 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Dilwale",
+      "year": "1994",
+      "description": "Two estranged brothers reunite to protect their family’s honor and love.",
+      "language": "Hindi",
+      "genre": "Action",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Harry Bhosle",
+      "stars": "Ajay Devgn, Suniel Shetty, Raveena Tandon"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Dilwale",
+      "year": "1994",
+      "description": "Dilwale (transl. Big-Hearted) is a 1994 Indian Hindi-language romantic action film directed by Harry Baweja. It stars Ajay Devgn, Sunil Shetty, Raveena Tandon, and Paresh Rawal as the main antagonist. Originally Divya Bharti signed for the lead, but due to her sudden demise, Tandon was cast. Released on 4 February…",
+      "language": "Hindi",
+      "genre": "Action",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Harry Baweja",
+      "stars": "Ajay Devgn Sunil Shetty Raveena Tandon Paresh Rawal"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Dilwale",
+      "year": "1994",
+      "runtimeMinutes": 165,
+      "director": "Harry Baweja",
+      "stars": "Ajay Devgn Sunil Shetty Raveena Tandon Paresh Rawal",
+      "overview": "Dilwale (transl. Big-Hearted) is a 1994 Indian Hindi-language romantic action film directed by Harry Baweja. It stars Ajay Devgn, Sunil Shetty, Raveena Tandon, and Paresh Rawal as the main antagonist. Originally Divya Bharti signed for the lead, but due to her sudden demise, Tandon was cast. Released on 4 February…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Dilwale_(1994_film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/4/42/Dilwale_1994_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "AHuOo1DLcRc",
+        "title": "Dilwale Trailer | Kajol, Shah Rukh Khan, Varun Dhawan, Kriti Sanon | A Rohit Shetty Film",
+        "channel": "Red Chillies Entertainment",
+        "durationSeconds": 198,
+        "score": 115
+      },
+      "description": "Unveiling the official trailer of the most awaited film Dilwale starring Kajol, Shah Rukh Khan, Varun Dhawan & Kriti Sanon in the lead roles. #Dilwale #OfficialTrailer #ShahRukhKhan #Kajol #KritiSanon #VarunDhawan #RohitShetty\n\nThe film is directed by Rohit Shetty & produced by Gauri Khan\n\nDilwale is set to release on 18th December 2015.\n\nMusic: Pritam\n\nFor more updates on Dilwale, click on the links below:\n\nhttp://www.twitter.com/RedChilliesEnt \nhttp://www.Facebook.com/DilwaleTheFilm \nhttp://ww"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
