@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T02:31:03.690Z",
+  "updatedAt": "2026-12-24T02:56:30.725Z",
   "lastRun": {
     "id": "6808410f-21df-4344-b6b5-5828bf78ae65",
     "startedAt": "2026-12-23T07:00:09.490Z",
@@ -14,61 +14,493 @@
     "hidden": 19
   },
   "lastAuditRun": {
-    "id": "cca3a1c7-6774-466a-9860-6efbe857de3c",
-    "startedAt": "2026-12-24T02:31:00.761Z",
-    "finishedAt": "2026-12-24T02:31:03.690Z",
-    "trigger": "publish",
-    "checked": 8,
-    "unlisted": 1,
+    "id": "12d0e499-513b-484b-86f5-5d8e2c183408",
+    "startedAt": "2026-12-24T02:56:27.346Z",
+    "finishedAt": "2026-12-24T02:56:30.725Z",
+    "trigger": "deploy",
+    "checked": 309,
+    "unlisted": 0,
     "restored": 0,
     "suspects": 0,
     "provider": "none",
     "items": [
       {
-        "id": "up-mxzq57bxx36z5h-the-lion-king",
-        "title": "The Lion King",
-        "action": "unlisted",
-        "reason": "english-only: English-only title (1080p, Hollywood, English, Animation) — no Hindi/regional language signal"
-      },
-      {
-        "id": "up-mxzksb9q1pqgn1-hamari-adhuri-kahani",
-        "title": "Hamari Adhuri Kahani",
+        "id": "J1r5hG9Z91E",
+        "title": "Hera Pheri",
         "action": "kept",
         "reason": "Clean"
       },
       {
-        "id": "up-mxzq57bxx36z5h-chalti-ka-naam-gaadi",
-        "title": "Chalti Ka Naam Gaadi",
+        "id": "e_z2zH5mS5k",
+        "title": "Chup Chup Ke",
         "action": "kept",
         "reason": "Clean"
       },
       {
-        "id": "up-mxzq57bxx36z5h-pyaasa",
-        "title": "Pyaasa",
+        "id": "GBs2XIW9Dnw",
+        "title": "Pyaar Ka Punchnama",
         "action": "kept",
         "reason": "Clean"
       },
       {
-        "id": "up-mxzq57bxx36z5h-tamasha",
-        "title": "Tamasha",
+        "id": "DbNsEXLKSkA",
+        "title": "Pyaar Ka Punchnama 2",
         "action": "kept",
         "reason": "Clean"
       },
       {
-        "id": "up-mxzq57bxx36z5h-2016-the-end",
-        "title": "2016 The End",
+        "id": "stree",
+        "title": "Stree",
+        "action": "kept",
+        "reason": "no-watch-link: Catalogue id \"stree\" is a placeholder slug, not a playable YouTube id"
+      },
+      {
+        "id": "bhediya",
+        "title": "Bhediya",
+        "action": "kept",
+        "reason": "no-watch-link: Catalogue id \"bhediya\" is a placeholder slug, not a playable YouTube id"
+      },
+      {
+        "id": "munjya",
+        "title": "Munjya",
+        "action": "kept",
+        "reason": "no-watch-link: Catalogue id \"munjya\" is a placeholder slug, not a playable YouTube id"
+      },
+      {
+        "id": "stree2",
+        "title": "Stree 2",
+        "action": "kept",
+        "reason": "no-watch-link: Catalogue id \"stree2\" is a placeholder slug, not a playable YouTube id"
+      },
+      {
+        "id": "thaama",
+        "title": "Thaama",
+        "action": "kept",
+        "reason": "no-watch-link: Catalogue id \"thaama\" is a placeholder slug, not a playable YouTube id"
+      },
+      {
+        "id": "shaktishalini",
+        "title": "Shakti Shalini",
+        "action": "kept",
+        "reason": "no-watch-link: Catalogue id \"shaktishalini\" is a placeholder slug, not a playable YouTube id"
+      },
+      {
+        "id": "bhediya2",
+        "title": "Bhediya 2",
+        "action": "kept",
+        "reason": "no-watch-link: Catalogue id \"bhediya2\" is a placeholder slug, not a playable YouTube id"
+      },
+      {
+        "id": "stree3",
+        "title": "Stree 3",
+        "action": "kept",
+        "reason": "no-watch-link: Catalogue id \"stree3\" is a placeholder slug, not a playable YouTube id"
+      },
+      {
+        "id": "chamunda",
+        "title": "Chamunda",
+        "action": "kept",
+        "reason": "no-watch-link: Catalogue id \"chamunda\" is a placeholder slug, not a playable YouTube id"
+      },
+      {
+        "id": "mahamunjya",
+        "title": "Maha Munjya",
+        "action": "kept",
+        "reason": "no-watch-link: Catalogue id \"mahamunjya\" is a placeholder slug, not a playable YouTube id"
+      },
+      {
+        "id": "pehlahahayudh",
+        "title": "Pehla Mahayudh",
+        "action": "kept",
+        "reason": "no-watch-link: Catalogue id \"pehlahahayudh\" is a placeholder slug, not a playable YouTube id"
+      },
+      {
+        "id": "doosaramahayudh",
+        "title": "Doosara Mahayudh",
+        "action": "kept",
+        "reason": "no-watch-link: Catalogue id \"doosaramahayudh\" is a placeholder slug, not a playable YouTube id"
+      },
+      {
+        "id": "ePO5M5DE01I",
+        "title": "Ek Tha Tiger",
+        "action": "kept",
+        "reason": "misleading: Video \"Tiger Zinda Hai | Official Trailer | Salman Khan | Katrina Kaif | Ali Abbas Zafar | YRF Spy Universe\" does not match the catalogue title — Trailer for Tiger Zinda Hai, not Ek Tha Tiger."
+      },
+      {
+        "id": "ePO5M5DE01I_1",
+        "title": "Tiger Zinda Hai",
         "action": "kept",
         "reason": "Clean"
       },
       {
-        "id": "up-mxzq57bxx36z5h-mohenjo-daro",
-        "title": "Mohenjo Daro",
+        "id": "tQ0yjYUVDnI",
+        "title": "War",
         "action": "kept",
         "reason": "Clean"
       },
       {
-        "id": "up-mxzq57bxx36z5h-te3n",
-        "title": "Te3n",
+        "id": "vqu4z34wENw",
+        "title": "Pathaan",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "J1r5hG9Z91E_1",
+        "title": "Tiger 3",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "tQ0yjYUVDnI_1",
+        "title": "War 2",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "vqu4z34wENw_1",
+        "title": "Alpha",
+        "action": "kept",
+        "reason": "misleading: Video \"Pathaan Trailer | Shah Rukh Khan | Deepika Padukone | John Abraham | Siddharth A | YRF Spy Universe\" does not match the catalogue title — Pathaan trailer, unrelated to Alpha."
+      },
+      {
+        "id": "pathaan2-upcoming",
+        "title": "Pathaan 2",
+        "action": "kept",
+        "reason": "no-watch-link: Catalogue id \"pathaan2-upcoming\" is a placeholder slug, not a playable YouTube id"
+      },
+      {
+        "id": "tigervspathaan-upcoming",
+        "title": "Tiger vs Pathaan",
+        "action": "kept",
+        "reason": "no-watch-link: Catalogue id \"tigervspathaan-upcoming\" is a placeholder slug, not a playable YouTube id"
+      },
+      {
+        "id": "eKwcg4mveTg",
+        "title": "Train to Busan",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "L53aCiLDzQg",
+        "title": "The Outlaws",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "tmdz1rmiDRg",
+        "title": "The Roundup",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "gDSeacknLPg",
+        "title": "The Roundup: No Way Out",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "nv06DwO0MYg",
+        "title": "The Roundup: Punishment",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "pdYteeK5s1s",
+        "title": "The Gangster, the Cop, the Devil",
+        "action": "kept",
+        "reason": "misleading: Video \"The Gangster - Don Lee | Hindi Dubbed Full Movie | Korean Action Movie | Crime | IOF-Hindi\" does not match the catalogue title — Different Korean film, not The Gangster, the Cop, the Devil."
+      },
+      {
+        "id": "NeYbrALqwq0",
+        "title": "Confidential Assignment",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "C36Z8qS2xNc",
+        "title": "Hard Hit",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "_wZj-hP1I-8",
+        "title": "I Saw the Devil",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "OPr-hCxRTvU",
+        "title": "The Chaser",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "wJ8Nrsn3eZM",
+        "title": "The Host",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "99YfpPyyvYo",
+        "title": "A Tale of Two Sisters",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "gHy76EzLsao",
+        "title": "Tunnel",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "Fl6ysePG3hU",
+        "title": "Memories of Murder",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "YixiI3gXbFQ",
+        "title": "The Good, the Bad, the Weird",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "M4w4dLiGjTQ",
+        "title": "A Taxi Driver",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "h0w4DG7goNQ",
+        "title": "War of the Arrows",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "GEAiO3YGxfw",
+        "title": "The Villainess",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "Uqhge1Mh69w",
+        "title": "The Negotiation",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "A-rHNNS-bFU",
+        "title": "The Spy Gone North",
+        "action": "kept",
+        "reason": "misleading: Video \"The Spy Undercover Operation | Korean Movie in Hindi Dubbed Full Action HD | Kyung-gu Sol\" does not match the catalogue title — Another Korean movie, not The Spy Gone North."
+      },
+      {
+        "id": "HTFWQcLkRnY",
+        "title": "Hunt",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "J1UjJ0AN05k",
+        "title": "Emergency Declaration",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "VCVFWjJtDEI",
+        "title": "The Childe",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "ZHldU3HDToA",
+        "title": "Ransomed",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "i0XPSGGcMSg",
+        "title": "Master",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "AWyL6lt6k9Y",
+        "title": "The Man Standing Next",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "VO4bVEuUr7U",
+        "title": "Smugglers",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "tTC2womr-mQ",
+        "title": "Memories of the Sword",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "-gPoD6v3R0s",
+        "title": "Gangnam Blues",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "Z0bwIe50zmQ",
+        "title": "The Divine Fury",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "VxX2ojKnxXg",
+        "title": "Fabricated City",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "_Ihenq_LuYE",
+        "title": "A Company Man",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "f3nFRq3zeXc",
+        "title": "Hwayi: A Monster Boy",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "PDQ_KyLajlM",
+        "title": "Bedevilled",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "uuMWVWOBUmM",
+        "title": "Confession of Murder",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "B4Yr8JRgsG8",
+        "title": "The Fortress",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "BHPmMQ-NnLM",
+        "title": "The Great Battle",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "IO1LDuMnY74",
+        "title": "Switch",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "B_ozWtII-fY",
+        "title": "Secret Zoo",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "e-3dmgNJm_8",
+        "title": "Avengers: Endgame",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "uBe7VOtgjl8",
+        "title": "Spider-Man: No Way Home",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "cwtVwGA1MEY",
+        "title": "Iron Man 3",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "1BN9VLBPrzw",
+        "title": "Titanic",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "fmaNe4NDiL0",
+        "title": "John Wick",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "FIxaEAt3cRQ",
+        "title": "John Wick: Chapter 2",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "mOcACPM3Pss",
+        "title": "Fast X",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "eelENH5q_s8",
+        "title": "The Fast and the Furious",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "VyotPIzK3Yc",
+        "title": "2 Fast 2 Furious",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "P2du-dcI2q0",
+        "title": "The Fifth Element",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "wygIteUoyc0",
+        "title": "Aliens",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "lNj-A-CJ5_U",
+        "title": "The Rock",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "GP1UBOQAc6E",
+        "title": "National Treasure",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "VtJQGnsM55k",
+        "title": "Mr. & Mrs. Smith",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "-5ctQMxpYL0",
+        "title": "Moonfall",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "Pxn9Nr6nTo4",
+        "title": "Operation Fortune: Ruse de Guerre",
         "action": "kept",
         "reason": "Clean"
       }
@@ -3046,5 +3478,5 @@
       }
     }
   },
-  "auditCursor": 121
+  "auditCursor": 161
 }
