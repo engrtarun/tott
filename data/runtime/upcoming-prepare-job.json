@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-24T03:30:56.590Z",
   "now": "2026-12-24T03:30:56.590Z",
-  "updatedAt": "2026-12-24T03:32:49.086Z",
-  "expiresAt": "2026-12-24T03:52:49.086Z",
+  "updatedAt": "2026-12-24T03:32:51.056Z",
+  "expiresAt": "2026-12-24T03:52:51.056Z",
   "targetPublishAt": "2026-12-25T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 0,
-      "accepted": 2,
+      "accepted": 3,
       "rejected": 3,
       "published": 0,
       "failed": 0
@@ -83,6 +83,15 @@
         "poster": "/api/artwork/posters/up-my1085vy7aivre-kabhi-khushi-kabhie-gham.jpg",
         "trailerVideoId": "7uY1JbWZKPA",
         "movieVideoId": "qYEN7XoKjWw"
+      },
+      {
+        "title": "Dil Se…",
+        "year": "1998",
+        "action": "scheduled",
+        "reason": "Verified official portrait fallback poster (imdb 1129x1600), trailer (score 120) and free/embeddable full movie (166m, score 100)",
+        "poster": "/api/artwork/posters/up-my1085vy7aivre-dil-se.jpg",
+        "trailerVideoId": "5C-8ScWuquw",
+        "movieVideoId": "IFZiOprffnw"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1200,6 +1209,60 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-my1085vy7aivre-dil-se",
+      "title": "Dil Se…",
+      "year": "1998",
+      "description": "Dil Se.. (transl. From the heart..) is a 1998 Indian Hindi-language romantic thriller film written and directed by Mani Ratnam who produced it with Ram Gopal Varma and Shekhar Kapur. Set against the backdrop of Insurgency in Assam, the film stars Shah Rukh Khan and Manisha Koirala, while Preity Zinta makes her film…",
+      "language": "Hindi",
+      "genre": "Thriller",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Mani Ratnam",
+      "stars": "Shah Rukh Khan Manisha Koirala Preity Zinta",
+      "poster": "/api/artwork/posters/up-my1085vy7aivre-dil-se.jpg",
+      "trailerVideoId": "5C-8ScWuquw",
+      "movieVideoId": "IFZiOprffnw",
+      "publishAt": "2026-12-25T02:30:00.000Z",
+      "preparedAt": "2026-12-24T03:30:56.590Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my1085vy7aivre-dil-se.jpg",
+          "source": "imdb",
+          "note": "official imdb 1129x1600 portrait poster (quality 82/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 1129,
+          "height": 1600,
+          "reference": "https://m.media-amazon.com/images/M/MV5BNGY4MDg4YjUtNDI3OC00MWVhLTliYmUtZGVjOGYwMDI4ZjFkXkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "5C-8ScWuquw",
+          "title": "Dil Se.. - Official Trailer |ShahRukh Khan, ManishaKoirala | Mani Ratnam | A.R. Rahman | H1 Creation",
+          "channel": "H1 Creation",
+          "durationSeconds": 133,
+          "score": 120
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "IFZiOprffnw",
+          "title": "Dil Se..(1998) Full Hindi Romantic Thriller Movie _ Shahrukh Khan_ Manisha Koirala _ Priety Zinta",
+          "channel": "AK Movie ",
+          "durationSeconds": 9956,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1296,76 +1359,14 @@
     "pGnkWAB6_KU",
     "7QX1jSpgw_Q",
     "7uY1JbWZKPA",
-    "qYEN7XoKjWw"
+    "qYEN7XoKjWw",
+    "5C-8ScWuquw",
+    "IFZiOprffnw"
   ],
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Dil Se…",
-      "year": "1998",
-      "description": "An investigative journalist falls for a mysterious woman linked to a terrorist plot.",
-      "language": "Hindi",
-      "genre": "Thriller",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Mani Ratnam",
-      "stars": "Shah Rukh Khan, Manisha Koirala"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Dil Se…",
-      "year": "1998",
-      "description": "Dil Se.. (transl. From the heart..) is a 1998 Indian Hindi-language romantic thriller film written and directed by Mani Ratnam who produced it with Ram Gopal Varma and Shekhar Kapur. Set against the backdrop of Insurgency in Assam, the film stars Shah Rukh Khan and Manisha Koirala, while Preity Zinta makes her film…",
-      "language": "Hindi",
-      "genre": "Thriller",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Mani Ratnam",
-      "stars": "Shah Rukh Khan Manisha Koirala Preity Zinta"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Dil Se..",
-      "year": "1998",
-      "runtimeMinutes": 167,
-      "director": "Mani Ratnam",
-      "stars": "Shah Rukh Khan Manisha Koirala Preity Zinta",
-      "overview": "Dil Se.. (transl. From the heart..) is a 1998 Indian Hindi-language romantic thriller film written and directed by Mani Ratnam who produced it with Ram Gopal Varma and Shekhar Kapur. Set against the backdrop of Insurgency in Assam, the film stars Shah Rukh Khan and Manisha Koirala, while Preity Zinta makes her film…",
-      "language": "Hindi",
-      "genre": "World Music",
-      "url": "https://en.wikipedia.org/wiki/Dil_Se..",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/7a/Dil_Se_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "5C-8ScWuquw",
-        "title": "Dil Se.. - Official Trailer |ShahRukh Khan, ManishaKoirala | Mani Ratnam | A.R. Rahman | H1 Creation",
-        "channel": "H1 Creation",
-        "durationSeconds": 133,
-        "score": 120
-      },
-      "description": "This is a fan made trailer of #DilSe...  is a 1998 Indian Hindi epic adventure film co written, co produced, and directed by #ManiRatnam and #ARRahman composed the soundtrack with #Gulzar 's lyrics. The film features #ShahRukhKhan , #ManishaKoirala  and #PreityZinta in the lead roles, with a supporting cast led by #MitaVasisht  , #ArundhatiRao and #RaghuvirYadav  . \nThe film was also made simultaneously in Tamil as #Uyire.. &  in Telugu as #Premato film was dubbed and released .\n\n\nCast : Shah Ru"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "IFZiOprffnw",
-        "title": "Dil Se..(1998) Full Hindi Romantic Thriller Movie _ Shahrukh Khan_ Manisha Koirala _ Priety Zinta",
-        "channel": "AK Movie ",
-        "durationSeconds": 9956,
-        "score": 100
-      },
-      "minutes": 166
-    },
-    "itemId": "up-my1085vy7aivre-dil-se"
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
