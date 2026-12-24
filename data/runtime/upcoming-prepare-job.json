@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-24T03:30:56.590Z",
   "now": "2026-12-24T03:30:56.590Z",
-  "updatedAt": "2026-12-24T03:34:18.804Z",
-  "expiresAt": "2026-12-24T03:54:18.804Z",
+  "updatedAt": "2026-12-24T03:34:44.295Z",
+  "expiresAt": "2026-12-24T03:54:44.295Z",
   "targetPublishAt": "2026-12-25T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 0,
       "accepted": 6,
-      "rejected": 3,
+      "rejected": 4,
       "published": 0,
       "failed": 0
     },
@@ -119,24 +119,20 @@
         "poster": "/api/artwork/posters/up-my1085vy7aivre-saajan.jpg",
         "trailerVideoId": "E5O4LZ8tQ8E",
         "movieVideoId": "6syqTCfxrOc"
+      },
+      {
+        "title": "Chandni Kumari",
+        "year": "1993",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Chandni Kumari\" (1993) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Chandni Kumari\" (1993) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Chandni Kumari",
-      "year": "1993",
-      "description": "A young man’s love for a village girl faces societal obstacles and tragedy.",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Mohan Kumar",
-      "stars": "Sanjay Dutt, Sridevi"
-    },
     {
       "title": "Dilwale",
       "year": "1994",
@@ -1090,7 +1086,8 @@
     "dilse",
     "andazapnaapna",
     "jojeetawohisikandar",
-    "saajan"
+    "saajan",
+    "chandnikumari"
   ],
   "accepted": [
     {
