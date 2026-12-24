@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-24T03:30:56.590Z",
   "now": "2026-12-24T03:30:56.590Z",
-  "updatedAt": "2026-12-24T03:33:18.185Z",
-  "expiresAt": "2026-12-24T03:53:18.185Z",
+  "updatedAt": "2026-12-24T03:33:19.980Z",
+  "expiresAt": "2026-12-24T03:53:19.980Z",
   "targetPublishAt": "2026-12-25T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 0,
-      "accepted": 3,
+      "accepted": 4,
       "rejected": 3,
       "published": 0,
       "failed": 0
@@ -92,6 +92,15 @@
         "poster": "/api/artwork/posters/up-my1085vy7aivre-dil-se.jpg",
         "trailerVideoId": "5C-8ScWuquw",
         "movieVideoId": "IFZiOprffnw"
+      },
+      {
+        "title": "Andaz Apna Apna",
+        "year": "1994",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 115) and free/embeddable full movie (161m, score 100)",
+        "poster": "/api/artwork/posters/up-my1085vy7aivre-andaz-apna-apna.jpg",
+        "trailerVideoId": "ggGMb7oVEHc",
+        "movieVideoId": "f6RIEN0rNaY"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1251,6 +1260,59 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-my1085vy7aivre-andaz-apna-apna",
+      "title": "Andaz Apna Apna",
+      "year": "1994",
+      "description": "Andaz Apna Apna (transl. Everyone Has Their Own Style) is a 1994 Indian Hindi-language action comedy film written and directed by Rajkumar Santoshi and produced by Vinay Kumar Sinha. It stars Aamir Khan, Salman Khan, Raveena Tandon, Karisma Kapoor, Paresh Rawal (in a dual role), Shakti Kapoor, and Tiku Talsania. The…",
+      "language": "Hindi",
+      "genre": "Comedy",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Rajkumar Santoshi",
+      "stars": "Aamir Khan, Salman Khan, Raveena Tandon",
+      "poster": "/api/artwork/posters/up-my1085vy7aivre-andaz-apna-apna.jpg",
+      "trailerVideoId": "ggGMb7oVEHc",
+      "movieVideoId": "f6RIEN0rNaY",
+      "publishAt": "2026-12-25T02:30:00.000Z",
+      "preparedAt": "2026-12-24T03:30:56.590Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my1085vy7aivre-andaz-apna-apna.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (230x300)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/1/15/Andaz_Apna_Apna.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "ggGMb7oVEHc",
+          "title": "Andaz Apna Apna | Re-Release Trailer | Aamir Khan, Salman Khan | Vinay Sinha, Rajkumar Santoshi",
+          "channel": "Tips Official",
+          "durationSeconds": 138,
+          "score": 115
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "f6RIEN0rNaY",
+          "title": "Andaz Apna Apna (1994) | Full Hindi Movie | Aamir Khan, Salman Khan",
+          "channel": "Film City HD",
+          "durationSeconds": 9650,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1349,75 +1411,14 @@
     "7uY1JbWZKPA",
     "qYEN7XoKjWw",
     "5C-8ScWuquw",
-    "IFZiOprffnw"
+    "IFZiOprffnw",
+    "ggGMb7oVEHc",
+    "f6RIEN0rNaY"
   ],
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Andaz Apna Apna",
-      "year": "1994",
-      "description": "Two goofy friends compete for a rich heiress’s love, leading to comic chaos.",
-      "language": "Hindi",
-      "genre": "Comedy",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Rajkumar Rao",
-      "stars": "Aamir Khan, Salman Khan, Raveena Tandon"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Andaz Apna Apna",
-      "year": "1994",
-      "description": "Andaz Apna Apna (transl. Everyone Has Their Own Style) is a 1994 Indian Hindi-language action comedy film written and directed by Rajkumar Santoshi and produced by Vinay Kumar Sinha. It stars Aamir Khan, Salman Khan, Raveena Tandon, Karisma Kapoor, Paresh Rawal (in a dual role), Shakti Kapoor, and Tiku Talsania. The…",
-      "language": "Hindi",
-      "genre": "Comedy",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Rajkumar Santoshi",
-      "stars": "Aamir Khan, Salman Khan, Raveena Tandon"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Andaz Apna Apna",
-      "year": "1994",
-      "runtimeMinutes": 160,
-      "director": "Rajkumar Santoshi",
-      "overview": "Andaz Apna Apna (transl. Everyone Has Their Own Style) is a 1994 Indian Hindi-language action comedy film written and directed by Rajkumar Santoshi and produced by Vinay Kumar Sinha. It stars Aamir Khan, Salman Khan, Raveena Tandon, Karisma Kapoor, Paresh Rawal (in a dual role), Shakti Kapoor, and Tiku Talsania. The…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Andaz_Apna_Apna",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/1/15/Andaz_Apna_Apna.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "ggGMb7oVEHc",
-        "title": "Andaz Apna Apna | Re-Release Trailer | Aamir Khan, Salman Khan | Vinay Sinha, Rajkumar Santoshi",
-        "channel": "Tips Official",
-        "durationSeconds": 138,
-        "score": 115
-      },
-      "description": "Aaila! Ooi Maa! The madness is back! Sirf dosti ka bonus nahin, comedy ka jackpot bhi milega! \n\nPresenting the Official #AndazApnaApnaReRelease Trailer! ♥️\n\n#AndazApnaApna Re-releasing In Cinemas on 25th April 2025 Nationwide\n\nStay updated with the latest videos from Tips Official, Subscribe on the below link.\nhttp://youtube.com/tipsofficial\n\nMovie Details:\nProduction House - Vinay Pictures\nProducer: Vinay Kumar Sinha \nDirector: Rajkumar Santoshi\nCast: Aamir Khan, Salman Khan, Raveena Tandon, Ka"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "f6RIEN0rNaY",
-        "title": "Andaz Apna Apna (1994) | Full Hindi Movie | Aamir Khan, Salman Khan",
-        "channel": "Film City HD",
-        "durationSeconds": 9650,
-        "score": 100
-      },
-      "minutes": 161
-    },
-    "itemId": "up-my1085vy7aivre-andaz-apna-apna"
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
