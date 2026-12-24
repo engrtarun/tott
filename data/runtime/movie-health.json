@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T04:03:33.506Z",
+  "updatedAt": "2026-12-24T04:05:50.377Z",
   "lastRun": {
     "id": "e8bbf101-808e-438d-9748-8dadf157de65",
     "startedAt": "2026-12-24T04:00:09.663Z",
@@ -15,16 +15,15 @@
     "hidden": 81
   },
   "lastAuditRun": {
-    "id": "a3573120-36b0-4a2a-94dd-40c1cee2ca56",
-    "startedAt": "2026-12-24T04:03:29.077Z",
-    "finishedAt": "2026-12-24T04:03:33.506Z",
+    "id": "267e0682-ce02-4bbb-84e3-61936a0cc193",
+    "startedAt": "2026-12-24T04:05:46.722Z",
+    "finishedAt": "2026-12-24T04:05:50.377Z",
     "trigger": "deploy",
     "checked": 309,
     "unlisted": 0,
     "restored": 0,
     "suspects": 0,
-    "provider": "openrouter",
-    "model": "openrouter/auto",
+    "provider": "none",
     "items": [
       {
         "id": "J1r5hG9Z91E",
@@ -3791,9 +3790,9 @@
             "detail": "English-only title (1080p, Hollywood, English, Animation) — no Hindi/regional language signal"
           }
         ],
-        "checkedAt": "2026-12-24T02:31:00.761Z"
+        "checkedAt": "2026-12-24T04:05:46.722Z"
       }
     }
   },
-  "auditCursor": 241
+  "auditCursor": 281
 }
