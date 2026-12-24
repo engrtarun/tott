@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-24T03:30:56.590Z",
   "now": "2026-12-24T03:30:56.590Z",
-  "updatedAt": "2026-12-24T03:32:18.274Z",
-  "expiresAt": "2026-12-24T03:52:18.274Z",
+  "updatedAt": "2026-12-24T03:32:20.305Z",
+  "expiresAt": "2026-12-24T03:52:20.305Z",
   "targetPublishAt": "2026-12-25T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 0,
-      "accepted": 1,
+      "accepted": 2,
       "rejected": 3,
       "published": 0,
       "failed": 0
@@ -74,6 +74,15 @@
         ],
         "trailerVideoId": "woc3b6Leszs",
         "movieVideoId": "n3YwHhKVYAM"
+      },
+      {
+        "title": "Kabhi Khushi Kabhie Gham…",
+        "year": "2001",
+        "action": "scheduled",
+        "reason": "Verified official portrait fallback poster (imdb 736x949), trailer (score 120) and free/embeddable full movie (204m, score 100)",
+        "poster": "/api/artwork/posters/up-my1085vy7aivre-kabhi-khushi-kabhie-gham.jpg",
+        "trailerVideoId": "7uY1JbWZKPA",
+        "movieVideoId": "qYEN7XoKjWw"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1149,6 +1158,60 @@
           "score": 95
         }
       }
+    },
+    {
+      "id": "up-my1085vy7aivre-kabhi-khushi-kabhie-gham",
+      "title": "Kabhi Khushi Kabhie Gham…",
+      "year": "2001",
+      "description": "Kabhi Khushi Kabhie Gham... (transl. Sometimes Happiness Sometimes Sadness...), also abbreviated as K3G, is a 2001 Indian Hindi-language family drama film written and directed by Karan Johar and produced by his father Yash Johar. Inspired by Yash Chopra's 1976 film Kabhi Kabhie, the core plot of the film is based on…",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Karan Johar",
+      "stars": "Shah Rukh Khan, Kajol, Hrithik Roshan",
+      "poster": "/api/artwork/posters/up-my1085vy7aivre-kabhi-khushi-kabhie-gham.jpg",
+      "trailerVideoId": "7uY1JbWZKPA",
+      "movieVideoId": "qYEN7XoKjWw",
+      "publishAt": "2026-12-25T02:30:00.000Z",
+      "preparedAt": "2026-12-24T03:30:56.590Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my1085vy7aivre-kabhi-khushi-kabhie-gham.jpg",
+          "source": "imdb",
+          "note": "official imdb 736x949 portrait poster (quality 70/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 736,
+          "height": 949,
+          "reference": "https://m.media-amazon.com/images/M/MV5BN2MyZGVhNmMtY2JkNy00ZmIzLTkwOGItY2NiM2MyOGMxODkzXkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "7uY1JbWZKPA",
+          "title": "Kabhi Khushi Kabhie Gham - Official Trailer - Amitabh Bachchan, Shahrukh Khan, Hrithik Roshan, Kajol",
+          "channel": "Dharma Productions",
+          "durationSeconds": 138,
+          "score": 120
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "qYEN7XoKjWw",
+          "title": "Kabhi Khushi Kabhie Gham Full Movie Shah Rukh Khan, Kajol, Hrithik Roshan, Kareena Hindi Movie 2001",
+          "channel": "Status T-Series",
+          "durationSeconds": 12245,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1243,74 +1306,14 @@
     "SeBCB5ERnps",
     "ipgVncZlU8g",
     "pGnkWAB6_KU",
-    "7QX1jSpgw_Q"
+    "7QX1jSpgw_Q",
+    "7uY1JbWZKPA",
+    "qYEN7XoKjWw"
   ],
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Kabhi Khushi Kabhie Gham…",
-      "year": "2001",
-      "description": "A wealthy family grapples with love, estrangement, and the desire for reconciliation.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Karan Johar",
-      "stars": "Shah Rukh Khan, Kajol, Hrithik Roshan"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Kabhi Khushi Kabhie Gham…",
-      "year": "2001",
-      "description": "Kabhi Khushi Kabhie Gham... (transl. Sometimes Happiness Sometimes Sadness...), also abbreviated as K3G, is a 2001 Indian Hindi-language family drama film written and directed by Karan Johar and produced by his father Yash Johar. Inspired by Yash Chopra's 1976 film Kabhi Kabhie, the core plot of the film is based on…",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Karan Johar",
-      "stars": "Shah Rukh Khan, Kajol, Hrithik Roshan"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Kabhi Khushi Kabhie Gham",
-      "year": "2001",
-      "runtimeMinutes": 210,
-      "director": "Karan Johar",
-      "overview": "Kabhi Khushi Kabhie Gham... (transl. Sometimes Happiness Sometimes Sadness...), also abbreviated as K3G, is a 2001 Indian Hindi-language family drama film written and directed by Karan Johar and produced by his father Yash Johar. Inspired by Yash Chopra's 1976 film Kabhi Kabhie, the core plot of the film is based on…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Kabhi_Khushi_Kabhie_Gham",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/4/4d/Kabhi_Khushi_Kabhie_Gham..._poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "7uY1JbWZKPA",
-        "title": "Kabhi Khushi Kabhie Gham - Official Trailer - Amitabh Bachchan, Shahrukh Khan, Hrithik Roshan, Kajol",
-        "channel": "Dharma Productions",
-        "durationSeconds": 138,
-        "score": 120
-      },
-      "description": "Kabhi Khushi Kabhie Gham 'It's all about loving your parents' - a beautiful film by Karan Johar about relationships and bringing families together.\n\nSubscribe for Regular Updates\nhttp://goo.gl/tBtxtt\n\nLike us on \nhttp://www.facebook.com/DharmaProductions\n\nFollow us on\nhttp://www.twitter.com/DharmaMovies\n\nCircle us on Google+\nhttps://plus.google.com/+DharmaMovies"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "qYEN7XoKjWw",
-        "title": "Kabhi Khushi Kabhie Gham Full Movie Shah Rukh Khan, Kajol, Hrithik Roshan, Kareena Hindi Movie 2001",
-        "channel": "Status T-Series",
-        "durationSeconds": 12245,
-        "score": 100
-      },
-      "minutes": 204
-    },
-    "itemId": "up-my1085vy7aivre-kabhi-khushi-kabhie-gham"
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
