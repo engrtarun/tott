@@ -1,0 +1,8 @@
+{
+  "name": "webworker-threads",
+  "version": "0.0.0",
+  "private": true,
+  "description": "No-op shim for natural's optional webworker-threads dependency (this app only uses natural's TF-IDF/tokenizers through content-based-recommender).",
+  "main": "index.js",
+  "license": "MIT"
+}

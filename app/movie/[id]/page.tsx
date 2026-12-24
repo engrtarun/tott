@@ -12,6 +12,10 @@ import { isMovieHidden } from "@/lib/dead-link";
 import { getMovieHealth } from "@/lib/movie-health";
 import { catalogPosterFallback, videoIdFromCatalogId } from "@/lib/video-id";
 import { loadPublishedQueueMovies } from "@/lib/upcoming-store";
+import { loadArchiveMovies } from "@/lib/archive-movies";
+import { getRelatedMovies, type RecMovie } from "@/lib/recommendations";
+import RelatedMovies from "@/components/RelatedMovies";
+import type { PlayerRelatedMovie } from "@/components/player/types";
 
 export const dynamic = "force-dynamic";
 
@@ -27,6 +31,7 @@ type DbMovie = {
   thumbnailUrl?: string;
   director?: string;
   stars?: string;
+  genre?: string;
 };
 
 function youtubeIdFromUrl(value?: string): string {
@@ -150,6 +155,64 @@ export default async function MovieDetails({ params }: { params: Promise<{ id: s
         ? queueMovie.trailerVideoId
         : heroItem!.trailer.youtubeId;
 
+  const genre =
+    staticMovie?.genre ||
+    dbMovie?.genre ||
+    queueMovie?.genre ||
+    movie.tags[0] ||
+    "";
+
+  // "More like this": static TF-IDF + overlap similarity over the playable
+  // archive (plus current page metadata when it isn't a catalog row itself).
+  let relatedMovies: PlayerRelatedMovie[] = [];
+  try {
+    const archive = await loadArchiveMovies();
+    const catalog: RecMovie[] = archive
+      .filter((entry) => Boolean(entry.id && entry.title && entry.youtubeId))
+      .map((entry) => ({
+        id: entry.id,
+        title: entry.title,
+        year: entry.year,
+        poster: entry.poster,
+        tags: entry.tags ?? [],
+        genre: entry.genre,
+        youtubeId: entry.youtubeId,
+        director: entry.director,
+        stars: entry.stars,
+        quality: entry.quality,
+      }));
+    const currentRec: RecMovie = {
+      id,
+      title: movie.title,
+      year: movie.year,
+      poster: movie.poster,
+      tags: movie.tags,
+      genre,
+      youtubeId,
+      director: movie.director,
+      stars: movie.stars,
+      quality: movie.quality,
+    };
+    relatedMovies = getRelatedMovies(catalog, id, {
+      limit: 12,
+      current: catalog.some((entry) => entry.id === id) ? undefined : currentRec,
+    })
+      .filter((entry) => Boolean(entry.youtubeId) && entry.youtubeId !== youtubeId)
+      .map((entry) => ({
+        id: entry.id,
+        title: entry.title,
+        year: entry.year,
+        poster: entry.poster,
+        tags: entry.tags,
+        genre: entry.genre,
+        youtubeId: entry.youtubeId as string,
+        similarity: entry.similarity,
+        reason: entry.reason,
+      }));
+  } catch (error) {
+    console.warn("Related movies unavailable:", (error as Error).message);
+  }
+
   return (
     <main className="relative min-h-screen bg-[var(--background)] text-[var(--foreground)] pb-20">
       <Header />
@@ -219,6 +282,11 @@ export default async function MovieDetails({ params }: { params: Promise<{ id: s
               watchId={id}
               poster={movie.poster}
               tags={movie.tags}
+              related={relatedMovies}
+              year={movie.year}
+              genre={genre}
+              director={movie.director}
+              stars={movie.stars}
             />
 
             {/* Description */}
@@ -246,6 +314,19 @@ export default async function MovieDetails({ params }: { params: Promise<{ id: s
 
           </div>
         </div>
+
+        <RelatedMovies
+          current={{
+            id,
+            title: movie.title,
+            year: movie.year,
+            tags: movie.tags,
+            genre,
+            director: movie.director,
+            stars: movie.stars,
+          }}
+          movies={relatedMovies}
+        />
       </div>
       <Footer />
     </main>

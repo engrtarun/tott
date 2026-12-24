@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { MoveHorizontal } from 'lucide-react';
 import {
   ASPECT_OPTIONS,
   DEFAULT_PLAYER_SETTINGS,
+  SPEED_OPTIONS,
   clamp,
   dimOpacity,
   formatRemaining,
@@ -47,6 +48,9 @@ import PlaylistSheet from './PlaylistSheet';
 import SettingsSheet from './SettingsSheet';
 import GestureLayer from './GestureLayer';
 import GestureGuide from './GestureGuide';
+import RelatedMoviesRail from './RelatedMoviesRail';
+import ShortcutsSheet from './ShortcutsSheet';
+import { useRelatedMovies } from './useRelatedMovies';
 import {
   AbRepeatSheet,
   AspectSheet,
@@ -80,6 +84,7 @@ import type {
   CaptionTrack,
   GestureHud,
   PlayerItem,
+  PlayerRelatedMovie,
   PlayerSheetId,
   ResumePromptState,
   SleepTimerState,
@@ -101,12 +106,35 @@ function buildQueue(
   poster: string | undefined,
   tags: string[],
   extraQueue?: PlayerItem[],
+  related?: PlayerRelatedMovie[],
 ): PlayerItem[] {
   const list: PlayerItem[] = [];
   if (isValidId(youtubeId)) {
     list.push({ key: 'movie', youtubeId, title, mode: 'movie', watchId, poster, tags });
   }
-  if (isValidId(trailerId)) {
+  // Related picks continue the queue right after the movie (matches the rail's
+  // "Up next" pick and autoplay-next). Duplicate video ids are skipped.
+  if (Array.isArray(related)) {
+    for (const movie of related) {
+      if (!movie || !movie.id || !isValidId(movie.youtubeId)) continue;
+      if (list.some((entry) => entry.youtubeId === movie.youtubeId)) continue;
+      const key = `related:${movie.id}`;
+      if (list.some((entry) => entry.key === key)) continue;
+      list.push({
+        key,
+        youtubeId: movie.youtubeId,
+        title: movie.title,
+        subtitle: movie.year ? String(movie.year) : 'Related',
+        mode: 'movie',
+        watchId: movie.id,
+        poster: movie.poster,
+        tags: movie.tags ?? [],
+        year: movie.year,
+        genre: movie.genre,
+      });
+    }
+  }
+  if (isValidId(trailerId) && !list.some((entry) => entry.youtubeId === trailerId)) {
     list.push({
       key: 'trailer',
       youtubeId: trailerId,
@@ -176,6 +204,13 @@ export interface ArcPlayerProps {
   tags?: string[];
   initialMode: 'movie' | 'trailer';
   queue?: PlayerItem[];
+  /** "More like this" candidates in static similarity order (server-ranked). */
+  related?: PlayerRelatedMovie[];
+  /** Current movie metadata for the recommendation bandit context. */
+  year?: string | number;
+  genre?: string;
+  director?: string;
+  stars?: string;
   /**
    * Render inline inside a host dialog/card (Next on ToTT preview) instead of
    * covering the whole viewport with the fixed fullscreen overlay. The shell
@@ -195,12 +230,17 @@ export default function ArcPlayer({
   tags = [],
   initialMode,
   queue,
+  related = [],
+  year,
+  genre,
+  director,
+  stars,
   embedded = false,
   onClose,
 }: ArcPlayerProps) {
   const [settings, setSettings] = useState<PlayerSettings>(() => loadPlayerSettings());
   const [items, setItems] = useState<PlayerItem[]>(() =>
-    buildQueue(youtubeId, title, trailerId, watchId, poster, tags, queue),
+    buildQueue(youtubeId, title, trailerId, watchId, poster, tags, queue, related),
   );
   const [activeKey, setActiveKey] = useState<string>(() => {
     const preferred = initialMode === 'trailer' ? ['trailer', 'movie'] : ['movie', 'trailer'];
@@ -310,6 +350,83 @@ export default function ArcPlayer({
     startRect: PopupRect;
   } | null>(null);
   const screenshotBusyRef = useRef(false);
+
+  // --- Related movies ("More like this") -----------------------------------
+  // Server ships static TF-IDF/overlap similarity; useRelatedMovies re-ranks
+  // with simplebandit using local watch history + click/dismiss feedback.
+  // Switching to a related title fetches its own candidate list on demand.
+  const [fetchedRelated, setFetchedRelated] = useState<Record<string, PlayerRelatedMovie[]>>({});
+  const originalTitle =
+    activeItem.key === 'movie' ||
+    activeItem.key === 'trailer' ||
+    (watchId !== undefined && activeItem.watchId === watchId);
+  const activeRelatedMovies = originalTitle
+    ? related
+    : (activeItem.watchId ? fetchedRelated[activeItem.watchId] : undefined) ?? [];
+  const recCurrent = useMemo(
+    () =>
+      originalTitle
+        ? { id: watchId ?? youtubeId, title, year, tags, genre, director, stars }
+        : {
+            id: activeItem.watchId ?? activeItem.youtubeId,
+            title: activeItem.title,
+            year: activeItem.year,
+            tags: activeItem.tags ?? [],
+            genre: activeItem.genre,
+          },
+    [
+      originalTitle,
+      watchId,
+      youtubeId,
+      title,
+      year,
+      tags,
+      genre,
+      director,
+      stars,
+      activeItem.watchId,
+      activeItem.youtubeId,
+      activeItem.title,
+      activeItem.year,
+      activeItem.tags,
+      activeItem.genre,
+    ],
+  );
+  const {
+    items: relatedItems,
+    accept: acceptRelated,
+    reject: rejectRelated,
+  } = useRelatedMovies({
+    current: recCurrent,
+    movies: activeRelatedMovies,
+    excludeYoutubeId: activeItem.youtubeId,
+  });
+
+  useEffect(() => {
+    if (embedded || originalTitle) return;
+    const targetId = activeItem.watchId;
+    if (!targetId || activeItem.mode !== 'movie') return;
+    if (Object.prototype.hasOwnProperty.call(fetchedRelated, targetId)) return;
+    const controller = new AbortController();
+    fetch(`/api/related?id=${encodeURIComponent(targetId)}&limit=12`, {
+      signal: controller.signal,
+    })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data: { related?: PlayerRelatedMovie[] } | null) => {
+        const list = Array.isArray(data?.related)
+          ? data.related.filter(
+              (movie): movie is PlayerRelatedMovie =>
+                Boolean(movie && movie.id && movie.youtubeId && movie.id !== targetId),
+            )
+          : [];
+        setFetchedRelated((prev) => (prev[targetId] ? prev : { ...prev, [targetId]: list }));
+      })
+      .catch(() => {
+        if (controller.signal.aborted) return;
+        setFetchedRelated((prev) => (prev[targetId] ? prev : { ...prev, [targetId]: [] }));
+      });
+    return () => controller.abort();
+  }, [activeItem.mode, activeItem.watchId, embedded, fetchedRelated, originalTitle]);
 
   useEffect(() => {
     activeItemRef.current = activeItem;
@@ -997,13 +1114,6 @@ export default function ArcPlayer({
     showToast('Player settings reset ho gayi.');
   }, [showToast]);
 
-  const resetZoom = useCallback(() => {
-    setZoom(1);
-    setPan({ x: 0, y: 0 });
-    showHud('zoom', 'Zoom reset', 0);
-    kickControls();
-  }, [kickControls, showHud]);
-
   const handleZoomChange = useCallback(
     (value: number, commit: boolean) => {
       const clamped = clamp(value, 1, 3);
@@ -1434,6 +1544,48 @@ export default function ArcPlayer({
     [kickControls, resetForSwitch],
   );
 
+  // Pick a related movie from the rail: train the bandit (accept), make sure
+  // the title is in the queue and switch playback to it immediately.
+  const playRelatedMovie = useCallback(
+    (movie: PlayerRelatedMovie) => {
+      if (!movie || !movie.id || !isValidId(movie.youtubeId)) return;
+      acceptRelated(movie.id);
+      setSheet(null);
+      const existing = itemsRef.current.find(
+        (item) => item.key === `related:${movie.id}` || item.youtubeId === movie.youtubeId,
+      );
+      if (existing) {
+        if (existing.key === activeKeyRef.current) {
+          kickControls();
+          return;
+        }
+        resetForSwitch();
+        setActiveKey(existing.key);
+        return;
+      }
+      const newItem: PlayerItem = {
+        key: `related:${movie.id}`,
+        youtubeId: movie.youtubeId,
+        title: movie.title,
+        subtitle: movie.year ? String(movie.year) : 'Related',
+        mode: 'movie',
+        watchId: movie.id,
+        poster: movie.poster,
+        tags: movie.tags ?? [],
+        year: movie.year,
+        genre: movie.genre,
+      };
+      setItems((prev) =>
+        prev.some((item) => item.key === newItem.key || item.youtubeId === newItem.youtubeId)
+          ? prev
+          : [...prev, newItem],
+      );
+      resetForSwitch();
+      setActiveKey(newItem.key);
+    },
+    [acceptRelated, kickControls, resetForSwitch],
+  );
+
   const goRelative = useCallback(
     (direction: 'prev' | 'next') => {
       const list = itemsRef.current;
@@ -1637,6 +1789,15 @@ export default function ArcPlayer({
       lockLandscape();
     }
   }, [kickControls, lockLandscape, pseudoFullscreen]);
+
+  // YouTube "t": theatre mode (viewport-filling pseudo fullscreen without
+  // locking orientation, so it also works where the Fullscreen API is absent).
+  const toggleTheatre = useCallback(() => {
+    const next = !pseudoFullscreen;
+    setPseudoFullscreen(next);
+    showToast(next ? 'Theatre mode on' : 'Theatre mode off');
+    kickControls();
+  }, [kickControls, pseudoFullscreen, showToast]);
 
   const minimizePlayer = useCallback(() => {
     if (miniRef.current) return;
@@ -2213,7 +2374,102 @@ export default function ArcPlayer({
     kickControls();
   }, [kickControls, seekTo]);
 
-  // Keyboard shortcuts (inputs/contenteditable are ignored).
+  // --- Keyboard shortcut helpers (YouTube map) ------------------------------
+  const stepFrame = useCallback(
+    (direction: -1 | 1) => {
+      const player = playerRef.current;
+      if (!player) return;
+      try {
+        if (player.getPlayerState() === 1) player.pauseVideo();
+      } catch {
+        // Ignore.
+      }
+      seekBy(direction / 30);
+      showHud('seek', direction > 0 ? 'Next frame' : 'Previous frame');
+    },
+    [seekBy, showHud],
+  );
+
+  const stepRate = useCallback(
+    (direction: -1 | 1) => {
+      const current = stateRef.current.rate;
+      let next: number;
+      if (direction > 0) {
+        next = SPEED_OPTIONS.find((value) => value > current + 0.001) ?? SPEED_OPTIONS[SPEED_OPTIONS.length - 1];
+      } else {
+        next =
+          [...SPEED_OPTIONS].reverse().find((value) => value < current - 0.001) ?? SPEED_OPTIONS[0];
+      }
+      if (Math.abs(next - current) < 0.001) {
+        showToast(`Speed ${next}x (limit)`);
+        return;
+      }
+      selectRate(next);
+    },
+    [selectRate, showToast],
+  );
+
+  const seekToFraction = useCallback(
+    (fraction: number) => {
+      const total = stateRef.current.duration;
+      if (!(total > 0)) return;
+      const ratio = clamp(fraction, 0, 1);
+      const target = total * ratio;
+      seekTo(target);
+      showHud('seek', `${formatTime(target)} / ${formatTime(total)}`, ratio);
+      kickControls();
+    },
+    [kickControls, seekTo, showHud],
+  );
+
+  const toggleCaptions = useCallback(() => {
+    if (settingsRef.current.captionsLanguage) {
+      selectCaption(null);
+      return;
+    }
+    let list = captions;
+    if (list.length === 0) {
+      try {
+        const player = playerRef.current;
+        player?.loadModule?.('captions');
+        const raw = player?.getOption?.('captions', 'tracklist');
+        if (Array.isArray(raw)) {
+          const parsed: CaptionTrack[] = [];
+          const seen = new Set<string>();
+          for (const entry of raw) {
+            if (!entry || typeof entry !== 'object') continue;
+            const value = entry as Partial<CaptionTrack>;
+            const code = typeof value.languageCode === 'string' ? value.languageCode : '';
+            if (!code || seen.has(code)) continue;
+            seen.add(code);
+            parsed.push({
+              languageCode: code,
+              languageName:
+                typeof value.languageName === 'string' ? value.languageName : undefined,
+              displayName:
+                typeof value.displayName === 'string' ? value.displayName : undefined,
+              kind: typeof value.kind === 'string' ? value.kind : undefined,
+            });
+          }
+          if (parsed.length > 0) {
+            setCaptions(parsed);
+            list = parsed;
+          }
+        }
+      } catch {
+        // Track list is unavailable until the module loads.
+      }
+    }
+    if (list.length === 0) {
+      showToast('Captions: is video me available nahi hain.');
+      return;
+    }
+    const preferred = list.find((track) => /^en/i.test(track.languageCode)) ?? list[0];
+    if (preferred) selectCaption(preferred.languageCode);
+  }, [captions, selectCaption, showToast]);
+
+  // Keyboard shortcuts (YouTube map). Inputs, focused buttons/links and open
+  // sheets keep their own key handling.
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
@@ -2226,6 +2482,8 @@ export default function ArcPlayer({
       );
 
       if (event.key === 'Escape') {
+        // The search overlay handles its own Escape; don't close the player too.
+        if (document.querySelector('[aria-label="Search TOTT"]')) return;
         if (sheetRef.current) {
           event.preventDefault();
           closeSheet();
@@ -2274,6 +2532,8 @@ export default function ArcPlayer({
       }
 
       if (isEditable) return;
+      // The search overlay (z-200) owns its keys and sits above the player.
+      if (document.querySelector('[aria-label="Search TOTT"]')) return;
       const activeNode = event.target instanceof Node ? event.target : null;
       if (
         embedded &&
@@ -2289,7 +2549,48 @@ export default function ArcPlayer({
 
       const key = event.key;
       const low = key.toLowerCase();
-      if (key === ' ' || event.code === 'Space' || low === 'k') {
+
+      // Chapter skip: Ctrl + ←/→ (Windows/Linux) or ⌥ + ←/→ (Mac).
+      if (
+        (event.ctrlKey || event.altKey) &&
+        !event.metaKey &&
+        (key === 'ArrowLeft' || key === 'ArrowRight')
+      ) {
+        event.preventDefault();
+        if (!event.repeat) {
+          showToast('Chapter skip: is video me YouTube chapter markers available nahi hain.');
+        }
+        return;
+      }
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+
+      if (key === '?') {
+        event.preventDefault();
+        if (!event.repeat) openSheet('shortcuts');
+        return;
+      }
+      if (event.shiftKey && (low === 'n' || low === 'p')) {
+        event.preventDefault();
+        if (!event.repeat) {
+          if (low === 'n') handleNext();
+          else handlePrev();
+        }
+        return;
+      }
+      if (key === ' ' || event.code === 'Space') {
+        // YouTube help: Spacebar play/pauses when the seek bar is selected and
+        // activates a focused button. With nothing focused it toggles too.
+        const onSeekBar = Boolean(target?.closest('[role="slider"]'));
+        const onButton = Boolean(
+          target?.closest('button, a, [role="button"], [role="switch"]'),
+        );
+        if (onSeekBar || !onButton) {
+          event.preventDefault();
+          if (!event.repeat) togglePlay();
+        }
+        return;
+      }
+      if (low === 'k') {
         event.preventDefault();
         if (!event.repeat) togglePlay();
         return;
@@ -2302,6 +2603,32 @@ export default function ArcPlayer({
       if (low === 'f') {
         event.preventDefault();
         if (!event.repeat) toggleFullscreen();
+        return;
+      }
+      if (low === 't') {
+        event.preventDefault();
+        if (!event.repeat) {
+          if (miniRef.current) expandMini();
+          else toggleTheatre();
+        }
+        return;
+      }
+      if (low === 'i') {
+        event.preventDefault();
+        if (!event.repeat) {
+          if (miniRef.current) expandMini();
+          else minimizePlayer();
+        }
+        return;
+      }
+      if (low === 'c') {
+        event.preventDefault();
+        if (!event.repeat) toggleCaptions();
+        return;
+      }
+      if (key === '/') {
+        event.preventDefault();
+        if (!event.repeat) window.dispatchEvent(new CustomEvent('tott:open-search'));
         return;
       }
       if (key === 'ArrowLeft') {
@@ -2326,17 +2653,47 @@ export default function ArcPlayer({
       }
       if (low === 'j') {
         event.preventDefault();
-        seekBy(-settingsRef.current.seekTime);
+        seekBy(-10);
         return;
       }
       if (low === 'l') {
         event.preventDefault();
-        seekBy(settingsRef.current.seekTime);
+        seekBy(10);
+        return;
+      }
+      if (key === ',' || key === '.') {
+        event.preventDefault();
+        stepFrame(key === '.' ? 1 : -1);
+        return;
+      }
+      if (key === '<' || (event.shiftKey && event.code === 'Comma')) {
+        event.preventDefault();
+        if (!event.repeat) stepRate(-1);
+        return;
+      }
+      if (key === '>' || (event.shiftKey && event.code === 'Period')) {
+        event.preventDefault();
+        if (!event.repeat) stepRate(1);
         return;
       }
       if (key === '0') {
         event.preventDefault();
-        if (!event.repeat) resetZoom();
+        if (!event.repeat) seekToFraction(0);
+        return;
+      }
+      if (/^[1-9]$/.test(key)) {
+        event.preventDefault();
+        if (!event.repeat) seekToFraction(Number(key) / 10);
+        return;
+      }
+      if (key === 'Home') {
+        event.preventDefault();
+        if (!event.repeat) seekToFraction(0);
+        return;
+      }
+      if (key === 'End') {
+        event.preventDefault();
+        if (!event.repeat) seekToFraction(1);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -2348,13 +2705,22 @@ export default function ArcPlayer({
     embedded,
     expandMini,
     finishGuide,
+    handleNext,
+    handlePrev,
     locked,
+    minimizePlayer,
+    openSheet,
     pseudoFullscreen,
-    resetZoom,
     seekBy,
+    seekToFraction,
+    showToast,
+    stepFrame,
+    stepRate,
+    toggleCaptions,
     toggleFullscreen,
     toggleMute,
     togglePlay,
+    toggleTheatre,
     unlockScreen,
   ]);
 
@@ -2379,6 +2745,14 @@ export default function ArcPlayer({
         } catch {
           // Ignore.
         }
+      },
+      onStop: () => {
+        try {
+          playerRef.current?.pauseVideo();
+        } catch {
+          // Ignore.
+        }
+        kickControls();
       },
       onSeekTo: seekTo,
       onSeekBy: seekBy,
@@ -2428,6 +2802,9 @@ export default function ArcPlayer({
       }))
     : null;
 
+  const showRelatedRail =
+    !embedded && !mini && !pseudoFullscreen && !fullscreen && relatedItems.length > 0;
+
   return (
     <div
       id="media-section"
@@ -2437,12 +2814,21 @@ export default function ArcPlayer({
           ? `pointer-events-none fixed inset-0 ${embedded ? 'z-[130]' : 'z-[100]'}`
           : embedded
             ? 'relative w-full'
-            : 'fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black p-2 md:p-6'
+            : `fixed inset-0 z-[100] flex flex-col items-center bg-black p-2 md:p-6 ${
+                showRelatedRail ? 'justify-start overflow-y-auto' : 'justify-center'
+              }`
       }
       onPointerMove={(event) => {
         if (event.pointerType === 'mouse' && !miniRef.current) kickControls();
       }}
     >
+      <div
+        className={
+          showRelatedRail
+            ? 'my-auto flex w-full max-w-[1600px] flex-col items-center justify-center gap-3 xl:flex-row xl:items-center xl:gap-6'
+            : 'contents'
+        }
+      >
       <div
         ref={shellRef}
         data-aspect={aspect}
@@ -2467,8 +2853,8 @@ export default function ArcPlayer({
             : embedded
               ? `relative aspect-video w-full${pseudoFullscreen ? ' player-pseudo-fullscreen' : ''}`
               : `relative aspect-video w-full max-w-6xl rounded-xl border border-white/10${
-                  pseudoFullscreen ? ' player-pseudo-fullscreen' : ''
-                }`
+                  showRelatedRail ? ' xl:min-w-0 xl:flex-1' : ''
+                }${pseudoFullscreen ? ' player-pseudo-fullscreen' : ''}`
         }`}
       >
         {/* Stage: zoom/pan/mirror transform wraps only the YouTube embed. */}
@@ -2585,6 +2971,7 @@ export default function ArcPlayer({
           screenshotBusy={screenshotBusy}
           onToggleMute={toggleMute}
           onOpenSettings={() => openSheet('settings')}
+          onOpenShortcuts={() => openSheet('shortcuts')}
           onExpand={expandMini}
           onCloseMini={closePlayer}
         />
@@ -2834,7 +3221,30 @@ export default function ArcPlayer({
           />
         ) : null}
 
+        {sheet === 'shortcuts' ? <ShortcutsSheet onClose={closeSheet} /> : null}
+
         <ToastView text={toast} />
+      </div>
+      {showRelatedRail ? (
+        <>
+          <div className="hidden xl:block">
+            <RelatedMoviesRail
+              variant="sidebar"
+              items={relatedItems}
+              onPlay={playRelatedMovie}
+              onDismiss={(movie) => rejectRelated(movie.id)}
+            />
+          </div>
+          <div className="mt-3 w-full max-w-6xl xl:hidden">
+            <RelatedMoviesRail
+              variant="strip"
+              items={relatedItems}
+              onPlay={playRelatedMovie}
+              onDismiss={(movie) => rejectRelated(movie.id)}
+            />
+          </div>
+        </>
+      ) : null}
       </div>
     </div>
   );

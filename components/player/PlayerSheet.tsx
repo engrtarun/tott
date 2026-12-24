@@ -9,12 +9,15 @@ export function PlayerSheet({
   onClose,
   children,
   footer,
+  wide,
 }: {
   title: string;
   subtitle?: string;
   onClose: () => void;
   children: React.ReactNode;
   footer?: React.ReactNode;
+  /** Wider desktop dialog (keyboard shortcuts grid) while staying a bottom sheet on phones. */
+  wide?: boolean;
 }) {
   return (
     <div
@@ -27,7 +30,9 @@ export function PlayerSheet({
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="player-sheet-panel relative flex max-h-[86vh] w-full flex-col overflow-hidden rounded-t-[28px] border border-white/10 bg-[#121016] text-[#f7f7f8] shadow-[0_-20px_60px_rgba(0,0,0,0.65)] sm:max-w-md sm:rounded-[28px]"
+        className={`player-sheet-panel relative flex max-h-[86vh] w-full flex-col overflow-hidden rounded-t-[28px] border border-white/10 bg-[#121016] text-[#f7f7f8] shadow-[0_-20px_60px_rgba(0,0,0,0.65)] sm:rounded-[28px] ${
+          wide ? 'sm:max-w-3xl' : 'sm:max-w-md'
+        }`}
       >
         {/* Drag handle */}
         <div className="flex shrink-0 justify-center pt-2.5 pb-1" aria-hidden="true">

@@ -25,7 +25,7 @@ export default function Header() {
     document.documentElement.setAttribute('data-theme', newTheme);
   };
 
-  // Ctrl/Cmd + K opens search, the shortcut everyone already knows.
+  // Ctrl/Cmd + K (or "/" inside the player) opens search.
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
@@ -33,8 +33,13 @@ export default function Header() {
         setIsSearchOpen(true);
       }
     };
+    const onOpenSearch = () => setIsSearchOpen(true);
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener('tott:open-search', onOpenSearch);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('tott:open-search', onOpenSearch);
+    };
   }, []);
 
   return (

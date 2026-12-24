@@ -5,6 +5,8 @@ import { useEffect, useRef } from 'react';
 export interface MediaSessionActions {
   onPlay: () => void;
   onPause: () => void;
+  /** OS "Stop" media key: halt playback without closing the player. */
+  onStop?: () => void;
   onSeekTo: (seconds: number) => void;
   onSeekBy: (delta: number) => void;
   onNext: () => void;
@@ -79,6 +81,10 @@ export function useMediaSession({
 
     setHandler('play', () => actionsRef.current.onPlay());
     setHandler('pause', () => actionsRef.current.onPause());
+    setHandler('stop', () => {
+      if (actionsRef.current.onStop) actionsRef.current.onStop();
+      else actionsRef.current.onPause();
+    });
     setHandler('seekbackward', (details) => {
       actionsRef.current.onSeekBy(-(details.seekOffset ?? 10));
     });
@@ -94,6 +100,7 @@ export function useMediaSession({
     const registered: MediaSessionAction[] = [
       'play',
       'pause',
+      'stop',
       'seekbackward',
       'seekforward',
       'seekto',

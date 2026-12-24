@@ -5,6 +5,7 @@ import {
   ArrowLeft,
   Camera,
   Cast,
+  Keyboard,
   ListVideo,
   Maximize2,
   Settings,
@@ -33,7 +34,7 @@ function TopIcon({
       aria-label={label}
       title={label}
       aria-pressed={active}
-      className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${
+      className={`pointer-events-auto inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 sm:h-9 sm:w-9 ${
         active
           ? 'text-[#ff9800] hover:bg-white/10'
           : dim
@@ -59,6 +60,7 @@ export default function PlayerTopBar({
   screenshotBusy,
   onToggleMute,
   onOpenSettings,
+  onOpenShortcuts,
   onExpand,
   onCloseMini,
 }: {
@@ -74,6 +76,7 @@ export default function PlayerTopBar({
   screenshotBusy?: boolean;
   onToggleMute: () => void;
   onOpenSettings: () => void;
+  onOpenShortcuts: () => void;
   onExpand: () => void;
   onCloseMini: () => void;
 }) {
@@ -108,7 +111,7 @@ export default function PlayerTopBar({
     <div
       inert={!visible}
       aria-hidden={!visible}
-      className={`absolute inset-x-0 top-0 z-30 bg-gradient-to-b from-black/75 via-black/25 to-transparent px-2.5 pb-9 pt-2 transition-opacity duration-200 ${
+      className={`pointer-events-none absolute inset-x-0 top-0 z-30 bg-gradient-to-b from-black/75 via-black/25 to-transparent px-2 pb-2.5 pt-1.5 transition-opacity duration-200 sm:px-2.5 sm:pb-9 sm:pt-2 ${
         visible ? 'opacity-100' : 'pointer-events-none opacity-0'
       }`}
     >
@@ -120,7 +123,7 @@ export default function PlayerTopBar({
           <ListVideo className="h-5 w-5" />
         </TopIcon>
         {/* Arc shows the title centered and muted while the corner icons stay clear. */}
-        <h3 className="pointer-events-none absolute left-1/2 top-1/2 max-w-[48%] -translate-x-1/2 -translate-y-1/2 truncate text-center text-[13px] font-medium text-white/70 md:text-sm">
+        <h3 className="pointer-events-none absolute left-1/2 top-1/2 hidden max-w-[48%] -translate-x-1/2 -translate-y-1/2 truncate text-center text-[13px] font-medium text-white/70 sm:block md:text-sm">
           {title}
         </h3>
         <div className="ml-auto flex shrink-0 items-center gap-0.5">
@@ -148,8 +151,11 @@ export default function PlayerTopBar({
               <Volume2 className="h-[19px] w-[19px]" />
             )}
           </TopIcon>
-          <TopIcon label="Player settings" onClick={onOpenSettings}>
+          <TopIcon label="Player settings (s)" onClick={onOpenSettings}>
             <Settings className="h-[19px] w-[19px]" />
+          </TopIcon>
+          <TopIcon label="Keyboard shortcuts (Shift + ?)" onClick={onOpenShortcuts}>
+            <Keyboard className="h-[19px] w-[19px]" />
           </TopIcon>
         </div>
       </div>

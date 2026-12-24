@@ -3,6 +3,7 @@
 import React, { useCallback, useRef, useState } from 'react';
 import { Film, Play } from 'lucide-react';
 import ArcPlayer from '@/components/player/ArcPlayer';
+import type { PlayerRelatedMovie } from '@/components/player/types';
 import { loadYouTubeApi } from '@/components/player/youtube';
 
 const YT_ID_PATTERN = /^[\w-]{11}$/;
@@ -18,6 +19,11 @@ export default function MoviePlayer({
   watchId,
   poster,
   tags = [],
+  related = [],
+  year,
+  genre,
+  director,
+  stars,
 }: {
   youtubeId: string;
   title: string;
@@ -26,6 +32,12 @@ export default function MoviePlayer({
   watchId?: string;
   poster?: string;
   tags?: string[];
+  /** Related movies (static similarity order; bandit re-ranks on the client). */
+  related?: PlayerRelatedMovie[];
+  year?: string | number;
+  genre?: string;
+  director?: string;
+  stars?: string;
 }) {
   const [session, setSession] = useState<{ key: number; mode: 'movie' | 'trailer' } | null>(
     null,
@@ -40,6 +52,10 @@ export default function MoviePlayer({
     setSession({ key: sessionCounterRef.current, mode });
     // Warm the API during the click gesture so unmuted autoplay is allowed.
     void loadYouTubeApi().catch(() => {});
+    // Move focus off the trigger button so Space toggles playback instead of
+    // re-activating "Watch Online" while the player overlay is open.
+    const active = document.activeElement;
+    if (active instanceof HTMLElement) active.blur();
     window.setTimeout(() => {
       document.getElementById('media-section')?.scrollIntoView({ behavior: 'smooth' });
     }, 100);
@@ -82,6 +98,11 @@ export default function MoviePlayer({
           watchId={watchId}
           poster={poster}
           tags={tags}
+          related={related}
+          year={year}
+          genre={genre}
+          director={director}
+          stars={stars}
           initialMode={session.mode}
           onClose={closePlayer}
         />

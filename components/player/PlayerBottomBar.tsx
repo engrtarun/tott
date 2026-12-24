@@ -51,7 +51,7 @@ function OptionIcon({
       aria-label={label}
       title={label}
       aria-pressed={active}
-      className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${
+      className={`pointer-events-auto inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 sm:h-9 sm:w-9 ${
         active
           ? 'text-[#ff9800] hover:bg-white/10'
           : dim
@@ -236,13 +236,13 @@ export default function PlayerBottomBar({
     <div
       inert={!visible}
       aria-hidden={!visible}
-      className={`absolute inset-x-0 bottom-0 z-30 bg-gradient-to-t from-black/80 via-black/30 to-transparent px-3 pb-2 pt-14 transition-opacity duration-200 ${
-        visible ? 'opacity-100' : 'pointer-events-none opacity-0'
+      className={`pointer-events-none absolute inset-x-0 bottom-0 z-30 bg-gradient-to-t from-black/80 via-black/30 to-transparent px-2 pb-1.5 pt-2 transition-opacity duration-200 sm:px-3 sm:pb-2 sm:pt-14 ${
+        visible ? 'opacity-100' : 'opacity-0'
       }`}
     >
       {/* Arc-style contextual icon row, right aligned above the seekbar. */}
-      <div className="-mr-1.5 mb-1 flex justify-end">
-        <div className="flex items-center gap-0.5 rounded-full border border-white/[0.06] bg-black/80 px-2 py-0.5 backdrop-blur-md sm:gap-1">
+      <div className="-mr-1.5 mb-0.5 flex justify-end sm:mb-1">
+        <div className="pointer-events-auto flex items-center gap-0.5 rounded-full border border-white/[0.06] bg-black/80 px-1.5 py-0.5 backdrop-blur-md sm:gap-1">
           <OptionIcon label="Equalizer" onClick={onOpenEqualizer}>
             <Music className="h-[19px] w-[19px]" />
           </OptionIcon>
@@ -315,7 +315,7 @@ export default function PlayerBottomBar({
             onSeekTo(safeDuration);
           }
         }}
-        className="group/bar relative flex h-6 w-full cursor-pointer touch-none select-none items-center focus-visible:outline-none"
+        className="group/bar pointer-events-auto relative flex h-5 w-full cursor-pointer touch-none select-none items-center focus-visible:outline-none sm:h-6"
       >
         <div className="relative h-[3px] w-full rounded-full bg-white/25 transition-[height] duration-150 group-hover/bar:h-1 group-focus-visible/bar:h-1">
           {bufferedPct > 0 ? (
@@ -367,28 +367,28 @@ export default function PlayerBottomBar({
 
       {/* Times + centered control capsule. */}
       <div className="mt-0.5 flex flex-wrap items-center justify-between gap-y-1 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:items-center">
-        <span className="text-xs font-medium tabular-nums text-white/80">
+        <span className="text-[10px] font-medium tabular-nums text-white/80 sm:text-xs">
           {formatClock(value)}
         </span>
 
         <div className="order-3 flex w-full justify-center sm:order-none sm:w-auto">
-          <div className="flex items-center gap-0.5 rounded-full border border-white/[0.06] bg-[#18191c]/90 p-1 shadow-[0_10px_30px_rgba(0,0,0,0.55)] backdrop-blur-md sm:gap-1">
+          <div className="pointer-events-auto flex items-center gap-0 rounded-full border border-white/[0.06] bg-[#18191c]/90 p-0.5 shadow-[0_10px_30px_rgba(0,0,0,0.55)] backdrop-blur-md sm:gap-1 sm:p-1">
             <button
               type="button"
               onClick={onToggleLock}
               aria-label="Screen lock karein"
               title="Lock controls"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 sm:h-11 sm:w-14"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 sm:h-11 sm:w-14"
             >
               <LockOpen className="h-5 w-5" />
             </button>
-            <span aria-hidden="true" className="h-7 w-px shrink-0 bg-white/10" />
+            <span aria-hidden="true" className="hidden h-7 w-px shrink-0 bg-white/10 sm:block" />
             <button
               type="button"
               onClick={() => onSeekBy(-seekTime)}
               aria-label={`Rewind ${seekTime} seconds`}
               title={`Rewind ${seekTime}s`}
-              className="relative inline-flex h-10 w-10 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 sm:h-11 sm:w-14"
+              className="relative inline-flex h-9 w-9 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 sm:h-11 sm:w-14"
             >
               <RotateCcw className="h-5 w-5 sm:h-[22px] sm:w-[22px]" />
               <span className="absolute translate-y-[1.5px] text-[8px] font-extrabold leading-none">
@@ -401,7 +401,7 @@ export default function PlayerBottomBar({
               disabled={!canPrev}
               aria-label="Previous video"
               title="Previous"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30 sm:h-11 sm:w-14"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30 sm:h-11 sm:w-14"
             >
               <SkipBack className="h-[18px] w-[18px] fill-current sm:h-5 sm:w-5" />
             </button>
@@ -410,7 +410,7 @@ export default function PlayerBottomBar({
               onClick={onTogglePlay}
               aria-label={isPlaying ? 'Pause' : 'Play'}
               title={isPlaying ? 'Pause' : 'Play'}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 sm:h-11 sm:w-14"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 sm:h-11 sm:w-14"
             >
               {isPlaying ? (
                 <Pause className="h-5 w-5 fill-current sm:h-6 sm:w-6" />
@@ -424,7 +424,7 @@ export default function PlayerBottomBar({
               disabled={!canNext}
               aria-label="Next video"
               title="Next"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30 sm:h-11 sm:w-14"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30 sm:h-11 sm:w-14"
             >
               <SkipForward className="h-[18px] w-[18px] fill-current sm:h-5 sm:w-5" />
             </button>
@@ -433,21 +433,21 @@ export default function PlayerBottomBar({
               onClick={() => onSeekBy(seekTime)}
               aria-label={`Forward ${seekTime} seconds`}
               title={`Forward ${seekTime}s`}
-              className="relative inline-flex h-10 w-10 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 sm:h-11 sm:w-14"
+              className="relative inline-flex h-9 w-9 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 sm:h-11 sm:w-14"
             >
               <RotateCw className="h-5 w-5 sm:h-[22px] sm:w-[22px]" />
               <span className="absolute translate-y-[1.5px] text-[8px] font-extrabold leading-none">
                 {seekTime}
               </span>
             </button>
-            <span aria-hidden="true" className="h-7 w-px shrink-0 bg-white/10" />
+            <span aria-hidden="true" className="hidden h-7 w-px shrink-0 bg-white/10 sm:block" />
             <button
               type="button"
               onClick={onToggleFullscreen}
               aria-label={fullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
               title={fullscreen ? 'Exit fullscreen' : 'Fullscreen'}
               aria-pressed={fullscreen}
-              className={`inline-flex h-10 w-10 items-center justify-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 sm:h-11 sm:w-14 ${
+              className={`inline-flex h-9 w-9 items-center justify-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 sm:h-11 sm:w-14 ${
                 fullscreen
                   ? 'text-[#ff9800] hover:bg-white/10'
                   : 'text-white/90 hover:bg-white/10 hover:text-white'
@@ -458,7 +458,7 @@ export default function PlayerBottomBar({
           </div>
         </div>
 
-        <span className="text-right text-xs font-medium tabular-nums text-white/60">
+        <span className="text-right text-[10px] font-medium tabular-nums text-white/60 sm:text-xs">
           {formatClock(safeDuration)}
         </span>
       </div>

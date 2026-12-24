@@ -195,6 +195,8 @@ export default function SearchOverlay({ onClose }: { onClose: () => void }) {
 
       if (event.key === 'Escape') {
         event.preventDefault();
+        // Keep the player's global Escape handler from closing underneath.
+        event.stopPropagation();
         requestClose();
         return;
       }

@@ -18,3 +18,11 @@ export function videoIdFromCatalogId(id: string): string {
 export function catalogPosterFallback(id: string, size: "maxresdefault" | "hqdefault" = "maxresdefault"): string {
   return `https://img.youtube.com/vi/${videoIdFromCatalogId(id)}/${size}.jpg`;
 }
+
+/** Extract a YouTube video id from a watch/short/embed URL (or a bare id). */
+export function youtubeIdFromUrl(value?: string): string {
+  if (!value) return "";
+  const match = value.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
+  if (match) return match[1];
+  return /^[\w-]{11}$/.test(value) ? value : "";
+}

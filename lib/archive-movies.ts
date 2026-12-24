@@ -9,6 +9,7 @@ import { isMovieHidden } from "@/lib/dead-link";
 import { getMovieHealth } from "@/lib/movie-health";
 import { getMongoClient } from "@/lib/mongodb";
 import { loadPublishedQueueMovies } from "@/lib/upcoming-store";
+import { videoIdFromCatalogId, youtubeIdFromUrl } from "@/lib/video-id";
 
 export type ArchiveMovie = {
   id: string;
@@ -20,6 +21,8 @@ export type ArchiveMovie = {
   genre?: string;
   director?: string;
   stars?: string;
+  /** Playable YouTube id resolved from the row's watch URL / video id. */
+  youtubeId?: string;
 };
 
 export async function loadArchiveMovies(): Promise<ArchiveMovie[]> {
@@ -40,6 +43,7 @@ export async function loadArchiveMovies(): Promise<ArchiveMovie[]> {
         genre: m.genre || "TOTT",
         director: m.director || "",
         stars: m.stars || "",
+        youtubeId: youtubeIdFromUrl(m.watchUrl) || undefined,
       }));
     } catch (error) {
       console.error("Failed to fetch movies from DB:", error);
@@ -58,14 +62,20 @@ export async function loadArchiveMovies(): Promise<ArchiveMovie[]> {
       genre: movie.genre || "TOTT",
       director: movie.director || "",
       stars: movie.stars || "",
+      youtubeId: movie.movieVideoId || undefined,
     }));
   } catch (error) {
     console.warn("Published queue movies could not be read:", (error as Error).message);
   }
 
+  const staticMovies: ArchiveMovie[] = jsonMovies.map((movie) => ({
+    ...movie,
+    youtubeId: videoIdFromCatalogId(movie.id),
+  }));
+
   const seen = new Set<string>();
   const merged: ArchiveMovie[] = [];
-  for (const movie of [...dbMovies, ...queueMovies, ...jsonMovies]) {
+  for (const movie of [...dbMovies, ...queueMovies, ...staticMovies]) {
     if (seen.has(movie.id)) continue;
     seen.add(movie.id);
     merged.push(movie);
