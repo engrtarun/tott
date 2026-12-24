@@ -1,5 +1,577 @@
 [
   {
+    "id": "bc24f6fc-7064-4181-94d1-0acef22a90c6",
+    "startedAt": "2026-12-24T11:00:09.194Z",
+    "finishedAt": "2026-12-24T11:00:27.799Z",
+    "trigger": "scheduler",
+    "provider": "openrouter",
+    "model": "openrouter/auto",
+    "status": "ok",
+    "summary": {
+      "total": 18,
+      "kept": 14,
+      "replaced": 0,
+      "pinned": 3,
+      "errors": 0,
+      "added": 1,
+      "removed": 1
+    },
+    "discovery": {
+      "query": "upcoming bollywood movie official trailer 2026 hindi",
+      "found": 10,
+      "added": 1,
+      "skipped": 3,
+      "reason": "nCa4BGy3MJ8: Hindi audio/title not detected"
+    },
+    "artwork": {
+      "generated": 1
+    },
+    "items": [
+      {
+        "id": "maalik-movie",
+        "title": "MAALIK",
+        "action": "pinned",
+        "from": "4tUkrRrXl2Q",
+        "reason": "Pinned slide — never replaced automatically",
+        "rejected": [],
+        "stage": "catalog",
+        "score": 40,
+        "keepReasons": [
+          "Pinned by admin",
+          "Catalogue (Stored stage \"catalog\" (no release date set))",
+          "Audience 81/100: Hindi/Indian audience, action, thriller",
+          "Hype 20/100: No YouTube statistics fetched yet",
+          "Release relevance +0"
+        ]
+      },
+      {
+        "id": "love-aaj-kal-2-movie",
+        "title": "LOVE AAJ KAL 2",
+        "action": "pinned",
+        "from": "4QvqHwH_je8",
+        "reason": "Pinned slide — never replaced automatically",
+        "rejected": [],
+        "stage": "catalog",
+        "score": 38,
+        "keepReasons": [
+          "Pinned by admin",
+          "Catalogue (Stored stage \"catalog\" (no release date set))",
+          "Audience 74/100: Hindi/Indian audience, romance, drama",
+          "Hype 20/100: No YouTube statistics fetched yet",
+          "Release relevance +0"
+        ]
+      },
+      {
+        "id": "an-action-hero-movie",
+        "title": "AN ACTION HERO",
+        "action": "pinned",
+        "from": "vCTt_PnWHPg",
+        "reason": "Pinned slide — never replaced automatically",
+        "rejected": [],
+        "stage": "catalog",
+        "score": 41,
+        "keepReasons": [
+          "Pinned by admin",
+          "Catalogue (Stored stage \"catalog\" (no release date set))",
+          "Audience 83/100: Hindi/Indian audience, action, comedy",
+          "Hype 20/100: No YouTube statistics fetched yet",
+          "Release relevance +0"
+        ]
+      },
+      {
+        "id": "mysaa-movie",
+        "title": "MYSAA",
+        "action": "kept",
+        "from": "gEAcPM_d3kw",
+        "currentScore": 126,
+        "reason": "Current trailer is still valid. Slate: upcoming · score 73 (Upcoming (Stored stage \"upcoming\" (no release date set)))",
+        "rejected": [
+          {
+            "videoId": "",
+            "reason": "No AI candidates and search fallback was skipped"
+          }
+        ],
+        "stage": "upcoming",
+        "score": 73,
+        "keepReasons": [
+          "Upcoming (Stored stage \"upcoming\" (no release date set))",
+          "Audience 65/100: Hindi/Indian audience",
+          "Hype 83/100: 3.2M views, 29.2K likes, trailer is 3d old",
+          "Release relevance +14 (upcoming release)"
+        ]
+      },
+      {
+        "id": "avengers-doomsday-movie",
+        "title": "AVENGERS: DOOMSDAY",
+        "action": "kept",
+        "from": "WwXD5OTlyHg",
+        "currentScore": 120,
+        "reason": "Current trailer is still valid. Slate: upcoming · score 83 (Upcoming (Stored stage \"upcoming\" (no release date set)))",
+        "rejected": [
+          {
+            "videoId": "",
+            "reason": "No AI candidates and search fallback was skipped"
+          }
+        ],
+        "stage": "upcoming",
+        "score": 83,
+        "keepReasons": [
+          "Upcoming (Stored stage \"upcoming\" (no release date set))",
+          "Audience 83/100: Hindi/Indian audience, action, superhero",
+          "Hype 90/100: 36.9M views, 446.4K likes, trailer is 30d old",
+          "Release relevance +14 (upcoming release)"
+        ]
+      },
+      {
+        "id": "call-me-bae-2-series",
+        "title": "CALL ME BAE S2",
+        "action": "kept",
+        "from": "7NvpvLDMDss",
+        "currentScore": 125,
+        "reason": "Current trailer is still valid. Slate: upcoming · score 81 (Upcoming (Stored stage \"upcoming\" (no release date set)))",
+        "rejected": [
+          {
+            "videoId": "",
+            "reason": "No AI candidates and search fallback was skipped"
+          }
+        ],
+        "stage": "upcoming",
+        "score": 81,
+        "keepReasons": [
+          "Upcoming (Stored stage \"upcoming\" (no release date set))",
+          "Audience 79/100: Hindi/Indian audience, comedy, romance",
+          "Hype 88/100: 26.9M views, 13.8K likes, trailer is 17d old",
+          "Release relevance +14 (upcoming release)"
+        ]
+      },
+      {
+        "id": "jumanji-open-world-movie",
+        "title": "JUMANJI: OPEN WORLD",
+        "action": "kept",
+        "from": "70HigVtQ3cU",
+        "currentScore": 120,
+        "reason": "Current trailer is still valid. Slate: upcoming · score 77 (Upcoming (Stored stage \"upcoming\" (no release date set)))",
+        "rejected": [
+          {
+            "videoId": "",
+            "reason": "No AI candidates and search fallback was skipped"
+          }
+        ],
+        "stage": "upcoming",
+        "score": 77,
+        "keepReasons": [
+          "Upcoming (Stored stage \"upcoming\" (no release date set))",
+          "Audience 77/100: Hindi/Indian audience, comedy, fantasy",
+          "Hype 80/100: 6.7M views, 33.6K likes, trailer is 55d old",
+          "Release relevance +14 (upcoming release)"
+        ]
+      },
+      {
+        "id": "love-and-war-movie",
+        "title": "LOVE & WAR",
+        "action": "kept",
+        "from": "Tu2Akm0mWTM",
+        "currentScore": 115,
+        "reason": "Current trailer is still valid. Slate: upcoming · score 83 (Upcoming (Stored stage \"upcoming\" (no release date set)))",
+        "rejected": [
+          {
+            "videoId": "",
+            "reason": "No AI candidates and search fallback was skipped"
+          }
+        ],
+        "stage": "upcoming",
+        "score": 83,
+        "keepReasons": [
+          "Upcoming (Stored stage \"upcoming\" (no release date set))",
+          "Audience 75/100: Hindi/Indian audience, romance, war",
+          "Hype 98/100: 130.1M views, 274.3K likes, trailer is 14d old",
+          "Release relevance +14 (upcoming release)"
+        ]
+      },
+      {
+        "id": "dune-part-three-movie",
+        "title": "DUNE: PART THREE",
+        "action": "kept",
+        "from": "WTBnlP4IRRo",
+        "currentScore": 120,
+        "candidateScore": 118,
+        "reason": "Current trailer is still valid. Best candidate scored 118, not enough to replace 120.. Slate: upcoming · score 74 (Upcoming (Stored stage \"upcoming\" (no release date set)))",
+        "rejected": [
+          {
+            "videoId": "MK6YskZ9jUI",
+            "title": "ड्यून पार्ट थ्री (Dune: Part Three) | Official Hindi Teaser Trailer",
+            "channel": "Warner Bros. India",
+            "reason": "title contains blocked word \"teaser\"; teaser, not a trailer"
+          }
+        ],
+        "proposed": [
+          {
+            "videoId": "mDnQTWJ8l-Y",
+            "confidence": 0.3,
+            "reason": "YouTube search: Warner Bros. India",
+            "source": "search"
+          },
+          {
+            "videoId": "MK6YskZ9jUI",
+            "confidence": 0.3,
+            "reason": "YouTube search: Warner Bros. India",
+            "source": "search"
+          }
+        ],
+        "stage": "upcoming",
+        "score": 74,
+        "keepReasons": [
+          "Upcoming (Stored stage \"upcoming\" (no release date set))",
+          "Audience 74/100: Hindi/Indian audience, sci- fi, adventure",
+          "Hype 75/100: 1.8M views, 17.5K likes, trailer is 57d old",
+          "Release relevance +14 (upcoming release)"
+        ]
+      },
+      {
+        "id": "chor-nikal-ke-bhaga-2-movie",
+        "title": "CHOR NIKAL KE BHAGA 2",
+        "action": "kept",
+        "from": "GdQmEBFxuJg",
+        "currentScore": 115,
+        "reason": "Current trailer is still valid. Slate: upcoming · score 80 (Upcoming (Stored stage \"upcoming\" (no release date set)))",
+        "rejected": [
+          {
+            "videoId": "ZAWynkMEC8I",
+            "title": "Sunny Kaushal’s Shocking Return & Threat To Yami 😱 | Chor Nikal Ke Bhaga 2 | Netflix India",
+            "channel": "Netflix India",
+            "reason": "title does not identify a trailer"
+          },
+          {
+            "videoId": "vHlR-VINCL0",
+            "title": "Ready For Round 2⁉️💎 | Official Teaser | Yami Gautam, Sunny K | Chor Nikal Ke Bhaga 2 | Netflix",
+            "channel": "Netflix India",
+            "reason": "title contains blocked word \"teaser\"; teaser, not a trailer"
+          }
+        ],
+        "proposed": [
+          {
+            "videoId": "ZAWynkMEC8I",
+            "confidence": 0.3,
+            "reason": "YouTube search: Netflix India",
+            "source": "search"
+          },
+          {
+            "videoId": "vHlR-VINCL0",
+            "confidence": 0.3,
+            "reason": "YouTube search: Netflix India",
+            "source": "search"
+          }
+        ],
+        "stage": "upcoming",
+        "score": 80,
+        "keepReasons": [
+          "Upcoming (Stored stage \"upcoming\" (no release date set))",
+          "Audience 75/100: Hindi/Indian audience, thriller, crime",
+          "Hype 90/100: 25.2M views, 39.1K likes, trailer is 19d old",
+          "Release relevance +14 (upcoming release)"
+        ]
+      },
+      {
+        "id": "tokyo-revengers-s4-series",
+        "title": "TOKYO REVENGERS S4",
+        "action": "kept",
+        "from": "J1oK9fvbOKc",
+        "currentScore": 110,
+        "reason": "Current trailer is still valid. Slate: catalog · score 60 (Catalogue (Stored stage \"catalog\" (no release date set)))",
+        "rejected": [
+          {
+            "videoId": "AgPXenjib_I",
+            "title": "Tokyo Revengers S4 In Hindi| #tokyorevengers #season4 #trailer #hindi",
+            "channel": "HitDub Studio",
+            "reason": "duration is too short to be a trailer"
+          }
+        ],
+        "proposed": [
+          {
+            "videoId": "AgPXenjib_I",
+            "confidence": 0.3,
+            "reason": "YouTube search: HitDub Studio",
+            "source": "search"
+          }
+        ],
+        "stage": "catalog",
+        "score": 60,
+        "keepReasons": [
+          "Catalogue (Stored stage \"catalog\" (no release date set))",
+          "Audience 94/100: Hindi/Indian audience, Hindi dubbed, popular foreign-language rail, action, drama",
+          "Hype 57/100: 132.6K views, 1.6K likes, trailer is 215d old",
+          "Release relevance +0"
+        ]
+      },
+      {
+        "id": "hope-movie",
+        "title": "HOPE",
+        "action": "kept",
+        "from": "5zlfPKPmAjM",
+        "currentScore": 115,
+        "reason": "Current trailer is still valid. Slate: catalog · score 64 (Catalogue (Stored stage \"catalog\" (no release date set)))",
+        "rejected": [
+          {
+            "videoId": "zXUdRQPLBjk",
+            "title": "HOPE Official Trailer (2026)",
+            "channel": "Movie Trailers Source",
+            "reason": "channel \"Movie Trailers Source\" is not an approved official channel; Hindi audio/title not detected"
+          },
+          {
+            "videoId": "mYRc2Gl7geY",
+            "title": "HOPE | Official Trailer | In Cinemas Now",
+            "channel": "MUBI",
+            "reason": "channel \"MUBI\" is not an approved official channel; Hindi audio/title not detected"
+          }
+        ],
+        "proposed": [
+          {
+            "videoId": "zXUdRQPLBjk",
+            "confidence": 0.3,
+            "reason": "YouTube search: Movie Trailers Source",
+            "source": "search"
+          },
+          {
+            "videoId": "mYRc2Gl7geY",
+            "confidence": 0.3,
+            "reason": "YouTube search: MUBI",
+            "source": "search"
+          }
+        ],
+        "stage": "catalog",
+        "score": 64,
+        "keepReasons": [
+          "Catalogue (Stored stage \"catalog\" (no release date set))",
+          "Audience 92/100: Hindi/Indian audience, Hindi dubbed, popular foreign-language rail, thriller, sci- fi",
+          "Hype 68/100: 1.9M views, 10.0K likes, trailer is 125d old",
+          "Release relevance +0"
+        ]
+      },
+      {
+        "id": "lovely-runner-series",
+        "title": "LOVELY RUNNER",
+        "action": "kept",
+        "from": "lKjQUFK8cWA",
+        "currentScore": 115,
+        "reason": "Current trailer is still valid. Slate: catalog · score 57 (Catalogue (Stored stage \"catalog\" (no release date set)))",
+        "rejected": [
+          {
+            "videoId": "-RnD-C1e_80",
+            "title": "Lovely Runner - Official Trailer |KoreanDrama In Hindi Dubbed | WeTV Hindi",
+            "channel": "WeTV Hindi",
+            "reason": "channel \"WeTV Hindi\" is not an approved official channel"
+          },
+          {
+            "videoId": "gLc1StIpN0g",
+            "title": "Runner | Official Hindi Trailer",
+            "channel": "MVP Entertainment India",
+            "reason": "channel \"MVP Entertainment India\" is not an approved official channel; title is missing required phrase \"Lovely Runner\""
+          }
+        ],
+        "proposed": [
+          {
+            "videoId": "-RnD-C1e_80",
+            "confidence": 0.3,
+            "reason": "YouTube search: WeTV Hindi",
+            "source": "search"
+          },
+          {
+            "videoId": "gLc1StIpN0g",
+            "confidence": 0.3,
+            "reason": "YouTube search: MVP Entertainment India",
+            "source": "search"
+          }
+        ],
+        "stage": "catalog",
+        "score": 57,
+        "keepReasons": [
+          "Catalogue (Stored stage \"catalog\" (no release date set))",
+          "Audience 91/100: Hindi/Indian audience, Hindi dubbed, popular foreign-language rail, romance, fantasy",
+          "Hype 52/100: 205.8K views, 2.1K likes, trailer is 471d old",
+          "Release relevance +0"
+        ]
+      },
+      {
+        "id": "sunshine-through-the-rain-series",
+        "title": "SUNSHINE THROUGH THE RAIN",
+        "action": "kept",
+        "from": "oFXNZmaq984",
+        "currentScore": 125,
+        "reason": "Current trailer is still valid. Slate: catalog · score 55 (Catalogue (Stored stage \"catalog\" (no release date set)))",
+        "rejected": [
+          {
+            "videoId": "4g5NTMh348s",
+            "title": "Sunshine Through the Rain || official trailer ",
+            "channel": "THE STORY UNTOLD ",
+            "reason": "channel \"THE STORY UNTOLD \" is not an approved official channel; Hindi audio/title not detected"
+          },
+          {
+            "videoId": "u8KXjy0H3uQ",
+            "title": "[Trailer] Sunshine Through The Rain🌦️A Campus Romance Full Of Love, And Sweet Chaos! | New C-Drama",
+            "channel": "柠萌·中国时间 Linmon C-drama",
+            "reason": "channel \"柠萌·中国时间 Linmon C-drama\" is not an approved official channel; Hindi audio/title not detected"
+          }
+        ],
+        "proposed": [
+          {
+            "videoId": "4g5NTMh348s",
+            "confidence": 0.3,
+            "reason": "YouTube search: THE STORY UNTOLD ",
+            "source": "search"
+          },
+          {
+            "videoId": "u8KXjy0H3uQ",
+            "confidence": 0.3,
+            "reason": "YouTube search: 柠萌·中国时间 Linmon C-drama",
+            "source": "search"
+          }
+        ],
+        "stage": "catalog",
+        "score": 55,
+        "keepReasons": [
+          "Catalogue (Stored stage \"catalog\" (no release date set))",
+          "Audience 84/100: Hindi/Indian audience, Hindi dubbed, romance, drama",
+          "Hype 53/100: 55.3K views, trailer is 11d old",
+          "Release relevance +0"
+        ]
+      },
+      {
+        "id": "maatrubhumi-movie",
+        "title": "MAATRUBHUMI",
+        "action": "kept",
+        "from": "fA8-gXDoAk8",
+        "currentScore": 120,
+        "reason": "Current trailer is still valid. Re-verified; no better candidate found.. Slate: catalog · score 68 (Catalogue (Stored stage \"catalog\" (no release date set)))",
+        "rejected": [],
+        "proposed": [
+          {
+            "videoId": "fA8-gXDoAk8",
+            "confidence": 0.99,
+            "reason": "Official Salman Khan Films trailer for Maatrubhumi found in search [youtube.com](https://www.youtube.com/watch?v=fA8-gXDoAk8)",
+            "source": "ai"
+          }
+        ],
+        "stage": "catalog",
+        "score": 68,
+        "keepReasons": [
+          "Catalogue (Stored stage \"catalog\" (no release date set))",
+          "Audience 79/100: Hindi/Indian audience, action, war",
+          "Hype 91/100: 62.0M views, 500.8K likes, trailer is 43d old",
+          "Release relevance +0"
+        ]
+      },
+      {
+        "id": "yeh-prem-mol-liya-movie",
+        "title": "YEH PREM MOL LIYA",
+        "action": "kept",
+        "from": "vdhNar4uxm4",
+        "currentScore": 125,
+        "reason": "Current trailer is still valid. Slate: catalog · score 65 (Catalogue (Stored stage \"catalog\" (no release date set)))",
+        "rejected": [
+          {
+            "videoId": "TF1Xu9yjHqk",
+            "title": "Yeh Prem Mol Liya – Official Trailer | Ayushmann, Sharvari, Sooraj Barjatya | Himesh Reshammiya",
+            "channel": "Desi cine world ",
+            "reason": "channel \"Desi cine world \" is not an approved official channel; duration is too short to be a trailer"
+          },
+          {
+            "videoId": "zFL5a9ou7Fg",
+            "title": "Yeh Prem Mol Liya | Official Trailer | Releasing at PVR INOX on Nov 27!",
+            "channel": "PVR",
+            "reason": "channel \"PVR\" is not an approved official channel"
+          }
+        ],
+        "proposed": [
+          {
+            "videoId": "TF1Xu9yjHqk",
+            "confidence": 0.3,
+            "reason": "YouTube search: Desi cine world ",
+            "source": "search"
+          },
+          {
+            "videoId": "zFL5a9ou7Fg",
+            "confidence": 0.3,
+            "reason": "YouTube search: PVR",
+            "source": "search"
+          }
+        ],
+        "stage": "catalog",
+        "score": 65,
+        "keepReasons": [
+          "Catalogue (Stored stage \"catalog\" (no release date set))",
+          "Audience 75/100: Hindi/Indian audience, romance, family",
+          "Hype 87/100: 49.9M views, 77.8K likes, trailer is 35d old",
+          "Release relevance +0"
+        ]
+      },
+      {
+        "id": "tumm-se-tumm-tak-series",
+        "title": "TUMM SE TUMM TAK",
+        "action": "kept",
+        "from": "eI7JIWD5-ho",
+        "currentScore": 120,
+        "reason": "Current trailer is still valid. Slate: catalog · score 61 (Catalogue (Stored stage \"catalog\" (no release date set)))",
+        "rejected": [
+          {
+            "videoId": "",
+            "reason": "No AI candidates and search fallback was skipped"
+          }
+        ],
+        "stage": "catalog",
+        "score": 61,
+        "keepReasons": [
+          "Catalogue (Stored stage \"catalog\" (no release date set))",
+          "Audience 74/100: Hindi/Indian audience, romance, drama",
+          "Hype 78/100: 1.2M views, 7.5K likes, trailer is 13d old",
+          "Release relevance +0"
+        ]
+      },
+      {
+        "id": "bigg-boss-show",
+        "title": "BIGG BOSS",
+        "action": "removed",
+        "from": "nw5vTPczlr4",
+        "currentScore": 115,
+        "reason": "Current trailer is still valid. Removed from lineup: Lower ranked than new discovery \"GOLMAAL 5\" (75 vs 54); Lineup cap 18 reached",
+        "rejected": [
+          {
+            "videoId": "",
+            "reason": "No AI candidates and search fallback was skipped"
+          }
+        ],
+        "stage": "catalog",
+        "score": 54,
+        "removeReasons": [
+          "Lower ranked than new discovery \"GOLMAAL 5\" (75 vs 54)",
+          "Lineup cap 18 reached"
+        ],
+        "keepReasons": [
+          "Catalogue (Stored stage \"catalog\" (no release date set))",
+          "Audience 68/100: Hindi/Indian audience, drama",
+          "Hype 67/100: 1.3M views, 12.1K likes, trailer is 134d old",
+          "Release relevance +0"
+        ]
+      },
+      {
+        "id": "golmaal-5-movie",
+        "title": "GOLMAAL 5",
+        "action": "added",
+        "to": "k1p_XkC4-70",
+        "stage": "upcoming",
+        "score": 75,
+        "keepReasons": [
+          "Upcoming (Stored stage \"upcoming\" (no release date set))",
+          "Audience 65/100: Hindi/Indian audience",
+          "Hype 87/100: 7.2M views, 62.8K likes, trailer is 5d old",
+          "Release relevance +14 (upcoming release)"
+        ],
+        "reason": "Added by daily auto-discovery: score 75 (upcoming). Upcoming (Stored stage \"upcoming\" (no release date set)); Audience 65/100: Hindi/Indian audience",
+        "rejected": [],
+        "proposed": []
+      }
+    ]
+  },
+  {
     "id": "267e0682-ce02-4bbb-84e3-61936a0cc193",
     "startedAt": "2026-12-24T04:05:46.722Z",
     "finishedAt": "2026-12-24T04:05:50.377Z",
