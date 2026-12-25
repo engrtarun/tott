@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-25T03:30:56.619Z",
   "now": "2026-12-25T03:30:56.619Z",
-  "updatedAt": "2026-12-25T03:31:08.015Z",
-  "expiresAt": "2026-12-25T03:51:08.015Z",
+  "updatedAt": "2026-12-25T03:31:11.947Z",
+  "expiresAt": "2026-12-25T03:51:11.947Z",
   "targetPublishAt": "2026-12-26T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1127,7 +1127,7 @@
       "director": "Anil Sharma",
       "stars": "Sunny Deol, Ameesha Patel"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Gadar: Ek Prem Katha",
       "year": "2001",
@@ -1162,7 +1162,19 @@
         "score": 115
       },
       "description": "Gadar: Ek Prem Katha (2001)\nDirector: Anil Sharma\nSet during the 1947 Partition of India, Gadar: Ek Prem Katha follows Tara Singh, a Sikh truck driver who saves a Muslim girl named Sakina from a violent mob. They fall in love, marry, and have a son, but are separated when Sakina travels to Pakistan and is forcibly detained by her powerful father.\n#gadarmovie#trailer#sunnydeolstatus#viral#trailer#trending#yt #youtube#trending"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "ivgiq0pGCqE",
+        "title": "Gadar: Ek Prem Katha (2001) | Sunny Deol, Ameesha Patel | Full Movie | Superhit Bollywood Film",
+        "channel": "Film City HD",
+        "durationSeconds": 10278,
+        "score": 100
+      },
+      "minutes": 171
+    },
+    "itemId": "up-my2fo0krlramt3-gadar-ek-prem-katha"
   },
   "phase": "candidates"
 }
