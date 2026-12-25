@@ -207,7 +207,7 @@ export default function LiveNews({
     return (
       <section
         id="news-that-matters"
-        className="px-4 md:px-8 pt-8 pb-4 max-w-[1600px] mx-auto"
+        className="px-4 md:px-8 pb-4 max-w-[1600px] mx-auto"
         aria-label="News That Matters"
       >
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">

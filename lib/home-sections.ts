@@ -14,13 +14,22 @@ export type HomeSectionDef = {
   id: string;
   /** Heading shown on the homepage and in the admin order list. */
   label: string;
-  /** Movie tag that feeds this rail. Absent = the Latest Releases grid. */
+  /** Movie tag that feeds this rail. Absent = custom or non-movie section. */
   tag?: string;
+  /**
+   * Where a missing section joins an older saved order: directly after this
+   * section id when present, otherwise just before `latest`. Once the admin
+   * saves an order that includes the section, the saved position wins.
+   */
+  defaultAfter?: string;
 };
 
 export const HOME_SECTIONS: HomeSectionDef[] = [
   { id: "christmas", label: "Ho Ho Ho! Christmas", tag: "Christmas" },
   { id: "hollywood", label: "Popcorn Ready? Hollywood", tag: "Hollywood" },
+  // Live news rail: custom-rendered from the live feed, default below
+  // Popcorn Ready? Hollywood and reorderable from Admin like any other row.
+  { id: "news-that-matters", label: "News That Matters", defaultAfter: "hollywood" },
   { id: "apna-haryana", label: "Apna Haryana", tag: "Haryanvi" },
   { id: "bold-animated-movies", label: "Bold Animated Movies", tag: "Bold Animated" },
   { id: "bollywood-classics", label: "Bollywood Classics", tag: "Bollywood Classics" },
@@ -41,8 +50,9 @@ export function defaultSectionOrder(): string[] {
 /**
  * Merge a saved order with the registry:
  * - ids saved earlier but no longer in the registry are dropped
- * - registry ids missing from the saved order join automatically: they are
- *   inserted just before `latest`, so the Latest Releases strip keeps ending
+ * - registry ids missing from the saved order join automatically: a section
+ *   with `defaultAfter` is inserted directly after that anchor when present,
+ *   otherwise just before `latest`, so the Latest Releases strip keeps ending
  *   the page (a section added after the save needs no migration)
  * - duplicates and non-string entries are ignored
  *
@@ -63,6 +73,12 @@ export function resolveSectionOrder(saved: unknown): string[] {
 
   for (const id of defaults) {
     if (order.includes(id)) continue;
+    const definition = HOME_SECTIONS.find((section) => section.id === id);
+    const anchorAt = definition?.defaultAfter ? order.indexOf(definition.defaultAfter) : -1;
+    if (anchorAt !== -1) {
+      order.splice(anchorAt + 1, 0, id);
+      continue;
+    }
     const latestAt = order.indexOf("latest");
     if (id !== "latest" && latestAt !== -1) {
       order.splice(latestAt, 0, id);
