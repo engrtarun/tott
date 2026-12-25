@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-25T03:30:56.619Z",
   "now": "2026-12-25T03:30:56.619Z",
-  "updatedAt": "2026-12-25T03:34:04.723Z",
-  "expiresAt": "2026-12-25T03:54:04.723Z",
+  "updatedAt": "2026-12-25T03:34:07.069Z",
+  "expiresAt": "2026-12-25T03:54:07.069Z",
   "targetPublishAt": "2026-12-26T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 0,
-      "accepted": 4,
+      "accepted": 5,
       "rejected": 2,
       "published": 0,
       "failed": 0
@@ -89,6 +89,15 @@
         ],
         "trailerVideoId": "tn_2Ie_jtX8",
         "movieVideoId": "KX6xaWY99wQ"
+      },
+      {
+        "title": "Munna Bhai M.B.B.S.",
+        "year": "2003",
+        "action": "scheduled",
+        "reason": "Verified official portrait fallback poster (imdb 780x1108), trailer (score 120) and free/embeddable full movie (156m, score 100)",
+        "poster": "/api/artwork/posters/up-my2fo0krlramt3-munna-bhai-m-b-b-s.jpg",
+        "trailerVideoId": "s1fR0a3xe84",
+        "movieVideoId": "IIxzyVmbdpI"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1205,6 +1214,60 @@
           "score": 90
         }
       }
+    },
+    {
+      "id": "up-my2fo0krlramt3-munna-bhai-m-b-b-s",
+      "title": "Munna Bhai M.B.B.S.",
+      "year": "2003",
+      "description": "Munna Bhai M.B.B.S. (translation: Munna brother M.B.B.S.) is a 2003 Indian Hindi-language comedy drama film written and directed by Rajkumar Hirani in his directorial debut and produced by Vidhu Vinod Chopra under the banner Vinod Chopra Films. It features Sunil Dutt in his final film appearance as the father to his…",
+      "language": "Hindi",
+      "genre": "Comedy",
+      "quality": "1080p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Rajkumar Hirani",
+      "stars": "Sunil Dutt, Sanjay Dutt, Gracy Singh, Arshad Warsi, Boman Irani",
+      "poster": "/api/artwork/posters/up-my2fo0krlramt3-munna-bhai-m-b-b-s.jpg",
+      "trailerVideoId": "s1fR0a3xe84",
+      "movieVideoId": "IIxzyVmbdpI",
+      "publishAt": "2026-12-26T02:30:00.000Z",
+      "preparedAt": "2026-12-25T03:30:56.619Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my2fo0krlramt3-munna-bhai-m-b-b-s.jpg",
+          "source": "imdb",
+          "note": "official imdb 780x1108 portrait poster (quality 82/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 780,
+          "height": 1108,
+          "reference": "https://m.media-amazon.com/images/M/MV5BMDE3ZDYzZDctOWJiYS00MTE5LTk0NzgtOThhZTRmZDQ2ZmFjXkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "s1fR0a3xe84",
+          "title": "Munna Bhai M.B.B.S. Official Re-Release Trailer | Restored in 8K | In Cinemas 11th December 2026",
+          "channel": "B-Town Blockbuster",
+          "durationSeconds": 122,
+          "score": 120
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "IIxzyVmbdpI",
+          "title": "Munna Bhai M.B.B.S. ( full movie) comedy drama (2003) ",
+          "channel": "Allmovies ",
+          "durationSeconds": 9387,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1321,76 +1384,14 @@
     "vc7AZNWvs0M",
     "ybSlPagZ_9k",
     "6a0-dSMWm5g",
-    "I6AbRAKCzGY"
+    "I6AbRAKCzGY",
+    "s1fR0a3xe84",
+    "IIxzyVmbdpI"
   ],
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Munna Bhai M.B.B.S.",
-      "year": "2003",
-      "description": "A lovable gangster enrolls in medical school to fulfill his father's dream.",
-      "language": "Hindi",
-      "genre": "Comedy",
-      "quality": "1080p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Rajkumar Hirani",
-      "stars": "Sanjay Dutt, Arshad Warsi"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Munna Bhai M.B.B.S.",
-      "year": "2003",
-      "description": "Munna Bhai M.B.B.S. (translation: Munna brother M.B.B.S.) is a 2003 Indian Hindi-language comedy drama film written and directed by Rajkumar Hirani in his directorial debut and produced by Vidhu Vinod Chopra under the banner Vinod Chopra Films. It features Sunil Dutt in his final film appearance as the father to his…",
-      "language": "Hindi",
-      "genre": "Comedy",
-      "quality": "1080p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Rajkumar Hirani",
-      "stars": "Sunil Dutt, Sanjay Dutt, Gracy Singh, Arshad Warsi, Boman Irani"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Munna Bhai M.B.B.S.",
-      "year": "2003",
-      "runtimeMinutes": 157,
-      "director": "Rajkumar Hirani",
-      "stars": "Sunil Dutt, Sanjay Dutt, Gracy Singh, Arshad Warsi, Boman Irani",
-      "overview": "Munna Bhai M.B.B.S. (translation: Munna brother M.B.B.S.) is a 2003 Indian Hindi-language comedy drama film written and directed by Rajkumar Hirani in his directorial debut and produced by Vidhu Vinod Chopra under the banner Vinod Chopra Films. It features Sunil Dutt in his final film appearance as the father to his…",
-      "language": "Hindi",
-      "genre": "Soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Munna_Bhai_M.B.B.S.",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/84/Munna_Bhai_M.B.B.S._poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "s1fR0a3xe84",
-        "title": "Munna Bhai M.B.B.S. Official Re-Release Trailer | Restored in 8K | In Cinemas 11th December 2026",
-        "channel": "B-Town Blockbuster",
-        "durationSeconds": 122,
-        "score": 120
-      },
-      "description": "The magic of Jadoo Ki Jhappi is coming back to the big screen! ❤️\n\nGet ready to revisit the world of Munna and Circuit, where friendship knows no bounds, laughter is the best medicine, and a little kindness can make all the difference.\n\nA timeless story filled with laughter, emotions, unforgettable characters and moments that stay with you long after the film ends.\n\nExperience #MunnaBhaiMBBS, directed by Rajkumar Hirani, stunningly restored in 8K resolution with remastered Dolby 5.1 Surround Sou"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "IIxzyVmbdpI",
-        "title": "Munna Bhai M.B.B.S. ( full movie) comedy drama (2003) ",
-        "channel": "Allmovies ",
-        "durationSeconds": 9387,
-        "score": 100
-      },
-      "minutes": 156
-    },
-    "itemId": "up-my2fo0krlramt3-munna-bhai-m-b-b-s"
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
