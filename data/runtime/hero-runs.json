@@ -1,5 +1,80 @@
 [
   {
+    "id": "0c590ec6-1c45-466f-b9c4-43c6ce7f6d4c",
+    "startedAt": "2026-12-25T02:31:01.076Z",
+    "finishedAt": "2026-12-25T02:31:01.750Z",
+    "trigger": "publish",
+    "kind": "movie-audit",
+    "scope": "Movie audit · 8 titles",
+    "provider": "none",
+    "status": "ok",
+    "summary": {
+      "total": 8,
+      "kept": 8,
+      "replaced": 0,
+      "pinned": 0,
+      "errors": 0
+    },
+    "items": [
+      {
+        "id": "up-my1085vy7aivre-kuch-kuch-hota-hai",
+        "title": "Kuch Kuch Hota Hai",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my1085vy7aivre-kabhi-khushi-kabhie-gham",
+        "title": "Kabhi Khushi Kabhie Gham…",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my1085vy7aivre-dil-se",
+        "title": "Dil Se…",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my1085vy7aivre-andaz-apna-apna",
+        "title": "Andaz Apna Apna",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my1085vy7aivre-jo-jeeta-wohi-sikandar",
+        "title": "Jo Jeeta Wohi Sikandar",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my1085vy7aivre-saajan",
+        "title": "Saajan",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my1085vy7aivre-dilwale",
+        "title": "Dilwale",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my1085vy7aivre-ghayal",
+        "title": "Ghayal",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      }
+    ]
+  },
+  {
     "id": "5a7a4e04-bc11-4431-bbe1-5251d95441bb",
     "startedAt": "2026-12-25T01:00:09.371Z",
     "finishedAt": "2026-12-25T01:00:33.915Z",
