@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-25T03:30:56.619Z",
   "now": "2026-12-25T03:30:56.619Z",
-  "updatedAt": "2026-12-25T03:31:55.477Z",
-  "expiresAt": "2026-12-25T03:51:55.477Z",
+  "updatedAt": "2026-12-25T03:32:08.286Z",
+  "expiresAt": "2026-12-25T03:52:08.286Z",
   "targetPublishAt": "2026-12-26T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -55,19 +55,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Devdas",
-      "year": "2002",
-      "description": "A tragic romance of a wealthy heir who spirals into self‑destruction after love is lost.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Sanjay Leela Bhansali",
-      "stars": "Shah Rukh Khan, Aishwarya Rai, Madhuri Dixit"
-    },
     {
       "title": "Swades",
       "year": "2004",
@@ -1009,7 +996,8 @@
   ],
   "processedKeys": [
     "gadarekpremkatha",
-    "humdildechukesanam"
+    "humdildechukesanam",
+    "devdas"
   ],
   "accepted": [
     {
@@ -1180,7 +1168,57 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Devdas",
+      "year": "2002",
+      "description": "A tragic romance of a wealthy heir who spirals into self‑destruction after love is lost.",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "1080p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Sanjay Leela Bhansali",
+      "stars": "Shah Rukh Khan, Aishwarya Rai, Madhuri Dixit"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Devdas",
+      "year": "2002",
+      "description": "Devdas is a 2002 Indian Hindi-language epic historical romance drama directed by Sanjay Leela Bhansali who co-wrote the screenplay with Prakash Ranjit Kapadia adapted from the Bengali-language 1917 novel by Sarat Chandra Chattopadhyay. It stars Shah Rukh Khan, Aishwarya Rai and Madhuri Dixit in lead roles, with Jackie…",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "1080p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Sanjay Leela Bhansali",
+      "stars": "Shah Rukh Khan, Aishwarya Rai, Madhuri Dixit"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Devdas",
+      "year": "2002",
+      "runtimeMinutes": 184,
+      "director": "Sanjay Leela Bhansali",
+      "overview": "Devdas is a 2002 Indian Hindi-language epic historical romance drama directed by Sanjay Leela Bhansali who co-wrote the screenplay with Prakash Ranjit Kapadia adapted from the Bengali-language 1917 novel by Sarat Chandra Chattopadhyay. It stars Shah Rukh Khan, Aishwarya Rai and Madhuri Dixit in lead roles, with Jackie…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Devdas_(2002_Hindi_film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/9a/Devdas_%282002_Hindi_film%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "8tuHQWGMQwY",
+        "title": "Devdas | Official Trailer",
+        "channel": "Eros Universe Movie Preview",
+        "durationSeconds": 128,
+        "score": 120
+      },
+      "description": "Stream & watch back to back Full Movies only on Eros Now - https://goo.gl/GfuYux\n\nCheck out the official trailer of 'Devdas' featuring Shahrukh Khan, Madhuri Dixit, Aishwarya Rai, Jackie Shroff.\n\nDirected By: Sanjay Leela Bhansali\nProduced By: Bharat Shah\nWritten By: Sanjay Leela Bhansali\n\nTo watch more log on to http://www.erosnow.com\nFor all the updates on our movies and more:\nhttps://www.youtube.com/ErosNowMoviesPreview\nhttps://twitter.com/#!/ErosNow\nhttps://www.facebook.com/ErosNow\nhttps://w"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
