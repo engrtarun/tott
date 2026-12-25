@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T02:30:58.278Z",
+  "updatedAt": "2026-12-25T03:46:00.748Z",
   "settings": {
     "autoPrepare": true,
     "autoPublish": true,
@@ -2823,9 +2823,593 @@
       },
       "publishedAt": "2026-12-25T02:30:56.400Z",
       "publishedMovieId": "up-my1085vy7aivre-ghayal"
+    },
+    {
+      "id": "up-my2fo0krlramt3-gadar-ek-prem-katha",
+      "title": "Gadar: Ek Prem Katha",
+      "year": "2001",
+      "description": "Gadar: Ek Prem Katha (transl. Rebellion: A Love Story) is a 2001 Indian Hindi-language epic period action drama film directed by Anil Sharma, based on a story by Shaktimaan Talwar. Set against the backdrop of the Partition of India in 1947, the film stars Sunny Deol and Ameesha Patel in lead roles, Amrish Puri, Vivek…",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "1080p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Anil Sharma",
+      "stars": "Sunny Deol, Ameesha Patel",
+      "poster": "/api/artwork/posters/up-my2fo0krlramt3-gadar-ek-prem-katha.jpg",
+      "trailerVideoId": "vMKQCqhgg8c",
+      "movieVideoId": "ivgiq0pGCqE",
+      "publishAt": "2026-12-26T02:30:00.000Z",
+      "preparedAt": "2026-12-25T03:30:56.619Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my2fo0krlramt3-gadar-ek-prem-katha.jpg",
+          "source": "imdb",
+          "note": "official imdb 1500x1973 portrait poster (quality 70/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 1500,
+          "height": 1973,
+          "reference": "https://m.media-amazon.com/images/M/MV5BZjRlOWMxODAtOGVmNy00MDJkLWIyNTYtNzg4NjBhZGZiNmQ3XkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "vMKQCqhgg8c",
+          "title": "GADAR EK PREM KATHA 2001 MOVIE TRAILER SUNNY DEOL  AMEESHA PATEL AMRISH PURI",
+          "channel": "Amar Kashyap ",
+          "durationSeconds": 52,
+          "score": 115
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "ivgiq0pGCqE",
+          "title": "Gadar: Ek Prem Katha (2001) | Sunny Deol, Ameesha Patel | Full Movie | Superhit Bollywood Film",
+          "channel": "Film City HD",
+          "durationSeconds": 10278,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-my2fo0krlramt3-devdas",
+      "title": "Devdas",
+      "year": "2002",
+      "description": "Devdas is a 2002 Indian Hindi-language epic historical romance drama directed by Sanjay Leela Bhansali who co-wrote the screenplay with Prakash Ranjit Kapadia adapted from the Bengali-language 1917 novel by Sarat Chandra Chattopadhyay. It stars Shah Rukh Khan, Aishwarya Rai and Madhuri Dixit in lead roles, with Jackie…",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "1080p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Sanjay Leela Bhansali",
+      "stars": "Shah Rukh Khan, Aishwarya Rai, Madhuri Dixit",
+      "poster": "/api/artwork/posters/up-my2fo0krlramt3-devdas.jpg",
+      "trailerVideoId": "8tuHQWGMQwY",
+      "movieVideoId": "XG9U_elK3Cw",
+      "publishAt": "2026-12-26T02:30:00.000Z",
+      "preparedAt": "2026-12-25T03:30:56.619Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my2fo0krlramt3-devdas.jpg",
+          "source": "imdb",
+          "note": "official imdb 1055x1528 portrait poster (quality 82/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 1055,
+          "height": 1528,
+          "reference": "https://m.media-amazon.com/images/M/MV5BODM3ZDE2YjQtMTcyMi00NzdhLWEyYzUtMjIwNjFlNDlmNjgzXkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "8tuHQWGMQwY",
+          "title": "Devdas | Official Trailer",
+          "channel": "Eros Universe Movie Preview",
+          "durationSeconds": 128,
+          "score": 120
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "XG9U_elK3Cw",
+          "title": "Devdas (2002) Full Movie in 8K/4K Ultra HD | SRK, Aishwarya & Madhuri | Most Tragic Love Story",
+          "channel": "Eros Universe",
+          "durationSeconds": 10996,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-my2fo0krlramt3-swades",
+      "title": "Swades",
+      "year": "2004",
+      "description": "Swades (transl. Homeland) is a 2004 Indian Hindi-language drama film co-written, directed and produced by Ashutosh Gowariker. The film stars Shah Rukh Khan, Gayatri Joshi, Kishori Ballal, Daya Shankar Pandey, Rajesh Vivek, and Lekh Tandon. The plot was based on two episodes of the series Vaapsi on Zee TV's Yule Love…",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "1080p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Ashutosh Gowariker",
+      "stars": "Shah Rukh Khan Gayatri Joshi Kishori Ballal",
+      "poster": "/api/artwork/posters/up-my2fo0krlramt3-swades.jpg",
+      "trailerVideoId": "vc7AZNWvs0M",
+      "movieVideoId": "ybSlPagZ_9k",
+      "publishAt": "2026-12-26T02:30:00.000Z",
+      "preparedAt": "2026-12-25T03:30:56.619Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my2fo0krlramt3-swades.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from imdb reference (2000x2852)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://m.media-amazon.com/images/M/MV5BOTY3OTBjMGItNzAzMC00MDQ3LTliZjUtMWIyMjk1NDZjNTQ4XkEyXkFqcGc@._V1_.jpg"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "vc7AZNWvs0M",
+          "title": "Swades | Trailer | Now in HD | Shah Rukh Khan, Gayatri Joshi | A film by Ashutosh Gowarikar",
+          "channel": "Red Chillies Entertainment",
+          "durationSeconds": 86,
+          "score": 105
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "ybSlPagZ_9k",
+          "title": "Swades (2004) Full Movie | Shah Rukh Khan | Hindi Movie #Swadesh#SRK#BollywoodMovie#ClassicBollywood",
+          "channel": "MR. HUNK",
+          "durationSeconds": 11711,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-my2fo0krlramt3-chak-de-india",
+      "title": "Chak De! India",
+      "year": "2007",
+      "description": "Chak De! India (transl. Let's go! India) is a 2007 Indian sports film directed by Shimit Amin, written by Jaideep Sahni and produced by Aditya Chopra under the banner of Yash Raj Films. The film stars Shah Rukh Khan as Kabir Khan, the former captain of the India men's national field hockey team. After a disastrous…",
+      "language": "Hindi",
+      "genre": "Sports",
+      "quality": "1080p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Shimit Amin",
+      "stars": "Shah Rukh Khan",
+      "poster": "/api/artwork/posters/up-my2fo0krlramt3-chak-de-india.jpg",
+      "trailerVideoId": "6a0-dSMWm5g",
+      "movieVideoId": "I6AbRAKCzGY",
+      "publishAt": "2026-12-26T02:30:00.000Z",
+      "preparedAt": "2026-12-25T03:30:56.619Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my2fo0krlramt3-chak-de-india.jpg",
+          "source": "imdb",
+          "note": "official imdb 862x1181 portrait poster (quality 82/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 862,
+          "height": 1181,
+          "reference": "https://m.media-amazon.com/images/M/MV5BMjYyOTdmYTYtYjQ4Ni00ZmFiLWJlZjYtZmJkNDI5MmNlNjMyXkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "6a0-dSMWm5g",
+          "title": "Chak De India | Official Trailer | Shah Rukh Khan | Shimit Amin | Sagarika, Vidya, Shilpa, Chitrashi",
+          "channel": "YRF",
+          "durationSeconds": 115,
+          "score": 120
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "I6AbRAKCzGY",
+          "title": "CHAK DE INDIA FULL MOVIE ",
+          "channel": "Gulshan Kumar",
+          "durationSeconds": 8910,
+          "score": 90
+        }
+      }
+    },
+    {
+      "id": "up-my2fo0krlramt3-munna-bhai-m-b-b-s",
+      "title": "Munna Bhai M.B.B.S.",
+      "year": "2003",
+      "description": "Munna Bhai M.B.B.S. (translation: Munna brother M.B.B.S.) is a 2003 Indian Hindi-language comedy drama film written and directed by Rajkumar Hirani in his directorial debut and produced by Vidhu Vinod Chopra under the banner Vinod Chopra Films. It features Sunil Dutt in his final film appearance as the father to his…",
+      "language": "Hindi",
+      "genre": "Comedy",
+      "quality": "1080p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Rajkumar Hirani",
+      "stars": "Sunil Dutt, Sanjay Dutt, Gracy Singh, Arshad Warsi, Boman Irani",
+      "poster": "/api/artwork/posters/up-my2fo0krlramt3-munna-bhai-m-b-b-s.jpg",
+      "trailerVideoId": "s1fR0a3xe84",
+      "movieVideoId": "IIxzyVmbdpI",
+      "publishAt": "2026-12-26T02:30:00.000Z",
+      "preparedAt": "2026-12-25T03:30:56.619Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my2fo0krlramt3-munna-bhai-m-b-b-s.jpg",
+          "source": "imdb",
+          "note": "official imdb 780x1108 portrait poster (quality 82/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 780,
+          "height": 1108,
+          "reference": "https://m.media-amazon.com/images/M/MV5BMDE3ZDYzZDctOWJiYS00MTE5LTk0NzgtOThhZTRmZDQ2ZmFjXkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "s1fR0a3xe84",
+          "title": "Munna Bhai M.B.B.S. Official Re-Release Trailer | Restored in 8K | In Cinemas 11th December 2026",
+          "channel": "B-Town Blockbuster",
+          "durationSeconds": 122,
+          "score": 120
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "IIxzyVmbdpI",
+          "title": "Munna Bhai M.B.B.S. ( full movie) comedy drama (2003) ",
+          "channel": "Allmovies ",
+          "durationSeconds": 9387,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-my2fo0krlramt3-shree-420",
+      "title": "Shree 420",
+      "year": "1955",
+      "description": "Shree 420 (also spelled as Shri 420; transl. Mr. 420) is a 1955 Indian Hindi comedy-drama film directed and produced by Raj Kapoor from a story written by Khwaja Ahmad Abbas whose use of Shree with the negative connotations of 420 caused controversy. The film stars Nargis, Nadira, and Kapoor. The number 420 refers to…",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Raj Kapoor",
+      "stars": "Raj Kapoor Nargis Nadira",
+      "poster": "/api/artwork/posters/up-my2fo0krlramt3-shree-420.jpg",
+      "trailerVideoId": "HLrNsz5kp2w",
+      "movieVideoId": "svk_BaUMPN0",
+      "publishAt": "2026-12-26T02:30:00.000Z",
+      "preparedAt": "2026-12-25T03:30:56.619Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my2fo0krlramt3-shree-420.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (256x390)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/7/7a/Shree420Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "HLrNsz5kp2w",
+          "title": "Unseen Trailers | Shree 420(1955) | Hindi Old Classic Movie Trailer | Raj Kapoor, Nargis",
+          "channel": "Eagle Home Entertainments",
+          "durationSeconds": 178,
+          "score": 115
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "svk_BaUMPN0",
+          "title": "Raj Kapoor जी की Death Anniversary Special | श्री - Shree 420 (1955) Full Hindi Movie | Nargis",
+          "channel": "Filmy Drama",
+          "durationSeconds": 10489,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-my2fo0krlramt3-madhumati",
+      "title": "Madhumati",
+      "year": "1958",
+      "description": "Madhumati is a 1958 Indian Hindi-language paranormal romance film directed and produced by Bimal Roy, with a story and screenplay written by Ritwik Ghatak. The film stars Vyjayanthimala and Dilip Kumar in the lead roles, with Pran and Johnny Walker in supporting roles. The plot focuses on Anand, a modern man who falls…",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Bimal Roy",
+      "stars": "Vyjayanthimala Dilip Kumar Pran Johnny Walker",
+      "poster": "/api/artwork/posters/up-my2fo0krlramt3-madhumati.jpg",
+      "trailerVideoId": "E2Yk8yfK2aY",
+      "movieVideoId": "npzmxtq79XE",
+      "publishAt": "2026-12-26T02:30:00.000Z",
+      "preparedAt": "2026-12-25T03:30:56.619Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my2fo0krlramt3-madhumati.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from imdb reference (1080x1456)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://m.media-amazon.com/images/M/MV5BMmZhOTdlZjUtNmMwNC00NTRlLTgyZGQtZDA3MTJkNjIwOTI5XkEyXkFqcGc@._V1_.jpg"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "E2Yk8yfK2aY",
+          "title": "#Madhumati (Official Trailer) | मधुमती - #Aamrapali Dubey | Rakesh Babu | Dhiraj Thakur | PRA Films",
+          "channel": "PRA Films",
+          "durationSeconds": 258,
+          "score": 120
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "npzmxtq79XE",
+          "title": "Madhumati, 1958 | Full Colorized Hindi Movie",
+          "channel": "Vibrant Heritage",
+          "durationSeconds": 9971,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-my2fo0krlramt3-guide",
+      "title": "Guide",
+      "year": "1965",
+      "description": "Guide (titled as The Guide in the English version) is a 1965 Indian bilingual romantic drama film directed by Vijay Anand and produced by Dev Anand, who co-starred in the film with Waheeda Rehman. Based on R. K. Narayan's 1958 novel The Guide, the film narrates the story of Raju (Anand), a freelance tour guide and…",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Vijay Anand",
+      "stars": "{{Plainlist| * Dev Anand * Waheeda Rehman",
+      "poster": "/api/artwork/posters/up-my2fo0krlramt3-guide.jpg",
+      "trailerVideoId": "IyIuXMCjQMk",
+      "movieVideoId": "lQ-OEq0k75c",
+      "publishAt": "2026-12-26T02:30:00.000Z",
+      "preparedAt": "2026-12-25T03:30:56.619Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my2fo0krlramt3-guide.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from imdb reference (1024x1536)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://m.media-amazon.com/images/M/MV5BYjlhNWRjY2UtYjlmNC00NzFiLWFiZTQtNmU3NTBkNmQ5N2JiXkEyXkFqcGc@._V1_.jpg"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "IyIuXMCjQMk",
+          "title": "Guide - 1965 - गाइड l Bollywood Classic Colour Movie Trailer l Dev Anand , Waheeda Rehman",
+          "channel": "Gold Vintage",
+          "durationSeconds": 54,
+          "score": 115
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "lQ-OEq0k75c",
+          "title": "Guide (1965) Full Movie | Dev Anand & Waheeda Rehman | Evergreen Bollywood Classic",
+          "channel": "Shemaroo Movies",
+          "durationSeconds": 10013,
+          "score": 100
+        }
+      }
     }
   ],
   "runs": [
+    {
+      "id": "my2fo0kr-16n0kd",
+      "kind": "prepare",
+      "startedAt": "2026-12-25T03:30:56.619Z",
+      "finishedAt": "2026-12-25T03:45:59.331Z",
+      "trigger": "cron",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "targetPublishAt": "2026-12-26T02:30:00.000Z",
+      "status": "ok",
+      "summary": {
+        "requested": 8,
+        "proposed": 15,
+        "accepted": 8,
+        "rejected": 5,
+        "published": 0,
+        "failed": 0
+      },
+      "items": [
+        {
+          "title": "Gadar: Ek Prem Katha",
+          "year": "2001",
+          "action": "scheduled",
+          "reason": "Verified official portrait fallback poster (imdb 1500x1973), trailer (score 115) and free/embeddable full movie (171m, score 100)",
+          "poster": "/api/artwork/posters/up-my2fo0krlramt3-gadar-ek-prem-katha.jpg",
+          "trailerVideoId": "vMKQCqhgg8c",
+          "movieVideoId": "ivgiq0pGCqE"
+        },
+        {
+          "title": "Hum Dil De Chuke Sanam",
+          "year": "1999",
+          "action": "rejected",
+          "reason": "Asset gate rejected: wikipedia 264x376 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; poster URL is missing or not a safe https/local path",
+          "trailerVideoId": "woc3b6Leszs",
+          "movieVideoId": "_eCaEahivwg",
+          "failures": [
+            "wikipedia 264x376 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is",
+            "poster URL is missing or not a safe https/local path"
+          ]
+        },
+        {
+          "title": "Devdas",
+          "year": "2002",
+          "action": "scheduled",
+          "reason": "Verified official portrait fallback poster (imdb 1055x1528), trailer (score 120) and free/embeddable full movie (183m, score 100)",
+          "poster": "/api/artwork/posters/up-my2fo0krlramt3-devdas.jpg",
+          "trailerVideoId": "8tuHQWGMQwY",
+          "movieVideoId": "XG9U_elK3Cw"
+        },
+        {
+          "title": "Swades",
+          "year": "2004",
+          "action": "scheduled",
+          "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 105) and free/embeddable full movie (195m, score 100)",
+          "poster": "/api/artwork/posters/up-my2fo0krlramt3-swades.jpg",
+          "trailerVideoId": "vc7AZNWvs0M",
+          "movieVideoId": "ybSlPagZ_9k"
+        },
+        {
+          "title": "Chak De! India",
+          "year": "2007",
+          "action": "scheduled",
+          "reason": "Verified official portrait fallback poster (imdb 862x1181), trailer (score 120) and free/embeddable full movie (149m, score 90)",
+          "poster": "/api/artwork/posters/up-my2fo0krlramt3-chak-de-india.jpg",
+          "trailerVideoId": "6a0-dSMWm5g",
+          "movieVideoId": "I6AbRAKCzGY"
+        },
+        {
+          "title": "Taare Zameen Par",
+          "year": "2007",
+          "action": "rejected",
+          "reason": "Asset gate rejected: wikipedia 258x387 ref (quality 58): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; poster URL is missing or not a safe https/local path",
+          "trailerVideoId": "tn_2Ie_jtX8",
+          "movieVideoId": "KX6xaWY99wQ",
+          "failures": [
+            "wikipedia 258x387 ref (quality 58): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is",
+            "poster URL is missing or not a safe https/local path"
+          ]
+        },
+        {
+          "title": "Munna Bhai M.B.B.S.",
+          "year": "2003",
+          "action": "scheduled",
+          "reason": "Verified official portrait fallback poster (imdb 780x1108), trailer (score 120) and free/embeddable full movie (156m, score 100)",
+          "poster": "/api/artwork/posters/up-my2fo0krlramt3-munna-bhai-m-b-b-s.jpg",
+          "trailerVideoId": "s1fR0a3xe84",
+          "movieVideoId": "IIxzyVmbdpI"
+        },
+        {
+          "title": "Dhoom",
+          "year": "2004",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie Yi5odjPEWBI: upload description admits it is not the full movie (\"this is not a full movie\")",
+          "trailerVideoId": "rl1A9FNHmqc",
+          "failures": [
+            "movie Yi5odjPEWBI: upload description admits it is not the full movie (\"this is not a full movie\")",
+            "movie l-6TTlCCjYw: upload description admits it is not the full movie (\"this is not a full movie\")",
+            "movie dP4lbhaYrFc: runtime 0m is too short for a feature film (>=45m required); runtime 0m is 0% of the verified 129m film runtime; too short to be a full movie",
+            "movie -DfNnice5m4: upload title has no explicit Full Movie marker",
+            "movie mE2mflHQKsU: upload title has no explicit Full Movie marker",
+            "movie CC2ik2GZ2SY: upload title has no explicit Full Movie marker"
+          ]
+        },
+        {
+          "title": "Dil To Pagal Hai",
+          "year": "1997",
+          "action": "rejected",
+          "reason": "Asset gate rejected: imdb 300x400 ref (quality 52): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 259x385 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen b",
+          "trailerVideoId": "BdhPleFcEJ0",
+          "movieVideoId": "Z3lgDZ-latI",
+          "failures": [
+            "imdb 300x400 ref (quality 52): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 259x385 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is",
+            "poster URL is missing or not a safe https/local path"
+          ]
+        },
+        {
+          "title": "Mujhse Dosti Karoge!",
+          "year": "2002",
+          "action": "rejected",
+          "reason": "Asset gate rejected: wikipedia 220x301 ref (quality 58): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; imdb 300x400 ref (quality 52): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen b",
+          "trailerVideoId": "iiASLxg4FMs",
+          "movieVideoId": "mi6pGnYBJPk",
+          "failures": [
+            "wikipedia 220x301 ref (quality 58): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; imdb 300x400 ref (quality 52): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is",
+            "poster URL is missing or not a safe https/local path"
+          ]
+        },
+        {
+          "title": "Shree 420",
+          "year": "1955",
+          "action": "scheduled",
+          "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 115) and free/embeddable full movie (175m, score 100)",
+          "poster": "/api/artwork/posters/up-my2fo0krlramt3-shree-420.jpg",
+          "trailerVideoId": "HLrNsz5kp2w",
+          "movieVideoId": "svk_BaUMPN0"
+        },
+        {
+          "title": "Madhumati",
+          "year": "1958",
+          "action": "scheduled",
+          "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 120) and free/embeddable full movie (166m, score 100)",
+          "poster": "/api/artwork/posters/up-my2fo0krlramt3-madhumati.jpg",
+          "trailerVideoId": "E2Yk8yfK2aY",
+          "movieVideoId": "npzmxtq79XE"
+        },
+        {
+          "title": "Guide",
+          "year": "1965",
+          "action": "scheduled",
+          "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 115) and free/embeddable full movie (167m, score 100)",
+          "poster": "/api/artwork/posters/up-my2fo0krlramt3-guide.jpg",
+          "trailerVideoId": "IyIuXMCjQMk",
+          "movieVideoId": "lQ-OEq0k75c"
+        }
+      ]
+    },
     {
       "id": "my2diumo-ui4ooz",
       "kind": "publish",
@@ -6733,27 +7317,6 @@
           "movieVideoId": "VSuF_hK3qMI"
         }
       ]
-    },
-    {
-      "id": "mxr3txlp-qnr7xo",
-      "kind": "prepare",
-      "startedAt": "2026-12-17T05:14:09.373Z",
-      "finishedAt": "2026-12-17T05:14:20.617Z",
-      "trigger": "workflow-dispatch",
-      "provider": "groq",
-      "model": "openai/gpt-oss-120b",
-      "targetPublishAt": "2026-12-18T02:30:00.000Z",
-      "status": "error",
-      "summary": {
-        "requested": 2,
-        "proposed": 0,
-        "accepted": 0,
-        "rejected": 0,
-        "published": 0,
-        "failed": 0
-      },
-      "providerError": "Planner returned no new usable titles.",
-      "items": []
     }
   ]
 }
