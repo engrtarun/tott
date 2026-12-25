@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-25T03:30:56.619Z",
   "now": "2026-12-25T03:30:56.619Z",
-  "updatedAt": "2026-12-25T03:33:04.417Z",
-  "expiresAt": "2026-12-25T03:53:04.417Z",
+  "updatedAt": "2026-12-25T03:33:06.717Z",
+  "expiresAt": "2026-12-25T03:53:06.717Z",
   "targetPublishAt": "2026-12-26T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 0,
-      "accepted": 3,
+      "accepted": 4,
       "rejected": 1,
       "published": 0,
       "failed": 0
@@ -68,6 +68,15 @@
         "poster": "/api/artwork/posters/up-my2fo0krlramt3-swades.jpg",
         "trailerVideoId": "vc7AZNWvs0M",
         "movieVideoId": "ybSlPagZ_9k"
+      },
+      {
+        "title": "Chak De! India",
+        "year": "2007",
+        "action": "scheduled",
+        "reason": "Verified official portrait fallback poster (imdb 862x1181), trailer (score 120) and free/embeddable full movie (149m, score 90)",
+        "poster": "/api/artwork/posters/up-my2fo0krlramt3-chak-de-india.jpg",
+        "trailerVideoId": "6a0-dSMWm5g",
+        "movieVideoId": "I6AbRAKCzGY"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1154,6 +1163,60 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-my2fo0krlramt3-chak-de-india",
+      "title": "Chak De! India",
+      "year": "2007",
+      "description": "Chak De! India (transl. Let's go! India) is a 2007 Indian sports film directed by Shimit Amin, written by Jaideep Sahni and produced by Aditya Chopra under the banner of Yash Raj Films. The film stars Shah Rukh Khan as Kabir Khan, the former captain of the India men's national field hockey team. After a disastrous…",
+      "language": "Hindi",
+      "genre": "Sports",
+      "quality": "1080p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Shimit Amin",
+      "stars": "Shah Rukh Khan",
+      "poster": "/api/artwork/posters/up-my2fo0krlramt3-chak-de-india.jpg",
+      "trailerVideoId": "6a0-dSMWm5g",
+      "movieVideoId": "I6AbRAKCzGY",
+      "publishAt": "2026-12-26T02:30:00.000Z",
+      "preparedAt": "2026-12-25T03:30:56.619Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my2fo0krlramt3-chak-de-india.jpg",
+          "source": "imdb",
+          "note": "official imdb 862x1181 portrait poster (quality 82/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 862,
+          "height": 1181,
+          "reference": "https://m.media-amazon.com/images/M/MV5BMjYyOTdmYTYtYjQ4Ni00ZmFiLWJlZjYtZmJkNDI5MmNlNjMyXkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "6a0-dSMWm5g",
+          "title": "Chak De India | Official Trailer | Shah Rukh Khan | Shimit Amin | Sagarika, Vidya, Shilpa, Chitrashi",
+          "channel": "YRF",
+          "durationSeconds": 115,
+          "score": 120
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "I6AbRAKCzGY",
+          "title": "CHAK DE INDIA FULL MOVIE ",
+          "channel": "Gulshan Kumar",
+          "durationSeconds": 8910,
+          "score": 90
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1268,75 +1331,14 @@
     "8tuHQWGMQwY",
     "XG9U_elK3Cw",
     "vc7AZNWvs0M",
-    "ybSlPagZ_9k"
+    "ybSlPagZ_9k",
+    "6a0-dSMWm5g",
+    "I6AbRAKCzGY"
   ],
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Chak De! India",
-      "year": "2007",
-      "description": "A disgraced hockey player coaches a women's team to win the World Cup.",
-      "language": "Hindi",
-      "genre": "Sports",
-      "quality": "1080p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Shimit Amin",
-      "stars": "Shah Rukh Khan, Vidya Malvade"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Chak De! India",
-      "year": "2007",
-      "description": "Chak De! India (transl. Let's go! India) is a 2007 Indian sports film directed by Shimit Amin, written by Jaideep Sahni and produced by Aditya Chopra under the banner of Yash Raj Films. The film stars Shah Rukh Khan as Kabir Khan, the former captain of the India men's national field hockey team. After a disastrous…",
-      "language": "Hindi",
-      "genre": "Sports",
-      "quality": "1080p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Shimit Amin",
-      "stars": "Shah Rukh Khan"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Chak De! India",
-      "year": "2007",
-      "runtimeMinutes": 149,
-      "director": "Shimit Amin",
-      "stars": "Shah Rukh Khan",
-      "overview": "Chak De! India (transl. Let's go! India) is a 2007 Indian sports film directed by Shimit Amin, written by Jaideep Sahni and produced by Aditya Chopra under the banner of Yash Raj Films. The film stars Shah Rukh Khan as Kabir Khan, the former captain of the India men's national field hockey team. After a disastrous loss…",
-      "language": "Hindi English",
-      "url": "https://en.wikipedia.org/wiki/Chak_De!_India",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/0/0c/Chak_De%21_India.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "6a0-dSMWm5g",
-        "title": "Chak De India | Official Trailer | Shah Rukh Khan | Shimit Amin | Sagarika, Vidya, Shilpa, Chitrashi",
-        "channel": "YRF",
-        "durationSeconds": 115,
-        "score": 120
-      },
-      "description": "Kabir Khan, the coach of Indian National Women's Hockey Team is set out with a dream to make his team emerge victorious against all odds & win the world cup. Watch the 'Chak De India' - Trailer.\n► Subscribe Now: https://goo.gl/xs3mrY 🔔 Stay updated!\n#YRFnewreleases - https://www.youtube.com/playlist?list=PLCB05E03DA939D484\n\nStay in the filmy loop:\n► Like us on Facebook: Facebook/yrf \n► Follow us on X: x.com/yrf\n► Follow us on Instagram: Instagram/yrf\n► Visit us on: yashrajfilms.com\n\n🎬 Movie Cr"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "I6AbRAKCzGY",
-        "title": "CHAK DE INDIA FULL MOVIE ",
-        "channel": "Gulshan Kumar",
-        "durationSeconds": 8910,
-        "score": 90
-      },
-      "minutes": 149
-    },
-    "itemId": "up-my2fo0krlramt3-chak-de-india"
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
