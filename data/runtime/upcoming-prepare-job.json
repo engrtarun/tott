@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-25T03:30:56.619Z",
   "now": "2026-12-25T03:30:56.619Z",
-  "updatedAt": "2026-12-25T03:36:41.326Z",
-  "expiresAt": "2026-12-25T03:56:41.326Z",
+  "updatedAt": "2026-12-25T03:36:43.620Z",
+  "expiresAt": "2026-12-25T03:56:43.620Z",
   "targetPublishAt": "2026-12-26T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 0,
-      "accepted": 5,
+      "accepted": 6,
       "rejected": 5,
       "published": 0,
       "failed": 0
@@ -137,6 +137,15 @@
         ],
         "trailerVideoId": "iiASLxg4FMs",
         "movieVideoId": "mi6pGnYBJPk"
+      },
+      {
+        "title": "Shree 420",
+        "year": "1955",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 115) and free/embeddable full movie (175m, score 100)",
+        "poster": "/api/artwork/posters/up-my2fo0krlramt3-shree-420.jpg",
+        "trailerVideoId": "HLrNsz5kp2w",
+        "movieVideoId": "svk_BaUMPN0"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1259,6 +1268,59 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-my2fo0krlramt3-shree-420",
+      "title": "Shree 420",
+      "year": "1955",
+      "description": "Shree 420 (also spelled as Shri 420; transl. Mr. 420) is a 1955 Indian Hindi comedy-drama film directed and produced by Raj Kapoor from a story written by Khwaja Ahmad Abbas whose use of Shree with the negative connotations of 420 caused controversy. The film stars Nargis, Nadira, and Kapoor. The number 420 refers to…",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Raj Kapoor",
+      "stars": "Raj Kapoor Nargis Nadira",
+      "poster": "/api/artwork/posters/up-my2fo0krlramt3-shree-420.jpg",
+      "trailerVideoId": "HLrNsz5kp2w",
+      "movieVideoId": "svk_BaUMPN0",
+      "publishAt": "2026-12-26T02:30:00.000Z",
+      "preparedAt": "2026-12-25T03:30:56.619Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my2fo0krlramt3-shree-420.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (256x390)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/7/7a/Shree420Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "HLrNsz5kp2w",
+          "title": "Unseen Trailers | Shree 420(1955) | Hindi Old Classic Movie Trailer | Raj Kapoor, Nargis",
+          "channel": "Eagle Home Entertainments",
+          "durationSeconds": 178,
+          "score": 115
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "svk_BaUMPN0",
+          "title": "Raj Kapoor जी की Death Anniversary Special | श्री - Shree 420 (1955) Full Hindi Movie | Nargis",
+          "channel": "Filmy Drama",
+          "durationSeconds": 10489,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1377,75 +1439,14 @@
     "6a0-dSMWm5g",
     "I6AbRAKCzGY",
     "s1fR0a3xe84",
-    "IIxzyVmbdpI"
+    "IIxzyVmbdpI",
+    "HLrNsz5kp2w",
+    "svk_BaUMPN0"
   ],
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Shree 420",
-      "year": "1955",
-      "description": "A naive village boy arrives in Bombay and gets entangled in urban deceit.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Raj Kapoor",
-      "stars": "Raj Kapoor, Nargis"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Shree 420",
-      "year": "1955",
-      "description": "Shree 420 (also spelled as Shri 420; transl. Mr. 420) is a 1955 Indian Hindi comedy-drama film directed and produced by Raj Kapoor from a story written by Khwaja Ahmad Abbas whose use of Shree with the negative connotations of 420 caused controversy. The film stars Nargis, Nadira, and Kapoor. The number 420 refers to…",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Raj Kapoor",
-      "stars": "Raj Kapoor Nargis Nadira"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Shree 420",
-      "year": "1955",
-      "runtimeMinutes": 168,
-      "director": "Raj Kapoor",
-      "stars": "Raj Kapoor Nargis Nadira",
-      "overview": "Shree 420 (also spelled as Shri 420; transl. Mr. 420) is a 1955 Indian Hindi comedy-drama film directed and produced by Raj Kapoor from a story written by Khwaja Ahmad Abbas whose use of Shree with the negative connotations of 420 caused controversy. The film stars Nargis, Nadira, and Kapoor. The number 420 refers to…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Shree_420",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/7a/Shree420Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "HLrNsz5kp2w",
-        "title": "Unseen Trailers | Shree 420(1955) | Hindi Old Classic Movie Trailer | Raj Kapoor, Nargis",
-        "channel": "Eagle Home Entertainments",
-        "durationSeconds": 178,
-        "score": 115
-      },
-      "description": "Watch : Unseen Trailers | Shree 420 1955 | Hindi Old Classic Movie Trailer | Raj Kapoor, Nargis | Hd Trailer\n\nShree 420 1955 Hindi Old Classic Movie Trailer Starring Raj Kapoor,Nargis,Nadira Music by Shankar-Jaikishan, Directed by Raj Kapoor, Produced by Raj Kapoor, Released 16 September 1955.\n\nSubscribe to \"EAGLE HOME ENTERTAINMENT \" Channels \n\n►Eagle Music Official - https://goo.gl/xaysev \n►Eagle Hindi Movies - https://goo.gl/kzFGes\n►Eagle Comedy - https://goo.gl/6byHWQ\n►Eagle Bhojpuri Movies "
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "svk_BaUMPN0",
-        "title": "Raj Kapoor जी की Death Anniversary Special | श्री - Shree 420 (1955) Full Hindi Movie | Nargis",
-        "channel": "Filmy Drama",
-        "durationSeconds": 10489,
-        "score": 100
-      },
-      "minutes": 175
-    },
-    "itemId": "up-my2fo0krlramt3-shree-420"
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
