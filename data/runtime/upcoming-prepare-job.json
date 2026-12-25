@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-25T03:30:56.619Z",
   "now": "2026-12-25T03:30:56.619Z",
-  "updatedAt": "2026-12-25T03:35:54.712Z",
-  "expiresAt": "2026-12-25T03:55:54.712Z",
+  "updatedAt": "2026-12-25T03:35:56.962Z",
+  "expiresAt": "2026-12-25T03:55:56.962Z",
   "targetPublishAt": "2026-12-26T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 0,
       "accepted": 5,
-      "rejected": 4,
+      "rejected": 5,
       "published": 0,
       "failed": 0
     },
@@ -125,6 +125,18 @@
         ],
         "trailerVideoId": "BdhPleFcEJ0",
         "movieVideoId": "Z3lgDZ-latI"
+      },
+      {
+        "title": "Mujhse Dosti Karoge!",
+        "year": "2002",
+        "action": "rejected",
+        "reason": "Asset gate rejected: wikipedia 220x301 ref (quality 58): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; imdb 300x400 ref (quality 52): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "wikipedia 220x301 ref (quality 58): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; imdb 300x400 ref (quality 52): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "iiASLxg4FMs",
+        "movieVideoId": "mi6pGnYBJPk"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1382,70 +1394,7 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Mujhse Dosti Karoge!",
-      "year": "2002",
-      "description": "Two childhood friends reunite years later, discovering love and misunderstandings.",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "1080p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Kunal Kohli",
-      "stars": "Hrithik Roshan, Rani Mukerji, Kareena Kapoor"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Mujhse Dosti Karoge!",
-      "year": "2002",
-      "description": "Mujhse Dosti Karoge! (transl. Will You Be My Friend!) is a 2002 Indian Hindi-language romantic comedy drama film written and directed by Kunal Kohli in his directorial debut, and produced by Yash Chopra under the Yash Raj Films banner. The film stars Hrithik Roshan, Rani Mukerji, Kareena Kapoor, and Uday Chopra. Set…",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "1080p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Kunal Kohli",
-      "stars": "Hrithik Roshan, Rani Mukerji, Kareena Kapoor"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Mujhse Dosti Karoge!",
-      "year": "2002",
-      "runtimeMinutes": 148,
-      "director": "Kunal Kohli",
-      "overview": "Mujhse Dosti Karoge! (transl. Will You Be My Friend!) is a 2002 Indian Hindi-language romantic comedy drama film written and directed by Kunal Kohli in his directorial debut, and produced by Yash Chopra under the Yash Raj Films banner. The film stars Hrithik Roshan, Rani Mukerji, Kareena Kapoor, and Uday Chopra. Set…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Mujhse_Dosti_Karoge!",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/ab/Mujhse_Dosti_Karoge_Film_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "iiASLxg4FMs",
-        "title": "Mujhse Dosti Karoge | Official Trailer | Hrithik Roshan | Kareena Kapoor | Rani Mukerji",
-        "channel": "YRF",
-        "durationSeconds": 61,
-        "score": 120
-      },
-      "description": "#YRFnewreleases - https://www.youtube.com/playlist?list=PLCB05E03DA939D484\n► Subscribe Now: https://goo.gl/xs3mrY 🔔 Stay updated!\n\nStay in the filmy loop: \n► Like us on Facebook: Facebook/yrf \n► Follow us on X: x.com/yrf \n► Follow us on Instagram: Instagram/yrf \n► Visit us on: yashrajfilms.com\n\n🎬 Movie Credits:\nMovie: Mujhse Dosti Karoge\nStarring: Hrithik Roshan, Kareena Kapoor, Rani Mukerji\nSupporting Cast: Uday Chopra\nDirector: Kunal Kohli\nProducer: Yash Chopra\nMusic: Rahul Sharma\nLyrics: An"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "mi6pGnYBJPk",
-        "title": "Mujhse Dosti Karoge (2002) Full Hindi Movie HD | Hrithik Roshan, Rani Mukherjee, Kareena Kapoor",
-        "channel": "Bollywood Films ",
-        "durationSeconds": 8655,
-        "score": 100
-      },
-      "minutes": 144
-    },
-    "itemId": "up-my2fo0krlramt3-mujhse-dosti-karoge"
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
