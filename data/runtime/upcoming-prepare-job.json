@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-25T03:30:56.619Z",
   "now": "2026-12-25T03:30:56.619Z",
-  "updatedAt": "2026-12-25T03:36:38.289Z",
-  "expiresAt": "2026-12-25T03:56:38.289Z",
+  "updatedAt": "2026-12-25T03:36:41.326Z",
+  "expiresAt": "2026-12-25T03:56:41.326Z",
   "targetPublishAt": "2026-12-26T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1396,7 +1396,7 @@
       "director": "Raj Kapoor",
       "stars": "Raj Kapoor, Nargis"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Shree 420",
       "year": "1955",
@@ -1432,7 +1432,19 @@
         "score": 115
       },
       "description": "Watch : Unseen Trailers | Shree 420 1955 | Hindi Old Classic Movie Trailer | Raj Kapoor, Nargis | Hd Trailer\n\nShree 420 1955 Hindi Old Classic Movie Trailer Starring Raj Kapoor,Nargis,Nadira Music by Shankar-Jaikishan, Directed by Raj Kapoor, Produced by Raj Kapoor, Released 16 September 1955.\n\nSubscribe to \"EAGLE HOME ENTERTAINMENT \" Channels \n\n►Eagle Music Official - https://goo.gl/xaysev \n►Eagle Hindi Movies - https://goo.gl/kzFGes\n►Eagle Comedy - https://goo.gl/6byHWQ\n►Eagle Bhojpuri Movies "
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "svk_BaUMPN0",
+        "title": "Raj Kapoor जी की Death Anniversary Special | श्री - Shree 420 (1955) Full Hindi Movie | Nargis",
+        "channel": "Filmy Drama",
+        "durationSeconds": 10489,
+        "score": 100
+      },
+      "minutes": 175
+    },
+    "itemId": "up-my2fo0krlramt3-shree-420"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
