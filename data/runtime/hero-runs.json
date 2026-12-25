@@ -1,5 +1,323 @@
 [
   {
+    "id": "7cd92639-b459-42f6-8983-bf0965144014",
+    "startedAt": "2026-12-25T21:00:09.492Z",
+    "finishedAt": "2026-12-25T21:00:16.864Z",
+    "trigger": "scheduler",
+    "kind": "dead-link",
+    "scope": "Movie catalog · 250 titles",
+    "provider": "openrouter",
+    "model": "openrouter/auto",
+    "status": "partial",
+    "summary": {
+      "total": 250,
+      "kept": 189,
+      "replaced": 0,
+      "pinned": 15,
+      "errors": 61
+    },
+    "items": [
+      {
+        "id": "J1r5hG9Z91E",
+        "title": "Hera Pheri",
+        "action": "kept",
+        "from": "J1r5hG9Z91E",
+        "to": "TIQ5hrfermg",
+        "reason": "Replacement re-upload is still playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "e_z2zH5mS5k",
+        "title": "Chup Chup Ke",
+        "action": "kept",
+        "from": "e_z2zH5mS5k",
+        "to": "dZRwGG9LW84",
+        "reason": "Replacement re-upload is still playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "GBs2XIW9Dnw",
+        "title": "Pyaar Ka Punchnama",
+        "action": "kept",
+        "from": "GBs2XIW9Dnw",
+        "to": "51uZytTLgCU",
+        "reason": "Replacement re-upload is still playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "DbNsEXLKSkA",
+        "title": "Pyaar Ka Punchnama 2",
+        "action": "kept",
+        "from": "DbNsEXLKSkA",
+        "to": "-nVkJvaEHBA",
+        "reason": "Replacement re-upload is still playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "ePO5M5DE01I",
+        "title": "Ek Tha Tiger",
+        "action": "kept",
+        "from": "ePO5M5DE01I",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "ePO5M5DE01I_1",
+        "title": "Tiger Zinda Hai",
+        "action": "kept",
+        "from": "ePO5M5DE01I",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "tQ0yjYUVDnI",
+        "title": "War",
+        "action": "kept",
+        "from": "tQ0yjYUVDnI",
+        "to": "5kpOnndb72g",
+        "reason": "Replacement re-upload is still playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "vqu4z34wENw",
+        "title": "Pathaan",
+        "action": "kept",
+        "from": "vqu4z34wENw",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "J1r5hG9Z91E_1",
+        "title": "Tiger 3",
+        "action": "kept",
+        "from": "J1r5hG9Z91E",
+        "to": "08-D6JXCax4",
+        "reason": "Replacement re-upload is still playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "tQ0yjYUVDnI_1",
+        "title": "War 2",
+        "action": "kept",
+        "from": "tQ0yjYUVDnI",
+        "to": "gRYFM4aQnrU",
+        "reason": "Replacement re-upload is still playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "vqu4z34wENw_1",
+        "title": "Alpha",
+        "action": "kept",
+        "from": "vqu4z34wENw",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "eKwcg4mveTg",
+        "title": "Train to Busan",
+        "action": "kept",
+        "from": "eKwcg4mveTg",
+        "to": "zRE9dMh47T8",
+        "reason": "Replacement re-upload is still playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "L53aCiLDzQg",
+        "title": "The Outlaws",
+        "action": "kept",
+        "from": "L53aCiLDzQg",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "tmdz1rmiDRg",
+        "title": "The Roundup",
+        "action": "kept",
+        "from": "tmdz1rmiDRg",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "gDSeacknLPg",
+        "title": "The Roundup: No Way Out",
+        "action": "kept",
+        "from": "gDSeacknLPg",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "nv06DwO0MYg",
+        "title": "The Roundup: Punishment",
+        "action": "kept",
+        "from": "nv06DwO0MYg",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "pdYteeK5s1s",
+        "title": "The Gangster, the Cop, the Devil",
+        "action": "kept",
+        "from": "pdYteeK5s1s",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "NeYbrALqwq0",
+        "title": "Confidential Assignment",
+        "action": "kept",
+        "from": "NeYbrALqwq0",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "C36Z8qS2xNc",
+        "title": "Hard Hit",
+        "action": "kept",
+        "from": "C36Z8qS2xNc",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "_wZj-hP1I-8",
+        "title": "I Saw the Devil",
+        "action": "kept",
+        "from": "_wZj-hP1I-8",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "OPr-hCxRTvU",
+        "title": "The Chaser",
+        "action": "kept",
+        "from": "OPr-hCxRTvU",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "wJ8Nrsn3eZM",
+        "title": "The Host",
+        "action": "kept",
+        "from": "wJ8Nrsn3eZM",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "99YfpPyyvYo",
+        "title": "A Tale of Two Sisters",
+        "action": "kept",
+        "from": "99YfpPyyvYo",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "gHy76EzLsao",
+        "title": "Tunnel",
+        "action": "kept",
+        "from": "gHy76EzLsao",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "Fl6ysePG3hU",
+        "title": "Memories of Murder",
+        "action": "kept",
+        "from": "Fl6ysePG3hU",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "YixiI3gXbFQ",
+        "title": "The Good, the Bad, the Weird",
+        "action": "kept",
+        "from": "YixiI3gXbFQ",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "M4w4dLiGjTQ",
+        "title": "A Taxi Driver",
+        "action": "kept",
+        "from": "M4w4dLiGjTQ",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "h0w4DG7goNQ",
+        "title": "War of the Arrows",
+        "action": "kept",
+        "from": "h0w4DG7goNQ",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "GEAiO3YGxfw",
+        "title": "The Villainess",
+        "action": "kept",
+        "from": "GEAiO3YGxfw",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "Uqhge1Mh69w",
+        "title": "The Negotiation",
+        "action": "error",
+        "from": "Uqhge1Mh69w",
+        "reason": "YouTube audio language \"zxx\" does not match expected \"hi\"; no safe re-upload found — hidden from users until admin decides",
+        "rejected": [
+          {
+            "videoId": "ijwiXS9_Gr4",
+            "title": "|Korean  Movie | Negotiation | Full movie Dubbed in Hindi   #koreanmovie #dubbedmovies",
+            "channel": "DUBBED GURU",
+            "reason": "title is missing \"The Negotiation\""
+          },
+          {
+            "videoId": "8M1UCxnATIk",
+            "title": "The Negotiation",
+            "channel": "YouTube Movies",
+            "reason": "Video is region-blocked / not available in India; YouTube audio language \"ko\" does not match expected \"hi\""
+          },
+          {
+            "videoId": "4xIaVKyO6L8",
+            "title": "The Negotiation Trailer #1 (2018) | Movieclips Indie",
+            "channel": "Rotten Tomatoes Indie",
+            "reason": "YouTube audio language \"en\" does not match expected \"hi\"; too short to be a full movie; title looks like a \"trailer\" upload, not the full movie"
+          },
+          {
+            "videoId": "j07gzJYtAyM",
+            "title": "The Negotiation 2018 Crime/Thriller Full Movie Facts & Review | Hyun Bin, Son Ye-jin, Choi Byung-mo",
+            "channel": "Plot Pro Movies",
+            "reason": "YouTube audio language \"en\" does not match expected \"hi\"; title looks like a \"review\" upload, not the full movie"
+          },
+          {
+            "videoId": "XfVGwqFGDEQ",
+            "title": "The Negotiator full movie/Eng Sub",
+            "channel": "Linzhie",
+            "reason": "title is missing \"The Negotiation\""
+          },
+          {
+            "videoId": "B4eCqARHZsQ",
+            "title": "The Negotiation  Movie | Son Ye-jin | Hyun Bin | Full Story Breakdown & Review",
+            "channel": "SK Cinema",
+            "reason": "title looks like a \"review\" upload, not the full movie"
+          },
+          {
+            "videoId": "3VLPfSRSzCk",
+            "title": "Hyun Bin & Son Ye Jin | The Negotiaton Fave Clips",
+            "channel": "CarmelMarie",
+            "reason": "too short to be a full movie; title is missing \"The Negotiation\"; title looks like a \"clip\" upload, not the full movie"
+          },
+          {
+            "videoId": "7jYBBJjCFco",
+            "title": "The Negotiation [Best Scene] 'Son Ye Jin & Hyun Bin",
+            "channel": "Ananda Lone",
+            "reason": "too short to be a full movie; title looks like a \"scene\" upload, not the full movie"
+          }
+        ],
+        "proposed": []
+      }
+    ]
+  },
+  {
     "id": "ae875d83-9a82-4ff4-ba20-320c9eb2b2ce",
     "startedAt": "2026-12-25T12:50:50.216Z",
     "finishedAt": "2026-12-25T12:50:54.051Z",
