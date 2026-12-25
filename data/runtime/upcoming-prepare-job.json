@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-25T03:30:56.619Z",
   "now": "2026-12-25T03:30:56.619Z",
-  "updatedAt": "2026-12-25T03:37:38.679Z",
-  "expiresAt": "2026-12-25T03:57:38.679Z",
+  "updatedAt": "2026-12-25T03:37:42.363Z",
+  "expiresAt": "2026-12-25T03:57:42.363Z",
   "targetPublishAt": "2026-12-26T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1500,7 +1500,7 @@
       "director": "Vijay Anand",
       "stars": "Dev Anand, Waheeda Rehman"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Guide",
       "year": "1965",
@@ -1537,7 +1537,19 @@
         "score": 115
       },
       "description": "Watch #trailer #guide \nDirector: Vijay Anand. \nProducer: Dev Anand. \nStory: R.K. Narayan. \nScreenplay: Vijay Anand. \nDialogue: Vijay Anand. \nMusic Director: S.D. Burman, Traditional\nLyricist: Shailendra, Traditional\nActor: Dev Anand, Waheeda Rehman, Leela Chitnis, Anwar Hussain, Ulhas, Jagirdar, Rashid Khan, Kishore Sahu, Pravin Paul, Mridula Rani, Purnima, Ellen Sheela R., Krishan Dhawan, Prem Sagar, Narbada Shankar, Levy Aaron, Mohan Jerry, Dilip Dutt, Ram Avtar, V. Gopal. \n#superhitbollywoodm"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "lQ-OEq0k75c",
+        "title": "Guide (1965) Full Movie | Dev Anand & Waheeda Rehman | Evergreen Bollywood Classic",
+        "channel": "Shemaroo Movies",
+        "durationSeconds": 10013,
+        "score": 100
+      },
+      "minutes": 167
+    },
+    "itemId": "up-my2fo0krlramt3-guide"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
