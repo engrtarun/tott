@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-25T03:30:56.619Z",
   "now": "2026-12-25T03:30:56.619Z",
-  "updatedAt": "2026-12-25T03:32:45.118Z",
-  "expiresAt": "2026-12-25T03:52:45.118Z",
+  "updatedAt": "2026-12-25T03:32:48.295Z",
+  "expiresAt": "2026-12-25T03:52:48.295Z",
   "targetPublishAt": "2026-12-26T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1235,7 +1235,7 @@
       "director": "Ashutosh Gowariker",
       "stars": "Shah Rukh Khan, Gayatri Joshi"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Swades",
       "year": "2004",
@@ -1272,7 +1272,19 @@
         "score": 105
       },
       "description": "Watch the official trailer of Swades featuring Shah Rukh Khan & Gayatri Joshi in the lead roles directed by Ashutosh Gowarikar #SwadesTrailer #ShahRukhKhan #AshutoshGowarikar\n\nFor more updates on Swades, click on the links below:\n\nhttp://www.twitter.com/RedChilliesEnt \nhttp://www.Facebook.com/RedChilliesEnt\nhttp://www.Instagram.com/RedChilliesEnt\nhttp://www.dailymotion.com/RedChilliesEnt"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "ybSlPagZ_9k",
+        "title": "Swades (2004) Full Movie | Shah Rukh Khan | Hindi Movie #Swadesh#SRK#BollywoodMovie#ClassicBollywood",
+        "channel": "MR. HUNK",
+        "durationSeconds": 11711,
+        "score": 100
+      },
+      "minutes": 195
+    },
+    "itemId": "up-my2fo0krlramt3-swades"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
