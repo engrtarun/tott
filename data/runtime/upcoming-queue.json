@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T03:36:01.037Z",
+  "updatedAt": "2026-12-25T02:30:58.278Z",
   "settings": {
     "autoPrepare": true,
     "autoPublish": true,
@@ -2396,7 +2396,7 @@
       "movieVideoId": "7QX1jSpgw_Q",
       "publishAt": "2026-12-25T02:30:00.000Z",
       "preparedAt": "2026-12-24T03:30:56.590Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -2430,7 +2430,9 @@
           "durationSeconds": 11104,
           "score": 95
         }
-      }
+      },
+      "publishedAt": "2026-12-25T02:30:56.400Z",
+      "publishedMovieId": "up-my1085vy7aivre-kuch-kuch-hota-hai"
     },
     {
       "id": "up-my1085vy7aivre-kabhi-khushi-kabhie-gham",
@@ -2450,7 +2452,7 @@
       "movieVideoId": "qYEN7XoKjWw",
       "publishAt": "2026-12-25T02:30:00.000Z",
       "preparedAt": "2026-12-24T03:30:56.590Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -2484,7 +2486,9 @@
           "durationSeconds": 12245,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-25T02:30:56.400Z",
+      "publishedMovieId": "up-my1085vy7aivre-kabhi-khushi-kabhie-gham"
     },
     {
       "id": "up-my1085vy7aivre-dil-se",
@@ -2504,7 +2508,7 @@
       "movieVideoId": "IFZiOprffnw",
       "publishAt": "2026-12-25T02:30:00.000Z",
       "preparedAt": "2026-12-24T03:30:56.590Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -2538,7 +2542,9 @@
           "durationSeconds": 9956,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-25T02:30:56.400Z",
+      "publishedMovieId": "up-my1085vy7aivre-dil-se"
     },
     {
       "id": "up-my1085vy7aivre-andaz-apna-apna",
@@ -2558,7 +2564,7 @@
       "movieVideoId": "f6RIEN0rNaY",
       "publishAt": "2026-12-25T02:30:00.000Z",
       "preparedAt": "2026-12-24T03:30:56.590Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -2591,7 +2597,9 @@
           "durationSeconds": 9650,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-25T02:30:56.400Z",
+      "publishedMovieId": "up-my1085vy7aivre-andaz-apna-apna"
     },
     {
       "id": "up-my1085vy7aivre-jo-jeeta-wohi-sikandar",
@@ -2611,7 +2619,7 @@
       "movieVideoId": "96W5RFXy2P4",
       "publishAt": "2026-12-25T02:30:00.000Z",
       "preparedAt": "2026-12-24T03:30:56.590Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -2644,7 +2652,9 @@
           "durationSeconds": 9545,
           "score": 97
         }
-      }
+      },
+      "publishedAt": "2026-12-25T02:30:56.400Z",
+      "publishedMovieId": "up-my1085vy7aivre-jo-jeeta-wohi-sikandar"
     },
     {
       "id": "up-my1085vy7aivre-saajan",
@@ -2664,7 +2674,7 @@
       "movieVideoId": "6syqTCfxrOc",
       "publishAt": "2026-12-25T02:30:00.000Z",
       "preparedAt": "2026-12-24T03:30:56.590Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -2698,7 +2708,9 @@
           "durationSeconds": 10312,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-25T02:30:56.400Z",
+      "publishedMovieId": "up-my1085vy7aivre-saajan"
     },
     {
       "id": "up-my1085vy7aivre-dilwale",
@@ -2718,7 +2730,7 @@
       "movieVideoId": "15oeO05QkiM",
       "publishAt": "2026-12-25T02:30:00.000Z",
       "preparedAt": "2026-12-24T03:30:56.590Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -2752,7 +2764,9 @@
           "durationSeconds": 9778,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-25T02:30:56.400Z",
+      "publishedMovieId": "up-my1085vy7aivre-dilwale"
     },
     {
       "id": "up-my1085vy7aivre-ghayal",
@@ -2772,7 +2786,7 @@
       "movieVideoId": "3LY-FTyfVys",
       "publishAt": "2026-12-25T02:30:00.000Z",
       "preparedAt": "2026-12-24T03:30:56.590Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -2806,10 +2820,103 @@
           "durationSeconds": 9000,
           "score": 77
         }
-      }
+      },
+      "publishedAt": "2026-12-25T02:30:56.400Z",
+      "publishedMovieId": "up-my1085vy7aivre-ghayal"
     }
   ],
   "runs": [
+    {
+      "id": "my2diumo-ui4ooz",
+      "kind": "publish",
+      "startedAt": "2026-12-25T02:30:56.400Z",
+      "finishedAt": "2026-12-25T02:30:58.278Z",
+      "trigger": "cron",
+      "provider": "queue",
+      "status": "ok",
+      "summary": {
+        "requested": 8,
+        "proposed": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "published": 8,
+        "failed": 0
+      },
+      "items": [
+        {
+          "title": "Andaz Apna Apna",
+          "year": "1994",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my1085vy7aivre-andaz-apna-apna.jpg",
+          "trailerVideoId": "ggGMb7oVEHc",
+          "movieVideoId": "f6RIEN0rNaY"
+        },
+        {
+          "title": "Dil Se…",
+          "year": "1998",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my1085vy7aivre-dil-se.jpg",
+          "trailerVideoId": "5C-8ScWuquw",
+          "movieVideoId": "IFZiOprffnw"
+        },
+        {
+          "title": "Dilwale",
+          "year": "1994",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my1085vy7aivre-dilwale.jpg",
+          "trailerVideoId": "AHuOo1DLcRc",
+          "movieVideoId": "15oeO05QkiM"
+        },
+        {
+          "title": "Ghayal",
+          "year": "1990",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my1085vy7aivre-ghayal.jpg",
+          "trailerVideoId": "R-GPfqxErUE",
+          "movieVideoId": "3LY-FTyfVys"
+        },
+        {
+          "title": "Jo Jeeta Wohi Sikandar",
+          "year": "1992",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my1085vy7aivre-jo-jeeta-wohi-sikandar.jpg",
+          "trailerVideoId": "9MeWjDECi_8",
+          "movieVideoId": "96W5RFXy2P4"
+        },
+        {
+          "title": "Kabhi Khushi Kabhie Gham…",
+          "year": "2001",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my1085vy7aivre-kabhi-khushi-kabhie-gham.jpg",
+          "trailerVideoId": "7uY1JbWZKPA",
+          "movieVideoId": "qYEN7XoKjWw"
+        },
+        {
+          "title": "Kuch Kuch Hota Hai",
+          "year": "1998",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my1085vy7aivre-kuch-kuch-hota-hai.jpg",
+          "trailerVideoId": "pGnkWAB6_KU",
+          "movieVideoId": "7QX1jSpgw_Q"
+        },
+        {
+          "title": "Saajan",
+          "year": "1991",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my1085vy7aivre-saajan.jpg",
+          "trailerVideoId": "E5O4LZ8tQ8E",
+          "movieVideoId": "6syqTCfxrOc"
+        }
+      ]
+    },
     {
       "id": "my1085vy-umsy1z",
       "kind": "prepare",
@@ -6647,122 +6754,6 @@
       },
       "providerError": "Planner returned no new usable titles.",
       "items": []
-    },
-    {
-      "id": "mxqy0eah-ldlm40",
-      "kind": "prepare",
-      "startedAt": "2026-12-17T02:31:13.241Z",
-      "finishedAt": "2026-12-17T02:31:32.423Z",
-      "trigger": "workflow-dispatch",
-      "provider": "groq",
-      "model": "openai/gpt-oss-120b",
-      "targetPublishAt": "2026-12-18T02:30:00.000Z",
-      "status": "partial",
-      "summary": {
-        "requested": 5,
-        "proposed": 8,
-        "accepted": 3,
-        "rejected": 5,
-        "published": 0,
-        "failed": 0
-      },
-      "items": [
-        {
-          "title": "Murder",
-          "year": "2004",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer WJtqUOFcUVE: title does not identify a trailer; duration is too short to be a trailer; published in 2024, outside the 2003–2005 release window",
-          "failures": [
-            "trailer WJtqUOFcUVE: title does not identify a trailer; duration is too short to be a trailer; published in 2024, outside the 2003–2005 release window",
-            "trailer Lq4GBX1_mBs: title does not identify a trailer; published in 2026, outside the 2003–2005 release window",
-            "trailer IzFgGhFrx0o: published in 2026, outside the 2003–2005 release window",
-            "trailer L_5nnNq-kU8: published in 2026, outside the 2003–2005 release window",
-            "trailer evaH2L-7NRQ: published in 2020, outside the 2003–2005 release window",
-            "trailer K8X6yTa92VY: published in 2014, outside the 2003–2005 release window",
-            "trailer S2SKB9ozVIc: published in 2013, outside the 2003–2005 release window"
-          ]
-        },
-        {
-          "title": "Murder 2",
-          "year": "2011",
-          "action": "scheduled",
-          "reason": "Verified poster (youtube), trailer (score 105) and free/embeddable full movie (106m, score 100)",
-          "poster": "https://i.ytimg.com/vi/Kz-ymKdSMTQ/maxresdefault.jpg",
-          "trailerVideoId": "Kz-ymKdSMTQ",
-          "movieVideoId": "EfNAOr9pg8Q"
-        },
-        {
-          "title": "Murder 3",
-          "year": "2013",
-          "action": "rejected",
-          "reason": "Full movie not verified: movie dKzk_u8oGm0: too short to be a full movie",
-          "trailerVideoId": "S2SKB9ozVIc",
-          "failures": [
-            "movie dKzk_u8oGm0: too short to be a full movie",
-            "movie BgmVrguFO4o: too short to be a full movie",
-            "movie oeKejlCXOYo: too short to be a full movie",
-            "movie KI9lTa_XMno: match score 55 is below the 65 threshold",
-            "movie bf2w7GFCq4I: too short to be a full movie"
-          ]
-        },
-        {
-          "title": "Jannat",
-          "year": "2008",
-          "action": "scheduled",
-          "reason": "Verified poster (youtube), trailer (score 105) and free/embeddable full movie (139m, score 100)",
-          "poster": "https://i.ytimg.com/vi/K9n-aMlLJlo/hqdefault.jpg",
-          "trailerVideoId": "K9n-aMlLJlo",
-          "movieVideoId": "GqBZsFEMVQM"
-        },
-        {
-          "title": "Jannat 2",
-          "year": "2012",
-          "action": "scheduled",
-          "reason": "Verified poster (youtube), trailer (score 120) and free/embeddable full movie (148m, score 90)",
-          "poster": "https://i.ytimg.com/vi/5n_4kIu6dcY/maxresdefault.jpg",
-          "trailerVideoId": "5n_4kIu6dcY",
-          "movieVideoId": "QI47JokEwuU"
-        },
-        {
-          "title": "Madhumati",
-          "year": "1958",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer E2Yk8yfK2aY: published in 2025, outside the 1957–1959 release window",
-          "failures": [
-            "trailer E2Yk8yfK2aY: published in 2025, outside the 1957–1959 release window",
-            "trailer JXQ-Uh1fZrg: title does not identify a trailer; published in 2024, outside the 1957–1959 release window",
-            "trailer GbjPUaJB2Ho: title does not identify a trailer; duration is too long to be a trailer; published in 2015, outside the 1957–1959 release window",
-            "trailer nglGw1kv_54: title does not identify a trailer; published in 2023, outside the 1957–1959 release window",
-            "trailer n9p34i1oFqQ: title does not identify a trailer; published in 2025, outside the 1957–1959 release window",
-            "trailer LmkCCVLTVTs: published in 2026, outside the 1957–1959 release window",
-            "trailer n7aWs__1Y1E: published in 2023, outside the 1957–1959 release window",
-            "trailer EkVjSLkyiyc: published in 2013, outside the 1957–1959 release window"
-          ]
-        },
-        {
-          "title": "Chaudhvin Ka Chand",
-          "year": "1960",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer 2AudG9CP2XM: published in 2022, outside the 1959–1961 release window",
-          "failures": [
-            "trailer 2AudG9CP2XM: published in 2022, outside the 1959–1961 release window",
-            "trailer R5I9cUQHp_s: title does not identify a trailer; published in 2024, outside the 1959–1961 release window",
-            "trailer uAsM_D5oO9c: title does not identify a trailer; published in 2020, outside the 1959–1961 release window",
-            "trailer FgpffLrlUos: video does not allow embedding; title does not identify a trailer; published in 2023, outside the 1959–1961 release window",
-            "trailer dO-2-NjnjD0: title does not identify a trailer; published in 2026, outside the 1959–1961 release window",
-            "trailer ajF0ESjbuGs: title does not identify a trailer; published in 2021, outside the 1959–1961 release window"
-          ]
-        },
-        {
-          "title": "Jab Pyar Kisi Se Hota Hai",
-          "year": "1961",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer MLUWt4l1RaY: title does not identify a trailer; published in 2022, outside the 1960–1962 release window",
-          "failures": [
-            "trailer MLUWt4l1RaY: title does not identify a trailer; published in 2022, outside the 1960–1962 release window"
-          ]
-        }
-      ]
     }
   ]
 }
