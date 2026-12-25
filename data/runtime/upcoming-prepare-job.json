@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-25T03:30:56.619Z",
   "now": "2026-12-25T03:30:56.619Z",
-  "updatedAt": "2026-12-25T03:34:01.121Z",
-  "expiresAt": "2026-12-25T03:54:01.121Z",
+  "updatedAt": "2026-12-25T03:34:04.723Z",
+  "expiresAt": "2026-12-25T03:54:04.723Z",
   "targetPublishAt": "2026-12-26T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1340,7 +1340,7 @@
       "director": "Rajkumar Hirani",
       "stars": "Sanjay Dutt, Arshad Warsi"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Munna Bhai M.B.B.S.",
       "year": "2003",
@@ -1377,7 +1377,19 @@
         "score": 120
       },
       "description": "The magic of Jadoo Ki Jhappi is coming back to the big screen! ❤️\n\nGet ready to revisit the world of Munna and Circuit, where friendship knows no bounds, laughter is the best medicine, and a little kindness can make all the difference.\n\nA timeless story filled with laughter, emotions, unforgettable characters and moments that stay with you long after the film ends.\n\nExperience #MunnaBhaiMBBS, directed by Rajkumar Hirani, stunningly restored in 8K resolution with remastered Dolby 5.1 Surround Sou"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "IIxzyVmbdpI",
+        "title": "Munna Bhai M.B.B.S. ( full movie) comedy drama (2003) ",
+        "channel": "Allmovies ",
+        "durationSeconds": 9387,
+        "score": 100
+      },
+      "minutes": 156
+    },
+    "itemId": "up-my2fo0krlramt3-munna-bhai-m-b-b-s"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
