@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-25T03:30:56.619Z",
   "now": "2026-12-25T03:30:56.619Z",
-  "updatedAt": "2026-12-25T03:33:37.086Z",
-  "expiresAt": "2026-12-25T03:53:37.086Z",
+  "updatedAt": "2026-12-25T03:33:39.229Z",
+  "expiresAt": "2026-12-25T03:53:39.229Z",
   "targetPublishAt": "2026-12-26T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 0,
       "accepted": 4,
-      "rejected": 1,
+      "rejected": 2,
       "published": 0,
       "failed": 0
     },
@@ -77,6 +77,18 @@
         "poster": "/api/artwork/posters/up-my2fo0krlramt3-chak-de-india.jpg",
         "trailerVideoId": "6a0-dSMWm5g",
         "movieVideoId": "I6AbRAKCzGY"
+      },
+      {
+        "title": "Taare Zameen Par",
+        "year": "2007",
+        "action": "rejected",
+        "reason": "Asset gate rejected: wikipedia 258x387 ref (quality 58): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "wikipedia 258x387 ref (quality 58): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "tn_2Ie_jtX8",
+        "movieVideoId": "KX6xaWY99wQ"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1326,69 +1338,7 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Taare Zameen Par",
-      "year": "2007",
-      "description": "A compassionate teacher helps a dyslexic child discover his hidden talents.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Aamir Khan",
-      "stars": "Darsheel Safary, Aamir Khan"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Taare Zameen Par",
-      "year": "2007",
-      "description": "Taare Zameen Par (lit. 'Stars on the Earth'), also known as Like Stars on Earth in English, is a 2007 Indian Hindi-language psychological drama film produced and directed by Aamir Khan (in his directorial debut). It stars Khan, with Darsheel Safary, Tanay Chheda, Vipin Sharma and Tisca Chopra. It explores the life and…",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Aamir Khan",
-      "stars": "Darsheel Safary, Aamir Khan"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Taare Zameen Par",
-      "year": "2007",
-      "runtimeMinutes": 164,
-      "director": "Aamir Khan",
-      "overview": "Taare Zameen Par (lit. 'Stars on the Earth'), also known as Like Stars on Earth in English, is a 2007 Indian Hindi-language psychological drama film produced and directed by Aamir Khan (in his directorial debut). It stars Khan, with Darsheel Safary, Tanay Chheda, Vipin Sharma and Tisca Chopra. It explores the life and…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Taare_Zameen_Par",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/b/b4/Taare_Zameen_Par_Like_Stars_on_Earth_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "tn_2Ie_jtX8",
-        "title": "Taare Zameen Par – Official Trailer - English SUBTITLES (Like Stars on Earth) || Aamir Khan ||",
-        "channel": "SM. Sid",
-        "durationSeconds": 271,
-        "score": 120
-      },
-      "description": "The ONLY TRAILER with #English-Subtitles! + #Portuguese + #Chinese + #Arabic (النجوم على الأرض)\n\nEnjoy & Stay Connected With Me !!\n#Subscribe the channel and hit the bell icon for Latest updates!  :)\n► Subscribe - https://www.youtube.com/channel/UC8He0n2kcj7gbbVODv0k28g\n\n► Instagram - https://www.instagram.com/shahmeerarshad/\n\nPortuguese~ #Este é o trailer #oficial #das #estrelas na #terra #com #legendas.\nPOLISH~ #GWIAZDY #NA #ZIEMI (#zwiastun #filmu) wesprzyj mnie, subskrybując mój kanał\nArabic"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "KX6xaWY99wQ",
-        "title": "Taare Zameen Par HD 2007 Film, Taare Zameen Par Full Movie, Aamir Khan Movie, Taare Zameen Par Movie",
-        "channel": "Music, Movies & Gaana",
-        "durationSeconds": 9753,
-        "score": 100
-      },
-      "minutes": 163
-    },
-    "itemId": "up-my2fo0krlramt3-taare-zameen-par"
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
