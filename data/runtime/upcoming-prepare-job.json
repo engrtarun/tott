@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-25T03:30:56.619Z",
   "now": "2026-12-25T03:30:56.619Z",
-  "updatedAt": "2026-12-25T03:32:48.295Z",
-  "expiresAt": "2026-12-25T03:52:48.295Z",
+  "updatedAt": "2026-12-25T03:32:50.352Z",
+  "expiresAt": "2026-12-25T03:52:50.352Z",
   "targetPublishAt": "2026-12-26T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 0,
-      "accepted": 2,
+      "accepted": 3,
       "rejected": 1,
       "published": 0,
       "failed": 0
@@ -59,6 +59,15 @@
         "poster": "/api/artwork/posters/up-my2fo0krlramt3-devdas.jpg",
         "trailerVideoId": "8tuHQWGMQwY",
         "movieVideoId": "XG9U_elK3Cw"
+      },
+      {
+        "title": "Swades",
+        "year": "2004",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 105) and free/embeddable full movie (195m, score 100)",
+        "poster": "/api/artwork/posters/up-my2fo0krlramt3-swades.jpg",
+        "trailerVideoId": "vc7AZNWvs0M",
+        "movieVideoId": "ybSlPagZ_9k"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1104,6 +1113,59 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-my2fo0krlramt3-swades",
+      "title": "Swades",
+      "year": "2004",
+      "description": "Swades (transl. Homeland) is a 2004 Indian Hindi-language drama film co-written, directed and produced by Ashutosh Gowariker. The film stars Shah Rukh Khan, Gayatri Joshi, Kishori Ballal, Daya Shankar Pandey, Rajesh Vivek, and Lekh Tandon. The plot was based on two episodes of the series Vaapsi on Zee TV's Yule Love…",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "1080p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Ashutosh Gowariker",
+      "stars": "Shah Rukh Khan Gayatri Joshi Kishori Ballal",
+      "poster": "/api/artwork/posters/up-my2fo0krlramt3-swades.jpg",
+      "trailerVideoId": "vc7AZNWvs0M",
+      "movieVideoId": "ybSlPagZ_9k",
+      "publishAt": "2026-12-26T02:30:00.000Z",
+      "preparedAt": "2026-12-25T03:30:56.619Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my2fo0krlramt3-swades.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from imdb reference (2000x2852)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://m.media-amazon.com/images/M/MV5BOTY3OTBjMGItNzAzMC00MDQ3LTliZjUtMWIyMjk1NDZjNTQ4XkEyXkFqcGc@._V1_.jpg"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "vc7AZNWvs0M",
+          "title": "Swades | Trailer | Now in HD | Shah Rukh Khan, Gayatri Joshi | A film by Ashutosh Gowarikar",
+          "channel": "Red Chillies Entertainment",
+          "durationSeconds": 86,
+          "score": 105
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "ybSlPagZ_9k",
+          "title": "Swades (2004) Full Movie | Shah Rukh Khan | Hindi Movie #Swadesh#SRK#BollywoodMovie#ClassicBollywood",
+          "channel": "MR. HUNK",
+          "durationSeconds": 11711,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1216,76 +1278,14 @@
     "vMKQCqhgg8c",
     "ivgiq0pGCqE",
     "8tuHQWGMQwY",
-    "XG9U_elK3Cw"
+    "XG9U_elK3Cw",
+    "vc7AZNWvs0M",
+    "ybSlPagZ_9k"
   ],
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Swades",
-      "year": "2004",
-      "description": "An NRI NASA engineer returns to India and strives to bring development to his village.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Ashutosh Gowariker",
-      "stars": "Shah Rukh Khan, Gayatri Joshi"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Swades",
-      "year": "2004",
-      "description": "Swades (transl. Homeland) is a 2004 Indian Hindi-language drama film co-written, directed and produced by Ashutosh Gowariker. The film stars Shah Rukh Khan, Gayatri Joshi, Kishori Ballal, Daya Shankar Pandey, Rajesh Vivek, and Lekh Tandon. The plot was based on two episodes of the series Vaapsi on Zee TV's Yule Love…",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Ashutosh Gowariker",
-      "stars": "Shah Rukh Khan Gayatri Joshi Kishori Ballal"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Swades",
-      "year": "2004",
-      "runtimeMinutes": 195,
-      "director": "Ashutosh Gowariker",
-      "stars": "Shah Rukh Khan Gayatri Joshi Kishori Ballal",
-      "overview": "Swades (transl. Homeland) is a 2004 Indian Hindi-language drama film co-written, directed and produced by Ashutosh Gowariker. The film stars Shah Rukh Khan, Gayatri Joshi, Kishori Ballal, Daya Shankar Pandey, Rajesh Vivek, and Lekh Tandon. The plot was based on two episodes of the series Vaapsi on Zee TV's Yule Love…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Swades",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/85/Swades_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "vc7AZNWvs0M",
-        "title": "Swades | Trailer | Now in HD | Shah Rukh Khan, Gayatri Joshi | A film by Ashutosh Gowarikar",
-        "channel": "Red Chillies Entertainment",
-        "durationSeconds": 86,
-        "score": 105
-      },
-      "description": "Watch the official trailer of Swades featuring Shah Rukh Khan & Gayatri Joshi in the lead roles directed by Ashutosh Gowarikar #SwadesTrailer #ShahRukhKhan #AshutoshGowarikar\n\nFor more updates on Swades, click on the links below:\n\nhttp://www.twitter.com/RedChilliesEnt \nhttp://www.Facebook.com/RedChilliesEnt\nhttp://www.Instagram.com/RedChilliesEnt\nhttp://www.dailymotion.com/RedChilliesEnt"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "ybSlPagZ_9k",
-        "title": "Swades (2004) Full Movie | Shah Rukh Khan | Hindi Movie #Swadesh#SRK#BollywoodMovie#ClassicBollywood",
-        "channel": "MR. HUNK",
-        "durationSeconds": 11711,
-        "score": 100
-      },
-      "minutes": 195
-    },
-    "itemId": "up-my2fo0krlramt3-swades"
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
