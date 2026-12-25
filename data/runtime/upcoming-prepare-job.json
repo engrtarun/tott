@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-25T03:30:56.619Z",
   "now": "2026-12-25T03:30:56.619Z",
-  "updatedAt": "2026-12-25T03:37:25.504Z",
-  "expiresAt": "2026-12-25T03:57:25.504Z",
+  "updatedAt": "2026-12-25T03:37:38.679Z",
+  "expiresAt": "2026-12-25T03:57:38.679Z",
   "targetPublishAt": "2026-12-26T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -160,19 +160,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Guide",
-      "year": "1965",
-      "description": "A tourist guide transforms into a spiritual guru after a tragic love affair.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Vijay Anand",
-      "stars": "Dev Anand, Waheeda Rehman"
-    },
     {
       "title": "Amar Akbar Anthony",
       "year": "1977",
@@ -994,7 +981,8 @@
     "diltopagalhai",
     "mujhsedostikaroge",
     "shree420",
-    "madhumati"
+    "madhumati",
+    "guide"
   ],
   "accepted": [
     {
@@ -1498,7 +1486,59 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Guide",
+      "year": "1965",
+      "description": "A tourist guide transforms into a spiritual guru after a tragic love affair.",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Vijay Anand",
+      "stars": "Dev Anand, Waheeda Rehman"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Guide",
+      "year": "1965",
+      "description": "Guide (titled as The Guide in the English version) is a 1965 Indian bilingual romantic drama film directed by Vijay Anand and produced by Dev Anand, who co-starred in the film with Waheeda Rehman. Based on R. K. Narayan's 1958 novel The Guide, the film narrates the story of Raju (Anand), a freelance tour guide and…",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Vijay Anand",
+      "stars": "{{Plainlist| * Dev Anand * Waheeda Rehman"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Guide",
+      "year": "1965",
+      "runtimeMinutes": 183,
+      "director": "Vijay Anand",
+      "stars": "{{Plainlist| * Dev Anand * Waheeda Rehman",
+      "overview": "Guide (titled as The Guide in the English version) is a 1965 Indian bilingual romantic drama film directed by Vijay Anand and produced by Dev Anand, who co-starred in the film with Waheeda Rehman. Based on R. K. Narayan's 1958 novel The Guide, the film narrates the story of Raju (Anand), a freelance tour guide and…",
+      "language": "Hindi English",
+      "genre": "Film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Guide_(film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/4/43/Guide_1965_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "IyIuXMCjQMk",
+        "title": "Guide - 1965 - गाइड l Bollywood Classic Colour Movie Trailer l Dev Anand , Waheeda Rehman",
+        "channel": "Gold Vintage",
+        "durationSeconds": 54,
+        "score": 115
+      },
+      "description": "Watch #trailer #guide \nDirector: Vijay Anand. \nProducer: Dev Anand. \nStory: R.K. Narayan. \nScreenplay: Vijay Anand. \nDialogue: Vijay Anand. \nMusic Director: S.D. Burman, Traditional\nLyricist: Shailendra, Traditional\nActor: Dev Anand, Waheeda Rehman, Leela Chitnis, Anwar Hussain, Ulhas, Jagirdar, Rashid Khan, Kishore Sahu, Pravin Paul, Mridula Rani, Purnima, Ellen Sheela R., Krishan Dhawan, Prem Sagar, Narbada Shankar, Levy Aaron, Mohan Jerry, Dilip Dutt, Ram Avtar, V. Gopal. \n#superhitbollywoodm"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
