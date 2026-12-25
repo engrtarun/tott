@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-25T03:30:56.619Z",
   "now": "2026-12-25T03:30:56.619Z",
-  "updatedAt": "2026-12-25T03:32:13.915Z",
-  "expiresAt": "2026-12-25T03:52:13.915Z",
+  "updatedAt": "2026-12-25T03:32:45.118Z",
+  "expiresAt": "2026-12-25T03:52:45.118Z",
   "targetPublishAt": "2026-12-26T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -64,19 +64,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Swades",
-      "year": "2004",
-      "description": "An NRI NASA engineer returns to India and strives to bring development to his village.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Ashutosh Gowariker",
-      "stars": "Shah Rukh Khan, Gayatri Joshi"
-    },
     {
       "title": "Chak De! India",
       "year": "2007",
@@ -1006,7 +993,8 @@
   "processedKeys": [
     "gadarekpremkatha",
     "humdildechukesanam",
-    "devdas"
+    "devdas",
+    "swades"
   ],
   "accepted": [
     {
@@ -1233,7 +1221,59 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Swades",
+      "year": "2004",
+      "description": "An NRI NASA engineer returns to India and strives to bring development to his village.",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "1080p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Ashutosh Gowariker",
+      "stars": "Shah Rukh Khan, Gayatri Joshi"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Swades",
+      "year": "2004",
+      "description": "Swades (transl. Homeland) is a 2004 Indian Hindi-language drama film co-written, directed and produced by Ashutosh Gowariker. The film stars Shah Rukh Khan, Gayatri Joshi, Kishori Ballal, Daya Shankar Pandey, Rajesh Vivek, and Lekh Tandon. The plot was based on two episodes of the series Vaapsi on Zee TV's Yule Love…",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "1080p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Ashutosh Gowariker",
+      "stars": "Shah Rukh Khan Gayatri Joshi Kishori Ballal"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Swades",
+      "year": "2004",
+      "runtimeMinutes": 195,
+      "director": "Ashutosh Gowariker",
+      "stars": "Shah Rukh Khan Gayatri Joshi Kishori Ballal",
+      "overview": "Swades (transl. Homeland) is a 2004 Indian Hindi-language drama film co-written, directed and produced by Ashutosh Gowariker. The film stars Shah Rukh Khan, Gayatri Joshi, Kishori Ballal, Daya Shankar Pandey, Rajesh Vivek, and Lekh Tandon. The plot was based on two episodes of the series Vaapsi on Zee TV's Yule Love…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Swades",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/85/Swades_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "vc7AZNWvs0M",
+        "title": "Swades | Trailer | Now in HD | Shah Rukh Khan, Gayatri Joshi | A film by Ashutosh Gowarikar",
+        "channel": "Red Chillies Entertainment",
+        "durationSeconds": 86,
+        "score": 105
+      },
+      "description": "Watch the official trailer of Swades featuring Shah Rukh Khan & Gayatri Joshi in the lead roles directed by Ashutosh Gowarikar #SwadesTrailer #ShahRukhKhan #AshutoshGowarikar\n\nFor more updates on Swades, click on the links below:\n\nhttp://www.twitter.com/RedChilliesEnt \nhttp://www.Facebook.com/RedChilliesEnt\nhttp://www.Instagram.com/RedChilliesEnt\nhttp://www.dailymotion.com/RedChilliesEnt"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
