@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T02:31:01.750Z",
+  "updatedAt": "2026-12-25T10:33:33.581Z",
   "lastRun": {
     "id": "b9fc5eea-1af2-477e-b0bd-3275a3ec2743",
     "startedAt": "2026-12-25T01:00:09.371Z",
@@ -264,7 +264,7 @@
       "checkedAt": "2026-12-25T01:00:33.915Z",
       "status": "ok",
       "reason": "Playable and embeddable",
-      "decision": "pending",
+      "decision": "hide",
       "audit": {
         "unlisted": true,
         "findings": [
@@ -274,7 +274,8 @@
           }
         ],
         "checkedAt": "2026-12-22T16:42:03.626Z"
-      }
+      },
+      "decidedAt": "2026-12-25T10:33:33.581Z"
     },
     "eKwcg4mveTg": {
       "id": "eKwcg4mveTg",
