@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T12:13:41.853Z",
+  "updatedAt": "2026-12-25T12:50:54.051Z",
   "lastRun": {
     "id": "b9fc5eea-1af2-477e-b0bd-3275a3ec2743",
     "startedAt": "2026-12-25T01:00:09.371Z",
@@ -15,23 +15,17 @@
     "hidden": 82
   },
   "lastAuditRun": {
-    "id": "aa089832-9596-40d7-9a07-fa9b7d1e42ce",
-    "startedAt": "2026-12-25T12:13:36.419Z",
-    "finishedAt": "2026-12-25T12:13:41.853Z",
+    "id": "ae875d83-9a82-4ff4-ba20-320c9eb2b2ce",
+    "startedAt": "2026-12-25T12:50:50.216Z",
+    "finishedAt": "2026-12-25T12:50:54.051Z",
     "trigger": "deploy",
     "checked": 317,
     "unlisted": 0,
-    "restored": 1,
+    "restored": 0,
     "suspects": 1,
     "provider": "openrouter",
     "model": "openrouter/auto",
     "items": [
-      {
-        "id": "A-rHNNS-bFU",
-        "title": "The Spy Gone North",
-        "action": "restored",
-        "reason": "No audit findings remain — title is live again"
-      },
       {
         "id": "J1r5hG9Z91E",
         "title": "Hera Pheri",
@@ -293,6 +287,12 @@
       {
         "id": "Uqhge1Mh69w",
         "title": "The Negotiation",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
+        "id": "A-rHNNS-bFU",
+        "title": "The Spy Gone North",
         "action": "kept",
         "reason": "Clean"
       },
@@ -3766,5 +3766,5 @@
       }
     }
   },
-  "auditCursor": 58
+  "auditCursor": 98
 }
