@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-25T03:30:56.619Z",
   "now": "2026-12-25T03:30:56.619Z",
-  "updatedAt": "2026-12-25T03:37:42.363Z",
-  "expiresAt": "2026-12-25T03:57:42.363Z",
+  "updatedAt": "2026-12-25T03:37:44.728Z",
+  "expiresAt": "2026-12-25T03:57:44.728Z",
   "targetPublishAt": "2026-12-26T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 0,
-      "accepted": 7,
+      "accepted": 8,
       "rejected": 5,
       "published": 0,
       "failed": 0
@@ -155,6 +155,15 @@
         "poster": "/api/artwork/posters/up-my2fo0krlramt3-madhumati.jpg",
         "trailerVideoId": "E2Yk8yfK2aY",
         "movieVideoId": "npzmxtq79XE"
+      },
+      {
+        "title": "Guide",
+        "year": "1965",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 115) and free/embeddable full movie (167m, score 100)",
+        "poster": "/api/artwork/posters/up-my2fo0krlramt3-guide.jpg",
+        "trailerVideoId": "IyIuXMCjQMk",
+        "movieVideoId": "lQ-OEq0k75c"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1359,6 +1368,59 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-my2fo0krlramt3-guide",
+      "title": "Guide",
+      "year": "1965",
+      "description": "Guide (titled as The Guide in the English version) is a 1965 Indian bilingual romantic drama film directed by Vijay Anand and produced by Dev Anand, who co-starred in the film with Waheeda Rehman. Based on R. K. Narayan's 1958 novel The Guide, the film narrates the story of Raju (Anand), a freelance tour guide and…",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Vijay Anand",
+      "stars": "{{Plainlist| * Dev Anand * Waheeda Rehman",
+      "poster": "/api/artwork/posters/up-my2fo0krlramt3-guide.jpg",
+      "trailerVideoId": "IyIuXMCjQMk",
+      "movieVideoId": "lQ-OEq0k75c",
+      "publishAt": "2026-12-26T02:30:00.000Z",
+      "preparedAt": "2026-12-25T03:30:56.619Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my2fo0krlramt3-guide.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from imdb reference (1024x1536)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://m.media-amazon.com/images/M/MV5BYjlhNWRjY2UtYjlmNC00NzFiLWFiZTQtNmU3NTBkNmQ5N2JiXkEyXkFqcGc@._V1_.jpg"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "IyIuXMCjQMk",
+          "title": "Guide - 1965 - गाइड l Bollywood Classic Colour Movie Trailer l Dev Anand , Waheeda Rehman",
+          "channel": "Gold Vintage",
+          "durationSeconds": 54,
+          "score": 115
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "lQ-OEq0k75c",
+          "title": "Guide (1965) Full Movie | Dev Anand & Waheeda Rehman | Evergreen Bollywood Classic",
+          "channel": "Shemaroo Movies",
+          "durationSeconds": 10013,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1481,76 +1543,14 @@
     "HLrNsz5kp2w",
     "svk_BaUMPN0",
     "E2Yk8yfK2aY",
-    "npzmxtq79XE"
+    "npzmxtq79XE",
+    "IyIuXMCjQMk",
+    "lQ-OEq0k75c"
   ],
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Guide",
-      "year": "1965",
-      "description": "A tourist guide transforms into a spiritual guru after a tragic love affair.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Vijay Anand",
-      "stars": "Dev Anand, Waheeda Rehman"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Guide",
-      "year": "1965",
-      "description": "Guide (titled as The Guide in the English version) is a 1965 Indian bilingual romantic drama film directed by Vijay Anand and produced by Dev Anand, who co-starred in the film with Waheeda Rehman. Based on R. K. Narayan's 1958 novel The Guide, the film narrates the story of Raju (Anand), a freelance tour guide and…",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Vijay Anand",
-      "stars": "{{Plainlist| * Dev Anand * Waheeda Rehman"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Guide",
-      "year": "1965",
-      "runtimeMinutes": 183,
-      "director": "Vijay Anand",
-      "stars": "{{Plainlist| * Dev Anand * Waheeda Rehman",
-      "overview": "Guide (titled as The Guide in the English version) is a 1965 Indian bilingual romantic drama film directed by Vijay Anand and produced by Dev Anand, who co-starred in the film with Waheeda Rehman. Based on R. K. Narayan's 1958 novel The Guide, the film narrates the story of Raju (Anand), a freelance tour guide and…",
-      "language": "Hindi English",
-      "genre": "Film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Guide_(film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/4/43/Guide_1965_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "IyIuXMCjQMk",
-        "title": "Guide - 1965 - गाइड l Bollywood Classic Colour Movie Trailer l Dev Anand , Waheeda Rehman",
-        "channel": "Gold Vintage",
-        "durationSeconds": 54,
-        "score": 115
-      },
-      "description": "Watch #trailer #guide \nDirector: Vijay Anand. \nProducer: Dev Anand. \nStory: R.K. Narayan. \nScreenplay: Vijay Anand. \nDialogue: Vijay Anand. \nMusic Director: S.D. Burman, Traditional\nLyricist: Shailendra, Traditional\nActor: Dev Anand, Waheeda Rehman, Leela Chitnis, Anwar Hussain, Ulhas, Jagirdar, Rashid Khan, Kishore Sahu, Pravin Paul, Mridula Rani, Purnima, Ellen Sheela R., Krishan Dhawan, Prem Sagar, Narbada Shankar, Levy Aaron, Mohan Jerry, Dilip Dutt, Ram Avtar, V. Gopal. \n#superhitbollywoodm"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "lQ-OEq0k75c",
-        "title": "Guide (1965) Full Movie | Dev Anand & Waheeda Rehman | Evergreen Bollywood Classic",
-        "channel": "Shemaroo Movies",
-        "durationSeconds": 10013,
-        "score": 100
-      },
-      "minutes": 167
-    },
-    "itemId": "up-my2fo0krlramt3-guide"
-  },
-  "phase": "candidates",
+  "pending": null,
+  "phase": "upgrades",
   "posterFallbackUsed": true
 }
