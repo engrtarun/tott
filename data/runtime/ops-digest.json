@@ -1,44 +1,39 @@
 {
-  "id": "cb5b9439-d48e-4782-b0ff-e3f035883482",
-  "generatedAt": "2026-12-24T06:00:15.408Z",
-  "dateIst": "2026-12-24",
+  "id": "31fb1998-2c2e-43af-9b78-8a1816f7ee67",
+  "generatedAt": "2026-12-25T03:00:09.739Z",
+  "dateIst": "2026-12-25",
   "trigger": "scheduler",
   "source": "ai",
   "provider": "openrouter",
   "model": "openrouter/auto",
-  "headline": "81 Keep/Hide decisions pending hain, queue aur audit clean hai",
-  "summary": "Health me 265 entries hain: 176 ok, 61 dead, 13 healed, 15 unverified aur 81 hidden. PendingDecision total 81 hai, jisme 20 pendingAudit aur 61 pendingDead shamil hain, inke liye human admin decision chahiye. Queue me 53 total me se 45 published aur 8 scheduled hain, 0 overdue, next publish 25 Dec 2026, 8:00 AM IST par hai.",
+  "headline": "TOTT ops brief: 82 pending decisions, 62 dead links, 20 audit pending — human admin review chahiye",
+  "summary": "TOTT ops brief 25 Dec 2026, 08:30 IST. Queue mein 53 published aur 0 overdue hai; recentFailures empty hai. Health mein 82 pendingDecision, 62 pendingDead aur 20 pendingAudit hain; pending Keep/Hide decisions human admin ke bina resolve nahi honge. Hero last run 16h pehle tha, 24h mein 7 runs aur 0 failed.",
   "priorities": [
     {
-      "title": "61 dead link(s) without a verified re-upload",
-      "detail": "Link monitor ne in titles ko dead paya aur koi safe replacement nahi mila. Users se hidden hain; Recheck ya Keep/Hide admin action chahiye.",
+      "title": "82 pending Keep/Hide decisions",
+      "detail": "health.pendingDecision 82 hai; yeh human admin review ka kaam hai, auto-resolve nahi. pendingTitles sirf 12-entry preview hai, total nahi.",
       "severity": "high"
     },
     {
-      "title": "81 pending Keep/Hide decisions",
-      "detail": "Admin ko manually decide karna hoga, ye auto-resolve nahi honge. Total me 20 pendingAudit aur 61 pendingDead hain; preview me Ek Tha Tiger, Alpha jaise audit misleading cases aur The Negotiation jaise language mismatch cases dikh rahe hain.",
+      "title": "62 dead links pending",
+      "detail": "health.pendingDead 62 hai. Last health run mein 250 checked, 62 dead, provider groq.",
       "severity": "high"
     },
     {
-      "title": "15 unverified entries check karo",
-      "detail": "Last health run me 250 checked hue, 176 ok aur 13 healed mile, lekin 15 unverified abhi bache hain.",
+      "title": "20 audit pending",
+      "detail": "health.pendingAudit 20 hai. Last audit mein 8 checked, 0 unlisted, 0 suspects, provider none.",
       "severity": "medium"
     },
     {
-      "title": "Queue scheduled aur clean hai",
-      "detail": "8 titles scheduled hain, 0 overdue hai, next publish 25 Dec 2026, 8:00 AM IST par hai.",
-      "severity": "low"
-    },
-    {
-      "title": "Audit aur hero clean hain",
-      "detail": "Audit last run me 309 checked, 0 unlisted aur 0 suspects mile. Hero last run 23 Dec 2026, 7:30 PM IST ko hua, pichle 24h me 10 runs aur 0 failed hain.",
+      "title": "Hero run 16h purana",
+      "detail": "Hero last run 24 Dec 2026, 4:30 PM IST tha; 24h mein 7 runs aur 0 failed.",
       "severity": "info"
     }
   ],
   "facts": {
-    "generatedAt": "2026-12-24T06:00:15.408Z",
-    "dateIst": "2026-12-24",
-    "timeIst": "11:30 IST",
+    "generatedAt": "2026-12-25T03:00:09.739Z",
+    "dateIst": "2026-12-25",
+    "timeIst": "08:30 IST",
     "storage": "github",
     "activeProvider": "auto",
     "configuredProviders": [
@@ -49,38 +44,38 @@
     ],
     "queue": {
       "total": 53,
-      "scheduled": 8,
-      "published": 45,
+      "scheduled": 0,
+      "published": 53,
       "other": 0,
       "overdue": 0,
-      "nextPublishAt": "2026-12-25T02:30:00.000Z",
-      "nextPublishAtIst": "25 Dec 2026, 8:00 AM IST"
+      "nextPublishAt": null,
+      "nextPublishAtIst": null
     },
     "health": {
       "entries": 265,
       "ok": 176,
-      "dead": 61,
-      "healed": 13,
+      "dead": 62,
+      "healed": 12,
       "unverified": 15,
-      "hidden": 81,
-      "pendingDecision": 81,
+      "hidden": 82,
+      "pendingDecision": 82,
       "pendingAudit": 20,
-      "pendingDead": 61,
+      "pendingDead": 62,
       "lastRun": {
-        "finishedAt": "2026-12-24T04:00:22.403Z",
+        "finishedAt": "2026-12-25T01:00:33.915Z",
         "checked": 250,
         "ok": 176,
-        "dead": 61,
-        "healed": 13,
+        "dead": 62,
+        "healed": 12,
         "unverified": 15,
-        "hidden": 81,
-        "provider": "openrouter"
+        "hidden": 82,
+        "provider": "groq"
       }
     },
     "audit": {
       "lastRun": {
-        "finishedAt": "2026-12-24T04:05:50.377Z",
-        "checked": 309,
+        "finishedAt": "2026-12-25T02:31:01.750Z",
+        "checked": 8,
         "unlisted": 0,
         "restored": 0,
         "suspects": 0,
@@ -88,10 +83,10 @@
       }
     },
     "hero": {
-      "lastRunAt": "2026-12-23T14:00:25.718Z",
-      "lastRunAtIst": "23 Dec 2026, 7:30 PM IST",
+      "lastRunAt": "2026-12-24T11:00:27.799Z",
+      "lastRunAtIst": "24 Dec 2026, 4:30 PM IST",
       "hoursSinceLastRun": 16,
-      "runs24h": 10,
+      "runs24h": 7,
       "failed24h": 0
     },
     "pendingTitles": [
@@ -165,7 +160,7 @@
         "id": "e-3dmgNJm_8",
         "title": "Avengers: Endgame",
         "source": "dead-link",
-        "reason": "YouTube audio language \"en-us\" does not match expected \"hi\""
+        "reason": "video is unavailable (YouTube API returned no data for this id); video does not allow embedding"
       }
     ],
     "recentFailures": []
