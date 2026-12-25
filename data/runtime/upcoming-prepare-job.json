@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-25T03:30:56.619Z",
   "now": "2026-12-25T03:30:56.619Z",
-  "updatedAt": "2026-12-25T03:37:23.188Z",
-  "expiresAt": "2026-12-25T03:57:23.188Z",
+  "updatedAt": "2026-12-25T03:37:25.504Z",
+  "expiresAt": "2026-12-25T03:57:25.504Z",
   "targetPublishAt": "2026-12-26T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 0,
-      "accepted": 6,
+      "accepted": 7,
       "rejected": 5,
       "published": 0,
       "failed": 0
@@ -146,6 +146,15 @@
         "poster": "/api/artwork/posters/up-my2fo0krlramt3-shree-420.jpg",
         "trailerVideoId": "HLrNsz5kp2w",
         "movieVideoId": "svk_BaUMPN0"
+      },
+      {
+        "title": "Madhumati",
+        "year": "1958",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 120) and free/embeddable full movie (166m, score 100)",
+        "poster": "/api/artwork/posters/up-my2fo0krlramt3-madhumati.jpg",
+        "trailerVideoId": "E2Yk8yfK2aY",
+        "movieVideoId": "npzmxtq79XE"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1309,6 +1318,59 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-my2fo0krlramt3-madhumati",
+      "title": "Madhumati",
+      "year": "1958",
+      "description": "Madhumati is a 1958 Indian Hindi-language paranormal romance film directed and produced by Bimal Roy, with a story and screenplay written by Ritwik Ghatak. The film stars Vyjayanthimala and Dilip Kumar in the lead roles, with Pran and Johnny Walker in supporting roles. The plot focuses on Anand, a modern man who falls…",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Bimal Roy",
+      "stars": "Vyjayanthimala Dilip Kumar Pran Johnny Walker",
+      "poster": "/api/artwork/posters/up-my2fo0krlramt3-madhumati.jpg",
+      "trailerVideoId": "E2Yk8yfK2aY",
+      "movieVideoId": "npzmxtq79XE",
+      "publishAt": "2026-12-26T02:30:00.000Z",
+      "preparedAt": "2026-12-25T03:30:56.619Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my2fo0krlramt3-madhumati.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from imdb reference (1080x1456)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://m.media-amazon.com/images/M/MV5BMmZhOTdlZjUtNmMwNC00NTRlLTgyZGQtZDA3MTJkNjIwOTI5XkEyXkFqcGc@._V1_.jpg"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "E2Yk8yfK2aY",
+          "title": "#Madhumati (Official Trailer) | मधुमती - #Aamrapali Dubey | Rakesh Babu | Dhiraj Thakur | PRA Films",
+          "channel": "PRA Films",
+          "durationSeconds": 258,
+          "score": 120
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "npzmxtq79XE",
+          "title": "Madhumati, 1958 | Full Colorized Hindi Movie",
+          "channel": "Vibrant Heritage",
+          "durationSeconds": 9971,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1429,75 +1491,14 @@
     "s1fR0a3xe84",
     "IIxzyVmbdpI",
     "HLrNsz5kp2w",
-    "svk_BaUMPN0"
+    "svk_BaUMPN0",
+    "E2Yk8yfK2aY",
+    "npzmxtq79XE"
   ],
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Madhumati",
-      "year": "1958",
-      "description": "A young man falls in love with a mysterious woman, only to discover a past-life connection.",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Bimal Roy",
-      "stars": "Vyjayanthimala, Dilip Kumar"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Madhumati",
-      "year": "1958",
-      "description": "Madhumati is a 1958 Indian Hindi-language paranormal romance film directed and produced by Bimal Roy, with a story and screenplay written by Ritwik Ghatak. The film stars Vyjayanthimala and Dilip Kumar in the lead roles, with Pran and Johnny Walker in supporting roles. The plot focuses on Anand, a modern man who falls…",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Bimal Roy",
-      "stars": "Vyjayanthimala Dilip Kumar Pran Johnny Walker"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Madhumati",
-      "year": "1958",
-      "runtimeMinutes": 166,
-      "director": "Bimal Roy",
-      "stars": "Vyjayanthimala Dilip Kumar Pran Johnny Walker",
-      "overview": "Madhumati is a 1958 Indian Hindi-language paranormal romance film directed and produced by Bimal Roy, with a story and screenplay written by Ritwik Ghatak. The film stars Vyjayanthimala and Dilip Kumar in the lead roles, with Pran and Johnny Walker in supporting roles. The plot focuses on Anand, a modern man who falls…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Madhumati",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/67/Madhumati.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "E2Yk8yfK2aY",
-        "title": "#Madhumati (Official Trailer) | मधुमती - #Aamrapali Dubey | Rakesh Babu | Dhiraj Thakur | PRA Films",
-        "channel": "PRA Films",
-        "durationSeconds": 258,
-        "score": 120
-      },
-      "description": "Subscribe Now :-  https://www.youtube.com/prafilms\n\n#Madhumati (Official Trailer) | मधुमती - #Aamrapali Dubey | Rakesh Babu | Dhiraj Thakur | PRA Films\n\nMovie: MADHUMATI,\n► Banner: PRA FILMS,\n► Presenter: PRA FILMS & Rajiv Ranjan Singh,\n► Producer: Rajiv Ranjan Singh, \n► Starcast: Rakesh Babu, Amrapali Dubey, Rajvir Singh, Raj Premi, Prakash Jais, Ratnesh Barnwal, Sanjay Pandey, J Neelam, Prem Dubey, Bina Pandey, Pappu Yadav, RK Goswami, Dhama Verma, Antima Singh,Mishti Child,Sonu Pandey, Rani J"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "npzmxtq79XE",
-        "title": "Madhumati, 1958 | Full Colorized Hindi Movie",
-        "channel": "Vibrant Heritage",
-        "durationSeconds": 9971,
-        "score": 100
-      },
-      "minutes": 166
-    },
-    "itemId": "up-my2fo0krlramt3-madhumati"
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
