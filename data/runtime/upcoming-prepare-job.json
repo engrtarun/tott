@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-25T03:30:56.619Z",
   "now": "2026-12-25T03:30:56.619Z",
-  "updatedAt": "2026-12-25T03:34:07.069Z",
-  "expiresAt": "2026-12-25T03:54:07.069Z",
+  "updatedAt": "2026-12-25T03:34:55.900Z",
+  "expiresAt": "2026-12-25T03:54:55.900Z",
   "targetPublishAt": "2026-12-26T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -103,19 +103,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Dhoom",
-      "year": "2004",
-      "description": "A daring cop pursues a gang of high‑speed bike thieves across Mumbai.",
-      "language": "Hindi",
-      "genre": "Action",
-      "quality": "1080p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Sanjay Gadhvi",
-      "stars": "Abhishek Bachchan, John Abraham"
-    },
     {
       "title": "Dil To Pagal Hai",
       "year": "1997",
@@ -997,7 +984,8 @@
     "swades",
     "chakdeindia",
     "taarezameenpar",
-    "munnabhaimbbs"
+    "munnabhaimbbs",
+    "dhoom"
   ],
   "accepted": [
     {
@@ -1391,7 +1379,58 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Dhoom",
+      "year": "2004",
+      "description": "A daring cop pursues a gang of high‑speed bike thieves across Mumbai.",
+      "language": "Hindi",
+      "genre": "Action",
+      "quality": "1080p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Sanjay Gadhvi",
+      "stars": "Abhishek Bachchan, John Abraham"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Dhoom",
+      "year": "2004",
+      "description": "Dhoom (transl. Blast) is a 2004 Indian Hindi-language action thriller film directed by Sanjay Gadhvi and produced by Aditya Chopra, who wrote the story with the script by Vijay Krishna Acharya, under Yash Raj Films. The film stars Abhishek Bachchan, John Abraham, Uday Chopra, Esha Deol and Rimi Sen. It is the first…",
+      "language": "Hindi",
+      "genre": "Action",
+      "quality": "1080p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Sanjay Gadhvi",
+      "stars": "Abhishek Bachchan, John Abraham, Uday Chopra, Esha Deol, Rimi Sen"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Dhoom",
+      "year": "2004",
+      "runtimeMinutes": 129,
+      "director": "Sanjay Gadhvi",
+      "stars": "Abhishek Bachchan, John Abraham, Uday Chopra, Esha Deol, Rimi Sen",
+      "overview": "Dhoom (transl. Blast) is a 2004 Indian Hindi-language action thriller film directed by Sanjay Gadhvi and produced by Aditya Chopra, who wrote the story with the script by Vijay Krishna Acharya, under Yash Raj Films. The film stars Abhishek Bachchan, John Abraham, Uday Chopra, Esha Deol and Rimi Sen. It is the first…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Dhoom",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/b/bb/DhoomPoster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "rl1A9FNHmqc",
+        "title": "Dhoom | Official Trailer | John Abraham | Abhishek Bachchan | Uday Chopra | Esha Deol | Rimi Sen",
+        "channel": "YRF",
+        "durationSeconds": 83,
+        "score": 120
+      },
+      "description": "Fast bikes, action, non-stop fun and a thrilling story that leaves you out of breath, this film is a powerhouse of adventure and excitement. Watch the trailer of ‘Dhoom’. \n► Subscribe Now: https://goo.gl/xs3mrY 🔔 Stay updated!\n#YRFnewreleases - https://www.youtube.com/playlist?list=PLCB05E03DA939D484\n\nStay in the filmy loop:\n► Like us on Facebook: Facebook/yrf \n► Follow us on X: x.com/yrf\n► Follow us on Instagram: Instagram/yrf\n► Visit us on: yashrajfilms.com\n\n🎬 Movie Credits:\nStarring: Abhish"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
