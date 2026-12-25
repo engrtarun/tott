@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-25T03:30:56.619Z",
   "now": "2026-12-25T03:30:56.619Z",
-  "updatedAt": "2026-12-25T03:33:01.325Z",
-  "expiresAt": "2026-12-25T03:53:01.325Z",
+  "updatedAt": "2026-12-25T03:33:04.417Z",
+  "expiresAt": "2026-12-25T03:53:04.417Z",
   "targetPublishAt": "2026-12-26T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1287,7 +1287,7 @@
       "director": "Shimit Amin",
       "stars": "Shah Rukh Khan, Vidya Malvade"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Chak De! India",
       "year": "2007",
@@ -1323,7 +1323,19 @@
         "score": 120
       },
       "description": "Kabir Khan, the coach of Indian National Women's Hockey Team is set out with a dream to make his team emerge victorious against all odds & win the world cup. Watch the 'Chak De India' - Trailer.\n► Subscribe Now: https://goo.gl/xs3mrY 🔔 Stay updated!\n#YRFnewreleases - https://www.youtube.com/playlist?list=PLCB05E03DA939D484\n\nStay in the filmy loop:\n► Like us on Facebook: Facebook/yrf \n► Follow us on X: x.com/yrf\n► Follow us on Instagram: Instagram/yrf\n► Visit us on: yashrajfilms.com\n\n🎬 Movie Cr"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "I6AbRAKCzGY",
+        "title": "CHAK DE INDIA FULL MOVIE ",
+        "channel": "Gulshan Kumar",
+        "durationSeconds": 8910,
+        "score": 90
+      },
+      "minutes": 149
+    },
+    "itemId": "up-my2fo0krlramt3-chak-de-india"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
