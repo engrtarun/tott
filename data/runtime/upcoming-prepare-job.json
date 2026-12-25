@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-25T03:30:56.619Z",
   "now": "2026-12-25T03:30:56.619Z",
-  "updatedAt": "2026-12-25T03:34:59.326Z",
-  "expiresAt": "2026-12-25T03:54:59.326Z",
+  "updatedAt": "2026-12-25T03:35:02.033Z",
+  "expiresAt": "2026-12-25T03:55:02.033Z",
   "targetPublishAt": "2026-12-26T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -118,19 +118,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Dil To Pagal Hai",
-      "year": "1997",
-      "description": "Three dancers navigate love, friendship, and ambition in a musical troupe.",
-      "language": "Hindi",
-      "genre": "Musical",
-      "quality": "1080p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Yash Chopra",
-      "stars": "Shah Rukh Khan, Madhuri Dixit, Karisma Kapoor"
-    },
     {
       "title": "Mujhse Dosti Karoge!",
       "year": "2002",
@@ -1000,7 +987,8 @@
     "chakdeindia",
     "taarezameenpar",
     "munnabhaimbbs",
-    "dhoom"
+    "dhoom",
+    "diltopagalhai"
   ],
   "accepted": [
     {
@@ -1394,7 +1382,57 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Dil To Pagal Hai",
+      "year": "1997",
+      "description": "Three dancers navigate love, friendship, and ambition in a musical troupe.",
+      "language": "Hindi",
+      "genre": "Musical",
+      "quality": "1080p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Yash Chopra",
+      "stars": "Shah Rukh Khan, Madhuri Dixit, Karisma Kapoor"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Dil To Pagal Hai",
+      "year": "1997",
+      "description": "Dil To Pagal Hai (Hindi pronunciation: [dɪl toː ˈpaːgəl ɦɛː]; lit. 'The Heart Is Crazy') is a 1997 Indian Hindi-language romantic musical film written, directed, and produced by Yash Chopra. The film stars Shah Rukh Khan, Madhuri Dixit, Karisma Kapoor, and Akshay Kumar. It follows the love lives of the members of a…",
+      "language": "Hindi",
+      "genre": "Musical",
+      "quality": "1080p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Yash Chopra",
+      "stars": "Shah Rukh Khan, Madhuri Dixit, Karisma Kapoor"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Dil To Pagal Hai",
+      "year": "1997",
+      "runtimeMinutes": 180,
+      "director": "Yash Chopra",
+      "overview": "Dil To Pagal Hai (Hindi pronunciation: [dɪl toː ˈpaːgəl ɦɛː]; lit. 'The Heart Is Crazy') is a 1997 Indian Hindi-language romantic musical film written, directed, and produced by Yash Chopra. The film stars Shah Rukh Khan, Madhuri Dixit, Karisma Kapoor, and Akshay Kumar. It follows the love lives of the members of a…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Dil_To_Pagal_Hai",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/9d/Dil_To_Pagal_Hai.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "BdhPleFcEJ0",
+        "title": "Dil To Pagal Hai | Official Trailer | Shah Rukh Khan | Madhuri Dixit | Karisma Kapoor | Akshay Kumar",
+        "channel": "YRF",
+        "durationSeconds": 96,
+        "score": 120
+      },
+      "description": "It's a grand musical about three passionate people with dreams & different ideas of love. Watch 'Dil To Pagal Hai' - Trailer.\n#YRFnewreleases - https://www.youtube.com/playlist?list=PLCB05E03DA939D484\n► Subscribe Now: https://goo.gl/xs3mrY 🔔 Stay updated!\n\nStay in the filmy loop:\n► Like us on Facebook: Facebook/yrf \n► Follow us on X: x.com/yrf \n► Follow us on Instagram: Instagram/yrf\n► Visit us on: yashrajfilms.com\n\n🎬 Movie Credits:\nStarring: Shah Rukh Khan, Madhuri Dixit, Karisma Kapoor, Aksh"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
