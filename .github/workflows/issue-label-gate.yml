@@ -44,7 +44,7 @@ jobs:
         with:
           node-version: 22
 
-      - name: Validate linked issue and label facets
+      - name: Validate linked issue, tracking, and label facets
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}

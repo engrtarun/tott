@@ -1,0 +1,79 @@
+name: Feature request
+description: Propose a new capability or user-facing improvement.
+title: "[Feature] "
+labels:
+  - type/feature
+  - status/needs-triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for proposing a feature. Please search open and closed issues first, and keep the scope to one clear outcome.
+        A maintainer will assign the GitHub issue type, milestone, priority, and final label facets during triage.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What should be built, in one or two clear sentences?
+      placeholder: Replace raw YouTube live embeds with the site's custom Arc-style player.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / motivation
+      description: What user or contributor problem does this solve? What happens today?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Proposed solution and scope
+      description: Outline the expected behavior, affected surfaces, and anything explicitly out of scope.
+      placeholder: |
+        - In scope: ...
+        - Out of scope: ...
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: List concrete, checkable conditions that prove this is complete.
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Primary area
+      description: Helps with triage; a maintainer applies the final area/* labels.
+      options:
+        - Live news / home rails
+        - Movie player / playback
+        - Movies / catalog / search
+        - API / data / cron
+        - Admin / settings
+        - UI / accessibility
+        - Deploy / workflow / CI
+        - Other / unsure
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Mockups, related issues, links, or constraints. Do not paste secrets, tokens, or private data.
+    validations:
+      required: false
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Pre-flight checks
+      options:
+        - label: I searched open and closed issues and did not find a duplicate.
+          required: true
+        - label: This issue describes one outcome and includes acceptance criteria.
+          required: true

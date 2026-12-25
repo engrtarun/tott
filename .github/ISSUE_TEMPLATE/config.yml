@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Issue, label, milestone and PR workflow
+    url: https://github.com/engrtarun/tott/blob/main/docs/GITHUB_ISSUES_WORKFLOW.md
+    about: Read the mandatory no-issue-no-work workflow before opening an issue or PR.
