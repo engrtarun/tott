@@ -1,8 +1,10 @@
 # Live Hindi News System
 
 Zee5-inspired live news experience at `/live` plus a "News That Matters" rail on
-the homepage. Only **Hindi** news channels are included (national, regional
-Hindi, and Hindi business).
+the homepage. The rail is registered in the homepage section order (default
+directly below "Popcorn Ready? Hollywood") and can be moved up/down from
+`/admin`. Only **Hindi** news channels are included (national, regional Hindi,
+and Hindi business).
 
 ## How it works
 
@@ -83,7 +85,7 @@ broadcast rotated.
 
 ## Screenshots
 
-- `docs/screenshots/home-top-with-live-rail.png` - homepage: hero + "News That Matters" rail right below it.
+- `docs/screenshots/home-top-with-live-rail.png` - homepage: hero + "News That Matters" rail (screenshot from before the rail became admin-orderable).
 - `docs/screenshots/home-live-rail.png` - the homepage live rail (top 20 live-first cards).
 - `docs/screenshots/live-page.png` - `/live` page grid.
 - `docs/screenshots/live-player.png` - single embedded player playing Aaj Tak live.

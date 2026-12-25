@@ -105,6 +105,13 @@ export default async function YouTubeGoldmine({
       }
       continue;
     }
+    if (id === 'news-that-matters') {
+      // Live news rail: custom-rendered from the live feed, hidden on search.
+      if (!searchQuery) {
+        sectionNodes.push(<LiveNews key={id} initial={liveFeed} variant="rail" />);
+      }
+      continue;
+    }
     if (id === 'next-on-tott') {
       // Premiere strip: renders from the queue, hides itself when empty, and
       // stays out of search results.
@@ -139,9 +146,6 @@ export default async function YouTubeGoldmine({
           <HeroCarousel items={heroItems} />
         </div>
       )}
-
-      {/* Zee5-inspired live Hindi news strip, embedded one stream at a time */}
-      {!searchQuery && <LiveNews initial={liveFeed} variant="rail" />}
 
       {/* History-driven rails: hidden until the viewer has watched something */}
       {!searchQuery && <PersonalizedRails movies={railArchive} />}

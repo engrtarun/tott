@@ -6,10 +6,14 @@
 // model gets a straight answer.
 
 export const QUALITY_BADGES = ["4K", "DV", "HDR", "1080p", "720p", "CAM"] as const;
+// Keep in sync with HOME_SECTIONS in lib/home-sections.ts.
 export const HOME_SECTION_IDS = [
   "christmas",
   "hollywood",
+  "news-that-matters",
   "apna-haryana",
+  "bold-animated-movies",
+  "bollywood-classics",
   "korean",
   "next-on-tott",
   "latest",
