@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-25T03:30:56.619Z",
   "now": "2026-12-25T03:30:56.619Z",
-  "updatedAt": "2026-12-25T03:35:51.634Z",
-  "expiresAt": "2026-12-25T03:55:51.634Z",
+  "updatedAt": "2026-12-25T03:35:54.712Z",
+  "expiresAt": "2026-12-25T03:55:54.712Z",
   "targetPublishAt": "2026-12-26T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1396,7 +1396,7 @@
       "director": "Kunal Kohli",
       "stars": "Hrithik Roshan, Rani Mukerji, Kareena Kapoor"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Mujhse Dosti Karoge!",
       "year": "2002",
@@ -1432,7 +1432,19 @@
         "score": 120
       },
       "description": "#YRFnewreleases - https://www.youtube.com/playlist?list=PLCB05E03DA939D484\n► Subscribe Now: https://goo.gl/xs3mrY 🔔 Stay updated!\n\nStay in the filmy loop: \n► Like us on Facebook: Facebook/yrf \n► Follow us on X: x.com/yrf \n► Follow us on Instagram: Instagram/yrf \n► Visit us on: yashrajfilms.com\n\n🎬 Movie Credits:\nMovie: Mujhse Dosti Karoge\nStarring: Hrithik Roshan, Kareena Kapoor, Rani Mukerji\nSupporting Cast: Uday Chopra\nDirector: Kunal Kohli\nProducer: Yash Chopra\nMusic: Rahul Sharma\nLyrics: An"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "mi6pGnYBJPk",
+        "title": "Mujhse Dosti Karoge (2002) Full Hindi Movie HD | Hrithik Roshan, Rani Mukherjee, Kareena Kapoor",
+        "channel": "Bollywood Films ",
+        "durationSeconds": 8655,
+        "score": 100
+      },
+      "minutes": 144
+    },
+    "itemId": "up-my2fo0krlramt3-mujhse-dosti-karoge"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
