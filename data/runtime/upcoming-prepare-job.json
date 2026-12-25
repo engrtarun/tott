@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-25T03:30:56.619Z",
   "now": "2026-12-25T03:30:56.619Z",
-  "updatedAt": "2026-12-25T03:31:11.947Z",
-  "expiresAt": "2026-12-25T03:51:11.947Z",
+  "updatedAt": "2026-12-25T03:31:13.843Z",
+  "expiresAt": "2026-12-25T03:51:13.843Z",
   "targetPublishAt": "2026-12-26T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,12 +24,22 @@
     "summary": {
       "requested": 8,
       "proposed": 0,
-      "accepted": 0,
+      "accepted": 1,
       "rejected": 0,
       "published": 0,
       "failed": 0
     },
-    "items": [],
+    "items": [
+      {
+        "title": "Gadar: Ek Prem Katha",
+        "year": "2001",
+        "action": "scheduled",
+        "reason": "Verified official portrait fallback poster (imdb 1500x1973), trailer (score 115) and free/embeddable full movie (171m, score 100)",
+        "poster": "/api/artwork/posters/up-my2fo0krlramt3-gadar-ek-prem-katha.jpg",
+        "trailerVideoId": "vMKQCqhgg8c",
+        "movieVideoId": "ivgiq0pGCqE"
+      }
+    ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
@@ -1001,7 +1011,62 @@
   "processedKeys": [
     "gadarekpremkatha"
   ],
-  "accepted": [],
+  "accepted": [
+    {
+      "id": "up-my2fo0krlramt3-gadar-ek-prem-katha",
+      "title": "Gadar: Ek Prem Katha",
+      "year": "2001",
+      "description": "Gadar: Ek Prem Katha (transl. Rebellion: A Love Story) is a 2001 Indian Hindi-language epic period action drama film directed by Anil Sharma, based on a story by Shaktimaan Talwar. Set against the backdrop of the Partition of India in 1947, the film stars Sunny Deol and Ameesha Patel in lead roles, Amrish Puri, Vivek…",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "1080p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Anil Sharma",
+      "stars": "Sunny Deol, Ameesha Patel",
+      "poster": "/api/artwork/posters/up-my2fo0krlramt3-gadar-ek-prem-katha.jpg",
+      "trailerVideoId": "vMKQCqhgg8c",
+      "movieVideoId": "ivgiq0pGCqE",
+      "publishAt": "2026-12-26T02:30:00.000Z",
+      "preparedAt": "2026-12-25T03:30:56.619Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my2fo0krlramt3-gadar-ek-prem-katha.jpg",
+          "source": "imdb",
+          "note": "official imdb 1500x1973 portrait poster (quality 70/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 1500,
+          "height": 1973,
+          "reference": "https://m.media-amazon.com/images/M/MV5BZjRlOWMxODAtOGVmNy00MDJkLWIyNTYtNzg4NjBhZGZiNmQ3XkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "vMKQCqhgg8c",
+          "title": "GADAR EK PREM KATHA 2001 MOVIE TRAILER SUNNY DEOL  AMEESHA PATEL AMRISH PURI",
+          "channel": "Amar Kashyap ",
+          "durationSeconds": 52,
+          "score": 115
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "ivgiq0pGCqE",
+          "title": "Gadar: Ek Prem Katha (2001) | Sunny Deol, Ameesha Patel | Full Movie | Superhit Bollywood Film",
+          "channel": "Film City HD",
+          "durationSeconds": 10278,
+          "score": 100
+        }
+      }
+    }
+  ],
   "usedVideoIds": [
     "Kz-ymKdSMTQ",
     "EfNAOr9pg8Q",
@@ -1108,73 +1173,14 @@
     "AHuOo1DLcRc",
     "15oeO05QkiM",
     "R-GPfqxErUE",
-    "3LY-FTyfVys"
+    "3LY-FTyfVys",
+    "vMKQCqhgg8c",
+    "ivgiq0pGCqE"
   ],
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Gadar: Ek Prem Katha",
-      "year": "2001",
-      "description": "A passionate love story set against the backdrop of the Partition of India.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Anil Sharma",
-      "stars": "Sunny Deol, Ameesha Patel"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Gadar: Ek Prem Katha",
-      "year": "2001",
-      "description": "Gadar: Ek Prem Katha (transl. Rebellion: A Love Story) is a 2001 Indian Hindi-language epic period action drama film directed by Anil Sharma, based on a story by Shaktimaan Talwar. Set against the backdrop of the Partition of India in 1947, the film stars Sunny Deol and Ameesha Patel in lead roles, Amrish Puri, Vivek…",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Anil Sharma",
-      "stars": "Sunny Deol, Ameesha Patel"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Gadar: Ek Prem Katha",
-      "year": "2001",
-      "runtimeMinutes": 184,
-      "director": "Anil Sharma",
-      "overview": "Gadar: Ek Prem Katha (transl. Rebellion: A Love Story) is a 2001 Indian Hindi-language epic period action drama film directed by Anil Sharma, based on a story by Shaktimaan Talwar. Set against the backdrop of the Partition of India in 1947, the film stars Sunny Deol and Ameesha Patel in lead roles, Amrish Puri, Vivek…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Gadar%3A_Ek_Prem_Katha",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/e/e5/Gadar_-_Ek_Prem_Katha_%28movie_poster%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "vMKQCqhgg8c",
-        "title": "GADAR EK PREM KATHA 2001 MOVIE TRAILER SUNNY DEOL  AMEESHA PATEL AMRISH PURI",
-        "channel": "Amar Kashyap ",
-        "durationSeconds": 52,
-        "score": 115
-      },
-      "description": "Gadar: Ek Prem Katha (2001)\nDirector: Anil Sharma\nSet during the 1947 Partition of India, Gadar: Ek Prem Katha follows Tara Singh, a Sikh truck driver who saves a Muslim girl named Sakina from a violent mob. They fall in love, marry, and have a son, but are separated when Sakina travels to Pakistan and is forcibly detained by her powerful father.\n#gadarmovie#trailer#sunnydeolstatus#viral#trailer#trending#yt #youtube#trending"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "ivgiq0pGCqE",
-        "title": "Gadar: Ek Prem Katha (2001) | Sunny Deol, Ameesha Patel | Full Movie | Superhit Bollywood Film",
-        "channel": "Film City HD",
-        "durationSeconds": 10278,
-        "score": 100
-      },
-      "minutes": 171
-    },
-    "itemId": "up-my2fo0krlramt3-gadar-ek-prem-katha"
-  },
-  "phase": "candidates"
+  "pending": null,
+  "phase": "candidates",
+  "posterFallbackUsed": true
 }
