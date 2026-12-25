@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-25T03:30:56.619Z",
   "now": "2026-12-25T03:30:56.619Z",
-  "updatedAt": "2026-12-25T03:33:33.709Z",
-  "expiresAt": "2026-12-25T03:53:33.709Z",
+  "updatedAt": "2026-12-25T03:33:37.086Z",
+  "expiresAt": "2026-12-25T03:53:37.086Z",
   "targetPublishAt": "2026-12-26T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1340,7 +1340,7 @@
       "director": "Aamir Khan",
       "stars": "Darsheel Safary, Aamir Khan"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Taare Zameen Par",
       "year": "2007",
@@ -1375,7 +1375,19 @@
         "score": 120
       },
       "description": "The ONLY TRAILER with #English-Subtitles! + #Portuguese + #Chinese + #Arabic (النجوم على الأرض)\n\nEnjoy & Stay Connected With Me !!\n#Subscribe the channel and hit the bell icon for Latest updates!  :)\n► Subscribe - https://www.youtube.com/channel/UC8He0n2kcj7gbbVODv0k28g\n\n► Instagram - https://www.instagram.com/shahmeerarshad/\n\nPortuguese~ #Este é o trailer #oficial #das #estrelas na #terra #com #legendas.\nPOLISH~ #GWIAZDY #NA #ZIEMI (#zwiastun #filmu) wesprzyj mnie, subskrybując mój kanał\nArabic"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "KX6xaWY99wQ",
+        "title": "Taare Zameen Par HD 2007 Film, Taare Zameen Par Full Movie, Aamir Khan Movie, Taare Zameen Par Movie",
+        "channel": "Music, Movies & Gaana",
+        "durationSeconds": 9753,
+        "score": 100
+      },
+      "minutes": 163
+    },
+    "itemId": "up-my2fo0krlramt3-taare-zameen-par"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
