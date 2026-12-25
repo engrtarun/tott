@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-25T03:30:56.619Z",
   "now": "2026-12-25T03:30:56.619Z",
-  "updatedAt": "2026-12-25T03:35:07.419Z",
-  "expiresAt": "2026-12-25T03:55:07.419Z",
+  "updatedAt": "2026-12-25T03:35:51.634Z",
+  "expiresAt": "2026-12-25T03:55:51.634Z",
   "targetPublishAt": "2026-12-26T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -130,19 +130,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Mujhse Dosti Karoge!",
-      "year": "2002",
-      "description": "Two childhood friends reunite years later, discovering love and misunderstandings.",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "1080p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Kunal Kohli",
-      "stars": "Hrithik Roshan, Rani Mukerji, Kareena Kapoor"
-    },
     {
       "title": "Shree 420",
       "year": "1955",
@@ -1000,7 +987,8 @@
     "taarezameenpar",
     "munnabhaimbbs",
     "dhoom",
-    "diltopagalhai"
+    "diltopagalhai",
+    "mujhsedostikaroge"
   ],
   "accepted": [
     {
@@ -1394,7 +1382,58 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Mujhse Dosti Karoge!",
+      "year": "2002",
+      "description": "Two childhood friends reunite years later, discovering love and misunderstandings.",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "1080p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Kunal Kohli",
+      "stars": "Hrithik Roshan, Rani Mukerji, Kareena Kapoor"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Mujhse Dosti Karoge!",
+      "year": "2002",
+      "description": "Mujhse Dosti Karoge! (transl. Will You Be My Friend!) is a 2002 Indian Hindi-language romantic comedy drama film written and directed by Kunal Kohli in his directorial debut, and produced by Yash Chopra under the Yash Raj Films banner. The film stars Hrithik Roshan, Rani Mukerji, Kareena Kapoor, and Uday Chopra. Set…",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "1080p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Kunal Kohli",
+      "stars": "Hrithik Roshan, Rani Mukerji, Kareena Kapoor"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Mujhse Dosti Karoge!",
+      "year": "2002",
+      "runtimeMinutes": 148,
+      "director": "Kunal Kohli",
+      "overview": "Mujhse Dosti Karoge! (transl. Will You Be My Friend!) is a 2002 Indian Hindi-language romantic comedy drama film written and directed by Kunal Kohli in his directorial debut, and produced by Yash Chopra under the Yash Raj Films banner. The film stars Hrithik Roshan, Rani Mukerji, Kareena Kapoor, and Uday Chopra. Set…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Mujhse_Dosti_Karoge!",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/ab/Mujhse_Dosti_Karoge_Film_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "iiASLxg4FMs",
+        "title": "Mujhse Dosti Karoge | Official Trailer | Hrithik Roshan | Kareena Kapoor | Rani Mukerji",
+        "channel": "YRF",
+        "durationSeconds": 61,
+        "score": 120
+      },
+      "description": "#YRFnewreleases - https://www.youtube.com/playlist?list=PLCB05E03DA939D484\n► Subscribe Now: https://goo.gl/xs3mrY 🔔 Stay updated!\n\nStay in the filmy loop: \n► Like us on Facebook: Facebook/yrf \n► Follow us on X: x.com/yrf \n► Follow us on Instagram: Instagram/yrf \n► Visit us on: yashrajfilms.com\n\n🎬 Movie Credits:\nMovie: Mujhse Dosti Karoge\nStarring: Hrithik Roshan, Kareena Kapoor, Rani Mukerji\nSupporting Cast: Uday Chopra\nDirector: Kunal Kohli\nProducer: Yash Chopra\nMusic: Rahul Sharma\nLyrics: An"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
