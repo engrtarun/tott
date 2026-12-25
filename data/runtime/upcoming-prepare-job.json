@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-25T03:30:56.619Z",
   "now": "2026-12-25T03:30:56.619Z",
-  "updatedAt": "2026-12-25T03:32:08.286Z",
-  "expiresAt": "2026-12-25T03:52:08.286Z",
+  "updatedAt": "2026-12-25T03:32:11.917Z",
+  "expiresAt": "2026-12-25T03:52:11.917Z",
   "targetPublishAt": "2026-12-26T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1182,7 +1182,7 @@
       "director": "Sanjay Leela Bhansali",
       "stars": "Shah Rukh Khan, Aishwarya Rai, Madhuri Dixit"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Devdas",
       "year": "2002",
@@ -1217,7 +1217,19 @@
         "score": 120
       },
       "description": "Stream & watch back to back Full Movies only on Eros Now - https://goo.gl/GfuYux\n\nCheck out the official trailer of 'Devdas' featuring Shahrukh Khan, Madhuri Dixit, Aishwarya Rai, Jackie Shroff.\n\nDirected By: Sanjay Leela Bhansali\nProduced By: Bharat Shah\nWritten By: Sanjay Leela Bhansali\n\nTo watch more log on to http://www.erosnow.com\nFor all the updates on our movies and more:\nhttps://www.youtube.com/ErosNowMoviesPreview\nhttps://twitter.com/#!/ErosNow\nhttps://www.facebook.com/ErosNow\nhttps://w"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "XG9U_elK3Cw",
+        "title": "Devdas (2002) Full Movie in 8K/4K Ultra HD | SRK, Aishwarya & Madhuri | Most Tragic Love Story",
+        "channel": "Eros Universe",
+        "durationSeconds": 10996,
+        "score": 100
+      },
+      "minutes": 183
+    },
+    "itemId": "up-my2fo0krlramt3-devdas"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
