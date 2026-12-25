@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-25T03:30:56.619Z",
   "now": "2026-12-25T03:30:56.619Z",
-  "updatedAt": "2026-12-25T03:37:19.668Z",
-  "expiresAt": "2026-12-25T03:57:19.668Z",
+  "updatedAt": "2026-12-25T03:37:23.188Z",
+  "expiresAt": "2026-12-25T03:57:23.188Z",
   "targetPublishAt": "2026-12-26T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1448,7 +1448,7 @@
       "director": "Bimal Roy",
       "stars": "Vyjayanthimala, Dilip Kumar"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Madhumati",
       "year": "1958",
@@ -1484,7 +1484,19 @@
         "score": 120
       },
       "description": "Subscribe Now :-  https://www.youtube.com/prafilms\n\n#Madhumati (Official Trailer) | मधुमती - #Aamrapali Dubey | Rakesh Babu | Dhiraj Thakur | PRA Films\n\nMovie: MADHUMATI,\n► Banner: PRA FILMS,\n► Presenter: PRA FILMS & Rajiv Ranjan Singh,\n► Producer: Rajiv Ranjan Singh, \n► Starcast: Rakesh Babu, Amrapali Dubey, Rajvir Singh, Raj Premi, Prakash Jais, Ratnesh Barnwal, Sanjay Pandey, J Neelam, Prem Dubey, Bina Pandey, Pappu Yadav, RK Goswami, Dhama Verma, Antima Singh,Mishti Child,Sonu Pandey, Rani J"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "npzmxtq79XE",
+        "title": "Madhumati, 1958 | Full Colorized Hindi Movie",
+        "channel": "Vibrant Heritage",
+        "durationSeconds": 9971,
+        "score": 100
+      },
+      "minutes": 166
+    },
+    "itemId": "up-my2fo0krlramt3-madhumati"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
