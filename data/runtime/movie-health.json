@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T11:55:12.390Z",
+  "updatedAt": "2026-12-25T12:13:41.853Z",
   "lastRun": {
     "id": "b9fc5eea-1af2-477e-b0bd-3275a3ec2743",
     "startedAt": "2026-12-25T01:00:09.371Z",
@@ -15,20 +15,20 @@
     "hidden": 82
   },
   "lastAuditRun": {
-    "id": "b2b9c883-31ac-4051-bb8d-61e0535af5f7",
-    "startedAt": "2026-12-25T11:55:07.183Z",
-    "finishedAt": "2026-12-25T11:55:12.390Z",
+    "id": "aa089832-9596-40d7-9a07-fa9b7d1e42ce",
+    "startedAt": "2026-12-25T12:13:36.419Z",
+    "finishedAt": "2026-12-25T12:13:41.853Z",
     "trigger": "deploy",
     "checked": 317,
     "unlisted": 0,
     "restored": 1,
-    "suspects": 2,
+    "suspects": 1,
     "provider": "openrouter",
     "model": "openrouter/auto",
     "items": [
       {
-        "id": "pdYteeK5s1s",
-        "title": "The Gangster, the Cop, the Devil",
+        "id": "A-rHNNS-bFU",
+        "title": "The Spy Gone North",
         "action": "restored",
         "reason": "No audit findings remain — title is live again"
       },
@@ -213,6 +213,12 @@
         "reason": "Clean"
       },
       {
+        "id": "pdYteeK5s1s",
+        "title": "The Gangster, the Cop, the Devil",
+        "action": "kept",
+        "reason": "Clean"
+      },
+      {
         "id": "NeYbrALqwq0",
         "title": "Confidential Assignment",
         "action": "kept",
@@ -289,12 +295,6 @@
         "title": "The Negotiation",
         "action": "kept",
         "reason": "Clean"
-      },
-      {
-        "id": "A-rHNNS-bFU",
-        "title": "The Spy Gone North",
-        "action": "kept",
-        "reason": "misleading: Video \"The Spy Undercover Operation | Korean Movie in Hindi Dubbed Full Action HD | Kyung-gu Sol\" does not match the catalogue title — Another Korean movie, not The Spy Gone North."
       },
       {
         "id": "HTFWQcLkRnY",
@@ -930,14 +930,9 @@
       "reason": "Playable and embeddable",
       "decision": "pending",
       "audit": {
-        "unlisted": true,
-        "findings": [
-          {
-            "kind": "misleading",
-            "detail": "Video \"The Spy Undercover Operation | Korean Movie in Hindi Dubbed Full Action HD | Kyung-gu Sol\" does not match the catalogue title — Another Korean movie, not The Spy Gone North."
-          }
-        ],
-        "checkedAt": "2026-12-22T16:42:03.626Z"
+        "unlisted": false,
+        "findings": [],
+        "checkedAt": "2026-12-25T12:13:36.419Z"
       }
     },
     "HTFWQcLkRnY": {
@@ -3771,5 +3766,5 @@
       }
     }
   },
-  "auditCursor": 18
+  "auditCursor": 58
 }
