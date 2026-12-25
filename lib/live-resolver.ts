@@ -35,12 +35,16 @@ export type LiveFeed = {
 };
 
 const CACHE_TTL_MS = 3 * 60 * 1000;
-const FETCH_TIMEOUT_MS = 18_000;
+// Keep a single YouTube scrape bounded: worst case two URLs x 7s = 14s, far
+// below the old 4-attempt x 18s = 72s chain that froze player clicks.
+const FETCH_TIMEOUT_MS = 7_000;
 const USER_AGENT =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 
 type CacheEntry = { state: LiveState | null; fetchedAt: number };
 const cache = new Map<string, CacheEntry>();
+/** One in-flight resolution per channel so concurrent clicks share a request. */
+const inflight = new Map<string, Promise<LiveState | null>>();
 let cursor = 0;
 let activeCatalog: LiveChannel[] = LIVE_CHANNELS;
 
@@ -173,19 +177,10 @@ async function resolveViaApi(channel: LiveChannel): Promise<LiveState | null> {
   };
 }
 
-export async function resolveLiveChannel(
+async function fetchLiveState(
   channel: LiveChannel,
-  options: { force?: boolean; preferApi?: boolean } = {},
+  options: { preferApi?: boolean },
 ): Promise<LiveState | null> {
-  const cached = cache.get(channel.channelId);
-  if (
-    !options.force &&
-    cached &&
-    Date.now() - cached.fetchedAt < CACHE_TTL_MS
-  ) {
-    return cached.state;
-  }
-
   let state: LiveState | null = null;
   try {
     if (options.preferApi && getApiKey()) {
@@ -199,30 +194,99 @@ export async function resolveLiveChannel(
         `https://www.youtube.com/${channel.handle.replace(/^@/, "")}/live`,
       ];
       for (const url of urls) {
-        for (let attempt = 0; attempt < 2 && !state; attempt++) {
-          try {
-            const res = await fetch(url, {
-              headers: {
-                "user-agent": USER_AGENT,
-                "accept-language": "hi-IN,hi;q=0.9,en-IN;q=0.8,en;q=0.7",
-              },
-              signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
-            });
-            if (!res.ok) break;
-            state = parseLivePlayerResponse(await res.text());
-          } catch {
-            // Retry once (e.g. transient IPv6 connect timeout), then next URL.
-          }
+        try {
+          const res = await fetch(url, {
+            headers: {
+              "user-agent": USER_AGENT,
+              "accept-language": "hi-IN,hi;q=0.9,en-IN;q=0.8,en;q=0.7",
+            },
+            signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+          });
+          if (!res.ok) continue;
+          state = parseLivePlayerResponse(await res.text());
+          if (state) break;
+        } catch {
+          // Network/abort error: try the next URL, never loop indefinitely.
         }
-        if (state) break;
       }
     }
   } catch {
     state = null;
   }
-
-  cache.set(channel.channelId, { state, fetchedAt: Date.now() });
   return state;
+}
+
+/** True when the channel has no fresh in-memory resolution. */
+export function channelNeedsRefresh(channelId: string, now = Date.now()): boolean {
+  const cached = cache.get(channelId);
+  if (!cached) return true;
+  if (cached.state === null) return now - cached.fetchedAt >= CACHE_TTL_MS;
+  return now - cached.fetchedAt >= CACHE_TTL_MS;
+}
+
+export function getCachedLiveState(channelId: string): LiveState | null | undefined {
+  return cache.get(channelId)?.state;
+}
+
+/**
+ * Resolve a channel's current live stream.
+ *
+ * - Fresh cache hits return immediately.
+ * - Stale cache hits are served immediately (SWR) and revalidated in the
+ *   background; callers that need the refresh to outlive the response should
+ *   also schedule `refreshChannelIfStale` in `after()`.
+ * - Concurrent resolutions of the same channel share one promise (in-flight
+ *   dedupe), including forced refreshes.
+ */
+export async function resolveLiveChannel(
+  channel: LiveChannel,
+  options: { force?: boolean; preferApi?: boolean; backgroundRefresh?: boolean } = {},
+): Promise<LiveState | null> {
+  const key = channel.channelId;
+  const cached = cache.get(key);
+  if (!options.force && cached) {
+    if (channelNeedsRefresh(key) && options.backgroundRefresh !== false) {
+      void refreshChannelIfStale(channel, { preferApi: options.preferApi }).catch(
+        () => null,
+      );
+    }
+    return cached.state;
+  }
+
+  const existing = inflight.get(key);
+  if (existing) return existing;
+
+  const pending = fetchLiveState(channel, options)
+    .then((state) => {
+      cache.set(key, { state, fetchedAt: Date.now() });
+      return state;
+    })
+    .catch(() => {
+      const previous = cache.get(key);
+      if (previous) return previous.state;
+      cache.set(key, { state: null, fetchedAt: Date.now() });
+      return null;
+    })
+    .finally(() => {
+      if (inflight.get(key) === pending) inflight.delete(key);
+    });
+  inflight.set(key, pending);
+  return pending;
+}
+
+/**
+ * Force-refresh one channel only when its cache entry is missing or stale.
+ * Safe to await inside `after()` because fresh entries return synchronously.
+ */
+export function refreshChannelIfStale(
+  channel: LiveChannel,
+  options: { preferApi?: boolean } = {},
+): Promise<LiveState | null> {
+  const cached = cache.get(channel.channelId);
+  if (cached && !channelNeedsRefresh(channel.channelId)) {
+    return Promise.resolve(cached.state);
+  }
+  return resolveLiveChannel(channel, { force: true, preferApi: options.preferApi });
 }
 
 function toFeedItem(channel: LiveChannel, state: LiveState | null): LiveFeedItem {
@@ -249,29 +313,45 @@ function stateFor(channel: LiveChannel): LiveState | null {
 }
 
 /**
- * Build the full 50-channel feed. Each call refreshes up to `refreshCount`
- * stale channels round-robin so a busy feed stays accurate without waiting on
- * 50 network requests per page load.
+ * Refresh up to `refreshCount` stale channels round-robin with bounded
+ * concurrency so a busy feed stays accurate without waiting on 50 network
+ * requests per page load. Returns the number of channels attempted.
+ */
+export async function refreshLiveFeedBatch(refreshCount = 4): Promise<number> {
+  if (refreshCount <= 0) return 0;
+  const catalog = activeCatalog;
+  const stale = catalog.filter((channel) => {
+    const entry = cache.get(channel.channelId);
+    return !entry || Date.now() - entry.fetchedAt > CACHE_TTL_MS;
+  });
+  if (stale.length === 0) return 0;
+  const batch: LiveChannel[] = [];
+  for (let i = 0; i < Math.min(refreshCount, stale.length); i++) {
+    batch.push(stale[(cursor + i) % stale.length]);
+  }
+  cursor = (cursor + batch.length) % Math.max(catalog.length, 1);
+  let refreshed = 0;
+  // Small concurrency keeps Cloudflare Worker subrequests bounded.
+  const workers = Array.from({ length: Math.min(3, batch.length) }, async () => {
+    while (batch.length) {
+      const channel = batch.shift();
+      if (!channel) continue;
+      await resolveLiveChannel(channel, { force: true });
+      refreshed += 1;
+    }
+  });
+  await Promise.all(workers);
+  return refreshed;
+}
+
+/**
+ * Build the full 50-channel feed. With `refreshCount > 0` it waits for a
+ * rolling batch refresh; with 0 it returns the in-memory/seed snapshot
+ * immediately (no network) so pages never block on YouTube.
  */
 export async function getLiveFeed(refreshCount = 0): Promise<LiveFeed> {
   if (refreshCount > 0) {
-    const stale = activeCatalog.filter((channel) => {
-      const entry = cache.get(channel.channelId);
-      return !entry || Date.now() - entry.fetchedAt > CACHE_TTL_MS;
-    });
-    const batch: LiveChannel[] = [];
-    for (let i = 0; i < Math.min(refreshCount, stale.length); i++) {
-      batch.push(stale[(cursor + i) % stale.length]);
-    }
-    cursor = (cursor + batch.length) % Math.max(activeCatalog.length, 1);
-    // Small concurrency keeps Cloudflare Worker subrequests bounded.
-    const workers = Array.from({ length: Math.min(3, batch.length) }, async () => {
-      while (batch.length) {
-        const channel = batch.shift();
-        if (channel) await resolveLiveChannel(channel);
-      }
-    });
-    await Promise.all(workers);
+    await refreshLiveFeedBatch(refreshCount);
   }
 
   const channels = activeCatalog.map((channel) => toFeedItem(channel, stateFor(channel)));

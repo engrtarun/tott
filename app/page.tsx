@@ -1,4 +1,5 @@
 import React from 'react';
+import { after } from 'next/server';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import HeroCarousel from '@/components/HeroCarousel';
@@ -7,7 +8,7 @@ import PersonalizedRails from '@/components/PersonalizedRails';
 import SectionRail from '@/components/SectionRail';
 import NextOnTott from '@/components/NextOnTott';
 import LiveNews from '@/components/live/LiveNews';
-import { getLiveFeed } from '@/lib/live-resolver';
+import { getLiveFeed, refreshLiveFeedBatch } from '@/lib/live-resolver';
 import { HOME_SECTIONS, sectionTags } from '@/lib/home-sections';
 import { readHomeSectionOrder } from '@/lib/settings-store';
 import { getHeroItems } from '@/lib/hero-store';
@@ -71,8 +72,18 @@ export default async function YouTubeGoldmine({
   // and data/hero-trailers.json as the seed/fallback.
   const heroItems = await getHeroItems();
 
-  // Live Hindi news rail: uses the cached live IDs (no external request on SSR).
+  // Live Hindi news rail: uses the cached live IDs (no external request on SSR)
+  // and revalidates a small stale batch after the response has been sent.
   const liveFeed = await getLiveFeed(0);
+  if (!searchQuery) {
+    after(async () => {
+      try {
+        await refreshLiveFeedBatch(4);
+      } catch {
+        // Background refresh is best-effort.
+      }
+    });
+  }
 
   // Admin-controlled section order (lib/home-sections.ts documents the rules).
   const sectionOrder = await readHomeSectionOrder();

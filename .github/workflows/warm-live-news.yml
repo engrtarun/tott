@@ -1,0 +1,41 @@
+name: Warm live news feeds
+
+on:
+  schedule:
+    # Keep production live caches warm between real page visits. The runtime
+    # also refreshes stale channels in `after()` on page/API requests, so this
+    # is a backup loop and never commits to `main` (the repo ruleset forbids
+    # direct pushes from Actions).
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: warm-live-news
+  cancel-in-progress: false
+
+jobs:
+  warm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Warm rolling stale batches
+        env:
+          TOTT_SITE_URL: ${{ vars.TOTT_SITE_URL }}
+        run: |
+          set -euo pipefail
+          if [ -z "$TOTT_SITE_URL" ]; then
+            echo "Set the TOTT_SITE_URL repository variable (for example https://tottorignal.pages.dev)."
+            exit 1
+          fi
+          # 50 channels at 4 stale channels per forced batch = 13 calls.
+          for i in $(seq 1 13); do
+            echo "Warming batch $i/13"
+            curl --fail-with-body --silent --show-error \
+              --max-time 60 --retry 2 --retry-delay 5 \
+              "${TOTT_SITE_URL%/}/api/live?refresh=1&warm=$i&ts=$(date +%s)" \
+              > /dev/null
+          done
+          echo "Live cache warm-up finished."

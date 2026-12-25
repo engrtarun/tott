@@ -16,24 +16,44 @@ Hindi, and Hindi business).
    `playabilityStatus.status === "OK"`, `playableInEmbed === true`, and
    `videoDetails.isLive === true`. Results are cached for 3 minutes and seeded
    from `lib/live-seed.ts` so SSR never blocks on 50 network calls.
+   - **In-flight dedupe**: concurrent resolutions of the same channel share one
+     promise, so double-clicks never fire duplicate YouTube scrapes.
+   - **Stale-while-revalidate**: a stale cache hit is returned immediately and
+     revalidated in the background. A scrape is bounded to the channel URL plus
+     handle fallback (max 2 × 7s, down from 4 × 18s).
+   - `refreshLiveFeedBatch(n)` warms up to `n` stale channels round-robin with
+     concurrency 3; `getLiveFeed(0)` is a pure snapshot (no network).
    - If `YOUTUBE_API_KEY` is set, single-channel refresh uses the official
      YouTube Data API `search.list` (`eventType=live`).
 3. **API (`app/api/live/route.ts`)**
-   - `GET /api/live` — 50 channels with current live video IDs (refreshes a
-     rolling batch of 4 stale channels per call).
-   - `GET /api/live?refresh=1` — refresh 12 stale channels.
+   - `GET /api/live` — instant snapshot of 50 channels, cacheable at the edge
+     (`s-maxage=30, stale-while-revalidate=120`). A batch of 4 stale channels is
+     refreshed in `after()` once the response has been sent.
+   - `GET /api/live?refresh=1` — explicit manual refresh: waits for 4 stale
+     channels only (was 12); never used for ordinary clicks/background polls.
+   - `GET /api/live?channel=<id|UC…>` — instant single-channel snapshot, SWR.
    - `GET /api/live?channel=<id|UC…>&refresh=1` — force-resolve one channel.
    - `GET /api/live?discover=1` — re-run auto-discovery in memory (requires cron
      secret or admin session).
-4. **Player (`components/live/LiveNews.tsx`)**
+4. **Player (`components/live/LivePlayer.tsx` + `LiveNews.tsx`)**
    - Cards show a live thumbnail, pulsing `LIVE` pill, and a channel brand band.
-   - **Only one `<iframe>` is ever mounted** — this is what keeps playback smooth
-     with 50 channels in the catalog. All other cards are lightweight images.
-   - Embed uses `youtube-nocookie.com/embed/<videoId>?autoplay=1&mute=1&playsinline=1&rel=0&hl=hi`;
-     muted autoplay avoids browser blocks, and a "Refresh stream" button
-     re-resolves the broadcast when a stream ID rotates.
+     Thumbnails are normalised to the lightweight 480×360 `hqdefault` size and
+     the homepage rail renders at most 20 cards (all 50 on `/live`).
+   - **Only one player is ever mounted** — all other cards are lightweight
+     images. Hovering/pressing a card warms the YouTube IFrame API script.
+   - Clicking a channel mounts the Arc-style live player **immediately** with
+     the known video ID (no spinner-before-iframe gate). A background,
+     non-forced `/api/live?channel=…` request reconciles the ID and only swaps
+     the stream if YouTube rotated it.
+   - Playback uses the YouTube IFrame API with `controls: 0` and
+     `pointer-events: none` on the iframe, wrapped in TOTT's own chrome: custom
+     top bar (channel, LIVE pill, refresh, mute, YouTube link), custom bottom
+     bar (volume, Prev / Play-Pause / Next, fullscreen), keyboard shortcuts
+     (`Esc`, `Space`/`K`, `M`, `F`), error/offline overlays with retry, and
+     automatic ID refresh on player error.
+   - Prev/Next reuses the same player overlay and swaps the stream in place.
    - Background poll every 5 minutes (only while the tab is visible and the
-     player is closed) keeps IDs fresh.
+     player is closed) uses the non-forced snapshot endpoint.
 
 ## Maintenance commands
 
@@ -42,9 +62,16 @@ npm run live:refresh    # re-resolve active live video IDs for the current catal
 npm run live:discover   # auto-discover Hindi news channels + regenerate catalog and seed
 ```
 
-Both scripts can be run by the existing cron worker / GitHub Actions to keep the
-catalog self-healing. Optional `YOUTUBE_API_KEY` enables the official API path
-for single-channel refreshes (100 quota units/call).
+Freshness loop: GitHub Actions workflow
+`.github/workflows/warm-live-news.yml` runs every 6 hours (and on manual
+dispatch) against `${TOTT_SITE_URL}/api/live?refresh=1` in 13 rolling
+4-channel batches, keeping production caches warm without committing to `main`
+(the repository ruleset forbids direct pushes from Actions). On the request
+path, `/api/live`, the homepage and `/live` schedule `after()` background
+batches to keep warm isolates current. `lib/live-seed.ts` is committed seed
+data refreshed manually with `npm run live:refresh` and shipped through a PR
+when cold-start seed values need updating. Optional `YOUTUBE_API_KEY` enables
+the official API path for single-channel refreshes (100 quota units/call).
 
 ## Local testing note
 
@@ -57,6 +84,6 @@ broadcast rotated.
 ## Screenshots
 
 - `docs/screenshots/home-top-with-live-rail.png` - homepage: hero + "News That Matters" rail right below it.
-- `docs/screenshots/home-live-rail.png` - the 50-channel live rail.
+- `docs/screenshots/home-live-rail.png` - the homepage live rail (top 20 live-first cards).
 - `docs/screenshots/live-page.png` - `/live` page grid.
 - `docs/screenshots/live-player.png` - single embedded player playing Aaj Tak live.

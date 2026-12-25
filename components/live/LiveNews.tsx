@@ -2,17 +2,10 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import {
-  ChevronLeft,
-  ChevronRight,
-  ExternalLink,
-  Radio,
-  RefreshCw,
-  Search,
-  Volume2,
-  X,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, RefreshCw, Search } from "lucide-react";
 import type { LiveFeed, LiveFeedItem } from "@/lib/live-resolver";
+import { loadYouTubeApi } from "@/components/player/youtube";
+import LivePlayer from "./LivePlayer";
 
 type Filter = "all" | "national" | "regional" | "business";
 
@@ -22,6 +15,20 @@ const FILTERS: Array<{ id: Filter; label: string }> = [
   { id: "regional", label: "Regional Hindi" },
   { id: "business", label: "Business" },
 ];
+
+/** Keep the homepage rail light: 20 cards max instead of all 50. */
+const RAIL_CARD_LIMIT = 20;
+
+/** Warm the YouTube IFrame API during hover/press so play is instant on click. */
+function warmYouTubeApi() {
+  void loadYouTubeApi().catch(() => {});
+}
+
+/** Normalise hotlinked YouTube thumbs to the lightweight 480x360 card size. */
+function cardThumbnail(url: string | null): string | null {
+  if (!url) return null;
+  return url.replace(/\/(maxresdefault|sddefault|hqdefault)\.jpg/, "/hqdefault.jpg");
+}
 
 function ChannelCard({
   item,
@@ -43,6 +50,9 @@ function ChannelCard({
     <button
       type="button"
       onClick={() => onSelect(item)}
+      onPointerEnter={warmYouTubeApi}
+      onPointerDown={warmYouTubeApi}
+      onFocus={warmYouTubeApi}
       aria-label={`Watch ${item.name} ${item.isLive ? "live" : "channel"}`}
       className={`group relative shrink-0 overflow-hidden rounded-xl border border-white/10 bg-[#121014] text-left transition-all duration-300 hover:z-10 hover:-translate-y-1 hover:border-white/30 hover:shadow-[0_14px_30px_rgba(0,0,0,0.85)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800] ${
         compact
@@ -55,8 +65,10 @@ function ChannelCard({
         {item.thumbnail ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={item.thumbnail}
+            src={cardThumbnail(item.thumbnail) ?? item.thumbnail}
             alt={`${item.name} live TV`}
+            width={360}
+            height={450}
             loading="lazy"
             decoding="async"
             referrerPolicy="no-referrer"
@@ -129,215 +141,6 @@ function ChannelCard({
   );
 }
 
-async function fetchLatestLive(
-  channelId: string,
-  signal?: AbortSignal,
-): Promise<LiveFeedItem | null> {
-  try {
-    const res = await fetch(
-      `/api/live?channel=${encodeURIComponent(channelId)}&refresh=1`,
-      { cache: "no-store", signal },
-    );
-    if (!res.ok) return null;
-    const data = (await res.json()) as { channel?: LiveFeedItem };
-    return data.channel ?? null;
-  } catch {
-    return null;
-  }
-}
-
-function LivePlayer({
-  item,
-  onClose,
-  onSelect,
-  channels,
-}: {
-  item: LiveFeedItem;
-  onClose: () => void;
-  onSelect: (item: LiveFeedItem) => void;
-  channels: LiveFeedItem[];
-}) {
-  // Start with no iframe: resolve the current live video ID first so a rotated
-  // broadcast never shows "Video unavailable" on the first frame.
-  const [videoId, setVideoId] = useState<string | null>(null);
-  const [title, setTitle] = useState(item.title);
-  const [iframeKey, setIframeKey] = useState(0);
-  const [retrying, setRetrying] = useState(true);
-  const [origin] = useState(() =>
-    typeof window !== "undefined" ? window.location.origin : "",
-  );
-  const currentIndex = channels.findIndex((c) => c.channelId === item.channelId);
-  const prev = currentIndex > 0 ? channels[currentIndex - 1] : null;
-  const next = currentIndex >= 0 && currentIndex < channels.length - 1 ? channels[currentIndex + 1] : null;
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    document.addEventListener("keydown", onKey);
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [onClose]);
-
-  // Resolve on mount (and when switching channels via `key`). State updates
-  // happen in the async callback, never synchronously inside the effect.
-  useEffect(() => {
-    const controller = new AbortController();
-    void fetchLatestLive(item.channelId, controller.signal).then((fresh) => {
-      if (controller.signal.aborted) return;
-      const nextId = fresh?.videoId || item.videoId;
-      if (nextId) {
-        setVideoId(nextId);
-        setIframeKey((k) => k + 1);
-      }
-      if (fresh?.title) setTitle(fresh.title);
-      setRetrying(false);
-    });
-    return () => controller.abort();
-  }, [item.channelId, item.videoId]);
-
-  const retry = useCallback(() => {
-    void fetchLatestLive(item.channelId).then((fresh) => {
-      const nextId = fresh?.videoId || item.videoId;
-      if (nextId) {
-        setVideoId(nextId);
-        setIframeKey((k) => k + 1);
-      }
-      if (fresh?.title) setTitle(fresh.title);
-      setRetrying(false);
-    });
-  }, [item.channelId, item.videoId]);
-
-  const src = videoId
-    ? `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&mute=1&playsinline=1&rel=0&hl=hi&modestbranding=1${origin ? `&origin=${encodeURIComponent(origin)}` : ""}`
-    : null;
-
-  return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label={`${item.name} live stream`}
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-3 backdrop-blur-md sm:p-6"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-    >
-      <div className="w-full max-w-6xl overflow-hidden rounded-2xl border border-white/15 bg-[#0d0c10] shadow-2xl">
-        <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3">
-          <div className="flex min-w-0 items-center gap-3">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-xs font-black text-white" style={{ backgroundColor: item.accent }}>
-              {item.name.slice(0, 2).toUpperCase()}
-            </span>
-            <div className="min-w-0">
-              <h2 className="truncate text-sm font-bold text-white sm:text-base">{item.name}</h2>
-              <p className="truncate text-[11px] text-[#aaa4af]">{title}</p>
-            </div>
-            <span className="hidden items-center gap-1.5 rounded-full bg-red-600/20 px-2.5 py-1 text-[10px] font-extrabold text-red-400 ring-1 ring-red-500/30 sm:inline-flex">
-              <span className="h-1.5 w-1.5 rounded-full bg-red-500" /> ON AIR
-            </span>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close live player"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
-          >
-            <X className="h-5 w-5" />
-          </button>
-        </div>
-
-        <div className="relative aspect-video w-full bg-black">
-          {src ? (
-            <iframe
-              key={`${item.channelId}-${iframeKey}`}
-              src={src}
-              title={`${item.name} live news`}
-              className="absolute inset-0 h-full w-full border-0"
-              allow="autoplay; encrypted-media; picture-in-picture; fullscreen; accelerometer; gyroscope"
-              allowFullScreen
-              referrerPolicy="strict-origin-when-cross-origin"
-            />
-          ) : retrying ? (
-            <div className="flex h-full flex-col items-center justify-center gap-3 text-center">
-              <RefreshCw className="h-9 w-9 animate-spin text-[#ff9800] motion-reduce:animate-none" />
-              <p className="text-sm text-gray-300">Connecting to {item.name} live…</p>
-            </div>
-          ) : (
-            <div className="flex h-full flex-col items-center justify-center gap-3 text-center">
-              <Radio className="h-10 w-10 text-gray-500" />
-              <p className="text-sm text-gray-300">This channel is not broadcasting right now.</p>
-              <button
-                type="button"
-                onClick={() => {
-                  setRetrying(true);
-                  retry();
-                }}
-                className="rounded-lg bg-[#ff9800] px-4 py-2 text-sm font-bold text-black hover:bg-[#ffb13b]"
-              >
-                Check again
-              </button>
-            </div>
-          )}
-        </div>
-
-        <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <div className="flex items-center gap-2 text-[11px] text-[#aaa4af]">
-            <Volume2 className="h-4 w-4 text-[#ff9800]" />
-            <span>Autoplay starts muted — use the player&apos;s speaker button for sound.</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                setRetrying(true);
-                retry();
-              }}
-              disabled={retrying}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-white/10 disabled:opacity-60"
-              title="Resolve the latest live stream ID for this channel"
-            >
-              <RefreshCw className={`h-3.5 w-3.5 ${retrying ? "animate-spin" : ""}`} />
-              {retrying ? "Refreshing" : "Refresh stream"}
-            </button>
-            {videoId && (
-              <a
-                href={`https://www.youtube.com/watch?v=${videoId}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-white/10"
-              >
-                YouTube <ExternalLink className="h-3.5 w-3.5" />
-              </a>
-            )}
-            {prev && (
-              <button
-                type="button"
-                onClick={() => onSelect(prev)}
-                className="rounded-lg bg-white/10 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/20"
-              >
-                ← Prev
-              </button>
-            )}
-            {next && (
-              <button
-                type="button"
-                onClick={() => onSelect(next)}
-                className="rounded-lg bg-white/10 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/20"
-              >
-                Next →
-              </button>
-            )}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export default function LiveNews({
   initial,
   variant = "page",
@@ -363,10 +166,20 @@ export default function LiveNews({
 
   const liveCount = useMemo(() => channels.filter((c) => c.isLive).length, [channels]);
 
-  const reload = useCallback(async () => {
+  const railItems = useMemo(() => {
+    const live = visible.filter((item) => item.isLive);
+    const rest = visible.filter((item) => !item.isLive);
+    return [...live, ...rest].slice(0, RAIL_CARD_LIMIT);
+  }, [visible]);
+
+  const reload = useCallback(async (manual = false) => {
     setRefreshing(true);
     try {
-      const res = await fetch("/api/live?refresh=1", { cache: "no-store" });
+      // Background polls read the cached snapshot (the server revalidates a
+      // small batch after responding); only an explicit click asks for force.
+      const res = await fetch(manual ? "/api/live?refresh=1" : "/api/live", {
+        cache: "no-store",
+      });
       if (res.ok) {
         const data = (await res.json()) as LiveFeed;
         if (Array.isArray(data.channels)) setChannels(data.channels);
@@ -381,7 +194,7 @@ export default function LiveNews({
   // Lazy background refresh every 5 minutes so rotated broadcast IDs stay current.
   useEffect(() => {
     const timer = setInterval(() => {
-      if (document.visibilityState === "visible" && !selected) void reload();
+      if (document.visibilityState === "visible" && !selected) void reload(false);
     }, 5 * 60 * 1000);
     return () => clearInterval(timer);
   }, [reload, selected]);
@@ -414,7 +227,7 @@ export default function LiveNews({
             <span className="text-xs text-[var(--text-muted)]">{liveCount} live now</span>
             <button
               type="button"
-              onClick={reload}
+              onClick={() => void reload(true)}
               disabled={refreshing}
               aria-label="Refresh live channels"
               className="rounded-full border border-white/15 p-1.5 text-gray-300 hover:bg-white/10 disabled:opacity-60"
@@ -444,18 +257,17 @@ export default function LiveNews({
           ref={railRef}
           className="hide-scrollbar flex gap-3 overflow-x-auto scroll-smooth pb-2 snap-x"
         >
-          {visible.map((item) => (
+          {railItems.map((item) => (
             <ChannelCard key={item.channelId} item={item} onSelect={setSelected} compact />
           ))}
         </div>
 
         {selected && (
           <LivePlayer
-            key={selected.channelId}
             item={selected}
             onClose={() => setSelected(null)}
             onSelect={setSelected}
-            channels={visible}
+            channels={railItems}
           />
         )}
       </section>
@@ -471,7 +283,7 @@ export default function LiveNews({
             News That Matters
           </h1>
           <p className="mt-1 text-sm text-[var(--text-muted)]">
-            50 Hindi news channels · live streams embedded directly, one player at a time.
+            50 Hindi news channels · live streams play in TOTT&apos;s own custom player, one at a time.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -480,7 +292,7 @@ export default function LiveNews({
           </span>
           <button
             type="button"
-            onClick={reload}
+            onClick={() => void reload(true)}
             disabled={refreshing}
             className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-xs font-semibold text-[var(--foreground)] hover:bg-white/10 disabled:opacity-60"
           >
@@ -533,7 +345,6 @@ export default function LiveNews({
 
       {selected && (
         <LivePlayer
-          key={selected.channelId}
           item={selected}
           onClose={() => setSelected(null)}
           onSelect={setSelected}
