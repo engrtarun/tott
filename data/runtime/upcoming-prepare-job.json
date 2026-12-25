@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-25T03:30:56.619Z",
   "now": "2026-12-25T03:30:56.619Z",
-  "updatedAt": "2026-12-25T03:33:06.717Z",
-  "expiresAt": "2026-12-25T03:53:06.717Z",
+  "updatedAt": "2026-12-25T03:33:33.709Z",
+  "expiresAt": "2026-12-25T03:53:33.709Z",
   "targetPublishAt": "2026-12-26T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -82,19 +82,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Taare Zameen Par",
-      "year": "2007",
-      "description": "A compassionate teacher helps a dyslexic child discover his hidden talents.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Aamir Khan",
-      "stars": "Darsheel Safary, Aamir Khan"
-    },
     {
       "title": "Munna Bhai M.B.B.S.",
       "year": "2003",
@@ -1000,7 +987,8 @@
     "humdildechukesanam",
     "devdas",
     "swades",
-    "chakdeindia"
+    "chakdeindia",
+    "taarezameenpar"
   ],
   "accepted": [
     {
@@ -1338,7 +1326,57 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Taare Zameen Par",
+      "year": "2007",
+      "description": "A compassionate teacher helps a dyslexic child discover his hidden talents.",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "1080p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Aamir Khan",
+      "stars": "Darsheel Safary, Aamir Khan"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Taare Zameen Par",
+      "year": "2007",
+      "description": "Taare Zameen Par (lit. 'Stars on the Earth'), also known as Like Stars on Earth in English, is a 2007 Indian Hindi-language psychological drama film produced and directed by Aamir Khan (in his directorial debut). It stars Khan, with Darsheel Safary, Tanay Chheda, Vipin Sharma and Tisca Chopra. It explores the life and…",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "1080p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Aamir Khan",
+      "stars": "Darsheel Safary, Aamir Khan"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Taare Zameen Par",
+      "year": "2007",
+      "runtimeMinutes": 164,
+      "director": "Aamir Khan",
+      "overview": "Taare Zameen Par (lit. 'Stars on the Earth'), also known as Like Stars on Earth in English, is a 2007 Indian Hindi-language psychological drama film produced and directed by Aamir Khan (in his directorial debut). It stars Khan, with Darsheel Safary, Tanay Chheda, Vipin Sharma and Tisca Chopra. It explores the life and…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Taare_Zameen_Par",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/b/b4/Taare_Zameen_Par_Like_Stars_on_Earth_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "tn_2Ie_jtX8",
+        "title": "Taare Zameen Par – Official Trailer - English SUBTITLES (Like Stars on Earth) || Aamir Khan ||",
+        "channel": "SM. Sid",
+        "durationSeconds": 271,
+        "score": 120
+      },
+      "description": "The ONLY TRAILER with #English-Subtitles! + #Portuguese + #Chinese + #Arabic (النجوم على الأرض)\n\nEnjoy & Stay Connected With Me !!\n#Subscribe the channel and hit the bell icon for Latest updates!  :)\n► Subscribe - https://www.youtube.com/channel/UC8He0n2kcj7gbbVODv0k28g\n\n► Instagram - https://www.instagram.com/shahmeerarshad/\n\nPortuguese~ #Este é o trailer #oficial #das #estrelas na #terra #com #legendas.\nPOLISH~ #GWIAZDY #NA #ZIEMI (#zwiastun #filmu) wesprzyj mnie, subskrybując mój kanał\nArabic"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
