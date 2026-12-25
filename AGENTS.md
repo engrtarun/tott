@@ -8,56 +8,159 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-> **STOP - mandatory GitHub Issues rule (no issue, no work):** Before touching
-> any file, creating a commit, or starting a deploy, search the repo Issues and
-> create/reuse a tracked issue in `engrtarun/tott`. Every issue and PR must carry
-> valid orthogonal facet labels (`type/*`, `area/*`, optional `status/*`,
-> `priority/*`/`severity:*`, and context labels) — see the labels policy below
-> and [`docs/GITHUB_ISSUES_WORKFLOW.md`](docs/GITHUB_ISSUES_WORKFLOW.md). PRs
-> must reference an open issue (`Closes`/`Fixes`/`Resolves`/`Refs #N`) and pass
-> the required **Issue & label gate** check. This applies to every change,
-> including docs, one-line fixes, chores, skills, CI, and emergency fixes. There
-> is no exception.
+> **STOP — mandatory GitHub Issues rule (no issue, no work):** Before editing
+> any file, creating a branch, committing, opening a PR, or deploying, search
+> the repository issues and create or reuse a tracked issue in
+> [`engrtarun/tott`](https://github.com/engrtarun/tott/issues). Every issue and
+> PR must carry valid orthogonal facet labels (`type/*`, `area/*`, optional
+> `status/*`, `priority/*` or `severity:*`, and context labels), a milestone,
+> and an issue type (`Bug`, `Feature`, or `Task`). PRs must reference an open
+> issue in this repository (`Closes #N`, `Fixes #N`, `Resolves #N`, or
+> `Refs #N`) and pass the required **Issue & label gate** check. This applies to
+> **every** change — features, bug fixes, performance work, docs, chores,
+> skills, CI, templates, and one-line emergency fixes. There are no exceptions
+> and no bypasses.
 
-## GitHub labels policy (2026-12-23)
+## 1. Mandatory workflow
 
-Baseline: 115 active labels on `engrtarun/tott` (12 GitHub defaults + 103 added
-from researched taxonomies: GitHub Docs, `anomalyco/opencode`, `vercel/next.js`).
-Check the live list first
-(`gh api repos/engrtarun/tott/labels --paginate`) and prefer existing labels.
-
-**Creating a label is allowed, but requires a deep reason.** If no existing label
-fits, an agent may create a new one only after documenting, in the issue/PR or
-the work log, all of:
-1. Why each near-match existing label is insufficient (name the candidates).
-2. The exact scope it covers in this repo (module, workflow, provider, or triage
-   state) and why that scope is recurring, not a one-off.
-3. Which namespace it belongs to and how it stays orthogonal to siblings:
-   `area/*`, `type/*`, `status/*`, `priority/*`, `severity:*`, `platform/*`,
-   `provider/*`, `ci/*`, `needs:*`.
-4. A concise description and namespace-consistent hex color on creation.
-
-Never create vague, joke, duplicate, or single-use labels; never rename or delete
-existing labels without explicit owner approval.
-
-**Use multiple labels as orthogonal facets (target 3–6 per issue/PR, hard max 8):**
-
-| Facet | Cardinality | Example |
-| --- | --- | --- |
-| What it is | Exactly 1 × `type/*` (legacy `bug` / `enhancement` only as fallback when no `type/*`) | `type/feature`, `type/bug` |
-| Where it lives | 1–2 × `area/*` | `area/admin-assistant`, `area/qwen-bridge` |
-| Where it is | 0–1 × `status/*` | `status/in-progress`, `status/needs-repro` |
-| How urgent / severe | 0–1 × `priority/*` or `severity:*` | `priority/high`, `severity:critical` |
-| Extra context | Use only what is needed from `platform/*`, `provider/*`, `ci/*`, `needs:*`; multi-provider work may carry several `provider/*` labels | `provider/grok`, `ci/actions`, `needs:verification` |
-
-Example (`#7` multi-provider bridge): `type/feature`, `area/ai-providers`,
-`provider/deepseek`, `provider/copilot`, `provider/gemini`, `provider/grok`,
-`needs:verification`. This keeps filtering precise without inventing combined
-mega-labels like `feature-ai-bridge-deepseek`. Avoid contradictory pairs
-(`status/done` + `status/in-progress`, `type/bug` + `type/feature`) and keep
-total labels at 8 or fewer so triage stays readable.
-
-**Enforced on PRs:** `.github/workflows/issue-label-gate.yml` runs the required
-`Issue & label gate` check, validating a linked open issue in this repository
-plus the type/area/status/priority facets above. Full contract and CLI examples:
+Follow this sequence in order. Full contract, examples, and CLI snippets live in
 [`docs/GITHUB_ISSUES_WORKFLOW.md`](docs/GITHUB_ISSUES_WORKFLOW.md).
+
+1. **Search first.** Search both open and closed issues in `engrtarun/tott`
+   (`gh issue list --repo engrtarun/tott --state all --search "<topic>"`, or
+   `repo:engrtarun/tott is:issue <topic>`). Reuse an existing issue or reopen a
+   closed issue when the problem has returned. Never open a duplicate.
+2. **Create or reuse one tracked issue before touching files.** Use the issue
+   forms in `.github/ISSUE_TEMPLATE/` where possible. Include concrete context,
+   scope, checkable acceptance criteria, and related issues. Apply the issue
+   type, orthogonal labels, assignee if owned, and a milestone.
+3. **Create a conventionally named branch.** Use
+   `<type>/issue-<number>-<short-kebab-description>` (for example
+   `feature/issue-12-arc-live-player` or `chore/issue-11-workflow-templates`).
+   Never work directly on `main` when you can open a PR.
+4. **Implement in small, verifiable slices.** Keep the diff focused on the
+   linked issue. Do not fold unrelated cleanup into the same change.
+5. **Verify before claiming success.** Run the relevant tests, typecheck, lint,
+   build, and browser/API checks for the touched surface. Record the exact
+   commands and outcomes.
+6. **Open a pull request.** Write a narrative description (why, what changed,
+   how it was verified, risks/rollback), reference the issue in the PR
+   **description** (`Closes #N` or `Refs #N`), assign the matching labels and
+   milestone, and wait for `Issue & label gate` to pass. Draft PRs are skipped
+   by the gate only until marked ready for review.
+7. **Close only with evidence.** Post what changed, commit/PR/deploy reference,
+   tests and checks run, browser or live verification when applicable, and any
+   residual risk. An issue closed with only "done" is incomplete.
+
+**No excuses, no bypasses.** Missing tools, plan mode, urgency, a tiny diff, or
+a lack of an existing issue are not permission to skip the workflow. If you
+cannot create or access the issue tracker, stop and tell the user what is
+blocked; do not edit files and open a post-hoc issue later.
+
+### Pull request and branch rules
+
+- Put the issue reference in the **PR description**, not only in the title or a
+  commit message. GitHub only auto-closes issues for closing keywords targeting
+  the default branch (`main`).
+- Do not push directly to `main`. The ruleset's repository-admin bypass exists
+  only for legacy scheduled automation that writes runtime data; humans and
+  coding agents must use branches and PRs even if their credentials could
+  bypass the check.
+- Do not weaken, disable, or bypass `.github/workflows/issue-label-gate.yml`,
+  `.github/scripts/validate-pr-governance.mjs`, or the active repository
+  ruleset. Changes to governance files require their own tracked issue and PR.
+- Draft PRs are not exempt once marked ready for review. The required **Issue &
+  label gate** check must pass before merge.
+
+## 2. Naming and storytelling
+
+Clear names and narrative context are part of the definition of done.
+
+| Artifact | Convention | Example |
+| --- | --- | --- |
+| Issue title | `[Type] Imperative outcome`, 72 characters or less | `[Feature] Replace YouTube embeds with custom Arc-style live player` |
+| Issue type | GitHub issue type `Bug`, `Feature`, or `Task` (not a replacement for `type/*` labels) | `Feature` + `type/feature` |
+| Branch | `<type>/issue-<number>-<kebab-description>` | `feature/issue-12-arc-live-player` |
+| Commit subject | Conventional Commits, imperative, 72 characters or less | `perf(live): serve cached snapshots before refreshing` |
+| Commit body | Explain the problem, why the change was made, and trade-offs | before/after behavior and user impact |
+| PR description | Summary, linked issue, changes, verification, risk/rollback | use `.github/pull_request_template.md` |
+
+Use the repository skills in `.opencode/skill/` for detailed guidance:
+
+| Skill | Use it for |
+| --- | --- |
+| [`github-issues`](.opencode/skill/github-issues/SKILL.md) | Searching, creating, triaging, labelling, milestone assignment, linking, and evidence-based closure |
+| [`commit-message-storyteller`](.opencode/skill/commit-message-storyteller/SKILL.md) | Turning a diff into a why-focused Conventional Commit and clear PR narrative |
+| [`conventional-branch`](.opencode/skill/conventional-branch/SKILL.md) | Creating and validating consistent branch names |
+
+## 3. Label policy
+
+Check the live labels before choosing one:
+`gh api repos/engrtarun/tott/labels --paginate`. Prefer existing labels.
+Creating a new label requires a documented deep reason in the issue or PR:
+name the near-match labels that were insufficient, the recurring scope it
+covers, its orthogonal namespace, and a concise description with a
+namespace-consistent color. Never create vague, joke, duplicate, or single-use
+labels; never rename or delete labels without owner approval.
+
+Use **orthogonal facets** on issues and PRs (target 3–6 labels, hard limit 8):
+
+| Facet | Rule | Examples |
+| --- | --- | --- |
+| What it is | Exactly one `type/*` label (legacy `bug` / `enhancement` only as fallback when no `type/*` is present) | `type/feature`, `type/bug`, `type/perf`, `type/chore`, `type/docs` |
+| Where it lives | 1–2 `area/*` labels | `area/api`, `area/home`, `area/movie-player`, `area/workflow` |
+| Where it is | 0–1 `status/*` label | `status/in-progress`, `status/in-review`, `status/verified` |
+| Urgency / severity | 0–1 combined `priority/*` or `severity:*` label | `priority/high`, `severity:critical` |
+| Extra context | Only what is needed from `platform/*`, `provider/*`, `ci/*`, `needs:*` | `ci/actions`, `needs:verification` |
+
+Examples:
+
+- Live performance: `type/perf`, `area/api`, `area/home`, `priority/high`,
+  `status/in-review`, `needs:verification`.
+- Custom live player: `type/feature`, `area/movie-player`, `area/home`,
+  `priority/high`, `status/in-review`, `needs:verification`.
+
+Avoid combined mega-labels (for example `feature-ai-bridge-deepseek`),
+contradictory pairs (`status/done` + `status/in-progress`, `type/bug` +
+`type/feature`), and more than 8 labels total. `area/workflow` covers
+repository governance: `AGENTS.md`, issue/PR workflow, skills, and contributor
+templates.
+
+## 4. Milestones and issue types
+
+- Every issue and PR belongs to a milestone. Use an existing open milestone
+  when it matches; otherwise create a milestone for the shippable outcome
+  before opening issues. Milestone titles are concise outcome names (for
+  example `Live News: Fast Playback & Arc Player`).
+- Every issue has a GitHub issue type: `Bug`, `Feature`, or `Task`. Issue forms
+  do not set types automatically, so the maintainer or agent triaging the
+  issue assigns it before work begins.
+- The PR gate verifies the linked open issue, the issue type, a milestone on
+  the linked issue or PR, valid label facets, and the 8-label limit. Keep
+  issues and PRs updated when scope or verification changes.
+
+## 5. Engineering guardrails
+
+- Follow the Next.js managed block at the top of this file before writing any
+  Next.js code. Prefer the project's existing patterns and shared helpers.
+- This is a Next.js App Router + TypeScript project deployed on Cloudflare
+  (Pages/Worker via OpenNext). Use the repository's npm scripts and Node 24
+  test runner (`npm test` runs `node --test tests/*.test.mts`).
+- Run the checks relevant to your change before claiming success: focused
+  tests, `npm test`, `npx tsc --noEmit`, ESLint on changed files, and
+  `npm run build` for user-facing or build-affecting changes. For UI changes,
+  verify in a browser and include evidence when possible.
+- Work only on the linked issue. Leave unrelated dirty files, generated
+  artifacts, and another contributor's changes untouched.
+- Never paste secrets, API keys, tokens, cookies, `.env` values, or private
+  user data into issues, PRs, commits, logs, or documentation. Redact evidence.
+- When reporting to the user, be concise and include what changed, what was
+  verified, and any remaining risk or follow-up.
+
+## 6. References
+
+- [`docs/GITHUB_ISSUES_WORKFLOW.md`](docs/GITHUB_ISSUES_WORKFLOW.md) — full issue, label, milestone, PR, and closure contract.
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) — contributor quick start.
+- [`.opencode/skill/README.md`](.opencode/skill/README.md) — repo-local skills index and attribution.
+- [`.github/workflows/issue-label-gate.yml`](.github/workflows/issue-label-gate.yml) and [`.github/scripts/validate-pr-governance.mjs`](.github/scripts/validate-pr-governance.mjs) — enforced PR gate.
+- [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE/) and [`.github/pull_request_template.md`](.github/pull_request_template.md) — forms and PR checklist.

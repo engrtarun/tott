@@ -5,7 +5,9 @@
  * Validates that a pull request:
  *   1. References at least one open issue in this repository using a supported
  *      keyword (`Closes/Fixes/Resolves/Refs #N`), per the GitHub Issues rule.
- *   2. Carries valid orthogonal label facets per the GitHub labels policy:
+ *   2. Links to an issue that has a GitHub issue type (`Bug`, `Feature`, or
+ *      `Task`) and tracks the work in a milestone (on the issue or the PR).
+ *   3. Carries valid orthogonal label facets per the GitHub labels policy:
  *        - exactly one type/* label (or one legacy bug/enhancement fallback)
  *        - 1-2 area/* labels
  *        - at most one status/* label
@@ -65,14 +67,14 @@ export function validateLabelFacets(labels = []) {
     );
   } else if (typeNames.length === 0 && legacyTypes.length === 0) {
     errors.push(
-      "Missing type facet: add one type/* label (for example type/feature, type/bug, type/chore, type/docs) or a legacy bug/enhancement label.",
+      "Missing type facet: add one type/* label (for example type/feature, type/bug, type/perf, type/chore, type/docs) or a legacy bug/enhancement label.",
     );
   }
 
   const areaNames = byPrefix("area/");
   if (areaNames.length < 1) {
     errors.push(
-      "Missing area facet: add 1-2 area/* labels (for example area/home, area/deploy).",
+      "Missing area facet: add 1-2 area/* labels (for example area/api, area/home, area/movie-player, area/workflow).",
     );
   } else if (areaNames.length > 2) {
     errors.push(
@@ -115,16 +117,33 @@ export function validateLabelFacets(labels = []) {
   };
 }
 
+function issueTypeName(issue) {
+  if (!issue) return "";
+  if (typeof issue.type === "string") return issue.type.trim();
+  return typeof issue.type?.name === "string" ? issue.type.name.trim() : "";
+}
+
 /**
  * Evaluate governance for a PR payload. `getIssue(number)` must return the
- * GitHub issue response, or null when the issue does not exist.
+ * GitHub issue response, or null when the issue does not exist. `milestone`
+ * is the PR milestone object (or null).
+ *
+ * @param {{
+ *   repoFullName: string,
+ *   body: string,
+ *   labels?: Array<string | { name?: string }>,
+ *   milestone?: { title?: string } | string | null,
+ *   getIssue: (number: number) => Promise<any>,
+ * }} input
  */
-export async function evaluatePullRequest({
-  repoFullName,
-  body,
-  labels,
-  getIssue,
-}) {
+export async function evaluatePullRequest(input) {
+  const {
+    repoFullName,
+    body,
+    labels = [],
+    milestone = null,
+    getIssue,
+  } = input;
   const errors = [];
   const warnings = [];
   const linkedIssues = [];
@@ -158,6 +177,9 @@ export async function evaluatePullRequest({
       linkedIssues.push({
         number: issue.number ?? number,
         title: issue.title || "",
+        typeName: issueTypeName(issue),
+        milestoneTitle: issue.milestone?.title || "",
+        milestoneNumber: issue.milestone?.number ?? null,
       });
     }
     if (linkedIssues.length === 0) {
@@ -169,6 +191,24 @@ export async function evaluatePullRequest({
     }
   }
 
+  const hasIssueType = linkedIssues.some((issue) => issue.typeName.length > 0);
+  const prMilestoneTitle =
+    typeof milestone === "string" ? milestone : milestone?.title || "";
+  const hasMilestone =
+    Boolean(prMilestoneTitle) ||
+    linkedIssues.some((issue) => Boolean(issue.milestoneTitle));
+
+  if (linkedIssues.length > 0 && !hasIssueType) {
+    errors.push(
+      "Linked issue(s) have no issue type: set Task, Feature, or Bug on the linked issue before merge.",
+    );
+  }
+  if (linkedIssues.length > 0 && !hasMilestone) {
+    errors.push(
+      "No milestone found: assign a milestone to the linked issue (preferred) or this PR before merge.",
+    );
+  }
+
   const labelResult = validateLabelFacets(labels);
   errors.push(...labelResult.errors);
 
@@ -177,6 +217,14 @@ export async function evaluatePullRequest({
     errors,
     warnings,
     linkedIssues,
+    tracking: {
+      issueType: hasIssueType,
+      milestone: hasMilestone,
+      milestoneTitle:
+        prMilestoneTitle ||
+        linkedIssues.find((issue) => issue.milestoneTitle)?.milestoneTitle ||
+        "",
+    },
     facets: labelResult.facets,
   };
 }
@@ -237,6 +285,7 @@ async function main() {
     repoFullName,
     body: pr.body || "",
     labels: pr.labels || [],
+    milestone: pr.milestone || null,
     getIssue: (number) =>
       githubRequest({
         token,
@@ -257,6 +306,13 @@ async function main() {
   console.log(`Labels (${result.facets.total}): ${(pr.labels || []).map((l) => l.name).join(", ") || "(none)"}`);
   console.log(
     `Facets: type=${result.facets.type.join(",") || "-"} area=${result.facets.area.join(",") || "-"} status=${result.facets.status.join(",") || "-"} priority=${result.facets.priority.join(",") || "-"}`,
+  );
+  console.log(
+    `Tracking: issueType=${result.tracking.issueType ? "ok" : "missing"} milestone=${
+      result.tracking.milestone
+        ? result.tracking.milestoneTitle || "ok"
+        : "missing"
+    }`,
   );
 
   for (const warning of result.warnings) {
