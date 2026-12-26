@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:34:04.814Z",
-  "expiresAt": "2026-12-26T03:54:04.814Z",
+  "updatedAt": "2026-12-26T03:34:07.751Z",
+  "expiresAt": "2026-12-26T03:54:07.751Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1487,7 +1487,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Guddu Rangeela",
       "year": "2015",
@@ -1522,7 +1522,19 @@
         "score": 120
       },
       "description": "Watch the colorful jodi of brothers Guddu & Rangeela plan the most perfect crime. They set off on a road journey which becomes a cat-and-mouse chase between the political power, police force and a budding story of forbidden young love on the run.\n\nDirected by Subhash Kapoor, the dramedy stars Arshad Warsi & Amit Sadh in lead roles along with Ronit Roy essaying a strong role.\n\nCast: Arshad Warsi, Amit Sadh, Ronit Roy & Aditi Rao Hydari.\n\nSocial Media Links\nFacebook: https://www.facebook.com/stars"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "HmWE6Fge2Eg",
+        "title": "Guddu Rangeela full movie",
+        "channel": "24 Hours Movies",
+        "durationSeconds": 7435,
+        "score": 95
+      },
+      "minutes": 124
+    },
+    "itemId": "up-my3v3vo42r6uzg-guddu-rangeela"
   },
   "phase": "candidates"
 }
