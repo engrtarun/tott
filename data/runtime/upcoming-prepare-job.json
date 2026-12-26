@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:46:07.117Z",
-  "expiresAt": "2026-12-26T04:06:07.117Z",
+  "updatedAt": "2026-12-26T03:46:30.810Z",
+  "expiresAt": "2026-12-26T04:06:30.810Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 43,
       "accepted": 4,
-      "rejected": 16,
+      "rejected": 17,
       "published": 0,
       "failed": 0
     },
@@ -280,20 +280,20 @@
         "poster": "/api/artwork/posters/up-my3v3vo42r6uzg-teri-meri-kahaani.jpg",
         "trailerVideoId": "HytM2sa4c4s",
         "movieVideoId": "DRL0ohpVJoo"
+      },
+      {
+        "title": "Hate Story Bollywood",
+        "year": "2012",
+        "action": "rejected",
+        "reason": "Trailer not verified: no matching trailer found on YouTube",
+        "failures": [
+          "no matching trailer found on YouTube"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Hate Story Bollywood",
-      "year": "2012",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "English Vinglish",
       "year": "2012",
@@ -1252,7 +1252,8 @@
     "familyentertainment",
     "guddurangeela",
     "2012doomsday",
-    "terimerikahaani"
+    "terimerikahaani",
+    "hatestorybollywood"
   ],
   "accepted": [
     {
