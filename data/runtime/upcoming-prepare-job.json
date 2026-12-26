@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:32:25.818Z",
-  "expiresAt": "2026-12-26T03:52:25.818Z",
+  "updatedAt": "2026-12-26T03:32:28.535Z",
+  "expiresAt": "2026-12-26T03:52:28.535Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -170,17 +170,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Kung Fu Panda",
-      "year": "2008",
-      "description": "A clumsy panda is chosen as the Dragon Warrior and must defeat a villainous snow leopard.",
-      "language": "English",
-      "genre": "Animation",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Mark Osborne, John Stevenson",
-      "stars": "Jack Black, Dustin Hoffman"
-    },
     {
       "title": "The Pursuit of Happyness",
       "year": "2006",
@@ -911,7 +900,8 @@
     "krrish",
     "gladiator",
     "thematrix",
-    "thesecretlifeofwaltermitty"
+    "thesecretlifeofwaltermitty",
+    "kungfupanda"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1041,6 +1031,52 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Kung Fu Panda",
+      "year": "2008",
+      "description": "A clumsy panda is chosen as the Dragon Warrior and must defeat a villainous snow leopard.",
+      "language": "English",
+      "genre": "Animation",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Mark Osborne, John Stevenson",
+      "stars": "Jack Black, Dustin Hoffman"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Kung Fu Panda",
+      "year": "2008",
+      "description": "Kung Fu Panda is a 2008 American animated martial arts comedy film directed by John Stevenson and Mark Osborne, and written by Jonathan Aibel and Glenn Berger, from a story by Ethan Reiff and Cyrus Voris. Produced by DreamWorks Animation, it is the first installment in the Kung Fu Panda franchise and stars Jack Black…",
+      "language": "English",
+      "genre": "Animation",
+      "quality": "1080p",
+      "tags": [],
+      "director": "{{Plainlist| * John Stevenson * Mark Osborne",
+      "stars": "Jack Black, Dustin Hoffman"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Kung Fu Panda",
+      "year": "2008",
+      "runtimeMinutes": 92,
+      "director": "{{Plainlist| * John Stevenson * Mark Osborne",
+      "overview": "Kung Fu Panda is a 2008 American animated martial arts comedy film directed by John Stevenson and Mark Osborne, and written by Jonathan Aibel and Glenn Berger, from a story by Ethan Reiff and Cyrus Voris. Produced by DreamWorks Animation, it is the first installment in the Kung Fu Panda franchise and stars Jack Black…",
+      "language": "English",
+      "url": "https://en.wikipedia.org/wiki/Kung_Fu_Panda_(film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/76/Kungfupanda.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "PXi3Mv6KMzY",
+        "title": "Kung Fu Panda - Official® Trailer 1 [HD]",
+        "channel": "TrailersPlaygroundHD",
+        "durationSeconds": 130,
+        "score": 110
+      },
+      "description": "Release Date: June 6, 2008 (conventional theaters and IMAX)\n\nEnthusiastic, big and a little clumsy, Po is the biggest fan of kung fu around... which doesn't exactly come in handy while working every day in his family's noodle shop. Unexpectedly chosen to fulfill an ancient prophecy, Po's dreams become reality when he joins the world of kung fu and studies alongside his idols, the legendary Furious Five—Tigress, Crane, Mantis, Viper and Monkey—under the leadership of their guru, Master Shifu. But"
+    }
+  },
   "phase": "candidates"
 }
