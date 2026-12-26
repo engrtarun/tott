@@ -71,6 +71,7 @@ export type LiveRelatedNewsItem = {
   region: string;
   category: LiveChannelCategory;
   accent: string;
+  logo?: string | null;
   similarity: number;
   reason: string;
   live: boolean;
@@ -80,6 +81,7 @@ export type LiveRelatedNewsItem = {
     videoId: string | null;
     title: string;
     thumbnail: string | null;
+    logo?: string | null;
     isLive: boolean;
     resolvedAt: string | null;
     embedUrl: string | null;
@@ -898,6 +900,7 @@ export function buildLiveRelatedItems(options: BuildLiveRelatedOptions): LiveRel
     region: channel.region,
     category: channel.category,
     accent: channel.accent,
+    logo: channel.logo ?? null,
     similarity: channel.similarity,
     reason: channel.reason,
     live: false,

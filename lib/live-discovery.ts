@@ -104,9 +104,18 @@ type Candidate = {
   title: string;
   channelId: string;
   handle: string | null;
+  logo: string | null;
   subscribers: number;
   score: number;
 };
+
+/** Normalise a YouTube channel avatar to a small remote CDN logo URL. */
+function normalizeLogoUrl(url: string | undefined): string | null {
+  if (!url) return null;
+  const base = url.split("=")[0];
+  if (!/^https:\/\/yt3\.(googleusercontent|ggpht)\.com\//.test(base)) return null;
+  return `${base}=s240-c-k-c0x00ffffff-no-rj`;
+}
 
 function parseInitialData(html: string): unknown | null {
   const marker = "var ytInitialData = ";
@@ -164,11 +173,15 @@ async function searchChannels(query: string): Promise<Candidate[]> {
             null;
           const subscriberText = (c.subscriberCountText as { simpleText?: string })?.simpleText;
           const subscribers = parseSubscribers(subscriberText);
+          const thumbs =
+            (c.thumbnail as { thumbnails?: Array<{ url?: string }> })?.thumbnails ?? [];
+          const logo = normalizeLogoUrl(thumbs[thumbs.length - 1]?.url ?? thumbs[0]?.url);
           if (channelId && title && isHindiNewsTitle(title, handle ?? undefined)) {
             found.push({
               title,
               channelId,
               handle,
+              logo,
               subscribers,
               score: Math.log10(1 + subscribers) * 10 + (/news|समाचार|न्यूज़/i.test(title) ? 8 : 0),
             });
@@ -230,6 +243,7 @@ export async function discoverHindiNewsChannels(limit = LIVE_CHANNELS.length): P
       region: guessRegion(c.title),
       category: guessCategory(c.title),
       accent: accentFor(c.channelId),
+      logo: c.logo,
     }));
 
   // Verify pinned + extras concurrently with small bounded parallelism.

@@ -24,6 +24,7 @@ import type { YTPlayer } from "@/components/player/youtube";
 import { clamp } from "@/lib/player-settings";
 import type { LiveFeedItem } from "@/lib/live-resolver";
 import type { LiveRelatedNewsItem } from "@/lib/live-recommendations";
+import ChannelLogo from "./ChannelLogo";
 import LiveRecommendationRail from "./LiveRecommendationRail";
 import { useLiveRecommendations } from "./useLiveRecommendations";
 
@@ -509,6 +510,7 @@ export default function LivePlayer({
         region: item.region,
         category: item.category,
         accent: item.accent,
+        logo: feed?.logo ?? item.logo ?? null,
         videoId: feed?.videoId ?? null,
         title: feed?.title ?? `${item.name} Live`,
         thumbnail: feed?.thumbnail ?? null,
@@ -527,13 +529,6 @@ export default function LivePlayer({
   const prev = index > 0 ? channels[index - 1] : null;
   const next =
     index >= 0 && index < channels.length - 1 ? channels[index + 1] : null;
-
-  const initials = current.name
-    .split(/\s+/)
-    .filter((word) => /^[A-Za-z0-9]/.test(word))
-    .slice(0, 2)
-    .map((word) => word[0].toUpperCase())
-    .join("");
 
   const showLoading =
     Boolean(videoId) && !apiFailed && errorCode === null && (!isReady || (buffering && !isPlaying));
@@ -614,13 +609,13 @@ export default function LivePlayer({
           >
             <X className="h-[22px] w-[22px]" />
           </button>
-          <span
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[10px] font-black text-white ring-1 ring-white/25"
-            style={{ backgroundColor: current.accent }}
-            aria-hidden="true"
-          >
-            {initials}
-          </span>
+          <ChannelLogo
+            logo={current.logo}
+            name={current.name}
+            accent={current.accent}
+            className="h-7 w-7 rounded-md ring-1 ring-white/25"
+            textClassName="text-[10px]"
+          />
           <span className="flex min-w-0 items-center gap-2">
             <span className="truncate text-[13px] font-semibold text-white sm:text-sm">
               {current.name}

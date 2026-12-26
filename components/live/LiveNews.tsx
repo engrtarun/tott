@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight, RefreshCw, Search } from "lucide-react";
 import type { LiveFeed, LiveFeedItem } from "@/lib/live-resolver";
 import { loadYouTubeApi } from "@/components/player/youtube";
+import ChannelLogo from "./ChannelLogo";
 import LivePlayer from "./LivePlayer";
 
 type Filter = "all" | "national" | "regional" | "business";
@@ -39,13 +40,6 @@ function ChannelCard({
   onSelect: (item: LiveFeedItem) => void;
   compact?: boolean;
 }) {
-  const initials = item.name
-    .split(/\s+/)
-    .filter((word) => /^[A-Za-z0-9]/.test(word))
-    .slice(0, 2)
-    .map((word) => word[0].toUpperCase())
-    .join("");
-
   return (
     <button
       type="button"
@@ -78,10 +72,16 @@ function ChannelCard({
           />
         ) : (
           <div
-            className="flex h-full w-full items-center justify-center text-4xl font-black"
+            className="flex h-full w-full items-center justify-center"
             style={{ background: `linear-gradient(145deg, ${item.accent}, #0a0a0a)` }}
           >
-            {initials}
+            <ChannelLogo
+              logo={item.logo}
+              name={item.name}
+              accent={item.accent}
+              className="h-24 w-24 rounded-2xl shadow-2xl ring-1 ring-white/20"
+              textClassName="text-3xl"
+            />
           </div>
         )}
 
@@ -115,9 +115,13 @@ function ChannelCard({
             background: `linear-gradient(90deg, ${item.accent} 0%, color-mix(in srgb, ${item.accent} 55%, #0b0a0d) 78%, #0b0a0d 100%)`,
           }}
         >
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-black/35 text-sm font-black text-white ring-1 ring-white/25">
-            {initials}
-          </span>
+          <ChannelLogo
+            logo={item.logo}
+            name={item.name}
+            accent={item.accent}
+            className="h-9 w-9 rounded-md ring-1 ring-white/25"
+            textClassName="text-sm"
+          />
           <span className="min-w-0">
             <span className="block truncate text-sm font-bold leading-tight text-white drop-shadow">
               {item.name}

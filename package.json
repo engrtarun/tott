@@ -13,6 +13,7 @@
     "trailers:check": "node scripts/update-trailers.mjs --dry-run",
     "live:refresh": "node scripts/refresh-live-channels.mjs",
     "live:discover": "node scripts/discover-live-channels.mjs",
+    "live:verify-logos": "node scripts/check-live-logos.mjs",
     "assistant:index": "node scripts/build-assistant-index.mjs",
     "assistant:skills": "node scripts/build-skills-index.mjs",
     "test": "node --test tests/*.test.mts",

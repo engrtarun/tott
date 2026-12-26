@@ -85,6 +85,7 @@ export async function GET(request: Request) {
           videoId: liveItem.videoId,
           title: liveItem.title,
           thumbnail: liveItem.thumbnail,
+          logo: liveItem.logo ?? null,
           isLive: liveItem.isLive,
           resolvedAt: liveItem.resolvedAt,
           embedUrl: liveItem.embedUrl,

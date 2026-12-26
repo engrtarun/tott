@@ -38,12 +38,13 @@ if (!dryRun) {
     "  region: string;\n" +
     "  category: LiveChannelCategory;\n" +
     "  accent: string;\n" +
+    "  logo?: string | null;\n" +
     "};\n\n" +
     "export const LIVE_CHANNELS: LiveChannel[] = [\n" +
     result.channels
       .map(
         (c) =>
-          `  { id: ${tsSafe(c.id)}, name: ${tsSafe(c.name.trim())}, handle: ${tsSafe(c.handle)}, channelId: ${tsSafe(c.channelId)}, region: ${tsSafe(c.region)}, category: ${tsSafe(c.category)}, accent: ${tsSafe(c.accent)} },`,
+          `  { id: ${tsSafe(c.id)}, name: ${tsSafe(c.name.trim())}, handle: ${tsSafe(c.handle)}, channelId: ${tsSafe(c.channelId)}, region: ${tsSafe(c.region)}, category: ${tsSafe(c.category)}, accent: ${tsSafe(c.accent)}, logo: ${c.logo ? tsSafe(c.logo) : "null"} },`,
       )
       .join("\n") +
     "\n];\n";

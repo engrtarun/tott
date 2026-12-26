@@ -182,6 +182,11 @@ test("mixed slate interleaves 6 news + 4 movies with unique keys", () => {
       assert.equal(item.title, item.name);
       assert.ok(item.reason.length > 0);
       assert.ok(item.similarity > 0 && item.similarity <= 1);
+      assert.match(
+        item.logo ?? "",
+        /^https:\/\/yt3\.(googleusercontent|ggpht)\.com\//,
+        "news recommendations carry the remote channel logo",
+      );
     } else {
       assert.ok(item.key.startsWith("movie:"));
       assert.ok(item.title.length > 0);
