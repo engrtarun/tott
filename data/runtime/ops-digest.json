@@ -1,39 +1,34 @@
 {
-  "id": "1ce07ab3-4fe1-4366-9003-0f1c3cda7944",
-  "generatedAt": "2026-12-26T00:00:10.187Z",
-  "dateIst": "2026-12-26",
+  "id": "38a5bdb4-3b42-4a08-aafd-446939f9120d",
+  "generatedAt": "2026-12-26T21:00:09.539Z",
+  "dateIst": "2026-12-27",
   "trigger": "scheduler",
   "source": "ai",
   "provider": "openrouter",
   "model": "openrouter/auto",
-  "headline": "78 pending decisions admin review ke liye bache, queue overdue-free hai",
-  "summary": "Queue mein total 61 titles hain — 53 published, 8 scheduled, overdue 0, next publish 26 Dec 2026, 8:00 AM IST hai. Health mein 265 entries mein se 177 ok, 61 dead, 12 healed, 15 unverified aur 79 hidden hain; pendingDecision 78, pendingAudit 17 aur pendingDead 61 bache hain. Hero last run 25 Dec 2026, 1:30 PM IST ko hua tha (16 hours pehle), pichle 24h mein 7 runs aur 0 failed hue; audit mein 1 suspect mila tha.",
+  "headline": "78 pending decisions urgent hain, queue mein overdue 0 hai",
+  "summary": "Health mein 265 entries hain, jinme 177 ok, 61 dead aur 15 unverified hain. PendingDecision 78 hai - 61 pendingDead aur 17 pendingAudit - iske liye human admin ka Keep/Hide decision chahiye. Queue mein 69 total hain, 8 scheduled aur 61 published hain, overdue 0 hai.",
   "priorities": [
     {
-      "title": "78 Keep/Hide decisions pending",
-      "detail": "Total 78 pendingDecision ke liye human admin review zaroori hai, ye auto-resolve nahi honge. Preview limited hai, total ke liye 78 wala count hi use karein.",
+      "title": "78 pending Keep/Hide decisions review karo",
+      "detail": "PendingDecision 78 hai, jisme 61 pendingDead aur 17 pendingAudit shamil hain. Ye auto-resolve nahi honge, human admin ko hi decision lena hoga.",
       "severity": "high"
     },
     {
-      "title": "61 dead links review karein",
-      "detail": "pendingDead 61 hai. Preview mein Avengers: Endgame, Fast X jaise unavailable/embedding-blocked titles aur kai language mismatch (en-in/en vs hi) wale titles dikhe hain.",
-      "severity": "high"
-    },
-    {
-      "title": "17 pending audit check karein",
-      "detail": "pendingAudit 17 bacha hai. Preview mein Ek Tha Tiger audit unlisted: misleading reason ke saath dikha hai, ispar admin decision chahiye.",
+      "title": "Dead-link aur audit reasons check karo",
+      "detail": "Preview mein Avengers: Endgame aur Fast X unavailable / embedding not allowed dikhe, kai titles mein audio language expected hi se match nahi karti. Ek Tha Tiger audit unlisted: misleading reason ke saath pending hai.",
       "severity": "medium"
     },
     {
-      "title": "Queue aur hero stable hain",
-      "detail": "Overdue 0 hai aur next publish 26 Dec 2026, 8:00 AM IST scheduled hai. Hero ke pichle 24h mein 7 runs hue, 0 failed, aur 15 unverified entries par nazar rakhein.",
+      "title": "Queue, audit aur hero clean hain",
+      "detail": "Next publish 27 Dec 2026, 8:00 AM IST hai aur overdue 0 hai. Audit mein 325 checked, 0 suspects mile; hero ke last 24h mein 8 runs aur 0 failed hain.",
       "severity": "info"
     }
   ],
   "facts": {
-    "generatedAt": "2026-12-26T00:00:10.187Z",
-    "dateIst": "2026-12-26",
-    "timeIst": "05:30 IST",
+    "generatedAt": "2026-12-26T21:00:09.539Z",
+    "dateIst": "2026-12-27",
+    "timeIst": "02:30 IST",
     "storage": "github",
     "activeProvider": "auto",
     "configuredProviders": [
@@ -43,13 +38,13 @@
       "gemini"
     ],
     "queue": {
-      "total": 61,
+      "total": 69,
       "scheduled": 8,
-      "published": 53,
+      "published": 61,
       "other": 0,
       "overdue": 0,
-      "nextPublishAt": "2026-12-26T02:30:00.000Z",
-      "nextPublishAtIst": "26 Dec 2026, 8:00 AM IST"
+      "nextPublishAt": "2026-12-27T02:30:00.000Z",
+      "nextPublishAtIst": "27 Dec 2026, 8:00 AM IST"
     },
     "health": {
       "entries": 265,
@@ -62,7 +57,7 @@
       "pendingAudit": 17,
       "pendingDead": 61,
       "lastRun": {
-        "finishedAt": "2026-12-25T21:00:16.864Z",
+        "finishedAt": "2026-12-26T17:00:20.898Z",
         "checked": 250,
         "ok": 177,
         "dead": 61,
@@ -74,19 +69,19 @@
     },
     "audit": {
       "lastRun": {
-        "finishedAt": "2026-12-25T12:50:54.051Z",
-        "checked": 317,
+        "finishedAt": "2026-12-26T17:02:50.803Z",
+        "checked": 325,
         "unlisted": 0,
         "restored": 0,
-        "suspects": 1,
+        "suspects": 0,
         "provider": "openrouter"
       }
     },
     "hero": {
-      "lastRunAt": "2026-12-25T08:00:26.809Z",
-      "lastRunAtIst": "25 Dec 2026, 1:30 PM IST",
+      "lastRunAt": "2026-12-26T05:00:26.212Z",
+      "lastRunAtIst": "26 Dec 2026, 10:30 AM IST",
       "hoursSinceLastRun": 16,
-      "runs24h": 7,
+      "runs24h": 8,
       "failed24h": 0
     },
     "pendingTitles": [
