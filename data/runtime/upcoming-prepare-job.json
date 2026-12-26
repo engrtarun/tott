@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:32:39.056Z",
-  "expiresAt": "2026-12-26T03:52:39.056Z",
+  "updatedAt": "2026-12-26T03:32:42.711Z",
+  "expiresAt": "2026-12-26T03:52:42.711Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 43,
       "accepted": 0,
-      "rejected": 11,
+      "rejected": 12,
       "published": 0,
       "failed": 0
     },
@@ -198,20 +198,20 @@
           "movie rSASBtyoU3I: upload title has no explicit Full Movie marker; runtime 88m is 75% of the verified 117m film runtime; no Hindi title/description/audio signal for English / English pick"
         ],
         "trailerVideoId": "DMOBlEcRuw8"
+      },
+      {
+        "title": "Chiyaan Vikram - I",
+        "year": "2015",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Chiyaan Vikram - I\" (2015) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Chiyaan Vikram - I\" (2015) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Chiyaan Vikram - I",
-      "year": "2015",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Welcome Back",
       "year": "2015",
@@ -1242,7 +1242,8 @@
     "thematrix",
     "thesecretlifeofwaltermitty",
     "kungfupanda",
-    "thepursuitofhappyness"
+    "thepursuitofhappyness",
+    "chiyaanvikrami"
   ],
   "accepted": [],
   "usedVideoIds": [
