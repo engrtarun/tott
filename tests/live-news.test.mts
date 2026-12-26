@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { LIVE_CHANNELS } from "../lib/live-channels.ts";
+import { LIVE_SEED } from "../lib/live-seed.ts";
 import {
   getCachedLiveState,
   getLiveFeed,
@@ -12,13 +13,55 @@ import {
 } from "../lib/live-resolver.ts";
 import { isHindiNewsTitle } from "../lib/live-discovery.ts";
 
-test("Hindi live catalog has 50 distinct Hindi news channels", () => {
-  assert.equal(LIVE_CHANNELS.length, 50);
-  assert.equal(new Set(LIVE_CHANNELS.map((c) => c.id)).size, 50);
-  assert.equal(new Set(LIVE_CHANNELS.map((c) => c.channelId)).size, 50);
+test("Hindi live catalog has 200 distinct Hindi news channels across regions", () => {
+  assert.equal(LIVE_CHANNELS.length, 200);
+  assert.equal(new Set(LIVE_CHANNELS.map((c) => c.id)).size, 200);
+  assert.equal(new Set(LIVE_CHANNELS.map((c) => c.channelId)).size, 200);
+  assert.equal(new Set(LIVE_CHANNELS.map((c) => c.handle)).size, 200);
   for (const channel of LIVE_CHANNELS) {
     assert.match(channel.channelId, /^UC[A-Za-z0-9_-]{22}$/);
     assert.match(channel.handle, /^@/);
+    assert.match(channel.id, /^[a-z0-9-]+$/);
+    assert.ok(channel.name.trim().length > 0);
+    assert.ok(channel.accent.startsWith("#"));
+  }
+
+  const byCategory = (category: string) =>
+    LIVE_CHANNELS.filter((c) => c.category === category).length;
+  assert.ok(byCategory("national") >= 40, "keeps a strong national lineup");
+  assert.ok(byCategory("business") >= 6, "keeps Hindi business news");
+  assert.ok(byCategory("regional") >= 120, "expands regional Hindi coverage");
+  assert.equal(
+    byCategory("national") + byCategory("business") + byCategory("regional"),
+    LIVE_CHANNELS.length,
+  );
+
+  const regions = new Set(LIVE_CHANNELS.map((c) => c.region));
+  for (const region of [
+    "National",
+    "UP / Uttarakhand",
+    "Rajasthan",
+    "Bihar / Jharkhand",
+    "MP / Chhattisgarh",
+    "Delhi NCR / Haryana",
+    "Haryana",
+    "Himachal Pradesh",
+    "West Bengal",
+  ]) {
+    assert.ok(regions.has(region), `catalog covers ${region}`);
+  }
+});
+
+test("live seed only contains channels from the active catalog", () => {
+  const catalogIds = new Set(LIVE_CHANNELS.map((c) => c.channelId));
+  const seeded = Object.keys(LIVE_SEED.states);
+  assert.ok(seeded.length >= 50, "pinned channels stay seeded");
+  for (const channelId of seeded) {
+    assert.ok(catalogIds.has(channelId), `${channelId} should exist in LIVE_CHANNELS`);
+  }
+  for (const state of Object.values(LIVE_SEED.states)) {
+    assert.match(state.videoId, /^[A-Za-z0-9_-]{11}$/);
+    assert.equal(state.isLive, true);
   }
 });
 

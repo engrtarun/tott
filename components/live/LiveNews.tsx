@@ -16,7 +16,7 @@ const FILTERS: Array<{ id: Filter; label: string }> = [
   { id: "business", label: "Business" },
 ];
 
-/** Keep the homepage rail light: 20 cards max instead of all 50. */
+/** Keep the homepage rail light: 20 cards max instead of the full catalog. */
 const RAIL_CARD_LIMIT = 20;
 
 /** Warm the YouTube IFrame API during hover/press so play is instant on click. */
@@ -220,7 +220,7 @@ export default function LiveNews({
               href="/live"
               className="text-sm font-semibold text-[#ff9800] hover:underline"
             >
-              View all 50 channels ›
+              View all {channels.length} channels ›
             </Link>
           </div>
           <div className="flex items-center gap-2">
@@ -267,7 +267,7 @@ export default function LiveNews({
             item={selected}
             onClose={() => setSelected(null)}
             onSelect={setSelected}
-            channels={railItems}
+            channels={channels}
           />
         )}
       </section>
@@ -283,7 +283,7 @@ export default function LiveNews({
             News That Matters
           </h1>
           <p className="mt-1 text-sm text-[var(--text-muted)]">
-            50 Hindi news channels · live streams play in TOTT&apos;s own custom player, one at a time.
+            {channels.length} Hindi news channels · live streams play in TOTT&apos;s own custom player, one at a time.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -348,7 +348,7 @@ export default function LiveNews({
           item={selected}
           onClose={() => setSelected(null)}
           onSelect={setSelected}
-          channels={visible}
+          channels={channels}
         />
       )}
     </section>

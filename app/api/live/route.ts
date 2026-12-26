@@ -9,6 +9,7 @@ import {
   setActiveCatalog,
 } from "@/lib/live-resolver";
 import { discoverHindiNewsChannels } from "@/lib/live-discovery";
+import { LIVE_CHANNELS } from "@/lib/live-channels";
 import { isCronRequest } from "@/lib/cron-auth";
 import { isAdminRequest } from "@/lib/admin-auth";
 
@@ -21,11 +22,11 @@ const SNAPSHOT_CACHE_HEADERS = {
 const NO_STORE_HEADERS = { "Cache-Control": "no-store" };
 
 /**
- * GET /api/live                 -> 50 Hindi live news channels snapshot (instant, SWR)
+ * GET /api/live                 -> 200 Hindi live news channels snapshot (instant, SWR)
  * GET /api/live?refresh=1       -> refresh a small rolling batch of stale channels
  * GET /api/live?channel=<id|UC> -> single channel snapshot (instant, SWR)
  * GET /api/live?channel=<id|UC>&refresh=1 -> force-resolve that one channel
- * GET /api/live?discover=1      -> auto-discover Hindi live channels (cron/admin only)
+ * GET /api/live?discover=1[&limit=N]      -> auto-discover Hindi live channels (cron/admin only)
  */
 export async function GET(request: Request) {
   const url = new URL(request.url);
@@ -38,7 +39,11 @@ export async function GET(request: Request) {
       if (!isCronRequest(request) && !isAdminRequest(request)) {
         return Response.json({ error: "Unauthorized" }, { status: 401 });
       }
-      const result = await discoverHindiNewsChannels(50);
+      const requestedLimit = Number(url.searchParams.get("limit") ?? LIVE_CHANNELS.length);
+      const discoverLimit = Number.isFinite(requestedLimit)
+        ? Math.max(1, Math.min(LIVE_CHANNELS.length, Math.round(requestedLimit)))
+        : LIVE_CHANNELS.length;
+      const result = await discoverHindiNewsChannels(discoverLimit);
       setActiveCatalog(result.channels);
       const feed = await getLiveFeed(0);
       return Response.json(

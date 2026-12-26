@@ -3,6 +3,10 @@
 // regenerate the catalog + warm seed used by the app.
 //
 // Usage: node scripts/discover-live-channels.mjs [--check]
+//
+// The default limit is the full catalog size (200); verification is bounded to
+// 3 concurrent probes, so a full run resolves up to 200 channels and can take
+// several minutes.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -11,7 +15,9 @@ import { discoverHindiNewsChannels } from "../lib/live-discovery.ts";
 
 const dryRun = process.argv.includes("--check");
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const result = await discoverHindiNewsChannels(50);
+const limitArg = process.argv.find((arg) => /^--limit=\d+$/.test(arg));
+const limit = limitArg ? Number(limitArg.split("=")[1]) : undefined;
+const result = await discoverHindiNewsChannels(limit);
 
 console.log(`Checked ${result.channels.length} Hindi channels: ${Object.keys(result.states).length} live, ${result.discoveredCount} auto-discovered`);
 for (const c of result.channels) {

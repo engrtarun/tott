@@ -22,7 +22,11 @@ export const DISCOVERY_QUERIES = [
   "हरियाणा समाचार लाइव",
   "दिल्ली एनसीआर न्यूज़ लाइव",
   "उत्तराखंड समाचार लाइव",
+  "हिमाचल प्रदेश न्यूज़ लाइव",
+  "पश्चिम बंगाल हिंदी न्यूज़ लाइव",
   "हिंदी बिज़नेस न्यूज़ लाइव",
+  "शेयर बाजार हिंदी समाचार लाइव",
+  "स्थानीय समाचार हिंदी लाइव",
   "टीवी न्यूज़ Hindi live tv",
 ];
 
@@ -41,10 +45,11 @@ const REGIONS: Array<{ pattern: RegExp; label: string }> = [
   { pattern: /bihar|jharkhand|बिहार|झारखंड/i, label: "Bihar / Jharkhand" },
   { pattern: /madhya pradesh|chhattisgarh|mpcg|मध्य प्रदेश|छत्तीसगढ़/i, label: "MP / Chhattisgarh" },
   { pattern: /uttar pradesh|uttarakhand|upuk|उत्तर प्रदेश|उत्तराखंड|ganga/i, label: "UP / Uttarakhand" },
+  { pattern: /himachal|हिमाचल/i, label: "Himachal Pradesh" },
+  { pattern: /west bengal|bengal|kolkata|calcutta|बंगाल|कोलकाता/i, label: "West Bengal" },
   { pattern: /haryana|हरियाणा/i, label: "Haryana" },
-  { pattern: /delhi|ncr|दिल्ली/i, label: "Delhi NCR" },
+  { pattern: /delhi|ncr|दिल्ली/i, label: "Delhi NCR / Haryana" },
   { pattern: /punjab|पंजाब/i, label: "Punjab" },
-  { pattern: /gujarat|गुजरात/i, label: "Gujarat" },
 ];
 
 const ACCENTS = [
@@ -193,7 +198,7 @@ export type DiscoveryResult = {
  * first (stable identity/order); extra live Hindi channels found via search
  * fill any remaining slots up to `limit`.
  */
-export async function discoverHindiNewsChannels(limit = 50): Promise<DiscoveryResult> {
+export async function discoverHindiNewsChannels(limit = LIVE_CHANNELS.length): Promise<DiscoveryResult> {
   const pinned = LIVE_CHANNELS.slice(0, limit);
   const pinnedIds = new Set(pinned.map((c) => c.channelId));
   const states: Record<string, LiveState> = {};
