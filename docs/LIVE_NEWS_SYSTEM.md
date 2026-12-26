@@ -18,6 +18,14 @@ and Hindi business).
    logo files in the repo or bundle). `npm run live:verify-logos` checks every
    logo URL returns an `image/*` response; auto-discovery captures the avatar
    from channel search results when available.
+   - **Top-channel priority (`lib/live-priority.ts`)** - an explicit ordered
+     `TOP_LIVE_CHANNEL_IDS` list (Aaj Tak, ABP News, ABP Live, NDTV India,
+     News18 India, India Today, Zee News, Republic Bharat, Times Now Navbharat,
+     TV9 Bharatvarsh, India TV, News Nation, News 24, DD News) ranks the top
+     broadcasters ahead of the rest across `/live`, the homepage rail,
+     `/api/live` and player prev/next order: live top channels first, then
+     offline top channels, then other live channels, then the remaining
+     catalog in its original order.
 2. **Live ID resolver (`lib/live-resolver.ts`)** — YouTube rotates the video ID
    when a 24x7 broadcast restarts. On each request the resolver reads the
    channel's `/live` tab and accepts a stream only when
@@ -30,7 +38,11 @@ and Hindi business).
      revalidated in the background. A scrape is bounded to the channel URL plus
      handle fallback (max 2 × 7s, down from 4 × 18s).
    - `refreshLiveFeedBatch(n)` warms up to `n` stale channels round-robin with
-     concurrency 3; `getLiveFeed(0)` is a pure snapshot (no network).
+     concurrency 3; `getLiveFeed(0)` is a pure snapshot (no network) ordered by
+     `sortLiveChannels` so top-tier live channels lead the feed.
+   - Thumbnails are derived from the active YouTube video ID at the
+     high-quality 1280x720 `maxresdefault` size (keeping the CDN query string);
+     resolvers normalise older `hqdefault` seed values to `maxresdefault` too.
    - If `YOUTUBE_API_KEY` is set, single-channel refresh uses the official
      YouTube Data API `search.list` (`eventType=live`).
 3. **API (`app/api/live/route.ts`)**
@@ -49,12 +61,18 @@ and Hindi business).
      live stream so a click swaps in place) plus movie suggestions matched to
      the channel's region and current bulletin topics.
 4. **Player (`components/live/LivePlayer.tsx` + `LiveNews.tsx`)**
-   - Cards show a live thumbnail, pulsing `LIVE` pill, and a channel brand band
-     with the real channel logo (lazy remote CDN image, initials fallback on
-     error or missing URL). The same logo appears in the player top bar and on
-     suggested news cards. Thumbnails are normalised to the lightweight 480×360
-     `hqdefault` size and the homepage rail renders at most 20 cards (all 200 on
-     `/live`, with category filters + search across channel names and states).
+   - Cards use a **16:9 (`aspect-video`)** broadcast frame with a `LIVE` pill,
+     pulsing dot and a channel brand band with the real channel logo (lazy
+     remote CDN image, initials fallback on error or missing URL). The same
+     logo appears in the player top bar and on suggested news cards.
+     - `LiveThumbnail` builds the 1280x720 `maxresdefault` YouTube thumbnail
+       from the video ID (or existing YouTube link) and automatically falls
+       back to `hqdefault` on image error, then to the channel-logo tile if both
+       fail. Thumbnails are never downgraded up front, so broadcast frames stay
+       sharp on 16:9 cards.
+     - The homepage rail renders at most 20 cards in top-priority order (not
+       blindly all-live first), while `/live` renders all 200 in the same order
+       with category filters + search across channel names and states.
    - **Only one player is ever mounted** — all other cards are lightweight
      images. Hovering/pressing a card warms the YouTube IFrame API script.
    - Clicking a channel mounts the Arc-style live player **immediately** with
@@ -65,7 +83,8 @@ and Hindi business).
      connecting spinner instead of falsely reporting the channel offline.
    - Playback uses the YouTube IFrame API with `controls: 0` and
      `pointer-events: none` on the iframe, wrapped in TOTT's own chrome: custom
-     top bar (channel, LIVE pill, refresh, mute, YouTube link), custom bottom
+     top bar (channel, LIVE pill, refresh, mute — no external YouTube redirect
+     button), custom bottom
      bar (volume, Prev / Play-Pause / Next, fullscreen), keyboard shortcuts
      (`Esc`, `Space`/`K`, `M`, `F`), error/offline overlays with retry, and
      automatic ID refresh on player error.
@@ -78,7 +97,8 @@ and Hindi business).
        Tak, 4PM, …), same region (`+0.32`) or neighbouring Hindi-belt state,
        category, extracted Hindi/English topics (politics, business, crime,
        weather, war, religion, etc. from channel name + current live title) and
-       name-token overlap. Each card gets a human-readable reason such as
+       name-token overlap; top-tier channels break equal-similarity ties first.
+       Each card gets a human-readable reason such as
        `Same network · TV9` or `Rajasthan · Regional news`.
      - Movies are matched through news topic → genre/tag/keyword affinity (crime
        news → crime thrillers, business news → money dramas, weather → survival

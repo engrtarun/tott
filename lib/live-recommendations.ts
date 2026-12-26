@@ -17,6 +17,7 @@
 import { SimpleBandit } from 'simplebandit';
 import type { IAction, IRecommendation } from 'simplebandit';
 import type { LiveChannel, LiveChannelCategory } from './live-channels.ts';
+import { compareTopLivePriority } from './live-priority.ts';
 import {
   movieGenreTokens,
   movieRecFeatures,
@@ -478,6 +479,7 @@ export function getRelatedLiveChannels(
       (a, b) =>
         b.similarity - a.similarity ||
         Number(b.category === current.category) - Number(a.category === current.category) ||
+        compareTopLivePriority(a.id, b.id) ||
         a.name.localeCompare(b.name),
     )
     .slice(0, limit);
