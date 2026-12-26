@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:33:38.524Z",
-  "expiresAt": "2026-12-26T03:53:38.524Z",
+  "updatedAt": "2026-12-26T03:34:02.254Z",
+  "expiresAt": "2026-12-26T03:54:02.254Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 43,
       "accepted": 2,
-      "rejected": 14,
+      "rejected": 15,
       "published": 0,
       "failed": 0
     },
@@ -245,20 +245,19 @@
         "poster": "/api/artwork/posters/up-my3v3vo42r6uzg-rockstar.jpg",
         "trailerVideoId": "bD5FShPZdpw",
         "movieVideoId": "8IQYWxVn58M"
+      },
+      {
+        "title": "Family Entertainment",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Family Entertainment\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Family Entertainment\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Family Entertainment",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Guddu Rangeela",
       "year": "",
@@ -1249,7 +1248,8 @@
     "welcomeback",
     "jazba",
     "baburthemughalemperor",
-    "rockstar"
+    "rockstar",
+    "familyentertainment"
   ],
   "accepted": [
     {
