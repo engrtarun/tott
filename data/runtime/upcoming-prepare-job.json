@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:47:43.204Z",
-  "expiresAt": "2026-12-26T04:07:43.204Z",
+  "updatedAt": "2026-12-26T03:47:46.208Z",
+  "expiresAt": "2026-12-26T04:07:46.208Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1708,7 +1708,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Sonakshi Sinha",
       "year": "1987",
@@ -1736,7 +1736,19 @@
         "score": 105
       },
       "description": "HOLIDAY | Official Trailer | Akshay Kumar | Sonakshi Sinha | 6 June, 2014 Movie: \"HOLIDAY\" - A Soldier ls Never Off Duty\nStarring: Akshay Kumar, Sonakshi Sinha\nDirected: A.R. Murugadoss Producer: Aruna Bhatia, Vipul Shah, Reliance Entertainment\nWritten: A.R. Murugadoss Music: Pritam\nreliance entertainment in association with cape of good films.\n\nTwitter - https://twitter.com/CapeOfGoodFilm?s=09\n\nThis Video is an Adaptation Courtesy\nof the Original Copyright Owners/Publishers - CapeOfGoodFilms 💥"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "0E3h2_7QWfc",
+        "title": "Tevar - Full Movie | Manoj Bajpayee Movie | Sonakshi Sinha, Arjun Kapoor Film | New Hindi Film",
+        "channel": "Shemaroo Movies",
+        "durationSeconds": 9033,
+        "score": 90
+      },
+      "minutes": 151
+    },
+    "itemId": "up-my3v3vo42r6uzg-sonakshi-sinha"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
