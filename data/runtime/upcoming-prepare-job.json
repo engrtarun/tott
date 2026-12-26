@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:31:21.793Z",
-  "expiresAt": "2026-12-26T03:51:21.793Z",
+  "updatedAt": "2026-12-26T03:31:24.041Z",
+  "expiresAt": "2026-12-26T03:51:24.041Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1024,7 +1024,7 @@
       "director": "Kundan Shah",
       "stars": "Shah Rukh Khan, Suchitra Krishnamurthy"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Kabhi Haan Kabhi Naa",
       "year": "1993",
@@ -1059,7 +1059,19 @@
         "score": 105
       },
       "description": "Celebrating 22 years of Kabhi Haan Kabhi Naa. Relive the love story where the boy NEVER gets the girl. Watch the trailer of Kabhi Haan Kabhi Naa featuring Suchitra Krishnamurthy, Shah Rukh Khan, Deepak Tijori in the lead roles. The film is directed by Kundan Shah.\n\nFor more updates on Kabhi Haan Kabhi Naa, click on the links below:\n\nhttp://www.twitter.com/RedChilliesEnt \nhttp://www.Facebook.com/DilwaleTheFilm \nhttp://www.Instagram.com/RedChilliesEnt"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "CtTRJEmskpQ",
+        "title": "Kabhi Haan Kabhi Naa (1994) Full Movie | Shah Rukh Khan | Suchitra Krishnamurthy | HD",
+        "channel": "Revere Records",
+        "durationSeconds": 8567,
+        "score": 92
+      },
+      "minutes": 143
+    },
+    "itemId": "up-my3v3vo42r6uzg-kabhi-haan-kabhi-naa"
   },
   "phase": "candidates"
 }
