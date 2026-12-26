@@ -1,5 +1,234 @@
 [
   {
+    "id": "e05e687c-419d-45e0-a5dd-6c508c05181d",
+    "startedAt": "2026-12-26T15:08:40.204Z",
+    "finishedAt": "2026-12-26T15:08:42.421Z",
+    "trigger": "deploy",
+    "kind": "movie-audit",
+    "scope": "Movie audit · 325 titles",
+    "provider": "none",
+    "status": "ok",
+    "summary": {
+      "total": 325,
+      "kept": 325,
+      "replaced": 0,
+      "pinned": 0,
+      "errors": 0
+    },
+    "items": [
+      {
+        "id": "J1r5hG9Z91E",
+        "title": "Hera Pheri",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "e_z2zH5mS5k",
+        "title": "Chup Chup Ke",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "GBs2XIW9Dnw",
+        "title": "Pyaar Ka Punchnama",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "DbNsEXLKSkA",
+        "title": "Pyaar Ka Punchnama 2",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "stree",
+        "title": "Stree",
+        "action": "kept",
+        "reason": "no-watch-link: Catalogue id \"stree\" is a placeholder slug, not a playable YouTube id",
+        "rejected": []
+      },
+      {
+        "id": "bhediya",
+        "title": "Bhediya",
+        "action": "kept",
+        "reason": "no-watch-link: Catalogue id \"bhediya\" is a placeholder slug, not a playable YouTube id",
+        "rejected": []
+      },
+      {
+        "id": "munjya",
+        "title": "Munjya",
+        "action": "kept",
+        "reason": "no-watch-link: Catalogue id \"munjya\" is a placeholder slug, not a playable YouTube id",
+        "rejected": []
+      },
+      {
+        "id": "stree2",
+        "title": "Stree 2",
+        "action": "kept",
+        "reason": "no-watch-link: Catalogue id \"stree2\" is a placeholder slug, not a playable YouTube id",
+        "rejected": []
+      },
+      {
+        "id": "thaama",
+        "title": "Thaama",
+        "action": "kept",
+        "reason": "no-watch-link: Catalogue id \"thaama\" is a placeholder slug, not a playable YouTube id",
+        "rejected": []
+      },
+      {
+        "id": "shaktishalini",
+        "title": "Shakti Shalini",
+        "action": "kept",
+        "reason": "no-watch-link: Catalogue id \"shaktishalini\" is a placeholder slug, not a playable YouTube id",
+        "rejected": []
+      },
+      {
+        "id": "bhediya2",
+        "title": "Bhediya 2",
+        "action": "kept",
+        "reason": "no-watch-link: Catalogue id \"bhediya2\" is a placeholder slug, not a playable YouTube id",
+        "rejected": []
+      },
+      {
+        "id": "stree3",
+        "title": "Stree 3",
+        "action": "kept",
+        "reason": "no-watch-link: Catalogue id \"stree3\" is a placeholder slug, not a playable YouTube id",
+        "rejected": []
+      },
+      {
+        "id": "chamunda",
+        "title": "Chamunda",
+        "action": "kept",
+        "reason": "no-watch-link: Catalogue id \"chamunda\" is a placeholder slug, not a playable YouTube id",
+        "rejected": []
+      },
+      {
+        "id": "mahamunjya",
+        "title": "Maha Munjya",
+        "action": "kept",
+        "reason": "no-watch-link: Catalogue id \"mahamunjya\" is a placeholder slug, not a playable YouTube id",
+        "rejected": []
+      },
+      {
+        "id": "pehlahahayudh",
+        "title": "Pehla Mahayudh",
+        "action": "kept",
+        "reason": "no-watch-link: Catalogue id \"pehlahahayudh\" is a placeholder slug, not a playable YouTube id",
+        "rejected": []
+      },
+      {
+        "id": "doosaramahayudh",
+        "title": "Doosara Mahayudh",
+        "action": "kept",
+        "reason": "no-watch-link: Catalogue id \"doosaramahayudh\" is a placeholder slug, not a playable YouTube id",
+        "rejected": []
+      },
+      {
+        "id": "ePO5M5DE01I",
+        "title": "Ek Tha Tiger",
+        "action": "kept",
+        "reason": "misleading: Video \"Tiger Zinda Hai | Official Trailer | Salman Khan | Katrina Kaif | Ali Abbas Zafar | YRF Spy Universe\" does not match the catalogue title — Tiger Zinda Hai trailer, different sequel film",
+        "rejected": []
+      },
+      {
+        "id": "ePO5M5DE01I_1",
+        "title": "Tiger Zinda Hai",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "tQ0yjYUVDnI",
+        "title": "War",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "vqu4z34wENw",
+        "title": "Pathaan",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "J1r5hG9Z91E_1",
+        "title": "Tiger 3",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "tQ0yjYUVDnI_1",
+        "title": "War 2",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "vqu4z34wENw_1",
+        "title": "Alpha",
+        "action": "kept",
+        "reason": "misleading: Video \"Pathaan Trailer | Shah Rukh Khan | Deepika Padukone | John Abraham | Siddharth A | YRF Spy Universe\" does not match the catalogue title — Pathaan trailer, different film from Alpha",
+        "rejected": []
+      },
+      {
+        "id": "pathaan2-upcoming",
+        "title": "Pathaan 2",
+        "action": "kept",
+        "reason": "no-watch-link: Catalogue id \"pathaan2-upcoming\" is a placeholder slug, not a playable YouTube id",
+        "rejected": []
+      },
+      {
+        "id": "tigervspathaan-upcoming",
+        "title": "Tiger vs Pathaan",
+        "action": "kept",
+        "reason": "no-watch-link: Catalogue id \"tigervspathaan-upcoming\" is a placeholder slug, not a playable YouTube id",
+        "rejected": []
+      },
+      {
+        "id": "eKwcg4mveTg",
+        "title": "Train to Busan",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "L53aCiLDzQg",
+        "title": "The Outlaws",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "tmdz1rmiDRg",
+        "title": "The Roundup",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "gDSeacknLPg",
+        "title": "The Roundup: No Way Out",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "nv06DwO0MYg",
+        "title": "The Roundup: Punishment",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      }
+    ]
+  },
+  {
     "id": "b0058dcf-3e65-430c-9288-4235719c4a5c",
     "startedAt": "2026-12-26T05:00:09.228Z",
     "finishedAt": "2026-12-26T05:00:26.212Z",
