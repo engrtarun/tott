@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:31:11.845Z",
-  "expiresAt": "2026-12-26T03:51:11.845Z",
+  "updatedAt": "2026-12-26T03:31:14.780Z",
+  "expiresAt": "2026-12-26T03:51:14.780Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -66,17 +66,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "The Intouchables",
-      "year": "2011",
-      "description": "A wealthy quadriplegic hires a young caregiver, forming an unlikely friendship that transforms both lives.",
-      "language": "French",
-      "genre": "Comedy",
-      "quality": "720p",
-      "tags": [],
-      "director": "Olivier Nakache, Éric Toledano",
-      "stars": "François Cluzet, Omar Sy"
-    },
     {
       "title": "Kabhi Haan Kabhi Naa",
       "year": "1994",
@@ -887,7 +876,8 @@
   ],
   "processedKeys": [
     "dilwaledulhanialejayenge",
-    "theshawshankredemption"
+    "theshawshankredemption",
+    "theintouchables"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1017,6 +1007,53 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "The Intouchables",
+      "year": "2011",
+      "description": "A wealthy quadriplegic hires a young caregiver, forming an unlikely friendship that transforms both lives.",
+      "language": "French",
+      "genre": "Comedy",
+      "quality": "720p",
+      "tags": [],
+      "director": "Olivier Nakache, Éric Toledano",
+      "stars": "François Cluzet, Omar Sy"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "The Intouchables",
+      "year": "2011",
+      "description": "The Intouchables (French: Intouchables, pronounced [ɛ̃tuʃablə]), also known as Untouchable in the UK, Ireland, and Scandinavia, and 1+1 in Eastern Europe, is a 2011 French buddy comedy-drama film written and directed by Éric Toledano and Olivier Nakache. It stars François Cluzet and Omar Sy. The plot of the film is…",
+      "language": "French",
+      "genre": "Comedy",
+      "quality": "720p",
+      "tags": [],
+      "director": "Éric Toledano Olivier Nakache",
+      "stars": "François Cluzet Omar Sy"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "The Intouchables",
+      "year": "2011",
+      "runtimeMinutes": 112,
+      "director": "Éric Toledano Olivier Nakache",
+      "stars": "François Cluzet Omar Sy",
+      "overview": "The Intouchables (French: Intouchables, pronounced [ɛ̃tuʃablə]), also known as Untouchable in the UK, Ireland, and Scandinavia, and 1+1 in Eastern Europe, is a 2011 French buddy comedy-drama film written and directed by Éric Toledano and Olivier Nakache. It stars François Cluzet and Omar Sy. The plot of the film is…",
+      "language": "French",
+      "url": "https://en.wikipedia.org/wiki/The_Intouchables",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/93/The_Intouchables.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "34WIbmXkewU",
+        "title": "The Intouchables Official Trailer #1 (2012) HD Movie",
+        "channel": "Rotten Tomatoes Trailers",
+        "durationSeconds": 139,
+        "score": 110
+      },
+      "description": "Subscribe to TRAILERS: http://bit.ly/sxaw6h\nThe Intouchables Official Trailer #1 (2012) HD Movie\n\nA true story of two men who should never have met - a quadriplegic aristocrat who was injured in a paragliding accident and a young man from the projects."
+    }
+  },
   "phase": "candidates"
 }
