@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:33:31.733Z",
-  "expiresAt": "2026-12-26T03:53:31.733Z",
+  "updatedAt": "2026-12-26T03:33:34.302Z",
+  "expiresAt": "2026-12-26T03:53:34.302Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -241,15 +241,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Rockstar",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Family Entertainment",
       "year": "",
@@ -1248,7 +1239,8 @@
     "chiyaanvikrami",
     "welcomeback",
     "jazba",
-    "baburthemughalemperor"
+    "baburthemughalemperor",
+    "rockstar"
   ],
   "accepted": [
     {
@@ -1431,6 +1423,51 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Rockstar",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Rockstar",
+      "year": "2011",
+      "description": "Rockstar is a 2011 Indian Hindi-language musical drama film written and directed by Imtiaz Ali on the basis of a story he jointly wrote with Muazzam Beg. Produced by Eros International and Shree Ashtavinayak Cine Vision Limited, the film marks the final and posthumous film appearance of veteran actor Shammi Kapoor…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Imtiaz Ali",
+      "stars": "Ranbir Kapoor Nargis Fakhri Shammi Kapoor"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Rockstar",
+      "year": "2011",
+      "runtimeMinutes": 159,
+      "director": "Imtiaz Ali",
+      "stars": "Ranbir Kapoor Nargis Fakhri Shammi Kapoor",
+      "overview": "Rockstar is a 2011 Indian Hindi-language musical drama film written and directed by Imtiaz Ali on the basis of a story he jointly wrote with Muazzam Beg. Produced by Eros International and Shree Ashtavinayak Cine Vision Limited, the film marks the final and posthumous film appearance of veteran actor Shammi Kapoor…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Rockstar_(2011_film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/68/Rockstar-Movie-Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "bD5FShPZdpw",
+        "title": "Rockstar - Official Trailer | Ranbir Kapoor, Nargis Fakhri | Imtiaz Ali | A.R.Rahman",
+        "channel": "Eros Universe Movie Preview",
+        "durationSeconds": 152,
+        "score": 120
+      },
+      "description": "Stream & watch back to back Full Movies only on Eros Now - https://goo.gl/GfuYux\n\nThe first look of the most awaited Ranbir Kapoor movie is here. Watch Ranbir Kapoor alongside gorgeous fresh face Nargis Fakhri in this exclusive trailer of Rockstar directed by Imtiaz Ali. Top-notch music director A.R.Rahman has composed the music of Rockstar. Rockstar traces the life of a musician played by Ranbir Kapoor.\nFor all the updates on our movies and more:\nhttps://www.youtube.com/ErosNowMoviesPreview\nhtt"
+    }
+  },
   "phase": "candidates"
 }
