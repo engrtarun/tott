@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:47:13.462Z",
-  "expiresAt": "2026-12-26T04:07:13.462Z",
+  "updatedAt": "2026-12-26T03:47:15.623Z",
+  "expiresAt": "2026-12-26T04:07:15.623Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 43,
-      "accepted": 5,
+      "accepted": 6,
       "rejected": 17,
       "published": 0,
       "failed": 0
@@ -298,6 +298,15 @@
         "poster": "/api/artwork/posters/up-my3v3vo42r6uzg-english-vinglish.jpg",
         "trailerVideoId": "wmGVY4T88dc",
         "movieVideoId": "kXRTlTBr7lE"
+      },
+      {
+        "title": "Agneepath",
+        "year": "2012",
+        "action": "scheduled",
+        "reason": "Verified official portrait fallback poster (imdb 1000x1500), trailer (score 120) and free/embeddable full movie (167m, score 100)",
+        "poster": "/api/artwork/posters/up-my3v3vo42r6uzg-agneepath.jpg",
+        "trailerVideoId": "z0KPQstwMQw",
+        "movieVideoId": "D8GTFTeIV1I"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1504,6 +1513,58 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-my3v3vo42r6uzg-agneepath",
+      "title": "Agneepath",
+      "year": "2012",
+      "description": "Agneepath (Hindi pronunciation: [əɡnɪpətʰ], transl. The Path of Fire) is a 2012 Indian Hindi-language action crime film written and directed by Karan Malhotra (in his directorial debut) and produced by Hiroo Yash Johar and Karan Johar under the Dharma Productions banner. A remake of Mukul S. Anand's 1990 film of the…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Karan Malhotra",
+      "stars": "Hrithik Roshan, Sanjay Dutt, Rishi Kapoor, Priyanka Chopra, Om Puri",
+      "poster": "/api/artwork/posters/up-my3v3vo42r6uzg-agneepath.jpg",
+      "trailerVideoId": "z0KPQstwMQw",
+      "movieVideoId": "D8GTFTeIV1I",
+      "publishAt": "2026-12-27T02:30:00.000Z",
+      "preparedAt": "2026-12-26T03:30:57.172Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my3v3vo42r6uzg-agneepath.jpg",
+          "source": "imdb",
+          "note": "official imdb 1000x1500 portrait poster (quality 82/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 1000,
+          "height": 1500,
+          "reference": "https://m.media-amazon.com/images/M/MV5BNTRjN2VlMWEtZWZkMS00Nzc1LThlZjctZTE3ZDg1YjkyZjlkXkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "z0KPQstwMQw",
+          "title": "Agneepath - OFFICIAL Trailer",
+          "channel": "Dharma Productions",
+          "durationSeconds": 134,
+          "score": 120
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "D8GTFTeIV1I",
+          "title": "Agneepath (2012) Full Movie in English | Bollywood’s Biggest Rivalry | Hrithik Roshan, Sanjay Dutt",
+          "channel": "Eros Universe English Dub",
+          "durationSeconds": 10014,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1638,69 +1699,14 @@
     "HytM2sa4c4s",
     "DRL0ohpVJoo",
     "wmGVY4T88dc",
-    "kXRTlTBr7lE"
+    "kXRTlTBr7lE",
+    "z0KPQstwMQw",
+    "D8GTFTeIV1I"
   ],
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Agneepath",
-      "year": "2012",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Agneepath",
-      "year": "2012",
-      "description": "Agneepath (Hindi pronunciation: [əɡnɪpətʰ], transl. The Path of Fire) is a 2012 Indian Hindi-language action crime film written and directed by Karan Malhotra (in his directorial debut) and produced by Hiroo Yash Johar and Karan Johar under the Dharma Productions banner. A remake of Mukul S. Anand's 1990 film of the…",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Karan Malhotra",
-      "stars": "Hrithik Roshan, Sanjay Dutt, Rishi Kapoor, Priyanka Chopra, Om Puri"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Agneepath",
-      "year": "2012",
-      "runtimeMinutes": 174,
-      "director": "Karan Malhotra",
-      "stars": "Hrithik Roshan, Sanjay Dutt, Rishi Kapoor, Priyanka Chopra, Om Puri",
-      "overview": "Agneepath (Hindi pronunciation: [əɡnɪpətʰ], transl. The Path of Fire) is a 2012 Indian Hindi-language action crime film written and directed by Karan Malhotra (in his directorial debut) and produced by Hiroo Yash Johar and Karan Johar under the Dharma Productions banner. A remake of Mukul S. Anand's 1990 film of the…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Agneepath_(2012_film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/0/08/Agneepath_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "z0KPQstwMQw",
-        "title": "Agneepath - OFFICIAL Trailer",
-        "channel": "Dharma Productions",
-        "durationSeconds": 134,
-        "score": 120
-      },
-      "description": "Review : Agneepath is an important lesson on how to pay proper tribute to the original.- Times Of India\n\nWatch some of your favourite Dharma movies from 26th January, 2014 to 2nd February, 2014 at a reduced price on iTunes!\n\nThe films available for download on iTunes:\n\nFor the fans in India:\nhttp://bit.ly/Agneepath-iTunes\n\nAgneepath available on Google Play :\nhttp://bit.ly/Agneepath-GooglePlay\n\nNow available on Facebook:\nhttp://bit.ly/Agneepath-Facebook\n\nSubscribe for Regular Updates\nhttp://goo."
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "D8GTFTeIV1I",
-        "title": "Agneepath (2012) Full Movie in English | Bollywood’s Biggest Rivalry | Hrithik Roshan, Sanjay Dutt",
-        "channel": "Eros Universe English Dub",
-        "durationSeconds": 10014,
-        "score": 100
-      },
-      "minutes": 167
-    },
-    "itemId": "up-my3v3vo42r6uzg-agneepath"
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
