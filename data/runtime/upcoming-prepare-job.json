@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:31:32.026Z",
-  "expiresAt": "2026-12-26T03:51:32.026Z",
+  "updatedAt": "2026-12-26T03:32:02.821Z",
+  "expiresAt": "2026-12-26T03:52:02.821Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -93,19 +93,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Forrest Gump",
-      "year": "1994",
-      "description": "A simple man with a low IQ inadvertently influences historic events while searching for his true love.",
-      "language": "English",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Robert Zemeckis",
-      "stars": "Tom Hanks, Robin Wright"
-    },
     {
       "title": "Krrish",
       "year": "2006",
@@ -892,7 +879,8 @@
     "dilwaledulhanialejayenge",
     "theshawshankredemption",
     "theintouchables",
-    "kabhihaankabhinaa"
+    "kabhihaankabhinaa",
+    "forrestgump"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1022,6 +1010,56 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Forrest Gump",
+      "year": "1994",
+      "description": "A simple man with a low IQ inadvertently influences historic events while searching for his true love.",
+      "language": "English",
+      "genre": "Drama",
+      "quality": "1080p",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "Robert Zemeckis",
+      "stars": "Tom Hanks, Robin Wright"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Forrest Gump",
+      "year": "1994",
+      "description": "Forrest Gump is a 1994 American comedy-drama film directed by Robert Zemeckis. An adaptation of the 1986 novel of the same name by Winston Groom, the film's screenplay was written by Eric Roth. It stars Tom Hanks in the title role, alongside Robin Wright, Gary Sinise, Mykelti Williamson, and Sally Field in lead roles.…",
+      "language": "English",
+      "genre": "Drama",
+      "quality": "1080p",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "Robert Zemeckis",
+      "stars": "Tom Hanks, Robin Wright"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Forrest Gump",
+      "year": "1994",
+      "runtimeMinutes": 142,
+      "director": "Robert Zemeckis",
+      "overview": "Forrest Gump is a 1994 American comedy-drama film directed by Robert Zemeckis. An adaptation of the 1986 novel of the same name by Winston Groom, the film's screenplay was written by Eric Roth. It stars Tom Hanks in the title role, alongside Robin Wright, Gary Sinise, Mykelti Williamson, and Sally Field in lead roles.…",
+      "language": "English",
+      "url": "https://en.wikipedia.org/wiki/Forrest_Gump",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/67/Forrest_Gump_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "Mj9IA9tTfio",
+        "title": "FORREST GUMP | Official 25th Anniversary Trailer | Paramount Movies",
+        "channel": "Paramount Movies",
+        "durationSeconds": 61,
+        "score": 110
+      },
+      "description": "Now on Digital, Blu-ray™& DVD\nGet it now: http://paramnt.us/ForrestGumpBlu-ray\n\nStupid is as stupid does, says Forrest Gump (played by Tom Hanks in an Oscar-winning performance) as he discusses his relative level of intelligence with a stranger while waiting for a bus. Despite his sub-normal IQ, Gump leads a truly charmed life, with a ringside seat for many of the most memorable events of the second half of the 20th century. Entirely without trying, Forrest teaches Elvis Presley to dance, become"
+    }
+  },
   "phase": "candidates"
 }
