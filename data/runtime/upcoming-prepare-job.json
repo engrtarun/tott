@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:31:18.157Z",
-  "expiresAt": "2026-12-26T03:51:18.157Z",
+  "updatedAt": "2026-12-26T03:31:21.793Z",
+  "expiresAt": "2026-12-26T03:51:21.793Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -81,19 +81,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Kabhi Haan Kabhi Naa",
-      "year": "1994",
-      "description": "A lovable underachiever tries to win the heart of his childhood friend while navigating friendship and ambition.",
-      "language": "Hindi",
-      "genre": "Comedy",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Kundan Shah",
-      "stars": "Shah Rukh Khan, Suchitra Krishnamurthy"
-    },
     {
       "title": "Forrest Gump",
       "year": "1994",
@@ -892,7 +879,8 @@
   "processedKeys": [
     "dilwaledulhanialejayenge",
     "theshawshankredemption",
-    "theintouchables"
+    "theintouchables",
+    "kabhihaankabhinaa"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1022,6 +1010,56 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Kabhi Haan Kabhi Naa",
+      "year": "1994",
+      "description": "A lovable underachiever tries to win the heart of his childhood friend while navigating friendship and ambition.",
+      "language": "Hindi",
+      "genre": "Comedy",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Kundan Shah",
+      "stars": "Shah Rukh Khan, Suchitra Krishnamurthy"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Kabhi Haan Kabhi Naa",
+      "year": "1993",
+      "description": "Kabhi Haan Kabhi Naa (transl. Sometimes Yes, Sometimes No) is a 1993 Hindi-language coming-of-age comedy drama film directed by Kundan Shah, starring Shah Rukh Khan, Deepak Tijori, Suchitra Krishnamurthy (in her Hindi film debut) and Naseeruddin Shah. With a budget of ₹14 million (US$446,226.52), the film received…",
+      "language": "Hindi",
+      "genre": "Comedy",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Kundan Shah",
+      "stars": "Shah Rukh Khan, Suchitra Krishnamurthy"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Kabhi Haan Kabhi Naa",
+      "year": "1993",
+      "runtimeMinutes": 158,
+      "director": "Kundan Shah",
+      "overview": "Kabhi Haan Kabhi Naa (transl. Sometimes Yes, Sometimes No) is a 1993 Hindi-language coming-of-age comedy drama film directed by Kundan Shah, starring Shah Rukh Khan, Deepak Tijori, Suchitra Krishnamurthy (in her Hindi film debut) and Naseeruddin Shah. With a budget of ₹14 million (US$446,226.52), the film received…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Kabhi_Haan_Kabhi_Naa",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/68/Kabhi_Haan_Kabhi_Naa.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "XvsJd6tEyBE",
+        "title": "Kabhi Haan Kabhi Naa | Trailer | Suchitra Krishnamurthy, Shah Rukh Khan, Deepak Tijori",
+        "channel": "Red Chillies Entertainment",
+        "durationSeconds": 114,
+        "score": 105
+      },
+      "description": "Celebrating 22 years of Kabhi Haan Kabhi Naa. Relive the love story where the boy NEVER gets the girl. Watch the trailer of Kabhi Haan Kabhi Naa featuring Suchitra Krishnamurthy, Shah Rukh Khan, Deepak Tijori in the lead roles. The film is directed by Kundan Shah.\n\nFor more updates on Kabhi Haan Kabhi Naa, click on the links below:\n\nhttp://www.twitter.com/RedChilliesEnt \nhttp://www.Facebook.com/DilwaleTheFilm \nhttp://www.Instagram.com/RedChilliesEnt"
+    }
+  },
   "phase": "candidates"
 }
