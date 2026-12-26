@@ -14,6 +14,21 @@ const YOUTUBE_ID_PATTERNS = [
 
 export type LiveThumbnailSize = "maxresdefault" | "hqdefault";
 
+/**
+ * YouTube returns a 120x90 gray-dots placeholder image with HTTP 200/404 for
+ * dead or unavailable streams. Treat anything smaller than `mqdefault`
+ * (320x180) as unusable so the card can fall back to a logo tile and refresh
+ * the channel's live ID instead of rendering the placeholder.
+ */
+export function isUsableLiveThumbnailSize(width: number, height: number): boolean {
+  return (
+    Number.isFinite(width) &&
+    Number.isFinite(height) &&
+    width >= 320 &&
+    height >= 180
+  );
+}
+
 /** Extract an 11-char YouTube video ID from a video ID, watch link or thumbnail URL. */
 export function liveThumbnailVideoId(
   ...values: Array<string | null | undefined>

@@ -61,24 +61,26 @@ type RankableLiveChannel = Pick<LiveChannel, "id"> & { isLive?: boolean };
 /**
  * Sort tiers:
  *  0 - top-tier channels that are live (by TOP_LIVE_CHANNEL_IDS order)
- *  1 - top-tier channels that are offline (by TOP_LIVE_CHANNEL_IDS order)
- *  2 - every other live channel (catalog order)
+ *  1 - every other live channel (catalog order)
+ *  2 - top-tier channels that are offline (by TOP_LIVE_CHANNEL_IDS order)
  *  3 - remaining offline channels (catalog order)
+ *
+ * Every live channel always sorts before any offline channel, so `/live`
+ * shows all playable streams first and offline cards after them.
  */
 function liveTier(channel: RankableLiveChannel): number {
   const top = isTopLiveChannel(channel.id);
-  if (top) return channel.isLive ? 0 : 1;
-  return channel.isLive ? 2 : 3;
+  if (channel.isLive) return top ? 0 : 1;
+  return top ? 2 : 3;
 }
 
 /** Pure comparator; Array.prototype.sort is stable so catalog order is kept within a tier. */
 export function compareLiveChannels<T extends RankableLiveChannel>(a: T, b: T): number {
   const tierDelta = liveTier(a) - liveTier(b);
   if (tierDelta !== 0) return tierDelta;
-  if (liveTier(a) <= 1) {
-    return topLiveChannelRank(a.id) - topLiveChannelRank(b.id);
-  }
-  return 0;
+  // Within live/offline tiers, top-tier channels follow TOP_LIVE_CHANNEL_IDS.
+  // Non-top channels all have rank -1, so catalog order is preserved (stable sort).
+  return topLiveChannelRank(a.id) - topLiveChannelRank(b.id);
 }
 
 /** Return a priority-sorted copy of live feed items / channels. */

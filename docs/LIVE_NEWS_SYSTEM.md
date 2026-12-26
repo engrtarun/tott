@@ -23,9 +23,10 @@ and Hindi business).
      News18 India, India Today, Zee News, Republic Bharat, Times Now Navbharat,
      TV9 Bharatvarsh, India TV, News Nation, News 24, DD News) ranks the top
      broadcasters ahead of the rest across `/live`, the homepage rail,
-     `/api/live` and player prev/next order: live top channels first, then
-     offline top channels, then other live channels, then the remaining
-     catalog in its original order.
+     `/api/live` and player prev/next order. Every **live** channel sorts
+     before every offline channel: top-tier live (in `TOP_LIVE_CHANNEL_IDS`
+     order) → other live (catalog order) → top-tier offline → remaining
+     offline.
 2. **Live ID resolver (`lib/live-resolver.ts`)** — YouTube rotates the video ID
    when a 24x7 broadcast restarts. On each request the resolver reads the
    channel's `/live` tab and accepts a stream only when
@@ -68,11 +69,22 @@ and Hindi business).
      - `LiveThumbnail` builds the 1280x720 `maxresdefault` YouTube thumbnail
        from the video ID (or existing YouTube link) and automatically falls
        back to `hqdefault` on image error, then to the channel-logo tile if both
-       fail. Thumbnails are never downgraded up front, so broadcast frames stay
-       sharp on 16:9 cards.
-     - The homepage rail renders at most 20 cards in top-priority order (not
-       blindly all-live first), while `/live` renders all 200 in the same order
-       with category filters + search across channel names and states.
+       fail. YouTube's 120x90 gray placeholder image is rejected by a natural
+       size check (`isUsableLiveThumbnailSize`, requires at least 320x180) so
+       stale seed IDs never render as gray dots. When a live card has no usable
+       thumbnail, the client force-refreshes that single channel once via
+       `/api/live?channel=<id>&refresh=1` and merges the fresh live ID and
+       thumbnail into the feed.
+     - Offline cards show an animated **OFFLINE** badge (GSAP pulsing dot +
+       sheen, disabled for `prefers-reduced-motion`) instead of the old static
+       `RECONNECT` pill.
+     - The homepage rail renders **all currently live channels** in priority
+       order (no 20-card cap; falling back to the full visible list if nothing
+       is live), while `/live` renders all 200 with every live channel first,
+       then offline channels, plus category filters + search across channel
+       names and states. Cards keep a 16:9 frame and use larger responsive
+       sizes: 2 columns on phones, 3 at `sm`/`md`, 4 at `lg` and 5 at `xl` on
+       `/live`; the rail cards grow from 172px to 252px across breakpoints.
    - **Only one player is ever mounted** — all other cards are lightweight
      images. Hovering/pressing a card warms the YouTube IFrame API script.
    - Clicking a channel mounts the Arc-style live player **immediately** with
@@ -147,6 +159,6 @@ broadcast rotated.
 ## Screenshots
 
 - `docs/screenshots/home-top-with-live-rail.png` - homepage: hero + "News That Matters" rail (screenshot from before the rail became admin-orderable).
-- `docs/screenshots/home-live-rail.png` - the homepage live rail (top 20 live-first cards).
+- `docs/screenshots/home-live-rail.png` - the homepage live rail (older top-20 screenshot; the rail now shows all live channels).
 - `docs/screenshots/live-page.png` - `/live` page grid.
 - `docs/screenshots/live-player.png` - single embedded player playing Aaj Tak live.
