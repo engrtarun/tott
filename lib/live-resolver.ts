@@ -10,6 +10,8 @@
 
 import { LIVE_CHANNELS, type LiveChannel } from "./live-channels.ts";
 import { LIVE_SEED } from "./live-seed.ts";
+import { sortLiveChannels } from "./live-priority.ts";
+import { liveThumbnailUrl } from "./live-thumbnails.ts";
 
 export type LiveState = {
   videoId: string;
@@ -138,7 +140,8 @@ export function parseLivePlayerResponse(html: string): LiveState | null {
     videoId,
     title: details.title || "Live",
     thumbnail:
-      thumbnails.at(-1)?.url || `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
+      liveThumbnailUrl(videoId, thumbnails.at(-1)?.url) ??
+      `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`,
     resolvedAt: new Date().toISOString(),
     isLive: true,
   };
@@ -171,7 +174,8 @@ async function resolveViaApi(channel: LiveChannel): Promise<LiveState | null> {
   return {
     videoId,
     title: `${channel.name} LIVE`,
-    thumbnail: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
+    thumbnail:
+      liveThumbnailUrl(videoId) ?? `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`,
     resolvedAt: new Date().toISOString(),
     isLive: true,
   };
@@ -295,7 +299,7 @@ function toFeedItem(channel: LiveChannel, state: LiveState | null): LiveFeedItem
     ...channel,
     videoId,
     title: state?.title || `${channel.name} Live`,
-    thumbnail: state?.thumbnail || (videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : null),
+    thumbnail: liveThumbnailUrl(videoId, state?.thumbnail),
     isLive: Boolean(state?.isLive),
     resolvedAt: state?.resolvedAt ?? null,
     embedUrl: videoId
@@ -354,7 +358,9 @@ export async function getLiveFeed(refreshCount = 0): Promise<LiveFeed> {
     await refreshLiveFeedBatch(refreshCount);
   }
 
-  const channels = activeCatalog.map((channel) => toFeedItem(channel, stateFor(channel)));
+  const channels = sortLiveChannels(
+    activeCatalog.map((channel) => toFeedItem(channel, stateFor(channel))),
+  );
   return {
     channels,
     liveCount: channels.filter((item) => item.isLive).length,
