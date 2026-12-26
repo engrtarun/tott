@@ -314,7 +314,7 @@ function stateFor(channel: LiveChannel): LiveState | null {
 
 /**
  * Refresh up to `refreshCount` stale channels round-robin with bounded
- * concurrency so a busy feed stays accurate without waiting on 50 network
+ * concurrency so a busy feed stays accurate without waiting on 200 network
  * requests per page load. Returns the number of channels attempted.
  */
 export async function refreshLiveFeedBatch(refreshCount = 4): Promise<number> {
@@ -345,7 +345,7 @@ export async function refreshLiveFeedBatch(refreshCount = 4): Promise<number> {
 }
 
 /**
- * Build the full 50-channel feed. With `refreshCount > 0` it waits for a
+ * Build the full 200-channel feed. With `refreshCount > 0` it waits for a
  * rolling batch refresh; with 0 it returns the in-memory/seed snapshot
  * immediately (no network) so pages never block on YouTube.
  */

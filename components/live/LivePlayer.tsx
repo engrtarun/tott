@@ -23,6 +23,9 @@ import {
 import type { YTPlayer } from "@/components/player/youtube";
 import { clamp } from "@/lib/player-settings";
 import type { LiveFeedItem } from "@/lib/live-resolver";
+import type { LiveRelatedNewsItem } from "@/lib/live-recommendations";
+import LiveRecommendationRail from "./LiveRecommendationRail";
+import { useLiveRecommendations } from "./useLiveRecommendations";
 
 export interface LivePlayerProps {
   item: LiveFeedItem;
@@ -76,6 +79,18 @@ export default function LivePlayer({
   const [refreshing, setRefreshing] = useState(false);
   const [reloadNonce, setReloadNonce] = useState(0);
 
+  // Mixed "More like this" slate: similar news channels + movies, re-ranked on
+  // the client with live watch taste + movie history (simplebandit).
+  const {
+    items: liveRecommendations,
+    loading: recommendationsLoading,
+    accept: acceptRecommendation,
+    reject: rejectRecommendation,
+  } = useLiveRecommendations({
+    current,
+    currentTitle: current.isLive ? title : "",
+  });
+
   const shellRef = useRef<HTMLDivElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const playerRef = useRef<YTPlayer | null>(null);
@@ -85,6 +100,7 @@ export default function LivePlayer({
   const volumeRef = useRef(volume);
   const mutedRef = useRef(muted);
   const autoHealedRef = useRef<string | null>(null);
+  const autoProbedRef = useRef<string | null>(null);
 
   const applyVideoId = useCallback((nextId: string | null) => {
     videoIdRef.current = nextId;
@@ -117,10 +133,16 @@ export default function LivePlayer({
           `/api/live?channel=${encodeURIComponent(channelId)}&refresh=1`,
           { cache: "no-store" },
         );
-        if (!res.ok) return;
+        if (!res.ok) {
+          if (!videoIdRef.current) setCheckingOffline(false);
+          return;
+        }
         const data = (await res.json()) as { channel?: LiveFeedItem };
         const fresh = data.channel;
-        if (!fresh) return;
+        if (!fresh) {
+          if (!videoIdRef.current) setCheckingOffline(false);
+          return;
+        }
         if (fresh.title) setTitle(fresh.title);
         if (fresh.videoId) {
           setCheckingOffline(false);
@@ -177,6 +199,7 @@ export default function LivePlayer({
     if (item.channelId === currentRef.current.channelId) return;
     currentRef.current = item;
     autoHealedRef.current = null;
+    autoProbedRef.current = null;
     setCurrent(item);
     applyVideoId(item.videoId);
     setTitle(item.title);
@@ -213,7 +236,15 @@ export default function LivePlayer({
             setIsReady(false);
           }
         } else if (!videoIdRef.current) {
-          setCheckingOffline(false);
+          // The snapshot has no known stream for this channel yet (common for
+          // newly added channels). Probe it once instead of showing "offline"
+          // immediately; the forced refresh endpoint resolves the live ID.
+          if (autoProbedRef.current !== channelId) {
+            autoProbedRef.current = channelId;
+            void refreshStream(false);
+          } else {
+            setCheckingOffline(false);
+          }
         }
       })
       .catch(() => {
@@ -223,7 +254,7 @@ export default function LivePlayer({
       cancelled = true;
       controller.abort();
     };
-  }, [item.channelId, applyVideoId]);
+  }, [item.channelId, applyVideoId, refreshStream]);
 
   // Body scroll lock + auto-hide timer cleanup while the player is open.
   useEffect(() => {
@@ -466,6 +497,29 @@ export default function LivePlayer({
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose, togglePlay, toggleMute, toggleFullscreen]);
 
+  const openRecommendedNews = useCallback(
+    (item: LiveRelatedNewsItem) => {
+      acceptRecommendation(item.key);
+      const feed = item.feedItem;
+      onSelect({
+        id: item.id,
+        name: item.name,
+        handle: item.handle,
+        channelId: item.channelId,
+        region: item.region,
+        category: item.category,
+        accent: item.accent,
+        videoId: feed?.videoId ?? null,
+        title: feed?.title ?? `${item.name} Live`,
+        thumbnail: feed?.thumbnail ?? null,
+        isLive: feed?.isLive ?? false,
+        resolvedAt: feed?.resolvedAt ?? null,
+        embedUrl: feed?.embedUrl ?? null,
+      });
+    },
+    [acceptRecommendation, onSelect],
+  );
+
   const index = useMemo(
     () => channels.findIndex((channel) => channel.channelId === current.channelId),
     [channels, current.channelId],
@@ -492,14 +546,20 @@ export default function LivePlayer({
       role="dialog"
       aria-modal="true"
       aria-label={`${current.name} live stream`}
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black/95 p-2 backdrop-blur-md md:p-6"
+      className="fixed inset-0 z-[100] overflow-y-auto bg-black/95 backdrop-blur-md"
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
     >
       <div
-        ref={shellRef}
-        data-aspect="fit"
+        className="flex min-h-full w-full flex-col items-center justify-center p-2 md:p-6"
+        onClick={(event) => {
+          if (event.target === event.currentTarget) onClose();
+        }}
+      >
+        <div
+          ref={shellRef}
+          data-aspect="fit"
         className={`player-shell group relative aspect-video w-full max-w-6xl overflow-hidden rounded-xl border border-white/10 bg-black shadow-2xl ${
           pseudoFullscreen ? "player-pseudo-fullscreen" : ""
         }`}
@@ -862,6 +922,15 @@ export default function LivePlayer({
             </button>
           )}
         </div>
+      </div>
+
+      <LiveRecommendationRail
+        items={liveRecommendations}
+        loading={recommendationsLoading}
+        onSelectNews={openRecommendedNews}
+        onAccept={(recommendation) => acceptRecommendation(recommendation.key)}
+        onReject={(recommendation) => rejectRecommendation(recommendation.key)}
+      />
       </div>
     </div>
   );

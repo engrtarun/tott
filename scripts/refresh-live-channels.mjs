@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Resolve the active YouTube live video ID for all 50 Hindi news channels and
+// Resolve the active YouTube live video ID for all 200 Hindi news channels and
 // write the warm cache used by /live and the homepage "News That Matters" rail.
 //
 // Usage: node scripts/refresh-live-channels.mjs [--check]

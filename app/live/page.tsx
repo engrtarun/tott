@@ -12,7 +12,7 @@ export const revalidate = 0;
 export const metadata: Metadata = {
   title: "Live Hindi News · 24x7 Channels | TOTT",
   description:
-    "Watch 50 Hindi live news channels on TOTT — national, regional and business news streams, embedded directly with no buffering.",
+    "Watch 200 Hindi live news channels on TOTT — national, regional and business news streams, with smart news + movie suggestions, embedded directly with no buffering.",
 };
 
 export default async function LiveNewsPage() {

@@ -19,7 +19,7 @@ concurrency:
 jobs:
   warm:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - name: Warm rolling stale batches
         env:
@@ -30,9 +30,9 @@ jobs:
             echo "Set the TOTT_SITE_URL repository variable (for example https://tottorignal.pages.dev)."
             exit 1
           fi
-          # 50 channels at 4 stale channels per forced batch = 13 calls.
-          for i in $(seq 1 13); do
-            echo "Warming batch $i/13"
+          # 200 channels at 4 stale channels per forced batch = 50 calls.
+          for i in $(seq 1 50); do
+            echo "Warming batch $i/50"
             curl --fail-with-body --silent --show-error \
               --max-time 60 --retry 2 --retry-delay 5 \
               "${TOTT_SITE_URL%/}/api/live?refresh=1&warm=$i&ts=$(date +%s)" \
