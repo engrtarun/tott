@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:46:37.336Z",
-  "expiresAt": "2026-12-26T04:06:37.336Z",
+  "updatedAt": "2026-12-26T03:46:39.215Z",
+  "expiresAt": "2026-12-26T04:06:39.215Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 43,
-      "accepted": 4,
+      "accepted": 5,
       "rejected": 17,
       "published": 0,
       "failed": 0
@@ -289,6 +289,15 @@
         "failures": [
           "no matching trailer found on YouTube"
         ]
+      },
+      {
+        "title": "English Vinglish",
+        "year": "2012",
+        "action": "scheduled",
+        "reason": "Verified official portrait fallback poster (imdb 847x1213), trailer (score 120) and free/embeddable full movie (128m, score 100)",
+        "poster": "/api/artwork/posters/up-my3v3vo42r6uzg-english-vinglish.jpg",
+        "trailerVideoId": "wmGVY4T88dc",
+        "movieVideoId": "kXRTlTBr7lE"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1451,6 +1460,58 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-my3v3vo42r6uzg-english-vinglish",
+      "title": "English Vinglish",
+      "year": "2012",
+      "description": "English Vinglish is a 2012 Indian Hindi-language comedy drama film written and directed by Gauri Shinde. The film stars Sridevi as Shashi Godbole, a small-time entrepreneur who makes snacks and sweets. Shashi enrolls in an English-speaking course to stop her husband and daughter mocking her poor English, and gains…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Gauri Shinde",
+      "stars": "Sridevi, Adil Hussain, Mehdi Nebbou, Priya Anand",
+      "poster": "/api/artwork/posters/up-my3v3vo42r6uzg-english-vinglish.jpg",
+      "trailerVideoId": "wmGVY4T88dc",
+      "movieVideoId": "kXRTlTBr7lE",
+      "publishAt": "2026-12-27T02:30:00.000Z",
+      "preparedAt": "2026-12-26T03:30:57.172Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my3v3vo42r6uzg-english-vinglish.jpg",
+          "source": "imdb",
+          "note": "official imdb 847x1213 portrait poster (quality 82/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 847,
+          "height": 1213,
+          "reference": "https://m.media-amazon.com/images/M/MV5BMmMwYzZhNTgtMzhhZC00N2FmLTlmY2MtZWJmZWE2MjJhMGE4XkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "wmGVY4T88dc",
+          "title": "English Vinglish | Official Trailer",
+          "channel": "Eros Universe Movie Preview",
+          "durationSeconds": 151,
+          "score": 120
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "kXRTlTBr7lE",
+          "title": "English Vinglish (2012) | Telugu Dubbed Full Movie | Sridevi, Adil Hussain | Emotional, Drama (HD)",
+          "channel": "Eros Universe South",
+          "durationSeconds": 7694,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1583,69 +1644,14 @@
     "EOGKZTxvCss",
     "HmWE6Fge2Eg",
     "HytM2sa4c4s",
-    "DRL0ohpVJoo"
+    "DRL0ohpVJoo",
+    "wmGVY4T88dc",
+    "kXRTlTBr7lE"
   ],
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "English Vinglish",
-      "year": "2012",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "English Vinglish",
-      "year": "2012",
-      "description": "English Vinglish is a 2012 Indian Hindi-language comedy drama film written and directed by Gauri Shinde. The film stars Sridevi as Shashi Godbole, a small-time entrepreneur who makes snacks and sweets. Shashi enrolls in an English-speaking course to stop her husband and daughter mocking her poor English, and gains…",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Gauri Shinde",
-      "stars": "Sridevi, Adil Hussain, Mehdi Nebbou, Priya Anand"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "English Vinglish",
-      "year": "2012",
-      "runtimeMinutes": 134,
-      "director": "Gauri Shinde",
-      "stars": "Sridevi, Adil Hussain, Mehdi Nebbou, Priya Anand",
-      "overview": "English Vinglish is a 2012 Indian Hindi-language comedy drama film written and directed by Gauri Shinde. The film stars Sridevi as Shashi Godbole, a small-time entrepreneur who makes snacks and sweets. Shashi enrolls in an English-speaking course to stop her husband and daughter mocking her poor English, and gains…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/English_Vinglish",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/6e/English_Vinglish_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "wmGVY4T88dc",
-        "title": "English Vinglish | Official Trailer",
-        "channel": "Eros Universe Movie Preview",
-        "durationSeconds": 151,
-        "score": 120
-      },
-      "description": "Stream & watch back to back Full Movies only on Eros Now - https://goo.gl/GfuYux\n\nCheck out the official trailer of 'English Vinglish' featuring the gorgeous Sridevi who made a comeback after 14 years. English Vinglish is a tri-lingual movie shot in three languages i.e. Hindi, Tamil & Telugu\n\nDirected By: Gauri Shinde\nProduced By: Sunil Lulla, R. Balki, Rakesh Jhunjhunwala & R. K. Damani\nWritten By: Gauri Shinde\n\nTo watch more log on to http://www.erosnow.com\nFor all the updates on our movies an"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "kXRTlTBr7lE",
-        "title": "English Vinglish (2012) | Telugu Dubbed Full Movie | Sridevi, Adil Hussain | Emotional, Drama (HD)",
-        "channel": "Eros Universe South",
-        "durationSeconds": 7694,
-        "score": 100
-      },
-      "minutes": 128
-    },
-    "itemId": "up-my3v3vo42r6uzg-english-vinglish"
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
