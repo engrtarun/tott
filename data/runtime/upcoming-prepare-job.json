@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:45:59.726Z",
-  "expiresAt": "2026-12-26T04:05:59.726Z",
+  "updatedAt": "2026-12-26T03:46:02.165Z",
+  "expiresAt": "2026-12-26T04:06:02.165Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -276,15 +276,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Teri Meri Kahaani",
-      "year": "2012",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Hate Story Bollywood",
       "year": "2012",
@@ -1251,7 +1242,8 @@
     "rockstar",
     "familyentertainment",
     "guddurangeela",
-    "2012doomsday"
+    "2012doomsday",
+    "terimerikahaani"
   ],
   "accepted": [
     {
@@ -1541,7 +1533,53 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Teri Meri Kahaani",
+      "year": "2012",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Teri Meri Kahaani",
+      "year": "2012",
+      "description": "Teri Meri Kahaani (transl. The story of you and me) is a 2012 Indian Hindi-language romantic comedy film directed by Kunal Kohli. Shahid Kapoor and Priyanka Chopra in a triple role portray three couples from three different eras. In 1910 Sargodha, they are two star-crossed lovers during the British Raj; in 1960 Mumbai…",
+      "language": "Hindi",
+      "genre": "Film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Kunal Kohli",
+      "stars": "{{Plainlist| *Shahid Kapoor *Priyanka Chopra"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Teri Meri Kahaani",
+      "year": "2012",
+      "runtimeMinutes": 115,
+      "director": "Kunal Kohli",
+      "stars": "{{Plainlist| *Shahid Kapoor *Priyanka Chopra",
+      "overview": "Teri Meri Kahaani (transl. The story of you and me) is a 2012 Indian Hindi-language romantic comedy film directed by Kunal Kohli. Shahid Kapoor and Priyanka Chopra in a triple role portray three couples from three different eras. In 1910 Sargodha, they are two star-crossed lovers during the British Raj; in 1960 Mumbai…",
+      "language": "Hindi",
+      "genre": "Film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Teri_Meri_Kahaani_(film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/b/b7/Teri_Meri_Kahaani_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "HytM2sa4c4s",
+        "title": "Teri Meri Kahaani | Official Trailer | Shahid Kapoor, Priyanka Chopra",
+        "channel": "Eros Universe Movie Preview",
+        "durationSeconds": 180,
+        "score": 110
+      },
+      "description": "Stream & watch back to back Full Movies only on Eros Now - https://goo.gl/GfuYux\n\nCatch the exclusive trailer of Teri Meri Kahaani featuring Shahid Kapoor, Priyanka Chopra. The film is directed by Kunal Kohli.\n\nFilm – Teri Meri Kahaani \nMusic – Sajid-Wajid\nActor – Shahid Kapoor, Priyanka Chopra, Prachi Desai, Neha Sharma & Omar Khan\nProduced by – Kunal Kohli, Vicky Bahri & Sunil Lulla\nDirected by - Kunal Kohli\n\nFor all official updates on Teri Meri Kahaani:\nhttps://twitter.com/#!/tmkthefilm\nhttp"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
