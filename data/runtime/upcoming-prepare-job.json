@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:48:01.810Z",
-  "expiresAt": "2026-12-26T04:08:01.810Z",
+  "updatedAt": "2026-12-26T03:48:04.500Z",
+  "expiresAt": "2026-12-26T04:08:04.500Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1761,7 +1761,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Sarkar Raj",
       "year": "2008",
@@ -1794,7 +1794,19 @@
         "score": 115
       },
       "description": "Sarkar Raj movie 2008 : Hindi Film Trailer\n\nSarkar Raj movie is a 2008 Bollywood political crime thriller film, directer is Ram Gopal Varma The Movie released on 6 June 2008. This film is a sequel of Sarkar -1 Film.\n\nThe film was archived at the Academy of Motion Pictures library. The original cast Amitabh Bachchan, Abhishek Bachchan (who reprise their roles from the original) and while Aishwarya Rai Bachchan replace Katrina kaif. Supriya Pathak, Tanisha Mukherjee and Ravi Kale also reappeared i"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "diFOfc56iRo",
+        "title": "Sarkar Raj (2008) Full Hindi Movie (4K) Amitabh Bachchan, Abhishek Bachchan & Aishwarya Rai Bachchan",
+        "channel": "Ultra Movie Parlour",
+        "durationSeconds": 7660,
+        "score": 100
+      },
+      "minutes": 128
+    },
+    "itemId": "up-my3v3vo42r6uzg-sarkar-raj"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
