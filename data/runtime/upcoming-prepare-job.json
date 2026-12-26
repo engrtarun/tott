@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:34:02.254Z",
-  "expiresAt": "2026-12-26T03:54:02.254Z",
+  "updatedAt": "2026-12-26T03:34:04.814Z",
+  "expiresAt": "2026-12-26T03:54:04.814Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -258,15 +258,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Guddu Rangeela",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "2012 : Doomsday",
       "year": "2012",
@@ -1249,7 +1240,8 @@
     "jazba",
     "baburthemughalemperor",
     "rockstar",
-    "familyentertainment"
+    "familyentertainment",
+    "guddurangeela"
   ],
   "accepted": [
     {
@@ -1485,6 +1477,52 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Guddu Rangeela",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Guddu Rangeela",
+      "year": "2015",
+      "description": "Guddu Rangeela is an Indian action black comedy film, directed by Subhash Kapoor. It stars Arshad Warsi, Amit Sadh and Ronit Roy in the lead roles. The film is presented by Fox Star Studios and produced by Sangeeta Ahir. Guddu Rangeela has incorporated the Manoj-Babli honour killing case in the storyline. The film…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Subhash Kapoor",
+      "stars": "Ronit Roy Arshad Warsi Amit Sadh Aditi Rao Hydari"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Guddu Rangeela",
+      "year": "2015",
+      "runtimeMinutes": 124,
+      "director": "Subhash Kapoor",
+      "stars": "Ronit Roy Arshad Warsi Amit Sadh Aditi Rao Hydari",
+      "overview": "Guddu Rangeela is an Indian action black comedy film, directed by Subhash Kapoor. It stars Arshad Warsi, Amit Sadh and Ronit Roy in the lead roles. The film is presented by Fox Star Studios and produced by Sangeeta Ahir. Guddu Rangeela has incorporated the Manoj-Babli honour killing case in the storyline. The film…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Guddu_Rangeela",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/e/e8/GRKEYART_POSTER.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "EOGKZTxvCss",
+        "title": "Guddu Rangeela | Official Trailer | Arshad Warsi | Amit Sadh | Aditi Rao Hydari",
+        "channel": "Star Studios",
+        "durationSeconds": 138,
+        "score": 120
+      },
+      "description": "Watch the colorful jodi of brothers Guddu & Rangeela plan the most perfect crime. They set off on a road journey which becomes a cat-and-mouse chase between the political power, police force and a budding story of forbidden young love on the run.\n\nDirected by Subhash Kapoor, the dramedy stars Arshad Warsi & Amit Sadh in lead roles along with Ronit Roy essaying a strong role.\n\nCast: Arshad Warsi, Amit Sadh, Ronit Roy & Aditi Rao Hydari.\n\nSocial Media Links\nFacebook: https://www.facebook.com/stars"
+    }
+  },
   "phase": "candidates"
 }
