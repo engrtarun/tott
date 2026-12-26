@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:47:10.758Z",
-  "expiresAt": "2026-12-26T04:07:10.758Z",
+  "updatedAt": "2026-12-26T03:47:13.462Z",
+  "expiresAt": "2026-12-26T04:07:13.462Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1653,7 +1653,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Agneepath",
       "year": "2012",
@@ -1687,7 +1687,19 @@
         "score": 120
       },
       "description": "Review : Agneepath is an important lesson on how to pay proper tribute to the original.- Times Of India\n\nWatch some of your favourite Dharma movies from 26th January, 2014 to 2nd February, 2014 at a reduced price on iTunes!\n\nThe films available for download on iTunes:\n\nFor the fans in India:\nhttp://bit.ly/Agneepath-iTunes\n\nAgneepath available on Google Play :\nhttp://bit.ly/Agneepath-GooglePlay\n\nNow available on Facebook:\nhttp://bit.ly/Agneepath-Facebook\n\nSubscribe for Regular Updates\nhttp://goo."
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "D8GTFTeIV1I",
+        "title": "Agneepath (2012) Full Movie in English | Bollywood’s Biggest Rivalry | Hrithik Roshan, Sanjay Dutt",
+        "channel": "Eros Universe English Dub",
+        "durationSeconds": 10014,
+        "score": 100
+      },
+      "minutes": 167
+    },
+    "itemId": "up-my3v3vo42r6uzg-agneepath"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
