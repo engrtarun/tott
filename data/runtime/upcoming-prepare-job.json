@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:32:36.313Z",
-  "expiresAt": "2026-12-26T03:52:36.313Z",
+  "updatedAt": "2026-12-26T03:32:39.056Z",
+  "expiresAt": "2026-12-26T03:52:39.056Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -23,7 +23,7 @@
     "status": "error",
     "summary": {
       "requested": 8,
-      "proposed": 0,
+      "proposed": 43,
       "accepted": 0,
       "rejected": 11,
       "published": 0,
@@ -202,8 +202,297 @@
     ],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [],
-  "proposedCount": 11,
+  "candidates": [
+    {
+      "title": "Chiyaan Vikram - I",
+      "year": "2015",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Welcome Back",
+      "year": "2015",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Jazba",
+      "year": "2015",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Babur: The Mughal Emperor",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Rockstar",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Family Entertainment",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Guddu Rangeela",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "2012 : Doomsday",
+      "year": "2012",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Teri Meri Kahaani",
+      "year": "2012",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Hate Story Bollywood",
+      "year": "2012",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "English Vinglish",
+      "year": "2012",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Agneepath",
+      "year": "2012",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Sonakshi Sinha",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Dostana 2008",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Sarkar Raj",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Welcome to Sajjanpur",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Heroes",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Ghajini",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Bhoothnath",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "SALMAN KHAN Romantc",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Bollywood Comedy ONE TWO THREE",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Aatank 2",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Madaari",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Shivaay (शिवाय)",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "अलीगढ़ - Aligarh /8K",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Fitoor",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Shivaay",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "अलीगढ़ - Aligarh",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Housefull 3",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Mohenjo Daro ( मोहेंजो दारो ) 2016",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Bajrangi Policewala",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Ramam Raghavam New Release South",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    }
+  ],
+  "proposedCount": 43,
   "historyKeys": [
     "gadarekpremkatha",
     "devdas",
@@ -908,7 +1197,39 @@
     "secretlifeofwaltermitty",
     "kungfupanda",
     "thepursuitofhappyness",
-    "pursuitofhappyness"
+    "pursuitofhappyness",
+    "chiyaanvikrami",
+    "welcomeback",
+    "jazba",
+    "baburthemughalemperor",
+    "rockstar",
+    "familyentertainment",
+    "guddurangeela",
+    "2012doomsday",
+    "terimerikahaani",
+    "hatestorybollywood",
+    "englishvinglish",
+    "agneepath",
+    "sonakshisinha",
+    "dostana2008",
+    "sarkarraj",
+    "welcometosajjanpur",
+    "heroes",
+    "ghajini",
+    "bhoothnath",
+    "salmankhanromantc",
+    "bollywoodcomedyonetwothree",
+    "aatank2",
+    "madaari",
+    "shivaayशिवाय",
+    "अलीगढ़aligarh8k",
+    "fitoor",
+    "shivaay",
+    "अलीगढ़aligarh",
+    "housefull3",
+    "mohenjodaroमोहेंजोदारो2016",
+    "bajrangipolicewala",
+    "ramamraghavamnewreleasesouth"
   ],
   "processedKeys": [
     "dilwaledulhanialejayenge",
@@ -1048,9 +1369,9 @@
     "IyIuXMCjQMk",
     "lQ-OEq0k75c"
   ],
-  "discoveryRounds": 0,
+  "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
   "pending": null,
-  "phase": "discover"
+  "phase": "candidates"
 }
