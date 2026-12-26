@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:31:07.087Z",
-  "expiresAt": "2026-12-26T03:51:07.087Z",
+  "updatedAt": "2026-12-26T03:31:09.647Z",
+  "expiresAt": "2026-12-26T03:51:09.647Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -49,19 +49,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "The Shawshank Redemption",
-      "year": "1994",
-      "description": "Two imprisoned men bond over years, finding solace and eventual redemption through hope.",
-      "language": "English",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Frank Darabont",
-      "stars": "Tim Robbins, Morgan Freeman"
-    },
     {
       "title": "The Intouchables",
       "year": "2011",
@@ -882,7 +869,8 @@
     "pursuitofhappyness"
   ],
   "processedKeys": [
-    "dilwaledulhanialejayenge"
+    "dilwaledulhanialejayenge",
+    "theshawshankredemption"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1012,6 +1000,56 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "The Shawshank Redemption",
+      "year": "1994",
+      "description": "Two imprisoned men bond over years, finding solace and eventual redemption through hope.",
+      "language": "English",
+      "genre": "Drama",
+      "quality": "1080p",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "Frank Darabont",
+      "stars": "Tim Robbins, Morgan Freeman"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "The Shawshank Redemption",
+      "year": "1994",
+      "description": "The Shawshank Redemption is a 1994 American drama film written and directed by Frank Darabont, based on the 1982 Stephen King novella Rita Hayworth and Shawshank Redemption. The film tells the story of banker Andy Dufresne (Tim Robbins), who is sentenced to life in Shawshank State Penitentiary for the murders of his…",
+      "language": "English",
+      "genre": "Drama",
+      "quality": "1080p",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "Frank Darabont",
+      "stars": "Tim Robbins, Morgan Freeman"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "The Shawshank Redemption",
+      "year": "1994",
+      "runtimeMinutes": 142,
+      "director": "Frank Darabont",
+      "overview": "The Shawshank Redemption is a 1994 American drama film written and directed by Frank Darabont, based on the 1982 Stephen King novella Rita Hayworth and Shawshank Redemption. The film tells the story of banker Andy Dufresne (Tim Robbins), who is sentenced to life in Shawshank State Penitentiary for the murders of his…",
+      "language": "English",
+      "url": "https://en.wikipedia.org/wiki/The_Shawshank_Redemption",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/81/ShawshankRedemptionMoviePoster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "PLl99DlL6b4",
+        "title": "The Shawshank Redemption | Official Trailer | Warner Bros. Entertainment",
+        "channel": "Warner Bros. Entertainment",
+        "durationSeconds": 101,
+        "score": 110
+      },
+      "description": "Experience the classic, gripping story of hope, friendship, and redemption in The Shawshank Redemption. Based on Stephen King's novella, this critically acclaimed film follows Andy Dufresne (Tim Robbins), a man wrongfully convicted of murder, as he forms an unlikely bond with fellow inmate Ellis \"Red\" Redding (Morgan Freeman) in Shawshank State Penitentiary. Over the years, Andy's resilience and unbreakable spirit inspire those around him, challenging the notion of freedom, justice, and the huma"
+    }
+  },
   "phase": "candidates"
 }
