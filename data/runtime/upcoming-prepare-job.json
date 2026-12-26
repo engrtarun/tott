@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:32:49.787Z",
-  "expiresAt": "2026-12-26T03:52:49.787Z",
+  "updatedAt": "2026-12-26T03:33:15.259Z",
+  "expiresAt": "2026-12-26T03:53:15.259Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -221,15 +221,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Jazba",
-      "year": "2015",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Babur: The Mughal Emperor",
       "year": "",
@@ -1244,7 +1235,8 @@
     "kungfupanda",
     "thepursuitofhappyness",
     "chiyaanvikrami",
-    "welcomeback"
+    "welcomeback",
+    "jazba"
   ],
   "accepted": [
     {
@@ -1427,6 +1419,50 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Jazba",
+      "year": "2015",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Jazba",
+      "year": "2015",
+      "description": "Jazbaa (transl. Passion/Emotion) is a 2015 Indian Hindi-language action thriller film directed by Sanjay Gupta. The film's narrative revolves around an attorney forced to defend an unsavory criminal after her daughter is kidnapped. It stars Aishwarya Rai Bachchan and Irrfan Khan, with Shabana Azmi, Jackie Shroff, Atul…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Sanjay Gupta"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Jazbaa",
+      "year": "2015",
+      "runtimeMinutes": 123,
+      "director": "Sanjay Gupta",
+      "overview": "Jazbaa (transl. Passion/Emotion) is a 2015 Indian Hindi-language action thriller film directed by Sanjay Gupta. The film's narrative revolves around an attorney forced to defend an unsavory criminal after her daughter is kidnapped. It stars Aishwarya Rai Bachchan and Irrfan Khan, with Shabana Azmi, Jackie Shroff, Atul…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Jazbaa",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/b/bc/Jazbaa_theatrical_release_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "nx7z1enCLWs",
+        "title": "Jazbaa - Official Trailer | Irrfan Khan | Aishwarya Rai Bachchan | Bollywood Thriller Film",
+        "channel": "Zee Studios",
+        "durationSeconds": 152,
+        "score": 110
+      },
+      "description": "𝑺𝒖𝒃𝒔𝒄𝒓𝒊𝒃𝒆 𝒕𝒐 𝑾𝒂𝒕𝒄𝒉 𝒕𝒉𝒆 𝑩𝑬𝑺𝑻 𝑶𝑭 𝑴𝑶𝑽𝑰𝑬𝑺 𝒉𝒆𝒓𝒆 : https://bit.ly/3q5xovm"
+    }
+  },
   "phase": "candidates"
 }
