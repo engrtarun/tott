@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:32:45.153Z",
-  "expiresAt": "2026-12-26T03:52:45.153Z",
+  "updatedAt": "2026-12-26T03:32:47.855Z",
+  "expiresAt": "2026-12-26T03:52:47.855Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1375,7 +1375,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Welcome Back",
       "year": "2015",
@@ -1408,7 +1408,19 @@
         "score": 110
       },
       "description": "©️2025 GunsRock"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "t_YWHy8Qoc4",
+        "title": "WELCOME BACK | Full Movie (4K) | Nana Patekar, Anil Kapoor, Paresh Rawal, John Abraham",
+        "channel": "Shemaroo Movies",
+        "durationSeconds": 8591,
+        "score": 92
+      },
+      "minutes": 143
+    },
+    "itemId": "up-my3v3vo42r6uzg-welcome-back"
   },
   "phase": "candidates"
 }
