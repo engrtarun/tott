@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:32:47.855Z",
-  "expiresAt": "2026-12-26T03:52:47.855Z",
+  "updatedAt": "2026-12-26T03:32:49.787Z",
+  "expiresAt": "2026-12-26T03:52:49.787Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 43,
-      "accepted": 0,
+      "accepted": 1,
       "rejected": 12,
       "published": 0,
       "failed": 0
@@ -207,6 +207,15 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Chiyaan Vikram - I\" (2015) on Wikipedia"
         ]
+      },
+      {
+        "title": "Welcome Back",
+        "year": "2015",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 110) and free/embeddable full movie (143m, score 92)",
+        "poster": "/api/artwork/posters/up-my3v3vo42r6uzg-welcome-back.jpg",
+        "trailerVideoId": "-goiXwqC8yE",
+        "movieVideoId": "t_YWHy8Qoc4"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1237,7 +1246,58 @@
     "chiyaanvikrami",
     "welcomeback"
   ],
-  "accepted": [],
+  "accepted": [
+    {
+      "id": "up-my3v3vo42r6uzg-welcome-back",
+      "title": "Welcome Back",
+      "year": "2015",
+      "description": "Welcome Back is a 2015 Indian Hindi-language crime comedy film directed by Anees Bazmee and produced by Firoz Nadiadwala. A sequel to the 2007 film Welcome, it features an ensemble cast that includes John Abraham, Anil Kapoor, Nana Patekar, Paresh Rawal, Shruti Haasan, Dimple Kapadia, Naseeruddin Shah, Shiney Ahuja…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Anees Bazmee",
+      "poster": "/api/artwork/posters/up-my3v3vo42r6uzg-welcome-back.jpg",
+      "trailerVideoId": "-goiXwqC8yE",
+      "movieVideoId": "t_YWHy8Qoc4",
+      "publishAt": "2026-12-27T02:30:00.000Z",
+      "preparedAt": "2026-12-26T03:30:57.172Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my3v3vo42r6uzg-welcome-back.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (267x374)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/f/f8/Welcome_Back_First_Look_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "-goiXwqC8yE",
+          "title": "\"Welcome Back\" Official Trailer (Eng sub)",
+          "channel": "【公式】日活MOVIEチャンネル",
+          "durationSeconds": 96,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "t_YWHy8Qoc4",
+          "title": "WELCOME BACK | Full Movie (4K) | Nana Patekar, Anil Kapoor, Paresh Rawal, John Abraham",
+          "channel": "Shemaroo Movies",
+          "durationSeconds": 8591,
+          "score": 92
+        }
+      }
+    }
+  ],
   "usedVideoIds": [
     "Kz-ymKdSMTQ",
     "EfNAOr9pg8Q",
@@ -1360,67 +1420,13 @@
     "E2Yk8yfK2aY",
     "npzmxtq79XE",
     "IyIuXMCjQMk",
-    "lQ-OEq0k75c"
+    "lQ-OEq0k75c",
+    "-goiXwqC8yE",
+    "t_YWHy8Qoc4"
   ],
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Welcome Back",
-      "year": "2015",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Welcome Back",
-      "year": "2015",
-      "description": "Welcome Back is a 2015 Indian Hindi-language crime comedy film directed by Anees Bazmee and produced by Firoz Nadiadwala. A sequel to the 2007 film Welcome, it features an ensemble cast that includes John Abraham, Anil Kapoor, Nana Patekar, Paresh Rawal, Shruti Haasan, Dimple Kapadia, Naseeruddin Shah, Shiney Ahuja…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Anees Bazmee"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Welcome Back",
-      "year": "2015",
-      "runtimeMinutes": 152,
-      "director": "Anees Bazmee",
-      "overview": "Welcome Back is a 2015 Indian Hindi-language crime comedy film directed by Anees Bazmee and produced by Firoz Nadiadwala. A sequel to the 2007 film Welcome, it features an ensemble cast that includes John Abraham, Anil Kapoor, Nana Patekar, Paresh Rawal, Shruti Haasan, Dimple Kapadia, Naseeruddin Shah, Shiney Ahuja…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Welcome_Back_(film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/f/f8/Welcome_Back_First_Look_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "-goiXwqC8yE",
-        "title": "\"Welcome Back\" Official Trailer (Eng sub)",
-        "channel": "【公式】日活MOVIEチャンネル",
-        "durationSeconds": 96,
-        "score": 110
-      },
-      "description": "©️2025 GunsRock"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "t_YWHy8Qoc4",
-        "title": "WELCOME BACK | Full Movie (4K) | Nana Patekar, Anil Kapoor, Paresh Rawal, John Abraham",
-        "channel": "Shemaroo Movies",
-        "durationSeconds": 8591,
-        "score": 92
-      },
-      "minutes": 143
-    },
-    "itemId": "up-my3v3vo42r6uzg-welcome-back"
-  },
+  "pending": null,
   "phase": "candidates"
 }
