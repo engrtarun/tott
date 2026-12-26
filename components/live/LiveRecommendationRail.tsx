@@ -10,15 +10,7 @@ import type {
   LiveRelatedMovieItem,
   LiveRelatedNewsItem,
 } from '@/lib/live-recommendations';
-
-function initialsOf(name: string): string {
-  return name
-    .split(/\s+/)
-    .filter((word) => /^[A-Za-z0-9]/.test(word))
-    .slice(0, 2)
-    .map((word) => word[0].toUpperCase())
-    .join('');
-}
+import ChannelLogo from './ChannelLogo';
 
 function similarityPercent(item: LiveRelatedItem): number {
   const value = Number.isFinite(item.similarity) ? item.similarity : 0;
@@ -60,7 +52,6 @@ function NewsRecommendationCard({
   onSelect: (item: LiveRelatedNewsItem) => void;
   onReject: () => void;
 }) {
-  const initials = initialsOf(item.name);
   return (
     <article className="group relative w-[168px] shrink-0 snap-start overflow-hidden rounded-xl border border-white/10 bg-white/[0.03] transition-colors hover:border-red-500/50 sm:w-[188px]">
       <button
@@ -83,12 +74,18 @@ function NewsRecommendationCard({
           ) : (
             <span
               aria-hidden="true"
-              className="flex h-full w-full items-center justify-center text-2xl font-black text-white"
+              className="flex h-full w-full items-center justify-center"
               style={{
                 background: `linear-gradient(145deg, ${item.accent}, #0a0a0a)`,
               }}
             >
-              {initials}
+              <ChannelLogo
+                logo={item.logo}
+                name={item.name}
+                accent={item.accent}
+                className="h-14 w-14 rounded-xl ring-1 ring-white/20"
+                textClassName="text-base"
+              />
             </span>
           )}
           <span
@@ -123,8 +120,17 @@ function NewsRecommendationCard({
           </span>
         </span>
         <span className="block p-2">
-          <span className="line-clamp-2 text-xs font-bold leading-snug text-white/95">
-            {item.name}
+          <span className="flex items-start gap-1.5">
+            <ChannelLogo
+              logo={item.logo}
+              name={item.name}
+              accent={item.accent}
+              className="mt-0.5 h-[18px] w-[18px] rounded ring-1 ring-white/15"
+              textClassName="text-[7px]"
+            />
+            <span className="line-clamp-2 text-xs font-bold leading-snug text-white/95">
+              {item.name}
+            </span>
           </span>
           <span className="mt-0.5 block truncate text-[10px] text-white/45">
             {item.reason}

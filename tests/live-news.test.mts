@@ -24,7 +24,17 @@ test("Hindi live catalog has 200 distinct Hindi news channels across regions", (
     assert.match(channel.id, /^[a-z0-9-]+$/);
     assert.ok(channel.name.trim().length > 0);
     assert.ok(channel.accent.startsWith("#"));
+    assert.match(
+      channel.logo ?? "",
+      /^https:\/\/yt3\.(googleusercontent|ggpht)\.com\/[^=\s]+=s240-c-k-c0x00ffffff-no-rj$/,
+      `${channel.id} should hotlink a 240px YouTube CDN logo`,
+    );
+    assert.doesNotMatch(channel.logo ?? "", /^(\/|data:|blob:)|\.(svg|png|jpe?g|webp)$/i);
   }
+  assert.ok(
+    new Set(LIVE_CHANNELS.map((c) => c.logo)).size >= 195,
+    "remote logos are distinct per channel (only shared network marks may repeat)",
+  );
 
   const byCategory = (category: string) =>
     LIVE_CHANNELS.filter((c) => c.category === category).length;

@@ -14,6 +14,10 @@ and Hindi business).
    data; live status rotates during the day). `scripts/discover-live-channels.mjs`
    can still auto-discover additional Hindi news channels from YouTube search;
    the discovery filter excludes other Indian languages and non-news channels.
+   Each channel carries a `logo` hotlinked from YouTube's CDN (240px, no local
+   logo files in the repo or bundle). `npm run live:verify-logos` checks every
+   logo URL returns an `image/*` response; auto-discovery captures the avatar
+   from channel search results when available.
 2. **Live ID resolver (`lib/live-resolver.ts`)** — YouTube rotates the video ID
    when a 24x7 broadcast restarts. On each request the resolver reads the
    channel's `/live` tab and accepts a stream only when
@@ -45,10 +49,12 @@ and Hindi business).
      live stream so a click swaps in place) plus movie suggestions matched to
      the channel's region and current bulletin topics.
 4. **Player (`components/live/LivePlayer.tsx` + `LiveNews.tsx`)**
-   - Cards show a live thumbnail, pulsing `LIVE` pill, and a channel brand band.
-     Thumbnails are normalised to the lightweight 480×360 `hqdefault` size and
-     the homepage rail renders at most 20 cards (all 200 on `/live`, with
-     category filters + search across channel names and states).
+   - Cards show a live thumbnail, pulsing `LIVE` pill, and a channel brand band
+     with the real channel logo (lazy remote CDN image, initials fallback on
+     error or missing URL). The same logo appears in the player top bar and on
+     suggested news cards. Thumbnails are normalised to the lightweight 480×360
+     `hqdefault` size and the homepage rail renders at most 20 cards (all 200 on
+     `/live`, with category filters + search across channel names and states).
    - **Only one player is ever mounted** — all other cards are lightweight
      images. Hovering/pressing a card warms the YouTube IFrame API script.
    - Clicking a channel mounts the Arc-style live player **immediately** with
@@ -94,8 +100,9 @@ and Hindi business).
 ## Maintenance commands
 
 ```bash
-npm run live:refresh    # re-resolve active live video IDs for the current catalog
-npm run live:discover   # auto-discover Hindi news channels + regenerate catalog and seed
+npm run live:refresh         # re-resolve active live video IDs for the current catalog
+npm run live:discover        # auto-discover Hindi news channels + regenerate catalog and seed
+npm run live:verify-logos    # verify all 200 remote channel logo URLs return images
 ```
 
 Freshness loop: GitHub Actions workflow
