@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T03:46:00.748Z",
+  "updatedAt": "2026-12-26T02:30:58.075Z",
   "settings": {
     "autoPrepare": true,
     "autoPublish": true,
@@ -2842,7 +2842,7 @@
       "movieVideoId": "ivgiq0pGCqE",
       "publishAt": "2026-12-26T02:30:00.000Z",
       "preparedAt": "2026-12-25T03:30:56.619Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -2876,7 +2876,9 @@
           "durationSeconds": 10278,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-26T02:30:56.349Z",
+      "publishedMovieId": "up-my2fo0krlramt3-gadar-ek-prem-katha"
     },
     {
       "id": "up-my2fo0krlramt3-devdas",
@@ -2896,7 +2898,7 @@
       "movieVideoId": "XG9U_elK3Cw",
       "publishAt": "2026-12-26T02:30:00.000Z",
       "preparedAt": "2026-12-25T03:30:56.619Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -2930,7 +2932,9 @@
           "durationSeconds": 10996,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-26T02:30:56.349Z",
+      "publishedMovieId": "up-my2fo0krlramt3-devdas"
     },
     {
       "id": "up-my2fo0krlramt3-swades",
@@ -2950,7 +2954,7 @@
       "movieVideoId": "ybSlPagZ_9k",
       "publishAt": "2026-12-26T02:30:00.000Z",
       "preparedAt": "2026-12-25T03:30:56.619Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -2983,7 +2987,9 @@
           "durationSeconds": 11711,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-26T02:30:56.349Z",
+      "publishedMovieId": "up-my2fo0krlramt3-swades"
     },
     {
       "id": "up-my2fo0krlramt3-chak-de-india",
@@ -3003,7 +3009,7 @@
       "movieVideoId": "I6AbRAKCzGY",
       "publishAt": "2026-12-26T02:30:00.000Z",
       "preparedAt": "2026-12-25T03:30:56.619Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -3037,7 +3043,9 @@
           "durationSeconds": 8910,
           "score": 90
         }
-      }
+      },
+      "publishedAt": "2026-12-26T02:30:56.349Z",
+      "publishedMovieId": "up-my2fo0krlramt3-chak-de-india"
     },
     {
       "id": "up-my2fo0krlramt3-munna-bhai-m-b-b-s",
@@ -3057,7 +3065,7 @@
       "movieVideoId": "IIxzyVmbdpI",
       "publishAt": "2026-12-26T02:30:00.000Z",
       "preparedAt": "2026-12-25T03:30:56.619Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -3091,7 +3099,9 @@
           "durationSeconds": 9387,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-26T02:30:56.349Z",
+      "publishedMovieId": "up-my2fo0krlramt3-munna-bhai-m-b-b-s"
     },
     {
       "id": "up-my2fo0krlramt3-shree-420",
@@ -3111,7 +3121,7 @@
       "movieVideoId": "svk_BaUMPN0",
       "publishAt": "2026-12-26T02:30:00.000Z",
       "preparedAt": "2026-12-25T03:30:56.619Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -3144,7 +3154,9 @@
           "durationSeconds": 10489,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-26T02:30:56.349Z",
+      "publishedMovieId": "up-my2fo0krlramt3-shree-420"
     },
     {
       "id": "up-my2fo0krlramt3-madhumati",
@@ -3164,7 +3176,7 @@
       "movieVideoId": "npzmxtq79XE",
       "publishAt": "2026-12-26T02:30:00.000Z",
       "preparedAt": "2026-12-25T03:30:56.619Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -3197,7 +3209,9 @@
           "durationSeconds": 9971,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-26T02:30:56.349Z",
+      "publishedMovieId": "up-my2fo0krlramt3-madhumati"
     },
     {
       "id": "up-my2fo0krlramt3-guide",
@@ -3217,7 +3231,7 @@
       "movieVideoId": "lQ-OEq0k75c",
       "publishAt": "2026-12-26T02:30:00.000Z",
       "preparedAt": "2026-12-25T03:30:56.619Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -3250,10 +3264,103 @@
           "durationSeconds": 10013,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-26T02:30:56.349Z",
+      "publishedMovieId": "up-my2fo0krlramt3-guide"
     }
   ],
   "runs": [
+    {
+      "id": "my3syp99-yjhu5f",
+      "kind": "publish",
+      "startedAt": "2026-12-26T02:30:56.349Z",
+      "finishedAt": "2026-12-26T02:30:58.075Z",
+      "trigger": "cron",
+      "provider": "queue",
+      "status": "ok",
+      "summary": {
+        "requested": 8,
+        "proposed": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "published": 8,
+        "failed": 0
+      },
+      "items": [
+        {
+          "title": "Chak De! India",
+          "year": "2007",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my2fo0krlramt3-chak-de-india.jpg",
+          "trailerVideoId": "6a0-dSMWm5g",
+          "movieVideoId": "I6AbRAKCzGY"
+        },
+        {
+          "title": "Devdas",
+          "year": "2002",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my2fo0krlramt3-devdas.jpg",
+          "trailerVideoId": "8tuHQWGMQwY",
+          "movieVideoId": "XG9U_elK3Cw"
+        },
+        {
+          "title": "Gadar: Ek Prem Katha",
+          "year": "2001",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my2fo0krlramt3-gadar-ek-prem-katha.jpg",
+          "trailerVideoId": "vMKQCqhgg8c",
+          "movieVideoId": "ivgiq0pGCqE"
+        },
+        {
+          "title": "Guide",
+          "year": "1965",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my2fo0krlramt3-guide.jpg",
+          "trailerVideoId": "IyIuXMCjQMk",
+          "movieVideoId": "lQ-OEq0k75c"
+        },
+        {
+          "title": "Madhumati",
+          "year": "1958",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my2fo0krlramt3-madhumati.jpg",
+          "trailerVideoId": "E2Yk8yfK2aY",
+          "movieVideoId": "npzmxtq79XE"
+        },
+        {
+          "title": "Munna Bhai M.B.B.S.",
+          "year": "2003",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my2fo0krlramt3-munna-bhai-m-b-b-s.jpg",
+          "trailerVideoId": "s1fR0a3xe84",
+          "movieVideoId": "IIxzyVmbdpI"
+        },
+        {
+          "title": "Shree 420",
+          "year": "1955",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my2fo0krlramt3-shree-420.jpg",
+          "trailerVideoId": "HLrNsz5kp2w",
+          "movieVideoId": "svk_BaUMPN0"
+        },
+        {
+          "title": "Swades",
+          "year": "2004",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my2fo0krlramt3-swades.jpg",
+          "trailerVideoId": "vc7AZNWvs0M",
+          "movieVideoId": "ybSlPagZ_9k"
+        }
+      ]
+    },
     {
       "id": "my2fo0kr-16n0kd",
       "kind": "prepare",
@@ -7262,61 +7369,6 @@
       },
       "providerError": "Planner returned no new usable titles.",
       "items": []
-    },
-    {
-      "id": "mxr4f0x4-snmna7",
-      "kind": "prepare",
-      "startedAt": "2026-12-17T05:30:33.448Z",
-      "finishedAt": "2026-12-17T05:30:48.042Z",
-      "trigger": "workflow-dispatch",
-      "provider": "groq",
-      "model": "openai/gpt-oss-120b",
-      "targetPublishAt": "2026-12-18T02:30:00.000Z",
-      "status": "ok",
-      "summary": {
-        "requested": 2,
-        "proposed": 5,
-        "accepted": 2,
-        "rejected": 1,
-        "published": 0,
-        "failed": 0
-      },
-      "items": [
-        {
-          "title": "The Dark Knight",
-          "year": "2008",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer abER52pzkG0: published in 2014, outside the 2007–2009 release window",
-          "failures": [
-            "trailer abER52pzkG0: published in 2014, outside the 2007–2009 release window",
-            "trailer EXeTwQWrcwY: published in 2013, outside the 2007–2009 release window",
-            "trailer RbMnzkcknQ8: published in 2012, outside the 2007–2009 release window",
-            "trailer TQfATDZY5Y4: published in 2013, outside the 2007–2009 release window",
-            "trailer kmJLuwP3MbY: published in 2011, outside the 2007–2009 release window",
-            "trailer g8evyE9TuYk: published in 2012, outside the 2007–2009 release window",
-            "trailer z5Humz3ONgk: teaser, not a trailer; published in 2011, outside the 2007–2009 release window",
-            "trailer GokKUqLcvD8: published in 2011, outside the 2007–2009 release window"
-          ]
-        },
-        {
-          "title": "Inception",
-          "year": "2010",
-          "action": "scheduled",
-          "reason": "Verified poster (youtube), trailer (score 110) and free/embeddable full movie (128m, score 100)",
-          "poster": "https://i.ytimg.com/vi/8hP9D6kZseM/maxresdefault.jpg",
-          "trailerVideoId": "8hP9D6kZseM",
-          "movieVideoId": "uecADKc-th0"
-        },
-        {
-          "title": "Interstellar",
-          "year": "2014",
-          "action": "scheduled",
-          "reason": "Verified poster (youtube), trailer (score 110) and free/embeddable full movie (35m, score 65)",
-          "poster": "https://i.ytimg.com/vi/Lm8p5rlrSkY/maxresdefault.jpg",
-          "trailerVideoId": "Lm8p5rlrSkY",
-          "movieVideoId": "VSuF_hK3qMI"
-        }
-      ]
     }
   ]
 }
