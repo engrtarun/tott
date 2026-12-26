@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:33:15.259Z",
-  "expiresAt": "2026-12-26T03:53:15.259Z",
+  "updatedAt": "2026-12-26T03:33:17.448Z",
+  "expiresAt": "2026-12-26T03:53:17.448Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1429,7 +1429,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Jazba",
       "year": "2015",
@@ -1462,7 +1462,19 @@
         "score": 110
       },
       "description": "𝑺𝒖𝒃𝒔𝒄𝒓𝒊𝒃𝒆 𝒕𝒐 𝑾𝒂𝒕𝒄𝒉 𝒕𝒉𝒆 𝑩𝑬𝑺𝑻 𝑶𝑭 𝑴𝑶𝑽𝑰𝑬𝑺 𝒉𝒆𝒓𝒆 : https://bit.ly/3q5xovm"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "z3wYJT6rCHo",
+        "title": "JAZBAA 2015 FULL MOVIE IN HD",
+        "channel": "Crimeson Whisper",
+        "durationSeconds": 6687,
+        "score": 92
+      },
+      "minutes": 111
+    },
+    "itemId": "up-my3v3vo42r6uzg-jazba"
   },
   "phase": "candidates"
 }
