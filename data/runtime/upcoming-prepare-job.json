@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:46:39.215Z",
-  "expiresAt": "2026-12-26T04:06:39.215Z",
+  "updatedAt": "2026-12-26T03:47:10.758Z",
+  "expiresAt": "2026-12-26T04:07:10.758Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -303,15 +303,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Agneepath",
-      "year": "2012",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Sonakshi Sinha",
       "year": "",
@@ -1254,7 +1245,8 @@
     "2012doomsday",
     "terimerikahaani",
     "hatestorybollywood",
-    "englishvinglish"
+    "englishvinglish",
+    "agneepath"
   ],
   "accepted": [
     {
@@ -1651,7 +1643,52 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Agneepath",
+      "year": "2012",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Agneepath",
+      "year": "2012",
+      "description": "Agneepath (Hindi pronunciation: [əɡnɪpətʰ], transl. The Path of Fire) is a 2012 Indian Hindi-language action crime film written and directed by Karan Malhotra (in his directorial debut) and produced by Hiroo Yash Johar and Karan Johar under the Dharma Productions banner. A remake of Mukul S. Anand's 1990 film of the…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Karan Malhotra",
+      "stars": "Hrithik Roshan, Sanjay Dutt, Rishi Kapoor, Priyanka Chopra, Om Puri"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Agneepath",
+      "year": "2012",
+      "runtimeMinutes": 174,
+      "director": "Karan Malhotra",
+      "stars": "Hrithik Roshan, Sanjay Dutt, Rishi Kapoor, Priyanka Chopra, Om Puri",
+      "overview": "Agneepath (Hindi pronunciation: [əɡnɪpətʰ], transl. The Path of Fire) is a 2012 Indian Hindi-language action crime film written and directed by Karan Malhotra (in his directorial debut) and produced by Hiroo Yash Johar and Karan Johar under the Dharma Productions banner. A remake of Mukul S. Anand's 1990 film of the…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Agneepath_(2012_film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/0/08/Agneepath_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "z0KPQstwMQw",
+        "title": "Agneepath - OFFICIAL Trailer",
+        "channel": "Dharma Productions",
+        "durationSeconds": 134,
+        "score": 120
+      },
+      "description": "Review : Agneepath is an important lesson on how to pay proper tribute to the original.- Times Of India\n\nWatch some of your favourite Dharma movies from 26th January, 2014 to 2nd February, 2014 at a reduced price on iTunes!\n\nThe films available for download on iTunes:\n\nFor the fans in India:\nhttp://bit.ly/Agneepath-iTunes\n\nAgneepath available on Google Play :\nhttp://bit.ly/Agneepath-GooglePlay\n\nNow available on Facebook:\nhttp://bit.ly/Agneepath-Facebook\n\nSubscribe for Regular Updates\nhttp://goo."
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
