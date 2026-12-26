@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:47:48.520Z",
-  "expiresAt": "2026-12-26T04:07:48.520Z",
+  "updatedAt": "2026-12-26T03:47:57.663Z",
+  "expiresAt": "2026-12-26T04:07:57.663Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 43,
       "accepted": 7,
-      "rejected": 17,
+      "rejected": 18,
       "published": 0,
       "failed": 0
     },
@@ -316,20 +316,20 @@
         "poster": "/api/artwork/posters/up-my3v3vo42r6uzg-sonakshi-sinha.jpg",
         "trailerVideoId": "bXGxcBYeRsw",
         "movieVideoId": "0E3h2_7QWfc"
+      },
+      {
+        "title": "Dostana 2008",
+        "year": "2008",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Dostana 2008\" (2008) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Dostana 2008\" (2008) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Dostana 2008",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Sarkar Raj",
       "year": "2008",
@@ -1256,7 +1256,8 @@
     "hatestorybollywood",
     "englishvinglish",
     "agneepath",
-    "sonakshisinha"
+    "sonakshisinha",
+    "dostana2008"
   ],
   "accepted": [
     {
