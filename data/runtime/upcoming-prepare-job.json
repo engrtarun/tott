@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:33:36.549Z",
-  "expiresAt": "2026-12-26T03:53:36.549Z",
+  "updatedAt": "2026-12-26T03:33:38.524Z",
+  "expiresAt": "2026-12-26T03:53:38.524Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 43,
-      "accepted": 1,
+      "accepted": 2,
       "rejected": 14,
       "published": 0,
       "failed": 0
@@ -236,6 +236,15 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Babur: The Mughal Emperor\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Rockstar",
+        "year": "2011",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 120) and free/embeddable full movie (152m, score 100)",
+        "poster": "/api/artwork/posters/up-my3v3vo42r6uzg-rockstar.jpg",
+        "trailerVideoId": "bD5FShPZdpw",
+        "movieVideoId": "8IQYWxVn58M"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1292,6 +1301,57 @@
           "score": 92
         }
       }
+    },
+    {
+      "id": "up-my3v3vo42r6uzg-rockstar",
+      "title": "Rockstar",
+      "year": "2011",
+      "description": "Rockstar is a 2011 Indian Hindi-language musical drama film written and directed by Imtiaz Ali on the basis of a story he jointly wrote with Muazzam Beg. Produced by Eros International and Shree Ashtavinayak Cine Vision Limited, the film marks the final and posthumous film appearance of veteran actor Shammi Kapoor…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Imtiaz Ali",
+      "stars": "Ranbir Kapoor Nargis Fakhri Shammi Kapoor",
+      "poster": "/api/artwork/posters/up-my3v3vo42r6uzg-rockstar.jpg",
+      "trailerVideoId": "bD5FShPZdpw",
+      "movieVideoId": "8IQYWxVn58M",
+      "publishAt": "2026-12-27T02:30:00.000Z",
+      "preparedAt": "2026-12-26T03:30:57.172Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my3v3vo42r6uzg-rockstar.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (274x362)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/6/68/Rockstar-Movie-Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "bD5FShPZdpw",
+          "title": "Rockstar - Official Trailer | Ranbir Kapoor, Nargis Fakhri | Imtiaz Ali | A.R.Rahman",
+          "channel": "Eros Universe Movie Preview",
+          "durationSeconds": 152,
+          "score": 120
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "8IQYWxVn58M",
+          "title": "Rockstar (2011) Full Hindi Movie | Ranbir Kapoor, Nargis Fakhri | Romantic Musical Drama | HD Movie",
+          "channel": "Eros Universe Indian Cinema",
+          "durationSeconds": 9109,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1418,68 +1478,13 @@
     "IyIuXMCjQMk",
     "lQ-OEq0k75c",
     "-goiXwqC8yE",
-    "t_YWHy8Qoc4"
+    "t_YWHy8Qoc4",
+    "bD5FShPZdpw",
+    "8IQYWxVn58M"
   ],
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Rockstar",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Rockstar",
-      "year": "2011",
-      "description": "Rockstar is a 2011 Indian Hindi-language musical drama film written and directed by Imtiaz Ali on the basis of a story he jointly wrote with Muazzam Beg. Produced by Eros International and Shree Ashtavinayak Cine Vision Limited, the film marks the final and posthumous film appearance of veteran actor Shammi Kapoor…",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Imtiaz Ali",
-      "stars": "Ranbir Kapoor Nargis Fakhri Shammi Kapoor"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Rockstar",
-      "year": "2011",
-      "runtimeMinutes": 159,
-      "director": "Imtiaz Ali",
-      "stars": "Ranbir Kapoor Nargis Fakhri Shammi Kapoor",
-      "overview": "Rockstar is a 2011 Indian Hindi-language musical drama film written and directed by Imtiaz Ali on the basis of a story he jointly wrote with Muazzam Beg. Produced by Eros International and Shree Ashtavinayak Cine Vision Limited, the film marks the final and posthumous film appearance of veteran actor Shammi Kapoor…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Rockstar_(2011_film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/68/Rockstar-Movie-Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "bD5FShPZdpw",
-        "title": "Rockstar - Official Trailer | Ranbir Kapoor, Nargis Fakhri | Imtiaz Ali | A.R.Rahman",
-        "channel": "Eros Universe Movie Preview",
-        "durationSeconds": 152,
-        "score": 120
-      },
-      "description": "Stream & watch back to back Full Movies only on Eros Now - https://goo.gl/GfuYux\n\nThe first look of the most awaited Ranbir Kapoor movie is here. Watch Ranbir Kapoor alongside gorgeous fresh face Nargis Fakhri in this exclusive trailer of Rockstar directed by Imtiaz Ali. Top-notch music director A.R.Rahman has composed the music of Rockstar. Rockstar traces the life of a musician played by Ranbir Kapoor.\nFor all the updates on our movies and more:\nhttps://www.youtube.com/ErosNowMoviesPreview\nhtt"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "8IQYWxVn58M",
-        "title": "Rockstar (2011) Full Hindi Movie | Ranbir Kapoor, Nargis Fakhri | Romantic Musical Drama | HD Movie",
-        "channel": "Eros Universe Indian Cinema",
-        "durationSeconds": 9109,
-        "score": 100
-      },
-      "minutes": 152
-    },
-    "itemId": "up-my3v3vo42r6uzg-rockstar"
-  },
+  "pending": null,
   "phase": "candidates"
 }
