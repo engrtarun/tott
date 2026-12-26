@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:33:17.448Z",
-  "expiresAt": "2026-12-26T03:53:17.448Z",
+  "updatedAt": "2026-12-26T03:33:19.767Z",
+  "expiresAt": "2026-12-26T03:53:19.767Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 43,
       "accepted": 1,
-      "rejected": 12,
+      "rejected": 13,
       "published": 0,
       "failed": 0
     },
@@ -216,6 +216,18 @@
         "poster": "/api/artwork/posters/up-my3v3vo42r6uzg-welcome-back.jpg",
         "trailerVideoId": "-goiXwqC8yE",
         "movieVideoId": "t_YWHy8Qoc4"
+      },
+      {
+        "title": "Jazba",
+        "year": "2015",
+        "action": "rejected",
+        "reason": "Asset gate rejected: wikipedia 266x374 ref (quality 53): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "wikipedia 266x374 ref (quality 53): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "nx7z1enCLWs",
+        "movieVideoId": "z3wYJT6rCHo"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1419,62 +1431,6 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Jazba",
-      "year": "2015",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Jazba",
-      "year": "2015",
-      "description": "Jazbaa (transl. Passion/Emotion) is a 2015 Indian Hindi-language action thriller film directed by Sanjay Gupta. The film's narrative revolves around an attorney forced to defend an unsavory criminal after her daughter is kidnapped. It stars Aishwarya Rai Bachchan and Irrfan Khan, with Shabana Azmi, Jackie Shroff, Atul…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Sanjay Gupta"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Jazbaa",
-      "year": "2015",
-      "runtimeMinutes": 123,
-      "director": "Sanjay Gupta",
-      "overview": "Jazbaa (transl. Passion/Emotion) is a 2015 Indian Hindi-language action thriller film directed by Sanjay Gupta. The film's narrative revolves around an attorney forced to defend an unsavory criminal after her daughter is kidnapped. It stars Aishwarya Rai Bachchan and Irrfan Khan, with Shabana Azmi, Jackie Shroff, Atul…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Jazbaa",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/b/bc/Jazbaa_theatrical_release_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "nx7z1enCLWs",
-        "title": "Jazbaa - Official Trailer | Irrfan Khan | Aishwarya Rai Bachchan | Bollywood Thriller Film",
-        "channel": "Zee Studios",
-        "durationSeconds": 152,
-        "score": 110
-      },
-      "description": "𝑺𝒖𝒃𝒔𝒄𝒓𝒊𝒃𝒆 𝒕𝒐 𝑾𝒂𝒕𝒄𝒉 𝒕𝒉𝒆 𝑩𝑬𝑺𝑻 𝑶𝑭 𝑴𝑶𝑽𝑰𝑬𝑺 𝒉𝒆𝒓𝒆 : https://bit.ly/3q5xovm"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "z3wYJT6rCHo",
-        "title": "JAZBAA 2015 FULL MOVIE IN HD",
-        "channel": "Crimeson Whisper",
-        "durationSeconds": 6687,
-        "score": 92
-      },
-      "minutes": 111
-    },
-    "itemId": "up-my3v3vo42r6uzg-jazba"
-  },
+  "pending": null,
   "phase": "candidates"
 }
