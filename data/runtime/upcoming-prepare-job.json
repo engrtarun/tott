@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:31:09.647Z",
-  "expiresAt": "2026-12-26T03:51:09.647Z",
+  "updatedAt": "2026-12-26T03:31:11.845Z",
+  "expiresAt": "2026-12-26T03:51:11.845Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 0,
       "accepted": 0,
-      "rejected": 1,
+      "rejected": 2,
       "published": 0,
       "failed": 0
     },
@@ -44,6 +44,23 @@
           "movie U0oVK70IFwQ: upload title has no explicit Full Movie marker; runtime 27m is too short for a feature film (>=45m required); runtime 27m is 14% of the verified 189m film runtime; title looks like a \"song\" upload, not the full movie"
         ],
         "trailerVideoId": "cmax1C1p660"
+      },
+      {
+        "title": "The Shawshank Redemption",
+        "year": "1994",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie W8llP6fKyxs: runtime 1m is too short for a feature film (>=45m required); runtime 1m is 1% of the verified 142m film runtime; too short to be a full movie; title is missing \"The Shawshank Redemption\"",
+        "failures": [
+          "movie W8llP6fKyxs: runtime 1m is too short for a feature film (>=45m required); runtime 1m is 1% of the verified 142m film runtime; too short to be a full movie; title is missing \"The Shawshank Redemption\"",
+          "movie gs-6VC-My0Y: upload title has no explicit Full Movie marker; runtime 16m is too short for a feature film (>=45m required); runtime 16m is 11% of the verified 142m film runtime; too short to be a full movie",
+          "movie VrRr3sUmC18: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for English / English pick",
+          "movie vZSq7wWuuLY: upload title has no explicit Full Movie marker; runtime 4m is too short for a feature film (>=45m required); runtime 4m is 3% of the verified 142m film runtime; no Hindi title/description/audio signal for English / English pick",
+          "movie accOHNw_qX8: upload title has no explicit Full Movie marker; runtime 55m is 39% of the verified 142m film runtime; no Hindi title/description/audio signal for English / English pick; match score 60 is below the 65 threshold",
+          "movie 19THOH_dvxg: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for English / English pick",
+          "movie IPXeiS1tzr4: upload title has no explicit Full Movie marker; runtime 3m is too short for a feature film (>=45m required); runtime 3m is 2% of the verified 142m film runtime; no Hindi title/description/audio signal for English / English pick",
+          "movie _63XzejgnnY: upload title has no explicit Full Movie marker; runtime 5m is too short for a feature film (>=45m required); runtime 5m is 4% of the verified 142m film runtime; no Hindi title/description/audio signal for English / English pick"
+        ],
+        "trailerVideoId": "PLl99DlL6b4"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1000,56 +1017,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "The Shawshank Redemption",
-      "year": "1994",
-      "description": "Two imprisoned men bond over years, finding solace and eventual redemption through hope.",
-      "language": "English",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Frank Darabont",
-      "stars": "Tim Robbins, Morgan Freeman"
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "The Shawshank Redemption",
-      "year": "1994",
-      "description": "The Shawshank Redemption is a 1994 American drama film written and directed by Frank Darabont, based on the 1982 Stephen King novella Rita Hayworth and Shawshank Redemption. The film tells the story of banker Andy Dufresne (Tim Robbins), who is sentenced to life in Shawshank State Penitentiary for the murders of his…",
-      "language": "English",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Frank Darabont",
-      "stars": "Tim Robbins, Morgan Freeman"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "The Shawshank Redemption",
-      "year": "1994",
-      "runtimeMinutes": 142,
-      "director": "Frank Darabont",
-      "overview": "The Shawshank Redemption is a 1994 American drama film written and directed by Frank Darabont, based on the 1982 Stephen King novella Rita Hayworth and Shawshank Redemption. The film tells the story of banker Andy Dufresne (Tim Robbins), who is sentenced to life in Shawshank State Penitentiary for the murders of his…",
-      "language": "English",
-      "url": "https://en.wikipedia.org/wiki/The_Shawshank_Redemption",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/81/ShawshankRedemptionMoviePoster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "PLl99DlL6b4",
-        "title": "The Shawshank Redemption | Official Trailer | Warner Bros. Entertainment",
-        "channel": "Warner Bros. Entertainment",
-        "durationSeconds": 101,
-        "score": 110
-      },
-      "description": "Experience the classic, gripping story of hope, friendship, and redemption in The Shawshank Redemption. Based on Stephen King's novella, this critically acclaimed film follows Andy Dufresne (Tim Robbins), a man wrongfully convicted of murder, as he forms an unlikely bond with fellow inmate Ellis \"Red\" Redding (Morgan Freeman) in Shawshank State Penitentiary. Over the years, Andy's resilience and unbreakable spirit inspire those around him, challenging the notion of freedom, justice, and the huma"
-    }
-  },
+  "pending": null,
   "phase": "candidates"
 }
