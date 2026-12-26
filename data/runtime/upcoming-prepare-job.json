@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:32:13.196Z",
-  "expiresAt": "2026-12-26T03:52:13.196Z",
+  "updatedAt": "2026-12-26T03:32:15.446Z",
+  "expiresAt": "2026-12-26T03:52:15.446Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 0,
       "accepted": 0,
-      "rejected": 6,
+      "rejected": 7,
       "published": 0,
       "failed": 0
     },
@@ -117,6 +117,23 @@
           "movie OdL3O67C-Bc: upload title has no explicit Full Movie marker; runtime 5m is too short for a feature film (>=45m required); runtime 5m is 3% of the verified 175m film runtime; too short to be a full movie"
         ],
         "trailerVideoId": "3qa3L9rTEG0"
+      },
+      {
+        "title": "Gladiator",
+        "year": "2000",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie pfKHzb_Faoo: runtime 92m is 59% of the verified 155m film runtime",
+        "failures": [
+          "movie pfKHzb_Faoo: runtime 92m is 59% of the verified 155m film runtime",
+          "movie hRbkdQbk77M: runtime 89m is 57% of the verified 155m film runtime",
+          "movie nNvkXJ-R2Hc: upload description admits it is not the full movie (\"movie review\"); no Hindi title/description/audio signal for English / English pick",
+          "movie pteZi613nAE: runtime 89m is 57% of the verified 155m film runtime; no Hindi title/description/audio signal for English / English pick",
+          "movie 0oG5tdcFiUk: upload title has no explicit Full Movie marker; runtime 10m is too short for a feature film (>=45m required); runtime 10m is 7% of the verified 155m film runtime; no Hindi title/description/audio signal for English / English pick",
+          "movie mtdsFKFigl8: upload title has no explicit Full Movie marker; runtime 9m is too short for a feature film (>=45m required); runtime 9m is 6% of the verified 155m film runtime; no Hindi title/description/audio signal for English / English pick",
+          "movie pDt9IwX0cHA: upload title has no explicit Full Movie marker; upload description contains review/explainer/commentary markers; runtime 4m is too short for a feature film (>=45m required); runtime 4m is 3% of the verified 155m film runtime",
+          "movie OgU1QOkFFT0: upload title has no explicit Full Movie marker; runtime 14m is too short for a feature film (>=45m required); runtime 14m is 9% of the verified 155m film runtime; no Hindi title/description/audio signal for English / English pick"
+        ],
+        "trailerVideoId": "P5ieIbInFpg"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1017,56 +1034,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Gladiator",
-      "year": "2000",
-      "description": "A betrayed Roman general seeks vengeance against the corrupt emperor who murdered his family.",
-      "language": "English",
-      "genre": "Action",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Ridley Scott",
-      "stars": "Russell Crowe, Joaquin Phoenix"
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "Gladiator",
-      "year": "2000",
-      "description": "Gladiator is a 2000 epic action adventure drama film directed by Ridley Scott and written by David Franzoni, John Logan, and William Nicholson from a story by Franzoni. It stars Russell Crowe, Joaquin Phoenix, Connie Nielsen, Oliver Reed, Derek Jacobi, Djimon Hounsou, and Richard Harris. Crowe portrays Maximus Decimus…",
-      "language": "English",
-      "genre": "Action",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Ridley Scott",
-      "stars": "Russell Crowe, Joaquin Phoenix"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Gladiator",
-      "year": "2000",
-      "runtimeMinutes": 155,
-      "director": "Ridley Scott",
-      "overview": "Gladiator is a 2000 epic action adventure drama film directed by Ridley Scott and written by David Franzoni, John Logan, and William Nicholson from a story by Franzoni. It stars Russell Crowe, Joaquin Phoenix, Connie Nielsen, Oliver Reed, Derek Jacobi, Djimon Hounsou, and Richard Harris. Crowe portrays Maximus Decimus…",
-      "language": "English",
-      "url": "https://en.wikipedia.org/wiki/Gladiator_(2000_film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/f/fb/Gladiator_%282000_film_poster%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "P5ieIbInFpg",
-        "title": "GLADIATOR | Official Trailer | Paramount Movies",
-        "channel": "Paramount Movies",
-        "durationSeconds": 95,
-        "score": 110
-      },
-      "description": "Now on 4K Ultra HD, Blu-ray™, DVD & Digital\nGet it now: https://paramnt.us/Gladiator4KBD\n\nIn this epic historical drama from director Ridley Scott, the death of emperor Marcus Aurelius (Richard Harris) throws the Roman Empire into chaos. Maximus (Russell Crowe) is one of the Roman army's most capable and trusted generals and a key advisor to the emperor. As Marcus' devious son Commodus (Joaquin Phoenix) ascends to the throne, Maximus is set to be executed. He escapes, but is captured by slave tr"
-    }
-  },
+  "pending": null,
   "phase": "candidates"
 }
