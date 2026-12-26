@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:46:30.810Z",
-  "expiresAt": "2026-12-26T04:06:30.810Z",
+  "updatedAt": "2026-12-26T03:46:34.655Z",
+  "expiresAt": "2026-12-26T04:06:34.655Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -294,15 +294,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "English Vinglish",
-      "year": "2012",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Agneepath",
       "year": "2012",
@@ -1253,7 +1244,8 @@
     "guddurangeela",
     "2012doomsday",
     "terimerikahaani",
-    "hatestorybollywood"
+    "hatestorybollywood",
+    "englishvinglish"
   ],
   "accepted": [
     {
@@ -1596,7 +1588,52 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "English Vinglish",
+      "year": "2012",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "English Vinglish",
+      "year": "2012",
+      "description": "English Vinglish is a 2012 Indian Hindi-language comedy drama film written and directed by Gauri Shinde. The film stars Sridevi as Shashi Godbole, a small-time entrepreneur who makes snacks and sweets. Shashi enrolls in an English-speaking course to stop her husband and daughter mocking her poor English, and gains…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Gauri Shinde",
+      "stars": "Sridevi, Adil Hussain, Mehdi Nebbou, Priya Anand"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "English Vinglish",
+      "year": "2012",
+      "runtimeMinutes": 134,
+      "director": "Gauri Shinde",
+      "stars": "Sridevi, Adil Hussain, Mehdi Nebbou, Priya Anand",
+      "overview": "English Vinglish is a 2012 Indian Hindi-language comedy drama film written and directed by Gauri Shinde. The film stars Sridevi as Shashi Godbole, a small-time entrepreneur who makes snacks and sweets. Shashi enrolls in an English-speaking course to stop her husband and daughter mocking her poor English, and gains…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/English_Vinglish",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/6e/English_Vinglish_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "wmGVY4T88dc",
+        "title": "English Vinglish | Official Trailer",
+        "channel": "Eros Universe Movie Preview",
+        "durationSeconds": 151,
+        "score": 120
+      },
+      "description": "Stream & watch back to back Full Movies only on Eros Now - https://goo.gl/GfuYux\n\nCheck out the official trailer of 'English Vinglish' featuring the gorgeous Sridevi who made a comeback after 14 years. English Vinglish is a tri-lingual movie shot in three languages i.e. Hindi, Tamil & Telugu\n\nDirected By: Gauri Shinde\nProduced By: Sunil Lulla, R. Balki, Rakesh Jhunjhunwala & R. K. Damani\nWritten By: Gauri Shinde\n\nTo watch more log on to http://www.erosnow.com\nFor all the updates on our movies an"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
