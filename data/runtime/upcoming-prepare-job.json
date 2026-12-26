@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:46:02.165Z",
-  "expiresAt": "2026-12-26T04:06:02.165Z",
+  "updatedAt": "2026-12-26T03:46:04.988Z",
+  "expiresAt": "2026-12-26T04:06:04.988Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1543,7 +1543,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Teri Meri Kahaani",
       "year": "2012",
@@ -1578,7 +1578,19 @@
         "score": 110
       },
       "description": "Stream & watch back to back Full Movies only on Eros Now - https://goo.gl/GfuYux\n\nCatch the exclusive trailer of Teri Meri Kahaani featuring Shahid Kapoor, Priyanka Chopra. The film is directed by Kunal Kohli.\n\nFilm – Teri Meri Kahaani \nMusic – Sajid-Wajid\nActor – Shahid Kapoor, Priyanka Chopra, Prachi Desai, Neha Sharma & Omar Khan\nProduced by – Kunal Kohli, Vicky Bahri & Sunil Lulla\nDirected by - Kunal Kohli\n\nFor all official updates on Teri Meri Kahaani:\nhttps://twitter.com/#!/tmkthefilm\nhttp"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "DRL0ohpVJoo",
+        "title": "Teri Meri Kahaani Full Movie (HD) | Priyanka Chopra, Shahid Kapoor, Neha Sharma | Superhit Film",
+        "channel": "Eros Universe Cineplex",
+        "durationSeconds": 6764,
+        "score": 100
+      },
+      "minutes": 113
+    },
+    "itemId": "up-my3v3vo42r6uzg-teri-meri-kahaani"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
