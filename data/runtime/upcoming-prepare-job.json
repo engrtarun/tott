@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:48:34.399Z",
-  "expiresAt": "2026-12-26T04:08:34.399Z",
+  "updatedAt": "2026-12-26T03:48:37.098Z",
+  "expiresAt": "2026-12-26T04:08:37.098Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 43,
-      "accepted": 7,
+      "accepted": 8,
       "rejected": 19,
       "published": 0,
       "failed": 0
@@ -337,6 +337,15 @@
         ],
         "trailerVideoId": "f2_h0cjOrWU",
         "movieVideoId": "diFOfc56iRo"
+      },
+      {
+        "title": "Welcome to Sajjanpur",
+        "year": "2008",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 115) and free/embeddable full movie (133m, score 95)",
+        "poster": "/api/artwork/posters/up-my3v3vo42r6uzg-welcome-to-sajjanpur.jpg",
+        "trailerVideoId": "YcelmJar6o0",
+        "movieVideoId": "F_b6vJ0X67Y"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1612,6 +1621,56 @@
           "score": 90
         }
       }
+    },
+    {
+      "id": "up-my3v3vo42r6uzg-welcome-to-sajjanpur",
+      "title": "Welcome to Sajjanpur",
+      "year": "2008",
+      "description": "Welcome to Sajjanpur is a 2008 Indian Hindi-language comedy film directed by Shyam Benegal, starring Shreyas Talpade and Amrita Rao. The film is inspired by the 1977 film Palkon Ki Chhaon Mein.",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Shyam Benegal",
+      "poster": "/api/artwork/posters/up-my3v3vo42r6uzg-welcome-to-sajjanpur.jpg",
+      "trailerVideoId": "YcelmJar6o0",
+      "movieVideoId": "F_b6vJ0X67Y",
+      "publishAt": "2026-12-27T02:30:00.000Z",
+      "preparedAt": "2026-12-26T03:30:57.172Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my3v3vo42r6uzg-welcome-to-sajjanpur.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (265x378)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/6/68/Mahadevkasajjanpur.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "YcelmJar6o0",
+          "title": "Welcome To Sajjanpur Trailer Hindi comedy Film stars Shreyas Talpade and Amrita Rao",
+          "channel": "India Film Production Services",
+          "durationSeconds": 139,
+          "score": 115
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "F_b6vJ0X67Y",
+          "title": "Welcome To Sajjanpur Full Movie",
+          "channel": "Indian Cinema",
+          "durationSeconds": 7999,
+          "score": 95
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1750,67 +1809,14 @@
     "z0KPQstwMQw",
     "D8GTFTeIV1I",
     "bXGxcBYeRsw",
-    "0E3h2_7QWfc"
+    "0E3h2_7QWfc",
+    "YcelmJar6o0",
+    "F_b6vJ0X67Y"
   ],
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Welcome to Sajjanpur",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Welcome to Sajjanpur",
-      "year": "2008",
-      "description": "Welcome to Sajjanpur is a 2008 Indian Hindi-language comedy film directed by Shyam Benegal, starring Shreyas Talpade and Amrita Rao. The film is inspired by the 1977 film Palkon Ki Chhaon Mein.",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Shyam Benegal"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Welcome to Sajjanpur",
-      "year": "2008",
-      "runtimeMinutes": 134,
-      "director": "Shyam Benegal",
-      "overview": "Welcome to Sajjanpur is a 2008 Indian Hindi-language comedy film directed by Shyam Benegal, starring Shreyas Talpade and Amrita Rao. The film is inspired by the 1977 film Palkon Ki Chhaon Mein.",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Welcome_to_Sajjanpur",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/68/Mahadevkasajjanpur.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "YcelmJar6o0",
-        "title": "Welcome To Sajjanpur Trailer Hindi comedy Film stars Shreyas Talpade and Amrita Rao",
-        "channel": "India Film Production Services",
-        "durationSeconds": 139,
-        "score": 115
-      },
-      "description": ""
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "F_b6vJ0X67Y",
-        "title": "Welcome To Sajjanpur Full Movie",
-        "channel": "Indian Cinema",
-        "durationSeconds": 7999,
-        "score": 95
-      },
-      "minutes": 133
-    },
-    "itemId": "up-my3v3vo42r6uzg-welcome-to-sajjanpur"
-  },
-  "phase": "candidates",
+  "pending": null,
+  "phase": "upgrades",
   "posterFallbackUsed": true
 }
