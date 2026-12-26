@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:33:34.302Z",
-  "expiresAt": "2026-12-26T03:53:34.302Z",
+  "updatedAt": "2026-12-26T03:33:36.549Z",
+  "expiresAt": "2026-12-26T03:53:36.549Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1433,7 +1433,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Rockstar",
       "year": "2011",
@@ -1467,7 +1467,19 @@
         "score": 120
       },
       "description": "Stream & watch back to back Full Movies only on Eros Now - https://goo.gl/GfuYux\n\nThe first look of the most awaited Ranbir Kapoor movie is here. Watch Ranbir Kapoor alongside gorgeous fresh face Nargis Fakhri in this exclusive trailer of Rockstar directed by Imtiaz Ali. Top-notch music director A.R.Rahman has composed the music of Rockstar. Rockstar traces the life of a musician played by Ranbir Kapoor.\nFor all the updates on our movies and more:\nhttps://www.youtube.com/ErosNowMoviesPreview\nhtt"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "8IQYWxVn58M",
+        "title": "Rockstar (2011) Full Hindi Movie | Ranbir Kapoor, Nargis Fakhri | Romantic Musical Drama | HD Movie",
+        "channel": "Eros Universe Indian Cinema",
+        "durationSeconds": 9109,
+        "score": 100
+      },
+      "minutes": 152
+    },
+    "itemId": "up-my3v3vo42r6uzg-rockstar"
   },
   "phase": "candidates"
 }
