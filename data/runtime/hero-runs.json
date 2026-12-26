@@ -1,5 +1,80 @@
 [
   {
+    "id": "a1f5a49e-d412-4b3b-b604-a2f787136c18",
+    "startedAt": "2026-12-26T02:31:00.819Z",
+    "finishedAt": "2026-12-26T02:31:01.664Z",
+    "trigger": "publish",
+    "kind": "movie-audit",
+    "scope": "Movie audit · 8 titles",
+    "provider": "none",
+    "status": "ok",
+    "summary": {
+      "total": 8,
+      "kept": 8,
+      "replaced": 0,
+      "pinned": 0,
+      "errors": 0
+    },
+    "items": [
+      {
+        "id": "up-my2fo0krlramt3-gadar-ek-prem-katha",
+        "title": "Gadar: Ek Prem Katha",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my2fo0krlramt3-devdas",
+        "title": "Devdas",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my2fo0krlramt3-swades",
+        "title": "Swades",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my2fo0krlramt3-chak-de-india",
+        "title": "Chak De! India",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my2fo0krlramt3-munna-bhai-m-b-b-s",
+        "title": "Munna Bhai M.B.B.S.",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my2fo0krlramt3-shree-420",
+        "title": "Shree 420",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my2fo0krlramt3-madhumati",
+        "title": "Madhumati",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my2fo0krlramt3-guide",
+        "title": "Guide",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      }
+    ]
+  },
+  {
     "id": "7cd92639-b459-42f6-8983-bf0965144014",
     "startedAt": "2026-12-25T21:00:09.492Z",
     "finishedAt": "2026-12-25T21:00:16.864Z",
