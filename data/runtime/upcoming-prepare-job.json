@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:34:09.641Z",
-  "expiresAt": "2026-12-26T03:54:09.641Z",
+  "updatedAt": "2026-12-26T03:45:59.726Z",
+  "expiresAt": "2026-12-26T04:05:59.726Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 43,
       "accepted": 3,
-      "rejected": 15,
+      "rejected": 16,
       "published": 0,
       "failed": 0
     },
@@ -262,20 +262,20 @@
         "poster": "/api/artwork/posters/up-my3v3vo42r6uzg-guddu-rangeela.jpg",
         "trailerVideoId": "EOGKZTxvCss",
         "movieVideoId": "HmWE6Fge2Eg"
+      },
+      {
+        "title": "2012 : Doomsday",
+        "year": "2012",
+        "action": "rejected",
+        "reason": "Web check failed: release year mismatch: planner said 2012, web says 2008 (wikipedia-en)",
+        "failures": [
+          "release year mismatch: planner said 2012, web says 2008 (wikipedia-en)"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "2012 : Doomsday",
-      "year": "2012",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Teri Meri Kahaani",
       "year": "2012",
@@ -1250,7 +1250,8 @@
     "baburthemughalemperor",
     "rockstar",
     "familyentertainment",
-    "guddurangeela"
+    "guddurangeela",
+    "2012doomsday"
   ],
   "accepted": [
     {
