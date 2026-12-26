@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:31:01.809Z",
-  "expiresAt": "2026-12-26T03:51:01.809Z",
+  "updatedAt": "2026-12-26T03:31:04.682Z",
+  "expiresAt": "2026-12-26T03:51:04.682Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -33,19 +33,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Dilwale Dulhania Le Jayenge",
-      "year": "1995",
-      "description": "A carefree young man and a spirited woman fall in love during a European trip, but must win over her strict family.",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "1080p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Aditya Chopra",
-      "stars": "Shah Rukh Khan, Kajol"
-    },
     {
       "title": "The Shawshank Redemption",
       "year": "1994",
@@ -878,7 +865,9 @@
     "thepursuitofhappyness",
     "pursuitofhappyness"
   ],
-  "processedKeys": [],
+  "processedKeys": [
+    "dilwaledulhanialejayenge"
+  ],
   "accepted": [],
   "usedVideoIds": [
     "Kz-ymKdSMTQ",
@@ -1007,6 +996,57 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Dilwale Dulhania Le Jayenge",
+      "year": "1995",
+      "description": "A carefree young man and a spirited woman fall in love during a European trip, but must win over her strict family.",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "1080p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Aditya Chopra",
+      "stars": "Shah Rukh Khan, Kajol"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Dilwale Dulhania Le Jayenge",
+      "year": "1995",
+      "description": "Dilwale Dulhania Le Jayenge (transl. The Brave-Hearted Will Take the Bride), also known by the initialism DDLJ, is a 1995 Indian Hindi-language romantic musical film written and directed by Aditya Chopra (in his directorial debut) and produced by his father Yash Chopra. The film stars Shah Rukh Khan and Kajol as Raj…",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "1080p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Aditya Chopra",
+      "stars": "Shah Rukh Khan Kajol"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Dilwale Dulhania Le Jayenge",
+      "year": "1995",
+      "runtimeMinutes": 189,
+      "director": "Aditya Chopra",
+      "stars": "Shah Rukh Khan Kajol",
+      "overview": "Dilwale Dulhania Le Jayenge (transl. The Brave-Hearted Will Take the Bride), also known by the initialism DDLJ, is a 1995 Indian Hindi-language romantic musical film written and directed by Aditya Chopra (in his directorial debut) and produced by his father Yash Chopra. The film stars Shah Rukh Khan and Kajol as Raj…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Dilwale_Dulhania_Le_Jayenge",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/80/Dilwale_Dulhania_Le_Jayenge_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "cmax1C1p660",
+        "title": "Dilwale Dulhania Le Jayenge - Trailer",
+        "channel": "YRF Movies",
+        "durationSeconds": 140,
+        "score": 105
+      },
+      "description": "Release Date: 20 Oct 1995\nStarring: Shah Rukh Khan, Kajol, Amrish Puri, Farida Jalal, Anupam Kher, Satish Shah, Parmeet Sethi, Mandira Bedi, Achla Sachdev, Himani Shivpuri, Pooja Ruparel.\nLyrics: Anand Bakshi\nMusic: Jatin - Lalit\nProduced By: Yash Chopra\nStory, Screenplay& Directed By: Aditya Chopra\n\n► Like us on https://facebook.com/DilwaleDulhaniaLeJayenge\n► Follow us on Twitter  https://twitter.com/DDLJ\n► Circle us on YRF G+  https://plus.google.com/+yrf\n► Follow us on Instagram http://instag"
+    }
+  },
   "phase": "candidates"
 }
