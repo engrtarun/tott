@@ -1,39 +1,39 @@
 {
-  "id": "31fb1998-2c2e-43af-9b78-8a1816f7ee67",
-  "generatedAt": "2026-12-25T03:00:09.739Z",
-  "dateIst": "2026-12-25",
+  "id": "1ce07ab3-4fe1-4366-9003-0f1c3cda7944",
+  "generatedAt": "2026-12-26T00:00:10.187Z",
+  "dateIst": "2026-12-26",
   "trigger": "scheduler",
   "source": "ai",
   "provider": "openrouter",
   "model": "openrouter/auto",
-  "headline": "TOTT ops brief: 82 pending decisions, 62 dead links, 20 audit pending — human admin review chahiye",
-  "summary": "TOTT ops brief 25 Dec 2026, 08:30 IST. Queue mein 53 published aur 0 overdue hai; recentFailures empty hai. Health mein 82 pendingDecision, 62 pendingDead aur 20 pendingAudit hain; pending Keep/Hide decisions human admin ke bina resolve nahi honge. Hero last run 16h pehle tha, 24h mein 7 runs aur 0 failed.",
+  "headline": "78 pending decisions admin review ke liye bache, queue overdue-free hai",
+  "summary": "Queue mein total 61 titles hain — 53 published, 8 scheduled, overdue 0, next publish 26 Dec 2026, 8:00 AM IST hai. Health mein 265 entries mein se 177 ok, 61 dead, 12 healed, 15 unverified aur 79 hidden hain; pendingDecision 78, pendingAudit 17 aur pendingDead 61 bache hain. Hero last run 25 Dec 2026, 1:30 PM IST ko hua tha (16 hours pehle), pichle 24h mein 7 runs aur 0 failed hue; audit mein 1 suspect mila tha.",
   "priorities": [
     {
-      "title": "82 pending Keep/Hide decisions",
-      "detail": "health.pendingDecision 82 hai; yeh human admin review ka kaam hai, auto-resolve nahi. pendingTitles sirf 12-entry preview hai, total nahi.",
+      "title": "78 Keep/Hide decisions pending",
+      "detail": "Total 78 pendingDecision ke liye human admin review zaroori hai, ye auto-resolve nahi honge. Preview limited hai, total ke liye 78 wala count hi use karein.",
       "severity": "high"
     },
     {
-      "title": "62 dead links pending",
-      "detail": "health.pendingDead 62 hai. Last health run mein 250 checked, 62 dead, provider groq.",
+      "title": "61 dead links review karein",
+      "detail": "pendingDead 61 hai. Preview mein Avengers: Endgame, Fast X jaise unavailable/embedding-blocked titles aur kai language mismatch (en-in/en vs hi) wale titles dikhe hain.",
       "severity": "high"
     },
     {
-      "title": "20 audit pending",
-      "detail": "health.pendingAudit 20 hai. Last audit mein 8 checked, 0 unlisted, 0 suspects, provider none.",
+      "title": "17 pending audit check karein",
+      "detail": "pendingAudit 17 bacha hai. Preview mein Ek Tha Tiger audit unlisted: misleading reason ke saath dikha hai, ispar admin decision chahiye.",
       "severity": "medium"
     },
     {
-      "title": "Hero run 16h purana",
-      "detail": "Hero last run 24 Dec 2026, 4:30 PM IST tha; 24h mein 7 runs aur 0 failed.",
+      "title": "Queue aur hero stable hain",
+      "detail": "Overdue 0 hai aur next publish 26 Dec 2026, 8:00 AM IST scheduled hai. Hero ke pichle 24h mein 7 runs hue, 0 failed, aur 15 unverified entries par nazar rakhein.",
       "severity": "info"
     }
   ],
   "facts": {
-    "generatedAt": "2026-12-25T03:00:09.739Z",
-    "dateIst": "2026-12-25",
-    "timeIst": "08:30 IST",
+    "generatedAt": "2026-12-26T00:00:10.187Z",
+    "dateIst": "2026-12-26",
+    "timeIst": "05:30 IST",
     "storage": "github",
     "activeProvider": "auto",
     "configuredProviders": [
@@ -43,48 +43,48 @@
       "gemini"
     ],
     "queue": {
-      "total": 53,
-      "scheduled": 0,
+      "total": 61,
+      "scheduled": 8,
       "published": 53,
       "other": 0,
       "overdue": 0,
-      "nextPublishAt": null,
-      "nextPublishAtIst": null
+      "nextPublishAt": "2026-12-26T02:30:00.000Z",
+      "nextPublishAtIst": "26 Dec 2026, 8:00 AM IST"
     },
     "health": {
       "entries": 265,
-      "ok": 176,
-      "dead": 62,
+      "ok": 177,
+      "dead": 61,
       "healed": 12,
       "unverified": 15,
-      "hidden": 82,
-      "pendingDecision": 82,
-      "pendingAudit": 20,
-      "pendingDead": 62,
+      "hidden": 79,
+      "pendingDecision": 78,
+      "pendingAudit": 17,
+      "pendingDead": 61,
       "lastRun": {
-        "finishedAt": "2026-12-25T01:00:33.915Z",
+        "finishedAt": "2026-12-25T21:00:16.864Z",
         "checked": 250,
-        "ok": 176,
-        "dead": 62,
+        "ok": 177,
+        "dead": 61,
         "healed": 12,
         "unverified": 15,
-        "hidden": 82,
-        "provider": "groq"
+        "hidden": 79,
+        "provider": "openrouter"
       }
     },
     "audit": {
       "lastRun": {
-        "finishedAt": "2026-12-25T02:31:01.750Z",
-        "checked": 8,
+        "finishedAt": "2026-12-25T12:50:54.051Z",
+        "checked": 317,
         "unlisted": 0,
         "restored": 0,
-        "suspects": 0,
-        "provider": "none"
+        "suspects": 1,
+        "provider": "openrouter"
       }
     },
     "hero": {
-      "lastRunAt": "2026-12-24T11:00:27.799Z",
-      "lastRunAtIst": "24 Dec 2026, 4:30 PM IST",
+      "lastRunAt": "2026-12-25T08:00:26.809Z",
+      "lastRunAtIst": "25 Dec 2026, 1:30 PM IST",
       "hoursSinceLastRun": 16,
       "runs24h": 7,
       "failed24h": 0
@@ -97,28 +97,10 @@
         "reason": "audit unlisted: misleading"
       },
       {
-        "id": "vqu4z34wENw_1",
-        "title": "Alpha",
-        "source": "audit",
-        "reason": "audit unlisted: misleading"
-      },
-      {
-        "id": "pdYteeK5s1s",
-        "title": "The Gangster, the Cop, the Devil",
-        "source": "audit",
-        "reason": "audit unlisted: misleading"
-      },
-      {
         "id": "Uqhge1Mh69w",
         "title": "The Negotiation",
         "source": "dead-link",
         "reason": "YouTube audio language \"zxx\" does not match expected \"hi\""
-      },
-      {
-        "id": "A-rHNNS-bFU",
-        "title": "The Spy Gone North",
-        "source": "audit",
-        "reason": "audit unlisted: misleading"
       },
       {
         "id": "HTFWQcLkRnY",
@@ -161,6 +143,24 @@
         "title": "Avengers: Endgame",
         "source": "dead-link",
         "reason": "video is unavailable (YouTube API returned no data for this id); video does not allow embedding"
+      },
+      {
+        "id": "mOcACPM3Pss",
+        "title": "Fast X",
+        "source": "dead-link",
+        "reason": "video is unavailable (YouTube API returned no data for this id); video does not allow embedding"
+      },
+      {
+        "id": "VtJQGnsM55k",
+        "title": "Mr. & Mrs. Smith",
+        "source": "dead-link",
+        "reason": "video is unavailable (YouTube API returned no data for this id); video does not allow embedding"
+      },
+      {
+        "id": "zfwfg_eM1wc",
+        "title": "The Exorcism of God",
+        "source": "dead-link",
+        "reason": "YouTube audio language \"en-in\" does not match expected \"hi\""
       }
     ],
     "recentFailures": []
