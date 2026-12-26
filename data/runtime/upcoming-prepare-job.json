@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:32:23.629Z",
-  "expiresAt": "2026-12-26T03:52:23.629Z",
+  "updatedAt": "2026-12-26T03:32:25.818Z",
+  "expiresAt": "2026-12-26T03:52:25.818Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 0,
       "accepted": 0,
-      "rejected": 8,
+      "rejected": 9,
       "published": 0,
       "failed": 0
     },
@@ -150,6 +150,21 @@
           "movie f6Lg6pW9-24: no Hindi title/description/audio signal for English / English pick; title is missing \"The Matrix\""
         ],
         "trailerVideoId": "vKQi3bBA1y8"
+      },
+      {
+        "title": "The Secret Life of Walter Mitty",
+        "year": "2013",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie 6uNqTlqBA9Y: upload description contains review/explainer/commentary markers; runtime 143m is 126% of the verified 114m film runtime",
+        "failures": [
+          "movie 6uNqTlqBA9Y: upload description contains review/explainer/commentary markers; runtime 143m is 126% of the verified 114m film runtime",
+          "movie D6KvucPvEuY: runtime 141m is 124% of the verified 114m film runtime; no Hindi title/description/audio signal for English / English pick",
+          "movie 3urHIZjfXvY: upload title has no explicit Full Movie marker; runtime 1m is too short for a feature film (>=45m required); runtime 1m is 1% of the verified 114m film runtime; no Hindi title/description/audio signal for English / English pick",
+          "movie 5I6T_WztBXg: video does not allow embedding; upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for English / English pick",
+          "movie oPvsKsCBYds: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for English / English pick",
+          "movie b2i2G_jwXBg: upload title has no explicit Full Movie marker; runtime 1m is too short for a feature film (>=45m required); runtime 1m is 1% of the verified 114m film runtime; no Hindi title/description/audio signal for English / English pick"
+        ],
+        "trailerVideoId": "QD6cy4PBQPI"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1026,56 +1041,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "The Secret Life of Walter Mitty",
-      "year": "2013",
-      "description": "A daydreaming photo editor embarks on a global adventure to find a missing negative.",
-      "language": "English",
-      "genre": "Adventure",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Ben Stiller",
-      "stars": "Ben Stiller, Kristen Wiig"
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "The Secret Life of Walter Mitty",
-      "year": "2013",
-      "description": "The Secret Life of Walter Mitty is a 2013 adventure comedy-drama film directed, co-produced by and starring Ben Stiller and written by Steve Conrad. The film also stars Kristen Wiig, Shirley MacLaine, Adam Scott, Kathryn Hahn, and Sean Penn. Though \"more of a remake\" of the 1947 film of the same name, both are film…",
-      "language": "English",
-      "genre": "Adventure",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Ben Stiller",
-      "stars": "Ben Stiller, Kristen Wiig"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "The Secret Life of Walter Mitty",
-      "year": "2013",
-      "runtimeMinutes": 114,
-      "director": "Ben Stiller",
-      "overview": "The Secret Life of Walter Mitty is a 2013 adventure comedy-drama film directed, co-produced by and starring Ben Stiller and written by Steve Conrad. The film also stars Kristen Wiig, Shirley MacLaine, Adam Scott, Kathryn Hahn, and Sean Penn. Though \"more of a remake\" of the 1947 film of the same name, both are film…",
-      "language": "English",
-      "url": "https://en.wikipedia.org/wiki/The_Secret_Life_of_Walter_Mitty_(2013_film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/f/f2/The_Secret_Life_of_Walter_Mitty_2013_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "QD6cy4PBQPI",
-        "title": "The Secret Life of Walter Mitty Official Trailer #1 (2013) - Ben Stiller Movie HD",
-        "channel": "Rotten Tomatoes Trailers",
-        "durationSeconds": 122,
-        "score": 110
-      },
-      "description": "Watch the TRAILER REVIEW: http://goo.gl/WdWKXp\n\nSubscribe to TRAILERS: http://bit.ly/sxaw6h\nSubscribe to COMING SOON: http://bit.ly/H2vZUn\nLike us on FACEBOOK: http://goo.gl/dHs73\nThe Secret Life of Walter Mitty Official Trailer #1 (2013) - Ben Stiller Movie HD\n\nA timid magazine photo manager who lives life vicariously through daydreams embarks on a true-life adventure when a negative goes missing.\n\nThe Movieclips Trailers channel is your destination for the hottest new trailers the second they "
-    }
-  },
+  "pending": null,
   "phase": "candidates"
 }
