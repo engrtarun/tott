@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:32:10.719Z",
-  "expiresAt": "2026-12-26T03:52:10.719Z",
+  "updatedAt": "2026-12-26T03:32:13.196Z",
+  "expiresAt": "2026-12-26T03:52:13.196Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -122,19 +122,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Gladiator",
-      "year": "2000",
-      "description": "A betrayed Roman general seeks vengeance against the corrupt emperor who murdered his family.",
-      "language": "English",
-      "genre": "Action",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Ridley Scott",
-      "stars": "Russell Crowe, Joaquin Phoenix"
-    },
     {
       "title": "The Matrix",
       "year": "1999",
@@ -899,7 +886,8 @@
     "theintouchables",
     "kabhihaankabhinaa",
     "forrestgump",
-    "krrish"
+    "krrish",
+    "gladiator"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1029,6 +1017,56 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Gladiator",
+      "year": "2000",
+      "description": "A betrayed Roman general seeks vengeance against the corrupt emperor who murdered his family.",
+      "language": "English",
+      "genre": "Action",
+      "quality": "1080p",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "Ridley Scott",
+      "stars": "Russell Crowe, Joaquin Phoenix"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Gladiator",
+      "year": "2000",
+      "description": "Gladiator is a 2000 epic action adventure drama film directed by Ridley Scott and written by David Franzoni, John Logan, and William Nicholson from a story by Franzoni. It stars Russell Crowe, Joaquin Phoenix, Connie Nielsen, Oliver Reed, Derek Jacobi, Djimon Hounsou, and Richard Harris. Crowe portrays Maximus Decimus…",
+      "language": "English",
+      "genre": "Action",
+      "quality": "1080p",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "Ridley Scott",
+      "stars": "Russell Crowe, Joaquin Phoenix"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Gladiator",
+      "year": "2000",
+      "runtimeMinutes": 155,
+      "director": "Ridley Scott",
+      "overview": "Gladiator is a 2000 epic action adventure drama film directed by Ridley Scott and written by David Franzoni, John Logan, and William Nicholson from a story by Franzoni. It stars Russell Crowe, Joaquin Phoenix, Connie Nielsen, Oliver Reed, Derek Jacobi, Djimon Hounsou, and Richard Harris. Crowe portrays Maximus Decimus…",
+      "language": "English",
+      "url": "https://en.wikipedia.org/wiki/Gladiator_(2000_film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/f/fb/Gladiator_%282000_film_poster%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "P5ieIbInFpg",
+        "title": "GLADIATOR | Official Trailer | Paramount Movies",
+        "channel": "Paramount Movies",
+        "durationSeconds": 95,
+        "score": 110
+      },
+      "description": "Now on 4K Ultra HD, Blu-ray™, DVD & Digital\nGet it now: https://paramnt.us/Gladiator4KBD\n\nIn this epic historical drama from director Ridley Scott, the death of emperor Marcus Aurelius (Richard Harris) throws the Roman Empire into chaos. Maximus (Russell Crowe) is one of the Roman army's most capable and trusted generals and a key advisor to the emperor. As Marcus' devious son Commodus (Joaquin Phoenix) ascends to the throne, Maximus is set to be executed. He escapes, but is captured by slave tr"
+    }
+  },
   "phase": "candidates"
 }
