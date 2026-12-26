@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:32:28.535Z",
-  "expiresAt": "2026-12-26T03:52:28.535Z",
+  "updatedAt": "2026-12-26T03:32:30.883Z",
+  "expiresAt": "2026-12-26T03:52:30.883Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 0,
       "accepted": 0,
-      "rejected": 9,
+      "rejected": 10,
       "published": 0,
       "failed": 0
     },
@@ -165,6 +165,23 @@
           "movie b2i2G_jwXBg: upload title has no explicit Full Movie marker; runtime 1m is too short for a feature film (>=45m required); runtime 1m is 1% of the verified 114m film runtime; no Hindi title/description/audio signal for English / English pick"
         ],
         "trailerVideoId": "QD6cy4PBQPI"
+      },
+      {
+        "title": "Kung Fu Panda",
+        "year": "2008",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie L1p4SicE8Vw: upload description contains review/explainer/commentary markers; runtime 73m is 79% of the verified 92m film runtime",
+        "failures": [
+          "movie L1p4SicE8Vw: upload description contains review/explainer/commentary markers; runtime 73m is 79% of the verified 92m film runtime",
+          "movie ltGvMHp1gq0: upload title looks like a \"Explanation\" clip, not the full movie; upload description admits it is not the full movie (\"movie review\"); no Hindi title/description/audio signal for English / English pick",
+          "movie m240Bj9_y-E: upload title has no explicit Full Movie marker; runtime 7m is too short for a feature film (>=45m required); runtime 7m is 8% of the verified 92m film runtime; too short to be a full movie",
+          "movie 4_MbOsEW4lI: upload title has no explicit Full Movie marker; runtime 73m is 79% of the verified 92m film runtime",
+          "movie sZPGcrjY0T4: upload title has no explicit Full Movie marker; runtime 6m is too short for a feature film (>=45m required); runtime 6m is 6% of the verified 92m film runtime; too short to be a full movie",
+          "movie 7cTgktguWY8: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for English / English pick; match score 55 is below the 65 threshold",
+          "movie op_FmrN_cjA: runtime 108m is 118% of the verified 92m film runtime; no Hindi title/description/audio signal for English / English pick",
+          "movie n6PN62ua5Cc: no Hindi title/description/audio signal for English / English pick"
+        ],
+        "trailerVideoId": "PXi3Mv6KMzY"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1031,52 +1048,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Kung Fu Panda",
-      "year": "2008",
-      "description": "A clumsy panda is chosen as the Dragon Warrior and must defeat a villainous snow leopard.",
-      "language": "English",
-      "genre": "Animation",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Mark Osborne, John Stevenson",
-      "stars": "Jack Black, Dustin Hoffman"
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "Kung Fu Panda",
-      "year": "2008",
-      "description": "Kung Fu Panda is a 2008 American animated martial arts comedy film directed by John Stevenson and Mark Osborne, and written by Jonathan Aibel and Glenn Berger, from a story by Ethan Reiff and Cyrus Voris. Produced by DreamWorks Animation, it is the first installment in the Kung Fu Panda franchise and stars Jack Black…",
-      "language": "English",
-      "genre": "Animation",
-      "quality": "1080p",
-      "tags": [],
-      "director": "{{Plainlist| * John Stevenson * Mark Osborne",
-      "stars": "Jack Black, Dustin Hoffman"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Kung Fu Panda",
-      "year": "2008",
-      "runtimeMinutes": 92,
-      "director": "{{Plainlist| * John Stevenson * Mark Osborne",
-      "overview": "Kung Fu Panda is a 2008 American animated martial arts comedy film directed by John Stevenson and Mark Osborne, and written by Jonathan Aibel and Glenn Berger, from a story by Ethan Reiff and Cyrus Voris. Produced by DreamWorks Animation, it is the first installment in the Kung Fu Panda franchise and stars Jack Black…",
-      "language": "English",
-      "url": "https://en.wikipedia.org/wiki/Kung_Fu_Panda_(film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/76/Kungfupanda.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "PXi3Mv6KMzY",
-        "title": "Kung Fu Panda - Official® Trailer 1 [HD]",
-        "channel": "TrailersPlaygroundHD",
-        "durationSeconds": 130,
-        "score": 110
-      },
-      "description": "Release Date: June 6, 2008 (conventional theaters and IMAX)\n\nEnthusiastic, big and a little clumsy, Po is the biggest fan of kung fu around... which doesn't exactly come in handy while working every day in his family's noodle shop. Unexpectedly chosen to fulfill an ancient prophecy, Po's dreams become reality when he joins the world of kung fu and studies alongside his idols, the legendary Furious Five—Tigress, Crane, Mantis, Viper and Monkey—under the leadership of their guru, Master Shifu. But"
-    }
-  },
+  "pending": null,
   "phase": "candidates"
 }
