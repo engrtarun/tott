@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:48:04.500Z",
-  "expiresAt": "2026-12-26T04:08:04.500Z",
+  "updatedAt": "2026-12-26T03:48:07.129Z",
+  "expiresAt": "2026-12-26T04:08:07.129Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 43,
       "accepted": 7,
-      "rejected": 18,
+      "rejected": 19,
       "published": 0,
       "failed": 0
     },
@@ -325,6 +325,18 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Dostana 2008\" (2008) on Wikipedia"
         ]
+      },
+      {
+        "title": "Sarkar Raj",
+        "year": "2008",
+        "action": "rejected",
+        "reason": "Asset gate rejected: imdb 411x500 ref (quality 53): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 262x380 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "imdb 411x500 ref (quality 53): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 262x380 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "f2_h0cjOrWU",
+        "movieVideoId": "diFOfc56iRo"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1751,63 +1763,7 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Sarkar Raj",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Sarkar Raj",
-      "year": "2008",
-      "description": "Sarkar Raj (transl. Government rule) is a 2008 Indian Hindi-language political action thriller film directed by Ram Gopal Varma. The film is a sequel to the 2005 film Sarkar and the second installment of the Sarkar film series. The film premiered at the 2008 Cannes Film Festival, the New York Asian Film Festival, and…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Ram Gopal Varma"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Sarkar Raj",
-      "year": "2008",
-      "runtimeMinutes": 125,
-      "director": "Ram Gopal Varma",
-      "overview": "Sarkar Raj (transl. Government rule) is a 2008 Indian Hindi-language political action thriller film directed by Ram Gopal Varma. The film is a sequel to the 2005 film Sarkar and the second installment of the Sarkar film series. The film premiered at the 2008 Cannes Film Festival, the New York Asian Film Festival, and…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Sarkar_Raj",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/5/5a/Sarkar_Raj_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "f2_h0cjOrWU",
-        "title": "Sarkar Raj Movie Trailer - Bollywood Hindi film",
-        "channel": "Bollywood Film Trailer and Movie Detail",
-        "durationSeconds": 175,
-        "score": 115
-      },
-      "description": "Sarkar Raj movie 2008 : Hindi Film Trailer\n\nSarkar Raj movie is a 2008 Bollywood political crime thriller film, directer is Ram Gopal Varma The Movie released on 6 June 2008. This film is a sequel of Sarkar -1 Film.\n\nThe film was archived at the Academy of Motion Pictures library. The original cast Amitabh Bachchan, Abhishek Bachchan (who reprise their roles from the original) and while Aishwarya Rai Bachchan replace Katrina kaif. Supriya Pathak, Tanisha Mukherjee and Ravi Kale also reappeared i"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "diFOfc56iRo",
-        "title": "Sarkar Raj (2008) Full Hindi Movie (4K) Amitabh Bachchan, Abhishek Bachchan & Aishwarya Rai Bachchan",
-        "channel": "Ultra Movie Parlour",
-        "durationSeconds": 7660,
-        "score": 100
-      },
-      "minutes": 128
-    },
-    "itemId": "up-my3v3vo42r6uzg-sarkar-raj"
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
