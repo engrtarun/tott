@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:47:46.208Z",
-  "expiresAt": "2026-12-26T04:07:46.208Z",
+  "updatedAt": "2026-12-26T03:47:48.520Z",
+  "expiresAt": "2026-12-26T04:07:48.520Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 43,
-      "accepted": 6,
+      "accepted": 7,
       "rejected": 17,
       "published": 0,
       "failed": 0
@@ -307,6 +307,15 @@
         "poster": "/api/artwork/posters/up-my3v3vo42r6uzg-agneepath.jpg",
         "trailerVideoId": "z0KPQstwMQw",
         "movieVideoId": "D8GTFTeIV1I"
+      },
+      {
+        "title": "Sonakshi Sinha",
+        "year": "1987",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 105) and free/embeddable full movie (151m, score 90)",
+        "poster": "/api/artwork/posters/up-my3v3vo42r6uzg-sonakshi-sinha.jpg",
+        "trailerVideoId": "bXGxcBYeRsw",
+        "movieVideoId": "0E3h2_7QWfc"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1557,6 +1566,55 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-my3v3vo42r6uzg-sonakshi-sinha",
+      "title": "Sonakshi Sinha",
+      "year": "1987",
+      "description": "Sonakshi Sinha (pronounced [soːnaːkʂi sɪnɦa]; born 2 June 1987) is an Indian actress who works in Hindi films and series. The daughter of actors and politicians Poonam and Shatrughan Sinha, she has appeared in Forbes India's Celebrity 100 list from 2012 to 2017, and in 2019. Her accolades include a Filmfare Award.…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "poster": "/api/artwork/posters/up-my3v3vo42r6uzg-sonakshi-sinha.jpg",
+      "trailerVideoId": "bXGxcBYeRsw",
+      "movieVideoId": "0E3h2_7QWfc",
+      "publishAt": "2026-12-27T02:30:00.000Z",
+      "preparedAt": "2026-12-26T03:30:57.172Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my3v3vo42r6uzg-sonakshi-sinha.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (577x794)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/commons/9/90/Sonakshi_Sinha_snapped_at_Krome_Studio_in_Bandra_%285%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "bXGxcBYeRsw",
+          "title": "Holiday - Trailer | Akshay Kumar, Sonakshi Sinha | A.R. Murugadoss | 6th June In Cinemas!",
+          "channel": "CapeOfGoodFilms LLP",
+          "durationSeconds": 199,
+          "score": 105
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "0E3h2_7QWfc",
+          "title": "Tevar - Full Movie | Manoj Bajpayee Movie | Sonakshi Sinha, Arjun Kapoor Film | New Hindi Film",
+          "channel": "Shemaroo Movies",
+          "durationSeconds": 9033,
+          "score": 90
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1693,63 +1751,14 @@
     "wmGVY4T88dc",
     "kXRTlTBr7lE",
     "z0KPQstwMQw",
-    "D8GTFTeIV1I"
+    "D8GTFTeIV1I",
+    "bXGxcBYeRsw",
+    "0E3h2_7QWfc"
   ],
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Sonakshi Sinha",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Sonakshi Sinha",
-      "year": "1987",
-      "description": "Sonakshi Sinha (pronounced [soːnaːkʂi sɪnɦa]; born 2 June 1987) is an Indian actress who works in Hindi films and series. The daughter of actors and politicians Poonam and Shatrughan Sinha, she has appeared in Forbes India's Celebrity 100 list from 2012 to 2017, and in 2019. Her accolades include a Filmfare Award.…",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Sonakshi Sinha",
-      "year": "1987",
-      "overview": "Sonakshi Sinha (pronounced [soːnaːkʂi sɪnɦa]; born 2 June 1987) is an Indian actress who works in Hindi films and series. The daughter of actors and politicians Poonam and Shatrughan Sinha, she has appeared in Forbes India's Celebrity 100 list from 2012 to 2017, and in 2019. Her accolades include a Filmfare Award.…",
-      "url": "https://en.wikipedia.org/wiki/Sonakshi_Sinha",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/Sonakshi_Sinha_snapped_at_Krome_Studio_in_Bandra_%285%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "bXGxcBYeRsw",
-        "title": "Holiday - Trailer | Akshay Kumar, Sonakshi Sinha | A.R. Murugadoss | 6th June In Cinemas!",
-        "channel": "CapeOfGoodFilms LLP",
-        "durationSeconds": 199,
-        "score": 105
-      },
-      "description": "HOLIDAY | Official Trailer | Akshay Kumar | Sonakshi Sinha | 6 June, 2014 Movie: \"HOLIDAY\" - A Soldier ls Never Off Duty\nStarring: Akshay Kumar, Sonakshi Sinha\nDirected: A.R. Murugadoss Producer: Aruna Bhatia, Vipul Shah, Reliance Entertainment\nWritten: A.R. Murugadoss Music: Pritam\nreliance entertainment in association with cape of good films.\n\nTwitter - https://twitter.com/CapeOfGoodFilm?s=09\n\nThis Video is an Adaptation Courtesy\nof the Original Copyright Owners/Publishers - CapeOfGoodFilms 💥"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "0E3h2_7QWfc",
-        "title": "Tevar - Full Movie | Manoj Bajpayee Movie | Sonakshi Sinha, Arjun Kapoor Film | New Hindi Film",
-        "channel": "Shemaroo Movies",
-        "durationSeconds": 9033,
-        "score": 90
-      },
-      "minutes": 151
-    },
-    "itemId": "up-my3v3vo42r6uzg-sonakshi-sinha"
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
