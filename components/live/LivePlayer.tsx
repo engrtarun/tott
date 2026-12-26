@@ -656,18 +656,6 @@ export default function LivePlayer({
                 <Volume2 className="h-[19px] w-[19px]" />
               )}
             </button>
-            {videoId && (
-              <a
-                href={youtubeWatchUrl(videoId)}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Open on YouTube"
-                title="Open on YouTube"
-                className="pointer-events-auto inline-flex h-8 w-8 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 sm:h-9 sm:w-9"
-              >
-                <ExternalLink className="h-[18px] w-[18px]" />
-              </a>
-            )}
           </div>
         </div>
 

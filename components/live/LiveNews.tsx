@@ -5,8 +5,10 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight, RefreshCw, Search } from "lucide-react";
 import type { LiveFeed, LiveFeedItem } from "@/lib/live-resolver";
 import { loadYouTubeApi } from "@/components/player/youtube";
+import { sortLiveChannels } from "@/lib/live-priority";
 import ChannelLogo from "./ChannelLogo";
 import LivePlayer from "./LivePlayer";
+import LiveThumbnail from "./LiveThumbnail";
 
 type Filter = "all" | "national" | "regional" | "business";
 
@@ -23,12 +25,6 @@ const RAIL_CARD_LIMIT = 20;
 /** Warm the YouTube IFrame API during hover/press so play is instant on click. */
 function warmYouTubeApi() {
   void loadYouTubeApi().catch(() => {});
-}
-
-/** Normalise hotlinked YouTube thumbs to the lightweight 480x360 card size. */
-function cardThumbnail(url: string | null): string | null {
-  if (!url) return null;
-  return url.replace(/\/(maxresdefault|sddefault|hqdefault)\.jpg/, "/hqdefault.jpg");
 }
 
 function ChannelCard({
@@ -54,36 +50,30 @@ function ChannelCard({
           : "w-full snap-start"
       }`}
     >
-      {/* Live frame: 4:5 portrait card like the Zee5 live strip */}
-      <div className="relative aspect-[4/5] w-full overflow-hidden bg-black">
-        {item.thumbnail ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={cardThumbnail(item.thumbnail) ?? item.thumbnail}
-            alt={`${item.name} live TV`}
-            width={360}
-            height={450}
-            loading="lazy"
-            decoding="async"
-            referrerPolicy="no-referrer"
-            className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${
-              item.isLive ? "" : "opacity-50 grayscale"
-            }`}
-          />
-        ) : (
-          <div
-            className="flex h-full w-full items-center justify-center"
-            style={{ background: `linear-gradient(145deg, ${item.accent}, #0a0a0a)` }}
-          >
-            <ChannelLogo
-              logo={item.logo}
-              name={item.name}
-              accent={item.accent}
-              className="h-24 w-24 rounded-2xl shadow-2xl ring-1 ring-white/20"
-              textClassName="text-3xl"
-            />
-          </div>
-        )}
+      {/* Live frame: 16:9 broadcast ratio with high-quality YouTube thumbnails */}
+      <div className="relative aspect-video w-full overflow-hidden bg-black">
+        <LiveThumbnail
+          videoId={item.videoId}
+          thumbnail={item.thumbnail}
+          alt={`${item.name} live TV`}
+          className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${
+            item.isLive ? "" : "opacity-50 grayscale"
+          }`}
+          fallback={
+            <div
+              className="flex h-full w-full items-center justify-center pb-8"
+              style={{ background: `linear-gradient(145deg, ${item.accent}, #0a0a0a)` }}
+            >
+              <ChannelLogo
+                logo={item.logo}
+                name={item.name}
+                accent={item.accent}
+                className="h-12 w-12 rounded-xl shadow-2xl ring-1 ring-white/20"
+                textClassName="text-lg"
+              />
+            </div>
+          }
+        />
 
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black" />
 
@@ -110,7 +100,9 @@ function ChannelCard({
 
         {/* Channel brand footer */}
         <div
-          className="absolute inset-x-0 bottom-0 flex items-center gap-2.5 px-3 py-2.5"
+          className={`absolute inset-x-0 bottom-0 flex items-center gap-2 px-2.5 ${
+            compact ? "py-1.5" : "py-2"
+          }`}
           style={{
             background: `linear-gradient(90deg, ${item.accent} 0%, color-mix(in srgb, ${item.accent} 55%, #0b0a0d) 78%, #0b0a0d 100%)`,
           }}
@@ -119,14 +111,18 @@ function ChannelCard({
             logo={item.logo}
             name={item.name}
             accent={item.accent}
-            className="h-9 w-9 rounded-md ring-1 ring-white/25"
-            textClassName="text-sm"
+            className={`${compact ? "h-6 w-6 rounded" : "h-8 w-8 rounded-md"} ring-1 ring-white/25`}
+            textClassName={compact ? "text-[10px]" : "text-xs"}
           />
           <span className="min-w-0">
-            <span className="block truncate text-sm font-bold leading-tight text-white drop-shadow">
+            <span
+              className={`block truncate font-bold leading-tight text-white drop-shadow ${
+                compact ? "text-xs" : "text-sm"
+              }`}
+            >
               {item.name}
             </span>
-            <span className="block truncate text-[10px] font-medium text-white/80">
+            <span className="block truncate text-[9px] font-medium text-white/80">
               {item.region} · Hindi
             </span>
           </span>
@@ -159,22 +155,25 @@ export default function LiveNews({
   const [refreshing, setRefreshing] = useState(false);
   const railRef = useRef<HTMLDivElement | null>(null);
 
+  // Feed order already puts top-tier live channels first, then other live
+  // channels; keep that priority when filtering/searching.
+  const sortedChannels = useMemo(() => sortLiveChannels(channels), [channels]);
+
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return channels.filter((item) => {
+    return sortedChannels.filter((item) => {
       if (filter !== "all" && item.category !== filter) return false;
       if (q && !`${item.name} ${item.region}`.toLowerCase().includes(q)) return false;
       return true;
     });
-  }, [channels, filter, query]);
+  }, [sortedChannels, filter, query]);
 
   const liveCount = useMemo(() => channels.filter((c) => c.isLive).length, [channels]);
 
-  const railItems = useMemo(() => {
-    const live = visible.filter((item) => item.isLive);
-    const rest = visible.filter((item) => !item.isLive);
-    return [...live, ...rest].slice(0, RAIL_CARD_LIMIT);
-  }, [visible]);
+  const railItems = useMemo(
+    () => visible.slice(0, RAIL_CARD_LIMIT),
+    [visible],
+  );
 
   const reload = useCallback(async (manual = false) => {
     setRefreshing(true);

@@ -11,6 +11,7 @@ import type {
   LiveRelatedNewsItem,
 } from '@/lib/live-recommendations';
 import ChannelLogo from './ChannelLogo';
+import LiveThumbnail from './LiveThumbnail';
 
 function similarityPercent(item: LiveRelatedItem): number {
   const value = Number.isFinite(item.similarity) ? item.similarity : 0;
@@ -61,33 +62,29 @@ function NewsRecommendationCard({
         className="block w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800]/70"
       >
         <span className="relative block aspect-video w-full overflow-hidden bg-black">
-          {item.thumbnail ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={item.thumbnail}
-              alt={`${item.name} live stream`}
-              loading="lazy"
-              decoding="async"
-              referrerPolicy="no-referrer"
-              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-            />
-          ) : (
-            <span
-              aria-hidden="true"
-              className="flex h-full w-full items-center justify-center"
-              style={{
-                background: `linear-gradient(145deg, ${item.accent}, #0a0a0a)`,
-              }}
-            >
-              <ChannelLogo
-                logo={item.logo}
-                name={item.name}
-                accent={item.accent}
-                className="h-14 w-14 rounded-xl ring-1 ring-white/20"
-                textClassName="text-base"
-              />
-            </span>
-          )}
+          <LiveThumbnail
+            videoId={item.feedItem?.videoId}
+            thumbnail={item.thumbnail}
+            alt={`${item.name} live stream`}
+            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            fallback={
+              <span
+                aria-hidden="true"
+                className="flex h-full w-full items-center justify-center"
+                style={{
+                  background: `linear-gradient(145deg, ${item.accent}, #0a0a0a)`,
+                }}
+              >
+                <ChannelLogo
+                  logo={item.logo}
+                  name={item.name}
+                  accent={item.accent}
+                  className="h-14 w-14 rounded-xl ring-1 ring-white/20"
+                  textClassName="text-base"
+                />
+              </span>
+            }
+          />
           <span
             className={`absolute left-1.5 top-1.5 inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wide shadow ${
               item.live
