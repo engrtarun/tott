@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-26T03:30:57.172Z",
   "now": "2026-12-26T03:30:57.172Z",
-  "updatedAt": "2026-12-26T03:32:34.000Z",
-  "expiresAt": "2026-12-26T03:52:34.000Z",
+  "updatedAt": "2026-12-26T03:32:36.313Z",
+  "expiresAt": "2026-12-26T03:52:36.313Z",
   "targetPublishAt": "2026-12-27T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 0,
       "accepted": 0,
-      "rejected": 10,
+      "rejected": 11,
       "published": 0,
       "failed": 0
     },
@@ -182,6 +182,22 @@
           "movie n6PN62ua5Cc: no Hindi title/description/audio signal for English / English pick"
         ],
         "trailerVideoId": "PXi3Mv6KMzY"
+      },
+      {
+        "title": "The Pursuit of Happyness",
+        "year": "2006",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie 6H1sPEC64Ds: runtime 31m is too short for a feature film (>=45m required); runtime 31m is 26% of the verified 117m film runtime",
+        "failures": [
+          "movie 6H1sPEC64Ds: runtime 31m is too short for a feature film (>=45m required); runtime 31m is 26% of the verified 117m film runtime",
+          "movie Nj67dsMwgJE: upload title has no explicit Full Movie marker; runtime 101m is 86% of the verified 117m film runtime; title is missing \"The Pursuit of Happyness\"",
+          "movie 8epLeZrZD9I: upload title has no explicit Full Movie marker; runtime 0m is too short for a feature film (>=45m required); runtime 0m is 0% of the verified 117m film runtime; too short to be a full movie",
+          "movie j0vgVn24ohc: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for English / English pick",
+          "movie SIZKoak6gp8: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for English / English pick",
+          "movie S_6vjb1cJkE: upload title has no explicit Full Movie marker; runtime 3m is too short for a feature film (>=45m required); runtime 3m is 3% of the verified 117m film runtime; no Hindi title/description/audio signal for English / English pick",
+          "movie rSASBtyoU3I: upload title has no explicit Full Movie marker; runtime 88m is 75% of the verified 117m film runtime; no Hindi title/description/audio signal for English / English pick"
+        ],
+        "trailerVideoId": "DMOBlEcRuw8"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1035,57 +1051,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "The Pursuit of Happyness",
-      "year": "2006",
-      "description": "A struggling salesman fights homelessness while pursuing a life‑changing internship for his son.",
-      "language": "English",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Gabriele Muccino",
-      "stars": "Will Smith, Jaden Smith"
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "The Pursuit of Happyness",
-      "year": "2006",
-      "description": "The Pursuit of Happyness is a 2006 American biographical drama film directed by Gabriele Muccino and starring Will Smith as Chris Gardner, a homeless salesman. Smith's son Jaden Smith co-stars, making his film debut as Gardner's son, Christopher Jr. The screenplay by Steven Conrad is based on the best-selling 2006…",
-      "language": "English",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Gabriele Muccino",
-      "stars": "Will Smith, Thandiwe Newton, Jaden Smith"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "The Pursuit of Happyness",
-      "year": "2006",
-      "runtimeMinutes": 117,
-      "director": "Gabriele Muccino",
-      "stars": "Will Smith, Thandiwe Newton, Jaden Smith",
-      "overview": "The Pursuit of Happyness is a 2006 American biographical drama film directed by Gabriele Muccino and starring Will Smith as Chris Gardner, a homeless salesman. Smith's son Jaden Smith co-stars, making his film debut as Gardner's son, Christopher Jr. The screenplay by Steven Conrad is based on the best-selling 2006…",
-      "language": "English",
-      "url": "https://en.wikipedia.org/wiki/The_Pursuit_of_Happyness",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/81/Poster-pursuithappyness.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "DMOBlEcRuw8",
-        "title": "The Pursuit of Happyness (2006) Official Trailer 1 - Will Smith Movie",
-        "channel": "Rotten Tomatoes Classic Trailers",
-        "durationSeconds": 142,
-        "score": 110
-      },
-      "description": "Starring: Will Smith, Thandie Newton, Jaden Smith\nThe Pursuit of Happyness (2006) Official Trailer 1 - Will Smith Movie\n\nA struggling salesman takes custody of his son as he's poised to begin a life-changing professional endeavor.\n\nSubscribe to CLASSIC TRAILERS: http://bit.ly/1u43jDe\nSubscribe to TRAILERS: http://bit.ly/sxaw6h\nSubscribe to COMING SOON: http://bit.ly/H2vZUn\nWe're on SNAPCHAT: http://bit.ly/2cOzfcy\nLike us on FACEBOOK: http://bit.ly/1QyRMsE\nFollow us on TWITTER: http://bit.ly/1ghO"
-    }
-  },
-  "phase": "candidates"
+  "pending": null,
+  "phase": "discover"
 }
