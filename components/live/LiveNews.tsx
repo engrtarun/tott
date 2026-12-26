@@ -6,7 +6,9 @@ import { ChevronLeft, ChevronRight, RefreshCw, Search } from "lucide-react";
 import type { LiveFeed, LiveFeedItem } from "@/lib/live-resolver";
 import { loadYouTubeApi } from "@/components/player/youtube";
 import { sortLiveChannels } from "@/lib/live-priority";
+import { mergeFreshLiveChannel, selectRailItems } from "@/lib/live-feed";
 import ChannelLogo from "./ChannelLogo";
+import LiveOfflineBadge from "./LiveOfflineBadge";
 import LivePlayer from "./LivePlayer";
 import LiveThumbnail from "./LiveThumbnail";
 
@@ -19,9 +21,6 @@ const FILTERS: Array<{ id: Filter; label: string }> = [
   { id: "business", label: "Business" },
 ];
 
-/** Keep the homepage rail light: 20 cards max instead of the full catalog. */
-const RAIL_CARD_LIMIT = 20;
-
 /** Warm the YouTube IFrame API during hover/press so play is instant on click. */
 function warmYouTubeApi() {
   void loadYouTubeApi().catch(() => {});
@@ -30,10 +29,12 @@ function warmYouTubeApi() {
 function ChannelCard({
   item,
   onSelect,
+  onThumbnailUnavailable,
   compact = false,
 }: {
   item: LiveFeedItem;
   onSelect: (item: LiveFeedItem) => void;
+  onThumbnailUnavailable?: (item: LiveFeedItem) => void;
   compact?: boolean;
 }) {
   return (
@@ -46,7 +47,7 @@ function ChannelCard({
       aria-label={`Watch ${item.name} ${item.isLive ? "live" : "channel"}`}
       className={`group relative shrink-0 overflow-hidden rounded-xl border border-white/10 bg-[#121014] text-left transition-all duration-300 hover:z-10 hover:-translate-y-1 hover:border-white/30 hover:shadow-[0_14px_30px_rgba(0,0,0,0.85)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9800] ${
         compact
-          ? "w-[158px] sm:w-[184px] md:w-[204px] snap-start"
+          ? "w-[172px] sm:w-[208px] md:w-[236px] lg:w-[252px] snap-start"
           : "w-full snap-start"
       }`}
     >
@@ -59,6 +60,9 @@ function ChannelCard({
           className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${
             item.isLive ? "" : "opacity-50 grayscale"
           }`}
+          onUnavailable={
+            item.isLive ? () => onThumbnailUnavailable?.(item) : undefined
+          }
           fallback={
             <div
               className="flex h-full w-full items-center justify-center pb-8"
@@ -77,31 +81,23 @@ function ChannelCard({
 
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black" />
 
-        {/* LIVE pill */}
-        <span
-          className={`absolute right-2 top-2 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-extrabold tracking-wide backdrop-blur-md ${
-            item.isLive
-              ? "bg-black/80 text-white ring-1 ring-red-500/40"
-              : "bg-black/75 text-gray-300 ring-1 ring-white/15"
-          }`}
-        >
-          {item.isLive ? (
-            <>
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-75 motion-reduce:animate-none" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-red-500" />
-              </span>
-              LIVE
-            </>
-          ) : (
-            "RECONNECT"
-          )}
-        </span>
+        {/* LIVE / animated OFFLINE badge */}
+        {item.isLive ? (
+          <span className="absolute right-2 top-2 inline-flex items-center gap-1.5 rounded-full bg-black/80 px-2.5 py-1 text-[10px] font-extrabold tracking-wide text-white ring-1 ring-red-500/40 backdrop-blur-md sm:text-[11px]">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-75 motion-reduce:animate-none" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-red-500" />
+            </span>
+            LIVE
+          </span>
+        ) : (
+          <LiveOfflineBadge />
+        )}
 
         {/* Channel brand footer */}
         <div
-          className={`absolute inset-x-0 bottom-0 flex items-center gap-2 px-2.5 ${
-            compact ? "py-1.5" : "py-2"
+          className={`absolute inset-x-0 bottom-0 flex items-center gap-2.5 px-3 ${
+            compact ? "py-2" : "py-2.5"
           }`}
           style={{
             background: `linear-gradient(90deg, ${item.accent} 0%, color-mix(in srgb, ${item.accent} 55%, #0b0a0d) 78%, #0b0a0d 100%)`,
@@ -111,18 +107,18 @@ function ChannelCard({
             logo={item.logo}
             name={item.name}
             accent={item.accent}
-            className={`${compact ? "h-6 w-6 rounded" : "h-8 w-8 rounded-md"} ring-1 ring-white/25`}
-            textClassName={compact ? "text-[10px]" : "text-xs"}
+            className={`${compact ? "h-7 w-7 rounded-md" : "h-9 w-9 rounded-lg"} ring-1 ring-white/25`}
+            textClassName={compact ? "text-[11px]" : "text-xs"}
           />
           <span className="min-w-0">
             <span
               className={`block truncate font-bold leading-tight text-white drop-shadow ${
-                compact ? "text-xs" : "text-sm"
+                compact ? "text-[13px]" : "text-sm sm:text-[15px]"
               }`}
             >
               {item.name}
             </span>
-            <span className="block truncate text-[9px] font-medium text-white/80">
+            <span className="block truncate text-[10px] font-medium text-white/80">
               {item.region} · Hindi
             </span>
           </span>
@@ -154,9 +150,11 @@ export default function LiveNews({
   const [selected, setSelected] = useState<LiveFeedItem | null>(null);
   const [refreshing, setRefreshing] = useState(false);
   const railRef = useRef<HTMLDivElement | null>(null);
+  /** Channels already auto-refreshed once because their thumbnail failed. */
+  const healedChannelsRef = useRef<Set<string>>(new Set());
 
-  // Feed order already puts top-tier live channels first, then other live
-  // channels; keep that priority when filtering/searching.
+  // Feed order already puts every live channel before offline channels; keep
+  // that priority when filtering/searching.
   const sortedChannels = useMemo(() => sortLiveChannels(channels), [channels]);
 
   const visible = useMemo(() => {
@@ -170,10 +168,34 @@ export default function LiveNews({
 
   const liveCount = useMemo(() => channels.filter((c) => c.isLive).length, [channels]);
 
-  const railItems = useMemo(
-    () => visible.slice(0, RAIL_CARD_LIMIT),
-    [visible],
-  );
+  // Homepage rail shows every currently live channel (all ~90), not a 20-card cap.
+  const railItems = useMemo(() => selectRailItems(visible), [visible]);
+
+  // A stale seeded video ID can make YouTube return a 120x90 placeholder (or
+  // 404) for both thumbnail sizes. Refresh that single channel once so the
+  // card recovers with the current live ID/thumbnail.
+  const healThumbnail = useCallback((item: LiveFeedItem) => {
+    if (!item.isLive) return;
+    const key = item.channelId;
+    if (healedChannelsRef.current.has(key)) return;
+    healedChannelsRef.current.add(key);
+    void (async () => {
+      try {
+        const res = await fetch(
+          `/api/live?channel=${encodeURIComponent(key)}&refresh=1`,
+          { cache: "no-store" },
+        );
+        if (!res.ok) return;
+        const data = (await res.json()) as { channel?: LiveFeedItem };
+        const fresh = data.channel;
+        if (fresh?.videoId) {
+          setChannels((previous) => mergeFreshLiveChannel(previous, fresh));
+        }
+      } catch {
+        // Keep the logo fallback; a later snapshot reload can retry.
+      }
+    })();
+  }, []);
 
   const reload = useCallback(async (manual = false) => {
     setRefreshing(true);
@@ -261,7 +283,13 @@ export default function LiveNews({
           className="hide-scrollbar flex gap-3 overflow-x-auto scroll-smooth pb-2 snap-x"
         >
           {railItems.map((item) => (
-            <ChannelCard key={item.channelId} item={item} onSelect={setSelected} compact />
+            <ChannelCard
+              key={item.channelId}
+              item={item}
+              onSelect={setSelected}
+              onThumbnailUnavailable={healThumbnail}
+              compact
+            />
           ))}
         </div>
 
@@ -334,9 +362,14 @@ export default function LiveNews({
         </label>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-3.5 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
         {visible.map((item) => (
-          <ChannelCard key={item.channelId} item={item} onSelect={setSelected} />
+          <ChannelCard
+            key={item.channelId}
+            item={item}
+            onSelect={setSelected}
+            onThumbnailUnavailable={healThumbnail}
+          />
         ))}
       </div>
 
