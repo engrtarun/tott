@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-27T03:30:56.902Z",
   "now": "2026-12-27T03:30:56.902Z",
-  "updatedAt": "2026-12-27T03:46:12.886Z",
-  "expiresAt": "2026-12-27T04:06:12.886Z",
+  "updatedAt": "2026-12-27T03:46:15.372Z",
+  "expiresAt": "2026-12-27T04:06:15.372Z",
   "targetPublishAt": "2026-12-28T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 41,
       "accepted": 5,
-      "rejected": 14,
+      "rejected": 15,
       "published": 0,
       "failed": 0
     },
@@ -216,20 +216,19 @@
         "failures": [
           "release year mismatch: planner said 2026, web says 2015 (wikipedia-en)"
         ]
+      },
+      {
+        "title": "Quick Acting",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Quick Acting\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Quick Acting\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Quick Acting",
-      "year": "",
-      "description": "",
-      "language": "Chinese",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Dostana 2008",
       "year": "2008",
@@ -1229,7 +1228,8 @@
     "2035battleship",
     "newchinesemovies2024",
     "ustadhotel",
-    "theextraction"
+    "theextraction",
+    "quickacting"
   ],
   "accepted": [
     {
