@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-27T03:30:56.902Z",
   "now": "2026-12-27T03:30:56.902Z",
-  "updatedAt": "2026-12-27T03:48:11.082Z",
-  "expiresAt": "2026-12-27T04:08:11.082Z",
+  "updatedAt": "2026-12-27T03:48:39.668Z",
+  "expiresAt": "2026-12-27T04:08:39.668Z",
   "targetPublishAt": "2026-12-28T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -324,15 +324,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "C Kkompany",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "SALMAN KHAN Romantc",
       "year": "2008",
@@ -1250,7 +1241,8 @@
     "heroes",
     "thegardenofwords",
     "missionistaanbul",
-    "suzume"
+    "suzume",
+    "ckkompany"
   ],
   "accepted": [
     {
@@ -1719,7 +1711,49 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "C Kkompany",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "C Kkompany",
+      "year": "2008",
+      "description": "C Kkompany (alternatively C Company) is a 2008 Indian Hindi-language black comedy film directed by debutant Sachin Yardi, and produced by Ekta Kapoor and Shobha Kapoor. The film stars Mithun Chakraborty, Tusshar Kapoor, Rajpal Yadav, Raima Sen and Anupam Kher. It released on 29 August 2008 to negative reviews from…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Sachin Yardi"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "C Kkompany",
+      "year": "2008",
+      "director": "Sachin Yardi",
+      "overview": "C Kkompany (alternatively C Company) is a 2008 Indian Hindi-language black comedy film directed by debutant Sachin Yardi, and produced by Ekta Kapoor and Shobha Kapoor. The film stars Mithun Chakraborty, Tusshar Kapoor, Rajpal Yadav, Raima Sen and Anupam Kher. It released on 29 August 2008 to negative reviews from…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/C_Kkompany",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/2f/C_Kkompany_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "btA8EJ0jDyE",
+        "title": "C kkompany  (2008)  Rajpal Yadav,Anupam kher,Tusshar Kapoor | Official Trailer",
+        "channel": "NH LotPot Comedy ",
+        "durationSeconds": 61,
+        "score": 110
+      },
+      "description": "Movie Name : C kkompany  (2008)\nCast : Usshar Kapoor, Anupam Kher, Rajpal Yadav, Raima Sen, Mithun Chakraborty, Mahesh Bhatt, Ekta Kapoor, Karan Johar, Dilip Prabhawalkar, Sakshi Tanwar, Sanjay Dutt, Vinay Apte, Ali Asgar, Hiten Tejwani, Gauri Pradhan, Nikhil Ratnaparkhi, Ashok Pandit, Celina Jaitly, Sanjay Mishra, Raj Pandit, Bhakti Ratnaparkhi, Chinmayee Raghvan, Jeetu Shivhare, Sunil Parashar\nSinger : Anand Raj Anand, Bappi Lahiri, K K, Mika Singh, Rema Lahiri, Sanjay Dutt, Shreya Ghoshal, Su"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
