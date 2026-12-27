@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-27T03:30:56.902Z",
   "now": "2026-12-27T03:30:56.902Z",
-  "updatedAt": "2026-12-27T04:16:19.359Z",
-  "expiresAt": "2026-12-27T04:36:19.359Z",
+  "updatedAt": "2026-12-27T04:16:39.841Z",
+  "expiresAt": "2026-12-27T04:36:39.841Z",
   "targetPublishAt": "2026-12-28T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 73,
       "accepted": 6,
-      "rejected": 36,
+      "rejected": 37,
       "published": 0,
       "failed": 0
     },
@@ -444,6 +444,18 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"अलीगढ़ - Aligarh\" (2016) on Wikipedia"
         ]
+      },
+      {
+        "title": "Negotiation",
+        "year": "2018",
+        "action": "rejected",
+        "reason": "Asset gate rejected: wikipedia 264x377 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "wikipedia 264x377 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "2HwCmDxtnu0",
+        "movieVideoId": "ijwiXS9_Gr4"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -2054,68 +2066,7 @@
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Negotiation",
-      "year": "",
-      "description": "",
-      "language": "Korean",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Korean"
-      ]
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Negotiation",
-      "year": "2018",
-      "description": "The Negotiation (Korean: 협상; RR: Hyeopsang) is a 2018 South Korean crime thriller film directed by Lee Jong-seok and starring Son Ye-jin and Hyun Bin. The film was released on September 19, 2018.",
-      "language": "Korean",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Korean"
-      ],
-      "director": "Lee Jong-seok",
-      "stars": "{{plainlist| * Son Ye-jin * Hyun Bin"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "The Negotiation",
-      "year": "2018",
-      "runtimeMinutes": 114,
-      "director": "Lee Jong-seok",
-      "stars": "{{plainlist| * Son Ye-jin * Hyun Bin",
-      "overview": "The Negotiation (Korean: 협상; RR: Hyeopsang) is a 2018 South Korean crime thriller film directed by Lee Jong-seok and starring Son Ye-jin and Hyun Bin. The film was released on September 19, 2018.",
-      "language": "Korean",
-      "url": "https://en.wikipedia.org/wiki/The_Negotiation_(film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/a4/The_Negotiation_%28p2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "2HwCmDxtnu0",
-        "title": "The Negotiation (2018) Official Trailer",
-        "channel": "Popcorn Entertainment",
-        "durationSeconds": 60,
-        "score": 110
-      },
-      "description": "An ace police crisis negotiator, Chae-yoon, is called to the scene where her supervisor is taken hostage. Through the control room monitor, she is faced with the cold-blooded hostage taker, Tae-gu, whose actions are difficult to interpret. Against the 21-hour deadline Tae-gu has set, Chae-yoon tirelessly tries to crack the unusually calm perp. Eventually, the shocking truth begins to unveil.\n\n© CJ Entertainment America"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "ijwiXS9_Gr4",
-        "title": "|Korean  Movie | Negotiation | Full movie Dubbed in Hindi   #koreanmovie #dubbedmovies",
-        "channel": "DUBBED GURU",
-        "durationSeconds": 6777,
-        "score": 85
-      },
-      "minutes": 113
-    },
-    "itemId": "up-my5ajq4mtbh71f-negotiation"
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
