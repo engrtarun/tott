@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T03:49:07.827Z",
+  "updatedAt": "2026-12-27T02:30:57.915Z",
   "settings": {
     "autoPrepare": true,
     "autoPublish": true,
@@ -3283,7 +3283,7 @@
       "movieVideoId": "t_YWHy8Qoc4",
       "publishAt": "2026-12-27T02:30:00.000Z",
       "preparedAt": "2026-12-26T03:30:57.172Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -3316,7 +3316,9 @@
           "durationSeconds": 8591,
           "score": 92
         }
-      }
+      },
+      "publishedAt": "2026-12-27T02:30:55.981Z",
+      "publishedMovieId": "up-my3v3vo42r6uzg-welcome-back"
     },
     {
       "id": "up-my3v3vo42r6uzg-rockstar",
@@ -3334,7 +3336,7 @@
       "movieVideoId": "8IQYWxVn58M",
       "publishAt": "2026-12-27T02:30:00.000Z",
       "preparedAt": "2026-12-26T03:30:57.172Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -3367,7 +3369,9 @@
           "durationSeconds": 9109,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-27T02:30:55.981Z",
+      "publishedMovieId": "up-my3v3vo42r6uzg-rockstar"
     },
     {
       "id": "up-my3v3vo42r6uzg-guddu-rangeela",
@@ -3385,7 +3389,7 @@
       "movieVideoId": "HmWE6Fge2Eg",
       "publishAt": "2026-12-27T02:30:00.000Z",
       "preparedAt": "2026-12-26T03:30:57.172Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -3419,7 +3423,9 @@
           "durationSeconds": 7435,
           "score": 95
         }
-      }
+      },
+      "publishedAt": "2026-12-27T02:30:55.981Z",
+      "publishedMovieId": "up-my3v3vo42r6uzg-guddu-rangeela"
     },
     {
       "id": "up-my3v3vo42r6uzg-teri-meri-kahaani",
@@ -3437,7 +3443,7 @@
       "movieVideoId": "DRL0ohpVJoo",
       "publishAt": "2026-12-27T02:30:00.000Z",
       "preparedAt": "2026-12-26T03:30:57.172Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -3470,7 +3476,9 @@
           "durationSeconds": 6764,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-27T02:30:55.981Z",
+      "publishedMovieId": "up-my3v3vo42r6uzg-teri-meri-kahaani"
     },
     {
       "id": "up-my3v3vo42r6uzg-english-vinglish",
@@ -3488,7 +3496,7 @@
       "movieVideoId": "kXRTlTBr7lE",
       "publishAt": "2026-12-27T02:30:00.000Z",
       "preparedAt": "2026-12-26T03:30:57.172Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -3522,7 +3530,9 @@
           "durationSeconds": 7694,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-27T02:30:55.981Z",
+      "publishedMovieId": "up-my3v3vo42r6uzg-english-vinglish"
     },
     {
       "id": "up-my3v3vo42r6uzg-agneepath",
@@ -3540,7 +3550,7 @@
       "movieVideoId": "D8GTFTeIV1I",
       "publishAt": "2026-12-27T02:30:00.000Z",
       "preparedAt": "2026-12-26T03:30:57.172Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -3574,7 +3584,9 @@
           "durationSeconds": 10014,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-27T02:30:55.981Z",
+      "publishedMovieId": "up-my3v3vo42r6uzg-agneepath"
     },
     {
       "id": "up-my3v3vo42r6uzg-sonakshi-sinha",
@@ -3590,7 +3602,7 @@
       "movieVideoId": "0E3h2_7QWfc",
       "publishAt": "2026-12-27T02:30:00.000Z",
       "preparedAt": "2026-12-26T03:30:57.172Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -3623,7 +3635,9 @@
           "durationSeconds": 9033,
           "score": 90
         }
-      }
+      },
+      "publishedAt": "2026-12-27T02:30:55.981Z",
+      "publishedMovieId": "up-my3v3vo42r6uzg-sonakshi-sinha"
     },
     {
       "id": "up-my3v3vo42r6uzg-welcome-to-sajjanpur",
@@ -3640,7 +3654,7 @@
       "movieVideoId": "F_b6vJ0X67Y",
       "publishAt": "2026-12-27T02:30:00.000Z",
       "preparedAt": "2026-12-26T03:30:57.172Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -3673,10 +3687,103 @@
           "durationSeconds": 7999,
           "score": 95
         }
-      }
+      },
+      "publishedAt": "2026-12-27T02:30:55.981Z",
+      "publishedMovieId": "up-my3v3vo42r6uzg-welcome-to-sajjanpur"
     }
   ],
   "runs": [
+    {
+      "id": "my58ejn1-isqvj2",
+      "kind": "publish",
+      "startedAt": "2026-12-27T02:30:55.981Z",
+      "finishedAt": "2026-12-27T02:30:57.915Z",
+      "trigger": "cron",
+      "provider": "queue",
+      "status": "ok",
+      "summary": {
+        "requested": 8,
+        "proposed": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "published": 8,
+        "failed": 0
+      },
+      "items": [
+        {
+          "title": "Agneepath",
+          "year": "2012",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my3v3vo42r6uzg-agneepath.jpg",
+          "trailerVideoId": "z0KPQstwMQw",
+          "movieVideoId": "D8GTFTeIV1I"
+        },
+        {
+          "title": "English Vinglish",
+          "year": "2012",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my3v3vo42r6uzg-english-vinglish.jpg",
+          "trailerVideoId": "wmGVY4T88dc",
+          "movieVideoId": "kXRTlTBr7lE"
+        },
+        {
+          "title": "Guddu Rangeela",
+          "year": "2015",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my3v3vo42r6uzg-guddu-rangeela.jpg",
+          "trailerVideoId": "EOGKZTxvCss",
+          "movieVideoId": "HmWE6Fge2Eg"
+        },
+        {
+          "title": "Rockstar",
+          "year": "2011",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my3v3vo42r6uzg-rockstar.jpg",
+          "trailerVideoId": "bD5FShPZdpw",
+          "movieVideoId": "8IQYWxVn58M"
+        },
+        {
+          "title": "Sonakshi Sinha",
+          "year": "1987",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my3v3vo42r6uzg-sonakshi-sinha.jpg",
+          "trailerVideoId": "bXGxcBYeRsw",
+          "movieVideoId": "0E3h2_7QWfc"
+        },
+        {
+          "title": "Teri Meri Kahaani",
+          "year": "2012",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my3v3vo42r6uzg-teri-meri-kahaani.jpg",
+          "trailerVideoId": "HytM2sa4c4s",
+          "movieVideoId": "DRL0ohpVJoo"
+        },
+        {
+          "title": "Welcome Back",
+          "year": "2015",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my3v3vo42r6uzg-welcome-back.jpg",
+          "trailerVideoId": "-goiXwqC8yE",
+          "movieVideoId": "t_YWHy8Qoc4"
+        },
+        {
+          "title": "Welcome to Sajjanpur",
+          "year": "2008",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my3v3vo42r6uzg-welcome-to-sajjanpur.jpg",
+          "trailerVideoId": "YcelmJar6o0",
+          "movieVideoId": "F_b6vJ0X67Y"
+        }
+      ]
+    },
     {
       "id": "my3v3vo4-auwjv7",
       "kind": "prepare",
@@ -8006,27 +8113,6 @@
           ]
         }
       ]
-    },
-    {
-      "id": "mxrlq9v9-8sshsu",
-      "kind": "prepare",
-      "startedAt": "2026-12-17T13:35:11.733Z",
-      "finishedAt": "2026-12-17T13:35:24.168Z",
-      "trigger": "workflow-dispatch",
-      "provider": "groq",
-      "model": "openai/gpt-oss-120b",
-      "targetPublishAt": "2026-12-18T02:30:00.000Z",
-      "status": "error",
-      "summary": {
-        "requested": 3,
-        "proposed": 0,
-        "accepted": 0,
-        "rejected": 0,
-        "published": 0,
-        "failed": 0
-      },
-      "providerError": "Planner returned no new usable titles.",
-      "items": []
     }
   ]
 }
