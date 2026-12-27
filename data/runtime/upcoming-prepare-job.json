@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-27T03:30:56.902Z",
   "now": "2026-12-27T03:30:56.902Z",
-  "updatedAt": "2026-12-27T03:34:46.548Z",
-  "expiresAt": "2026-12-27T03:54:46.548Z",
+  "updatedAt": "2026-12-27T03:34:51.726Z",
+  "expiresAt": "2026-12-27T03:54:51.726Z",
   "targetPublishAt": "2026-12-28T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 41,
       "accepted": 4,
-      "rejected": 5,
+      "rejected": 6,
       "published": 0,
       "failed": 0
     },
@@ -125,20 +125,19 @@
         "poster": "/api/artwork/posters/up-my5ajq4mtbh71f-bhaag-milkha-bhaag.jpg",
         "trailerVideoId": "WbblCMem1ME",
         "movieVideoId": "QDh14jv7mEg"
+      },
+      {
+        "title": "Baby",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Baby\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Baby\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Baby",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Guardian Force",
       "year": "",
@@ -1228,7 +1227,8 @@
     "taarezameenpar",
     "jabwemet",
     "ghajini",
-    "bhaagmilkhabhaag"
+    "bhaagmilkhabhaag",
+    "baby"
   ],
   "accepted": [
     {
