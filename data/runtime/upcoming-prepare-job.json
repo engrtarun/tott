@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-27T03:30:56.902Z",
   "now": "2026-12-27T03:30:56.902Z",
-  "updatedAt": "2026-12-27T03:34:53.832Z",
-  "expiresAt": "2026-12-27T03:54:53.832Z",
+  "updatedAt": "2026-12-27T03:34:56.227Z",
+  "expiresAt": "2026-12-27T03:54:56.227Z",
   "targetPublishAt": "2026-12-28T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 41,
       "accepted": 4,
-      "rejected": 6,
+      "rejected": 7,
       "published": 0,
       "failed": 0
     },
@@ -133,6 +133,18 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Baby\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Guardian Force",
+        "year": "2006",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie 4fjBIT3lCM8: runtime 105m is 76% of the verified 139m film runtime",
+        "failures": [
+          "movie 4fjBIT3lCM8: runtime 105m is 76% of the verified 139m film runtime",
+          "movie cR_Qo9IBr_M: upload title has no explicit Full Movie marker; runtime 5m is too short for a feature film (>=45m required); runtime 5m is 3% of the verified 139m film runtime; no Hindi title/description/audio signal for Korean / English pick",
+          "movie -eWZlecQ6cU: upload title has no explicit Full Movie marker; runtime 4m is too short for a feature film (>=45m required); runtime 4m is 3% of the verified 139m film runtime; no Hindi title/description/audio signal for Korean / English pick"
+        ],
+        "trailerVideoId": "eWJdR56D2sA"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1581,55 +1593,7 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Guardian Force",
-      "year": "",
-      "description": "",
-      "language": "Korean",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Korean"
-      ]
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "Guardian Force",
-      "year": "2006",
-      "description": "The Guardian is a 2006 American action-adventure drama film directed by Andrew Davis. The film stars Kevin Costner and Ashton Kutcher. The title of the film refers to a legendary figure within the film which protects people lost at sea: \"the Guardian\". The film focuses on the United States Coast Guard and their…",
-      "language": "Korean",
-      "genre": "| length =",
-      "quality": "HD",
-      "tags": [
-        "Korean"
-      ],
-      "director": "Andrew Davis"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "The Guardian",
-      "year": "2006",
-      "runtimeMinutes": 139,
-      "director": "Andrew Davis",
-      "overview": "The Guardian is a 2006 American action-adventure drama film directed by Andrew Davis. The film stars Kevin Costner and Ashton Kutcher. The title of the film refers to a legendary figure within the film which protects people lost at sea: \"the Guardian\". The film focuses on the United States Coast Guard and their…",
-      "language": "English",
-      "genre": "| length =",
-      "url": "https://en.wikipedia.org/wiki/The_Guardian_(2006_film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/a6/The_Guardian_%282006_film%29_promotional_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "eWJdR56D2sA",
-        "title": "Angel wars guardian force￼￼/the messengers double feature DVD trailer spring 2009 ￼",
-        "channel": "Brendenthesproutfan66k!",
-        "durationSeconds": 116,
-        "score": 105
-      },
-      "description": ""
-    }
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
