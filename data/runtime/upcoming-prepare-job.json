@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-27T03:30:56.902Z",
   "now": "2026-12-27T03:30:56.902Z",
-  "updatedAt": "2026-12-27T03:51:02.043Z",
-  "expiresAt": "2026-12-27T04:11:02.043Z",
+  "updatedAt": "2026-12-27T03:51:04.727Z",
+  "expiresAt": "2026-12-27T04:11:04.727Z",
   "targetPublishAt": "2026-12-28T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 41,
       "accepted": 6,
-      "rejected": 32,
+      "rejected": 33,
       "published": 0,
       "failed": 0
     },
@@ -407,20 +407,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"अलीगढ़ - Aligarh /8K\" (2016) on Wikipedia"
         ]
+      },
+      {
+        "title": "Avatar 3",
+        "year": "2025",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Avatar 3\" (2025) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Avatar 3\" (2025) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Avatar 3",
-      "year": "2025",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Mutiny",
       "year": "2026",
@@ -1266,7 +1266,8 @@
     "raazreboot2016",
     "24timestory",
     "housefull3",
-    "अलीगढ़aligarh8k"
+    "अलीगढ़aligarh8k",
+    "avatar3"
   ],
   "accepted": [
     {
