@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-27T03:30:56.902Z",
   "now": "2026-12-27T03:30:56.902Z",
-  "updatedAt": "2026-12-27T03:33:21.864Z",
-  "expiresAt": "2026-12-27T03:53:21.864Z",
+  "updatedAt": "2026-12-27T03:33:23.681Z",
+  "expiresAt": "2026-12-27T03:53:23.681Z",
   "targetPublishAt": "2026-12-28T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 0,
-      "accepted": 1,
+      "accepted": 2,
       "rejected": 5,
       "published": 0,
       "failed": 0
@@ -98,6 +98,15 @@
         ],
         "trailerVideoId": "tn_2Ie_jtX8",
         "movieVideoId": "KX6xaWY99wQ"
+      },
+      {
+        "title": "Jab We Met",
+        "year": "2007",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 115) and free/embeddable full movie (138m, score 100)",
+        "poster": "/api/artwork/posters/up-my5ajq4mtbh71f-jab-we-met.jpg",
+        "trailerVideoId": "BFzT-hQDreM",
+        "movieVideoId": "jf2gOSORoqU"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -942,6 +951,57 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-my5ajq4mtbh71f-jab-we-met",
+      "title": "Jab We Met",
+      "year": "2007",
+      "description": "Jab We Met (transl. When We Met) is a 2007 Indian Hindi-language romantic comedy film written and directed by Imtiaz Ali and produced by Dhilin Mehta under his banner Shree Ashtavinayak Cine Vision. The film stars Shahid Kapoor and Kareena Kapoor with Tarun Arora, Saumya Tandon, and Dara Singh in supporting roles.…",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Imtiaz Ali",
+      "stars": "Kareena Kapoor Shahid Kapoor",
+      "poster": "/api/artwork/posters/up-my5ajq4mtbh71f-jab-we-met.jpg",
+      "trailerVideoId": "BFzT-hQDreM",
+      "movieVideoId": "jf2gOSORoqU",
+      "publishAt": "2026-12-28T02:30:00.000Z",
+      "preparedAt": "2026-12-27T03:30:56.902Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my5ajq4mtbh71f-jab-we-met.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (294x306)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/9/9f/Jab_We_Met_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "BFzT-hQDreM",
+          "title": "Jab We Met | Bollywood Movie | Trailer",
+          "channel": "Toffee",
+          "durationSeconds": 48,
+          "score": 115
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "jf2gOSORoqU",
+          "title": "Jab We Met | Full Movie | Kareena Kapoor | Shahid Kapoor | Bollywood Movie",
+          "channel": "Shemaroo",
+          "durationSeconds": 8309,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1084,71 +1144,13 @@
     "YcelmJar6o0",
     "F_b6vJ0X67Y",
     "iiASLxg4FMs",
-    "4FLCl1XLlF4"
+    "4FLCl1XLlF4",
+    "BFzT-hQDreM",
+    "jf2gOSORoqU"
   ],
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Jab We Met",
-      "year": "2007",
-      "description": "A depressed businessman meets a free‑spirited girl on a train, leading to an unexpected adventure.",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Imtiaz Ali",
-      "stars": "Shahid Kapoor, Kareena Kapoor"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Jab We Met",
-      "year": "2007",
-      "description": "Jab We Met (transl. When We Met) is a 2007 Indian Hindi-language romantic comedy film written and directed by Imtiaz Ali and produced by Dhilin Mehta under his banner Shree Ashtavinayak Cine Vision. The film stars Shahid Kapoor and Kareena Kapoor with Tarun Arora, Saumya Tandon, and Dara Singh in supporting roles.…",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Imtiaz Ali",
-      "stars": "Kareena Kapoor Shahid Kapoor"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Jab We Met",
-      "year": "2007",
-      "runtimeMinutes": 142,
-      "director": "Imtiaz Ali",
-      "stars": "Kareena Kapoor Shahid Kapoor",
-      "overview": "Jab We Met (transl. When We Met) is a 2007 Indian Hindi-language romantic comedy film written and directed by Imtiaz Ali and produced by Dhilin Mehta under his banner Shree Ashtavinayak Cine Vision. The film stars Shahid Kapoor and Kareena Kapoor with Tarun Arora, Saumya Tandon, and Dara Singh in supporting roles.…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Jab_We_Met",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/9f/Jab_We_Met_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "BFzT-hQDreM",
-        "title": "Jab We Met | Bollywood Movie | Trailer",
-        "channel": "Toffee",
-        "durationSeconds": 48,
-        "score": 115
-      },
-      "description": "হঠাৎ ট্রেনে দেখা থেকে শুরু জীবন পাল্টে দেওয়া এক অ্যাডভেঞ্চার। আদিত্যের বিষণ্ন জীবনে খুশির হওয়া বয়ে আনলো গীত। কিন্তু গীতের জীবনে কী শেষমেশ কষ্টই কষ্ট হবে নাকি হবে মজাই মজা? দেখুন শহীদ কাপুর ও কারিনা কাপুর অভিনীত বলিউডের সাড়া জাগানো রোমান্টিক মুভি 'জাব উই মেট', এখন টফি-তে!\n\n#toffee #movies #bollywoodmovies #movietime #jabwemet #romance #shahidkapoor #kareenakapoor #dekhbebangladesh"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "jf2gOSORoqU",
-        "title": "Jab We Met | Full Movie | Kareena Kapoor | Shahid Kapoor | Bollywood Movie",
-        "channel": "Shemaroo",
-        "durationSeconds": 8309,
-        "score": 100
-      },
-      "minutes": 138
-    },
-    "itemId": "up-my5ajq4mtbh71f-jab-we-met"
-  },
+  "pending": null,
   "phase": "candidates"
 }
