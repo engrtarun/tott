@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-27T03:30:56.902Z",
   "now": "2026-12-27T03:30:56.902Z",
-  "updatedAt": "2026-12-27T03:35:10.356Z",
-  "expiresAt": "2026-12-27T03:55:10.356Z",
+  "updatedAt": "2026-12-27T03:35:12.671Z",
+  "expiresAt": "2026-12-27T03:55:12.671Z",
   "targetPublishAt": "2026-12-28T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -203,15 +203,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Ustad Hotel",
-      "year": "2012",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "The Extraction",
       "year": "2026",
@@ -1229,7 +1220,8 @@
     "hatestorybollywood",
     "bosskoreanmoviein",
     "2035battleship",
-    "newchinesemovies2024"
+    "newchinesemovies2024",
+    "ustadhotel"
   ],
   "accepted": [
     {
@@ -1592,7 +1584,52 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Ustad Hotel",
+      "year": "2012",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Ustad Hotel",
+      "year": "2012",
+      "description": "Ustad Hotel is a 2012 Indian Malayalam-language drama film directed by Anwar Rasheed, written by Anjali Menon and produced by Listin Stephen. The film stars Dulquer Salmaan, Thilakan and Nithya Menen with Siddique, Mamukkoya, and Lena in supporting roles, along with Asif Ali and Jishnu in cameo roles. The film…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Anwar Rasheed",
+      "stars": "Dulquer Salmaan Thilakan Nithya Menen"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Ustad Hotel",
+      "year": "2012",
+      "runtimeMinutes": 150,
+      "director": "Anwar Rasheed",
+      "stars": "Dulquer Salmaan Thilakan Nithya Menen",
+      "overview": "Ustad Hotel is a 2012 Indian Malayalam-language drama film directed by Anwar Rasheed, written by Anjali Menon and produced by Listin Stephen. The film stars Dulquer Salmaan, Thilakan and Nithya Menen with Siddique, Mamukkoya, and Lena in supporting roles, along with Asif Ali and Jishnu in cameo roles. The film features…",
+      "language": "Malayalam",
+      "url": "https://en.wikipedia.org/wiki/Ustad_Hotel",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/64/Ustad_Hotel_%282012%29_-_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "rhfVeDnd7-M",
+        "title": "Ustad Hotel Official Trailer",
+        "channel": "Dulquer Salmaan",
+        "durationSeconds": 102,
+        "score": 110
+      },
+      "description": "Ustad Hotel  is a 2012 Indian drama film written by Anjali Menon and directed by Anwar Rasheed. It stars Dulquer Salmaan, Nithya Menon and Thilakan in the lead roles ."
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
