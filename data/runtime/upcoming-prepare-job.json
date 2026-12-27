@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-27T03:30:56.902Z",
   "now": "2026-12-27T03:30:56.902Z",
-  "updatedAt": "2026-12-27T03:46:32.785Z",
-  "expiresAt": "2026-12-27T04:06:32.785Z",
+  "updatedAt": "2026-12-27T03:46:35.268Z",
+  "expiresAt": "2026-12-27T04:06:35.268Z",
   "targetPublishAt": "2026-12-28T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1655,7 +1655,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Sarkar Raj",
       "year": "2008",
@@ -1688,7 +1688,19 @@
         "score": 105
       },
       "description": "#Bhojpuri_Song #Video_Song #Bhojpuri_Video Subscribe Now:- http://goo.gl/ip2lbk\n–––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––\n♪ Now Available on ♪ \nGaana  :  https://gaana.com/album/sarkar-raj-bhojpuri\nHungama : http://www.hungama.com/album/sarkar-raj/22583800/\nSaavn :  https://www.saavn.com/s/album/bhojpuri/Sarkar-Raj-2016/9U8QJUkn5P0_\nWynk Music : https://wynk.in/music/album/Sarkar-Raj-(2016)/hu_22583800\niTunes : https://itunes.apple.com/in/album/sarkar-raj-origin"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "diFOfc56iRo",
+        "title": "Sarkar Raj (2008) Full Hindi Movie (4K) Amitabh Bachchan, Abhishek Bachchan & Aishwarya Rai Bachchan",
+        "channel": "Ultra Movie Parlour",
+        "durationSeconds": 7660,
+        "score": 100
+      },
+      "minutes": 128
+    },
+    "itemId": "up-my5ajq4mtbh71f-sarkar-raj"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
