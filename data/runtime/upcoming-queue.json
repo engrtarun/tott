@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T02:30:57.915Z",
+  "updatedAt": "2026-12-27T04:19:52.943Z",
   "settings": {
     "autoPrepare": true,
     "autoPublish": true,
@@ -3690,9 +3690,637 @@
       },
       "publishedAt": "2026-12-27T02:30:55.981Z",
       "publishedMovieId": "up-my3v3vo42r6uzg-welcome-to-sajjanpur"
+    },
+    {
+      "id": "up-my5ajq4mtbh71f-mujhse-dosti-karoge",
+      "title": "Mujhse Dosti Karoge!",
+      "year": "2002",
+      "description": "Mujhse Dosti Karoge! (transl. Will You Be My Friend!) is a 2002 Indian Hindi-language romantic comedy drama film written and directed by Kunal Kohli in his directorial debut, and produced by Yash Chopra under the Yash Raj Films banner. The film stars Hrithik Roshan, Rani Mukerji, Kareena Kapoor, and Uday Chopra. Set…",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Kunal Kohli",
+      "stars": "Hrithik Roshan, Rani Mukerji, Kareena Kapoor",
+      "poster": "/api/artwork/posters/up-my5ajq4mtbh71f-mujhse-dosti-karoge.jpg",
+      "trailerVideoId": "iiASLxg4FMs",
+      "movieVideoId": "4FLCl1XLlF4",
+      "publishAt": "2026-12-28T02:30:00.000Z",
+      "preparedAt": "2026-12-27T03:30:56.902Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my5ajq4mtbh71f-mujhse-dosti-karoge.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from imdb reference (300x400)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://m.media-amazon.com/images/M/MV5BNzQwZjA4YzgtMDI4Zi00Y2Q4LThjYmYtZTVhMGRhMGU5MzU5XkEyXkFqcGc@._V1_.jpg"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "iiASLxg4FMs",
+          "title": "Mujhse Dosti Karoge | Official Trailer | Hrithik Roshan | Kareena Kapoor | Rani Mukerji",
+          "channel": "YRF",
+          "durationSeconds": 61,
+          "score": 120
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "4FLCl1XLlF4",
+          "title": "Mujhse Dosti Karoge | Full Movie | Hrithik Roshan | Kareena Kapoor K | Rani Mukherjee | Uday Chopra",
+          "channel": "Official_jigyanshu",
+          "durationSeconds": 9251,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-my5ajq4mtbh71f-jab-we-met",
+      "title": "Jab We Met",
+      "year": "2007",
+      "description": "Jab We Met (transl. When We Met) is a 2007 Indian Hindi-language romantic comedy film written and directed by Imtiaz Ali and produced by Dhilin Mehta under his banner Shree Ashtavinayak Cine Vision. The film stars Shahid Kapoor and Kareena Kapoor with Tarun Arora, Saumya Tandon, and Dara Singh in supporting roles.…",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Imtiaz Ali",
+      "stars": "Kareena Kapoor Shahid Kapoor",
+      "poster": "/api/artwork/posters/up-my5ajq4mtbh71f-jab-we-met.jpg",
+      "trailerVideoId": "BFzT-hQDreM",
+      "movieVideoId": "jf2gOSORoqU",
+      "publishAt": "2026-12-28T02:30:00.000Z",
+      "preparedAt": "2026-12-27T03:30:56.902Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my5ajq4mtbh71f-jab-we-met.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (294x306)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/9/9f/Jab_We_Met_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "BFzT-hQDreM",
+          "title": "Jab We Met | Bollywood Movie | Trailer",
+          "channel": "Toffee",
+          "durationSeconds": 48,
+          "score": 115
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "jf2gOSORoqU",
+          "title": "Jab We Met | Full Movie | Kareena Kapoor | Shahid Kapoor | Bollywood Movie",
+          "channel": "Shemaroo",
+          "durationSeconds": 8309,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-my5ajq4mtbh71f-ghajini",
+      "title": "Ghajini",
+      "year": "2008",
+      "description": "Ghajini (pronounced [ɡədʒniː]) is a 2008 Indian Hindi-language psychological action thriller film directed by A. R. Murugadoss (in his Hindi film debut) from a screenplay by Murugadoss and Aamir Khan. A remake of Murugadoss' 2005 Tamil film of the same name, it stars Khan, Asin, Jiah Khan and Pradeep Rawat. In the…",
+      "language": "Hindi",
+      "genre": "Thriller",
+      "quality": "1080p",
+      "tags": [],
+      "director": "A R Murugadoss",
+      "stars": "{{plainlist| * Aamir Khan * Asin * Jiah Khan * Pradeep Rawat",
+      "poster": "/api/artwork/posters/up-my5ajq4mtbh71f-ghajini.jpg",
+      "trailerVideoId": "_I0xx8Oj3Ww",
+      "movieVideoId": "1heSGaIFaVc",
+      "publishAt": "2026-12-28T02:30:00.000Z",
+      "preparedAt": "2026-12-27T03:30:56.902Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my5ajq4mtbh71f-ghajini.jpg",
+          "source": "imdb",
+          "note": "official imdb 791x1024 portrait poster (quality 70/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 791,
+          "height": 1024,
+          "reference": "https://m.media-amazon.com/images/M/MV5BMjk3ZmQyYjAtZTgwZS00YjliLTljZmEtMDU1Nzk1Y2NhYmRlXkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "_I0xx8Oj3Ww",
+          "title": "Official Ghajini Trailer (Hindi 2008)",
+          "channel": "Indian Movie Trailers",
+          "durationSeconds": 87,
+          "score": 120
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "1heSGaIFaVc",
+          "title": "Ghajini - Full Movie | Suriya | Asin | Nayantara | A.R. Murugadoss | Harris Jayaraj | HD 1080p",
+          "channel": "Khafa Entertainment",
+          "durationSeconds": 10387,
+          "score": 92
+        }
+      }
+    },
+    {
+      "id": "up-my5ajq4mtbh71f-bhaag-milkha-bhaag",
+      "title": "Bhaag Milkha Bhaag",
+      "year": "2013",
+      "description": "Bhaag Milkha Bhaag (transl. Run, Milkha, Run) is a 2013 Indian Hindi-language biographical sports drama film directed by Rakeysh Omprakash Mehra, written by lyricist Prasoon Joshi, and produced by Viacom 18 Motion Pictures in association with Rajiv Tandon and editor P.S. Bharathi under the ROMP Pictures banner. Based…",
+      "language": "Hindi",
+      "genre": "Biography",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Rakeysh Omprakash Mehra",
+      "stars": "Farhan Akhtar",
+      "poster": "/api/artwork/posters/up-my5ajq4mtbh71f-bhaag-milkha-bhaag.jpg",
+      "trailerVideoId": "WbblCMem1ME",
+      "movieVideoId": "QDh14jv7mEg",
+      "publishAt": "2026-12-28T02:30:00.000Z",
+      "preparedAt": "2026-12-27T03:30:56.902Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my5ajq4mtbh71f-bhaag-milkha-bhaag.jpg",
+          "source": "imdb",
+          "note": "official imdb 1500x2167 portrait poster (quality 82/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 1500,
+          "height": 2167,
+          "reference": "https://m.media-amazon.com/images/M/MV5BMTY1Nzg4MjcwN15BMl5BanBnXkFtZTcwOTc1NTk1OQ@@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "WbblCMem1ME",
+          "title": "Bhaag Milkha Bhaag - Official Trailer 2013",
+          "channel": "ROMP Pictures (Rakeysh Omprakash Mehra Pictures Pvt. Ltd.)",
+          "durationSeconds": 199,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "QDh14jv7mEg",
+          "title": "Bhaag Milkha Bhaag Full Movie | The Story of Milkha Singh | Bollywood Hit | Sport Movie",
+          "channel": "Star Studios Premiere",
+          "durationSeconds": 11256,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-my5ajq4mtbh71f-ustad-hotel",
+      "title": "Ustad Hotel",
+      "year": "2012",
+      "description": "Ustad Hotel is a 2012 Indian Malayalam-language drama film directed by Anwar Rasheed, written by Anjali Menon and produced by Listin Stephen. The film stars Dulquer Salmaan, Thilakan and Nithya Menen with Siddique, Mamukkoya, and Lena in supporting roles, along with Asif Ali and Jishnu in cameo roles. The film…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Anwar Rasheed",
+      "stars": "Dulquer Salmaan Thilakan Nithya Menen",
+      "poster": "/api/artwork/posters/up-my5ajq4mtbh71f-ustad-hotel.jpg",
+      "trailerVideoId": "rhfVeDnd7-M",
+      "movieVideoId": "2CzI_Nv-zy0",
+      "publishAt": "2026-12-28T02:30:00.000Z",
+      "preparedAt": "2026-12-27T03:30:56.902Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my5ajq4mtbh71f-ustad-hotel.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from imdb reference (566x755)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://m.media-amazon.com/images/M/MV5BNTU2MzI3ZTMtNjRjOC00ZDBmLTkxYzctZjZjOTk2YTQxNTJlXkEyXkFqcGc@._V1_.jpg"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "rhfVeDnd7-M",
+          "title": "Ustad Hotel Official Trailer",
+          "channel": "Dulquer Salmaan",
+          "durationSeconds": 102,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "2CzI_Nv-zy0",
+          "title": "Ustad Hotel | New Hindi Dub Full Movie 4K | Dulquer Salmaan, Thilakan, Nithya Menen | Anwar Rasheed",
+          "channel": "StudioPrime X",
+          "durationSeconds": 9014,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-my5ajq4mtbh71f-suzume",
+      "title": "Suzume",
+      "year": "2022",
+      "description": "Suzume (Japanese: すずめの戸締まり, Hepburn: Suzume no Tojimari; lit. 'Suzume's Locking Up') is a 2022 Japanese animated coming-of-age fantasy adventure film written and directed by Makoto Shinkai. It follows seventeen-year-old high school girl Suzume Iwato and young stranger Souta Munakata, who team up to prevent a series of…",
+      "language": "Japanese",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Makoto Shinkai",
+      "poster": "/api/artwork/posters/up-my5ajq4mtbh71f-suzume.jpg",
+      "trailerVideoId": "JXw2SITAr4Q",
+      "movieVideoId": "Sm29OFWF8eE",
+      "publishAt": "2026-12-28T02:30:00.000Z",
+      "preparedAt": "2026-12-27T03:30:56.902Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my5ajq4mtbh71f-suzume.jpg",
+          "source": "imdb",
+          "note": "official imdb 1080x1620 portrait poster (quality 82/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 1080,
+          "height": 1620,
+          "reference": "https://m.media-amazon.com/images/M/MV5BODhkNDhmNzktODFmMC00NDZiLWEzN2UtY2YwYzgzYTVlMWZmXkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "JXw2SITAr4Q",
+          "title": "Suzume No Tojimari | Trailer | Hindi Dub",
+          "channel": "The Senmon Studio",
+          "durationSeconds": 148,
+          "score": 115
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "Sm29OFWF8eE",
+          "title": "Suzume The Movie Full Movie Hindi Dubbed 4k Resolution New Anime Movie",
+          "channel": "Movie Explained Recaped ",
+          "durationSeconds": 7286,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-my5ajq4mtbh71f-g-force",
+      "title": "G-Force",
+      "year": "2009",
+      "description": "G-Force is a 2009 American spy adventure comedy film produced by Walt Disney Pictures and Jerry Bruckheimer Films. Directed by Hoyt Yeatman in his directorial debut and written by Cormac and Marianne Wibberley with a story by Yeatman, who worked in the area of visual effects alongside co-founding Dream Quest Images.…",
+      "language": "English",
+      "genre": "Film Soundtrack",
+      "quality": "HD",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "Hoyt H. Yeatman Jr.",
+      "poster": "/api/artwork/posters/up-my5ajq4mtbh71f-g-force.jpg",
+      "trailerVideoId": "15nsQNJHWgs",
+      "movieVideoId": "BD7Chi3LASo",
+      "publishAt": "2026-12-28T02:30:00.000Z",
+      "preparedAt": "2026-12-27T03:30:56.902Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my5ajq4mtbh71f-g-force.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (252x394)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/f/f5/G-Force_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "15nsQNJHWgs",
+          "title": "\"GForce\" - Official Trailer [HQ]",
+          "channel": "watchCulturetainment",
+          "durationSeconds": 153,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "BD7Chi3LASo",
+          "title": "G-Force (2009) Full Movie Hindi Dubbed | Action Comedy Adventure | Hollywood Movie Hindi",
+          "channel": "SCARY_MOVIES_90",
+          "durationSeconds": 4810,
+          "score": 97
+        }
+      }
+    },
+    {
+      "id": "up-my5ajq4mtbh71f-shivaay",
+      "title": "Shivaay",
+      "year": "2016",
+      "description": "Shivaay is a 2016 Indian Hindi-language action thriller film directed and produced by Ajay Devgn under his banner Ajay Devgn Films from a story written by Sandeep Shrivastava. The film stars Devgn in the title role along with debutante actresses Sayyeshaa, Abigail Eames and Erika Kaar in lead roles. The film's…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Ajay Devgn",
+      "poster": "/api/artwork/posters/up-my5ajq4mtbh71f-shivaay.jpg",
+      "trailerVideoId": "poLjq0u4_5A",
+      "movieVideoId": "_7x7Ufb9GzY",
+      "publishAt": "2026-12-28T02:30:00.000Z",
+      "preparedAt": "2026-12-27T03:30:56.902Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my5ajq4mtbh71f-shivaay.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (230x307)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/a/a1/Ajay_Devgan%27s_Shivaay_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "poLjq0u4_5A",
+          "title": "Shivaay | Official Trailer | Ajay Devgn",
+          "channel": "Devgn Films",
+          "durationSeconds": 231,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "_7x7Ufb9GzY",
+          "title": "SHIVAAY (2016) HINDI FULL MOVIE [HD] | Ajay Devgn, Sayyeshaa, Girish Karnad | शिवाय (२०१६) फुल मूवी",
+          "channel": "NH Prime",
+          "durationSeconds": 9250,
+          "score": 100
+        }
+      }
     }
   ],
   "runs": [
+    {
+      "id": "my5ajq4m-xokksy",
+      "kind": "prepare",
+      "startedAt": "2026-12-27T03:30:56.902Z",
+      "finishedAt": "2026-12-27T04:19:51.019Z",
+      "trigger": "cron",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "targetPublishAt": "2026-12-28T02:30:00.000Z",
+      "status": "ok",
+      "summary": {
+        "requested": 8,
+        "proposed": 73,
+        "accepted": 8,
+        "rejected": 38,
+        "published": 0,
+        "failed": 0
+      },
+      "items": [
+        {
+          "title": "Kabhi Haan Kabhi Naa",
+          "year": "1993",
+          "action": "rejected",
+          "reason": "Asset gate rejected: wikipedia 270x363 ref (quality 46): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; poster URL is missing or not a safe https/local path",
+          "trailerVideoId": "XvsJd6tEyBE",
+          "movieVideoId": "CtTRJEmskpQ",
+          "failures": [
+            "wikipedia 270x363 ref (quality 46): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam",
+            "poster URL is missing or not a safe https/local path"
+          ]
+        },
+        {
+          "title": "Hum Dil De Chuke Sanam",
+          "year": "1999",
+          "action": "rejected",
+          "reason": "Asset gate rejected: wikipedia 264x376 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; poster URL is missing or not a safe https/local path",
+          "trailerVideoId": "woc3b6Leszs",
+          "movieVideoId": "n3YwHhKVYAM",
+          "failures": [
+            "wikipedia 264x376 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam",
+            "poster URL is missing or not a safe https/local path"
+          ]
+        },
+        {
+          "title": "Dil To Pagal Hai",
+          "year": "1997",
+          "action": "rejected",
+          "reason": "Asset gate rejected: imdb 300x400 ref (quality 52): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; wikipedia 259x385 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen b",
+          "trailerVideoId": "BdhPleFcEJ0",
+          "movieVideoId": "Z3lgDZ-latI",
+          "failures": [
+            "imdb 300x400 ref (quality 52): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; wikipedia 259x385 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam",
+            "poster URL is missing or not a safe https/local path"
+          ]
+        },
+        {
+          "title": "Dhoom 2",
+          "year": "2006",
+          "action": "rejected",
+          "reason": "Asset gate rejected: wikipedia 270x371 ref (quality 58): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; imdb 300x400 ref (quality 52): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen b",
+          "trailerVideoId": "oRIIeyIa6nE",
+          "movieVideoId": "jddCTGpyTeU",
+          "failures": [
+            "wikipedia 270x371 ref (quality 58): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; imdb 300x400 ref (quality 52): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam",
+            "poster URL is missing or not a safe https/local path"
+          ]
+        },
+        {
+          "title": "Mujhse Dosti Karoge!",
+          "year": "2002",
+          "action": "scheduled",
+          "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 120) and free/embeddable full movie (154m, score 100)",
+          "poster": "/api/artwork/posters/up-my5ajq4mtbh71f-mujhse-dosti-karoge.jpg",
+          "trailerVideoId": "iiASLxg4FMs",
+          "movieVideoId": "4FLCl1XLlF4"
+        },
+        {
+          "title": "Taare Zameen Par",
+          "year": "2007",
+          "action": "rejected",
+          "reason": "Asset gate rejected: wikipedia 258x387 ref (quality 58): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; poster URL is missing or not a safe https/local path",
+          "trailerVideoId": "tn_2Ie_jtX8",
+          "movieVideoId": "KX6xaWY99wQ",
+          "failures": [
+            "wikipedia 258x387 ref (quality 58): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam",
+            "poster URL is missing or not a safe https/local path"
+          ]
+        },
+        {
+          "title": "Jab We Met",
+          "year": "2007",
+          "action": "scheduled",
+          "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 115) and free/embeddable full movie (138m, score 100)",
+          "poster": "/api/artwork/posters/up-my5ajq4mtbh71f-jab-we-met.jpg",
+          "trailerVideoId": "BFzT-hQDreM",
+          "movieVideoId": "jf2gOSORoqU"
+        },
+        {
+          "title": "Ghajini",
+          "year": "2008",
+          "action": "scheduled",
+          "reason": "Verified official portrait fallback poster (imdb 791x1024), trailer (score 120) and free/embeddable full movie (173m, score 92)",
+          "poster": "/api/artwork/posters/up-my5ajq4mtbh71f-ghajini.jpg",
+          "trailerVideoId": "_I0xx8Oj3Ww",
+          "movieVideoId": "1heSGaIFaVc"
+        },
+        {
+          "title": "Bhaag Milkha Bhaag",
+          "year": "2013",
+          "action": "scheduled",
+          "reason": "Verified official portrait fallback poster (imdb 1500x2167), trailer (score 110) and free/embeddable full movie (188m, score 100)",
+          "poster": "/api/artwork/posters/up-my5ajq4mtbh71f-bhaag-milkha-bhaag.jpg",
+          "trailerVideoId": "WbblCMem1ME",
+          "movieVideoId": "QDh14jv7mEg"
+        },
+        {
+          "title": "Baby",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Baby\" on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Baby\" on Wikipedia"
+          ]
+        },
+        {
+          "title": "Guardian Force",
+          "year": "2006",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie 4fjBIT3lCM8: runtime 105m is 76% of the verified 139m film runtime",
+          "trailerVideoId": "eWJdR56D2sA",
+          "failures": [
+            "movie 4fjBIT3lCM8: runtime 105m is 76% of the verified 139m film runtime",
+            "movie cR_Qo9IBr_M: upload title has no explicit Full Movie marker; runtime 5m is too short for a feature film (>=45m required); runtime 5m is 3% of the verified 139m film runtime; no Hindi title/description/audio signal for Korean / English pick",
+            "movie -eWZlecQ6cU: upload title has no explicit Full Movie marker; runtime 4m is too short for a feature film (>=45m required); runtime 4m is 3% of the verified 139m film runtime; no Hindi title/description/audio signal for Korean / English pick"
+          ]
+        },
+        {
+          "title": "Mission: Save the Hostage",
+          "year": "2026",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Mission: Save the Hostage\" (2026) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Mission: Save the Hostage\" (2026) on Wikipedia"
+          ]
+        },
+        {
+          "title": "Fights Break Sphere",
+          "year": "2025",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Fights Break Sphere\" (2025) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Fights Break Sphere\" (2025) on Wikipedia"
+          ]
+        },
+        {
+          "title": "Hate Story Bollywood",
+          "year": "2012",
+          "action": "rejected",
+          "reason": "Trailer not verified: no matching trailer found on YouTube",
+          "failures": [
+            "no matching trailer found on YouTube"
+          ]
+        },
+        {
+          "title": "BOSS Korean Movie in",
+          "year": "2025",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"BOSS Korean Movie in\" (2025) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"BOSS Korean Movie in\" (2025) on Wikipedia"
+          ]
+        },
+        {
+          "title": "2035 Battleship",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"2035 Battleship\" on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"2035 Battleship\" on Wikipedia"
+          ]
+        },
+        {
+          "title": "New chinese movies 2024",
+          "year": "2024",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"New chinese movies 2024\" (2024) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"New chinese movies 2024\" (2024) on Wikipedia"
+          ]
+        },
+        {
+          "title": "Ustad Hotel",
+          "year": "2012",
+          "action": "scheduled",
+          "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 110) and free/embeddable full movie (150m, score 100)",
+          "poster": "/api/artwork/posters/up-my5ajq4mtbh71f-ustad-hotel.jpg",
+          "trailerVideoId": "rhfVeDnd7-M",
+          "movieVideoId": "2CzI_Nv-zy0"
+        },
+        {
+          "title": "The Extraction",
+          "year": "2026",
+          "action": "rejected",
+          "reason": "Web check failed: release year mismatch: planner said 2026, web says 2015 (wikipedia-en)",
+          "failures": [
+            "release year mismatch: planner said 2026, web says 2015 (wikipedia-en)"
+          ]
+        },
+        {
+          "title": "Quick Acting",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Quick Acting\" on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Quick Acting\" on Wikipedia"
+          ]
+        }
+      ]
+    },
     {
       "id": "my58ejn1-isqvj2",
       "kind": "publish",
@@ -7989,130 +8617,6 @@
       },
       "providerError": "Planner returned no new usable titles.",
       "items": []
-    },
-    {
-      "id": "mxrnvjcl-hlefvz",
-      "kind": "prepare",
-      "startedAt": "2026-12-17T14:35:16.533Z",
-      "finishedAt": "2026-12-17T14:35:37.420Z",
-      "trigger": "workflow-dispatch",
-      "provider": "groq",
-      "model": "openai/gpt-oss-120b",
-      "targetPublishAt": "2026-12-18T02:30:00.000Z",
-      "status": "error",
-      "summary": {
-        "requested": 3,
-        "proposed": 7,
-        "accepted": 0,
-        "rejected": 7,
-        "published": 0,
-        "failed": 0
-      },
-      "providerError": "No proposed title passed free/embeddable trailer + movie + 9:16 poster verification.",
-      "items": [
-        {
-          "title": "Shree 420",
-          "year": "1955",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer HLrNsz5kp2w: published in 2018, outside the 1954–1956 release window",
-          "failures": [
-            "trailer HLrNsz5kp2w: published in 2018, outside the 1954–1956 release window",
-            "trailer bzJkq0j_3rQ: published in 2022, outside the 1954–1956 release window",
-            "trailer ksR_EWF4-Go: published in 2021, outside the 1954–1956 release window",
-            "trailer xyB7zKsevd0: published in 2023, outside the 1954–1956 release window",
-            "trailer fYH0DXf1hpc: published in 2022, outside the 1954–1956 release window",
-            "trailer uh-1ejrbCJs: published in 2025, outside the 1954–1956 release window",
-            "trailer Ka2RgWjsz50: published in 2025, outside the 1954–1956 release window",
-            "trailer MlIqezvqgUE: duration is too short to be a trailer; published in 2025, outside the 1954–1956 release window"
-          ]
-        },
-        {
-          "title": "Chandrawal",
-          "year": "1984",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer 4yKrLzft5HM: title does not identify a trailer; duration is too short to be a trailer; published in 2025, outside the 1983–1985 release window",
-          "failures": [
-            "trailer 4yKrLzft5HM: title does not identify a trailer; duration is too short to be a trailer; published in 2025, outside the 1983–1985 release window",
-            "trailer imuI6K_VqB4: title does not identify a trailer; published in 2019, outside the 1983–1985 release window",
-            "trailer _sB6be7GFi4: published in 2012, outside the 1983–1985 release window",
-            "trailer g0W46uMc0RQ: title does not identify a trailer; published in 2012, outside the 1983–1985 release window"
-          ]
-        },
-        {
-          "title": "Night of the Living Dead",
-          "year": "1968",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer o7xO_ciIEeA: published in 2018, outside the 1967–1969 release window",
-          "failures": [
-            "trailer o7xO_ciIEeA: published in 2018, outside the 1967–1969 release window",
-            "trailer pd5a0gs-UCQ: published in 2018, outside the 1967–1969 release window",
-            "trailer V5XwrRFP7Zw: published in 2018, outside the 1967–1969 release window",
-            "trailer 6OyMC_EYPnU: published in 2026, outside the 1967–1969 release window",
-            "trailer QatjnHgAK0g: published in 2026, outside the 1967–1969 release window",
-            "trailer bZw-7qdFJe8: published in 2026, outside the 1967–1969 release window",
-            "trailer fVsbPBAWCGY: published in 2019, outside the 1967–1969 release window",
-            "trailer 6TNx_-zIbB4: title does not identify a trailer; duration is too long to be a trailer; published in 2023, outside the 1967–1969 release window"
-          ]
-        },
-        {
-          "title": "Thillana Mohanambal",
-          "year": "1968",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer VtorUpP9oEw: published in 2018, outside the 1967–1969 release window",
-          "failures": [
-            "trailer VtorUpP9oEw: published in 2018, outside the 1967–1969 release window",
-            "trailer 6qlLxiuqncA: title does not identify a trailer; duration is too short to be a trailer; published in 2024, outside the 1967–1969 release window",
-            "trailer 3Qgq5E-_F0w: title does not identify a trailer; published in 2024, outside the 1967–1969 release window",
-            "trailer OGCB4SdAKxY: title does not identify a trailer; duration is too short to be a trailer; published in 2024, outside the 1967–1969 release window",
-            "trailer TO29WUR5EXI: title does not identify a trailer; published in 2021, outside the 1967–1969 release window",
-            "trailer H6iB-kC5y8g: title does not identify a trailer; published in 2024, outside the 1967–1969 release window",
-            "trailer pe0OqWoWQtk: title does not identify a trailer; published in 2024, outside the 1967–1969 release window",
-            "trailer Eaxcd_z6bXw: title does not identify a trailer; published in 2026, outside the 1967–1969 release window"
-          ]
-        },
-        {
-          "title": "Madhumati",
-          "year": "1958",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer E2Yk8yfK2aY: published in 2025, outside the 1957–1959 release window",
-          "failures": [
-            "trailer E2Yk8yfK2aY: published in 2025, outside the 1957–1959 release window",
-            "trailer JXQ-Uh1fZrg: title does not identify a trailer; published in 2024, outside the 1957–1959 release window",
-            "trailer nglGw1kv_54: title does not identify a trailer; published in 2023, outside the 1957–1959 release window",
-            "trailer n9p34i1oFqQ: title does not identify a trailer; published in 2025, outside the 1957–1959 release window",
-            "trailer GbjPUaJB2Ho: title does not identify a trailer; duration is too long to be a trailer; published in 2015, outside the 1957–1959 release window",
-            "trailer LmkCCVLTVTs: published in 2026, outside the 1957–1959 release window",
-            "trailer EkVjSLkyiyc: published in 2013, outside the 1957–1959 release window",
-            "trailer n7aWs__1Y1E: published in 2023, outside the 1957–1959 release window"
-          ]
-        },
-        {
-          "title": "Maa Bhoomi",
-          "year": "1979",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer 81JyB-OUSpI: title does not identify a trailer; duration is too long to be a trailer; published in 2020, outside the 1978–1980 release window",
-          "failures": [
-            "trailer 81JyB-OUSpI: title does not identify a trailer; duration is too long to be a trailer; published in 2020, outside the 1978–1980 release window",
-            "trailer fd5CEzneqGU: title does not identify a trailer; duration is too short to be a trailer; published in 2021, outside the 1978–1980 release window"
-          ]
-        },
-        {
-          "title": "Kummatty",
-          "year": "1979",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer cRo8QTdrNPU: published in 2021, outside the 1978–1980 release window",
-          "failures": [
-            "trailer cRo8QTdrNPU: published in 2021, outside the 1978–1980 release window",
-            "trailer IIKHw8epPQ0: published in 2022, outside the 1978–1980 release window",
-            "trailer cAfaGlRX8Eg: published in 2020, outside the 1978–1980 release window",
-            "trailer W9dECzwS-oE: title does not identify a trailer; duration is too long to be a trailer; published in 2020, outside the 1978–1980 release window",
-            "trailer bxxSZgyMcJ4: title does not identify a trailer; published in 2026, outside the 1978–1980 release window",
-            "trailer INu8r9BTQrY: published in 2023, outside the 1978–1980 release window",
-            "trailer NfOK4iMv-To: title does not identify a trailer; published in 2022, outside the 1978–1980 release window",
-            "trailer aVFsfUX7D0g: title does not identify a trailer; published in 2026, outside the 1978–1980 release window"
-          ]
-        }
-      ]
     }
   ]
 }
