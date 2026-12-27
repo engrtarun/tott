@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-27T03:30:56.902Z",
   "now": "2026-12-27T03:30:56.902Z",
-  "updatedAt": "2026-12-27T03:49:20.382Z",
-  "expiresAt": "2026-12-27T04:09:20.382Z",
+  "updatedAt": "2026-12-27T03:49:51.727Z",
+  "expiresAt": "2026-12-27T04:09:51.727Z",
   "targetPublishAt": "2026-12-28T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 41,
       "accepted": 6,
-      "rejected": 26,
+      "rejected": 27,
       "published": 0,
       "failed": 0
     },
@@ -351,20 +351,20 @@
           "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
           "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
         ]
+      },
+      {
+        "title": "Aatank 2",
+        "year": "2016",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Aatank 2\" (2016) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Aatank 2\" (2016) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Aatank 2",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Madaari",
       "year": "2016",
@@ -1258,7 +1258,8 @@
     "suzume",
     "ckkompany",
     "salmankhanromantc",
-    "fitoor"
+    "fitoor",
+    "aatank2"
   ],
   "accepted": [
     {
