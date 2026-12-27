@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-27T03:30:56.902Z",
   "now": "2026-12-27T03:30:56.902Z",
-  "updatedAt": "2026-12-27T03:34:56.227Z",
-  "expiresAt": "2026-12-27T03:54:56.227Z",
+  "updatedAt": "2026-12-27T03:34:58.957Z",
+  "expiresAt": "2026-12-27T03:54:58.957Z",
   "targetPublishAt": "2026-12-28T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 41,
       "accepted": 4,
-      "rejected": 7,
+      "rejected": 8,
       "published": 0,
       "failed": 0
     },
@@ -145,22 +145,20 @@
           "movie -eWZlecQ6cU: upload title has no explicit Full Movie marker; runtime 4m is too short for a feature film (>=45m required); runtime 4m is 3% of the verified 139m film runtime; no Hindi title/description/audio signal for Korean / English pick"
         ],
         "trailerVideoId": "eWJdR56D2sA"
+      },
+      {
+        "title": "Mission: Save the Hostage",
+        "year": "2026",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Mission: Save the Hostage\" (2026) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Mission: Save the Hostage\" (2026) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Mission: Save the Hostage",
-      "year": "2026",
-      "description": "",
-      "language": "English",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Hollywood"
-      ]
-    },
     {
       "title": "Fights Break Sphere",
       "year": "2025",
@@ -1230,7 +1228,8 @@
     "ghajini",
     "bhaagmilkhabhaag",
     "baby",
-    "guardianforce"
+    "guardianforce",
+    "missionsavethehostage"
   ],
   "accepted": [
     {
