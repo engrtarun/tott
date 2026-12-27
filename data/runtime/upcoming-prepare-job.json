@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-27T03:30:56.902Z",
   "now": "2026-12-27T03:30:56.902Z",
-  "updatedAt": "2026-12-27T03:48:05.817Z",
-  "expiresAt": "2026-12-27T04:08:05.817Z",
+  "updatedAt": "2026-12-27T03:48:08.703Z",
+  "expiresAt": "2026-12-27T04:08:08.703Z",
   "targetPublishAt": "2026-12-28T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1667,7 +1667,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Suzume",
       "year": "2022",
@@ -1699,7 +1699,19 @@
         "score": 115
       },
       "description": "Humne bss Trailer dub kiya hai movie karne ka koi plan nahi hai abhi \nbaadme bnn sakta hai lekin shayad hi \ntoh trailer dekho aur achha lagey toh Share karna \n\n\nCredits \n\nSuzume By Sheetal\nSouta By Sunny\nTsubame By Jinia @Sjvoiceover \nSide Male By Negus Saiyan @MastarNegus \nSide Female By Arsh ❤️\n\n**********************************\n\nScripting By @Kreative-Ladka \nMixing & Mastering @TheSenmonDubbers \n\n**********************************\n\n#suzumenotojimari \n#suzumenotojimarihindi\n#suzumenotojimarih"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "Sm29OFWF8eE",
+        "title": "Suzume The Movie Full Movie Hindi Dubbed 4k Resolution New Anime Movie",
+        "channel": "Movie Explained Recaped ",
+        "durationSeconds": 7286,
+        "score": 100
+      },
+      "minutes": 121
+    },
+    "itemId": "up-my5ajq4mtbh71f-suzume"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
