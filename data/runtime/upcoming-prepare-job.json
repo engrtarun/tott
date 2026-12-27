@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-27T03:30:56.902Z",
   "now": "2026-12-27T03:30:56.902Z",
-  "updatedAt": "2026-12-27T03:35:01.267Z",
-  "expiresAt": "2026-12-27T03:55:01.267Z",
+  "updatedAt": "2026-12-27T03:35:03.261Z",
+  "expiresAt": "2026-12-27T03:55:03.261Z",
   "targetPublishAt": "2026-12-28T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 41,
       "accepted": 4,
-      "rejected": 9,
+      "rejected": 10,
       "published": 0,
       "failed": 0
     },
@@ -163,20 +163,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Fights Break Sphere\" (2025) on Wikipedia"
         ]
+      },
+      {
+        "title": "Hate Story Bollywood",
+        "year": "2012",
+        "action": "rejected",
+        "reason": "Trailer not verified: no matching trailer found on YouTube",
+        "failures": [
+          "no matching trailer found on YouTube"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Hate Story Bollywood",
-      "year": "2012",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "BOSS Korean Movie in",
       "year": "2025",
@@ -1230,7 +1230,8 @@
     "baby",
     "guardianforce",
     "missionsavethehostage",
-    "fightsbreaksphere"
+    "fightsbreaksphere",
+    "hatestorybollywood"
   ],
   "accepted": [
     {
