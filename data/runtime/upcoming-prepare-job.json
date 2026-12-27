@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-27T03:30:56.902Z",
   "now": "2026-12-27T03:30:56.902Z",
-  "updatedAt": "2026-12-27T03:33:47.189Z",
-  "expiresAt": "2026-12-27T03:53:47.189Z",
+  "updatedAt": "2026-12-27T03:34:14.436Z",
+  "expiresAt": "2026-12-27T03:54:14.436Z",
   "targetPublishAt": "2026-12-28T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -120,19 +120,7 @@
     ],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [
-    {
-      "title": "Bhaag Milkha Bhaag",
-      "year": "2013",
-      "description": "The inspiring true story of Indian sprinter Milkha Singh's rise from tragedy to Olympic fame.",
-      "language": "Hindi",
-      "genre": "Biography",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Rakeysh Omprakash Mehra",
-      "stars": "Farhan Akhtar, Sonam Kapoor"
-    }
-  ],
+  "candidates": [],
   "proposedCount": 9,
   "historyKeys": [
     "welcomeback",
@@ -895,7 +883,8 @@
     "mujhsedostikaroge",
     "taarezameenpar",
     "jabwemet",
-    "ghajini"
+    "ghajini",
+    "bhaagmilkhabhaag"
   ],
   "accepted": [
     {
@@ -1204,7 +1193,54 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Bhaag Milkha Bhaag",
+      "year": "2013",
+      "description": "The inspiring true story of Indian sprinter Milkha Singh's rise from tragedy to Olympic fame.",
+      "language": "Hindi",
+      "genre": "Biography",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Rakeysh Omprakash Mehra",
+      "stars": "Farhan Akhtar, Sonam Kapoor"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Bhaag Milkha Bhaag",
+      "year": "2013",
+      "description": "Bhaag Milkha Bhaag (transl. Run, Milkha, Run) is a 2013 Indian Hindi-language biographical sports drama film directed by Rakeysh Omprakash Mehra, written by lyricist Prasoon Joshi, and produced by Viacom 18 Motion Pictures in association with Rajiv Tandon and editor P.S. Bharathi under the ROMP Pictures banner. Based…",
+      "language": "Hindi",
+      "genre": "Biography",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Rakeysh Omprakash Mehra",
+      "stars": "Farhan Akhtar"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Bhaag Milkha Bhaag",
+      "year": "2013",
+      "runtimeMinutes": 186,
+      "director": "Rakeysh Omprakash Mehra",
+      "stars": "Farhan Akhtar",
+      "overview": "Bhaag Milkha Bhaag (transl. Run, Milkha, Run) is a 2013 Indian Hindi-language biographical sports drama film directed by Rakeysh Omprakash Mehra, written by lyricist Prasoon Joshi, and produced by Viacom 18 Motion Pictures in association with Rajiv Tandon and editor P.S. Bharathi under the ROMP Pictures banner. Based…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Bhaag_Milkha_Bhaag",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/4/42/Bhaag_Milkha_Bhaag_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "WbblCMem1ME",
+        "title": "Bhaag Milkha Bhaag - Official Trailer 2013",
+        "channel": "ROMP Pictures (Rakeysh Omprakash Mehra Pictures Pvt. Ltd.)",
+        "durationSeconds": 199,
+        "score": 110
+      },
+      "description": "Bhaag Milkha Bhaag\nDirector: Rakeysh Omprakash Mehra\nActors : Farhan Akhtar, Sonam Kapoor, Hikaru Ito, Meesha Shafi, Yograj Sigh, Art Malik, Divya"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
