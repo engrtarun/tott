@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-27T03:30:56.902Z",
   "now": "2026-12-27T03:30:56.902Z",
-  "updatedAt": "2026-12-27T03:49:55.356Z",
-  "expiresAt": "2026-12-27T04:09:55.356Z",
+  "updatedAt": "2026-12-27T03:50:27.326Z",
+  "expiresAt": "2026-12-27T04:10:27.326Z",
   "targetPublishAt": "2026-12-28T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 41,
       "accepted": 6,
-      "rejected": 28,
+      "rejected": 29,
       "published": 0,
       "failed": 0
     },
@@ -370,20 +370,20 @@
           "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
           "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
         ]
+      },
+      {
+        "title": "Raaz Reboot 2016",
+        "year": "2016",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Raaz Reboot 2016\" (2016) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Raaz Reboot 2016\" (2016) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Raaz Reboot 2016",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "24 -Time Story",
       "year": "2016",
@@ -1261,7 +1261,8 @@
     "salmankhanromantc",
     "fitoor",
     "aatank2",
-    "madaari"
+    "madaari",
+    "raazreboot2016"
   ],
   "accepted": [
     {
