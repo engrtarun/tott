@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-27T03:30:56.902Z",
   "now": "2026-12-27T03:30:56.902Z",
-  "updatedAt": "2026-12-27T03:31:44.584Z",
-  "expiresAt": "2026-12-27T03:51:44.584Z",
+  "updatedAt": "2026-12-27T03:31:49.044Z",
+  "expiresAt": "2026-12-27T03:51:49.044Z",
   "targetPublishAt": "2026-12-28T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 0,
       "accepted": 0,
-      "rejected": 2,
+      "rejected": 3,
       "published": 0,
       "failed": 0
     },
@@ -53,6 +53,18 @@
         ],
         "trailerVideoId": "woc3b6Leszs",
         "movieVideoId": "n3YwHhKVYAM"
+      },
+      {
+        "title": "Dil To Pagal Hai",
+        "year": "1997",
+        "action": "rejected",
+        "reason": "Asset gate rejected: imdb 300x400 ref (quality 52): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; wikipedia 259x385 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "imdb 300x400 ref (quality 52): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; wikipedia 259x385 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "BdhPleFcEJ0",
+        "movieVideoId": "Z3lgDZ-latI"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1030,68 +1042,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Dil To Pagal Hai",
-      "year": "1997",
-      "description": "Three dancers navigate love, ambition, and friendship while touring the world with a musical troupe.",
-      "language": "Hindi",
-      "genre": "Musical",
-      "quality": "1080p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Yash Chopra",
-      "stars": "Shah Rukh Khan, Madhuri Dixit, Karisma Kapoor"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Dil To Pagal Hai",
-      "year": "1997",
-      "description": "Dil To Pagal Hai (Hindi pronunciation: [dɪl toː ˈpaːgəl ɦɛː]; lit. 'The Heart Is Crazy') is a 1997 Indian Hindi-language romantic musical film written, directed, and produced by Yash Chopra. The film stars Shah Rukh Khan, Madhuri Dixit, Karisma Kapoor, and Akshay Kumar. It follows the love lives of the members of a…",
-      "language": "Hindi",
-      "genre": "Musical",
-      "quality": "1080p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Yash Chopra",
-      "stars": "Shah Rukh Khan, Madhuri Dixit, Karisma Kapoor"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Dil To Pagal Hai",
-      "year": "1997",
-      "runtimeMinutes": 180,
-      "director": "Yash Chopra",
-      "overview": "Dil To Pagal Hai (Hindi pronunciation: [dɪl toː ˈpaːgəl ɦɛː]; lit. 'The Heart Is Crazy') is a 1997 Indian Hindi-language romantic musical film written, directed, and produced by Yash Chopra. The film stars Shah Rukh Khan, Madhuri Dixit, Karisma Kapoor, and Akshay Kumar. It follows the love lives of the members of a…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Dil_To_Pagal_Hai",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/9d/Dil_To_Pagal_Hai.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "BdhPleFcEJ0",
-        "title": "Dil To Pagal Hai | Official Trailer | Shah Rukh Khan | Madhuri Dixit | Karisma Kapoor | Akshay Kumar",
-        "channel": "YRF",
-        "durationSeconds": 96,
-        "score": 120
-      },
-      "description": "It's a grand musical about three passionate people with dreams & different ideas of love. Watch 'Dil To Pagal Hai' - Trailer.\n#YRFnewreleases - https://www.youtube.com/playlist?list=PLCB05E03DA939D484\n► Subscribe Now: https://goo.gl/xs3mrY 🔔 Stay updated!\n\nStay in the filmy loop:\n► Like us on Facebook: Facebook/yrf \n► Follow us on X: x.com/yrf \n► Follow us on Instagram: Instagram/yrf\n► Visit us on: yashrajfilms.com\n\n🎬 Movie Credits:\nStarring: Shah Rukh Khan, Madhuri Dixit, Karisma Kapoor, Aksh"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "Z3lgDZ-latI",
-        "title": "Dil To Pagal Hai (1997) full movie Shahrukh Khan Madhuri Dixit karishma kapoor ",
-        "channel": "Jay Singh",
-        "durationSeconds": 9887,
-        "score": 87
-      },
-      "minutes": 165
-    },
-    "itemId": "up-my5ajq4mtbh71f-dil-to-pagal-hai"
-  },
+  "pending": null,
   "phase": "candidates"
 }
