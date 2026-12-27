@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-27T03:30:56.902Z",
   "now": "2026-12-27T03:30:56.902Z",
-  "updatedAt": "2026-12-27T03:51:10.454Z",
-  "expiresAt": "2026-12-27T04:11:10.454Z",
+  "updatedAt": "2026-12-27T03:51:47.829Z",
+  "expiresAt": "2026-12-27T04:11:47.829Z",
   "targetPublishAt": "2026-12-28T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 41,
       "accepted": 6,
-      "rejected": 34,
+      "rejected": 35,
       "published": 0,
       "failed": 0
     },
@@ -426,21 +426,20 @@
           "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
           "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
         ]
+      },
+      {
+        "title": "Arya",
+        "year": "2026",
+        "action": "rejected",
+        "reason": "Web check failed: release year mismatch: planner said 2026, web says 2004 (wikipedia-en)",
+        "failures": [
+          "release year mismatch: planner said 2026, web says 2004 (wikipedia-en)"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [
-    {
-      "title": "Arya",
-      "year": "2026",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    }
-  ],
+  "candidates": [],
   "proposedCount": 41,
   "historyKeys": [
     "welcomeback",
@@ -1269,7 +1268,8 @@
     "housefull3",
     "अलीगढ़aligarh8k",
     "avatar3",
-    "mutiny"
+    "mutiny",
+    "arya"
   ],
   "accepted": [
     {
@@ -1739,6 +1739,6 @@
   "discoveryExhausted": false,
   "upgradedIds": [],
   "pending": null,
-  "phase": "candidates",
+  "phase": "discover",
   "posterFallbackUsed": true
 }
