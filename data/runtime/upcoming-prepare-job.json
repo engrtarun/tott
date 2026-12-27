@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-27T03:30:56.902Z",
   "now": "2026-12-27T03:30:56.902Z",
-  "updatedAt": "2026-12-27T03:47:56.714Z",
-  "expiresAt": "2026-12-27T04:07:56.714Z",
+  "updatedAt": "2026-12-27T03:48:00.182Z",
+  "expiresAt": "2026-12-27T04:08:00.182Z",
   "targetPublishAt": "2026-12-28T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1663,7 +1663,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Mission Istaanbul",
       "year": "2008",
@@ -1696,7 +1696,19 @@
         "score": 105
       },
       "description": "Movie Name : Mission Istaanbul (2008) \ncast : Zayed Khan, Vivek Oberoi, Shabbir Ahluwalia, Shreya Saran, Suniel Shetty, Nikitin Dheer, Abhishek Bachchan, Shweta Bhardwaj\nDirector :  Apoorva Lakhia\nProducer : Ekta Kapoor, Shabbir Boxwala, Shobha Kapoor, Suniel Shetty\nMusic  : Shamir Tandon, Chirantan Bhatt, Anu Malik, Mika Singh\nSynopsis :A promising journalist Vikas Sagar (Zayed Khan) is offered a position to head a controversial news station in Istanbul by its owner Owais Husain (Sunil Shetty)."
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "00P2Vokohew",
+        "title": "Mission Istaanbul Full Movie | Zayed Khan, Vivek Oberoi, Suniel Shetty | Vivek Oberoi Movies",
+        "channel": "Filmy Action",
+        "durationSeconds": 7193,
+        "score": 100
+      },
+      "minutes": 120
+    },
+    "itemId": "up-my5ajq4mtbh71f-mission-istaanbul"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
