@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-27T03:30:56.902Z",
   "now": "2026-12-27T03:30:56.902Z",
-  "updatedAt": "2026-12-27T03:48:02.419Z",
-  "expiresAt": "2026-12-27T04:08:02.419Z",
+  "updatedAt": "2026-12-27T03:48:05.817Z",
+  "expiresAt": "2026-12-27T04:08:05.817Z",
   "targetPublishAt": "2026-12-28T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -315,15 +315,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Suzume",
-      "year": "",
-      "description": "",
-      "language": "Japanese",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "C Kkompany",
       "year": "2008",
@@ -1249,7 +1240,8 @@
     "newanimemovie",
     "heroes",
     "thegardenofwords",
-    "missionistaanbul"
+    "missionistaanbul",
+    "suzume"
   ],
   "accepted": [
     {
@@ -1665,7 +1657,50 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Suzume",
+      "year": "",
+      "description": "",
+      "language": "Japanese",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Suzume",
+      "year": "2022",
+      "description": "Suzume (Japanese: すずめの戸締まり, Hepburn: Suzume no Tojimari; lit. 'Suzume's Locking Up') is a 2022 Japanese animated coming-of-age fantasy adventure film written and directed by Makoto Shinkai. It follows seventeen-year-old high school girl Suzume Iwato and young stranger Souta Munakata, who team up to prevent a series of…",
+      "language": "Japanese",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Makoto Shinkai"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Suzume",
+      "year": "2022",
+      "runtimeMinutes": 122,
+      "director": "Makoto Shinkai",
+      "overview": "Suzume (Japanese: すずめの戸締まり, Hepburn: Suzume no Tojimari; lit. 'Suzume's Locking Up') is a 2022 Japanese animated coming-of-age fantasy adventure film written and directed by Makoto Shinkai. It follows seventeen-year-old high school girl Suzume Iwato and young stranger Souta Munakata, who team up to prevent a series of…",
+      "language": "Japanese",
+      "url": "https://en.wikipedia.org/wiki/Suzume",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/7f/Suzume_no_Tojimari_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "JXw2SITAr4Q",
+        "title": "Suzume No Tojimari | Trailer | Hindi Dub",
+        "channel": "The Senmon Studio",
+        "durationSeconds": 148,
+        "score": 115
+      },
+      "description": "Humne bss Trailer dub kiya hai movie karne ka koi plan nahi hai abhi \nbaadme bnn sakta hai lekin shayad hi \ntoh trailer dekho aur achha lagey toh Share karna \n\n\nCredits \n\nSuzume By Sheetal\nSouta By Sunny\nTsubame By Jinia @Sjvoiceover \nSide Male By Negus Saiyan @MastarNegus \nSide Female By Arsh ❤️\n\n**********************************\n\nScripting By @Kreative-Ladka \nMixing & Mastering @TheSenmonDubbers \n\n**********************************\n\n#suzumenotojimari \n#suzumenotojimarihindi\n#suzumenotojimarih"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
