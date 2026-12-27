@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-27T03:30:56.902Z",
   "now": "2026-12-27T03:30:56.902Z",
-  "updatedAt": "2026-12-27T03:35:12.671Z",
-  "expiresAt": "2026-12-27T03:55:12.671Z",
+  "updatedAt": "2026-12-27T03:46:00.219Z",
+  "expiresAt": "2026-12-27T04:06:00.219Z",
   "targetPublishAt": "2026-12-28T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1594,7 +1594,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Ustad Hotel",
       "year": "2012",
@@ -1628,7 +1628,19 @@
         "score": 110
       },
       "description": "Ustad Hotel  is a 2012 Indian drama film written by Anjali Menon and directed by Anwar Rasheed. It stars Dulquer Salmaan, Nithya Menon and Thilakan in the lead roles ."
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "2CzI_Nv-zy0",
+        "title": "Ustad Hotel | New Hindi Dub Full Movie 4K | Dulquer Salmaan, Thilakan, Nithya Menen | Anwar Rasheed",
+        "channel": "StudioPrime X",
+        "durationSeconds": 9014,
+        "score": 100
+      },
+      "minutes": 150
+    },
+    "itemId": "up-my5ajq4mtbh71f-ustad-hotel"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
