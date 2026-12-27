@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-27T03:30:56.902Z",
   "now": "2026-12-27T03:30:56.902Z",
-  "updatedAt": "2026-12-27T03:49:17.990Z",
-  "expiresAt": "2026-12-27T04:09:17.990Z",
+  "updatedAt": "2026-12-27T03:49:20.382Z",
+  "expiresAt": "2026-12-27T04:09:20.382Z",
   "targetPublishAt": "2026-12-28T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 41,
       "accepted": 6,
-      "rejected": 25,
+      "rejected": 26,
       "published": 0,
       "failed": 0
     },
@@ -341,20 +341,21 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"SALMAN KHAN Romantc\" (2008) on Wikipedia"
         ]
+      },
+      {
+        "title": "Fitoor",
+        "year": "2016",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+        "failures": [
+          "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+          "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Fitoor",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Aatank 2",
       "year": "2016",
@@ -1256,7 +1257,8 @@
     "missionistaanbul",
     "suzume",
     "ckkompany",
-    "salmankhanromantc"
+    "salmankhanromantc",
+    "fitoor"
   ],
   "accepted": [
     {
