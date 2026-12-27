@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-27T03:30:56.902Z",
   "now": "2026-12-27T03:30:56.902Z",
-  "updatedAt": "2026-12-27T03:33:06.068Z",
-  "expiresAt": "2026-12-27T03:53:06.068Z",
+  "updatedAt": "2026-12-27T03:33:20.045Z",
+  "expiresAt": "2026-12-27T03:53:20.045Z",
   "targetPublishAt": "2026-12-28T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -103,17 +103,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Jab We Met",
-      "year": "2007",
-      "description": "A depressed businessman meets a free‑spirited girl on a train, leading to an unexpected adventure.",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Imtiaz Ali",
-      "stars": "Shahid Kapoor, Kareena Kapoor"
-    },
     {
       "title": "Ghajini",
       "year": "2008",
@@ -897,7 +886,8 @@
     "diltopagalhai",
     "dhoom2",
     "mujhsedostikaroge",
-    "taarezameenpar"
+    "taarezameenpar",
+    "jabwemet"
   ],
   "accepted": [
     {
@@ -1099,6 +1089,54 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Jab We Met",
+      "year": "2007",
+      "description": "A depressed businessman meets a free‑spirited girl on a train, leading to an unexpected adventure.",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Imtiaz Ali",
+      "stars": "Shahid Kapoor, Kareena Kapoor"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Jab We Met",
+      "year": "2007",
+      "description": "Jab We Met (transl. When We Met) is a 2007 Indian Hindi-language romantic comedy film written and directed by Imtiaz Ali and produced by Dhilin Mehta under his banner Shree Ashtavinayak Cine Vision. The film stars Shahid Kapoor and Kareena Kapoor with Tarun Arora, Saumya Tandon, and Dara Singh in supporting roles.…",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Imtiaz Ali",
+      "stars": "Kareena Kapoor Shahid Kapoor"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Jab We Met",
+      "year": "2007",
+      "runtimeMinutes": 142,
+      "director": "Imtiaz Ali",
+      "stars": "Kareena Kapoor Shahid Kapoor",
+      "overview": "Jab We Met (transl. When We Met) is a 2007 Indian Hindi-language romantic comedy film written and directed by Imtiaz Ali and produced by Dhilin Mehta under his banner Shree Ashtavinayak Cine Vision. The film stars Shahid Kapoor and Kareena Kapoor with Tarun Arora, Saumya Tandon, and Dara Singh in supporting roles.…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Jab_We_Met",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/9f/Jab_We_Met_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "BFzT-hQDreM",
+        "title": "Jab We Met | Bollywood Movie | Trailer",
+        "channel": "Toffee",
+        "durationSeconds": 48,
+        "score": 115
+      },
+      "description": "হঠাৎ ট্রেনে দেখা থেকে শুরু জীবন পাল্টে দেওয়া এক অ্যাডভেঞ্চার। আদিত্যের বিষণ্ন জীবনে খুশির হওয়া বয়ে আনলো গীত। কিন্তু গীতের জীবনে কী শেষমেশ কষ্টই কষ্ট হবে নাকি হবে মজাই মজা? দেখুন শহীদ কাপুর ও কারিনা কাপুর অভিনীত বলিউডের সাড়া জাগানো রোমান্টিক মুভি 'জাব উই মেট', এখন টফি-তে!\n\n#toffee #movies #bollywoodmovies #movietime #jabwemet #romance #shahidkapoor #kareenakapoor #dekhbebangladesh"
+    }
+  },
   "phase": "candidates"
 }
