@@ -184,13 +184,13 @@
           "scene"
         ],
         "publishedAt": "2026-11-23T15:56:13Z",
-        "verifiedAt": "2026-12-24T11:00:17.312Z",
+        "verifiedAt": "2026-12-27T23:00:19.890Z",
         "score": 120,
         "source": "seed",
-        "viewCount": 36899699,
-        "likeCount": 446350,
-        "commentCount": 15736,
-        "statsFetchedAt": "2026-12-24T11:00:17.312Z"
+        "viewCount": 37279661,
+        "likeCount": 447464,
+        "commentCount": 15753,
+        "statsFetchedAt": "2026-12-27T23:00:19.890Z"
       },
       "poster": "/artwork/hero/avengers-doomsday-movie.jpg",
       "stage": "upcoming",
@@ -244,13 +244,13 @@
           "song"
         ],
         "publishedAt": "2026-12-10T07:30:05Z",
-        "verifiedAt": "2026-12-24T11:00:17.312Z",
+        "verifiedAt": "2026-12-27T23:00:19.890Z",
         "score": 115,
         "source": "seed",
-        "viewCount": 130137379,
-        "likeCount": 274262,
-        "commentCount": 31687,
-        "statsFetchedAt": "2026-12-24T11:00:17.312Z"
+        "viewCount": 130417258,
+        "likeCount": 275224,
+        "commentCount": 31628,
+        "statsFetchedAt": "2026-12-27T23:00:19.890Z"
       },
       "poster": "/artwork/hero/love-and-war-movie.jpg",
       "stage": "upcoming",
@@ -298,13 +298,13 @@
           "launch"
         ],
         "publishedAt": "2026-12-07T06:42:01Z",
-        "verifiedAt": "2026-12-24T11:00:17.312Z",
+        "verifiedAt": "2026-12-27T23:00:19.890Z",
         "score": 125,
         "source": "seed",
-        "viewCount": 26871971,
-        "likeCount": 13829,
-        "commentCount": 708,
-        "statsFetchedAt": "2026-12-24T11:00:17.312Z"
+        "viewCount": 26913476,
+        "likeCount": 13914,
+        "commentCount": 714,
+        "statsFetchedAt": "2026-12-27T23:00:19.890Z"
       },
       "stage": "upcoming",
       "slateReason": "Upcoming",
@@ -331,7 +331,7 @@
         "youtubeId": "GdQmEBFxuJg",
         "title": "Chor Nikal Ke Bhaga 2 | Official Trailer | Yami Gautam Dhar, Sunny Kaushal | Netflix India",
         "channel": "Netflix India",
-        "published": "2w ago",
+        "published": "3w ago",
         "durationSeconds": 104,
         "verified": true,
         "query": "Chor Nikal Ke Bhaga 2 Official Trailer Netflix Yami Gautam",
@@ -354,13 +354,13 @@
           "recap"
         ],
         "publishedAt": "2026-12-04T13:21:53Z",
-        "verifiedAt": "2026-12-24T11:00:17.738Z",
+        "verifiedAt": "2026-12-27T23:00:19.890Z",
         "score": 115,
         "source": "seed",
-        "viewCount": 25205937,
-        "likeCount": 39123,
-        "commentCount": 863,
-        "statsFetchedAt": "2026-12-24T11:00:17.738Z"
+        "viewCount": 25319096,
+        "likeCount": 39421,
+        "commentCount": 875,
+        "statsFetchedAt": "2026-12-27T23:00:19.890Z"
       },
       "poster": "/api/artwork/hero/chor-nikal-ke-bhaga-2-movie.jpg",
       "stage": "upcoming",
@@ -410,13 +410,13 @@
           "scene"
         ],
         "publishedAt": "2026-10-30T04:30:33Z",
-        "verifiedAt": "2026-12-24T11:00:17.312Z",
+        "verifiedAt": "2026-12-27T23:00:19.890Z",
         "score": 120,
         "source": "seed",
-        "viewCount": 6656677,
-        "likeCount": 33623,
-        "commentCount": 701,
-        "statsFetchedAt": "2026-12-24T11:00:17.312Z"
+        "viewCount": 6747679,
+        "likeCount": 33942,
+        "commentCount": 708,
+        "statsFetchedAt": "2026-12-27T23:00:19.890Z"
       },
       "stage": "upcoming",
       "slateReason": "Upcoming",
@@ -534,7 +534,8 @@
         "likeCount": 13752,
         "commentCount": 590,
         "statsFetchedAt": "2026-12-25T08:00:19.497Z"
-      }
+      },
+      "poster": "/api/artwork/hero/rangbaaz-khauf-ka-khel-movie.jpg"
     },
     {
       "id": "golmaal-5-movie",
@@ -562,8 +563,8 @@
         "publishedAt": "2026-12-19T10:08:35Z",
         "durationSeconds": 198,
         "verified": true,
-        "verifiedAt": "2026-12-24T11:00:20.336Z",
-        "score": 131,
+        "verifiedAt": "2026-12-27T23:00:19.890Z",
+        "score": 125,
         "source": "search",
         "query": "upcoming bollywood movie official trailer 2026 hindi",
         "channels": [
@@ -644,10 +645,11 @@
           "Golmaal 5"
         ],
         "requireHindi": true,
-        "viewCount": 7187890,
-        "likeCount": 62841,
-        "commentCount": 2394,
-        "statsFetchedAt": "2026-12-24T11:00:20.336Z"
+        "viewCount": 8310607,
+        "likeCount": 70518,
+        "commentCount": 2616,
+        "statsFetchedAt": "2026-12-27T23:00:19.890Z",
+        "published": "1w ago"
       }
     },
     {
@@ -671,7 +673,7 @@
         "youtubeId": "WTBnlP4IRRo",
         "title": "ड्यून पार्ट थ्री (Dune: Part Three) | Final Hindi Trailer",
         "channel": "Warner Bros. India",
-        "published": "1mo ago",
+        "published": "2mo ago",
         "durationSeconds": 168,
         "verified": true,
         "requireHindi": true,
@@ -693,13 +695,13 @@
           "scene"
         ],
         "publishedAt": "2026-10-27T16:00:10Z",
-        "verifiedAt": "2026-12-24T11:00:17.312Z",
+        "verifiedAt": "2026-12-27T23:00:19.890Z",
         "score": 120,
         "source": "seed",
-        "viewCount": 1823988,
-        "likeCount": 17524,
-        "commentCount": 736,
-        "statsFetchedAt": "2026-12-24T11:00:17.312Z"
+        "viewCount": 1868366,
+        "likeCount": 17659,
+        "commentCount": 737,
+        "statsFetchedAt": "2026-12-27T23:00:19.890Z"
       },
       "poster": "/artwork/hero/dune-part-three-movie.jpg",
       "stage": "upcoming",
@@ -1090,13 +1092,13 @@
           "promo"
         ],
         "publishedAt": "2026-11-10T16:55:19Z",
-        "verifiedAt": "2026-12-24T11:00:19.968Z",
+        "verifiedAt": "2026-12-27T23:00:21.322Z",
         "score": 120,
         "source": "seed",
-        "viewCount": 62042971,
-        "likeCount": 500807,
-        "commentCount": 39403,
-        "statsFetchedAt": "2026-12-24T11:00:19.968Z"
+        "viewCount": 62295173,
+        "likeCount": 501334,
+        "commentCount": 39420,
+        "statsFetchedAt": "2026-12-27T23:00:21.322Z"
       },
       "stage": "catalog",
       "slateReason": "Catalogue"
@@ -1144,13 +1146,13 @@
           "title track"
         ],
         "publishedAt": "2026-11-18T12:39:55Z",
-        "verifiedAt": "2026-12-24T11:00:19.968Z",
+        "verifiedAt": "2026-12-27T23:00:21.605Z",
         "score": 125,
         "source": "seed",
-        "viewCount": 49881110,
-        "likeCount": 77758,
-        "commentCount": 12841,
-        "statsFetchedAt": "2026-12-24T11:00:19.968Z"
+        "viewCount": 49956815,
+        "likeCount": 77873,
+        "commentCount": 12843,
+        "statsFetchedAt": "2026-12-27T23:00:21.605Z"
       },
       "stage": "catalog",
       "slateReason": "Catalogue"
@@ -1193,13 +1195,13 @@
         "published": "4mo ago",
         "publishedAt": "2026-08-21T06:31:20Z",
         "verified": true,
-        "verifiedAt": "2026-12-24T11:00:18.593Z",
+        "verifiedAt": "2026-12-27T23:00:21.913Z",
         "score": 115,
         "source": "seed",
-        "viewCount": 1879038,
-        "likeCount": 10021,
+        "viewCount": 1889363,
+        "likeCount": 10045,
         "commentCount": 285,
-        "statsFetchedAt": "2026-12-24T11:00:18.593Z"
+        "statsFetchedAt": "2026-12-27T23:00:21.913Z"
       },
       "stage": "catalog",
       "slateReason": "Catalogue"
@@ -1237,21 +1239,21 @@
           "reaction",
           "review"
         ],
-        "published": "1w ago",
+        "published": "2w ago",
         "publishedAt": "2026-12-11T05:19:52Z",
         "verified": true,
-        "verifiedAt": "2026-12-24T11:00:20.336Z",
+        "verifiedAt": "2026-12-27T23:00:22.199Z",
         "score": 120,
         "source": "seed",
-        "viewCount": 1213736,
-        "likeCount": 7460,
+        "viewCount": 1229561,
+        "likeCount": 7484,
         "commentCount": 178,
-        "statsFetchedAt": "2026-12-24T11:00:20.336Z"
+        "statsFetchedAt": "2026-12-27T23:00:22.199Z"
       },
       "stage": "catalog",
       "slateReason": "Catalogue"
     }
   ],
   "source": "agent:openrouter",
-  "updatedAt": "2026-12-27T02:00:40.578Z"
+  "updatedAt": "2026-12-27T23:00:28.920Z"
 }
