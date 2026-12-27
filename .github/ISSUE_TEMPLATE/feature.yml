@@ -15,7 +15,7 @@ body:
     attributes:
       label: Summary
       description: What should be built, in one or two clear sentences?
-      placeholder: Replace raw YouTube live embeds with the site's custom Arc-style player.
+      placeholder: Add OAuth login for workspace members.
     validations:
       required: true
   - type: textarea
@@ -51,13 +51,13 @@ body:
       label: Primary area
       description: Helps with triage; a maintainer applies the final area/* labels.
       options:
-        - Live news / home rails
-        - Movie player / playback
-        - Movies / catalog / search
-        - API / data / cron
-        - Admin / settings
+        - Application / core logic
         - UI / accessibility
-        - Deploy / workflow / CI
+        - API / services
+        - Data / storage
+        - Admin / settings
+        - Tooling / tests
+        - CI / deploy / workflow
         - Other / unsure
     validations:
       required: true

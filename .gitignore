@@ -58,3 +58,4 @@ next-env.d.ts
 # python bytecode from the local bridge scripts
 __pycache__/
 *.pyc
+.codegraph/

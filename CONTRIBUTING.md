@@ -1,19 +1,21 @@
-# Contributing to TOTT
+# Contributing
 
-Thanks for helping improve `engrtarun/tott`! Every contribution — code, docs,
+Thanks for helping improve this project! Every contribution — code, docs,
 tests, workflow, or a one-line fix — follows the same issue-first workflow.
 
 ## Quick start
 
 1. **Find or open an issue first.**
-   Search open and closed issues in
-   [`engrtarun/tott`](https://github.com/engrtarun/tott/issues) before starting.
+   Search open and closed issues in the repository before starting
+   (`gh issue list --repo <owner>/<repo> --state all --search "<topic>"`).
    If none matches, open one using the Feature, Bug, or Task/Chore form.
    Blank issues are disabled. A maintainer will triage the issue type, labels,
    milestone, and priority; the issue must have a GitHub issue type and a
    milestone before implementation starts.
-2. **Read the workflow contract:** [`docs/GITHUB_ISSUES_WORKFLOW.md`](docs/GITHUB_ISSUES_WORKFLOW.md).
-   Coding agents should start with [`AGENTS.md`](AGENTS.md).
+2. **Read the workflow contract:**
+   [`docs/GITHUB_ISSUES_WORKFLOW.md`](docs/GITHUB_ISSUES_WORKFLOW.md).
+   Coding agents should start with [`AGENTS.md`](AGENTS.md) and the
+   repo-local skills in [`.opencode/skill/`](.opencode/skill/README.md).
 3. **Create a branch** using the Conventional Branch convention with the issue
    number:
    ```bash
@@ -22,30 +24,22 @@ tests, workflow, or a one-line fix — follows the same issue-first workflow.
    git checkout -b feature/issue-<n>-short-description
    ```
    Use `feature/`, `bugfix/`, `chore/`, or `hotfix/` as appropriate.
-4. **Set up and run locally** (Node 24 recommended):
-   ```bash
-   npm install
-   npm run dev
-   ```
+4. **Set up and run locally** using the project README and its standard
+   package scripts.
 5. **Make a focused change** that solves only the linked issue. Do not include
    unrelated work-in-progress files.
-6. **Verify your change:**
-   ```bash
-   npm test
-   npx tsc --noEmit
-   npx eslint <changed-files>
-   npm run build   # for user-facing or build-affecting changes
-   ```
-   For UI changes, check in a browser and include screenshots or a clear
-   verification note in the PR.
+6. **Verify your change** with the project's standard checks — for example
+   focused tests, the full test suite, typecheck, lint, and build for
+   build-affecting changes. For UI changes, check in a browser and include a
+   clear verification note in the PR.
 7. **Commit with storytelling:** use Conventional Commits and explain **why**
    in the body, then reference the issue:
    ```text
-   perf(live): serve cached snapshots before refreshing
+   fix(auth): prevent token refresh loop on expired sessions
 
-   Live pages blocked on many YouTube channel scrapes, so opening /live was
-   slow. Serve the cached snapshot immediately and refresh stale channels in
-   the background instead.
+   Expired sessions could start a second refresh while the first was still
+   running, leaving the client stuck in a retry loop. Stop the second refresh
+   early and return a clean re-auth response instead.
 
    Refs #13
    ```
@@ -63,7 +57,7 @@ tests, workflow, or a one-line fix — follows the same issue-first workflow.
   `status/*`, optional one `priority/*` or `severity:*`, and minimal context
   labels (`needs:verification`, `ci/actions`, etc.); 8 labels maximum.
 - Check the live label list before proposing a new one:
-  `gh api repos/engrtarun/tott/labels --paginate`. New labels require a
+  `gh api repos/<owner>/<repo>/labels --paginate`. New labels require a
   documented reason (see the workflow guide).
 - Every issue and PR belongs to a milestone naming a shippable outcome.
 
@@ -81,6 +75,13 @@ The repository ships MIT-licensed skills adapted/vendored from
 
 See [`AGENTS.md`](AGENTS.md) and [`.opencode/skill/README.md`](.opencode/skill/README.md)
 for how agents must pair them with the issue-first rule.
+
+## Translations
+
+The README ships in 23 languages. If you add or edit a translation, follow
+[`docs/TRANSLATIONS.md`](docs/TRANSLATIONS.md): `config/languages.json` is the
+single source of truth for the language bar, and the `README multi-language
+lint` workflow validates every README on each PR.
 
 ## Security and hygiene
 

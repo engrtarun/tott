@@ -15,7 +15,7 @@ body:
     attributes:
       label: Summary
       description: What broke, and where did you see it?
-      placeholder: The live player closes when switching to the next channel on mobile.
+      placeholder: The login page shows an error after submitting valid credentials.
     validations:
       required: true
   - type: textarea
@@ -48,7 +48,7 @@ body:
     attributes:
       label: Environment and evidence
       description: URL/environment (production or local), browser/device, commit or deploy ID, and sanitized logs/screenshots.
-      placeholder: Production https://tottorignal.pages.dev/live, Chrome 131 on Windows 11, deploy ...
+      placeholder: Production URL/route, browser and OS, commit or deploy ID, sanitized logs ...
     validations:
       required: true
   - type: textarea

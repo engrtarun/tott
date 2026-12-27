@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * PR governance gate for engrtarun/tott.
+ * Repo-agnostic PR governance gate for this repository.
  *
  * Validates that a pull request:
  *   1. References at least one open issue in this repository using a supported
@@ -74,7 +74,7 @@ export function validateLabelFacets(labels = []) {
   const areaNames = byPrefix("area/");
   if (areaNames.length < 1) {
     errors.push(
-      "Missing area facet: add 1-2 area/* labels (for example area/api, area/home, area/movie-player, area/workflow).",
+      "Missing area facet: add 1-2 area/* labels (for example area/api, area/ui, area/data, area/workflow).",
     );
   } else if (areaNames.length > 2) {
     errors.push(
@@ -235,7 +235,7 @@ async function githubRequest({ token, apiUrl, path }) {
       Accept: "application/vnd.github+json",
       Authorization: `Bearer ${token}`,
       "X-GitHub-Api-Version": "2022-11-28",
-      "User-Agent": "tott-issue-label-gate",
+      "User-Agent": "issue-workflow-label-gate",
     },
   });
   if (response.status === 404) return null;
@@ -273,7 +273,7 @@ async function main() {
   if (!pr) throw new Error(`PR #${prNumber} not found in ${repoFullName}.`);
 
   console.log(
-    `Issue & label gate — ${repoFullName} PR #${prNumber}: ${pr.title || "(untitled)"}`,
+    `Issue & label gate ΓÇö ${repoFullName} PR #${prNumber}: ${pr.title || "(untitled)"}`,
   );
 
   if (pr.draft) {
