@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-27T03:30:56.902Z",
   "now": "2026-12-27T03:30:56.902Z",
-  "updatedAt": "2026-12-27T03:47:11.544Z",
-  "expiresAt": "2026-12-27T04:07:11.544Z",
+  "updatedAt": "2026-12-27T03:47:52.509Z",
+  "expiresAt": "2026-12-27T04:07:52.509Z",
   "targetPublishAt": "2026-12-28T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 41,
       "accepted": 5,
-      "rejected": 21,
+      "rejected": 22,
       "published": 0,
       "failed": 0
     },
@@ -290,20 +290,19 @@
         ],
         "trailerVideoId": "g9O2YTtdaZA",
         "movieVideoId": "IjOBXWz-wic"
+      },
+      {
+        "title": "The Garden Of Words",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"The Garden Of Words\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"The Garden Of Words\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "The Garden Of Words",
-      "year": "",
-      "description": "",
-      "language": "Japanese",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Mission Istaanbul",
       "year": "2008",
@@ -1245,7 +1244,8 @@
     "fireworks",
     "sarkarraj",
     "newanimemovie",
-    "heroes"
+    "heroes",
+    "thegardenofwords"
   ],
   "accepted": [
     {
