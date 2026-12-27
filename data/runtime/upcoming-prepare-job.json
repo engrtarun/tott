@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-27T03:30:56.902Z",
   "now": "2026-12-27T03:30:56.902Z",
-  "updatedAt": "2026-12-27T03:46:00.219Z",
-  "expiresAt": "2026-12-27T04:06:00.219Z",
+  "updatedAt": "2026-12-27T03:46:03.234Z",
+  "expiresAt": "2026-12-27T04:06:03.234Z",
   "targetPublishAt": "2026-12-28T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 41,
-      "accepted": 4,
+      "accepted": 5,
       "rejected": 13,
       "published": 0,
       "failed": 0
@@ -198,6 +198,15 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"New chinese movies 2024\" (2024) on Wikipedia"
         ]
+      },
+      {
+        "title": "Ustad Hotel",
+        "year": "2012",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 110) and free/embeddable full movie (150m, score 100)",
+        "poster": "/api/artwork/posters/up-my5ajq4mtbh71f-ustad-hotel.jpg",
+        "trailerVideoId": "rhfVeDnd7-M",
+        "movieVideoId": "2CzI_Nv-zy0"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1431,6 +1440,57 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-my5ajq4mtbh71f-ustad-hotel",
+      "title": "Ustad Hotel",
+      "year": "2012",
+      "description": "Ustad Hotel is a 2012 Indian Malayalam-language drama film directed by Anwar Rasheed, written by Anjali Menon and produced by Listin Stephen. The film stars Dulquer Salmaan, Thilakan and Nithya Menen with Siddique, Mamukkoya, and Lena in supporting roles, along with Asif Ali and Jishnu in cameo roles. The film…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Anwar Rasheed",
+      "stars": "Dulquer Salmaan Thilakan Nithya Menen",
+      "poster": "/api/artwork/posters/up-my5ajq4mtbh71f-ustad-hotel.jpg",
+      "trailerVideoId": "rhfVeDnd7-M",
+      "movieVideoId": "2CzI_Nv-zy0",
+      "publishAt": "2026-12-28T02:30:00.000Z",
+      "preparedAt": "2026-12-27T03:30:56.902Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my5ajq4mtbh71f-ustad-hotel.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from imdb reference (566x755)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://m.media-amazon.com/images/M/MV5BNTU2MzI3ZTMtNjRjOC00ZDBmLTkxYzctZjZjOTk2YTQxNTJlXkEyXkFqcGc@._V1_.jpg"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "rhfVeDnd7-M",
+          "title": "Ustad Hotel Official Trailer",
+          "channel": "Dulquer Salmaan",
+          "durationSeconds": 102,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "2CzI_Nv-zy0",
+          "title": "Ustad Hotel | New Hindi Dub Full Movie 4K | Dulquer Salmaan, Thilakan, Nithya Menen | Anwar Rasheed",
+          "channel": "StudioPrime X",
+          "durationSeconds": 9014,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1579,69 +1639,14 @@
     "_I0xx8Oj3Ww",
     "1heSGaIFaVc",
     "WbblCMem1ME",
-    "QDh14jv7mEg"
+    "QDh14jv7mEg",
+    "rhfVeDnd7-M",
+    "2CzI_Nv-zy0"
   ],
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Ustad Hotel",
-      "year": "2012",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Ustad Hotel",
-      "year": "2012",
-      "description": "Ustad Hotel is a 2012 Indian Malayalam-language drama film directed by Anwar Rasheed, written by Anjali Menon and produced by Listin Stephen. The film stars Dulquer Salmaan, Thilakan and Nithya Menen with Siddique, Mamukkoya, and Lena in supporting roles, along with Asif Ali and Jishnu in cameo roles. The film…",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Anwar Rasheed",
-      "stars": "Dulquer Salmaan Thilakan Nithya Menen"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Ustad Hotel",
-      "year": "2012",
-      "runtimeMinutes": 150,
-      "director": "Anwar Rasheed",
-      "stars": "Dulquer Salmaan Thilakan Nithya Menen",
-      "overview": "Ustad Hotel is a 2012 Indian Malayalam-language drama film directed by Anwar Rasheed, written by Anjali Menon and produced by Listin Stephen. The film stars Dulquer Salmaan, Thilakan and Nithya Menen with Siddique, Mamukkoya, and Lena in supporting roles, along with Asif Ali and Jishnu in cameo roles. The film features…",
-      "language": "Malayalam",
-      "url": "https://en.wikipedia.org/wiki/Ustad_Hotel",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/64/Ustad_Hotel_%282012%29_-_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "rhfVeDnd7-M",
-        "title": "Ustad Hotel Official Trailer",
-        "channel": "Dulquer Salmaan",
-        "durationSeconds": 102,
-        "score": 110
-      },
-      "description": "Ustad Hotel  is a 2012 Indian drama film written by Anjali Menon and directed by Anwar Rasheed. It stars Dulquer Salmaan, Nithya Menon and Thilakan in the lead roles ."
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "2CzI_Nv-zy0",
-        "title": "Ustad Hotel | New Hindi Dub Full Movie 4K | Dulquer Salmaan, Thilakan, Nithya Menen | Anwar Rasheed",
-        "channel": "StudioPrime X",
-        "durationSeconds": 9014,
-        "score": 100
-      },
-      "minutes": 150
-    },
-    "itemId": "up-my5ajq4mtbh71f-ustad-hotel"
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
