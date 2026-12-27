@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-27T03:30:56.902Z",
   "now": "2026-12-27T03:30:56.902Z",
-  "updatedAt": "2026-12-27T03:33:20.045Z",
-  "expiresAt": "2026-12-27T03:53:20.045Z",
+  "updatedAt": "2026-12-27T03:33:21.864Z",
+  "expiresAt": "2026-12-27T03:53:21.864Z",
   "targetPublishAt": "2026-12-28T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1101,7 +1101,7 @@
       "director": "Imtiaz Ali",
       "stars": "Shahid Kapoor, Kareena Kapoor"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Jab We Met",
       "year": "2007",
@@ -1136,7 +1136,19 @@
         "score": 115
       },
       "description": "হঠাৎ ট্রেনে দেখা থেকে শুরু জীবন পাল্টে দেওয়া এক অ্যাডভেঞ্চার। আদিত্যের বিষণ্ন জীবনে খুশির হওয়া বয়ে আনলো গীত। কিন্তু গীতের জীবনে কী শেষমেশ কষ্টই কষ্ট হবে নাকি হবে মজাই মজা? দেখুন শহীদ কাপুর ও কারিনা কাপুর অভিনীত বলিউডের সাড়া জাগানো রোমান্টিক মুভি 'জাব উই মেট', এখন টফি-তে!\n\n#toffee #movies #bollywoodmovies #movietime #jabwemet #romance #shahidkapoor #kareenakapoor #dekhbebangladesh"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "jf2gOSORoqU",
+        "title": "Jab We Met | Full Movie | Kareena Kapoor | Shahid Kapoor | Bollywood Movie",
+        "channel": "Shemaroo",
+        "durationSeconds": 8309,
+        "score": 100
+      },
+      "minutes": 138
+    },
+    "itemId": "up-my5ajq4mtbh71f-jab-we-met"
   },
   "phase": "candidates"
 }
