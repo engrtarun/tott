@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-27T03:30:56.902Z",
   "now": "2026-12-27T03:30:56.902Z",
-  "updatedAt": "2026-12-27T04:16:00.884Z",
-  "expiresAt": "2026-12-27T04:36:00.884Z",
+  "updatedAt": "2026-12-27T04:16:19.359Z",
+  "expiresAt": "2026-12-27T04:36:19.359Z",
   "targetPublishAt": "2026-12-28T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -2066,7 +2066,7 @@
         "Korean"
       ]
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Negotiation",
       "year": "2018",
@@ -2102,7 +2102,19 @@
         "score": 110
       },
       "description": "An ace police crisis negotiator, Chae-yoon, is called to the scene where her supervisor is taken hostage. Through the control room monitor, she is faced with the cold-blooded hostage taker, Tae-gu, whose actions are difficult to interpret. Against the 21-hour deadline Tae-gu has set, Chae-yoon tirelessly tries to crack the unusually calm perp. Eventually, the shocking truth begins to unveil.\n\n© CJ Entertainment America"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "ijwiXS9_Gr4",
+        "title": "|Korean  Movie | Negotiation | Full movie Dubbed in Hindi   #koreanmovie #dubbedmovies",
+        "channel": "DUBBED GURU",
+        "durationSeconds": 6777,
+        "score": 85
+      },
+      "minutes": 113
+    },
+    "itemId": "up-my5ajq4mtbh71f-negotiation"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
