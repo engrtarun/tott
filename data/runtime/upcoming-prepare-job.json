@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-27T03:30:56.902Z",
   "now": "2026-12-27T03:30:56.902Z",
-  "updatedAt": "2026-12-27T04:00:59.426Z",
-  "expiresAt": "2026-12-27T04:20:59.426Z",
+  "updatedAt": "2026-12-27T04:15:58.683Z",
+  "expiresAt": "2026-12-27T04:35:58.683Z",
   "targetPublishAt": "2026-12-28T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 73,
       "accepted": 6,
-      "rejected": 35,
+      "rejected": 36,
       "published": 0,
       "failed": 0
     },
@@ -435,20 +435,20 @@
         "failures": [
           "release year mismatch: planner said 2026, web says 2004 (wikipedia-en)"
         ]
+      },
+      {
+        "title": "अलीगढ़ - Aligarh",
+        "year": "2016",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"अलीगढ़ - Aligarh\" (2016) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"अलीगढ़ - Aligarh\" (2016) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "अलीगढ़ - Aligarh",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Negotiation",
       "year": "",
@@ -1594,7 +1594,8 @@
     "अलीगढ़aligarh8k",
     "avatar3",
     "mutiny",
-    "arya"
+    "arya",
+    "अलीगढ़aligarh"
   ],
   "accepted": [
     {
