@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-27T03:30:56.902Z",
   "now": "2026-12-27T03:30:56.902Z",
-  "updatedAt": "2026-12-27T03:32:36.191Z",
-  "expiresAt": "2026-12-27T03:52:36.191Z",
+  "updatedAt": "2026-12-27T03:32:38.072Z",
+  "expiresAt": "2026-12-27T03:52:38.072Z",
   "targetPublishAt": "2026-12-28T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1046,7 +1046,7 @@
       "director": "Kunal Kohli",
       "stars": "Hrithik Roshan, Rani Mukerji, Kareena Kapoor"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Mujhse Dosti Karoge!",
       "year": "2002",
@@ -1082,7 +1082,19 @@
         "score": 120
       },
       "description": "#YRFnewreleases - https://www.youtube.com/playlist?list=PLCB05E03DA939D484\n► Subscribe Now: https://goo.gl/xs3mrY 🔔 Stay updated!\n\nStay in the filmy loop: \n► Like us on Facebook: Facebook/yrf \n► Follow us on X: x.com/yrf \n► Follow us on Instagram: Instagram/yrf \n► Visit us on: yashrajfilms.com\n\n🎬 Movie Credits:\nMovie: Mujhse Dosti Karoge\nStarring: Hrithik Roshan, Kareena Kapoor, Rani Mukerji\nSupporting Cast: Uday Chopra\nDirector: Kunal Kohli\nProducer: Yash Chopra\nMusic: Rahul Sharma\nLyrics: An"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "4FLCl1XLlF4",
+        "title": "Mujhse Dosti Karoge | Full Movie | Hrithik Roshan | Kareena Kapoor K | Rani Mukherjee | Uday Chopra",
+        "channel": "Official_jigyanshu",
+        "durationSeconds": 9251,
+        "score": 100
+      },
+      "minutes": 154
+    },
+    "itemId": "up-my5ajq4mtbh71f-mujhse-dosti-karoge"
   },
   "phase": "candidates"
 }
