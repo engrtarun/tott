@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-27T03:30:56.902Z",
   "now": "2026-12-27T03:30:56.902Z",
-  "updatedAt": "2026-12-27T04:19:06.948Z",
-  "expiresAt": "2026-12-27T04:39:06.948Z",
+  "updatedAt": "2026-12-27T04:19:26.161Z",
+  "expiresAt": "2026-12-27T04:39:26.161Z",
   "targetPublishAt": "2026-12-28T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 73,
-      "accepted": 7,
+      "accepted": 8,
       "rejected": 38,
       "published": 0,
       "failed": 0
@@ -474,6 +474,15 @@
         "failures": [
           "no matching trailer found on YouTube"
         ]
+      },
+      {
+        "title": "Shivaay",
+        "year": "2016",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 110) and free/embeddable full movie (154m, score 100)",
+        "poster": "/api/artwork/posters/up-my5ajq4mtbh71f-shivaay.jpg",
+        "trailerVideoId": "poLjq0u4_5A",
+        "movieVideoId": "_7x7Ufb9GzY"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1953,6 +1962,56 @@
           "score": 97
         }
       }
+    },
+    {
+      "id": "up-my5ajq4mtbh71f-shivaay",
+      "title": "Shivaay",
+      "year": "2016",
+      "description": "Shivaay is a 2016 Indian Hindi-language action thriller film directed and produced by Ajay Devgn under his banner Ajay Devgn Films from a story written by Sandeep Shrivastava. The film stars Devgn in the title role along with debutante actresses Sayyeshaa, Abigail Eames and Erika Kaar in lead roles. The film's…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Ajay Devgn",
+      "poster": "/api/artwork/posters/up-my5ajq4mtbh71f-shivaay.jpg",
+      "trailerVideoId": "poLjq0u4_5A",
+      "movieVideoId": "_7x7Ufb9GzY",
+      "publishAt": "2026-12-28T02:30:00.000Z",
+      "preparedAt": "2026-12-27T03:30:56.902Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my5ajq4mtbh71f-shivaay.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (230x307)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/a/a1/Ajay_Devgan%27s_Shivaay_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "poLjq0u4_5A",
+          "title": "Shivaay | Official Trailer | Ajay Devgn",
+          "channel": "Devgn Films",
+          "durationSeconds": 231,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "_7x7Ufb9GzY",
+          "title": "SHIVAAY (2016) HINDI FULL MOVIE [HD] | Ajay Devgn, Sayyeshaa, Girish Karnad | शिवाय (२०१६) फुल मूवी",
+          "channel": "NH Prime",
+          "durationSeconds": 9250,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -2107,68 +2166,14 @@
     "JXw2SITAr4Q",
     "Sm29OFWF8eE",
     "15nsQNJHWgs",
-    "BD7Chi3LASo"
+    "BD7Chi3LASo",
+    "poLjq0u4_5A",
+    "_7x7Ufb9GzY"
   ],
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Shivaay",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Shivaay",
-      "year": "2016",
-      "description": "Shivaay is a 2016 Indian Hindi-language action thriller film directed and produced by Ajay Devgn under his banner Ajay Devgn Films from a story written by Sandeep Shrivastava. The film stars Devgn in the title role along with debutante actresses Sayyeshaa, Abigail Eames and Erika Kaar in lead roles. The film's…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Ajay Devgn"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Shivaay",
-      "year": "2016",
-      "runtimeMinutes": 162,
-      "director": "Ajay Devgn",
-      "overview": "Shivaay is a 2016 Indian Hindi-language action thriller film directed and produced by Ajay Devgn under his banner Ajay Devgn Films from a story written by Sandeep Shrivastava. The film stars Devgn in the title role along with debutante actresses Sayyeshaa, Abigail Eames and Erika Kaar in lead roles. The film's…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Shivaay",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/a1/Ajay_Devgan%27s_Shivaay_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "poLjq0u4_5A",
-        "title": "Shivaay | Official Trailer | Ajay Devgn",
-        "channel": "Devgn Films",
-        "durationSeconds": 231,
-        "score": 110
-      },
-      "description": "Shivaay is a Himalayan mountaineer who is an innocent everyman and yet is capable of TRANSFORMING into a mean DESTROYER when he needs to PROTECT his family.\nIn Theatres on 28th October, 2016.\n\nStarring : Ajay Devgn, Sayyeshaa, Erika Kaar, Abigail Eames, Vir Das, Girish Karnad, Saurabh Shukla.\nDirected by : Ajay Devgn\nProduced by : Ajay Devgn, Dhaval Jayantilal Gada, Shreyans Hirawat  \n\nSubscribe Now : http://bit.ly/ajaydevgn\n\nFor updates on Shivaay movie follow us on:\nFacebook: https://www.faceb"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "_7x7Ufb9GzY",
-        "title": "SHIVAAY (2016) HINDI FULL MOVIE [HD] | Ajay Devgn, Sayyeshaa, Girish Karnad | शिवाय (२०१६) फुल मूवी",
-        "channel": "NH Prime",
-        "durationSeconds": 9250,
-        "score": 100
-      },
-      "minutes": 154
-    },
-    "itemId": "up-my5ajq4mtbh71f-shivaay"
-  },
-  "phase": "candidates",
+  "pending": null,
+  "phase": "upgrades",
   "posterFallbackUsed": true
 }
