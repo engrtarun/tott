@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-27T03:30:56.902Z",
   "now": "2026-12-27T03:30:56.902Z",
-  "updatedAt": "2026-12-27T04:15:58.683Z",
-  "expiresAt": "2026-12-27T04:35:58.683Z",
+  "updatedAt": "2026-12-27T04:16:00.884Z",
+  "expiresAt": "2026-12-27T04:36:00.884Z",
   "targetPublishAt": "2026-12-28T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -449,17 +449,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Negotiation",
-      "year": "",
-      "description": "",
-      "language": "Korean",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Korean"
-      ]
-    },
     {
       "title": "G-Force",
       "year": "2009",
@@ -1595,7 +1584,8 @@
     "avatar3",
     "mutiny",
     "arya",
-    "अलीगढ़aligarh"
+    "अलीगढ़aligarh",
+    "negotiation"
   ],
   "accepted": [
     {
@@ -2064,7 +2054,56 @@
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Negotiation",
+      "year": "",
+      "description": "",
+      "language": "Korean",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Korean"
+      ]
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Negotiation",
+      "year": "2018",
+      "description": "The Negotiation (Korean: 협상; RR: Hyeopsang) is a 2018 South Korean crime thriller film directed by Lee Jong-seok and starring Son Ye-jin and Hyun Bin. The film was released on September 19, 2018.",
+      "language": "Korean",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Korean"
+      ],
+      "director": "Lee Jong-seok",
+      "stars": "{{plainlist| * Son Ye-jin * Hyun Bin"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "The Negotiation",
+      "year": "2018",
+      "runtimeMinutes": 114,
+      "director": "Lee Jong-seok",
+      "stars": "{{plainlist| * Son Ye-jin * Hyun Bin",
+      "overview": "The Negotiation (Korean: 협상; RR: Hyeopsang) is a 2018 South Korean crime thriller film directed by Lee Jong-seok and starring Son Ye-jin and Hyun Bin. The film was released on September 19, 2018.",
+      "language": "Korean",
+      "url": "https://en.wikipedia.org/wiki/The_Negotiation_(film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/a4/The_Negotiation_%28p2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "2HwCmDxtnu0",
+        "title": "The Negotiation (2018) Official Trailer",
+        "channel": "Popcorn Entertainment",
+        "durationSeconds": 60,
+        "score": 110
+      },
+      "description": "An ace police crisis negotiator, Chae-yoon, is called to the scene where her supervisor is taken hostage. Through the control room monitor, she is faced with the cold-blooded hostage taker, Tae-gu, whose actions are difficult to interpret. Against the 21-hour deadline Tae-gu has set, Chae-yoon tirelessly tries to crack the unusually calm perp. Eventually, the shocking truth begins to unveil.\n\n© CJ Entertainment America"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
