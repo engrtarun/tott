@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-27T03:30:56.902Z",
   "now": "2026-12-27T03:30:56.902Z",
-  "updatedAt": "2026-12-27T04:16:51.963Z",
-  "expiresAt": "2026-12-27T04:36:51.963Z",
+  "updatedAt": "2026-12-27T04:17:06.078Z",
+  "expiresAt": "2026-12-27T04:37:06.078Z",
   "targetPublishAt": "2026-12-28T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -2068,7 +2068,7 @@
         "Hollywood"
       ]
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "G-Force",
       "year": "2009",
@@ -2103,7 +2103,19 @@
         "score": 110
       },
       "description": "In theaters: July 24, 2009\r\nStarring (the vocals of): Bill Nighy, Will Arnett, Zach Galifianakis, Nicolas Cage, Sam Rockwell\r\n\r\nG-FORCE, a comedy adventure about the latest evolution of a covert government program to train animals to work in espionage. Armed with the latest high-tech spy equipment, these highly trained guinea pigs discover that the fate of the world is in their paws. Tapped for the G-FORCE are guinea pigs Darwin (voice of SAM ROCKWELL), the squad leader determined to succeed at "
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "BD7Chi3LASo",
+        "title": "G-Force (2009) Full Movie Hindi Dubbed | Action Comedy Adventure | Hollywood Movie Hindi",
+        "channel": "SCARY_MOVIES_90",
+        "durationSeconds": 4810,
+        "score": 97
+      },
+      "minutes": 80
+    },
+    "itemId": "up-my5ajq4mtbh71f-g-force"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
