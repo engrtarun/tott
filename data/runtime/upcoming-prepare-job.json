@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-27T03:30:56.902Z",
   "now": "2026-12-27T03:30:56.902Z",
-  "updatedAt": "2026-12-27T03:46:03.234Z",
-  "expiresAt": "2026-12-27T04:06:03.234Z",
+  "updatedAt": "2026-12-27T03:46:12.886Z",
+  "expiresAt": "2026-12-27T04:06:12.886Z",
   "targetPublishAt": "2026-12-28T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 41,
       "accepted": 5,
-      "rejected": 13,
+      "rejected": 14,
       "published": 0,
       "failed": 0
     },
@@ -207,22 +207,20 @@
         "poster": "/api/artwork/posters/up-my5ajq4mtbh71f-ustad-hotel.jpg",
         "trailerVideoId": "rhfVeDnd7-M",
         "movieVideoId": "2CzI_Nv-zy0"
+      },
+      {
+        "title": "The Extraction",
+        "year": "2026",
+        "action": "rejected",
+        "reason": "Web check failed: release year mismatch: planner said 2026, web says 2015 (wikipedia-en)",
+        "failures": [
+          "release year mismatch: planner said 2026, web says 2015 (wikipedia-en)"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "The Extraction",
-      "year": "2026",
-      "description": "",
-      "language": "English",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Hollywood"
-      ]
-    },
     {
       "title": "Quick Acting",
       "year": "",
@@ -1230,7 +1228,8 @@
     "bosskoreanmoviein",
     "2035battleship",
     "newchinesemovies2024",
-    "ustadhotel"
+    "ustadhotel",
+    "theextraction"
   ],
   "accepted": [
     {
