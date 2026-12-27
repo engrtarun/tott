@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-27T03:30:56.902Z",
   "now": "2026-12-27T03:30:56.902Z",
-  "updatedAt": "2026-12-27T03:34:58.957Z",
-  "expiresAt": "2026-12-27T03:54:58.957Z",
+  "updatedAt": "2026-12-27T03:35:01.267Z",
+  "expiresAt": "2026-12-27T03:55:01.267Z",
   "targetPublishAt": "2026-12-28T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 41,
       "accepted": 4,
-      "rejected": 8,
+      "rejected": 9,
       "published": 0,
       "failed": 0
     },
@@ -154,20 +154,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Mission: Save the Hostage\" (2026) on Wikipedia"
         ]
+      },
+      {
+        "title": "Fights Break Sphere",
+        "year": "2025",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Fights Break Sphere\" (2025) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Fights Break Sphere\" (2025) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Fights Break Sphere",
-      "year": "2025",
-      "description": "",
-      "language": "Chinese",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Hate Story Bollywood",
       "year": "2012",
@@ -1229,7 +1229,8 @@
     "bhaagmilkhabhaag",
     "baby",
     "guardianforce",
-    "missionsavethehostage"
+    "missionsavethehostage",
+    "fightsbreaksphere"
   ],
   "accepted": [
     {
