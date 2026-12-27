@@ -1,6 +1,6 @@
 # GitHub Issues workflow — mandatory
 
-> **No issue, no work.** Every change in `engrtarun/tott` — feature, bug fix,
+> **No issue, no work.** Every change in this repository — feature, bug fix,
 > performance work, docs, chore, CI, skill, template, deploy, research, or
 > one-line emergency fix — must be tracked by a GitHub issue before any file is
 > edited, committed, or pushed. Create or reuse the issue first; an issue opened
@@ -12,13 +12,18 @@ same rules are available to coding agents through the repo-local skills in
 [`.opencode/skill/`](../.opencode/skill/README.md) and to GitHub Copilot via
 [`.github/copilot-instructions.md`](../.github/copilot-instructions.md).
 
+This workflow is maintained as a reusable kit in the OpenMySet repository.
+Adopting projects keep a copy in their own repository and can sync updates with
+`scripts/apply-workflow.mjs`.
+
 ## 1. The workflow
 
-1. **Search first.** Search open and closed issues in `engrtarun/tott`
-   (`repo:engrtarun/tott is:issue <topic>`, or
-   `gh issue list --repo engrtarun/tott --state all --search "<topic>"`).
-   Reuse an existing issue; never open a duplicate. Reopen a closed issue if
-   the problem returned.
+1. **Search first.** Resolve the repository with
+   `REPO="$(gh repo view --json nameWithOwner -q .nameWithOwner)"`, then search
+   open and closed issues (`repo:$REPO is:issue <topic>`, or
+   `gh issue list --repo "$REPO" --state all --search "<topic>"`). Reuse an
+   existing issue; never open a duplicate. Reopen a closed issue if the problem
+   returned.
 2. **Create or reuse one issue before editing files.** Use the issue forms in
    [`.github/ISSUE_TEMPLATE/`](../.github/ISSUE_TEMPLATE/) (blank issues are
    disabled in the GitHub UI). Give it:
@@ -57,10 +62,10 @@ Load the matching repo-local skill before doing this work.
 
 | Artifact | Convention | Example |
 | --- | --- | --- |
-| Issue title | `[Type] Imperative outcome`, ≤72 characters | `[Feature] Replace YouTube embeds with custom Arc-style live player` |
+| Issue title | `[Type] Imperative outcome`, ≤72 characters | `[Feature] Add OAuth login for workspace members` |
 | Issue type | GitHub issue type `Bug`, `Feature`, or `Task` (canonical; `type/*` label mirrors it for filtering) | `Feature` + `type/feature` |
-| Branch | `<type>/issue-<number>-<kebab-description>` | `feature/issue-12-arc-live-player` |
-| Commit subject | Conventional Commits, imperative, ≤72 characters, no period | `perf(live): serve cached snapshots before refreshing` |
+| Branch | `<type>/issue-<number>-<kebab-description>` | `feature/issue-12-add-oauth-login` |
+| Commit subject | Conventional Commits, imperative, ≤72 characters, no period | `feat(auth): add OAuth login for workspace members` |
 | Commit body | Explain the problem, why this change was made, and trade-offs | before/after behavior and user impact |
 | PR description | Summary, linked issue, changes, verification, risk/rollback | [`.github/pull_request_template.md`](../.github/pull_request_template.md) |
 
@@ -100,12 +105,12 @@ Use the `commit-message-storyteller` skill:
 ## 3. Label policy
 
 Check the live labels before choosing one:
-`gh api repos/engrtarun/tott/labels --paginate`. Prefer existing labels.
-Creating a new label requires a documented deep reason in the issue/PR:
-name near-match labels that were insufficient, the recurring scope, its
-orthogonal namespace, and a description with a namespace-consistent color.
-Never create vague, joke, duplicate, or single-use labels; never rename or
-delete labels without owner approval.
+`gh api repos/$REPO/labels --paginate`. Prefer existing labels. Creating a new
+label requires a documented deep reason in the issue/PR: name near-match labels
+that were insufficient, the recurring scope, its orthogonal namespace, and a
+description with a namespace-consistent color. Never create vague, joke,
+duplicate, or single-use labels; never rename or delete labels without owner
+approval.
 
 Use **orthogonal facets** on issues and PRs (3–6 labels recommended, hard limit
 8):
@@ -113,7 +118,7 @@ Use **orthogonal facets** on issues and PRs (3–6 labels recommended, hard limi
 | Facet | Rule | Examples |
 | --- | --- | --- |
 | What it is | Exactly one `type/*` (legacy `bug` / `enhancement` accepted only as fallback when no `type/*` is present) | `type/feature`, `type/bug`, `type/perf`, `type/chore`, `type/docs`, `type/refactor` |
-| Where it lives | 1–2 `area/*` labels | `area/api`, `area/home`, `area/movie-player`, `area/workflow` |
+| Where it lives | 1–2 `area/*` labels | `area/api`, `area/ui`, `area/data`, `area/workflow` |
 | Where it is | 0–1 `status/*` | `status/in-progress`, `status/in-review`, `status/verified` |
 | Urgency / severity | 0–1 combined `priority/*` or `severity:*` | `priority/high`, `severity:critical` |
 | Extra context | Minimal labels from `platform/*`, `provider/*`, `ci/*`, `needs:*` | `ci/actions`, `needs:verification` |
@@ -126,10 +131,17 @@ fewer**.
 
 Example facets:
 
-- Live performance: `type/perf`, `area/api`, `area/home`, `priority/high`,
+- API performance: `type/perf`, `area/api`, `priority/high`,
   `status/in-review`, `needs:verification`.
-- Custom live player: `type/feature`, `area/movie-player`, `area/home`,
-  `priority/high`, `status/in-review`, `needs:verification`.
+- New login flow: `type/feature`, `area/ui`, `area/api`, `priority/high`,
+  `status/in-review`, `needs:verification`.
+
+The reusable generic label catalog lives in
+[`config/labels.json`](../config/labels.json). Apply or update it with:
+
+```bash
+node scripts/sync-labels.mjs --repo "$REPO"
+```
 
 ## 4. Milestones and issue types
 
@@ -137,10 +149,9 @@ Example facets:
   `Feature`, or `Task`. Issue forms do not set the type automatically, so
   triage or the agent creating the issue must assign it.
 - **Milestone required:** every tracked issue and PR belongs to a milestone
-  that names a shippable outcome (for example
-  `Live News: Fast Playback & Arc Player` or
-  `Contributor Workflow & Repo Governance`). Use an existing open milestone
-  when it matches; create a new one before opening its issues if none fits.
+  that names a shippable outcome (for example `Workspace Authentication`).
+  Use an existing open milestone when it matches; create a new one before
+  opening its issues if none fits.
 - A PR may carry the milestone itself, but assigning it to the linked issue is
   preferred so backlog views stay accurate.
 - GitHub REST expects the milestone **number** (`milestone: 3`), while `gh
@@ -149,31 +160,35 @@ Example facets:
 ## 5. CLI examples
 
 ```bash
+# Resolve the current repository
+REPO="$(gh repo view --json nameWithOwner -q .nameWithOwner)"
+
 # Find an existing issue first
-gh issue list --repo engrtarun/tott --state all --search "live news"
-gh api repos/engrtarun/tott/labels --paginate --jq '.[].name'
-gh api 'repos/engrtarun/tott/milestones?state=open&per_page=100' --jq '.[] | "#\(.number) \(.title)"'
-gh api repos/engrtarun/tott/issue-types --jq '.[].name'
+gh issue list --repo "$REPO" --state all --search "login"
+gh api "repos/$REPO/labels" --paginate --jq '.[].name'
+gh api "repos/$REPO/milestones?state=open&per_page=100" --jq '.[] | "#\(.number) \(.title)"'
+gh api "repos/$REPO/issue-types" --jq '.[].name'
 
 # Create a tracked issue with type, orthogonal facets, milestone, and owner
-gh issue create --repo engrtarun/tott \
-  --title "[Feature] Add ..." \
+gh issue create --repo "$REPO" \
+  --title "[Feature] Add OAuth login for workspace members" \
   --body-file path/to/issue-body.md \
   --type Feature \
-  --label type/feature --label area/home --label needs:verification \
-  --milestone "Live News: Fast Playback & Arc Player" \
+  --label type/feature --label area/api --label area/ui \
+  --label needs:verification \
+  --milestone "Workspace Authentication" \
   --assignee "@me"
 
 # Update metadata after triage
-gh issue edit 12 --repo engrtarun/tott \
-  --add-label area/ui --milestone "Live News: Fast Playback & Arc Player"
+gh issue edit 12 --repo "$REPO" \
+  --add-label area/ui --milestone "Workspace Authentication"
 
 # Open a PR that links the issue and carries valid facets + milestone
-gh pr create --repo engrtarun/tott \
-  --title "feat(live): replace raw embeds with custom player" \
+gh pr create --repo "$REPO" \
+  --title "feat(auth): add OAuth login for workspace members" \
   --body-file path/to/pr-body.md \
-  --label type/feature --label area/movie-player --label area/home \
-  --milestone "Live News: Fast Playback & Arc Player"
+  --label type/feature --label area/api --label area/ui \
+  --milestone "Workspace Authentication"
 ```
 
 Long bodies should be written to a UTF-8 markdown file and passed with
@@ -202,11 +217,11 @@ It fails when:
 Draft PRs are skipped until marked ready for review. The validator checks out
 the trusted base commit, uses read-only permissions, and never prints secrets.
 Unit tests for the validator live in
-[`tests/pr-governance.test.mts`](../tests/pr-governance.test.mts).
+[`tests/issue-workflow/pr-governance.test.mjs`](../tests/issue-workflow/pr-governance.test.mjs).
 
 ### Branch protection / ruleset
 
-`main` is protected by the active repository ruleset **Protect main: issue &
+Protect the default branch with an active ruleset named **Protect main: issue &
 label gate**:
 
 - required status check `Issue & label gate` (from GitHub Actions, integration
@@ -214,23 +229,48 @@ label gate**:
 - `non_fast_forward` (no force-pushes);
 - `deletion` (the branch cannot be deleted).
 
-Because this is a personal repository, GitHub rejects adding the GitHub Actions
-`Integration` as a bypass actor for repository rulesets. Automated Cloudflare
-Worker cron commits to `data/runtime/**` authenticate as the repository admin,
-and no workflow currently pushes to `main`. The ruleset therefore grants
-`always` bypass only to the repository admin role while those direct pushes
-exist.
+From a project that has the synced kit scripts, create or update the ruleset
+with:
 
-**Bypass policy:** that admin bypass is reserved strictly for legacy scheduled
-runtime-data automation. Maintainers, contributors, and coding agents must
+```bash
+node scripts/setup-ruleset.mjs --repo "$REPO"
+```
+
+Pass `--admin-bypass` only when a legacy automation genuinely needs direct
+pushes to the default branch. Maintainers, contributors, and coding agents must
 never use direct pushes, credential bypass, draft-PR tricks, or edits to the
 gate workflow to avoid the issue/label/milestone workflow. All code, docs,
-skills, templates, and CI changes go through a branch and PR. Any new workflow
-that writes to `main` must use a PR or a documented mechanism that does not
-weaken this gate. Remove the admin bypass when direct runtime pushes are
-migrated to PRs.
+skills, templates, and CI changes go through a branch and PR. Any workflow that
+writes to the default branch must use a PR or a documented mechanism that does
+not weaken this gate.
 
-## 7. Sources
+## 7. Adopting and updating the kit
+
+From a clone of the OpenMySet kit repository:
+
+```bash
+# Copy the kit into a target project (created files are skipped unless --force)
+node scripts/apply-workflow.mjs --target ../my-project --repo owner/my-project
+
+# After the project installs its own scripts, sync labels and (post-merge) ruleset
+node scripts/sync-labels.mjs --repo owner/my-project
+node scripts/setup-ruleset.mjs --repo owner/my-project
+```
+
+`AGENTS.md` and `.github/copilot-instructions.md` are updated inside their
+`issue-first-workflow` markers, so project-specific instructions outside the
+markers are preserved. Re-run `apply-workflow.mjs --force` after pulling
+OpenMySet updates to keep downstream copies current.
+
+The `Issue & label gate` workflow normally runs the validator checked out from
+the base branch (`main`), so a PR cannot weaken its own check. On the very first
+rollout PR the validator does not exist on `main` yet: for that one run the
+workflow fetches `HEAD_SHA` and extracts only
+`.github/scripts/validate-pr-governance.mjs` from the PR head. Once the rollout
+PR merges, every later PR runs the trusted base-branch copy again. Enable the
+ruleset with `setup-ruleset.mjs` only after the rollout PR has merged.
+
+## 8. Sources
 
 - [GitHub Docs — Linking a pull request to an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue)
 - [GitHub Docs — About protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)

@@ -1,4 +1,4 @@
-# Attribution — `conventional-branch`
+# Attribution - `conventional-branch`
 
 Vendored from the MIT-licensed official GitHub skill repository:
 
@@ -7,7 +7,6 @@ Vendored from the MIT-licensed official GitHub skill repository:
 - **Upstream commit:** `72b50b3a8e3730d0d4f715cb8202740894414f74`
 - **License:** MIT (see `LICENSE` in this folder)
 
-The `SKILL.md` file is copied from upstream without modification. In
-`engrtarun/tott`, use the repository convention
-`<type>/issue-<number>-<short-kebab-description>` so the branch is easy to link
-back to its tracked issue.
+The `SKILL.md` file is copied from upstream without modification. Use the
+repository convention `<type>/issue-<number>-<short-kebab-description>` so the
+branch is easy to link back to its tracked issue.

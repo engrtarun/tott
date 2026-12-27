@@ -1,4 +1,4 @@
-# Attribution — `commit-message-storyteller`
+# Attribution - `commit-message-storyteller`
 
 Vendored from the MIT-licensed official GitHub skill repository:
 
@@ -8,6 +8,5 @@ Vendored from the MIT-licensed official GitHub skill repository:
 - **License:** MIT (see `LICENSE` in this folder)
 
 The `SKILL.md` and `references/conventional-commits-guide.md` files are copied
-from upstream without modification. In `engrtarun/tott`, pair this skill with
-the repository issue reference rule (`Refs #N` / `Closes #N`) and the PR
-template.
+from upstream without modification. Pair this skill with the repository issue
+reference rule (`Refs #N` / `Closes #N`) and the PR template.

@@ -1,4 +1,4 @@
-<!-- Use a Conventional Commit style title, e.g. feat(live): replace raw embeds with custom player -->
+<!-- Use a Conventional Commit style title, e.g. feat(auth): add OAuth login for workspace members -->
 
 ## Summary
 
@@ -14,9 +14,9 @@
 
 - [ ] A milestone is assigned to the linked issue (preferred) or this PR.
 - [ ] Exactly one `type/*` label is applied.
-- [ ] 1–2 `area/*` labels are applied.
+- [ ] 1-2 `area/*` labels are applied.
 - [ ] At most one `status/*` label and at most one `priority/*` or `severity:*` label are applied.
-- [ ] Total labels are 8 or fewer (target 3–6).
+- [ ] Total labels are 8 or fewer (target 3-6).
 
 ## Changes
 
@@ -29,10 +29,9 @@
 <!-- List exact commands/checks and outcomes, plus browser/API/live proof if relevant. Never include secrets. -->
 
 - [ ] Focused tests:
-- [ ] `npm test`:
-- [ ] `npx tsc --noEmit`:
-- [ ] ESLint on changed files:
-- [ ] `npm run build` (when applicable):
+- [ ] Project test suite:
+- [ ] Typecheck / lint:
+- [ ] Build (when applicable):
 - [ ] Browser / API / live verification (when applicable):
 
 ## Risk and rollout
