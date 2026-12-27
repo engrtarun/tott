@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-27T03:30:56.902Z",
   "now": "2026-12-27T03:30:56.902Z",
-  "updatedAt": "2026-12-27T04:18:51.424Z",
-  "expiresAt": "2026-12-27T04:38:51.424Z",
+  "updatedAt": "2026-12-27T04:19:06.948Z",
+  "expiresAt": "2026-12-27T04:39:06.948Z",
   "targetPublishAt": "2026-12-28T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -2122,7 +2122,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Shivaay",
       "year": "2016",
@@ -2155,7 +2155,19 @@
         "score": 110
       },
       "description": "Shivaay is a Himalayan mountaineer who is an innocent everyman and yet is capable of TRANSFORMING into a mean DESTROYER when he needs to PROTECT his family.\nIn Theatres on 28th October, 2016.\n\nStarring : Ajay Devgn, Sayyeshaa, Erika Kaar, Abigail Eames, Vir Das, Girish Karnad, Saurabh Shukla.\nDirected by : Ajay Devgn\nProduced by : Ajay Devgn, Dhaval Jayantilal Gada, Shreyans Hirawat  \n\nSubscribe Now : http://bit.ly/ajaydevgn\n\nFor updates on Shivaay movie follow us on:\nFacebook: https://www.faceb"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "_7x7Ufb9GzY",
+        "title": "SHIVAAY (2016) HINDI FULL MOVIE [HD] | Ajay Devgn, Sayyeshaa, Girish Karnad | शिवाय (२०१६) फुल मूवी",
+        "channel": "NH Prime",
+        "durationSeconds": 9250,
+        "score": 100
+      },
+      "minutes": 154
+    },
+    "itemId": "up-my5ajq4mtbh71f-shivaay"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
