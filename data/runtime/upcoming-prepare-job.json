@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-27T03:30:56.902Z",
   "now": "2026-12-27T03:30:56.902Z",
-  "updatedAt": "2026-12-27T04:17:06.078Z",
-  "expiresAt": "2026-12-27T04:37:06.078Z",
+  "updatedAt": "2026-12-27T04:17:40.826Z",
+  "expiresAt": "2026-12-27T04:37:40.826Z",
   "targetPublishAt": "2026-12-28T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 73,
-      "accepted": 6,
+      "accepted": 7,
       "rejected": 37,
       "published": 0,
       "failed": 0
@@ -456,6 +456,15 @@
         ],
         "trailerVideoId": "2HwCmDxtnu0",
         "movieVideoId": "ijwiXS9_Gr4"
+      },
+      {
+        "title": "G-Force",
+        "year": "2009",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 110) and free/embeddable full movie (80m, score 97)",
+        "poster": "/api/artwork/posters/up-my5ajq4mtbh71f-g-force.jpg",
+        "trailerVideoId": "15nsQNJHWgs",
+        "movieVideoId": "BD7Chi3LASo"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1899,6 +1908,58 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-my5ajq4mtbh71f-g-force",
+      "title": "G-Force",
+      "year": "2009",
+      "description": "G-Force is a 2009 American spy adventure comedy film produced by Walt Disney Pictures and Jerry Bruckheimer Films. Directed by Hoyt Yeatman in his directorial debut and written by Cormac and Marianne Wibberley with a story by Yeatman, who worked in the area of visual effects alongside co-founding Dream Quest Images.…",
+      "language": "English",
+      "genre": "Film Soundtrack",
+      "quality": "HD",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "Hoyt H. Yeatman Jr.",
+      "poster": "/api/artwork/posters/up-my5ajq4mtbh71f-g-force.jpg",
+      "trailerVideoId": "15nsQNJHWgs",
+      "movieVideoId": "BD7Chi3LASo",
+      "publishAt": "2026-12-28T02:30:00.000Z",
+      "preparedAt": "2026-12-27T03:30:56.902Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my5ajq4mtbh71f-g-force.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (252x394)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/f/f5/G-Force_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "15nsQNJHWgs",
+          "title": "\"GForce\" - Official Trailer [HQ]",
+          "channel": "watchCulturetainment",
+          "durationSeconds": 153,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "BD7Chi3LASo",
+          "title": "G-Force (2009) Full Movie Hindi Dubbed | Action Comedy Adventure | Hollywood Movie Hindi",
+          "channel": "SCARY_MOVIES_90",
+          "durationSeconds": 4810,
+          "score": 97
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -2051,72 +2112,14 @@
     "rhfVeDnd7-M",
     "2CzI_Nv-zy0",
     "JXw2SITAr4Q",
-    "Sm29OFWF8eE"
+    "Sm29OFWF8eE",
+    "15nsQNJHWgs",
+    "BD7Chi3LASo"
   ],
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "G-Force",
-      "year": "2009",
-      "description": "",
-      "language": "English",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Hollywood"
-      ]
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "G-Force",
-      "year": "2009",
-      "description": "G-Force is a 2009 American spy adventure comedy film produced by Walt Disney Pictures and Jerry Bruckheimer Films. Directed by Hoyt Yeatman in his directorial debut and written by Cormac and Marianne Wibberley with a story by Yeatman, who worked in the area of visual effects alongside co-founding Dream Quest Images.…",
-      "language": "English",
-      "genre": "Film Soundtrack",
-      "quality": "HD",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Hoyt H. Yeatman Jr."
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "G-Force",
-      "year": "2009",
-      "runtimeMinutes": 88,
-      "director": "Hoyt H. Yeatman Jr.",
-      "overview": "G-Force is a 2009 American spy adventure comedy film produced by Walt Disney Pictures and Jerry Bruckheimer Films. Directed by Hoyt Yeatman in his directorial debut and written by Cormac and Marianne Wibberley with a story by Yeatman, who worked in the area of visual effects alongside co-founding Dream Quest Images.…",
-      "language": "English",
-      "genre": "Film Soundtrack",
-      "url": "https://en.wikipedia.org/wiki/G-Force_(film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/f/f5/G-Force_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "15nsQNJHWgs",
-        "title": "\"GForce\" - Official Trailer [HQ]",
-        "channel": "watchCulturetainment",
-        "durationSeconds": 153,
-        "score": 110
-      },
-      "description": "In theaters: July 24, 2009\r\nStarring (the vocals of): Bill Nighy, Will Arnett, Zach Galifianakis, Nicolas Cage, Sam Rockwell\r\n\r\nG-FORCE, a comedy adventure about the latest evolution of a covert government program to train animals to work in espionage. Armed with the latest high-tech spy equipment, these highly trained guinea pigs discover that the fate of the world is in their paws. Tapped for the G-FORCE are guinea pigs Darwin (voice of SAM ROCKWELL), the squad leader determined to succeed at "
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "BD7Chi3LASo",
-        "title": "G-Force (2009) Full Movie Hindi Dubbed | Action Comedy Adventure | Hollywood Movie Hindi",
-        "channel": "SCARY_MOVIES_90",
-        "durationSeconds": 4810,
-        "score": 97
-      },
-      "minutes": 80
-    },
-    "itemId": "up-my5ajq4mtbh71f-g-force"
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
