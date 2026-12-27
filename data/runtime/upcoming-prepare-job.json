@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-27T03:30:56.902Z",
   "now": "2026-12-27T03:30:56.902Z",
-  "updatedAt": "2026-12-27T04:18:22.443Z",
-  "expiresAt": "2026-12-27T04:38:22.443Z",
+  "updatedAt": "2026-12-27T04:18:51.424Z",
+  "expiresAt": "2026-12-27T04:38:51.424Z",
   "targetPublishAt": "2026-12-28T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -479,15 +479,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Shivaay",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "My Strong Girl",
       "year": "",
@@ -1597,7 +1588,8 @@
     "अलीगढ़aligarh",
     "negotiation",
     "gforce",
-    "returnofheroes"
+    "returnofheroes",
+    "shivaay"
   ],
   "accepted": [
     {
@@ -2120,7 +2112,51 @@
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Shivaay",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Shivaay",
+      "year": "2016",
+      "description": "Shivaay is a 2016 Indian Hindi-language action thriller film directed and produced by Ajay Devgn under his banner Ajay Devgn Films from a story written by Sandeep Shrivastava. The film stars Devgn in the title role along with debutante actresses Sayyeshaa, Abigail Eames and Erika Kaar in lead roles. The film's…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Ajay Devgn"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Shivaay",
+      "year": "2016",
+      "runtimeMinutes": 162,
+      "director": "Ajay Devgn",
+      "overview": "Shivaay is a 2016 Indian Hindi-language action thriller film directed and produced by Ajay Devgn under his banner Ajay Devgn Films from a story written by Sandeep Shrivastava. The film stars Devgn in the title role along with debutante actresses Sayyeshaa, Abigail Eames and Erika Kaar in lead roles. The film's…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Shivaay",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/a1/Ajay_Devgan%27s_Shivaay_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "poLjq0u4_5A",
+        "title": "Shivaay | Official Trailer | Ajay Devgn",
+        "channel": "Devgn Films",
+        "durationSeconds": 231,
+        "score": 110
+      },
+      "description": "Shivaay is a Himalayan mountaineer who is an innocent everyman and yet is capable of TRANSFORMING into a mean DESTROYER when he needs to PROTECT his family.\nIn Theatres on 28th October, 2016.\n\nStarring : Ajay Devgn, Sayyeshaa, Erika Kaar, Abigail Eames, Vir Das, Girish Karnad, Saurabh Shukla.\nDirected by : Ajay Devgn\nProduced by : Ajay Devgn, Dhaval Jayantilal Gada, Shreyans Hirawat  \n\nSubscribe Now : http://bit.ly/ajaydevgn\n\nFor updates on Shivaay movie follow us on:\nFacebook: https://www.faceb"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
