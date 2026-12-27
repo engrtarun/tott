@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-27T03:30:56.902Z",
   "now": "2026-12-27T03:30:56.902Z",
-  "updatedAt": "2026-12-27T03:35:05.747Z",
-  "expiresAt": "2026-12-27T03:55:05.747Z",
+  "updatedAt": "2026-12-27T03:35:08.498Z",
+  "expiresAt": "2026-12-27T03:55:08.498Z",
   "targetPublishAt": "2026-12-28T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 41,
       "accepted": 4,
-      "rejected": 11,
+      "rejected": 12,
       "published": 0,
       "failed": 0
     },
@@ -181,22 +181,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"BOSS Korean Movie in\" (2025) on Wikipedia"
         ]
+      },
+      {
+        "title": "2035 Battleship",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"2035 Battleship\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"2035 Battleship\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "2035 Battleship",
-      "year": "",
-      "description": "",
-      "language": "English",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Hollywood"
-      ]
-    },
     {
       "title": "New chinese movies 2024",
       "year": "2024",
@@ -1230,7 +1227,8 @@
     "missionsavethehostage",
     "fightsbreaksphere",
     "hatestorybollywood",
-    "bosskoreanmoviein"
+    "bosskoreanmoviein",
+    "2035battleship"
   ],
   "accepted": [
     {
