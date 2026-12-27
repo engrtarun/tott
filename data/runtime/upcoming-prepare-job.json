@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-27T03:30:56.902Z",
   "now": "2026-12-27T03:30:56.902Z",
-  "updatedAt": "2026-12-27T03:48:08.703Z",
-  "expiresAt": "2026-12-27T04:08:08.703Z",
+  "updatedAt": "2026-12-27T03:48:11.082Z",
+  "expiresAt": "2026-12-27T04:08:11.082Z",
   "targetPublishAt": "2026-12-28T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 41,
-      "accepted": 5,
+      "accepted": 6,
       "rejected": 23,
       "published": 0,
       "failed": 0
@@ -310,6 +310,15 @@
         ],
         "trailerVideoId": "S0sQZsJepUw",
         "movieVideoId": "00P2Vokohew"
+      },
+      {
+        "title": "Suzume",
+        "year": "2022",
+        "action": "scheduled",
+        "reason": "Verified official portrait fallback poster (imdb 1080x1620), trailer (score 115) and free/embeddable full movie (121m, score 100)",
+        "poster": "/api/artwork/posters/up-my5ajq4mtbh71f-suzume.jpg",
+        "trailerVideoId": "JXw2SITAr4Q",
+        "movieVideoId": "Sm29OFWF8eE"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1502,6 +1511,57 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-my5ajq4mtbh71f-suzume",
+      "title": "Suzume",
+      "year": "2022",
+      "description": "Suzume (Japanese: すずめの戸締まり, Hepburn: Suzume no Tojimari; lit. 'Suzume's Locking Up') is a 2022 Japanese animated coming-of-age fantasy adventure film written and directed by Makoto Shinkai. It follows seventeen-year-old high school girl Suzume Iwato and young stranger Souta Munakata, who team up to prevent a series of…",
+      "language": "Japanese",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Makoto Shinkai",
+      "poster": "/api/artwork/posters/up-my5ajq4mtbh71f-suzume.jpg",
+      "trailerVideoId": "JXw2SITAr4Q",
+      "movieVideoId": "Sm29OFWF8eE",
+      "publishAt": "2026-12-28T02:30:00.000Z",
+      "preparedAt": "2026-12-27T03:30:56.902Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my5ajq4mtbh71f-suzume.jpg",
+          "source": "imdb",
+          "note": "official imdb 1080x1620 portrait poster (quality 82/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 1080,
+          "height": 1620,
+          "reference": "https://m.media-amazon.com/images/M/MV5BODhkNDhmNzktODFmMC00NDZiLWEzN2UtY2YwYzgzYTVlMWZmXkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "JXw2SITAr4Q",
+          "title": "Suzume No Tojimari | Trailer | Hindi Dub",
+          "channel": "The Senmon Studio",
+          "durationSeconds": 148,
+          "score": 115
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "Sm29OFWF8eE",
+          "title": "Suzume The Movie Full Movie Hindi Dubbed 4k Resolution New Anime Movie",
+          "channel": "Movie Explained Recaped ",
+          "durationSeconds": 7286,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1652,67 +1712,14 @@
     "WbblCMem1ME",
     "QDh14jv7mEg",
     "rhfVeDnd7-M",
-    "2CzI_Nv-zy0"
+    "2CzI_Nv-zy0",
+    "JXw2SITAr4Q",
+    "Sm29OFWF8eE"
   ],
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Suzume",
-      "year": "",
-      "description": "",
-      "language": "Japanese",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Suzume",
-      "year": "2022",
-      "description": "Suzume (Japanese: すずめの戸締まり, Hepburn: Suzume no Tojimari; lit. 'Suzume's Locking Up') is a 2022 Japanese animated coming-of-age fantasy adventure film written and directed by Makoto Shinkai. It follows seventeen-year-old high school girl Suzume Iwato and young stranger Souta Munakata, who team up to prevent a series of…",
-      "language": "Japanese",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Makoto Shinkai"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Suzume",
-      "year": "2022",
-      "runtimeMinutes": 122,
-      "director": "Makoto Shinkai",
-      "overview": "Suzume (Japanese: すずめの戸締まり, Hepburn: Suzume no Tojimari; lit. 'Suzume's Locking Up') is a 2022 Japanese animated coming-of-age fantasy adventure film written and directed by Makoto Shinkai. It follows seventeen-year-old high school girl Suzume Iwato and young stranger Souta Munakata, who team up to prevent a series of…",
-      "language": "Japanese",
-      "url": "https://en.wikipedia.org/wiki/Suzume",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/7f/Suzume_no_Tojimari_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "JXw2SITAr4Q",
-        "title": "Suzume No Tojimari | Trailer | Hindi Dub",
-        "channel": "The Senmon Studio",
-        "durationSeconds": 148,
-        "score": 115
-      },
-      "description": "Humne bss Trailer dub kiya hai movie karne ka koi plan nahi hai abhi \nbaadme bnn sakta hai lekin shayad hi \ntoh trailer dekho aur achha lagey toh Share karna \n\n\nCredits \n\nSuzume By Sheetal\nSouta By Sunny\nTsubame By Jinia @Sjvoiceover \nSide Male By Negus Saiyan @MastarNegus \nSide Female By Arsh ❤️\n\n**********************************\n\nScripting By @Kreative-Ladka \nMixing & Mastering @TheSenmonDubbers \n\n**********************************\n\n#suzumenotojimari \n#suzumenotojimarihindi\n#suzumenotojimarih"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "Sm29OFWF8eE",
-        "title": "Suzume The Movie Full Movie Hindi Dubbed 4k Resolution New Anime Movie",
-        "channel": "Movie Explained Recaped ",
-        "durationSeconds": 7286,
-        "score": 100
-      },
-      "minutes": 121
-    },
-    "itemId": "up-my5ajq4mtbh71f-suzume"
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
