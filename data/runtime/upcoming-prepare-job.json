@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-27T03:30:56.902Z",
   "now": "2026-12-27T03:30:56.902Z",
-  "updatedAt": "2026-12-27T03:34:14.436Z",
-  "expiresAt": "2026-12-27T03:54:14.436Z",
+  "updatedAt": "2026-12-27T03:34:19.719Z",
+  "expiresAt": "2026-12-27T03:54:19.719Z",
   "targetPublishAt": "2026-12-28T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1205,7 +1205,7 @@
       "director": "Rakeysh Omprakash Mehra",
       "stars": "Farhan Akhtar, Sonam Kapoor"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Bhaag Milkha Bhaag",
       "year": "2013",
@@ -1239,7 +1239,19 @@
         "score": 110
       },
       "description": "Bhaag Milkha Bhaag\nDirector: Rakeysh Omprakash Mehra\nActors : Farhan Akhtar, Sonam Kapoor, Hikaru Ito, Meesha Shafi, Yograj Sigh, Art Malik, Divya"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "QDh14jv7mEg",
+        "title": "Bhaag Milkha Bhaag Full Movie | The Story of Milkha Singh | Bollywood Hit | Sport Movie",
+        "channel": "Star Studios Premiere",
+        "durationSeconds": 11256,
+        "score": 100
+      },
+      "minutes": 188
+    },
+    "itemId": "up-my5ajq4mtbh71f-bhaag-milkha-bhaag"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
