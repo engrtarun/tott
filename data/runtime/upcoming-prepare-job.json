@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-27T03:30:56.902Z",
   "now": "2026-12-27T03:30:56.902Z",
-  "updatedAt": "2026-12-27T03:35:08.498Z",
-  "expiresAt": "2026-12-27T03:55:08.498Z",
+  "updatedAt": "2026-12-27T03:35:10.356Z",
+  "expiresAt": "2026-12-27T03:55:10.356Z",
   "targetPublishAt": "2026-12-28T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 41,
       "accepted": 4,
-      "rejected": 12,
+      "rejected": 13,
       "published": 0,
       "failed": 0
     },
@@ -189,20 +189,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"2035 Battleship\" on Wikipedia"
         ]
+      },
+      {
+        "title": "New chinese movies 2024",
+        "year": "2024",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"New chinese movies 2024\" (2024) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"New chinese movies 2024\" (2024) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "New chinese movies 2024",
-      "year": "2024",
-      "description": "",
-      "language": "Chinese",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Ustad Hotel",
       "year": "2012",
@@ -1228,7 +1228,8 @@
     "fightsbreaksphere",
     "hatestorybollywood",
     "bosskoreanmoviein",
-    "2035battleship"
+    "2035battleship",
+    "newchinesemovies2024"
   ],
   "accepted": [
     {
