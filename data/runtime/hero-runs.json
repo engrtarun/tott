@@ -1,5 +1,80 @@
 [
   {
+    "id": "fa835174-3184-4f2c-8f99-4847bdda84e3",
+    "startedAt": "2026-12-27T02:31:01.059Z",
+    "finishedAt": "2026-12-27T02:31:01.723Z",
+    "trigger": "publish",
+    "kind": "movie-audit",
+    "scope": "Movie audit · 8 titles",
+    "provider": "none",
+    "status": "ok",
+    "summary": {
+      "total": 8,
+      "kept": 8,
+      "replaced": 0,
+      "pinned": 0,
+      "errors": 0
+    },
+    "items": [
+      {
+        "id": "up-my3v3vo42r6uzg-welcome-back",
+        "title": "Welcome Back",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my3v3vo42r6uzg-rockstar",
+        "title": "Rockstar",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my3v3vo42r6uzg-guddu-rangeela",
+        "title": "Guddu Rangeela",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my3v3vo42r6uzg-teri-meri-kahaani",
+        "title": "Teri Meri Kahaani",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my3v3vo42r6uzg-english-vinglish",
+        "title": "English Vinglish",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my3v3vo42r6uzg-agneepath",
+        "title": "Agneepath",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my3v3vo42r6uzg-sonakshi-sinha",
+        "title": "Sonakshi Sinha",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my3v3vo42r6uzg-welcome-to-sajjanpur",
+        "title": "Welcome to Sajjanpur",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      }
+    ]
+  },
+  {
     "id": "0ccfdb73-6cf2-4773-abde-24a65795cf6d",
     "startedAt": "2026-12-27T02:00:09.031Z",
     "finishedAt": "2026-12-27T02:00:42.455Z",
