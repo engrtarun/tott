@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-28T03:30:57.019Z",
   "now": "2026-12-28T03:30:57.019Z",
-  "updatedAt": "2026-12-28T03:32:06.562Z",
-  "expiresAt": "2026-12-28T03:52:06.562Z",
+  "updatedAt": "2026-12-28T03:32:08.716Z",
+  "expiresAt": "2026-12-28T03:52:08.716Z",
   "targetPublishAt": "2026-12-29T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1367,7 +1367,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Bajrangi Bhaijaan",
       "year": "2015",
@@ -1401,7 +1401,19 @@
         "score": 120
       },
       "description": "Get Ready as we unveil the trailer with english subtitles of the most awaited film ‘Bajrangi Bhaijaan’ coming to the theatres this EID. \n\nSubscribe to http://www.youtube.com/c/salmankhanfilms for all the Bajrangi Bhaijaan videos.\n\nBajrangi Bhaijaan features Salman Khan, Kareena Kapoor Khan & Nawazuddin Siddiqui in the lead roles. The film is directed by Kabir Khan and produced by Salman Khan & Rockline Venkatesh and is set to release EID, 2015\n\nMusic by: Pritam\n\nDistributed worldwide by Eros Int"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "YI_D7z4aq4o",
+        "title": "Bajrangi Bhaijaan (2015) | Salman Khan, Kareena Kapoor, Harshaali Malhotra | 4K Full Movie",
+        "channel": "Revere Records",
+        "durationSeconds": 9510,
+        "score": 100
+      },
+      "minutes": 159
+    },
+    "itemId": "up-my6pzkvvmnnndt-bajrangi-bhaijaan"
   },
   "phase": "candidates"
 }
