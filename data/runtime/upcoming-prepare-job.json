@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-28T03:30:57.019Z",
   "now": "2026-12-28T03:30:57.019Z",
-  "updatedAt": "2026-12-28T03:47:04.267Z",
-  "expiresAt": "2026-12-28T04:07:04.267Z",
+  "updatedAt": "2026-12-28T03:47:06.600Z",
+  "expiresAt": "2026-12-28T04:07:06.600Z",
   "targetPublishAt": "2026-12-29T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 37,
       "accepted": 3,
-      "rejected": 23,
+      "rejected": 24,
       "published": 0,
       "failed": 0
     },
@@ -303,20 +303,20 @@
           "movie F_xQLdGTBng: upload title has no explicit Full Movie marker; runtime 4m is too short for a feature film (>=45m required); runtime 4m is 3% of the verified 122m film runtime; too short to be a full movie"
         ],
         "trailerVideoId": "Siq5wdFuOt4"
+      },
+      {
+        "title": "Salman Khan की सुपरहिट रोमांटिक फिल्म - Yuvvraaj",
+        "year": "2008",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Salman Khan की सुपरहिट रोमांटिक फिल्म - Yuvvraaj\" (2008) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Salman Khan की सुपरहिट रोमांटिक फिल्म - Yuvvraaj\" (2008) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Salman Khan की सुपरहिट रोमांटिक फिल्म - Yuvvraaj",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "God Tussi Great Ho",
       "year": "2008",
@@ -1234,7 +1234,8 @@
     "sarkarraj",
     "dostana2008",
     "heroes",
-    "oyeluckyluckyoye"
+    "oyeluckyluckyoye",
+    "salmankhanकीसुपरहिटरोमांटिकफिल्मyuvvraaj"
   ],
   "accepted": [
     {
