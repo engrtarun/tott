@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-28T03:30:57.019Z",
   "now": "2026-12-28T03:30:57.019Z",
-  "updatedAt": "2026-12-28T03:33:11.808Z",
-  "expiresAt": "2026-12-28T03:53:11.808Z",
+  "updatedAt": "2026-12-28T03:33:14.315Z",
+  "expiresAt": "2026-12-28T03:53:14.315Z",
   "targetPublishAt": "2026-12-29T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -243,15 +243,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Humraaz",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "EP 1–12",
       "year": "",
@@ -1217,7 +1208,8 @@
     "omg2012",
     "asilentvoice",
     "theherosunnydeol",
-    "animemovie"
+    "animemovie",
+    "humraaz"
   ],
   "accepted": [
     {
@@ -1486,7 +1478,53 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Humraaz",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Humraaz",
+      "year": "2002",
+      "description": "Humraaz (transl. Confidant) is a 2002 Indian Hindi-language thriller film directed by the duo Abbas–Mustan. It stars Bobby Deol, Akshaye Khanna, and Ameesha Patel. This film marks the third collaboration between Deol and Abbas–Mustan. The film is inspired from the 1998 American film A Perfect Murder (which was a…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Abbas–Mustan",
+      "stars": "Bobby Deol Akshaye Khanna Ameesha Patel"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Humraaz",
+      "year": "2002",
+      "runtimeMinutes": 174,
+      "director": "Abbas–Mustan",
+      "stars": "Bobby Deol Akshaye Khanna Ameesha Patel",
+      "overview": "Humraaz (transl. Confidant) is a 2002 Indian Hindi-language thriller film directed by the duo Abbas–Mustan. It stars Bobby Deol, Akshaye Khanna, and Ameesha Patel. This film marks the third collaboration between Deol and Abbas–Mustan. The film is inspired from the 1998 American film A Perfect Murder (which was a remake…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Humraaz",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/81/Humraaz.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "9YcW328nwzk",
+        "title": "Humraaz boby deol movie trailer ",
+        "channel": "Shakeel Gujjar0001",
+        "durationSeconds": 106,
+        "score": 115
+      },
+      "description": ""
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
