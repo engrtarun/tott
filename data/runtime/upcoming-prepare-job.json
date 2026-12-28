@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-28T03:30:57.019Z",
   "now": "2026-12-28T03:30:57.019Z",
-  "updatedAt": "2026-12-28T03:33:17.902Z",
-  "expiresAt": "2026-12-28T03:53:17.902Z",
+  "updatedAt": "2026-12-28T03:33:43.882Z",
+  "expiresAt": "2026-12-28T03:53:43.882Z",
   "targetPublishAt": "2026-12-29T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 37,
       "accepted": 3,
-      "rejected": 18,
+      "rejected": 19,
       "published": 0,
       "failed": 0
     },
@@ -247,20 +247,19 @@
         "poster": "/api/artwork/posters/up-my6pzkvvmnnndt-humraaz.jpg",
         "trailerVideoId": "9YcW328nwzk",
         "movieVideoId": "dobmKpue3dY"
+      },
+      {
+        "title": "EP 1–12",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"EP 1–12\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"EP 1–12\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "EP 1–12",
-      "year": "",
-      "description": "",
-      "language": "Japanese",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Sarkar Raj",
       "year": "2008",
@@ -1218,7 +1217,8 @@
     "asilentvoice",
     "theherosunnydeol",
     "animemovie",
-    "humraaz"
+    "humraaz",
+    "ep112"
   ],
   "accepted": [
     {
