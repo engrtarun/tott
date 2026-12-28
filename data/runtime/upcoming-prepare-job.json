@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-28T03:30:57.019Z",
   "now": "2026-12-28T03:30:57.019Z",
-  "updatedAt": "2026-12-28T03:48:45.130Z",
-  "expiresAt": "2026-12-28T04:08:45.130Z",
+  "updatedAt": "2026-12-28T03:48:47.784Z",
+  "expiresAt": "2026-12-28T04:08:47.784Z",
   "targetPublishAt": "2026-12-29T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1726,7 +1726,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Banjo",
       "year": "2016",
@@ -1761,7 +1761,19 @@
         "score": 115
       },
       "description": "this video is related to new movie Banjo"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "HrdMU-UxTQg",
+        "title": "Banjo (2016) Full Movie in 8K/4K UHD | Riteish Deshmukh, Nargis Fakhri | Hindi Musical Drama | 4K",
+        "channel": "Eros Universe Big Picture",
+        "durationSeconds": 8157,
+        "score": 100
+      },
+      "minutes": 136
+    },
+    "itemId": "up-my6pzkvvmnnndt-banjo"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
