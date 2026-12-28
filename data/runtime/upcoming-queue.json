@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T02:30:57.987Z",
+  "updatedAt": "2026-12-28T04:02:00.625Z",
   "settings": {
     "autoPrepare": true,
     "autoPublish": true,
@@ -4118,9 +4118,647 @@
       },
       "publishedAt": "2026-12-28T02:30:56.180Z",
       "publishedMovieId": "up-my5ajq4mtbh71f-shivaay"
+    },
+    {
+      "id": "up-my6pzkvvmnnndt-bajrangi-bhaijaan",
+      "title": "Bajrangi Bhaijaan",
+      "year": "2015",
+      "description": "Bajrangi Bhaijaan (transl. Brother Bajrangi) is a 2015 Indian Hindi-language comedy drama musical film co-written and directed by Kabir Khan, based on an original story by screenwriter V. Vijayendra Prasad, and produced by Salman Khan, Rockline Venkatesh and Kabir Khan. The film stars Salman with debutante Harshaali…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Kabir Khan",
+      "stars": "Salman Khan, Harshaali Malhotra, Kareena Kapoor Khan Nawazuddin Siddiqui",
+      "poster": "/api/artwork/posters/up-my6pzkvvmnnndt-bajrangi-bhaijaan.jpg",
+      "trailerVideoId": "4nwAra0mz_Q",
+      "movieVideoId": "YI_D7z4aq4o",
+      "publishAt": "2026-12-29T02:30:00.000Z",
+      "preparedAt": "2026-12-28T03:30:57.019Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my6pzkvvmnnndt-bajrangi-bhaijaan.jpg",
+          "source": "imdb",
+          "note": "official imdb 460x666 portrait poster (quality 70/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 460,
+          "height": 666,
+          "reference": "https://m.media-amazon.com/images/M/MV5BYzVjMjZiNGUtZjZiNy00Yzg4LWEzYzYtMmI1NDg5NWNiNjUwXkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "4nwAra0mz_Q",
+          "title": "Bajrangi Bhaijaan | Official Trailer with English Subtitles| Salman Khan, Kareena Kapoor, Nawazuddin",
+          "channel": "Salman Khan Films",
+          "durationSeconds": 163,
+          "score": 120
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "YI_D7z4aq4o",
+          "title": "Bajrangi Bhaijaan (2015) | Salman Khan, Kareena Kapoor, Harshaali Malhotra | 4K Full Movie",
+          "channel": "Revere Records",
+          "durationSeconds": 9510,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-my6pzkvvmnnndt-a-silent-voice",
+      "title": "A silent voice",
+      "year": "2016",
+      "description": "A Silent Voice (Japanese: 聲の形, Hepburn: Koe no Katachi; lit. 'Shape of Voice') is a 2016 Japanese animated psychological drama film directed by Naoko Yamada, and written by Reiko Yoshida, based on the manga series A Silent Voice by Yoshitoki Ōima. The film was produced by Kyoto Animation, featuring character designs…",
+      "language": "Japanese",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Naoko Yamada",
+      "poster": "/api/artwork/posters/up-my6pzkvvmnnndt-a-silent-voice.jpg",
+      "trailerVideoId": "nfK6UgLra7g",
+      "movieVideoId": "VIweKXVc44M",
+      "publishAt": "2026-12-29T02:30:00.000Z",
+      "preparedAt": "2026-12-28T03:30:57.019Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my6pzkvvmnnndt-a-silent-voice.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (220x309)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/3/32/A_Silent_Voice_Film_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "nfK6UgLra7g",
+          "title": "A Silent Voice - Official Trailer",
+          "channel": "Crunchyroll Store Australia",
+          "durationSeconds": 91,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "VIweKXVc44M",
+          "title": "A silent voice full movie in hindi dubbed | Anime movie | #animemovie #asilentvoice ",
+          "channel": "Dekhega Anime",
+          "durationSeconds": 7804,
+          "score": 90
+        }
+      }
+    },
+    {
+      "id": "up-my6pzkvvmnnndt-humraaz",
+      "title": "Humraaz",
+      "year": "2002",
+      "description": "Humraaz (transl. Confidant) is a 2002 Indian Hindi-language thriller film directed by the duo Abbas–Mustan. It stars Bobby Deol, Akshaye Khanna, and Ameesha Patel. This film marks the third collaboration between Deol and Abbas–Mustan. The film is inspired from the 1998 American film A Perfect Murder (which was a…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Abbas–Mustan",
+      "stars": "Bobby Deol Akshaye Khanna Ameesha Patel",
+      "poster": "/api/artwork/posters/up-my6pzkvvmnnndt-humraaz.jpg",
+      "trailerVideoId": "9YcW328nwzk",
+      "movieVideoId": "dobmKpue3dY",
+      "publishAt": "2026-12-29T02:30:00.000Z",
+      "preparedAt": "2026-12-28T03:30:57.019Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my6pzkvvmnnndt-humraaz.jpg",
+          "source": "imdb",
+          "note": "official imdb 1036x1500 portrait poster (quality 82/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 1036,
+          "height": 1500,
+          "reference": "https://m.media-amazon.com/images/M/MV5BNzU2ZDdmMzktYmY4Ny00NDZkLTgwMDctMDM4YWE2YjA3NTVhXkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "9YcW328nwzk",
+          "title": "Humraaz boby deol movie trailer ",
+          "channel": "Shakeel Gujjar0001",
+          "durationSeconds": 106,
+          "score": 115
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "dobmKpue3dY",
+          "title": "Humraaz Full Movie | Hindi Movies 2026 | Akshaye Khanna,Bobby Deol, Ameesha Patel | Romantic Movies",
+          "channel": "Venus Bollywood Films",
+          "durationSeconds": 9929,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-my6pzkvvmnnndt-fitoor",
+      "title": "Fitoor",
+      "year": "2016",
+      "description": "Fitoor (Madness, Obsession, Passion) is a 2016 Indian Hindi-language musical romantic drama directed by Abhishek Kapoor, produced by Siddharth Roy Kapur, and written by Kapoor and Supratik Sen based on Charles Dickens' 1861 novel Great Expectations. The film features Tabu, Katrina Kaif, and Aditya Roy Kapur in lead…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Abhishek Kapoor",
+      "stars": "Tabu Katrina Kaif Aditya Roy Kapur",
+      "poster": "/api/artwork/posters/up-my6pzkvvmnnndt-fitoor.jpg",
+      "trailerVideoId": "zwlhOV5PVjE",
+      "movieVideoId": "oQPOFZKegcg",
+      "publishAt": "2026-12-29T02:30:00.000Z",
+      "preparedAt": "2026-12-28T03:30:57.019Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my6pzkvvmnnndt-fitoor.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (249x360)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/7/78/Fitoor_Hindi_Film_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "zwlhOV5PVjE",
+          "title": "Fitoor Official Trailer | Aditya Roy Kapur | Katrina Kaif | Tabu | In Cinemas Feb. 12",
+          "channel": "Bollywood Masala44",
+          "durationSeconds": 400,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "oQPOFZKegcg",
+          "title": "Fitoor | Full Hindi Movie | An Intense Love Story | Aditya Roy Kapur, Katrina Kaif, Tabu",
+          "channel": "Star Studios Premiere",
+          "durationSeconds": 7442,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-my6pzkvvmnnndt-madaari",
+      "title": "Madaari",
+      "year": "2016",
+      "description": "Madaari (transl. Puppeteer) is a 2016 Indian Hindi-language drama thriller film directed by Nishikant Kamat, in his final film as a director before his death in 2020. The film stars Irrfan Khan, Vishesh Bansal, Jimmy Shergill, Tushar Dalvi and Nitesh Pandey. It was released on 22 July 2016 and received positive…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Nishikant Kamat",
+      "poster": "/api/artwork/posters/up-my6pzkvvmnnndt-madaari.jpg",
+      "trailerVideoId": "j4s3JmLGLCA",
+      "movieVideoId": "TNv_F12btBE",
+      "publishAt": "2026-12-29T02:30:00.000Z",
+      "preparedAt": "2026-12-28T03:30:57.019Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my6pzkvvmnnndt-madaari.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from imdb reference (831x1200)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://m.media-amazon.com/images/M/MV5BNDNhMmU2NjYtYmZiNi00MzYwLWJhNWItZGRjZGJmMzFiMzQ2XkEyXkFqcGc@._V1_.jpg"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "j4s3JmLGLCA",
+          "title": "MADAARI Official Trailer 2016 | Irrfan Khan, Jimmy Shergill | T-Series",
+          "channel": "T-Series",
+          "durationSeconds": 183,
+          "score": 120
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "TNv_F12btBE",
+          "title": "Madaari 2016 Thriller Hindi Full Movie 4k | Irrfan Khan, Jimmy Sheirgill | Superhit Bollywood Film",
+          "channel": "Ultra 4K Movies",
+          "durationSeconds": 8430,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-my6pzkvvmnnndt-housefull-3",
+      "title": "Housefull 3",
+      "year": "2016",
+      "description": "Housefull 3 is a 2016 Indian Hindi-language action comedy film co-written and directed by Sajid-Farhad and produced by Nadiadwala Grandson Entertainment. It is the third installment of the Housefull series and stars an ensemble cast consisting of Akshay Kumar, Abhishek Bachchan, Riteish Deshmukh, Jacqueline Fernandez…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Sajid-Farhad",
+      "poster": "/api/artwork/posters/up-my6pzkvvmnnndt-housefull-3.jpg",
+      "trailerVideoId": "yvFceyyEqlM",
+      "movieVideoId": "UMe0mz7kRr0",
+      "publishAt": "2026-12-29T02:30:00.000Z",
+      "preparedAt": "2026-12-28T03:30:57.019Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my6pzkvvmnnndt-housefull-3.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (262x378)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/a/a4/Akshay_Kumar%27s_Housefull_3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "yvFceyyEqlM",
+          "title": "Housefull 3 Official Trailer (2016)",
+          "channel": "Saga Films",
+          "durationSeconds": 184,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "UMe0mz7kRr0",
+          "title": "HOUSEFULL 3 Full Movie | Akshay, Abhishek, Riteish, Jacqueline | Super Hit Comedy Film",
+          "channel": "Eros Universe Big Picture",
+          "durationSeconds": 7735,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-my6pzkvvmnnndt-banjo",
+      "title": "Banjo",
+      "year": "2016",
+      "description": "Banjo is a 2016 Indian Hindi-language musical drama film, directed by Ravi Jadhav and produced by Krishika Lulla under the banner of Eros International. Principal photography began at the end of January 2016 and the film was released on 23 September 2016. Riteish Deshmukh and Nargis Fakhri starred in the film. The…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Ravi Jadhav",
+      "stars": "Riteish Deshmukh Nargis Fakhri",
+      "poster": "/api/artwork/posters/up-my6pzkvvmnnndt-banjo.jpg",
+      "trailerVideoId": "yu2Y6O6C3ho",
+      "movieVideoId": "HrdMU-UxTQg",
+      "publishAt": "2026-12-29T02:30:00.000Z",
+      "preparedAt": "2026-12-28T03:30:57.019Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my6pzkvvmnnndt-banjo.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (263x380)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/d/d4/Banjo_%282016_film%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "yu2Y6O6C3ho",
+          "title": "New Hindi movie trailer Banjo of 2016",
+          "channel": "Star",
+          "durationSeconds": 51,
+          "score": 115
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "HrdMU-UxTQg",
+          "title": "Banjo (2016) Full Movie in 8K/4K UHD | Riteish Deshmukh, Nargis Fakhri | Hindi Musical Drama | 4K",
+          "channel": "Eros Universe Big Picture",
+          "durationSeconds": 8157,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-my6pzkvvmnnndt-akira",
+      "title": "Akira",
+      "year": "1988",
+      "description": "Akira (Japanese: アキラ, pronounced [aꜜkiɾa]) is a 1988 Japanese animated cyberpunk action thriller film directed by Katsuhiro Otomo, produced by Ryōhei Suzuki and Shunzō Katō, and written by Otomo and Izo Hashimoto, based on Otomo's 1982 manga Akira. Set in a dystopian 2019, it follows Shōtarō Kaneda, the leader of a…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Katsuhiro Otomo",
+      "stars": "Mitsuo Iwata, Nozomu Sasaki, Mami Koyama, Taro Ishida, Tesshō Genda",
+      "poster": "/api/artwork/posters/up-my6pzkvvmnnndt-akira.jpg",
+      "trailerVideoId": "nA8KmHC2Z-g",
+      "movieVideoId": "h45eFlTehd4",
+      "publishAt": "2026-12-29T02:30:00.000Z",
+      "preparedAt": "2026-12-28T03:30:57.019Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my6pzkvvmnnndt-akira.jpg",
+          "source": "imdb",
+          "note": "official imdb 500x728 portrait poster (quality 77/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudfla",
+          "aspectRatio": "portrait",
+          "width": 500,
+          "height": 728,
+          "reference": "https://m.media-amazon.com/images/M/MV5BNzlhZGRmZGEtM2ZjNC00MWRmLTk0MDctYzU1NzAzODIxYzEyXkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "nA8KmHC2Z-g",
+          "title": "Akira (1988) Trailer",
+          "channel": "RetroBiografen",
+          "durationSeconds": 76,
+          "score": 105
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "h45eFlTehd4",
+          "title": "Akira Hindi Full Movie Starring Sonakshi Sinha!!!!",
+          "channel": "FİLM VADİSİ",
+          "durationSeconds": 7346,
+          "score": 90
+        }
+      }
     }
   ],
   "runs": [
+    {
+      "id": "my6pzkvv-azehnb",
+      "kind": "prepare",
+      "startedAt": "2026-12-28T03:30:57.019Z",
+      "finishedAt": "2026-12-28T04:01:59.285Z",
+      "trigger": "cron",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "targetPublishAt": "2026-12-29T02:30:00.000Z",
+      "status": "ok",
+      "summary": {
+        "requested": 8,
+        "proposed": 69,
+        "accepted": 8,
+        "rejected": 41,
+        "published": 0,
+        "failed": 0
+      },
+      "items": [
+        {
+          "title": "Lagaan",
+          "year": "2001",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie xRwCavQ4654: runtime 157m is 67% of the verified 233m film runtime",
+          "trailerVideoId": "hTt5FbgziPw",
+          "failures": [
+            "movie xRwCavQ4654: runtime 157m is 67% of the verified 233m film runtime",
+            "movie SC_2dWq-lmU: runtime 160m is 69% of the verified 233m film runtime",
+            "movie to78D9thnGk: runtime 157m is 67% of the verified 233m film runtime; match score 55 is below the 65 threshold",
+            "movie KTm1aNf4IuQ: runtime 160m is 69% of the verified 233m film runtime",
+            "movie NO1F85wrxyA: runtime 160m is 69% of the verified 233m film runtime",
+            "movie 9rH_iEeSta0: upload title has no explicit Full Movie marker; runtime 160m is 69% of the verified 233m film runtime"
+          ]
+        },
+        {
+          "title": "Parasite",
+          "year": "2019",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie bRGurXGAg6Y: runtime 15m is too short for a feature film (>=45m required); runtime 15m is 11% of the verified 132m film runtime; too short to be a full movie; title looks like a \"song\" upload, not the full movie",
+          "trailerVideoId": "5xH0HfJHsaY",
+          "failures": [
+            "movie bRGurXGAg6Y: runtime 15m is too short for a feature film (>=45m required); runtime 15m is 11% of the verified 132m film runtime; too short to be a full movie; title looks like a \"song\" upload, not the full movie",
+            "movie Ql3hHyD6fTc: upload title has no explicit Full Movie marker; runtime 0m is too short for a feature film (>=45m required); runtime 0m is 0% of the verified 132m film runtime; too short to be a full movie",
+            "movie rjENksGJDVs: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for Korean / Korean pick",
+            "movie zOkfBRksIaw: upload title has no explicit Full Movie marker; upload title looks like a \"Explain\" clip, not the full movie; upload description contains review/explainer/commentary markers; runtime 18m is too short for a feature film (>=45m required)",
+            "movie l3cv_NAGam0: upload title has no explicit Full Movie marker; runtime 39m is too short for a feature film (>=45m required); runtime 39m is 30% of the verified 132m film runtime; no Hindi title/description/audio signal for Korean / Korean pick",
+            "movie AUsmZpMVcQw: upload title has no explicit Full Movie marker; runtime 11m is too short for a feature film (>=45m required); runtime 11m is 9% of the verified 132m film runtime; no Hindi title/description/audio signal for Korean / Korean pick",
+            "movie Il4uWAJReQo: upload title has no explicit Full Movie marker; runtime 18m is too short for a feature film (>=45m required); runtime 18m is 14% of the verified 132m film runtime; no Hindi title/description/audio signal for Korean / Korean pick"
+          ]
+        },
+        {
+          "title": "Home Alone",
+          "year": "1990",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie 6cS0CC1LFr0: video does not allow embedding",
+          "trailerVideoId": "jEDaVHmw7r4",
+          "failures": [
+            "movie 6cS0CC1LFr0: video does not allow embedding",
+            "movie bx3mzSwsp30: upload title looks like a \"Explain\" clip, not the full movie; upload description admits it is not the full movie (\"movie explanation\"); no Hindi title/description/audio signal for English / English pick",
+            "movie _eLf8a_ZosE: no Hindi title/description/audio signal for English / English pick",
+            "movie n74eKlSl7JQ: upload title has no explicit Full Movie marker; runtime 15m is too short for a feature film (>=45m required); runtime 15m is 14% of the verified 103m film runtime; too short to be a full movie",
+            "movie m8RVpPri4BA: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for English / English pick",
+            "movie ZfuAyYoc94A: upload title has no explicit Full Movie marker; runtime 10m is too short for a feature film (>=45m required); runtime 10m is 9% of the verified 103m film runtime; no Hindi title/description/audio signal for English / English pick",
+            "movie IRoJSYD4fgE: upload title looks like a \"Explain\" clip, not the full movie; no Hindi title/description/audio signal for English / English pick",
+            "movie qAoFR2Vo0dw: runtime 140m is 136% of the verified 103m film runtime; no Hindi title/description/audio signal for English / English pick"
+          ]
+        },
+        {
+          "title": "Amélie",
+          "year": "2001",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie EzgFyhHCIEE: upload title has no explicit Full Movie marker; runtime 16m is too short for a feature film (>=45m required); runtime 16m is 13% of the verified 123m film runtime; no Hindi title/description/audio signal for French / French pick",
+          "trailerVideoId": "Py7cDXQae2U",
+          "failures": [
+            "movie EzgFyhHCIEE: upload title has no explicit Full Movie marker; runtime 16m is too short for a feature film (>=45m required); runtime 16m is 13% of the verified 123m film runtime; no Hindi title/description/audio signal for French / French pick",
+            "movie RPVFEf1lUTI: upload title has no explicit Full Movie marker; runtime 0m is too short for a feature film (>=45m required); runtime 0m is 0% of the verified 123m film runtime; no Hindi title/description/audio signal for French / French pick",
+            "movie vD0h-Nb5qhs: upload title has no explicit Full Movie marker; runtime 4m is too short for a feature film (>=45m required); runtime 4m is 3% of the verified 123m film runtime; no Hindi title/description/audio signal for French / French pick",
+            "movie 5pAdxSfPGGY: upload title has no explicit Full Movie marker; runtime 2m is too short for a feature film (>=45m required); runtime 2m is 1% of the verified 123m film runtime; no Hindi title/description/audio signal for French / French pick",
+            "movie EHcud1WT3Wg: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for French / French pick"
+          ]
+        },
+        {
+          "title": "Taare Zameen Par",
+          "year": "2007",
+          "action": "rejected",
+          "reason": "Asset gate rejected: wikipedia 258x387 ref (quality 58): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; poster URL is missing or not a safe https/local path",
+          "trailerVideoId": "tn_2Ie_jtX8",
+          "movieVideoId": "KX6xaWY99wQ",
+          "failures": [
+            "wikipedia 258x387 ref (quality 58): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam",
+            "poster URL is missing or not a safe https/local path"
+          ]
+        },
+        {
+          "title": "Issak Taari - \"I\" 2015 South",
+          "year": "2015",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Issak Taari - \"I\" 2015 South\" (2015) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Issak Taari - \"I\" 2015 South\" (2015) on Wikipedia"
+          ]
+        },
+        {
+          "title": "Drug Mafia",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Drug Mafia\" on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Drug Mafia\" on Wikipedia"
+          ]
+        },
+        {
+          "title": "When I Fly Towards you",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"When I Fly Towards you\" on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"When I Fly Towards you\" on Wikipedia"
+          ]
+        },
+        {
+          "title": "Bajrangi Bhaijaan",
+          "year": "2015",
+          "action": "scheduled",
+          "reason": "Verified official portrait fallback poster (imdb 460x666), trailer (score 120) and free/embeddable full movie (159m, score 100)",
+          "poster": "/api/artwork/posters/up-my6pzkvvmnnndt-bajrangi-bhaijaan.jpg",
+          "trailerVideoId": "4nwAra0mz_Q",
+          "movieVideoId": "YI_D7z4aq4o"
+        },
+        {
+          "title": "Fireworks",
+          "year": "1947",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie t7ehplgYf0w: upload title has no explicit Full Movie marker; runtime 0m is too short for a feature film (>=45m required); runtime 0m is 1% of the verified 14m film runtime; no Hindi title/description/audio signal for Japanese / | budget = pick",
+          "trailerVideoId": "zXha_8GUSlQ",
+          "failures": [
+            "movie t7ehplgYf0w: upload title has no explicit Full Movie marker; runtime 0m is too short for a feature film (>=45m required); runtime 0m is 1% of the verified 14m film runtime; no Hindi title/description/audio signal for Japanese / | budget = pick",
+            "movie qOkvPiOiD-M: upload description admits it is not the full movie (\"movie review\"); runtime 86m is 611% of the verified 14m film runtime",
+            "movie 3ki2VsiBc_8: runtime 86m is 611% of the verified 14m film runtime",
+            "movie GS2H49oRQcg: upload description admits it is not the full movie (\"movie review\"); runtime 86m is 611% of the verified 14m film runtime",
+            "movie G72IQXwO7BM: upload title has no explicit Full Movie marker; runtime 134m is 956% of the verified 14m film runtime; no Hindi title/description/audio signal for Japanese / | budget = pick",
+            "movie NfaaM50wURs: upload title has no explicit Full Movie marker; runtime 134m is 959% of the verified 14m film runtime; no Hindi title/description/audio signal for Japanese / | budget = pick",
+            "movie 5YJGhL2jP0o: video does not allow embedding; upload title has no explicit Full Movie marker; runtime 92m is 658% of the verified 14m film runtime; no Hindi title/description/audio signal for Japanese / | budget = pick"
+          ]
+        },
+        {
+          "title": "Nandamuri Balakrishna",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Nandamuri Balakrishna\" on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Nandamuri Balakrishna\" on Wikipedia"
+          ]
+        },
+        {
+          "title": "New Anime Movie",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"New Anime Movie\" on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"New Anime Movie\" on Wikipedia"
+          ]
+        },
+        {
+          "title": "Gabbar Is Back 2015",
+          "year": "2015",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Gabbar Is Back 2015\" (2015) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Gabbar Is Back 2015\" (2015) on Wikipedia"
+          ]
+        },
+        {
+          "title": "The Garden Of Words",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"The Garden Of Words\" on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"The Garden Of Words\" on Wikipedia"
+          ]
+        },
+        {
+          "title": "Police Action Thriller",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Police Action Thriller\" on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Police Action Thriller\" on Wikipedia"
+          ]
+        },
+        {
+          "title": "Withering With You (Weathering With You)",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Withering With You (Weathering With You)\" on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Withering With You (Weathering With You)\" on Wikipedia"
+          ]
+        },
+        {
+          "title": "OMG 2012",
+          "year": "2012",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"OMG 2012\" (2012) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"OMG 2012\" (2012) on Wikipedia"
+          ]
+        },
+        {
+          "title": "A silent voice",
+          "year": "2016",
+          "action": "scheduled",
+          "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 110) and free/embeddable full movie (130m, score 90)",
+          "poster": "/api/artwork/posters/up-my6pzkvvmnnndt-a-silent-voice.jpg",
+          "trailerVideoId": "nfK6UgLra7g",
+          "movieVideoId": "VIweKXVc44M"
+        },
+        {
+          "title": "The Hero Sunny Deol",
+          "year": "2003",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"The Hero Sunny Deol\" (2003) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"The Hero Sunny Deol\" (2003) on Wikipedia"
+          ]
+        },
+        {
+          "title": "Anime movie",
+          "year": "2026",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Anime movie\" (2026) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Anime movie\" (2026) on Wikipedia"
+          ]
+        }
+      ]
+    },
     {
       "id": "my6nuegk-hdqqmp",
       "kind": "publish",
@@ -8581,126 +9219,6 @@
           "poster": "https://i.ytimg.com/vi/Kz-ymKdSMTQ/maxresdefault.jpg",
           "trailerVideoId": "Kz-ymKdSMTQ",
           "movieVideoId": "EfNAOr9pg8Q"
-        }
-      ]
-    },
-    {
-      "id": "mxrs5qjw-5s6rdc",
-      "kind": "prepare",
-      "startedAt": "2026-12-17T16:35:10.892Z",
-      "finishedAt": "2026-12-17T16:35:27.188Z",
-      "trigger": "workflow-dispatch",
-      "provider": "groq",
-      "model": "openai/gpt-oss-120b",
-      "targetPublishAt": "2026-12-18T02:30:00.000Z",
-      "status": "error",
-      "summary": {
-        "requested": 3,
-        "proposed": 7,
-        "accepted": 0,
-        "rejected": 7,
-        "published": 0,
-        "failed": 0
-      },
-      "providerError": "No proposed title passed free/embeddable trailer + movie + 9:16 poster verification.",
-      "items": [
-        {
-          "title": "Anari",
-          "year": "1959",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer I3_DYnuHjtI: published in 2015, outside the 1958–1960 release window",
-          "failures": [
-            "trailer I3_DYnuHjtI: published in 2015, outside the 1958–1960 release window",
-            "trailer O23FlrsMSgg: published in 2022, outside the 1958–1960 release window",
-            "trailer LYcUV7Ude9o: published in 2017, outside the 1958–1960 release window",
-            "trailer luyxdtbnw0g: published in 2026, outside the 1958–1960 release window",
-            "trailer 41yxYBnsnLg: video does not allow embedding; published in 2023, outside the 1958–1960 release window",
-            "trailer Wt8JP6XiTFU: published in 2023, outside the 1958–1960 release window",
-            "trailer r6v5uIEwypM: duration is too short to be a trailer; published in 2026, outside the 1958–1960 release window",
-            "trailer 6SsJmFUeGTU: title does not identify a trailer; published in 2012, outside the 1958–1960 release window"
-          ]
-        },
-        {
-          "title": "Chandrawal",
-          "year": "1984",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer 4yKrLzft5HM: title does not identify a trailer; duration is too short to be a trailer; published in 2025, outside the 1983–1985 release window",
-          "failures": [
-            "trailer 4yKrLzft5HM: title does not identify a trailer; duration is too short to be a trailer; published in 2025, outside the 1983–1985 release window",
-            "trailer imuI6K_VqB4: title does not identify a trailer; published in 2019, outside the 1983–1985 release window",
-            "trailer _sB6be7GFi4: published in 2012, outside the 1983–1985 release window",
-            "trailer g0W46uMc0RQ: title does not identify a trailer; published in 2012, outside the 1983–1985 release window"
-          ]
-        },
-        {
-          "title": "The Way Home",
-          "year": "2002",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer QHZHdgXIl2E: published in 2009, outside the 2001–2003 release window",
-          "failures": [
-            "trailer QHZHdgXIl2E: published in 2009, outside the 2001–2003 release window",
-            "trailer C-DkzeMO584: duration is too short to be a trailer; published in 2025, outside the 2001–2003 release window",
-            "trailer iCnw_L-s3S8: title does not identify a trailer; duration is too long to be a trailer; published in 2013, outside the 2001–2003 release window",
-            "trailer kJlXUl9o5Bg: duration is too short to be a trailer; published in 2023, outside the 2001–2003 release window",
-            "trailer BaJzRyQSHJQ: duration is too short to be a trailer; published in 2022, outside the 2001–2003 release window",
-            "trailer 0wwfGnmyFQo: published in 2021, outside the 2001–2003 release window",
-            "trailer p3FeekFJsiQ: duration is too short to be a trailer; published in 2026, outside the 2001–2003 release window",
-            "trailer p8KdBgny0k4: title does not identify a trailer; published in 2023, outside the 2001–2003 release window"
-          ]
-        },
-        {
-          "title": "Night of the Living Dead",
-          "year": "1968",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer o7xO_ciIEeA: published in 2018, outside the 1967–1969 release window",
-          "failures": [
-            "trailer o7xO_ciIEeA: published in 2018, outside the 1967–1969 release window",
-            "trailer pd5a0gs-UCQ: published in 2018, outside the 1967–1969 release window",
-            "trailer V5XwrRFP7Zw: published in 2018, outside the 1967–1969 release window",
-            "trailer 6OyMC_EYPnU: published in 2026, outside the 1967–1969 release window",
-            "trailer QatjnHgAK0g: published in 2026, outside the 1967–1969 release window",
-            "trailer bZw-7qdFJe8: published in 2026, outside the 1967–1969 release window",
-            "trailer fVsbPBAWCGY: published in 2019, outside the 1967–1969 release window",
-            "trailer 0UQKwTCZlwg: published in 2022, outside the 1967–1969 release window"
-          ]
-        },
-        {
-          "title": "Muthal Mariyathai",
-          "year": "1981",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer Z6qisput4wI: published in 2017, outside the 1980–1982 release window",
-          "failures": [
-            "trailer Z6qisput4wI: published in 2017, outside the 1980–1982 release window",
-            "trailer f0cutfGERag: title does not identify a trailer; published in 2024, outside the 1980–1982 release window",
-            "trailer ItGkJGo1_D0: title does not identify a trailer; published in 2022, outside the 1980–1982 release window",
-            "trailer nyJQKjTeDKY: title does not identify a trailer; published in 2024, outside the 1980–1982 release window",
-            "trailer 2bcDq3oFVdQ: title does not identify a trailer; published in 2020, outside the 1980–1982 release window"
-          ]
-        },
-        {
-          "title": "Jab Pyar Kisi Se Hota Hai",
-          "year": "1961",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer MLUWt4l1RaY: title does not identify a trailer; published in 2022, outside the 1960–1962 release window",
-          "failures": [
-            "trailer MLUWt4l1RaY: title does not identify a trailer; published in 2022, outside the 1960–1962 release window",
-            "trailer W7YO1I2woKE: title does not identify a trailer; published in 2026, outside the 1960–1962 release window"
-          ]
-        },
-        {
-          "title": "Nadodikkattu",
-          "year": "1987",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer oyCq726sVdI: published in 2022, outside the 1986–1988 release window",
-          "failures": [
-            "trailer oyCq726sVdI: published in 2022, outside the 1986–1988 release window",
-            "trailer pUeu-dwgmhw: title does not identify a trailer; published in 2026, outside the 1986–1988 release window",
-            "trailer 72sSCySxObU: title does not identify a trailer; published in 2026, outside the 1986–1988 release window",
-            "trailer NU2hFYfixXU: title does not identify a trailer; duration is too short to be a trailer; published in 2026, outside the 1986–1988 release window",
-            "trailer KmAndOUenMA: published in 2024, outside the 1986–1988 release window",
-            "trailer 0hwaU2Fi5QQ: published in 2018, outside the 1986–1988 release window",
-            "trailer M6c5brnH9-E: video does not allow embedding; title does not identify a trailer; duration is too short to be a trailer"
-          ]
         }
       ]
     }
