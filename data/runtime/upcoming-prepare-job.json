@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-28T03:30:57.019Z",
   "now": "2026-12-28T03:30:57.019Z",
-  "updatedAt": "2026-12-28T04:01:12.458Z",
-  "expiresAt": "2026-12-28T04:21:12.458Z",
+  "updatedAt": "2026-12-28T04:01:17.671Z",
+  "expiresAt": "2026-12-28T04:21:17.671Z",
   "targetPublishAt": "2026-12-29T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -519,15 +519,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Akira",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Inkheart",
       "year": "2026",
@@ -1590,7 +1581,8 @@
     "vengeful",
     "crazybuddha",
     "raazreboot2016",
-    "yourname"
+    "yourname",
+    "akira"
   ],
   "accepted": [
     {
@@ -2123,7 +2115,52 @@
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Akira",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Akira",
+      "year": "1988",
+      "description": "Akira (Japanese: アキラ, pronounced [aꜜkiɾa]) is a 1988 Japanese animated cyberpunk action thriller film directed by Katsuhiro Otomo, produced by Ryōhei Suzuki and Shunzō Katō, and written by Otomo and Izo Hashimoto, based on Otomo's 1982 manga Akira. Set in a dystopian 2019, it follows Shōtarō Kaneda, the leader of a…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Katsuhiro Otomo",
+      "stars": "Mitsuo Iwata, Nozomu Sasaki, Mami Koyama, Taro Ishida, Tesshō Genda"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Akira",
+      "year": "1988",
+      "runtimeMinutes": 124,
+      "director": "Katsuhiro Otomo",
+      "stars": "Mitsuo Iwata, Nozomu Sasaki, Mami Koyama, Taro Ishida, Tesshō Genda",
+      "overview": "Akira (Japanese: アキラ, pronounced [aꜜkiɾa]) is a 1988 Japanese animated cyberpunk action thriller film directed by Katsuhiro Otomo, produced by Ryōhei Suzuki and Shunzō Katō, and written by Otomo and Izo Hashimoto, based on Otomo's 1982 manga Akira. Set in a dystopian 2019, it follows Shōtarō Kaneda, the leader of a…",
+      "language": "Japanese",
+      "url": "https://en.wikipedia.org/wiki/Akira_(1988_film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/5/5d/AKIRA_%281988_poster%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "nA8KmHC2Z-g",
+        "title": "Akira (1988) Trailer",
+        "channel": "RetroBiografen",
+        "durationSeconds": 76,
+        "score": 105
+      },
+      "description": "The end of the world was only the beginning \n\nA secret military project endangers Neo-Tokyo when it turns a biker gang member into a rampaging psionic psychopath that only two kids and a group of psionics can stop."
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
