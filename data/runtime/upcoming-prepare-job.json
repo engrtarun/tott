@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-28T03:30:57.019Z",
   "now": "2026-12-28T03:30:57.019Z",
-  "updatedAt": "2026-12-28T03:32:57.652Z",
-  "expiresAt": "2026-12-28T03:52:57.652Z",
+  "updatedAt": "2026-12-28T03:32:59.252Z",
+  "expiresAt": "2026-12-28T03:52:59.252Z",
   "targetPublishAt": "2026-12-29T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 37,
-      "accepted": 1,
+      "accepted": 2,
       "rejected": 16,
       "published": 0,
       "failed": 0
@@ -211,6 +211,15 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"OMG 2012\" (2012) on Wikipedia"
         ]
+      },
+      {
+        "title": "A silent voice",
+        "year": "2016",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 110) and free/embeddable full movie (130m, score 90)",
+        "poster": "/api/artwork/posters/up-my6pzkvvmnnndt-a-silent-voice.jpg",
+        "trailerVideoId": "nfK6UgLra7g",
+        "movieVideoId": "VIweKXVc44M"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1260,6 +1269,56 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-my6pzkvvmnnndt-a-silent-voice",
+      "title": "A silent voice",
+      "year": "2016",
+      "description": "A Silent Voice (Japanese: 聲の形, Hepburn: Koe no Katachi; lit. 'Shape of Voice') is a 2016 Japanese animated psychological drama film directed by Naoko Yamada, and written by Reiko Yoshida, based on the manga series A Silent Voice by Yoshitoki Ōima. The film was produced by Kyoto Animation, featuring character designs…",
+      "language": "Japanese",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Naoko Yamada",
+      "poster": "/api/artwork/posters/up-my6pzkvvmnnndt-a-silent-voice.jpg",
+      "trailerVideoId": "nfK6UgLra7g",
+      "movieVideoId": "VIweKXVc44M",
+      "publishAt": "2026-12-29T02:30:00.000Z",
+      "preparedAt": "2026-12-28T03:30:57.019Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my6pzkvvmnnndt-a-silent-voice.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (220x309)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/3/32/A_Silent_Voice_Film_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "nfK6UgLra7g",
+          "title": "A Silent Voice - Official Trailer",
+          "channel": "Crunchyroll Store Australia",
+          "durationSeconds": 91,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "VIweKXVc44M",
+          "title": "A silent voice full movie in hindi dubbed | Anime movie | #animemovie #asilentvoice ",
+          "channel": "Dekhega Anime",
+          "durationSeconds": 7804,
+          "score": 90
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1418,67 +1477,14 @@
     "poLjq0u4_5A",
     "_7x7Ufb9GzY",
     "4nwAra0mz_Q",
-    "YI_D7z4aq4o"
+    "YI_D7z4aq4o",
+    "nfK6UgLra7g",
+    "VIweKXVc44M"
   ],
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "A silent voice",
-      "year": "",
-      "description": "",
-      "language": "Japanese",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "A silent voice",
-      "year": "2016",
-      "description": "A Silent Voice (Japanese: 聲の形, Hepburn: Koe no Katachi; lit. 'Shape of Voice') is a 2016 Japanese animated psychological drama film directed by Naoko Yamada, and written by Reiko Yoshida, based on the manga series A Silent Voice by Yoshitoki Ōima. The film was produced by Kyoto Animation, featuring character designs…",
-      "language": "Japanese",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Naoko Yamada"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "A Silent Voice",
-      "year": "2016",
-      "runtimeMinutes": 130,
-      "director": "Naoko Yamada",
-      "overview": "A Silent Voice (Japanese: 聲の形, Hepburn: Koe no Katachi; lit. 'Shape of Voice') is a 2016 Japanese animated psychological drama film directed by Naoko Yamada, and written by Reiko Yoshida, based on the manga series A Silent Voice by Yoshitoki Ōima. The film was produced by Kyoto Animation, featuring character designs by…",
-      "language": "Japanese Japanese Sign Language",
-      "url": "https://en.wikipedia.org/wiki/A_Silent_Voice_(film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/3/32/A_Silent_Voice_Film_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "nfK6UgLra7g",
-        "title": "A Silent Voice - Official Trailer",
-        "channel": "Crunchyroll Store Australia",
-        "durationSeconds": 91,
-        "score": 110
-      },
-      "description": "Sometimes the answer is as simple as learning to listen.\n\nA gorgeous new film from Kyoto Animation and the director of K-On! is coming to cinemas across Australia from April 6 and New Zealand April 16 for a strictly limited season! 🌸\n\n~Ticket on sale soon~ \n\nShoya Ishida starts bullying the new girl in class, Shoko Nishimiya, because she is deaf. But as the teasing continues, the rest of the class starts to turn on Shoya for his lack of compassion. When they leave elementary school, Shoko and S"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "VIweKXVc44M",
-        "title": "A silent voice full movie in hindi dubbed | Anime movie | #animemovie #asilentvoice ",
-        "channel": "Dekhega Anime",
-        "durationSeconds": 7804,
-        "score": 90
-      },
-      "minutes": 130
-    },
-    "itemId": "up-my6pzkvvmnnndt-a-silent-voice"
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
