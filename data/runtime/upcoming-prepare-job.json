@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-28T03:30:57.019Z",
   "now": "2026-12-28T03:30:57.019Z",
-  "updatedAt": "2026-12-28T03:32:08.716Z",
-  "expiresAt": "2026-12-28T03:52:08.716Z",
+  "updatedAt": "2026-12-28T03:32:10.640Z",
+  "expiresAt": "2026-12-28T03:52:10.640Z",
   "targetPublishAt": "2026-12-29T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 37,
-      "accepted": 0,
+      "accepted": 1,
       "rejected": 8,
       "published": 0,
       "failed": 0
@@ -128,6 +128,15 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"When I Fly Towards you\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Bajrangi Bhaijaan",
+        "year": "2015",
+        "action": "scheduled",
+        "reason": "Verified official portrait fallback poster (imdb 460x666), trailer (score 120) and free/embeddable full movie (159m, score 100)",
+        "poster": "/api/artwork/posters/up-my6pzkvvmnnndt-bajrangi-bhaijaan.jpg",
+        "trailerVideoId": "4nwAra0mz_Q",
+        "movieVideoId": "YI_D7z4aq4o"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1197,7 +1206,60 @@
     "wheniflytowardsyou",
     "bajrangibhaijaan"
   ],
-  "accepted": [],
+  "accepted": [
+    {
+      "id": "up-my6pzkvvmnnndt-bajrangi-bhaijaan",
+      "title": "Bajrangi Bhaijaan",
+      "year": "2015",
+      "description": "Bajrangi Bhaijaan (transl. Brother Bajrangi) is a 2015 Indian Hindi-language comedy drama musical film co-written and directed by Kabir Khan, based on an original story by screenwriter V. Vijayendra Prasad, and produced by Salman Khan, Rockline Venkatesh and Kabir Khan. The film stars Salman with debutante Harshaali…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Kabir Khan",
+      "stars": "Salman Khan, Harshaali Malhotra, Kareena Kapoor Khan Nawazuddin Siddiqui",
+      "poster": "/api/artwork/posters/up-my6pzkvvmnnndt-bajrangi-bhaijaan.jpg",
+      "trailerVideoId": "4nwAra0mz_Q",
+      "movieVideoId": "YI_D7z4aq4o",
+      "publishAt": "2026-12-29T02:30:00.000Z",
+      "preparedAt": "2026-12-28T03:30:57.019Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my6pzkvvmnnndt-bajrangi-bhaijaan.jpg",
+          "source": "imdb",
+          "note": "official imdb 460x666 portrait poster (quality 70/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 460,
+          "height": 666,
+          "reference": "https://m.media-amazon.com/images/M/MV5BYzVjMjZiNGUtZjZiNy00Yzg4LWEzYzYtMmI1NDg5NWNiNjUwXkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "4nwAra0mz_Q",
+          "title": "Bajrangi Bhaijaan | Official Trailer with English Subtitles| Salman Khan, Kareena Kapoor, Nawazuddin",
+          "channel": "Salman Khan Films",
+          "durationSeconds": 163,
+          "score": 120
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "YI_D7z4aq4o",
+          "title": "Bajrangi Bhaijaan (2015) | Salman Khan, Kareena Kapoor, Harshaali Malhotra | 4K Full Movie",
+          "channel": "Revere Records",
+          "durationSeconds": 9510,
+          "score": 100
+        }
+      }
+    }
+  ],
   "usedVideoIds": [
     "Kz-ymKdSMTQ",
     "EfNAOr9pg8Q",
@@ -1352,68 +1414,14 @@
     "15nsQNJHWgs",
     "BD7Chi3LASo",
     "poLjq0u4_5A",
-    "_7x7Ufb9GzY"
+    "_7x7Ufb9GzY",
+    "4nwAra0mz_Q",
+    "YI_D7z4aq4o"
   ],
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Bajrangi Bhaijaan",
-      "year": "2015",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Bajrangi Bhaijaan",
-      "year": "2015",
-      "description": "Bajrangi Bhaijaan (transl. Brother Bajrangi) is a 2015 Indian Hindi-language comedy drama musical film co-written and directed by Kabir Khan, based on an original story by screenwriter V. Vijayendra Prasad, and produced by Salman Khan, Rockline Venkatesh and Kabir Khan. The film stars Salman with debutante Harshaali…",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Kabir Khan",
-      "stars": "Salman Khan, Harshaali Malhotra, Kareena Kapoor Khan Nawazuddin Siddiqui"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Bajrangi Bhaijaan",
-      "year": "2015",
-      "runtimeMinutes": 159,
-      "director": "Kabir Khan",
-      "stars": "Salman Khan, Harshaali Malhotra, Kareena Kapoor Khan Nawazuddin Siddiqui",
-      "overview": "Bajrangi Bhaijaan (transl. Brother Bajrangi) is a 2015 Indian Hindi-language comedy drama musical film co-written and directed by Kabir Khan, based on an original story by screenwriter V. Vijayendra Prasad, and produced by Salman Khan, Rockline Venkatesh and Kabir Khan. The film stars Salman with debutante Harshaali…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Bajrangi_Bhaijaan",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/dd/Bajrangi_Bhaijaan_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "4nwAra0mz_Q",
-        "title": "Bajrangi Bhaijaan | Official Trailer with English Subtitles| Salman Khan, Kareena Kapoor, Nawazuddin",
-        "channel": "Salman Khan Films",
-        "durationSeconds": 163,
-        "score": 120
-      },
-      "description": "Get Ready as we unveil the trailer with english subtitles of the most awaited film ‘Bajrangi Bhaijaan’ coming to the theatres this EID. \n\nSubscribe to http://www.youtube.com/c/salmankhanfilms for all the Bajrangi Bhaijaan videos.\n\nBajrangi Bhaijaan features Salman Khan, Kareena Kapoor Khan & Nawazuddin Siddiqui in the lead roles. The film is directed by Kabir Khan and produced by Salman Khan & Rockline Venkatesh and is set to release EID, 2015\n\nMusic by: Pritam\n\nDistributed worldwide by Eros Int"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "YI_D7z4aq4o",
-        "title": "Bajrangi Bhaijaan (2015) | Salman Khan, Kareena Kapoor, Harshaali Malhotra | 4K Full Movie",
-        "channel": "Revere Records",
-        "durationSeconds": 9510,
-        "score": 100
-      },
-      "minutes": 159
-    },
-    "itemId": "up-my6pzkvvmnnndt-bajrangi-bhaijaan"
-  },
-  "phase": "candidates"
+  "pending": null,
+  "phase": "candidates",
+  "posterFallbackUsed": true
 }
