@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-28T03:30:57.019Z",
   "now": "2026-12-28T03:30:57.019Z",
-  "updatedAt": "2026-12-28T03:49:52.948Z",
-  "expiresAt": "2026-12-28T04:09:52.948Z",
+  "updatedAt": "2026-12-28T03:49:55.510Z",
+  "expiresAt": "2026-12-28T04:09:55.510Z",
   "targetPublishAt": "2026-12-29T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 69,
       "accepted": 7,
-      "rejected": 37,
+      "rejected": 38,
       "published": 0,
       "failed": 0
     },
@@ -477,22 +477,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"SALMAN KHAN Romantc\" (2008) on Wikipedia"
         ]
+      },
+      {
+        "title": "Vengeful",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Vengeful\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Vengeful\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Vengeful",
-      "year": "",
-      "description": "",
-      "language": "English",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Hollywood"
-      ]
-    },
     {
       "title": "Crazy Buddha",
       "year": "",
@@ -1587,7 +1584,8 @@
     "mehbooba",
     "bluffmaster",
     "mystronggirl",
-    "salmankhanromantc"
+    "salmankhanromantc",
+    "vengeful"
   ],
   "accepted": [
     {
