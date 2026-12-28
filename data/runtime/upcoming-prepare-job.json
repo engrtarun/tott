@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-28T03:30:57.019Z",
   "now": "2026-12-28T03:30:57.019Z",
-  "updatedAt": "2026-12-28T03:32:59.252Z",
-  "expiresAt": "2026-12-28T03:52:59.252Z",
+  "updatedAt": "2026-12-28T03:33:09.636Z",
+  "expiresAt": "2026-12-28T03:53:09.636Z",
   "targetPublishAt": "2026-12-29T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 37,
       "accepted": 2,
-      "rejected": 16,
+      "rejected": 17,
       "published": 0,
       "failed": 0
     },
@@ -220,20 +220,20 @@
         "poster": "/api/artwork/posters/up-my6pzkvvmnnndt-a-silent-voice.jpg",
         "trailerVideoId": "nfK6UgLra7g",
         "movieVideoId": "VIweKXVc44M"
+      },
+      {
+        "title": "The Hero Sunny Deol",
+        "year": "2003",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"The Hero Sunny Deol\" (2003) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"The Hero Sunny Deol\" (2003) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "The Hero Sunny Deol",
-      "year": "2003",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Anime movie",
       "year": "2026",
@@ -1215,7 +1215,8 @@
     "policeactionthriller",
     "witheringwithyouweatheringwithyou",
     "omg2012",
-    "asilentvoice"
+    "asilentvoice",
+    "theherosunnydeol"
   ],
   "accepted": [
     {
