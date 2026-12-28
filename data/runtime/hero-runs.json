@@ -1,5 +1,80 @@
 [
   {
+    "id": "1a367a9d-2e6e-4f90-bda7-1598f7437197",
+    "startedAt": "2026-12-28T02:31:01.661Z",
+    "finishedAt": "2026-12-28T02:31:02.569Z",
+    "trigger": "publish",
+    "kind": "movie-audit",
+    "scope": "Movie audit · 8 titles",
+    "provider": "none",
+    "status": "partial",
+    "summary": {
+      "total": 8,
+      "kept": 7,
+      "replaced": 1,
+      "pinned": 0,
+      "errors": 0
+    },
+    "items": [
+      {
+        "id": "up-my5ajq4mtbh71f-g-force",
+        "title": "G-Force",
+        "action": "unlisted",
+        "reason": "english-only: English-only title (HD, Hollywood, English, Film Soundtrack) — no Hindi/regional language signal",
+        "rejected": []
+      },
+      {
+        "id": "up-my5ajq4mtbh71f-mujhse-dosti-karoge",
+        "title": "Mujhse Dosti Karoge!",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my5ajq4mtbh71f-jab-we-met",
+        "title": "Jab We Met",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my5ajq4mtbh71f-ghajini",
+        "title": "Ghajini",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my5ajq4mtbh71f-bhaag-milkha-bhaag",
+        "title": "Bhaag Milkha Bhaag",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my5ajq4mtbh71f-ustad-hotel",
+        "title": "Ustad Hotel",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my5ajq4mtbh71f-suzume",
+        "title": "Suzume",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my5ajq4mtbh71f-shivaay",
+        "title": "Shivaay",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      }
+    ]
+  },
+  {
     "id": "a5fe917f-10be-4047-871e-106874fb5c78",
     "startedAt": "2026-12-27T23:00:09.219Z",
     "finishedAt": "2026-12-27T23:00:30.462Z",
