@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-28T03:30:57.019Z",
   "now": "2026-12-28T03:30:57.019Z",
-  "updatedAt": "2026-12-28T03:31:13.721Z",
-  "expiresAt": "2026-12-28T03:51:13.721Z",
+  "updatedAt": "2026-12-28T03:31:17.043Z",
+  "expiresAt": "2026-12-28T03:51:17.043Z",
   "targetPublishAt": "2026-12-29T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 0,
       "accepted": 0,
-      "rejected": 1,
+      "rejected": 2,
       "published": 0,
       "failed": 0
     },
@@ -44,6 +44,22 @@
           "movie 9rH_iEeSta0: upload title has no explicit Full Movie marker; runtime 160m is 69% of the verified 233m film runtime"
         ],
         "trailerVideoId": "hTt5FbgziPw"
+      },
+      {
+        "title": "Parasite",
+        "year": "2019",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie bRGurXGAg6Y: runtime 15m is too short for a feature film (>=45m required); runtime 15m is 11% of the verified 132m film runtime; too short to be a full movie; title looks like a \"song\" upload, not the full movie",
+        "failures": [
+          "movie bRGurXGAg6Y: runtime 15m is too short for a feature film (>=45m required); runtime 15m is 11% of the verified 132m film runtime; too short to be a full movie; title looks like a \"song\" upload, not the full movie",
+          "movie Ql3hHyD6fTc: upload title has no explicit Full Movie marker; runtime 0m is too short for a feature film (>=45m required); runtime 0m is 0% of the verified 132m film runtime; too short to be a full movie",
+          "movie rjENksGJDVs: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for Korean / Korean pick",
+          "movie zOkfBRksIaw: upload title has no explicit Full Movie marker; upload title looks like a \"Explain\" clip, not the full movie; upload description contains review/explainer/commentary markers; runtime 18m is too short for a feature film (>=45m required)",
+          "movie l3cv_NAGam0: upload title has no explicit Full Movie marker; runtime 39m is too short for a feature film (>=45m required); runtime 39m is 30% of the verified 132m film runtime; no Hindi title/description/audio signal for Korean / Korean pick",
+          "movie AUsmZpMVcQw: upload title has no explicit Full Movie marker; runtime 11m is too short for a feature film (>=45m required); runtime 11m is 9% of the verified 132m film runtime; no Hindi title/description/audio signal for Korean / Korean pick",
+          "movie Il4uWAJReQo: upload title has no explicit Full Movie marker; runtime 18m is too short for a feature film (>=45m required); runtime 18m is 14% of the verified 132m film runtime; no Hindi title/description/audio signal for Korean / Korean pick"
+        ],
+        "trailerVideoId": "5xH0HfJHsaY"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1017,56 +1033,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Parasite",
-      "year": "2019",
-      "description": "A poor family infiltrates a wealthy household with unexpected consequences.",
-      "language": "Korean",
-      "genre": "Thriller",
-      "quality": "1080p",
-      "tags": [
-        "Korean"
-      ],
-      "director": "Bong Joon-ho",
-      "stars": "Song Kang-ho, Lee Sun-kyun"
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "Parasite",
-      "year": "2019",
-      "description": "Parasite (Korean: 기생충) is a 2019 South Korean black comedy thriller film directed by Bong Joon Ho, who co-wrote the screenplay with Han Jin-won. It stars Song Kang-ho, Lee Sun-kyun, Cho Yeo-jeong, Choi Woo-shik, Park So-dam, Jang Hye-jin, Park Myung-hoon, and Lee Jung-eun. The film follows a poor family who…",
-      "language": "Korean",
-      "genre": "Thriller",
-      "quality": "1080p",
-      "tags": [
-        "Korean"
-      ],
-      "director": "Bong Joon Ho",
-      "stars": "Song Kang-ho, Lee Sun-kyun"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Parasite",
-      "year": "2019",
-      "runtimeMinutes": 132,
-      "director": "Bong Joon Ho",
-      "overview": "Parasite (Korean: 기생충) is a 2019 South Korean black comedy thriller film directed by Bong Joon Ho, who co-wrote the screenplay with Han Jin-won. It stars Song Kang-ho, Lee Sun-kyun, Cho Yeo-jeong, Choi Woo-shik, Park So-dam, Jang Hye-jin, Park Myung-hoon, and Lee Jung-eun. The film follows a poor family who infiltrates…",
-      "language": "Korean",
-      "url": "https://en.wikipedia.org/wiki/Parasite_(2019_film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/5/53/Parasite_%282019_film%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "5xH0HfJHsaY",
-        "title": "Parasite - Official Trailer (2019) Bong Joon Ho Film",
-        "channel": "IGN",
-        "durationSeconds": 137,
-        "score": 110
-      },
-      "description": "Bong Joon Ho brings his singular mastery home to Korea in this pitch-black modern fairytale. Meet the Park Family: the picture of aspirational wealth. And the Kim Family, rich in street smarts but not much else. Be it chance or fate, these two houses are brought together and the Kims sense a golden opportunity. Masterminded by college-aged Ki-woo, the Kim children expediently install themselves as tutor and art therapist, to the Parks. Soon, a symbiotic relationship forms between the two familie"
-    }
-  },
+  "pending": null,
   "phase": "candidates"
 }
