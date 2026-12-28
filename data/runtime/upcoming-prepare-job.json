@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-28T03:30:57.019Z",
   "now": "2026-12-28T03:30:57.019Z",
-  "updatedAt": "2026-12-28T03:32:51.424Z",
-  "expiresAt": "2026-12-28T03:52:51.424Z",
+  "updatedAt": "2026-12-28T03:32:53.452Z",
+  "expiresAt": "2026-12-28T03:52:53.452Z",
   "targetPublishAt": "2026-12-29T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 37,
       "accepted": 1,
-      "rejected": 15,
+      "rejected": 16,
       "published": 0,
       "failed": 0
     },
@@ -202,20 +202,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Withering With You (Weathering With You)\" on Wikipedia"
         ]
+      },
+      {
+        "title": "OMG 2012",
+        "year": "2012",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"OMG 2012\" (2012) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"OMG 2012\" (2012) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "OMG 2012",
-      "year": "2012",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "A silent voice",
       "year": "",
@@ -1213,7 +1213,8 @@
     "gabbarisback2015",
     "thegardenofwords",
     "policeactionthriller",
-    "witheringwithyouweatheringwithyou"
+    "witheringwithyouweatheringwithyou",
+    "omg2012"
   ],
   "accepted": [
     {
