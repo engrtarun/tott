@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-28T03:30:57.019Z",
   "now": "2026-12-28T03:30:57.019Z",
-  "updatedAt": "2026-12-28T03:47:46.976Z",
-  "expiresAt": "2026-12-28T04:07:46.976Z",
+  "updatedAt": "2026-12-28T03:48:05.162Z",
+  "expiresAt": "2026-12-28T04:08:05.162Z",
   "targetPublishAt": "2026-12-29T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -347,15 +347,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Madaari",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "24 -Time Story",
       "year": "2016",
@@ -1241,7 +1232,8 @@
     "salmankhanकीसुपरहिटरोमांटिकफिल्मyuvvraaj",
     "godtussigreatho",
     "aatank2",
-    "fitoor"
+    "fitoor",
+    "madaari"
   ],
   "accepted": [
     {
@@ -1617,7 +1609,49 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Madaari",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Madaari",
+      "year": "2016",
+      "description": "Madaari (transl. Puppeteer) is a 2016 Indian Hindi-language drama thriller film directed by Nishikant Kamat, in his final film as a director before his death in 2020. The film stars Irrfan Khan, Vishesh Bansal, Jimmy Shergill, Tushar Dalvi and Nitesh Pandey. It was released on 22 July 2016 and received positive…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Nishikant Kamat"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Madaari",
+      "year": "2016",
+      "director": "Nishikant Kamat",
+      "overview": "Madaari (transl. Puppeteer) is a 2016 Indian Hindi-language drama thriller film directed by Nishikant Kamat, in his final film as a director before his death in 2020. The film stars Irrfan Khan, Vishesh Bansal, Jimmy Shergill, Tushar Dalvi and Nitesh Pandey. It was released on 22 July 2016 and received positive reviews…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Madaari_(2016_film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/61/Madaari_-_2016_Movie_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "j4s3JmLGLCA",
+        "title": "MADAARI Official Trailer 2016 | Irrfan Khan, Jimmy Shergill | T-Series",
+        "channel": "T-Series",
+        "durationSeconds": 183,
+        "score": 120
+      },
+      "description": "Miraj Entertainment, Bharat Shah & Easemytrip.com present, Paramhans Creations, Dore Films & Saptrishi Cinevision production MADAARI Official Trailer Video exclusively on T-Series. The social-thriller film is starring Irrfan Khan, Jimmy Sheirgill & Tushar Dalvi in leading roles, directed by Nishikant Kamat,\n\nA Vashu Bhagnani Release produced by Shailesh Singh, Madan Paliwal, Sutapa Sikdar & Shailja Kejriwal. Co-produced: Nishant Pitti, Kshitiz Bhardwaj, Kamal Jain & Deepshikha Deshmukh\n\n\nMADAARI"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
