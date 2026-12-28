@@ -1,23 +1,23 @@
 {
-  "lastTickAt": "2026-12-28T03:33:49.559Z",
-  "lastOkAt": "2026-12-28T03:33:49.559Z",
+  "lastTickAt": "2026-12-28T05:45:59.144Z",
+  "lastOkAt": "2026-12-28T05:45:59.144Z",
   "lastTickOk": true,
   "lastSource": "cloudflare-cron",
   "lastTrigger": "tick",
-  "lastDurationMs": 173892,
+  "lastDurationMs": 3522,
   "lastTasks": [
     {
       "name": "publish",
       "ok": true,
-      "durationMs": 1351,
+      "durationMs": 426,
       "note": "published 0, failed 0, status ok"
     },
     {
       "name": "prepare",
       "ok": true,
-      "durationMs": 172541,
-      "note": "budget reached at 40 step(s); 3/8 verified, checking Sarkar Raj (poster)"
+      "durationMs": 3096,
+      "note": "done in 1 step(s); accepted 0, rejected 0"
     }
   ],
-  "updatedAt": "2026-12-28T03:33:49.559Z"
+  "updatedAt": "2026-12-28T05:45:59.144Z"
 }
