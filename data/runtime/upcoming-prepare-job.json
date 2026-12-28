@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-28T03:30:57.019Z",
   "now": "2026-12-28T03:30:57.019Z",
-  "updatedAt": "2026-12-28T03:48:10.108Z",
-  "expiresAt": "2026-12-28T04:08:10.108Z",
+  "updatedAt": "2026-12-28T03:48:21.884Z",
+  "expiresAt": "2026-12-28T04:08:21.884Z",
   "targetPublishAt": "2026-12-29T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 37,
       "accepted": 5,
-      "rejected": 26,
+      "rejected": 27,
       "published": 0,
       "failed": 0
     },
@@ -351,20 +351,20 @@
         "poster": "/api/artwork/posters/up-my6pzkvvmnnndt-madaari.jpg",
         "trailerVideoId": "j4s3JmLGLCA",
         "movieVideoId": "TNv_F12btBE"
+      },
+      {
+        "title": "24 -Time Story",
+        "year": "2016",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"24 -Time Story\" (2016) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"24 -Time Story\" (2016) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "24 -Time Story",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Housefull 3",
       "year": "2016",
@@ -1242,7 +1242,8 @@
     "godtussigreatho",
     "aatank2",
     "fitoor",
-    "madaari"
+    "madaari",
+    "24timestory"
   ],
   "accepted": [
     {
