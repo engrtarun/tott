@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-28T03:30:57.019Z",
   "now": "2026-12-28T03:30:57.019Z",
-  "updatedAt": "2026-12-28T03:49:55.510Z",
-  "expiresAt": "2026-12-28T04:09:55.510Z",
+  "updatedAt": "2026-12-28T04:00:59.827Z",
+  "expiresAt": "2026-12-28T04:20:59.827Z",
   "targetPublishAt": "2026-12-29T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 69,
       "accepted": 7,
-      "rejected": 38,
+      "rejected": 39,
       "published": 0,
       "failed": 0
     },
@@ -485,20 +485,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Vengeful\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Crazy Buddha",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Crazy Buddha\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Crazy Buddha\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Crazy Buddha",
-      "year": "",
-      "description": "",
-      "language": "Chinese",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Raaz Reboot 2016",
       "year": "2016",
@@ -1585,7 +1584,8 @@
     "bluffmaster",
     "mystronggirl",
     "salmankhanromantc",
-    "vengeful"
+    "vengeful",
+    "crazybuddha"
   ],
   "accepted": [
     {
