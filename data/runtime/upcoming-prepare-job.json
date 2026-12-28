@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-28T03:30:57.019Z",
   "now": "2026-12-28T03:30:57.019Z",
-  "updatedAt": "2026-12-28T03:48:05.162Z",
-  "expiresAt": "2026-12-28T04:08:05.162Z",
+  "updatedAt": "2026-12-28T03:48:07.792Z",
+  "expiresAt": "2026-12-28T04:08:07.792Z",
   "targetPublishAt": "2026-12-29T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1619,7 +1619,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Madaari",
       "year": "2016",
@@ -1650,7 +1650,19 @@
         "score": 120
       },
       "description": "Miraj Entertainment, Bharat Shah & Easemytrip.com present, Paramhans Creations, Dore Films & Saptrishi Cinevision production MADAARI Official Trailer Video exclusively on T-Series. The social-thriller film is starring Irrfan Khan, Jimmy Sheirgill & Tushar Dalvi in leading roles, directed by Nishikant Kamat,\n\nA Vashu Bhagnani Release produced by Shailesh Singh, Madan Paliwal, Sutapa Sikdar & Shailja Kejriwal. Co-produced: Nishant Pitti, Kshitiz Bhardwaj, Kamal Jain & Deepshikha Deshmukh\n\n\nMADAARI"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "TNv_F12btBE",
+        "title": "Madaari 2016 Thriller Hindi Full Movie 4k | Irrfan Khan, Jimmy Sheirgill | Superhit Bollywood Film",
+        "channel": "Ultra 4K Movies",
+        "durationSeconds": 8430,
+        "score": 100
+      },
+      "minutes": 141
+    },
+    "itemId": "up-my6pzkvvmnnndt-madaari"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
