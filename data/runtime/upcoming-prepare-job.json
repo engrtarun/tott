@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-28T03:30:57.019Z",
   "now": "2026-12-28T03:30:57.019Z",
-  "updatedAt": "2026-12-28T03:32:41.084Z",
-  "expiresAt": "2026-12-28T03:52:41.084Z",
+  "updatedAt": "2026-12-28T03:32:43.181Z",
+  "expiresAt": "2026-12-28T03:52:43.181Z",
   "targetPublishAt": "2026-12-29T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 37,
       "accepted": 1,
-      "rejected": 11,
+      "rejected": 12,
       "published": 0,
       "failed": 0
     },
@@ -169,20 +169,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"New Anime Movie\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Gabbar Is Back 2015",
+        "year": "2015",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Gabbar Is Back 2015\" (2015) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Gabbar Is Back 2015\" (2015) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Gabbar Is Back 2015",
-      "year": "2015",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "The Garden Of Words",
       "year": "",
@@ -1212,7 +1212,8 @@
     "bajrangibhaijaan",
     "fireworks",
     "nandamuribalakrishna",
-    "newanimemovie"
+    "newanimemovie",
+    "gabbarisback2015"
   ],
   "accepted": [
     {
