@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-28T03:30:57.019Z",
   "now": "2026-12-28T03:30:57.019Z",
-  "updatedAt": "2026-12-28T03:47:42.132Z",
-  "expiresAt": "2026-12-28T04:07:42.132Z",
+  "updatedAt": "2026-12-28T03:47:44.819Z",
+  "expiresAt": "2026-12-28T04:07:44.819Z",
   "targetPublishAt": "2026-12-29T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1565,7 +1565,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Fitoor",
       "year": "2016",
@@ -1600,7 +1600,19 @@
         "score": 110
       },
       "description": "Fitoor Official Trailer | Aditya Roy Kapur | Katrina Kaif | Tabu | In Cinemas Feb. 12"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "oQPOFZKegcg",
+        "title": "Fitoor | Full Hindi Movie | An Intense Love Story | Aditya Roy Kapur, Katrina Kaif, Tabu",
+        "channel": "Star Studios Premiere",
+        "durationSeconds": 7442,
+        "score": 100
+      },
+      "minutes": 124
+    },
+    "itemId": "up-my6pzkvvmnnndt-fitoor"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
