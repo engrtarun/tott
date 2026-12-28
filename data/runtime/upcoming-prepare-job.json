@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-28T03:30:57.019Z",
   "now": "2026-12-28T03:30:57.019Z",
-  "updatedAt": "2026-12-28T03:32:43.181Z",
-  "expiresAt": "2026-12-28T03:52:43.181Z",
+  "updatedAt": "2026-12-28T03:32:45.372Z",
+  "expiresAt": "2026-12-28T03:52:45.372Z",
   "targetPublishAt": "2026-12-29T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 37,
       "accepted": 1,
-      "rejected": 12,
+      "rejected": 13,
       "published": 0,
       "failed": 0
     },
@@ -178,20 +178,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Gabbar Is Back 2015\" (2015) on Wikipedia"
         ]
+      },
+      {
+        "title": "The Garden Of Words",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"The Garden Of Words\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"The Garden Of Words\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "The Garden Of Words",
-      "year": "",
-      "description": "",
-      "language": "Japanese",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Police Action Thriller",
       "year": "",
@@ -1213,7 +1212,8 @@
     "fireworks",
     "nandamuribalakrishna",
     "newanimemovie",
-    "gabbarisback2015"
+    "gabbarisback2015",
+    "thegardenofwords"
   ],
   "accepted": [
     {
