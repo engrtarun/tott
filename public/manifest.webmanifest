@@ -1,0 +1,23 @@
+{
+  "name": "TOTT - Watch Movies & Web Series",
+  "short_name": "TOTT",
+  "description": "TOTT is your ultimate destination for Movies, Web Series, Anime, and more.",
+  "id": "/",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#08070b",
+  "theme_color": "#08070b",
+  "categories": ["entertainment", "video"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icon.png", "sizes": "1254x1254", "type": "image/png", "purpose": "any" }
+  ],
+  "related_applications": [
+    { "platform": "webapp", "url": "https://tottorignal.pages.dev/manifest.webmanifest" }
+  ]
+}

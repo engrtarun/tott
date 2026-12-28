@@ -1,0 +1,235 @@
+# TOTT — Watch Movies & Web Series
+
+TOTT is a cinematic catalog for movies and web series: a hero carousel, curated
+franchise rails (Maddock Horror Comedy Universe, YRF Spy Universe, Popular
+Korean Movies and Popcorn Ready? Hollywood with Hindi dubs), a latest
+releases grid, search, movie detail pages with a YouTube player, and an admin
+studio for publishing new titles.
+
+## Live
+
+**https://tottorignal.pages.dev** — deployed on Cloudflare Pages (advanced mode)
+with the [OpenNext adapter](https://opennext.js.org/cloudflare). The exact
+`tott.pages.dev` subdomain was already registered by another account, so the
+project lives at `tottorignal.pages.dev`. The same build also runs as a Worker
+at https://tott.t9dev.workers.dev.
+
+> Previously: https://tott.netlify.app/
+
+## Stack
+
+- **Framework:** Next.js 16 (App Router), React 19, TypeScript (strict)
+- **Styling:** Tailwind CSS 4, custom dark/light theme tokens, Framer Motion, Lucide
+- **Data:** MongoDB Atlas for admin-published movies + `data/youtube-movies.json` for the bundled catalog
+- **Hosting:** Cloudflare Workers + Workers Static Assets (`@opennextjs/cloudflare`, Wrangler)
+
+## What works without any environment variables
+
+The bundled catalog still renders: homepage rails, search, movie detail pages
+and the YouTube player. The admin studio and the latest-releases API return a
+clear `503 — database not configured` until `MONGODB_URI` is set.
+
+## Local development
+
+```bash
+npm install
+cp .env.example .env.local   # optional: fill only what you need
+npm run dev
+```
+
+Open http://localhost:3000. Admin panel: http://localhost:3000/admin
+
+### Environment variables
+
+| Variable | Used for |
+| --- | --- |
+| `MONGODB_URI` | MongoDB connection for `/api/movies` and admin-published titles (optional — trailer automation does not need it when GitHub storage is configured) |
+| `GITHUB_TOKEN`, `GITHUB_REPO` | GitHub repo used as cloud storage for the hero lineup, run history, refresh lock and saved API keys when MongoDB is absent. `GITHUB_REPO` is `owner/name`; optional `GITHUB_BRANCH` (default: the repo default branch) and `GITHUB_STATE_PATH` (default: `data/runtime`). The token needs **Contents: Read and write** on that repo. State commits are prefixed `[Skip CI]` so Cloudflare Pages never rebuilds on them. |
+| `YOUTUBE_API_KEY` | Official YouTube Data API v3 key. strongly recommended in production: verification and search then run through the API (one `videos.list` per 50 ids), avoiding YouTube 429s on Cloudflare IPs and the Workers 50-subrequest limit. Falls back to scraping without it. |
+| `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET` | Admin login and signed 8-hour session cookie; the session secret also encrypts saved API keys when `SETTINGS_SECRET` is absent |
+| `SETTINGS_SECRET` | Encrypts Gemini/Grok/Groq keys saved in the admin panel (falls back to `ADMIN_SESSION_SECRET`) |
+| `GEMINI_API_KEY`, `XAI_API_KEY`, `GROQ_API_KEY` | Optional fallback AI keys when none is saved in the admin panel |
+| `GEMINI_MODEL`, `XAI_MODEL`, `GROQ_MODEL` | Optional model overrides (defaults: `gemini-3.5-flash`, `grok-4.7`, `openai/gpt-oss-120b`) |
+| `CRON_SECRET` | Bearer token that lets the daily GitHub Action call `/api/hero/refresh` |
+| `QWEN_IMAGE_URL` | Base URL of the local image bridge (default `http://127.0.0.1:8090`). Only needed for the legacy bridge path; the deployed Worker uses the `AI` binding. |
+| `QWEN_IMAGE_TOKEN` | Optional bearer token the bridge expects (`QWEN_BRIDGE_TOKEN` on the Python side) |
+| `QWEN_ARTWORK_LIMIT` | Backdrops generated per automation run (default `1`, max `3`) |
+| `WORKERS_AI_IMAGE_MODEL` | Workers AI image model (default `@cf/black-forest-labs/flux-2-klein-9b`) |
+| `QWEN_TOKEN` | chat.qwen.ai bearer token. **Required for the qwen provider** — anonymous guest access is blocked by Aliyun risk control and the package's device-login endpoint returns 405. Without it the bridge falls back to a keyless provider. |
+| `OMDB_API_KEY` | Admin auto-fill via `/api/omdb` |
+| `TMDB_READ_ACCESS_TOKEN` (or `TMDB_API_KEY`) | Server-side TMDB proxy at `/api/tmdb` |
+
+Never commit real values. Set them on Cloudflare with
+`npx wrangler secret put <NAME>` (see `.env.example`).
+
+### How the hero trailers work
+
+The hero carousel embeds the latest **official** YouTube trailer for each featured
+title. `data/hero-trailers.json` is the curated seed: hero copy (title, badge,
+genre, certification) plus the rules used to find the right upload (search query,
+required title words, official-channel allow-list, exclusions, Hindi requirement).
+The component only reads a video id, so no trailer is hardcoded in the UI.
+
+**Runtime storage.** The live lineup is `hero_trailers/current` in MongoDB when
+`MONGODB_URI` is set; otherwise the app reads and writes small JSON files in the
+GitHub repo itself (`GITHUB_TOKEN` + `GITHUB_REPO`, default path `data/runtime/`),
+which removes the MongoDB dependency entirely. `data/hero-trailers.json` stays as
+the seed/fallback, and during local development the app uses `.data/` so admin
+screens work with no external service at all. Day-to-day trailer changes
+therefore do not need a commit or redeploy.
+
+**Admin panel.** Sign in at `/admin`, open **Trailer Automation**, and paste a
+Gemini, Grok or Groq API key. Keys are encrypted with AES-256-GCM before they are stored
+and only a masked hint is ever returned to the browser. The panel also has Test
+key, model pickers, a provider preference, a daily-refresh switch, Run now, and
+the audit log of the last runs (which candidates were rejected and why).
+
+**Fake / old trailer guard.** AI is only allowed to propose an 11-character video
+id. Every candidate is then fetched directly from YouTube and must pass all of
+these deterministic checks before it can go live:
+
+- playable, embeds outside YouTube, not a live stream
+- uploaded by one of the title's allow-listed official channels
+- title contains the required title words (e.g. "part three", not "part two")
+- an actual trailer, not a teaser, clip, song, review, reaction, fan-made,
+  AI trailer, or full movie
+- duration and publish date fit the title (a 2026 release cannot use a 2023 upload)
+- English-origin titles must have a Hindi signal in the audio, title or description
+
+An existing verified trailer is sticky: a candidate must score at least 10 points
+higher (and ≥ 90) to replace it. If a re-check is blocked by YouTube, the current
+slide is kept instead of being treated as broken. Pinned slides are never touched.
+Every run is recorded with per-slide decisions and reject reasons.
+
+**Refresh schedule.** `.github/workflows/update-hero-trailers.yml` calls
+`POST /api/hero/refresh` with `Authorization: Bearer $CRON_SECRET` every 12
+hours, and the endpoint only acts when the last run is **48 hours or older**, so
+the effective automatic cadence is every 2 days (a manual Run now is never
+followed by an immediate automatic re-run). The admin **Daily automatic
+refresh** switch is honored by that endpoint. Auto mode
+tries Gemini, then xAI Grok, then Groq before falling back to YouTube search, so
+one provider's quota error does not stop the run. If no AI key is configured (or
+every provider fails), the run falls back to YouTube search plus the same
+validator. The old `scripts/update-trailers.mjs` remains available as a
+manual tool (`npm run trailers:update` / `npm run trailers:check`), but it is no
+longer the automation path.
+
+To enable the scheduled job, set `TOTT_SITE_URL` as a GitHub Actions **variable**
+(e.g. `https://tottorignal.pages.dev`) and `CRON_SECRET` as a repository
+**secret**. On the app side, set `GITHUB_TOKEN` + `GITHUB_REPO` in Cloudflare so
+the app can store its state in the repo (or `MONGODB_URI` if you prefer Atlas),
+plus `SETTINGS_SECRET` and `ADMIN_SESSION_SECRET` — or paste the AI key in the
+admin panel after deploying.
+
+The old MP4 files in `public/trailers/` are no longer used by the carousel. They
+are left in the repo for now, and `scripts/build-pages.mjs` still excludes them
+from the Pages output.
+
+### Artwork and 2:3 posters (Workers AI)
+
+`wrangler.worker.jsonc` binds Workers AI as `AI`, so the deployed Worker can
+generate images itself — no local bridge, no tunnel, no captcha. The model is
+FLUX.2 [klein] (`@cf/black-forest-labs/flux-2-klein-9b`), which takes a
+reference image and honours an explicit `width`/`height`, so a 16:9 YouTube
+thumbnail is **outpainted** into a true 2:3 poster (1024×1536) instead of being
+cropped, letterboxed or blurred. The output has to be requested as
+`multipart/form-data`; a JSON body is rejected with
+`required properties at '/' are 'multipart'`.
+
+The admin **AI Poster Studio** card sits inside the poster field: paste the
+YouTube thumbnail URL, press *Generate poster*, and it returns two candidates
+(`clean` keeps the title and logo but drops tiny presenter strips; `preserve`
+tries to keep every element). Pick one and it drops straight into the existing
+upload flow. Publishing a poster that is still a data URL first commits the
+bytes to `public/artwork/posters/<videoId>.jpg` and stores that path, so no
+megabyte base64 blob ever reaches MongoDB and no temporary CDN URL is kept.
+
+Bulk backfill runs the same model from this machine:
+
+```bash
+npm run ai:serve                         # wrangler dev with the AI binding, port 8787
+npm run ai:poster -- --limit 5           # writes public/artwork/posters/<id>.jpg
+npm run ai:poster -- --ids <videoId> --force --style preserve
+```
+
+`scripts/ai-outpaint/worker.js` is that local service (`POST /generate`,
+`GET /health`); `scripts/qwen-poster.mjs` writes the bytes into
+`public/artwork/posters/` and repoints `poster` in the catalog. Nothing stores a
+CDN URL. Requests are spaced ~2.5 s apart, and `--via bridge` still uses the old
+local bridge when someone needs it.
+
+> The model is not perfect at small print: with `clean` the presenter strip is
+> deliberately omitted rather than misspelled, which is why the two candidates
+> exist.
+
+### Legacy: the qwen bridge
+
+Before the AI binding existed, artwork came from a local Python bridge. It is
+still supported for `next dev` and for reference-image requests, but it needs a
+logged-in chat.qwen.ai session and trips Aliyun risk control when driven from a
+script, so it is not the production path.
+
+```bash
+npm run qwen:setup                      # creates .qwen/venv and installs qwen-reverse
+QWEN_TOKEN=<chat.qwen.ai bearer token> npm run qwen:bridge
+npm run qwen:artwork -- --limit 3       # writes public/artwork/hero/<id>.jpg
+```
+
+`scripts/qwen-bridge.py` speaks the OpenAI images API (`POST /v1/images/generations`,
+`GET /health`) so the app never depends on a specific generator:
+
+- **qwen** — qwen-reverse, used when `QWEN_TOKEN` is present.
+- **pollinations** — keyless fallback on the free tier (watermarked, ~896×504) so
+  artwork still flows without a token.
+
+Generated bytes are committed through the GitHub Contents API and served from
+`/api/artwork/...`, or straight from `public/` when the file ships with the repo.
+
+## API routes
+
+- `GET|POST|DELETE /api/movies` — list / publish / delete movies (writes require admin session)
+- `GET|POST|DELETE /api/admin-auth` — session status / login / logout
+- `GET|POST|DELETE /api/settings` — masked AI settings, save/test keys (admin session)
+- `GET /api/hero/status` — hero state, settings and run history for the automation screen
+- `POST /api/hero/refresh` — run the trailer refresh (admin session or `CRON_SECRET`)
+- `GET /api/omdb?title=...` — server-side OMDb proxy
+- `GET /api/tmdb?id=...` — server-side TMDB proxy
+- `GET /api/thumbnail` — generator status for the admin panel (admin session)
+- `POST /api/thumbnail` — generate one image, or `count: 2` for a pair of 2:3 poster candidates; returns preview data URLs (admin session)
+- `POST /api/thumbnail/persist` — store a generated data URL permanently: commit it as `public/artwork/posters/<videoId>.<ext>` when GitHub storage is configured, or write it into `public/` during local development (admin session)
+- `GET /api/artwork/[...path]` — serves artwork committed to `public/artwork/` straight from the repo
+
+Static pages copied from the original 4KHDHub design (`about`, `contact`,
+`dmca`, `privacy-policy`, `category/...`) are served directly from `public/`.
+
+## Deploy to Cloudflare
+
+The build produces a Worker plus static assets. Both `main` deploys and local
+deploys use the same command:
+
+```bash
+npm run deploy
+# = opennextjs-cloudflare build && opennextjs-cloudflare deploy
+```
+
+Worker config lives in `wrangler.worker.jsonc` (`name: tott`, `.open-next/worker.js`,
+assets in `.open-next/assets`, `nodejs_compat` for MongoDB).
+
+For Cloudflare **Pages** (https://tottorignal.pages.dev), the project is connected to
+GitHub and its build command is `npm run pages:build` with output directory
+`.pages-output`. Pages reads `wrangler.toml` for compatibility flags;
+`wrangler.worker.jsonc` is the Worker deploy config. That command builds the app, bundles the OpenNext Worker with
+`wrangler deploy --dry-run`, and assembles `_worker.js` + static assets into the
+Pages output. `scripts/build-pages.mjs` excludes the trailer MP4s.
+
+Useful scripts: `npm run dev`, `npm run build`, `npm run lint`, `npm test`,
+`npm run preview` (local Worker), `npm run pages:build`, `npm run trailers:update`,
+`npm run trailers:check`, `npm run cf-typegen`.
+
+## Repository notes
+
+- `DEVELOPMENT_PLAN.md` is the original chunk-by-chunk roadmap; the top section
+  records what is actually shipped today.
+- `4kHDHUB_NEW_LOGIC.txt` explains how the static 4KHDHub design was ported to
+  React/Next.js.
+- `AGENTS.md` is generated by `next dev` — leave it as-is.

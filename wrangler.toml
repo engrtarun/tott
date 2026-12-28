@@ -1,0 +1,6 @@
+# Pages-specific config. Cloudflare Pages reads this during the build to apply
+# the compatibility flags to the advanced-mode _worker.js bundle.
+name = "tott"
+pages_build_output_dir = ".pages-output"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public"]

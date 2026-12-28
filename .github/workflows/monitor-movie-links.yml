@@ -1,0 +1,51 @@
+name: Monitor movie links
+
+on:
+  schedule:
+    # Every 24 hours. The endpoint itself also skips runs that happened under
+    # 20 hours ago, so a manual admin check is never followed by a quick repeat.
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Run even if the last check was under 20 hours ago"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: monitor-movie-links
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Trigger dead-link monitor
+        env:
+          TOTT_SITE_URL: ${{ vars.TOTT_SITE_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          if [ -z "$TOTT_SITE_URL" ]; then
+            echo "Set the TOTT_SITE_URL repository variable (for example https://tottorignal.pages.dev)."
+            exit 1
+          fi
+          if [ -z "$CRON_SECRET" ]; then
+            echo "Set the CRON_SECRET repository secret."
+            exit 1
+          fi
+          if [ "$FORCE" = "true" ]; then
+            PAYLOAD='{"trigger":"cron","force":true}'
+          else
+            PAYLOAD='{"trigger":"cron"}'
+          fi
+          curl --fail-with-body --silent --show-error \
+            --max-time 600 \
+            -X POST "${TOTT_SITE_URL%/}/api/movies/health" \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            -H "Content-Type: application/json" \
+            -d "$PAYLOAD"

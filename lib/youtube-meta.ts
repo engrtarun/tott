@@ -1,0 +1,327 @@
+import type { VideoMeta } from "./trailer-verifier";
+
+const USER_AGENT =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 " +
+  "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+
+type PlayerResponse = {
+  playabilityStatus?: {
+    status?: string;
+    reason?: string;
+  };
+  videoDetails?: {
+    videoId?: string;
+    title?: string;
+    author?: string;
+    lengthSeconds?: string;
+    shortDescription?: string;
+    isLiveContent?: boolean;
+    defaultAudioLanguage?: string;
+  };
+  microformat?: {
+    playerMicroformatRenderer?: {
+      publishDate?: string;
+      uploadDate?: string;
+      ownerChannelName?: string;
+      liveBroadcastDetails?: {
+        isLiveNow?: boolean;
+      };
+    };
+  };
+};
+
+function extractJson(html: string, marker: string): unknown {
+  const start = html.indexOf(marker);
+  if (start < 0) return null;
+  const objectStart = html.indexOf("{", start);
+  if (objectStart < 0) return null;
+
+  let depth = 0;
+  let inString = false;
+  let escaped = false;
+
+  for (let index = objectStart; index < html.length; index += 1) {
+    const char = html[index];
+    if (inString) {
+      if (escaped) escaped = false;
+      else if (char === "\\") escaped = true;
+      else if (char === '"') inString = false;
+      continue;
+    }
+    if (char === '"') inString = true;
+    else if (char === "{") depth += 1;
+    else if (char === "}") {
+      depth -= 1;
+      if (depth === 0) {
+        try {
+          return JSON.parse(html.slice(objectStart, index + 1));
+        } catch {
+          return null;
+        }
+      }
+    }
+  }
+  return null;
+}
+
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+export const YOUTUBE_API_BASE = "https://www.googleapis.com/youtube/v3";
+
+/**
+ * Official YouTube Data API v3 key. When present, all metadata and search
+ * traffic goes through the API: one videos.list call can verify up to 50
+ * ids (1 quota unit), which avoids both Cloudflare-IP rate limiting (429)
+ * and the Workers50-subrequest-per-invocation limit that broke the first
+ * production refresh. Without a key the app falls back to scraping.
+ */
+export function youtubeApiKey(): string | undefined {
+  const key = process.env.YOUTUBE_API_KEY?.trim();
+  return key ? key : undefined;
+}
+
+export function usesYouTubeApi(): boolean {
+  return Boolean(youtubeApiKey());
+}
+
+function iso8601DurationSeconds(iso: string): number {
+  const match = /^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(iso.trim());
+  if (!match) return 0;
+  return Number(match[1] ?? 0) * 3600 + Number(match[2] ?? 0) * 60 + Number(match[3] ?? 0);
+}
+
+type ApiVideo = {
+  id?: string;
+  snippet?: {
+    title?: string;
+    channelTitle?: string;
+    publishedAt?: string;
+    description?: string;
+    liveBroadcastContent?: string;
+  };
+  contentDetails?: { duration?: string };
+  status?: {
+    uploadStatus?: string;
+    privacyStatus?: string;
+    embeddable?: boolean;
+  };
+  liveStreamingDetails?: { liveBroadcastContent?: string };
+};
+
+function unavailableMeta(videoId: string): VideoMeta {
+  return {
+    videoId,
+    title: "",
+    channel: "",
+    durationSeconds: 0,
+    publishedAt: "",
+    playable: false,
+    embeddable: false,
+    error: "video is unavailable (YouTube API returned no data for this id)",
+  };
+}
+
+function metaFromApi(video: ApiVideo): VideoMeta {
+  const snippet = video.snippet ?? {};
+  const status = video.status ?? {};
+  const liveContent =
+    video.liveStreamingDetails?.liveBroadcastContent ?? snippet.liveBroadcastContent;
+  const uploadStatus = status.uploadStatus;
+  const privacy = status.privacyStatus;
+  const playable =
+    privacy === "public" &&
+    uploadStatus !== "failed" &&
+    uploadStatus !== "rejected" &&
+    uploadStatus !== "deleted";
+
+  return {
+    videoId: typeof video.id === "string" ? video.id : "",
+    title: snippet.title ?? "",
+    channel: snippet.channelTitle ?? "",
+    durationSeconds: iso8601DurationSeconds(video.contentDetails?.duration ?? ""),
+    publishedAt: snippet.publishedAt ?? "",
+    description: snippet.description,
+    playable,
+    live: liveContent === "live" || liveContent === "upcoming",
+    embeddable: typeof status.embeddable === "boolean" ? status.embeddable : undefined,
+    error: playable
+      ? undefined
+      : `video is not available (privacy: ${privacy || "unknown"}, upload: ${uploadStatus || "unknown"})`,
+  };
+}
+
+/**
+ * Batch metadata lookup. With YOUTUBE_API_KEY this is one videos.list per
+ *50 ids; without it, sequential watch-page scrapes (dev/local only —
+ * Cloudflare IPs get429). A platform/network failure throws so callers can
+ * treat it as "could not re-check" and keep the current trailer; a video the
+ * API simply does not know about becomes an error meta that the guard
+ * rejects.
+ */
+export async function fetchVideoMetas(videoIds: string[]): Promise<Map<string, VideoMeta>> {
+  const ids = [...new Set(videoIds)].filter((id) => /^[\w-]{11}$/.test(id));
+  const result = new Map<string, VideoMeta>();
+  if (ids.length === 0) return result;
+
+  const key = youtubeApiKey();
+  if (key) {
+    for (let index = 0; index < ids.length; index += 50) {
+      const chunk = ids.slice(index, index + 50);
+      const url = new URL(`${YOUTUBE_API_BASE}/videos`);
+      url.searchParams.set("part", "snippet,contentDetails,status,liveStreamingDetails");
+      url.searchParams.set("id", chunk.join(","));
+      url.searchParams.set("key", key);
+      const response = await fetch(url, {
+        headers: { Accept: "application/json" },
+        signal: AbortSignal.timeout(30_000),
+      });
+      if (!response.ok) throw new Error(`YouTube API returned ${response.status}`);
+      const body = (await response.json()) as { items?: ApiVideo[] };
+      const found = new Map<string, VideoMeta>();
+      for (const video of body.items ?? []) {
+        if (typeof video.id === "string") found.set(video.id, metaFromApi(video));
+      }
+      for (const id of chunk) result.set(id, found.get(id) ?? unavailableMeta(id));
+    }
+    return result;
+  }
+
+  for (const id of ids) {
+    result.set(id, await fetchVideoMeta(id));
+  }
+  return result;
+}
+
+async function fetchWatchPage(videoId: string): Promise<string> {
+  const url = new URL("https://www.youtube.com/watch");
+  url.searchParams.set("v", videoId);
+  url.searchParams.set("hl", "en");
+  url.searchParams.set("gl", "IN");
+  url.searchParams.set("bpctr", "9999999999");
+  url.searchParams.set("has_verified", "1");
+
+  let lastError: Error | null = null;
+  for (let attempt = 1; attempt <= 2; attempt += 1) {
+    try {
+      const response = await fetch(url, {
+        headers: {
+          "User-Agent": USER_AGENT,
+          Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+          "Accept-Language": "en-US,en;q=0.9",
+          Cookie: "CONSENT=YES+cb; SOCS=CAI",
+        },
+        signal: AbortSignal.timeout(30_000),
+      });
+      if (!response.ok) throw new Error(`YouTube returned ${response.status}`);
+      return await response.text();
+    } catch (error) {
+      lastError = error as Error;
+      if (attempt < 2) await sleep(1000);
+    }
+  }
+  throw lastError ?? new Error("YouTube request failed");
+}
+
+/**
+ * Reads the public watch page and extracts the same JSON the player uses.
+ * No API key needed. Throws when YouTube could not be read, so callers can
+ * distinguish "video is bad" from "we could not check right now".
+ */
+export async function fetchVideoMeta(videoId: string): Promise<VideoMeta> {
+  if (usesYouTubeApi()) {
+    const metas = await fetchVideoMetas([videoId]);
+    const meta = metas.get(videoId);
+    if (!meta) throw new Error("YouTube API returned no data for this video");
+    return meta;
+  }
+  const html = await fetchWatchPage(videoId);
+  const player = extractJson(html, "ytInitialPlayerResponse") as PlayerResponse | null;
+  if (!player?.videoDetails) {
+    throw new Error("YouTube did not return video metadata");
+  }
+
+  const details = player.videoDetails;
+  const micro = player.microformat?.playerMicroformatRenderer;
+  const publishedAt = micro?.publishDate || micro?.uploadDate || "";
+  const status = player.playabilityStatus?.status;
+  const playable = status === "OK";
+
+  return {
+    videoId,
+    title: details.title ?? "",
+    channel: details.author || micro?.ownerChannelName || "",
+    durationSeconds: Number(details.lengthSeconds ?? 0),
+    publishedAt,
+    description: details.shortDescription ?? "",
+    defaultAudioLanguage: details.defaultAudioLanguage,
+    playable,
+    live:
+      Boolean(details.isLiveContent) ||
+      Boolean(micro?.liveBroadcastDetails?.isLiveNow),
+    embeddable: playable,
+    error: playable
+      ? undefined
+      : player.playabilityStatus?.reason || `YouTube status: ${status || "unknown"}`,
+  };
+}
+
+/**
+ * oEmbed is a cheap, independent confirmation that the video can be embedded
+ * outside youtube.com. A 401/403 means embedding is blocked.
+ */
+export async function checkEmbeddable(videoId: string): Promise<boolean | undefined> {
+  try {
+    const response = await fetch(
+      `https://www.youtube.com/oembed?url=${encodeURIComponent(
+        `https://www.youtube.com/watch?v=${videoId}`,
+      )}&format=json`,
+      {
+        headers: { "User-Agent": USER_AGENT, Accept: "application/json" },
+        signal: AbortSignal.timeout(15_000),
+      },
+    );
+    if (response.ok) return true;
+    if (response.status === 401 || response.status === 403) return false;
+    return undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+export type VideoAvailability = {
+  status: "ok" | "unavailable" | "unknown";
+  reason: string;
+};
+
+/**
+ * Dead-link check without an API key: YouTube's oEmbed returns 200 for a
+ * public, embeddable video; 401/403 when embedding is blocked; 404 when the
+ * upload was removed, made private, or taken down. Network/platform errors are
+ * "unknown" so they never mark a healthy movie as dead.
+ */
+export async function checkVideoAvailable(videoId: string): Promise<VideoAvailability> {
+  try {
+    const response = await fetch(
+      `https://www.youtube.com/oembed?url=${encodeURIComponent(
+        `https://www.youtube.com/watch?v=${videoId}`,
+      )}&format=json`,
+      {
+        headers: { "User-Agent": USER_AGENT, Accept: "application/json" },
+        signal: AbortSignal.timeout(15_000),
+      },
+    );
+    if (response.ok) return { status: "ok", reason: "Playable and embeddable" };
+    if (response.status === 401 || response.status === 403) {
+      return { status: "unavailable", reason: "embedding is disabled for this video" };
+    }
+    if (response.status === 404) {
+      return {
+        status: "unavailable",
+        reason: "video was removed, made private, or taken down",
+      };
+    }
+    return { status: "unknown", reason: `oEmbed returned ${response.status}` };
+  } catch (error) {
+    return { status: "unknown", reason: `oEmbed check failed: ${(error as Error).message}` };
+  }
+}

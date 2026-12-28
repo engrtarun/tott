@@ -1,0 +1,114 @@
+import React from 'react';
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
+import HeroCarousel from '@/components/HeroCarousel';
+import LatestMoviesGrid from '@/components/LatestMoviesGrid';
+import PersonalizedRails from '@/components/PersonalizedRails';
+import SectionRail from '@/components/SectionRail';
+import { HOME_SECTIONS, sectionTags } from '@/lib/home-sections';
+import { readHomeSectionOrder } from '@/lib/settings-store';
+import { getHeroItems } from '@/lib/hero-store';
+import { loadArchiveMovies } from '@/lib/archive-movies';
+import { slicePage, totalPagesFor } from '@/lib/pagination';
+
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
+export default async function YouTubeGoldmine({
+  searchParams,
+}: {
+  searchParams: { search?: string };
+}) {
+  const resolvedParams = await searchParams;
+  const searchQuery = resolvedParams?.search?.toLowerCase() || '';
+
+  // Full archive: MongoDB (newest first) + the static catalog.
+  const archive = await loadArchiveMovies();
+
+  const filteredMovies = searchQuery
+    ? archive.filter(
+        (m) =>
+          m.title.toLowerCase().includes(searchQuery) ||
+          m.director?.toLowerCase().includes(searchQuery) ||
+          m.stars?.toLowerCase().includes(searchQuery)
+      )
+    : archive;
+
+  const totalPages = totalPagesFor(filteredMovies.length);
+
+  // One list per registry tag for the rails; the Latest Releases strip is the
+  // whole archive (page 1 here, /page/N continues it).
+  const ownedTags = sectionTags();
+  const moviesByTag: Record<string, typeof filteredMovies> = {};
+  for (const tag of ownedTags) {
+    moviesByTag[tag] = filteredMovies.filter((m) => m.tags?.includes(tag));
+  }
+
+  // Runtime hero data: MongoDB in production, local dev file while developing,
+  // and data/hero-trailers.json as the seed/fallback.
+  const heroItems = await getHeroItems();
+
+  // Admin-controlled section order (lib/home-sections.ts documents the rules).
+  const sectionOrder = await readHomeSectionOrder();
+
+  const sectionNodes: React.ReactNode[] = [];
+  for (const id of sectionOrder) {
+    if (id === 'latest') {
+      if (filteredMovies.length > 0 || !searchQuery) {
+        sectionNodes.push(
+          <LatestMoviesGrid
+            key="latest"
+            // Search shows every match; browsing shows one page of the archive.
+            movies={searchQuery ? filteredMovies : slicePage(filteredMovies, 1)}
+            currentPage={1}
+            totalPages={totalPages}
+            showPagination={!searchQuery}
+          />,
+        );
+      }
+      continue;
+    }
+    const definition = HOME_SECTIONS.find((section) => section.id === id);
+    if (!definition?.tag) continue;
+    const movies = moviesByTag[definition.tag] ?? [];
+    if (movies.length === 0) continue;
+    sectionNodes.push(
+      <SectionRail key={id} id={id} label={definition.label} movies={movies} />,
+    );
+  }
+
+  return (
+    <main className="min-h-screen pb-20 bg-[var(--background)]">
+      <Header />
+
+      {!searchQuery && (
+        <div data-reveal>
+          <HeroCarousel items={heroItems} />
+        </div>
+      )}
+
+      {/* History-driven rails: hidden until the viewer has watched something */}
+      {!searchQuery && <PersonalizedRails movies={archive} />}
+
+      {searchQuery && (
+        <section className="px-4 md:px-8 mt-10 max-w-[1400px] mx-auto">
+          <h2 className="text-xl md:text-2xl font-bold text-[var(--foreground)] border-l-[3px] border-[#ff9800] pl-3">
+            Search Results for: <span className="text-[#ff9800]">&quot;{searchQuery}&quot;</span>
+          </h2>
+          {filteredMovies.length === 0 && (
+            <p className="text-gray-400 mt-4">No movies found.</p>
+          )}
+        </section>
+      )}
+
+      {/* Homepage sections in the admin-saved order */}
+      {sectionNodes.length > 0 && (
+        <div className="mt-10 mb-16 space-y-12">
+          {sectionNodes}
+        </div>
+      )}
+
+      <Footer />
+    </main>
+  );
+}

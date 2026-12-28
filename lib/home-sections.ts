@@ -1,0 +1,72 @@
+// Homepage section registry.
+//
+// Pure module: no imports, so tests can load it directly. The homepage renders
+// its sections in `resolveSectionOrder()` order and the admin panel reorders
+// them; adding a new list here is enough to make it appear in both.
+//
+// To add a future list: append one entry with the movie tag that feeds it.
+// Saved orders that predate the entry keep working — the new section joins
+// the rail area automatically and the Latest Releases strip stays last
+// (it is where the /page/N pagination starts).
+
+export type HomeSectionDef = {
+  /** Stable key used in the saved order. Never rename once shipped. */
+  id: string;
+  /** Heading shown on the homepage and in the admin order list. */
+  label: string;
+  /** Movie tag that feeds this rail. Absent = the Latest Releases grid. */
+  tag?: string;
+};
+
+export const HOME_SECTIONS: HomeSectionDef[] = [
+  { id: "hollywood", label: "Popcorn Ready? Hollywood", tag: "Hollywood" },
+  { id: "apna-haryana", label: "Apna Haryana", tag: "Haryanvi" },
+  { id: "korean", label: "Popular Korean Movies", tag: "Korean" },
+  { id: "latest", label: "Latest Releases on TOTT" },
+];
+
+/** Default order = registry order (Latest Releases is the terminal strip). */
+export function defaultSectionOrder(): string[] {
+  return HOME_SECTIONS.map((section) => section.id);
+}
+
+/**
+ * Merge a saved order with the registry:
+ * - ids saved earlier but no longer in the registry are dropped
+ * - registry ids missing from the saved order join automatically: they are
+ *   inserted just before `latest`, so the Latest Releases strip keeps ending
+ *   the page (a section added after the save needs no migration)
+ * - duplicates and non-string entries are ignored
+ *
+ * Accepts `unknown` because settings documents are user-editable JSON.
+ */
+export function resolveSectionOrder(saved: unknown): string[] {
+  const defaults = defaultSectionOrder();
+  const known = new Set(defaults);
+  const order: string[] = [];
+
+  if (Array.isArray(saved)) {
+    for (const entry of saved) {
+      if (typeof entry === "string" && known.has(entry) && !order.includes(entry)) {
+        order.push(entry);
+      }
+    }
+  }
+
+  for (const id of defaults) {
+    if (order.includes(id)) continue;
+    const latestAt = order.indexOf("latest");
+    if (id !== "latest" && latestAt !== -1) {
+      order.splice(latestAt, 0, id);
+    } else {
+      order.push(id);
+    }
+  }
+
+  return order;
+}
+
+/** All tags that own a dedicated rail — Latest Releases excludes these. */
+export function sectionTags(): string[] {
+  return HOME_SECTIONS.filter((section) => section.tag).map((section) => section.tag as string);
+}
