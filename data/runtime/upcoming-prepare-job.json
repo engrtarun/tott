@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-28T03:30:57.019Z",
   "now": "2026-12-28T03:30:57.019Z",
-  "updatedAt": "2026-12-28T03:31:17.043Z",
-  "expiresAt": "2026-12-28T03:51:17.043Z",
+  "updatedAt": "2026-12-28T03:31:24.147Z",
+  "expiresAt": "2026-12-28T03:51:24.147Z",
   "targetPublishAt": "2026-12-29T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -65,19 +65,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Home Alone",
-      "year": "1990",
-      "description": "An eight‑year‑old boy defends his home from burglars after being left behind.",
-      "language": "English",
-      "genre": "Comedy",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Chris Columbus",
-      "stars": "Macaulay Culkin, Joe Pesci"
-    },
     {
       "title": "Amélie",
       "year": "2001",
@@ -871,7 +858,8 @@
   ],
   "processedKeys": [
     "lagaan",
-    "parasite"
+    "parasite",
+    "homealone"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1033,6 +1021,56 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Home Alone",
+      "year": "1990",
+      "description": "An eight‑year‑old boy defends his home from burglars after being left behind.",
+      "language": "English",
+      "genre": "Comedy",
+      "quality": "1080p",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "Chris Columbus",
+      "stars": "Macaulay Culkin, Joe Pesci"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Home Alone",
+      "year": "1990",
+      "description": "Home Alone is a 1990 American Christmas comedy film directed by Chris Columbus and written and produced by John Hughes. The first film in the Home Alone franchise, the film stars Macaulay Culkin as Kevin McCallister, an eight-year-old boy who defends his suburban Chicago home from a home invasion by a pair of robbers…",
+      "language": "English",
+      "genre": "Comedy",
+      "quality": "1080p",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "Chris Columbus",
+      "stars": "Macaulay Culkin, Joe Pesci"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Home Alone",
+      "year": "1990",
+      "runtimeMinutes": 103,
+      "director": "Chris Columbus",
+      "overview": "Home Alone is a 1990 American Christmas comedy film directed by Chris Columbus and written and produced by John Hughes. The first film in the Home Alone franchise, the film stars Macaulay Culkin as Kevin McCallister, an eight-year-old boy who defends his suburban Chicago home from a home invasion by a pair of robbers…",
+      "language": "English",
+      "url": "https://en.wikipedia.org/wiki/Home_Alone",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/76/Home_alone_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "jEDaVHmw7r4",
+        "title": "Home Alone (1990) Trailer #1 | Movieclips Classic Trailers",
+        "channel": "Rotten Tomatoes Classic Trailers",
+        "durationSeconds": 134,
+        "score": 105
+      },
+      "description": "Home Alone (1990) Trailer #1: Check out the trailer starring Macaulay Culkin, Joe Pesci, and Daniel Stern! Be the first to watch, comment, and share old trailers dropping @MovieclipsClassicTrailers.\n\n► Buy or Rent on FandangoNOW: https://www.fandangonow.com/details/movie/home-alone-1990/1MV33b2daafa460cf2eafee40aace77b05a?ele=searchresult&elc=home%20alone&eli=0&eci=movies?cmp=MCYT_YouTube_Desc \n\nWatch more Classic Trailers: \n► Classic Remade Films Playlist http://bit.ly/2nQX1eG \n► Classic Romant"
+    }
+  },
   "phase": "candidates"
 }
