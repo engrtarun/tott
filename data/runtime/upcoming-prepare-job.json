@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-28T03:30:57.019Z",
   "now": "2026-12-28T03:30:57.019Z",
-  "updatedAt": "2026-12-28T03:49:26.422Z",
-  "expiresAt": "2026-12-28T04:09:26.422Z",
+  "updatedAt": "2026-12-28T03:49:32.519Z",
+  "expiresAt": "2026-12-28T04:09:32.519Z",
   "targetPublishAt": "2026-12-29T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 69,
       "accepted": 7,
-      "rejected": 30,
+      "rejected": 31,
       "published": 0,
       "failed": 0
     },
@@ -411,20 +411,20 @@
           "movie dyr1wXYPGY8: upload title has no explicit Full Movie marker"
         ],
         "trailerVideoId": "kGZFCUpBUcM"
+      },
+      {
+        "title": "Hello Sharman Joshi, Sohail Khan",
+        "year": "2008",
+        "action": "rejected",
+        "reason": "Trailer not verified: no matching trailer found on YouTube",
+        "failures": [
+          "no matching trailer found on YouTube"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Hello Sharman Joshi, Sohail Khan",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Highland Horror",
       "year": "",
@@ -1581,7 +1581,8 @@
     "banjo",
     "अलीगढ़aligarh8k",
     "avatar3",
-    "mutiny"
+    "mutiny",
+    "hellosharmanjoshisohailkhan"
   ],
   "accepted": [
     {
