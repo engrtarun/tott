@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-28T03:30:57.019Z",
   "now": "2026-12-28T03:30:57.019Z",
-  "updatedAt": "2026-12-28T03:49:32.519Z",
-  "expiresAt": "2026-12-28T04:09:32.519Z",
+  "updatedAt": "2026-12-28T03:49:35.855Z",
+  "expiresAt": "2026-12-28T04:09:35.855Z",
   "targetPublishAt": "2026-12-29T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 69,
       "accepted": 7,
-      "rejected": 31,
+      "rejected": 32,
       "published": 0,
       "failed": 0
     },
@@ -420,22 +420,19 @@
         "failures": [
           "no matching trailer found on YouTube"
         ]
+      },
+      {
+        "title": "Highland Horror",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Highland Horror\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Highland Horror\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Highland Horror",
-      "year": "",
-      "description": "",
-      "language": "English",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Hollywood"
-      ]
-    },
     {
       "title": "New Chinese Drama in",
       "year": "",
@@ -1582,7 +1579,8 @@
     "अलीगढ़aligarh8k",
     "avatar3",
     "mutiny",
-    "hellosharmanjoshisohailkhan"
+    "hellosharmanjoshisohailkhan",
+    "highlandhorror"
   ],
   "accepted": [
     {
