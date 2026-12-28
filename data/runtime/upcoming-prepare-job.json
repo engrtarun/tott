@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-28T03:30:57.019Z",
   "now": "2026-12-28T03:30:57.019Z",
-  "updatedAt": "2026-12-28T03:47:44.819Z",
-  "expiresAt": "2026-12-28T04:07:44.819Z",
+  "updatedAt": "2026-12-28T03:47:46.976Z",
+  "expiresAt": "2026-12-28T04:07:46.976Z",
   "targetPublishAt": "2026-12-29T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 37,
-      "accepted": 3,
+      "accepted": 4,
       "rejected": 26,
       "published": 0,
       "failed": 0
@@ -333,6 +333,15 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Aatank 2\" (2016) on Wikipedia"
         ]
+      },
+      {
+        "title": "Fitoor",
+        "year": "2016",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 110) and free/embeddable full movie (124m, score 100)",
+        "poster": "/api/artwork/posters/up-my6pzkvvmnnndt-fitoor.jpg",
+        "trailerVideoId": "zwlhOV5PVjE",
+        "movieVideoId": "oQPOFZKegcg"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1388,6 +1397,57 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-my6pzkvvmnnndt-fitoor",
+      "title": "Fitoor",
+      "year": "2016",
+      "description": "Fitoor (Madness, Obsession, Passion) is a 2016 Indian Hindi-language musical romantic drama directed by Abhishek Kapoor, produced by Siddharth Roy Kapur, and written by Kapoor and Supratik Sen based on Charles Dickens' 1861 novel Great Expectations. The film features Tabu, Katrina Kaif, and Aditya Roy Kapur in lead…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Abhishek Kapoor",
+      "stars": "Tabu Katrina Kaif Aditya Roy Kapur",
+      "poster": "/api/artwork/posters/up-my6pzkvvmnnndt-fitoor.jpg",
+      "trailerVideoId": "zwlhOV5PVjE",
+      "movieVideoId": "oQPOFZKegcg",
+      "publishAt": "2026-12-29T02:30:00.000Z",
+      "preparedAt": "2026-12-28T03:30:57.019Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my6pzkvvmnnndt-fitoor.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (249x360)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/7/78/Fitoor_Hindi_Film_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "zwlhOV5PVjE",
+          "title": "Fitoor Official Trailer | Aditya Roy Kapur | Katrina Kaif | Tabu | In Cinemas Feb. 12",
+          "channel": "Bollywood Masala44",
+          "durationSeconds": 400,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "oQPOFZKegcg",
+          "title": "Fitoor | Full Hindi Movie | An Intense Love Story | Aditya Roy Kapur, Katrina Kaif, Tabu",
+          "channel": "Star Studios Premiere",
+          "durationSeconds": 7442,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1550,70 +1610,14 @@
     "nfK6UgLra7g",
     "VIweKXVc44M",
     "9YcW328nwzk",
-    "dobmKpue3dY"
+    "dobmKpue3dY",
+    "zwlhOV5PVjE",
+    "oQPOFZKegcg"
   ],
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Fitoor",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Fitoor",
-      "year": "2016",
-      "description": "Fitoor (Madness, Obsession, Passion) is a 2016 Indian Hindi-language musical romantic drama directed by Abhishek Kapoor, produced by Siddharth Roy Kapur, and written by Kapoor and Supratik Sen based on Charles Dickens' 1861 novel Great Expectations. The film features Tabu, Katrina Kaif, and Aditya Roy Kapur in lead…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Abhishek Kapoor",
-      "stars": "Tabu Katrina Kaif Aditya Roy Kapur"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Fitoor",
-      "year": "2016",
-      "runtimeMinutes": 129,
-      "director": "Abhishek Kapoor",
-      "stars": "Tabu Katrina Kaif Aditya Roy Kapur",
-      "overview": "Fitoor (Madness, Obsession, Passion) is a 2016 Indian Hindi-language musical romantic drama directed by Abhishek Kapoor, produced by Siddharth Roy Kapur, and written by Kapoor and Supratik Sen based on Charles Dickens' 1861 novel Great Expectations. The film features Tabu, Katrina Kaif, and Aditya Roy Kapur in lead…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Fitoor",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/78/Fitoor_Hindi_Film_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "zwlhOV5PVjE",
-        "title": "Fitoor Official Trailer | Aditya Roy Kapur | Katrina Kaif | Tabu | In Cinemas Feb. 12",
-        "channel": "Bollywood Masala44",
-        "durationSeconds": 400,
-        "score": 110
-      },
-      "description": "Fitoor Official Trailer | Aditya Roy Kapur | Katrina Kaif | Tabu | In Cinemas Feb. 12"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "oQPOFZKegcg",
-        "title": "Fitoor | Full Hindi Movie | An Intense Love Story | Aditya Roy Kapur, Katrina Kaif, Tabu",
-        "channel": "Star Studios Premiere",
-        "durationSeconds": 7442,
-        "score": 100
-      },
-      "minutes": 124
-    },
-    "itemId": "up-my6pzkvvmnnndt-fitoor"
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
