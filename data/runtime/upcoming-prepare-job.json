@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-28T03:30:57.019Z",
   "now": "2026-12-28T03:30:57.019Z",
-  "updatedAt": "2026-12-28T04:01:19.680Z",
-  "expiresAt": "2026-12-28T04:21:19.680Z",
+  "updatedAt": "2026-12-28T04:01:53.563Z",
+  "expiresAt": "2026-12-28T04:21:53.563Z",
   "targetPublishAt": "2026-12-29T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 69,
-      "accepted": 7,
+      "accepted": 8,
       "rejected": 41,
       "published": 0,
       "failed": 0
@@ -514,6 +514,15 @@
         ],
         "trailerVideoId": "xU47nhruN-Q",
         "movieVideoId": "OB-hKC-mRbs"
+      },
+      {
+        "title": "Akira",
+        "year": "1988",
+        "action": "scheduled",
+        "reason": "Verified official portrait fallback poster (imdb 500x728), trailer (score 105) and free/embeddable full movie (122m, score 90)",
+        "poster": "/api/artwork/posters/up-my6pzkvvmnnndt-akira.jpg",
+        "trailerVideoId": "nA8KmHC2Z-g",
+        "movieVideoId": "h45eFlTehd4"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1940,6 +1949,58 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-my6pzkvvmnnndt-akira",
+      "title": "Akira",
+      "year": "1988",
+      "description": "Akira (Japanese: アキラ, pronounced [aꜜkiɾa]) is a 1988 Japanese animated cyberpunk action thriller film directed by Katsuhiro Otomo, produced by Ryōhei Suzuki and Shunzō Katō, and written by Otomo and Izo Hashimoto, based on Otomo's 1982 manga Akira. Set in a dystopian 2019, it follows Shōtarō Kaneda, the leader of a…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Katsuhiro Otomo",
+      "stars": "Mitsuo Iwata, Nozomu Sasaki, Mami Koyama, Taro Ishida, Tesshō Genda",
+      "poster": "/api/artwork/posters/up-my6pzkvvmnnndt-akira.jpg",
+      "trailerVideoId": "nA8KmHC2Z-g",
+      "movieVideoId": "h45eFlTehd4",
+      "publishAt": "2026-12-29T02:30:00.000Z",
+      "preparedAt": "2026-12-28T03:30:57.019Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my6pzkvvmnnndt-akira.jpg",
+          "source": "imdb",
+          "note": "official imdb 500x728 portrait poster (quality 77/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudfla",
+          "aspectRatio": "portrait",
+          "width": 500,
+          "height": 728,
+          "reference": "https://m.media-amazon.com/images/M/MV5BNzlhZGRmZGEtM2ZjNC00MWRmLTk0MDctYzU1NzAzODIxYzEyXkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "nA8KmHC2Z-g",
+          "title": "Akira (1988) Trailer",
+          "channel": "RetroBiografen",
+          "durationSeconds": 76,
+          "score": 105
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "h45eFlTehd4",
+          "title": "Akira Hindi Full Movie Starring Sonakshi Sinha!!!!",
+          "channel": "FİLM VADİSİ",
+          "durationSeconds": 7346,
+          "score": 90
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -2110,69 +2171,14 @@
     "yvFceyyEqlM",
     "UMe0mz7kRr0",
     "yu2Y6O6C3ho",
-    "HrdMU-UxTQg"
+    "HrdMU-UxTQg",
+    "nA8KmHC2Z-g",
+    "h45eFlTehd4"
   ],
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Akira",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Akira",
-      "year": "1988",
-      "description": "Akira (Japanese: アキラ, pronounced [aꜜkiɾa]) is a 1988 Japanese animated cyberpunk action thriller film directed by Katsuhiro Otomo, produced by Ryōhei Suzuki and Shunzō Katō, and written by Otomo and Izo Hashimoto, based on Otomo's 1982 manga Akira. Set in a dystopian 2019, it follows Shōtarō Kaneda, the leader of a…",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Katsuhiro Otomo",
-      "stars": "Mitsuo Iwata, Nozomu Sasaki, Mami Koyama, Taro Ishida, Tesshō Genda"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Akira",
-      "year": "1988",
-      "runtimeMinutes": 124,
-      "director": "Katsuhiro Otomo",
-      "stars": "Mitsuo Iwata, Nozomu Sasaki, Mami Koyama, Taro Ishida, Tesshō Genda",
-      "overview": "Akira (Japanese: アキラ, pronounced [aꜜkiɾa]) is a 1988 Japanese animated cyberpunk action thriller film directed by Katsuhiro Otomo, produced by Ryōhei Suzuki and Shunzō Katō, and written by Otomo and Izo Hashimoto, based on Otomo's 1982 manga Akira. Set in a dystopian 2019, it follows Shōtarō Kaneda, the leader of a…",
-      "language": "Japanese",
-      "url": "https://en.wikipedia.org/wiki/Akira_(1988_film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/5/5d/AKIRA_%281988_poster%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "nA8KmHC2Z-g",
-        "title": "Akira (1988) Trailer",
-        "channel": "RetroBiografen",
-        "durationSeconds": 76,
-        "score": 105
-      },
-      "description": "The end of the world was only the beginning \n\nA secret military project endangers Neo-Tokyo when it turns a biker gang member into a rampaging psionic psychopath that only two kids and a group of psionics can stop."
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "h45eFlTehd4",
-        "title": "Akira Hindi Full Movie Starring Sonakshi Sinha!!!!",
-        "channel": "FİLM VADİSİ",
-        "durationSeconds": 7346,
-        "score": 90
-      },
-      "minutes": 122
-    },
-    "itemId": "up-my6pzkvvmnnndt-akira"
-  },
-  "phase": "candidates",
+  "pending": null,
+  "phase": "upgrades",
   "posterFallbackUsed": true
 }
