@@ -448,8 +448,8 @@
         "publishedAt": "2026-12-12T10:10:16Z",
         "durationSeconds": 131,
         "verified": true,
-        "verifiedAt": "2026-12-25T08:00:19.497Z",
-        "score": 121,
+        "verifiedAt": "2026-12-28T20:00:16.746Z",
+        "score": 115,
         "source": "search",
         "query": "new web series official trailer hindi 2026",
         "channels": [
@@ -530,10 +530,11 @@
           "Rangbaaz:Khauf Ka Khel"
         ],
         "requireHindi": true,
-        "viewCount": 45199059,
-        "likeCount": 13752,
-        "commentCount": 590,
-        "statsFetchedAt": "2026-12-25T08:00:19.497Z"
+        "viewCount": 45264400,
+        "likeCount": 13865,
+        "commentCount": 592,
+        "statsFetchedAt": "2026-12-28T20:00:16.746Z",
+        "published": "2w ago"
       },
       "poster": "/api/artwork/hero/rangbaaz-khauf-ka-khel-movie.jpg"
     },
@@ -650,7 +651,8 @@
         "commentCount": 2616,
         "statsFetchedAt": "2026-12-27T23:00:19.890Z",
         "published": "1w ago"
-      }
+      },
+      "poster": "/api/artwork/hero/golmaal-5-movie.jpg"
     },
     {
       "id": "dune-part-three-movie",
@@ -1255,5 +1257,5 @@
     }
   ],
   "source": "agent:openrouter",
-  "updatedAt": "2026-12-27T23:00:28.920Z"
+  "updatedAt": "2026-12-28T20:00:26.138Z"
 }
