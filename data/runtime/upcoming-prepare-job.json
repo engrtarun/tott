@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-28T03:30:57.019Z",
   "now": "2026-12-28T03:30:57.019Z",
-  "updatedAt": "2026-12-28T04:00:59.827Z",
-  "expiresAt": "2026-12-28T04:20:59.827Z",
+  "updatedAt": "2026-12-28T04:01:01.930Z",
+  "expiresAt": "2026-12-28T04:21:01.930Z",
   "targetPublishAt": "2026-12-29T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 69,
       "accepted": 7,
-      "rejected": 39,
+      "rejected": 40,
       "published": 0,
       "failed": 0
     },
@@ -493,20 +493,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Crazy Buddha\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Raaz Reboot 2016",
+        "year": "2016",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Raaz Reboot 2016\" (2016) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Raaz Reboot 2016\" (2016) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Raaz Reboot 2016",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Your Name",
       "year": "",
@@ -1585,7 +1585,8 @@
     "mystronggirl",
     "salmankhanromantc",
     "vengeful",
-    "crazybuddha"
+    "crazybuddha",
+    "raazreboot2016"
   ],
   "accepted": [
     {
