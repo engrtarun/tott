@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-28T03:30:57.019Z",
   "now": "2026-12-28T03:30:57.019Z",
-  "updatedAt": "2026-12-28T03:32:53.452Z",
-  "expiresAt": "2026-12-28T03:52:53.452Z",
+  "updatedAt": "2026-12-28T03:32:55.676Z",
+  "expiresAt": "2026-12-28T03:52:55.676Z",
   "targetPublishAt": "2026-12-29T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -216,15 +216,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "A silent voice",
-      "year": "",
-      "description": "",
-      "language": "Japanese",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "The Hero Sunny Deol",
       "year": "2003",
@@ -1214,7 +1205,8 @@
     "thegardenofwords",
     "policeactionthriller",
     "witheringwithyouweatheringwithyou",
-    "omg2012"
+    "omg2012",
+    "asilentvoice"
   ],
   "accepted": [
     {
@@ -1431,7 +1423,50 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "A silent voice",
+      "year": "",
+      "description": "",
+      "language": "Japanese",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "A silent voice",
+      "year": "2016",
+      "description": "A Silent Voice (Japanese: 聲の形, Hepburn: Koe no Katachi; lit. 'Shape of Voice') is a 2016 Japanese animated psychological drama film directed by Naoko Yamada, and written by Reiko Yoshida, based on the manga series A Silent Voice by Yoshitoki Ōima. The film was produced by Kyoto Animation, featuring character designs…",
+      "language": "Japanese",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Naoko Yamada"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "A Silent Voice",
+      "year": "2016",
+      "runtimeMinutes": 130,
+      "director": "Naoko Yamada",
+      "overview": "A Silent Voice (Japanese: 聲の形, Hepburn: Koe no Katachi; lit. 'Shape of Voice') is a 2016 Japanese animated psychological drama film directed by Naoko Yamada, and written by Reiko Yoshida, based on the manga series A Silent Voice by Yoshitoki Ōima. The film was produced by Kyoto Animation, featuring character designs by…",
+      "language": "Japanese Japanese Sign Language",
+      "url": "https://en.wikipedia.org/wiki/A_Silent_Voice_(film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/3/32/A_Silent_Voice_Film_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "nfK6UgLra7g",
+        "title": "A Silent Voice - Official Trailer",
+        "channel": "Crunchyroll Store Australia",
+        "durationSeconds": 91,
+        "score": 110
+      },
+      "description": "Sometimes the answer is as simple as learning to listen.\n\nA gorgeous new film from Kyoto Animation and the director of K-On! is coming to cinemas across Australia from April 6 and New Zealand April 16 for a strictly limited season! 🌸\n\n~Ticket on sale soon~ \n\nShoya Ishida starts bullying the new girl in class, Shoko Nishimiya, because she is deaf. But as the teasing continues, the rest of the class starts to turn on Shoya for his lack of compassion. When they leave elementary school, Shoko and S"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
