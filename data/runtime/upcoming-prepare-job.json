@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-28T03:30:57.019Z",
   "now": "2026-12-28T03:30:57.019Z",
-  "updatedAt": "2026-12-28T03:49:21.165Z",
-  "expiresAt": "2026-12-28T04:09:21.165Z",
+  "updatedAt": "2026-12-28T03:49:23.906Z",
+  "expiresAt": "2026-12-28T04:09:23.906Z",
   "targetPublishAt": "2026-12-29T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 37,
       "accepted": 7,
-      "rejected": 29,
+      "rejected": 30,
       "published": 0,
       "failed": 0
     },
@@ -396,6 +396,21 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Avatar 3\" (2025) on Wikipedia"
         ]
+      },
+      {
+        "title": "Mutiny",
+        "year": "2026",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie Bfk92WyNBtA: upload title looks like a \"Explanation\" clip, not the full movie; upload description admits it is not the full movie (\"movie review\"); runtime 113m is 119% of the verified 95m film runtime; no Hindi title/description/audio signal for Hindi / English pick",
+        "failures": [
+          "movie Bfk92WyNBtA: upload title looks like a \"Explanation\" clip, not the full movie; upload description admits it is not the full movie (\"movie review\"); runtime 113m is 119% of the verified 95m film runtime; no Hindi title/description/audio signal for Hindi / English pick",
+          "movie FtyVuM5_hZE: no Hindi title/description/audio signal for Hindi / English pick",
+          "movie QQsCsjDMiW0: runtime 118m is 124% of the verified 95m film runtime; no Hindi title/description/audio signal for Hindi / English pick",
+          "movie 6GYrTfcx3cU: upload description contains review/explainer/commentary markers",
+          "movie zKJA9ZeXQZ4: upload title looks like a \"Analysis\" clip, not the full movie; upload description contains review/explainer/commentary markers; no Hindi title/description/audio signal for Hindi / English pick",
+          "movie dyr1wXYPGY8: upload title has no explicit Full Movie marker"
+        ],
+        "trailerVideoId": "kGZFCUpBUcM"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1771,50 +1786,7 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Mutiny",
-      "year": "2026",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "Mutiny",
-      "year": "2026",
-      "description": "Mutiny is a 2026 action thriller film starring Jason Statham as a billionaire's head of security who uncovers a conspiracy aboard a cargo ship upon which he is a stowaway. It is directed by Jean-François Richet and written by Lindsay Michel and J. P. Davis. The film also stars Annabelle Wallis, Roland Møller, and…",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Jean-François Richet"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Mutiny",
-      "year": "2026",
-      "runtimeMinutes": 95,
-      "director": "Jean-François Richet",
-      "overview": "Mutiny is a 2026 action thriller film starring Jason Statham as a billionaire's head of security who uncovers a conspiracy aboard a cargo ship upon which he is a stowaway. It is directed by Jean-François Richet and written by Lindsay Michel and J. P. Davis. The film also stars Annabelle Wallis, Roland Møller, and…",
-      "language": "English",
-      "url": "https://en.wikipedia.org/wiki/Mutiny_(2026_film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/d3/Mutiny_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "kGZFCUpBUcM",
-        "title": "MUTINY Official Hindi Trailer",
-        "channel": "FWM Studios",
-        "durationSeconds": 56,
-        "score": 120
-      },
-      "description": "#MutinyMovie #Hinditrailer #HindiDubbedMovie \nMutiny (2026) Official Hindi Trailer - Jason Statham\n\nIn MUTINY, after witnessing his billionaire boss’s murder and being framed for the crime, Cole Reed (Jason Statham) boards a cargo ship on a one-man crusade to avenge his boss’ death only to discover an international conspiracy."
-    }
-  },
-  "phase": "candidates",
+  "pending": null,
+  "phase": "discover",
   "posterFallbackUsed": true
 }
