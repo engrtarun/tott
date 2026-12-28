@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-28T03:30:57.019Z",
   "now": "2026-12-28T03:30:57.019Z",
-  "updatedAt": "2026-12-28T03:48:47.784Z",
-  "expiresAt": "2026-12-28T04:08:47.784Z",
+  "updatedAt": "2026-12-28T03:48:49.851Z",
+  "expiresAt": "2026-12-28T04:08:49.851Z",
   "targetPublishAt": "2026-12-29T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 37,
-      "accepted": 6,
+      "accepted": 7,
       "rejected": 27,
       "published": 0,
       "failed": 0
@@ -369,6 +369,15 @@
         "poster": "/api/artwork/posters/up-my6pzkvvmnnndt-housefull-3.jpg",
         "trailerVideoId": "yvFceyyEqlM",
         "movieVideoId": "UMe0mz7kRr0"
+      },
+      {
+        "title": "Banjo",
+        "year": "2016",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 115) and free/embeddable full movie (136m, score 100)",
+        "poster": "/api/artwork/posters/up-my6pzkvvmnnndt-banjo.jpg",
+        "trailerVideoId": "yu2Y6O6C3ho",
+        "movieVideoId": "HrdMU-UxTQg"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1543,6 +1552,57 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-my6pzkvvmnnndt-banjo",
+      "title": "Banjo",
+      "year": "2016",
+      "description": "Banjo is a 2016 Indian Hindi-language musical drama film, directed by Ravi Jadhav and produced by Krishika Lulla under the banner of Eros International. Principal photography began at the end of January 2016 and the film was released on 23 September 2016. Riteish Deshmukh and Nargis Fakhri starred in the film. The…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Ravi Jadhav",
+      "stars": "Riteish Deshmukh Nargis Fakhri",
+      "poster": "/api/artwork/posters/up-my6pzkvvmnnndt-banjo.jpg",
+      "trailerVideoId": "yu2Y6O6C3ho",
+      "movieVideoId": "HrdMU-UxTQg",
+      "publishAt": "2026-12-29T02:30:00.000Z",
+      "preparedAt": "2026-12-28T03:30:57.019Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my6pzkvvmnnndt-banjo.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (263x380)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/d/d4/Banjo_%282016_film%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "yu2Y6O6C3ho",
+          "title": "New Hindi movie trailer Banjo of 2016",
+          "channel": "Star",
+          "durationSeconds": 51,
+          "score": 115
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "HrdMU-UxTQg",
+          "title": "Banjo (2016) Full Movie in 8K/4K UHD | Riteish Deshmukh, Nargis Fakhri | Hindi Musical Drama | 4K",
+          "channel": "Eros Universe Big Picture",
+          "durationSeconds": 8157,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1711,70 +1771,14 @@
     "j4s3JmLGLCA",
     "TNv_F12btBE",
     "yvFceyyEqlM",
-    "UMe0mz7kRr0"
+    "UMe0mz7kRr0",
+    "yu2Y6O6C3ho",
+    "HrdMU-UxTQg"
   ],
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Banjo",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Banjo",
-      "year": "2016",
-      "description": "Banjo is a 2016 Indian Hindi-language musical drama film, directed by Ravi Jadhav and produced by Krishika Lulla under the banner of Eros International. Principal photography began at the end of January 2016 and the film was released on 23 September 2016. Riteish Deshmukh and Nargis Fakhri starred in the film. The…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Ravi Jadhav",
-      "stars": "Riteish Deshmukh Nargis Fakhri"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Banjo",
-      "year": "2016",
-      "runtimeMinutes": 140,
-      "director": "Ravi Jadhav",
-      "stars": "Riteish Deshmukh Nargis Fakhri",
-      "overview": "Banjo is a 2016 Indian Hindi-language musical drama film, directed by Ravi Jadhav and produced by Krishika Lulla under the banner of Eros International. Principal photography began at the end of January 2016 and the film was released on 23 September 2016. Riteish Deshmukh and Nargis Fakhri starred in the film. The film…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Banjo_(2016_film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/d4/Banjo_%282016_film%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "yu2Y6O6C3ho",
-        "title": "New Hindi movie trailer Banjo of 2016",
-        "channel": "Star",
-        "durationSeconds": 51,
-        "score": 115
-      },
-      "description": "this video is related to new movie Banjo"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "HrdMU-UxTQg",
-        "title": "Banjo (2016) Full Movie in 8K/4K UHD | Riteish Deshmukh, Nargis Fakhri | Hindi Musical Drama | 4K",
-        "channel": "Eros Universe Big Picture",
-        "durationSeconds": 8157,
-        "score": 100
-      },
-      "minutes": 136
-    },
-    "itemId": "up-my6pzkvvmnnndt-banjo"
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
