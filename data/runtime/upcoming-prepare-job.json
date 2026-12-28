@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-28T03:30:57.019Z",
   "now": "2026-12-28T03:30:57.019Z",
-  "updatedAt": "2026-12-28T03:49:39.181Z",
-  "expiresAt": "2026-12-28T04:09:39.181Z",
+  "updatedAt": "2026-12-28T03:49:42.872Z",
+  "expiresAt": "2026-12-28T04:09:42.872Z",
   "targetPublishAt": "2026-12-29T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 69,
       "accepted": 7,
-      "rejected": 33,
+      "rejected": 34,
       "published": 0,
       "failed": 0
     },
@@ -436,20 +436,23 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"New Chinese Drama in\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Mehbooba",
+        "year": "2008",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer bR8Hy83VNe0: metadata unavailable",
+        "failures": [
+          "trailer bR8Hy83VNe0: metadata unavailable",
+          "trailer T38dqZ0kFoc: metadata unavailable",
+          "trailer hvDDl1feEug: metadata unavailable",
+          "trailer 5bWLE40rxWY: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Mehbooba",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Bluff Master",
       "year": "",
@@ -1580,7 +1583,8 @@
     "mutiny",
     "hellosharmanjoshisohailkhan",
     "highlandhorror",
-    "newchinesedramain"
+    "newchinesedramain",
+    "mehbooba"
   ],
   "accepted": [
     {
