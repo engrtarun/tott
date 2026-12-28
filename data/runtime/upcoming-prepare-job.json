@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-28T03:30:57.019Z",
   "now": "2026-12-28T03:30:57.019Z",
-  "updatedAt": "2026-12-28T03:33:14.315Z",
-  "expiresAt": "2026-12-28T03:53:14.315Z",
+  "updatedAt": "2026-12-28T03:33:16.260Z",
+  "expiresAt": "2026-12-28T03:53:16.260Z",
   "targetPublishAt": "2026-12-29T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1488,7 +1488,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Humraaz",
       "year": "2002",
@@ -1523,7 +1523,19 @@
         "score": 115
       },
       "description": ""
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "dobmKpue3dY",
+        "title": "Humraaz Full Movie | Hindi Movies 2026 | Akshaye Khanna,Bobby Deol, Ameesha Patel | Romantic Movies",
+        "channel": "Venus Bollywood Films",
+        "durationSeconds": 9929,
+        "score": 100
+      },
+      "minutes": 165
+    },
+    "itemId": "up-my6pzkvvmnnndt-humraaz"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
