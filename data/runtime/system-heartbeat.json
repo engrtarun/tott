@@ -1,23 +1,31 @@
 {
-  "lastTickAt": "2026-12-28T07:46:00.268Z",
-  "lastOkAt": "2026-12-28T07:46:00.268Z",
+  "lastTickAt": "2026-12-28T10:00:26.924Z",
+  "lastOkAt": "2026-12-28T10:00:26.924Z",
   "lastTickOk": true,
   "lastSource": "cloudflare-cron",
-  "lastTrigger": "tick",
-  "lastDurationMs": 4615,
+  "lastTrigger": "maintenance",
+  "lastDurationMs": 18831,
   "lastTasks": [
     {
-      "name": "publish",
+      "name": "hero",
       "ok": true,
-      "durationMs": 1072,
-      "note": "published 0, failed 0, status ok"
+      "skipped": true,
+      "durationMs": 1496,
+      "note": "Last refresh completed recently; next automatic refresh in about 9h."
     },
     {
-      "name": "prepare",
+      "name": "movies",
       "ok": true,
-      "durationMs": 3543,
-      "note": "done in 1 step(s); accepted 0, rejected 0"
+      "durationMs": 17087,
+      "note": "checked 250, ok 174, dead 64, healed 12, unverified 16; audit error: Too many subrequests by single Worker invocation. To configure this limit, refer to https://developers.cloudflare.com/wo"
+    },
+    {
+      "name": "digest",
+      "ok": true,
+      "skipped": true,
+      "durationMs": 248,
+      "note": "Ops brief was generated under 20 hours ago."
     }
   ],
-  "updatedAt": "2026-12-28T07:46:00.268Z"
+  "updatedAt": "2026-12-28T10:00:26.924Z"
 }
