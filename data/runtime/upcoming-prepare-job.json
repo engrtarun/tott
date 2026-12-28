@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-28T03:30:57.019Z",
   "now": "2026-12-28T03:30:57.019Z",
-  "updatedAt": "2026-12-28T03:48:29.497Z",
-  "expiresAt": "2026-12-28T04:08:29.497Z",
+  "updatedAt": "2026-12-28T03:48:45.130Z",
+  "expiresAt": "2026-12-28T04:08:45.130Z",
   "targetPublishAt": "2026-12-29T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -374,15 +374,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Banjo",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "अलीगढ़ - Aligarh /8K",
       "year": "2016",
@@ -1244,7 +1235,8 @@
     "fitoor",
     "madaari",
     "24timestory",
-    "housefull3"
+    "housefull3",
+    "banjo"
   ],
   "accepted": [
     {
@@ -1724,7 +1716,53 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Banjo",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Banjo",
+      "year": "2016",
+      "description": "Banjo is a 2016 Indian Hindi-language musical drama film, directed by Ravi Jadhav and produced by Krishika Lulla under the banner of Eros International. Principal photography began at the end of January 2016 and the film was released on 23 September 2016. Riteish Deshmukh and Nargis Fakhri starred in the film. The…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Ravi Jadhav",
+      "stars": "Riteish Deshmukh Nargis Fakhri"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Banjo",
+      "year": "2016",
+      "runtimeMinutes": 140,
+      "director": "Ravi Jadhav",
+      "stars": "Riteish Deshmukh Nargis Fakhri",
+      "overview": "Banjo is a 2016 Indian Hindi-language musical drama film, directed by Ravi Jadhav and produced by Krishika Lulla under the banner of Eros International. Principal photography began at the end of January 2016 and the film was released on 23 September 2016. Riteish Deshmukh and Nargis Fakhri starred in the film. The film…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Banjo_(2016_film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/d4/Banjo_%282016_film%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "yu2Y6O6C3ho",
+        "title": "New Hindi movie trailer Banjo of 2016",
+        "channel": "Star",
+        "durationSeconds": 51,
+        "score": 115
+      },
+      "description": "this video is related to new movie Banjo"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
