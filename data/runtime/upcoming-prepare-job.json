@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-28T03:30:57.019Z",
   "now": "2026-12-28T03:30:57.019Z",
-  "updatedAt": "2026-12-28T03:32:55.676Z",
-  "expiresAt": "2026-12-28T03:52:55.676Z",
+  "updatedAt": "2026-12-28T03:32:57.652Z",
+  "expiresAt": "2026-12-28T03:52:57.652Z",
   "targetPublishAt": "2026-12-29T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1433,7 +1433,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "A silent voice",
       "year": "2016",
@@ -1465,7 +1465,19 @@
         "score": 110
       },
       "description": "Sometimes the answer is as simple as learning to listen.\n\nA gorgeous new film from Kyoto Animation and the director of K-On! is coming to cinemas across Australia from April 6 and New Zealand April 16 for a strictly limited season! 🌸\n\n~Ticket on sale soon~ \n\nShoya Ishida starts bullying the new girl in class, Shoko Nishimiya, because she is deaf. But as the teasing continues, the rest of the class starts to turn on Shoya for his lack of compassion. When they leave elementary school, Shoko and S"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "VIweKXVc44M",
+        "title": "A silent voice full movie in hindi dubbed | Anime movie | #animemovie #asilentvoice ",
+        "channel": "Dekhega Anime",
+        "durationSeconds": 7804,
+        "score": 90
+      },
+      "minutes": 130
+    },
+    "itemId": "up-my6pzkvvmnnndt-a-silent-voice"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
