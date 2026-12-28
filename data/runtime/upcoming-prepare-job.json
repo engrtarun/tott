@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-28T03:30:57.019Z",
   "now": "2026-12-28T03:30:57.019Z",
-  "updatedAt": "2026-12-28T04:01:17.671Z",
-  "expiresAt": "2026-12-28T04:21:17.671Z",
+  "updatedAt": "2026-12-28T04:01:19.680Z",
+  "expiresAt": "2026-12-28T04:21:19.680Z",
   "targetPublishAt": "2026-12-29T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -2125,7 +2125,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Akira",
       "year": "1988",
@@ -2159,7 +2159,19 @@
         "score": 105
       },
       "description": "The end of the world was only the beginning \n\nA secret military project endangers Neo-Tokyo when it turns a biker gang member into a rampaging psionic psychopath that only two kids and a group of psionics can stop."
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "h45eFlTehd4",
+        "title": "Akira Hindi Full Movie Starring Sonakshi Sinha!!!!",
+        "channel": "FİLM VADİSİ",
+        "durationSeconds": 7346,
+        "score": 90
+      },
+      "minutes": 122
+    },
+    "itemId": "up-my6pzkvvmnnndt-akira"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
