@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T04:19:52.943Z",
+  "updatedAt": "2026-12-28T02:30:57.987Z",
   "settings": {
     "autoPrepare": true,
     "autoPublish": true,
@@ -3709,7 +3709,7 @@
       "movieVideoId": "4FLCl1XLlF4",
       "publishAt": "2026-12-28T02:30:00.000Z",
       "preparedAt": "2026-12-27T03:30:56.902Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -3742,7 +3742,9 @@
           "durationSeconds": 9251,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-28T02:30:56.180Z",
+      "publishedMovieId": "up-my5ajq4mtbh71f-mujhse-dosti-karoge"
     },
     {
       "id": "up-my5ajq4mtbh71f-jab-we-met",
@@ -3760,7 +3762,7 @@
       "movieVideoId": "jf2gOSORoqU",
       "publishAt": "2026-12-28T02:30:00.000Z",
       "preparedAt": "2026-12-27T03:30:56.902Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -3793,7 +3795,9 @@
           "durationSeconds": 8309,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-28T02:30:56.180Z",
+      "publishedMovieId": "up-my5ajq4mtbh71f-jab-we-met"
     },
     {
       "id": "up-my5ajq4mtbh71f-ghajini",
@@ -3811,7 +3815,7 @@
       "movieVideoId": "1heSGaIFaVc",
       "publishAt": "2026-12-28T02:30:00.000Z",
       "preparedAt": "2026-12-27T03:30:56.902Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -3845,7 +3849,9 @@
           "durationSeconds": 10387,
           "score": 92
         }
-      }
+      },
+      "publishedAt": "2026-12-28T02:30:56.180Z",
+      "publishedMovieId": "up-my5ajq4mtbh71f-ghajini"
     },
     {
       "id": "up-my5ajq4mtbh71f-bhaag-milkha-bhaag",
@@ -3863,7 +3869,7 @@
       "movieVideoId": "QDh14jv7mEg",
       "publishAt": "2026-12-28T02:30:00.000Z",
       "preparedAt": "2026-12-27T03:30:56.902Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -3897,7 +3903,9 @@
           "durationSeconds": 11256,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-28T02:30:56.180Z",
+      "publishedMovieId": "up-my5ajq4mtbh71f-bhaag-milkha-bhaag"
     },
     {
       "id": "up-my5ajq4mtbh71f-ustad-hotel",
@@ -3915,7 +3923,7 @@
       "movieVideoId": "2CzI_Nv-zy0",
       "publishAt": "2026-12-28T02:30:00.000Z",
       "preparedAt": "2026-12-27T03:30:56.902Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -3948,7 +3956,9 @@
           "durationSeconds": 9014,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-28T02:30:56.180Z",
+      "publishedMovieId": "up-my5ajq4mtbh71f-ustad-hotel"
     },
     {
       "id": "up-my5ajq4mtbh71f-suzume",
@@ -3965,7 +3975,7 @@
       "movieVideoId": "Sm29OFWF8eE",
       "publishAt": "2026-12-28T02:30:00.000Z",
       "preparedAt": "2026-12-27T03:30:56.902Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -3999,7 +4009,9 @@
           "durationSeconds": 7286,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-28T02:30:56.180Z",
+      "publishedMovieId": "up-my5ajq4mtbh71f-suzume"
     },
     {
       "id": "up-my5ajq4mtbh71f-g-force",
@@ -4018,7 +4030,7 @@
       "movieVideoId": "BD7Chi3LASo",
       "publishAt": "2026-12-28T02:30:00.000Z",
       "preparedAt": "2026-12-27T03:30:56.902Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -4051,7 +4063,9 @@
           "durationSeconds": 4810,
           "score": 97
         }
-      }
+      },
+      "publishedAt": "2026-12-28T02:30:56.180Z",
+      "publishedMovieId": "up-my5ajq4mtbh71f-g-force"
     },
     {
       "id": "up-my5ajq4mtbh71f-shivaay",
@@ -4068,7 +4082,7 @@
       "movieVideoId": "_7x7Ufb9GzY",
       "publishAt": "2026-12-28T02:30:00.000Z",
       "preparedAt": "2026-12-27T03:30:56.902Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -4101,10 +4115,103 @@
           "durationSeconds": 9250,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-28T02:30:56.180Z",
+      "publishedMovieId": "up-my5ajq4mtbh71f-shivaay"
     }
   ],
   "runs": [
+    {
+      "id": "my6nuegk-hdqqmp",
+      "kind": "publish",
+      "startedAt": "2026-12-28T02:30:56.180Z",
+      "finishedAt": "2026-12-28T02:30:57.987Z",
+      "trigger": "cron",
+      "provider": "queue",
+      "status": "ok",
+      "summary": {
+        "requested": 8,
+        "proposed": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "published": 8,
+        "failed": 0
+      },
+      "items": [
+        {
+          "title": "Bhaag Milkha Bhaag",
+          "year": "2013",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my5ajq4mtbh71f-bhaag-milkha-bhaag.jpg",
+          "trailerVideoId": "WbblCMem1ME",
+          "movieVideoId": "QDh14jv7mEg"
+        },
+        {
+          "title": "G-Force",
+          "year": "2009",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my5ajq4mtbh71f-g-force.jpg",
+          "trailerVideoId": "15nsQNJHWgs",
+          "movieVideoId": "BD7Chi3LASo"
+        },
+        {
+          "title": "Ghajini",
+          "year": "2008",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my5ajq4mtbh71f-ghajini.jpg",
+          "trailerVideoId": "_I0xx8Oj3Ww",
+          "movieVideoId": "1heSGaIFaVc"
+        },
+        {
+          "title": "Jab We Met",
+          "year": "2007",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my5ajq4mtbh71f-jab-we-met.jpg",
+          "trailerVideoId": "BFzT-hQDreM",
+          "movieVideoId": "jf2gOSORoqU"
+        },
+        {
+          "title": "Mujhse Dosti Karoge!",
+          "year": "2002",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my5ajq4mtbh71f-mujhse-dosti-karoge.jpg",
+          "trailerVideoId": "iiASLxg4FMs",
+          "movieVideoId": "4FLCl1XLlF4"
+        },
+        {
+          "title": "Shivaay",
+          "year": "2016",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my5ajq4mtbh71f-shivaay.jpg",
+          "trailerVideoId": "poLjq0u4_5A",
+          "movieVideoId": "_7x7Ufb9GzY"
+        },
+        {
+          "title": "Suzume",
+          "year": "2022",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my5ajq4mtbh71f-suzume.jpg",
+          "trailerVideoId": "JXw2SITAr4Q",
+          "movieVideoId": "Sm29OFWF8eE"
+        },
+        {
+          "title": "Ustad Hotel",
+          "year": "2012",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my5ajq4mtbh71f-ustad-hotel.jpg",
+          "trailerVideoId": "rhfVeDnd7-M",
+          "movieVideoId": "2CzI_Nv-zy0"
+        }
+      ]
+    },
     {
       "id": "my5ajq4m-xokksy",
       "kind": "prepare",
@@ -8596,27 +8703,6 @@
           ]
         }
       ]
-    },
-    {
-      "id": "mxrq0lg9-2rfcic",
-      "kind": "prepare",
-      "startedAt": "2026-12-17T15:35:11.769Z",
-      "finishedAt": "2026-12-17T15:35:23.729Z",
-      "trigger": "workflow-dispatch",
-      "provider": "groq",
-      "model": "openai/gpt-oss-120b",
-      "targetPublishAt": "2026-12-18T02:30:00.000Z",
-      "status": "error",
-      "summary": {
-        "requested": 3,
-        "proposed": 0,
-        "accepted": 0,
-        "rejected": 0,
-        "published": 0,
-        "failed": 0
-      },
-      "providerError": "Planner returned no new usable titles.",
-      "items": []
     }
   ]
 }
