@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-29T03:30:56.505Z",
   "now": "2026-12-29T03:30:56.505Z",
-  "updatedAt": "2026-12-29T03:33:07.480Z",
-  "expiresAt": "2026-12-29T03:53:07.480Z",
+  "updatedAt": "2026-12-29T03:33:21.369Z",
+  "expiresAt": "2026-12-29T03:53:21.369Z",
   "targetPublishAt": "2026-12-30T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -96,19 +96,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Jab Jab Phool Khile",
-      "year": "1965",
-      "description": "A young man’s journey from a small town to the city leads to love, loss, and self‑discovery.",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Guru Dutt",
-      "stars": "Shashi Kapoor, Sharmila Tagore"
-    },
     {
       "title": "Mere Mehboob",
       "year": "1963",
@@ -988,7 +975,8 @@
     "silsila",
     "mausam",
     "anari",
-    "kabhihaankabhinaa"
+    "kabhihaankabhinaa",
+    "jabjabphoolkhile"
   ],
   "accepted": [
     {
@@ -1387,6 +1375,57 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Jab Jab Phool Khile",
+      "year": "1965",
+      "description": "A young man’s journey from a small town to the city leads to love, loss, and self‑discovery.",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Guru Dutt",
+      "stars": "Shashi Kapoor, Sharmila Tagore"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Jab Jab Phool Khile",
+      "year": "1965",
+      "description": "Jab Jab Phool Khile (transl. Whenever the Flowers Bloomed) is a 1965 Indian Hindi-language romantic drama film directed by Suraj Prakash, written by Brij Katyal and starring Shashi Kapoor and Nanda. The story is of a poor boy who is a boatman in Jammu and Kashmir and falls in love with a rich tourist. The film became…",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Suraj Prakash",
+      "stars": "Shashi Kapoor Nanda Agha"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Jab Jab Phool Khile",
+      "year": "1965",
+      "runtimeMinutes": 141,
+      "director": "Suraj Prakash",
+      "stars": "Shashi Kapoor Nanda Agha",
+      "overview": "Jab Jab Phool Khile (transl. Whenever the Flowers Bloomed) is a 1965 Indian Hindi-language romantic drama film directed by Suraj Prakash, written by Brij Katyal and starring Shashi Kapoor and Nanda. The story is of a poor boy who is a boatman in Jammu and Kashmir and falls in love with a rich tourist. The film became a…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Jab_Jab_Phool_Khile",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/8e/Jab_Jab_Phool_Khile_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "79IVQ-BZ6QE",
+        "title": "Promo - Jab Jab Phool Khile",
+        "channel": "Shemaroo",
+        "durationSeconds": 72,
+        "score": 105
+      },
+      "description": "After returning from overseas heiress Nanda as Rita is stressed-out and needs to go someplace to unwind. She choses to go to Kashmir and upon arrival there decides to rent a houseboat from the owner Shashi Kapoor as Raja. After a few misunderstandings both are attracted to each other and soon fall in love. This romance is not looked upon favorably by Kamal Kapoor as Raj Bahadur Chunilal Ritas dad. See if the two lovers unite or does Ritas dad have his way. Subscribe now to watch more great video"
+    }
+  },
   "phase": "candidates"
 }
