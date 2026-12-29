@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-29T03:30:56.505Z",
   "now": "2026-12-29T03:30:56.505Z",
-  "updatedAt": "2026-12-29T03:32:24.832Z",
-  "expiresAt": "2026-12-29T03:52:24.832Z",
+  "updatedAt": "2026-12-29T03:32:27.350Z",
+  "expiresAt": "2026-12-29T03:52:27.350Z",
   "targetPublishAt": "2026-12-30T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 0,
       "accepted": 2,
-      "rejected": 0,
+      "rejected": 1,
       "published": 0,
       "failed": 0
     },
@@ -47,6 +47,20 @@
         "poster": "/api/artwork/posters/up-my85ff5linycp7-chupke-chupke.jpg",
         "trailerVideoId": "Gr_u_017_i4",
         "movieVideoId": "Ej6IR0Xl0SU"
+      },
+      {
+        "title": "Silsila",
+        "year": "1981",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie nIQYzRdIwhA: runtime 3m is too short for a feature film (>=45m required); runtime 3m is 2% of the verified 180m film runtime; too short to be a full movie",
+        "failures": [
+          "movie nIQYzRdIwhA: runtime 3m is too short for a feature film (>=45m required); runtime 3m is 2% of the verified 180m film runtime; too short to be a full movie",
+          "movie -gO3Xf2Pewg: runtime 101m is 56% of the verified 180m film runtime",
+          "movie ywpc1UTkmVo: upload title looks like a \"Analysis\" clip, not the full movie; upload description admits it is not the full movie (\"this is not a full movie\")",
+          "movie 3UOa86wHsko: runtime 148m is 82% of the verified 180m film runtime",
+          "movie IJU4wZ2QH-Y: upload title has no explicit Full Movie marker"
+        ],
+        "trailerVideoId": "S18p4n6svxA"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1267,56 +1281,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Silsila",
-      "year": "1981",
-      "description": "A married man’s extramarital affair threatens to unravel his family’s fragile harmony.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Yash Chopra",
-      "stars": "Amitabh Bachchan, Jaya Bhaduri, Rekha"
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "Silsila",
-      "year": "1981",
-      "description": "Silsila (transl. Continuation) is a 1981 Indian Hindi-language musical romantic drama film co-written, directed, and produced by Yash Chopra. The story revolves around the love triangle of a romantic playwright Amit (Amitabh Bachchan), his wife Shobha (Jaya Bachchan), and his former lover Chandni (Rekha). The…",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Yash Chopra",
-      "stars": "Amitabh Bachchan, Jaya Bhaduri, Rekha"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Silsila",
-      "year": "1981",
-      "runtimeMinutes": 180,
-      "director": "Yash Chopra",
-      "overview": "Silsila (transl. Continuation) is a 1981 Indian Hindi-language musical romantic drama film co-written, directed, and produced by Yash Chopra. The story revolves around the love triangle of a romantic playwright Amit (Amitabh Bachchan), his wife Shobha (Jaya Bachchan), and his former lover Chandni (Rekha). The…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Silsila_(1981_film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/75/Silsila_1981_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "S18p4n6svxA",
-        "title": "Silsila | Official Trailer | Amitabh Bachchan, Sanjeev Kumar, Shashi Kapoor, Jaya Bachchan, Rekha",
-        "channel": "YRF",
-        "durationSeconds": 150,
-        "score": 120
-      },
-      "description": "Love implies mutual trust. On the path of past happenings and forgotten promises, will love win over society’s barriers? Watch the Silsila Trailer.\n#YRFnewreleases - https://www.youtube.com/playlist?list=PLCB05E03DA939D484\n► Subscribe Now: https://goo.gl/xs3mrY 🔔 Stay updated!\n\nStay in the filmy loop: \n► Like us on Facebook: Facebook/yrf \n► Follow us on X: x.com/yrf \n► Follow us on Instagram: Instagram/yrf \n► Visit us on: yashrajfilms.com\n\n🎬 Movie Credits:\nMovie: Silsila\nStarring: Amitabh Bach"
-    }
-  },
+  "pending": null,
   "phase": "candidates"
 }
