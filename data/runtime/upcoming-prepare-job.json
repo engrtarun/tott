@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-29T03:30:56.505Z",
   "now": "2026-12-29T03:30:56.505Z",
-  "updatedAt": "2026-12-29T03:34:30.100Z",
-  "expiresAt": "2026-12-29T03:54:30.100Z",
+  "updatedAt": "2026-12-29T03:34:31.881Z",
+  "expiresAt": "2026-12-29T03:54:31.881Z",
   "targetPublishAt": "2026-12-30T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 0,
-      "accepted": 6,
+      "accepted": 7,
       "rejected": 4,
       "published": 0,
       "failed": 0
@@ -130,6 +130,15 @@
         "poster": "/api/artwork/posters/up-my85ff5linycp7-zanjeer.jpg",
         "trailerVideoId": "8gzGPj32_S4",
         "movieVideoId": "Kfwtq4TounU"
+      },
+      {
+        "title": "Don",
+        "year": "1978",
+        "action": "scheduled",
+        "reason": "Verified official portrait fallback poster (imdb 640x841), trailer (score 115) and free/embeddable full movie (160m, score 100)",
+        "poster": "/api/artwork/posters/up-my85ff5linycp7-don.jpg",
+        "trailerVideoId": "giwV1M86vhg",
+        "movieVideoId": "NPVzd_7UQRQ"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1287,6 +1296,60 @@
           "score": 92
         }
       }
+    },
+    {
+      "id": "up-my85ff5linycp7-don",
+      "title": "Don",
+      "year": "1978",
+      "description": "Don is a 1978 Indian Hindi-language action thriller film directed by Chandra Barot, written by Salim–Javed and produced by Nariman Irani. The film stars Amitabh Bachchan in dual role, alongside Zeenat Aman, Pran, Iftekhar, Om Shivpuri and Satyen Kappu in supporting roles. The music was composed by Kalyanji–Anandji…",
+      "language": "Hindi",
+      "genre": "Crime",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Chandra Barot",
+      "stars": "Amitabh Bachchan, Zeenat Aman",
+      "poster": "/api/artwork/posters/up-my85ff5linycp7-don.jpg",
+      "trailerVideoId": "giwV1M86vhg",
+      "movieVideoId": "NPVzd_7UQRQ",
+      "publishAt": "2026-12-30T02:30:00.000Z",
+      "preparedAt": "2026-12-29T03:30:56.505Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my85ff5linycp7-don.jpg",
+          "source": "imdb",
+          "note": "official imdb 640x841 portrait poster (quality 65/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 640,
+          "height": 841,
+          "reference": "https://m.media-amazon.com/images/M/MV5BNDIyN2U3NDItZjFlYy00OWQ4LTg4Y2UtOGU2OGU5MWE5MmZhXkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "giwV1M86vhg",
+          "title": "Movie Trailer ( Don1978 film) / Amitabh Bachchan & Zeenat Khan/ Digantaa Chatterjee Portfolio",
+          "channel": "Digantaa's Present",
+          "durationSeconds": 82,
+          "score": 115
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "NPVzd_7UQRQ",
+          "title": "Don (1978) Full Movie | Amitabh Bachchan | Zeenat Aman | Pran | Bollywood Action Thriller | HD",
+          "channel": "Revere Records",
+          "durationSeconds": 9585,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1471,74 +1534,14 @@
     "79IVQ-BZ6QE",
     "ISQxEQ75rJA",
     "8gzGPj32_S4",
-    "Kfwtq4TounU"
+    "Kfwtq4TounU",
+    "giwV1M86vhg",
+    "NPVzd_7UQRQ"
   ],
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Don",
-      "year": "1978",
-      "description": "A charismatic underworld kingpin evades the police, prompting a daring undercover operation.",
-      "language": "Hindi",
-      "genre": "Crime",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Chandrasekhar",
-      "stars": "Amitabh Bachchan, Zeenat Aman"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Don",
-      "year": "1978",
-      "description": "Don is a 1978 Indian Hindi-language action thriller film directed by Chandra Barot, written by Salim–Javed and produced by Nariman Irani. The film stars Amitabh Bachchan in dual role, alongside Zeenat Aman, Pran, Iftekhar, Om Shivpuri and Satyen Kappu in supporting roles. The music was composed by Kalyanji–Anandji…",
-      "language": "Hindi",
-      "genre": "Crime",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Chandra Barot",
-      "stars": "Amitabh Bachchan, Zeenat Aman"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Don",
-      "year": "1978",
-      "runtimeMinutes": 166,
-      "director": "Chandra Barot",
-      "overview": "Don is a 1978 Indian Hindi-language action thriller film directed by Chandra Barot, written by Salim–Javed and produced by Nariman Irani. The film stars Amitabh Bachchan in dual role, alongside Zeenat Aman, Pran, Iftekhar, Om Shivpuri and Satyen Kappu in supporting roles. The music was composed by Kalyanji–Anandji with…",
-      "language": "Hindi",
-      "genre": "| length =",
-      "url": "https://en.wikipedia.org/wiki/Don_(1978_film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/0/0e/Don_1978_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "giwV1M86vhg",
-        "title": "Movie Trailer ( Don1978 film) / Amitabh Bachchan & Zeenat Khan/ Digantaa Chatterjee Portfolio",
-        "channel": "Digantaa's Present",
-        "durationSeconds": 82,
-        "score": 115
-      },
-      "description": "Don\nMovie Trailer 1978 film\nDirected by Chandra Barot\nWritten by Salim–Javed\nProduced by Nariman Irani\nStarring Amitabh Bachchan\nZeenat Aman Pran\nCinematography- Nariman Irani\nEdited by- Wamanrao\nMusic by- Kalyanji Anandji\nProduction company- Nariman Films\nRelease date- 12 May 1978\nCountry- India\nLanguage- Hindi\n\nFootage Collect From Youtube\nhttps://www.youtube.com/watch?v=XXV9k7s9FaA\nhttps://www.youtube.com/watch?v=Mj-NCkZaY9w\nhttps://www.youtube.com/watch?v=ZWerkL9ycnM\n\nI am using \n• Premiere "
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "NPVzd_7UQRQ",
-        "title": "Don (1978) Full Movie | Amitabh Bachchan | Zeenat Aman | Pran | Bollywood Action Thriller | HD",
-        "channel": "Revere Records",
-        "durationSeconds": 9585,
-        "score": 100
-      },
-      "minutes": 160
-    },
-    "itemId": "up-my85ff5linycp7-don"
-  },
-  "phase": "candidates"
+  "pending": null,
+  "phase": "candidates",
+  "posterFallbackUsed": true
 }
