@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T04:02:00.625Z",
+  "updatedAt": "2026-12-29T02:30:57.483Z",
   "settings": {
     "autoPrepare": true,
     "autoPublish": true,
@@ -4135,7 +4135,7 @@
       "movieVideoId": "YI_D7z4aq4o",
       "publishAt": "2026-12-29T02:30:00.000Z",
       "preparedAt": "2026-12-28T03:30:57.019Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -4169,7 +4169,9 @@
           "durationSeconds": 9510,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-29T02:30:55.636Z",
+      "publishedMovieId": "up-my6pzkvvmnnndt-bajrangi-bhaijaan"
     },
     {
       "id": "up-my6pzkvvmnnndt-a-silent-voice",
@@ -4186,7 +4188,7 @@
       "movieVideoId": "VIweKXVc44M",
       "publishAt": "2026-12-29T02:30:00.000Z",
       "preparedAt": "2026-12-28T03:30:57.019Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -4219,7 +4221,9 @@
           "durationSeconds": 7804,
           "score": 90
         }
-      }
+      },
+      "publishedAt": "2026-12-29T02:30:55.636Z",
+      "publishedMovieId": "up-my6pzkvvmnnndt-a-silent-voice"
     },
     {
       "id": "up-my6pzkvvmnnndt-humraaz",
@@ -4237,7 +4241,7 @@
       "movieVideoId": "dobmKpue3dY",
       "publishAt": "2026-12-29T02:30:00.000Z",
       "preparedAt": "2026-12-28T03:30:57.019Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -4271,7 +4275,9 @@
           "durationSeconds": 9929,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-29T02:30:55.636Z",
+      "publishedMovieId": "up-my6pzkvvmnnndt-humraaz"
     },
     {
       "id": "up-my6pzkvvmnnndt-fitoor",
@@ -4289,7 +4295,7 @@
       "movieVideoId": "oQPOFZKegcg",
       "publishAt": "2026-12-29T02:30:00.000Z",
       "preparedAt": "2026-12-28T03:30:57.019Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -4322,7 +4328,9 @@
           "durationSeconds": 7442,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-29T02:30:55.636Z",
+      "publishedMovieId": "up-my6pzkvvmnnndt-fitoor"
     },
     {
       "id": "up-my6pzkvvmnnndt-madaari",
@@ -4339,7 +4347,7 @@
       "movieVideoId": "TNv_F12btBE",
       "publishAt": "2026-12-29T02:30:00.000Z",
       "preparedAt": "2026-12-28T03:30:57.019Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -4372,7 +4380,9 @@
           "durationSeconds": 8430,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-29T02:30:55.636Z",
+      "publishedMovieId": "up-my6pzkvvmnnndt-madaari"
     },
     {
       "id": "up-my6pzkvvmnnndt-housefull-3",
@@ -4389,7 +4399,7 @@
       "movieVideoId": "UMe0mz7kRr0",
       "publishAt": "2026-12-29T02:30:00.000Z",
       "preparedAt": "2026-12-28T03:30:57.019Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -4422,7 +4432,9 @@
           "durationSeconds": 7735,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-29T02:30:55.636Z",
+      "publishedMovieId": "up-my6pzkvvmnnndt-housefull-3"
     },
     {
       "id": "up-my6pzkvvmnnndt-banjo",
@@ -4440,7 +4452,7 @@
       "movieVideoId": "HrdMU-UxTQg",
       "publishAt": "2026-12-29T02:30:00.000Z",
       "preparedAt": "2026-12-28T03:30:57.019Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -4473,7 +4485,9 @@
           "durationSeconds": 8157,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-29T02:30:55.636Z",
+      "publishedMovieId": "up-my6pzkvvmnnndt-banjo"
     },
     {
       "id": "up-my6pzkvvmnnndt-akira",
@@ -4491,7 +4505,7 @@
       "movieVideoId": "h45eFlTehd4",
       "publishAt": "2026-12-29T02:30:00.000Z",
       "preparedAt": "2026-12-28T03:30:57.019Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -4525,10 +4539,103 @@
           "durationSeconds": 7346,
           "score": 90
         }
-      }
+      },
+      "publishedAt": "2026-12-29T02:30:55.636Z",
+      "publishedMovieId": "up-my6pzkvvmnnndt-akira"
     }
   ],
   "runs": [
+    {
+      "id": "my83a8pg-re8tbk",
+      "kind": "publish",
+      "startedAt": "2026-12-29T02:30:55.636Z",
+      "finishedAt": "2026-12-29T02:30:57.483Z",
+      "trigger": "cron",
+      "provider": "queue",
+      "status": "ok",
+      "summary": {
+        "requested": 8,
+        "proposed": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "published": 8,
+        "failed": 0
+      },
+      "items": [
+        {
+          "title": "A silent voice",
+          "year": "2016",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my6pzkvvmnnndt-a-silent-voice.jpg",
+          "trailerVideoId": "nfK6UgLra7g",
+          "movieVideoId": "VIweKXVc44M"
+        },
+        {
+          "title": "Akira",
+          "year": "1988",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my6pzkvvmnnndt-akira.jpg",
+          "trailerVideoId": "nA8KmHC2Z-g",
+          "movieVideoId": "h45eFlTehd4"
+        },
+        {
+          "title": "Bajrangi Bhaijaan",
+          "year": "2015",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my6pzkvvmnnndt-bajrangi-bhaijaan.jpg",
+          "trailerVideoId": "4nwAra0mz_Q",
+          "movieVideoId": "YI_D7z4aq4o"
+        },
+        {
+          "title": "Banjo",
+          "year": "2016",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my6pzkvvmnnndt-banjo.jpg",
+          "trailerVideoId": "yu2Y6O6C3ho",
+          "movieVideoId": "HrdMU-UxTQg"
+        },
+        {
+          "title": "Fitoor",
+          "year": "2016",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my6pzkvvmnnndt-fitoor.jpg",
+          "trailerVideoId": "zwlhOV5PVjE",
+          "movieVideoId": "oQPOFZKegcg"
+        },
+        {
+          "title": "Housefull 3",
+          "year": "2016",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my6pzkvvmnnndt-housefull-3.jpg",
+          "trailerVideoId": "yvFceyyEqlM",
+          "movieVideoId": "UMe0mz7kRr0"
+        },
+        {
+          "title": "Humraaz",
+          "year": "2002",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my6pzkvvmnnndt-humraaz.jpg",
+          "trailerVideoId": "9YcW328nwzk",
+          "movieVideoId": "dobmKpue3dY"
+        },
+        {
+          "title": "Madaari",
+          "year": "2016",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my6pzkvvmnnndt-madaari.jpg",
+          "trailerVideoId": "j4s3JmLGLCA",
+          "movieVideoId": "TNv_F12btBE"
+        }
+      ]
+    },
     {
       "id": "my6pzkvv-azehnb",
       "kind": "prepare",
@@ -9157,70 +9264,6 @@
       },
       "providerError": "Planner returned no new usable titles.",
       "items": []
-    },
-    {
-      "id": "mxshv0fa-3xclwr",
-      "kind": "publish",
-      "startedAt": "2026-12-18T04:34:40.486Z",
-      "finishedAt": "2026-12-18T04:34:42.796Z",
-      "trigger": "lazy",
-      "provider": "queue",
-      "status": "ok",
-      "summary": {
-        "requested": 5,
-        "proposed": 0,
-        "accepted": 0,
-        "rejected": 0,
-        "published": 5,
-        "failed": 0
-      },
-      "items": [
-        {
-          "title": "Inception",
-          "year": "2010",
-          "action": "published",
-          "reason": "Published from the queue (published row is the catalog)",
-          "poster": "https://i.ytimg.com/vi/8hP9D6kZseM/maxresdefault.jpg",
-          "trailerVideoId": "8hP9D6kZseM",
-          "movieVideoId": "uecADKc-th0"
-        },
-        {
-          "title": "Interstellar",
-          "year": "2014",
-          "action": "published",
-          "reason": "Published from the queue (published row is the catalog)",
-          "poster": "https://i.ytimg.com/vi/Lm8p5rlrSkY/maxresdefault.jpg",
-          "trailerVideoId": "Lm8p5rlrSkY",
-          "movieVideoId": "VSuF_hK3qMI"
-        },
-        {
-          "title": "Jannat",
-          "year": "2008",
-          "action": "published",
-          "reason": "Published from the queue (published row is the catalog)",
-          "poster": "https://i.ytimg.com/vi/K9n-aMlLJlo/hqdefault.jpg",
-          "trailerVideoId": "K9n-aMlLJlo",
-          "movieVideoId": "GqBZsFEMVQM"
-        },
-        {
-          "title": "Jannat 2",
-          "year": "2012",
-          "action": "published",
-          "reason": "Published from the queue (published row is the catalog)",
-          "poster": "https://i.ytimg.com/vi/5n_4kIu6dcY/maxresdefault.jpg",
-          "trailerVideoId": "5n_4kIu6dcY",
-          "movieVideoId": "QI47JokEwuU"
-        },
-        {
-          "title": "Murder 2",
-          "year": "2011",
-          "action": "published",
-          "reason": "Published from the queue (published row is the catalog)",
-          "poster": "https://i.ytimg.com/vi/Kz-ymKdSMTQ/maxresdefault.jpg",
-          "trailerVideoId": "Kz-ymKdSMTQ",
-          "movieVideoId": "EfNAOr9pg8Q"
-        }
-      ]
     }
   ]
 }
