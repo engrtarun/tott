@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-29T03:30:56.505Z",
   "now": "2026-12-29T03:30:56.505Z",
-  "updatedAt": "2026-12-29T03:35:03.669Z",
-  "expiresAt": "2026-12-29T03:55:03.669Z",
+  "updatedAt": "2026-12-29T03:35:06.242Z",
+  "expiresAt": "2026-12-29T03:55:06.242Z",
   "targetPublishAt": "2026-12-30T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1541,7 +1541,7 @@
       "director": "Raj Kapoor",
       "stars": "Raj Kapoor, Nargis"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Awaara",
       "year": "1951",
@@ -1576,7 +1576,19 @@
         "score": 130
       },
       "description": "The official trailer of Awaara (1951), now in full colour with all-new songs. Is a man born a criminal, or made one?\nRaj Kapoor's classic, colourised by GunSom Colors.\n\nJudge Raghunath believes that the son of a criminal is born a criminal. When his wife Leela is kidnapped by the bandit Jagga, he doubts her and throws her out of his house while she is carrying his child. Her son Raj grows up poor on the streets of Bombay, where Jagga turns him into a thief. Years later Raj meets Rita, his childh"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "wTamciZrEhs",
+        "title": "Awaara (1951) |COLOR| Hindi Full Movie | Raj Kapoor |Nargis",
+        "channel": "Aashirya Studios",
+        "durationSeconds": 10100,
+        "score": 100
+      },
+      "minutes": 168
+    },
+    "itemId": "up-my85ff5linycp7-awaara"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
