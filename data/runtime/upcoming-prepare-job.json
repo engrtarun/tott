@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-29T03:30:56.505Z",
   "now": "2026-12-29T03:30:56.505Z",
-  "updatedAt": "2026-12-29T03:32:47.666Z",
-  "expiresAt": "2026-12-29T03:52:47.666Z",
+  "updatedAt": "2026-12-29T03:32:50.025Z",
+  "expiresAt": "2026-12-29T03:52:50.025Z",
   "targetPublishAt": "2026-12-30T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1335,7 +1335,7 @@
       "director": "Hrishikesh Mukherjee",
       "stars": "Raj Kapoor, Nutan"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Anari",
       "year": "1959",
@@ -1371,7 +1371,19 @@
         "score": 105
       },
       "description": "This movie shows us the struggles of a simpleton as he gets accused of a crime he didn't do. Watch 'Anari' now on: http://goo.gl/awl5Tz\n\nYoutube:  Subscribe on: https://goo.gl/ePIKvL\nFacebook:  https://www.facebook.com/muvizz\nTwitter:  https://twitter.com/MuvizzOfficial\nGoogle+:  https://goo.gl/0dCH99\nWebsite: http://www.muvizz.com/index.aspx"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "I1ja-q81nJI",
+        "title": "Anari (1959) Full Movie - राज कपूर और नूतन की यादगार फिल्म",
+        "channel": "Shemaroo Movies",
+        "durationSeconds": 9375,
+        "score": 100
+      },
+      "minutes": 156
+    },
+    "itemId": "up-my85ff5linycp7-anari"
   },
   "phase": "candidates"
 }
