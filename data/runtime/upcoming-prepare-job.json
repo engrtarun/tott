@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-29T03:30:56.505Z",
   "now": "2026-12-29T03:30:56.505Z",
-  "updatedAt": "2026-12-29T03:31:53.687Z",
-  "expiresAt": "2026-12-29T03:51:53.687Z",
+  "updatedAt": "2026-12-29T03:31:57.089Z",
+  "expiresAt": "2026-12-29T03:51:57.089Z",
   "targetPublishAt": "2026-12-30T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1229,7 +1229,7 @@
       "director": "Hrishikesh Mukherjee",
       "stars": "Dharmendra, Sharmila Tagore, Amitabh Bachchan"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Chupke Chupke",
       "year": "1975",
@@ -1265,7 +1265,19 @@
         "score": 110
       },
       "description": "Movie Name : Chupke Chupke (1975)\nCast : Dharmendra, Amitabh Bachchan, Sharmila Tagore, Jaya Bachchan, Asrani, Om Prakash\nStarcast:- Dharmendra, Amitabh Bachchan, Sharmila Tagore, Jaya Bachchan, Asrani, Om Prakash\nDirected : Hrishikesh Mukherjee\nProducer : Hrishikesh Mukherjee\nMusic :  S.D. Burman \nSynopis : A newly wedded husband plays a practical joke on his wife's family with full support from his wife and friends.\n\n#drama #bollywoodmovies #dharmendra #amitabhbachchan #sharmilatagore #jayabac"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "Ej6IR0Xl0SU",
+        "title": "Chupke Chupke (1975) Full Movie with English Subtitles 4K | Dharmendra, Amitabh B | Classic Comedy",
+        "channel": "NH BOLLY FLIX",
+        "durationSeconds": 8745,
+        "score": 92
+      },
+      "minutes": 146
+    },
+    "itemId": "up-my85ff5linycp7-chupke-chupke"
   },
   "phase": "candidates"
 }
