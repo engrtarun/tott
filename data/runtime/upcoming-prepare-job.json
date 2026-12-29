@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-29T03:30:56.505Z",
   "now": "2026-12-29T03:30:56.505Z",
-  "updatedAt": "2026-12-29T03:32:50.025Z",
-  "expiresAt": "2026-12-29T03:52:50.025Z",
+  "updatedAt": "2026-12-29T03:32:52.022Z",
+  "expiresAt": "2026-12-29T03:52:52.022Z",
   "targetPublishAt": "2026-12-30T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 0,
-      "accepted": 3,
+      "accepted": 4,
       "rejected": 1,
       "published": 0,
       "failed": 0
@@ -70,6 +70,15 @@
         "poster": "/api/artwork/posters/up-my85ff5linycp7-mausam.jpg",
         "trailerVideoId": "h8k6ii7BkfI",
         "movieVideoId": "fqdxtuaxbw4"
+      },
+      {
+        "title": "Anari",
+        "year": "1959",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 105) and free/embeddable full movie (156m, score 100)",
+        "poster": "/api/artwork/posters/up-my85ff5linycp7-anari.jpg",
+        "trailerVideoId": "I3_DYnuHjtI",
+        "movieVideoId": "I1ja-q81nJI"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1138,6 +1147,59 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-my85ff5linycp7-anari",
+      "title": "Anari",
+      "year": "1959",
+      "description": "Anari is a 1959 Indian Hindi-language comedy film directed by Hrishikesh Mukherjee. The film stars Raj Kapoor, Nutan, Motilal and Lalita Pawar. The music was by Shankar Jaikishan and the lyrics by Hasrat Jaipuri and Shailendra. This was among the few films in which Lalita Pawar played a positive role and Motilal a…",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Hrishikesh Mukherjee",
+      "stars": "Raj Kapoor Nutan Motilal Lalita Pawar",
+      "poster": "/api/artwork/posters/up-my85ff5linycp7-anari.jpg",
+      "trailerVideoId": "I3_DYnuHjtI",
+      "movieVideoId": "I1ja-q81nJI",
+      "publishAt": "2026-12-30T02:30:00.000Z",
+      "preparedAt": "2026-12-29T03:30:56.505Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my85ff5linycp7-anari.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from imdb reference (1960x2616)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://m.media-amazon.com/images/M/MV5BNWUxMjAyZDEtNmJiMi00YjU5LWFiNWEtZTE1NjU1ODBmNzlhXkEyXkFqcGc@._V1_.jpg"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "I3_DYnuHjtI",
+          "title": "Anari (1959) - Trailer | Raj Kapoor, Nutan",
+          "channel": "Golden Ratio Films",
+          "durationSeconds": 80,
+          "score": 105
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "I1ja-q81nJI",
+          "title": "Anari (1959) Full Movie - राज कपूर और नूतन की यादगार फिल्म",
+          "channel": "Shemaroo Movies",
+          "durationSeconds": 9375,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1316,74 +1378,13 @@
     "Gr_u_017_i4",
     "Ej6IR0Xl0SU",
     "h8k6ii7BkfI",
-    "fqdxtuaxbw4"
+    "fqdxtuaxbw4",
+    "I3_DYnuHjtI",
+    "I1ja-q81nJI"
   ],
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Anari",
-      "year": "1959",
-      "description": "A naive but honest man navigates love and betrayal while trying to protect his family.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Hrishikesh Mukherjee",
-      "stars": "Raj Kapoor, Nutan"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Anari",
-      "year": "1959",
-      "description": "Anari is a 1959 Indian Hindi-language comedy film directed by Hrishikesh Mukherjee. The film stars Raj Kapoor, Nutan, Motilal and Lalita Pawar. The music was by Shankar Jaikishan and the lyrics by Hasrat Jaipuri and Shailendra. This was among the few films in which Lalita Pawar played a positive role and Motilal a…",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Hrishikesh Mukherjee",
-      "stars": "Raj Kapoor Nutan Motilal Lalita Pawar"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Anari",
-      "year": "1959",
-      "runtimeMinutes": 166,
-      "director": "Hrishikesh Mukherjee",
-      "stars": "Raj Kapoor Nutan Motilal Lalita Pawar",
-      "overview": "Anari is a 1959 Indian Hindi-language comedy film directed by Hrishikesh Mukherjee. The film stars Raj Kapoor, Nutan, Motilal and Lalita Pawar. The music was by Shankar Jaikishan and the lyrics by Hasrat Jaipuri and Shailendra. This was among the few films in which Lalita Pawar played a positive role and Motilal a role…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Anari_(1959_film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/26/Anari59.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "I3_DYnuHjtI",
-        "title": "Anari (1959) - Trailer | Raj Kapoor, Nutan",
-        "channel": "Golden Ratio Films",
-        "durationSeconds": 80,
-        "score": 105
-      },
-      "description": "This movie shows us the struggles of a simpleton as he gets accused of a crime he didn't do. Watch 'Anari' now on: http://goo.gl/awl5Tz\n\nYoutube:  Subscribe on: https://goo.gl/ePIKvL\nFacebook:  https://www.facebook.com/muvizz\nTwitter:  https://twitter.com/MuvizzOfficial\nGoogle+:  https://goo.gl/0dCH99\nWebsite: http://www.muvizz.com/index.aspx"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "I1ja-q81nJI",
-        "title": "Anari (1959) Full Movie - राज कपूर और नूतन की यादगार फिल्म",
-        "channel": "Shemaroo Movies",
-        "durationSeconds": 9375,
-        "score": 100
-      },
-      "minutes": 156
-    },
-    "itemId": "up-my85ff5linycp7-anari"
-  },
+  "pending": null,
   "phase": "candidates"
 }
