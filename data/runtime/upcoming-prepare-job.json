@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-29T03:30:56.505Z",
   "now": "2026-12-29T03:30:56.505Z",
-  "updatedAt": "2026-12-29T03:34:09.804Z",
-  "expiresAt": "2026-12-29T03:54:09.804Z",
+  "updatedAt": "2026-12-29T03:34:27.280Z",
+  "expiresAt": "2026-12-29T03:54:27.280Z",
   "targetPublishAt": "2026-12-30T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -135,19 +135,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Don",
-      "year": "1978",
-      "description": "A charismatic underworld kingpin evades the police, prompting a daring undercover operation.",
-      "language": "Hindi",
-      "genre": "Crime",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Chandrasekhar",
-      "stars": "Amitabh Bachchan, Zeenat Aman"
-    },
     {
       "title": "Mere Apne",
       "year": "1971",
@@ -979,7 +966,8 @@
     "jabjabphoolkhile",
     "meremehboob",
     "chotibahu",
-    "zanjeer"
+    "zanjeer",
+    "don"
   ],
   "accepted": [
     {
@@ -1488,6 +1476,57 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Don",
+      "year": "1978",
+      "description": "A charismatic underworld kingpin evades the police, prompting a daring undercover operation.",
+      "language": "Hindi",
+      "genre": "Crime",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Chandrasekhar",
+      "stars": "Amitabh Bachchan, Zeenat Aman"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Don",
+      "year": "1978",
+      "description": "Don is a 1978 Indian Hindi-language action thriller film directed by Chandra Barot, written by Salim–Javed and produced by Nariman Irani. The film stars Amitabh Bachchan in dual role, alongside Zeenat Aman, Pran, Iftekhar, Om Shivpuri and Satyen Kappu in supporting roles. The music was composed by Kalyanji–Anandji…",
+      "language": "Hindi",
+      "genre": "Crime",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Chandra Barot",
+      "stars": "Amitabh Bachchan, Zeenat Aman"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Don",
+      "year": "1978",
+      "runtimeMinutes": 166,
+      "director": "Chandra Barot",
+      "overview": "Don is a 1978 Indian Hindi-language action thriller film directed by Chandra Barot, written by Salim–Javed and produced by Nariman Irani. The film stars Amitabh Bachchan in dual role, alongside Zeenat Aman, Pran, Iftekhar, Om Shivpuri and Satyen Kappu in supporting roles. The music was composed by Kalyanji–Anandji with…",
+      "language": "Hindi",
+      "genre": "| length =",
+      "url": "https://en.wikipedia.org/wiki/Don_(1978_film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/0/0e/Don_1978_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "giwV1M86vhg",
+        "title": "Movie Trailer ( Don1978 film) / Amitabh Bachchan & Zeenat Khan/ Digantaa Chatterjee Portfolio",
+        "channel": "Digantaa's Present",
+        "durationSeconds": 82,
+        "score": 115
+      },
+      "description": "Don\nMovie Trailer 1978 film\nDirected by Chandra Barot\nWritten by Salim–Javed\nProduced by Nariman Irani\nStarring Amitabh Bachchan\nZeenat Aman Pran\nCinematography- Nariman Irani\nEdited by- Wamanrao\nMusic by- Kalyanji Anandji\nProduction company- Nariman Films\nRelease date- 12 May 1978\nCountry- India\nLanguage- Hindi\n\nFootage Collect From Youtube\nhttps://www.youtube.com/watch?v=XXV9k7s9FaA\nhttps://www.youtube.com/watch?v=Mj-NCkZaY9w\nhttps://www.youtube.com/watch?v=ZWerkL9ycnM\n\nI am using \n• Premiere "
+    }
+  },
   "phase": "candidates"
 }
