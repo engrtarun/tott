@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-29T03:30:56.505Z",
   "now": "2026-12-29T03:30:56.505Z",
-  "updatedAt": "2026-12-29T03:32:29.686Z",
-  "expiresAt": "2026-12-29T03:52:29.686Z",
+  "updatedAt": "2026-12-29T03:32:35.277Z",
+  "expiresAt": "2026-12-29T03:52:35.277Z",
   "targetPublishAt": "2026-12-30T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1283,7 +1283,7 @@
       "director": "Gulzar",
       "stars": "Shashi Kapoor, Sharmila Tagore"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Mausam",
       "year": "1975",
@@ -1318,7 +1318,19 @@
         "score": 105
       },
       "description": "Mausam is an upcoming film directed and written by Pankaj Kapur. Enjoy the first look of movie Mausam starring shahid kapoor, sonam kapoor in lead roles. The film is slated for release on September 16, 2011.\n\nEnjoy and stay connected with us!! \n\nSUBSCRIBE T-Series channel for unlimited entertainment\nhttp://www.youtube.com/tseries\n\n \n\n\nLike us on Facebook\nhttp://www.facebook.com/tseriesmusic"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "fqdxtuaxbw4",
+        "title": "Mausam 1975 Hindi Romantic Full Movie 4K | 70s Bollywood Sanjeev Kumar, Sharmila Tagore | Love Story",
+        "channel": "Ultra 4K Movies",
+        "durationSeconds": 8248,
+        "score": 100
+      },
+      "minutes": 137
+    },
+    "itemId": "up-my85ff5linycp7-mausam"
   },
   "phase": "candidates"
 }
