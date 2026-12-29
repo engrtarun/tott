@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-29T03:30:56.505Z",
   "now": "2026-12-29T03:30:56.505Z",
-  "updatedAt": "2026-12-29T03:33:58.626Z",
-  "expiresAt": "2026-12-29T03:53:58.626Z",
+  "updatedAt": "2026-12-29T03:34:02.175Z",
+  "expiresAt": "2026-12-29T03:54:02.175Z",
   "targetPublishAt": "2026-12-30T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 0,
       "accepted": 5,
-      "rejected": 3,
+      "rejected": 4,
       "published": 0,
       "failed": 0
     },
@@ -112,24 +112,20 @@
           "trailer UdsO4SM4wKI: title does not identify a trailer",
           "trailer WTzPmKL_x-0: title does not identify a trailer; duration is too short to be a trailer"
         ]
+      },
+      {
+        "title": "Choti Bahu",
+        "year": "1971",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Choti Bahu\" (1971) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Choti Bahu\" (1971) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Choti Bahu",
-      "year": "1971",
-      "description": "A devoted wife faces societal pressures while striving to keep her marriage intact.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Ramanand Sagar",
-      "stars": "Rajesh Khanna, Sharmila Tagore"
-    },
     {
       "title": "Zanjeer",
       "year": "1973",
@@ -985,7 +981,8 @@
     "anari",
     "kabhihaankabhinaa",
     "jabjabphoolkhile",
-    "meremehboob"
+    "meremehboob",
+    "chotibahu"
   ],
   "accepted": [
     {
