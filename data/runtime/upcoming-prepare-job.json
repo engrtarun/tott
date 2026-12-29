@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-29T03:30:56.505Z",
   "now": "2026-12-29T03:30:56.505Z",
-  "updatedAt": "2026-12-29T03:34:27.280Z",
-  "expiresAt": "2026-12-29T03:54:27.280Z",
+  "updatedAt": "2026-12-29T03:34:30.100Z",
+  "expiresAt": "2026-12-29T03:54:30.100Z",
   "targetPublishAt": "2026-12-30T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1490,7 +1490,7 @@
       "director": "Chandrasekhar",
       "stars": "Amitabh Bachchan, Zeenat Aman"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Don",
       "year": "1978",
@@ -1526,7 +1526,19 @@
         "score": 115
       },
       "description": "Don\nMovie Trailer 1978 film\nDirected by Chandra Barot\nWritten by Salim–Javed\nProduced by Nariman Irani\nStarring Amitabh Bachchan\nZeenat Aman Pran\nCinematography- Nariman Irani\nEdited by- Wamanrao\nMusic by- Kalyanji Anandji\nProduction company- Nariman Films\nRelease date- 12 May 1978\nCountry- India\nLanguage- Hindi\n\nFootage Collect From Youtube\nhttps://www.youtube.com/watch?v=XXV9k7s9FaA\nhttps://www.youtube.com/watch?v=Mj-NCkZaY9w\nhttps://www.youtube.com/watch?v=ZWerkL9ycnM\n\nI am using \n• Premiere "
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "NPVzd_7UQRQ",
+        "title": "Don (1978) Full Movie | Amitabh Bachchan | Zeenat Aman | Pran | Bollywood Action Thriller | HD",
+        "channel": "Revere Records",
+        "durationSeconds": 9585,
+        "score": 100
+      },
+      "minutes": 160
+    },
+    "itemId": "up-my85ff5linycp7-don"
   },
   "phase": "candidates"
 }
