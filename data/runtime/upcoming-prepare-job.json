@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-29T03:30:56.505Z",
   "now": "2026-12-29T03:30:56.505Z",
-  "updatedAt": "2026-12-29T03:34:31.881Z",
-  "expiresAt": "2026-12-29T03:54:31.881Z",
+  "updatedAt": "2026-12-29T03:34:59.442Z",
+  "expiresAt": "2026-12-29T03:54:59.442Z",
   "targetPublishAt": "2026-12-30T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 0,
       "accepted": 7,
-      "rejected": 4,
+      "rejected": 5,
       "published": 0,
       "failed": 0
     },
@@ -139,24 +139,22 @@
         "poster": "/api/artwork/posters/up-my85ff5linycp7-don.jpg",
         "trailerVideoId": "giwV1M86vhg",
         "movieVideoId": "NPVzd_7UQRQ"
+      },
+      {
+        "title": "Mere Apne",
+        "year": "1971",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer cb6w6oKhknI: title does not identify a trailer; duration is too short to be a trailer",
+        "failures": [
+          "trailer cb6w6oKhknI: title does not identify a trailer; duration is too short to be a trailer",
+          "trailer oJ161uyLz14: video is region-blocked in India; teaser, not a trailer; duration is too short to be a trailer",
+          "trailer qYfNQRrwgLs: video is region-blocked in India; teaser, not a trailer"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Mere Apne",
-      "year": "1971",
-      "description": "A disillusioned youth forms a rebellious gang, confronting societal hypocrisy.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Gulzar",
-      "stars": "Mehmood, Vinod Khanna"
-    },
     {
       "title": "Awaara",
       "year": "1951",
@@ -976,7 +974,8 @@
     "meremehboob",
     "chotibahu",
     "zanjeer",
-    "don"
+    "don",
+    "mereapne"
   ],
   "accepted": [
     {
