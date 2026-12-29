@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-29T03:30:56.505Z",
   "now": "2026-12-29T03:30:56.505Z",
-  "updatedAt": "2026-12-29T03:31:13.236Z",
-  "expiresAt": "2026-12-29T03:51:13.236Z",
+  "updatedAt": "2026-12-29T03:31:15.410Z",
+  "expiresAt": "2026-12-29T03:51:15.410Z",
   "targetPublishAt": "2026-12-30T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,12 +24,22 @@
     "summary": {
       "requested": 8,
       "proposed": 0,
-      "accepted": 0,
+      "accepted": 1,
       "rejected": 0,
       "published": 0,
       "failed": 0
     },
-    "items": [],
+    "items": [
+      {
+        "title": "Amar Akbar Anthony",
+        "year": "1977",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 105) and free/embeddable full movie (165m, score 100)",
+        "poster": "/api/artwork/posters/up-my85ff5linycp7-amar-akbar-anthony.jpg",
+        "trailerVideoId": "pi7dpC0ZeYI",
+        "movieVideoId": "CCIpH3tpUiA"
+      }
+    ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
@@ -985,7 +995,61 @@
   "processedKeys": [
     "amarakbaranthony"
   ],
-  "accepted": [],
+  "accepted": [
+    {
+      "id": "up-my85ff5linycp7-amar-akbar-anthony",
+      "title": "Amar Akbar Anthony",
+      "year": "1977",
+      "description": "Amar Akbar Anthony is a 1977 Indian Hindi-language masala film directed and produced by Manmohan Desai and written by Kader Khan. Released in India on 27 May 1977, the film stars an ensemble cast of Vinod Khanna, Rishi Kapoor, Amitabh Bachchan, Neetu Singh, Parveen Babi, Shabana Azmi, Nirupa Roy and Pran. The plot…",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Manmohan Desai",
+      "stars": "Rishi Kapoor, Amitabh Bachchan, Vinod Khanna",
+      "poster": "/api/artwork/posters/up-my85ff5linycp7-amar-akbar-anthony.jpg",
+      "trailerVideoId": "pi7dpC0ZeYI",
+      "movieVideoId": "CCIpH3tpUiA",
+      "publishAt": "2026-12-30T02:30:00.000Z",
+      "preparedAt": "2026-12-29T03:30:56.505Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my85ff5linycp7-amar-akbar-anthony.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (263x378)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/0/09/Amar_Akbar_Anthony_1977_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "pi7dpC0ZeYI",
+          "title": "Amar Akbar Anthony Trailer",
+          "channel": "Namit Kotak",
+          "durationSeconds": 130,
+          "score": 105
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "CCIpH3tpUiA",
+          "title": "Amar Akbar Anthony (1977) HD Full Movie - Amitabh Bachchan, Rishi Kapoor, Vinod Khanna, Neetu Singh",
+          "channel": "Shemaroo",
+          "durationSeconds": 9901,
+          "score": 100
+        }
+      }
+    }
+  ],
   "usedVideoIds": [
     "Kz-ymKdSMTQ",
     "EfNAOr9pg8Q",
@@ -1156,74 +1220,13 @@
     "yu2Y6O6C3ho",
     "HrdMU-UxTQg",
     "nA8KmHC2Z-g",
-    "h45eFlTehd4"
+    "h45eFlTehd4",
+    "pi7dpC0ZeYI",
+    "CCIpH3tpUiA"
   ],
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Amar Akbar Anthony",
-      "year": "1977",
-      "description": "Three brothers, separated in childhood, grow up in different religions and reunite to fight a common enemy.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Manmohan Desai",
-      "stars": "Rishi Kapoor, Amitabh Bachchan, Vinod Khanna"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Amar Akbar Anthony",
-      "year": "1977",
-      "description": "Amar Akbar Anthony is a 1977 Indian Hindi-language masala film directed and produced by Manmohan Desai and written by Kader Khan. Released in India on 27 May 1977, the film stars an ensemble cast of Vinod Khanna, Rishi Kapoor, Amitabh Bachchan, Neetu Singh, Parveen Babi, Shabana Azmi, Nirupa Roy and Pran. The plot…",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Manmohan Desai",
-      "stars": "Rishi Kapoor, Amitabh Bachchan, Vinod Khanna"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Amar Akbar Anthony",
-      "year": "1977",
-      "runtimeMinutes": 184,
-      "director": "Manmohan Desai",
-      "overview": "Amar Akbar Anthony is a 1977 Indian Hindi-language masala film directed and produced by Manmohan Desai and written by Kader Khan. Released in India on 27 May 1977, the film stars an ensemble cast of Vinod Khanna, Rishi Kapoor, Amitabh Bachchan, Neetu Singh, Parveen Babi, Shabana Azmi, Nirupa Roy and Pran. The plot…",
-      "language": "Hindi Urdu",
-      "genre": "Feature Film Soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Amar_Akbar_Anthony",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/0/09/Amar_Akbar_Anthony_1977_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "pi7dpC0ZeYI",
-        "title": "Amar Akbar Anthony Trailer",
-        "channel": "Namit Kotak",
-        "durationSeconds": 130,
-        "score": 105
-      },
-      "description": ""
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "CCIpH3tpUiA",
-        "title": "Amar Akbar Anthony (1977) HD Full Movie - Amitabh Bachchan, Rishi Kapoor, Vinod Khanna, Neetu Singh",
-        "channel": "Shemaroo",
-        "durationSeconds": 9901,
-        "score": 100
-      },
-      "minutes": 165
-    },
-    "itemId": "up-my85ff5linycp7-amar-akbar-anthony"
-  },
+  "pending": null,
   "phase": "candidates"
 }
