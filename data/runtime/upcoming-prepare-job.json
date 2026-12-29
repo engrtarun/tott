@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-29T03:30:56.505Z",
   "now": "2026-12-29T03:30:56.505Z",
-  "updatedAt": "2026-12-29T03:34:02.175Z",
-  "expiresAt": "2026-12-29T03:54:02.175Z",
+  "updatedAt": "2026-12-29T03:34:05.371Z",
+  "expiresAt": "2026-12-29T03:54:05.371Z",
   "targetPublishAt": "2026-12-30T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -126,19 +126,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Zanjeer",
-      "year": "1973",
-      "description": "An honest police officer battles a ruthless crime lord to restore justice.",
-      "language": "Hindi",
-      "genre": "Action",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Prakash Mehra",
-      "stars": "Amitabh Bachchan, Jaya Bhaduri"
-    },
     {
       "title": "Don",
       "year": "1978",
@@ -982,7 +969,8 @@
     "kabhihaankabhinaa",
     "jabjabphoolkhile",
     "meremehboob",
-    "chotibahu"
+    "chotibahu",
+    "zanjeer"
   ],
   "accepted": [
     {
@@ -1436,6 +1424,56 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Zanjeer",
+      "year": "1973",
+      "description": "An honest police officer battles a ruthless crime lord to restore justice.",
+      "language": "Hindi",
+      "genre": "Action",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Prakash Mehra",
+      "stars": "Amitabh Bachchan, Jaya Bhaduri"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Zanjeer",
+      "year": "1973",
+      "description": "Zanjeer (transl. Shackles) is a 1973 Indian Hindi-language action crime film directed and produced by Prakash Mehra and written by Salim–Javed. The film stars Amitabh Bachchan, Jaya Bhaduri, Pran, Ajit Khan, Om Prakash and Bindu. The music was composed by Kalyanji-Anandji, while cinematography and editing were handled…",
+      "language": "Hindi",
+      "genre": "Action",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Prakash Mehra",
+      "stars": "Amitabh Bachchan, Jaya Bhaduri"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Zanjeer",
+      "year": "1973",
+      "runtimeMinutes": 147,
+      "director": "Prakash Mehra",
+      "overview": "Zanjeer (transl. Shackles) is a 1973 Indian Hindi-language action crime film directed and produced by Prakash Mehra and written by Salim–Javed. The film stars Amitabh Bachchan, Jaya Bhaduri, Pran, Ajit Khan, Om Prakash and Bindu. The music was composed by Kalyanji-Anandji, while cinematography and editing were handled…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Zanjeer_(1973_film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/3/3b/Zanjeer_%281973%29_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "8gzGPj32_S4",
+        "title": "Zanjeer Trailer 2013 Hindi Movie | Ram Charan, Priyanka Chopra, Prakash Raj,Sanjay Dutt",
+        "channel": "T-Series",
+        "durationSeconds": 164,
+        "score": 115
+      },
+      "description": "Watch out amazing trailer of upcoming hindi movie Zanjeer starring Ram Charan, Priyanka Chopra, Prakash Raj,Sanjay Dutt, Mahi Gill in lead roles.\n\nZanjeer', simultaneously shot in Telugu titled Thoofan produced by RelianceEntertainment, Puneet Prakash Mehra, Sumeet Prakash Mehra and Flying Turtle Films, Co -- Produced by Rampage Motion Pictures and is Directed by Apoorva Lakhia. \n\nReleasing September 6, 2013. \n\n\nEnjoy and stay connected with us!! \n\nSUBSCRIBE T-Series channel for unlimited entert"
+    }
+  },
   "phase": "candidates"
 }
