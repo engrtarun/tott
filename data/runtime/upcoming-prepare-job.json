@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-29T03:30:56.505Z",
   "now": "2026-12-29T03:30:56.505Z",
-  "updatedAt": "2026-12-29T03:31:57.089Z",
-  "expiresAt": "2026-12-29T03:51:57.089Z",
+  "updatedAt": "2026-12-29T03:31:59.421Z",
+  "expiresAt": "2026-12-29T03:51:59.421Z",
   "targetPublishAt": "2026-12-30T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 0,
-      "accepted": 1,
+      "accepted": 2,
       "rejected": 0,
       "published": 0,
       "failed": 0
@@ -38,6 +38,15 @@
         "poster": "/api/artwork/posters/up-my85ff5linycp7-amar-akbar-anthony.jpg",
         "trailerVideoId": "pi7dpC0ZeYI",
         "movieVideoId": "CCIpH3tpUiA"
+      },
+      {
+        "title": "Chupke Chupke",
+        "year": "1975",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 110) and free/embeddable full movie (146m, score 92)",
+        "poster": "/api/artwork/posters/up-my85ff5linycp7-chupke-chupke.jpg",
+        "trailerVideoId": "Gr_u_017_i4",
+        "movieVideoId": "Ej6IR0Xl0SU"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1036,6 +1045,59 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-my85ff5linycp7-chupke-chupke",
+      "title": "Chupke Chupke",
+      "year": "1975",
+      "description": "Chupke Chupke (transl. Quietly) is a 1975 Indian Hindi-language romantic-comedy film directed by Hrishikesh Mukherjee. A remake of the Bengali film Chhadmabeshi, acted by Uttam Kumar. It stars Dharmendra, Sharmila Tagore, Amitabh Bachchan, Jaya Bhaduri and Om Prakash in lead roles, with Asrani, David, Usha Kiran, Lily…",
+      "language": "Hindi",
+      "genre": "Comedy",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Hrishikesh Mukherjee",
+      "stars": "Dharmendra, Sharmila Tagore, Amitabh Bachchan",
+      "poster": "/api/artwork/posters/up-my85ff5linycp7-chupke-chupke.jpg",
+      "trailerVideoId": "Gr_u_017_i4",
+      "movieVideoId": "Ej6IR0Xl0SU",
+      "publishAt": "2026-12-30T02:30:00.000Z",
+      "preparedAt": "2026-12-29T03:30:56.505Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my85ff5linycp7-chupke-chupke.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (220x315)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/0/09/Chupke_Chupke_1975.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "Gr_u_017_i4",
+          "title": "Chupke Chupke (1975) | Dharmendra, Amitabh Bachchan, Sharmila, Jaya | Official Trailer",
+          "channel": "NH LotPot Comedy ",
+          "durationSeconds": 158,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "Ej6IR0Xl0SU",
+          "title": "Chupke Chupke (1975) Full Movie with English Subtitles 4K | Dharmendra, Amitabh B | Classic Comedy",
+          "channel": "NH BOLLY FLIX",
+          "durationSeconds": 8745,
+          "score": 92
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1210,74 +1272,13 @@
     "nA8KmHC2Z-g",
     "h45eFlTehd4",
     "pi7dpC0ZeYI",
-    "CCIpH3tpUiA"
+    "CCIpH3tpUiA",
+    "Gr_u_017_i4",
+    "Ej6IR0Xl0SU"
   ],
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Chupke Chupke",
-      "year": "1975",
-      "description": "A professor's elaborate prank on his in‑laws leads to a series of comic misunderstandings.",
-      "language": "Hindi",
-      "genre": "Comedy",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Hrishikesh Mukherjee",
-      "stars": "Dharmendra, Sharmila Tagore, Amitabh Bachchan"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Chupke Chupke",
-      "year": "1975",
-      "description": "Chupke Chupke (transl. Quietly) is a 1975 Indian Hindi-language romantic-comedy film directed by Hrishikesh Mukherjee. A remake of the Bengali film Chhadmabeshi, acted by Uttam Kumar. It stars Dharmendra, Sharmila Tagore, Amitabh Bachchan, Jaya Bhaduri and Om Prakash in lead roles, with Asrani, David, Usha Kiran, Lily…",
-      "language": "Hindi",
-      "genre": "Comedy",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Hrishikesh Mukherjee",
-      "stars": "Dharmendra, Sharmila Tagore, Amitabh Bachchan"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Chupke Chupke",
-      "year": "1975",
-      "runtimeMinutes": 127,
-      "director": "Hrishikesh Mukherjee",
-      "overview": "Chupke Chupke (transl. Quietly) is a 1975 Indian Hindi-language romantic-comedy film directed by Hrishikesh Mukherjee. A remake of the Bengali film Chhadmabeshi, acted by Uttam Kumar. It stars Dharmendra, Sharmila Tagore, Amitabh Bachchan, Jaya Bhaduri and Om Prakash in lead roles, with Asrani, David, Usha Kiran, Lily…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Chupke_Chupke_(film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/0/09/Chupke_Chupke_1975.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "Gr_u_017_i4",
-        "title": "Chupke Chupke (1975) | Dharmendra, Amitabh Bachchan, Sharmila, Jaya | Official Trailer",
-        "channel": "NH LotPot Comedy ",
-        "durationSeconds": 158,
-        "score": 110
-      },
-      "description": "Movie Name : Chupke Chupke (1975)\nCast : Dharmendra, Amitabh Bachchan, Sharmila Tagore, Jaya Bachchan, Asrani, Om Prakash\nStarcast:- Dharmendra, Amitabh Bachchan, Sharmila Tagore, Jaya Bachchan, Asrani, Om Prakash\nDirected : Hrishikesh Mukherjee\nProducer : Hrishikesh Mukherjee\nMusic :  S.D. Burman \nSynopis : A newly wedded husband plays a practical joke on his wife's family with full support from his wife and friends.\n\n#drama #bollywoodmovies #dharmendra #amitabhbachchan #sharmilatagore #jayabac"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "Ej6IR0Xl0SU",
-        "title": "Chupke Chupke (1975) Full Movie with English Subtitles 4K | Dharmendra, Amitabh B | Classic Comedy",
-        "channel": "NH BOLLY FLIX",
-        "durationSeconds": 8745,
-        "score": 92
-      },
-      "minutes": 146
-    },
-    "itemId": "up-my85ff5linycp7-chupke-chupke"
-  },
+  "pending": null,
   "phase": "candidates"
 }
