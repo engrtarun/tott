@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-29T03:30:56.505Z",
   "now": "2026-12-29T03:30:56.505Z",
-  "updatedAt": "2026-12-29T03:35:06.242Z",
-  "expiresAt": "2026-12-29T03:55:06.242Z",
+  "updatedAt": "2026-12-29T03:35:08.800Z",
+  "expiresAt": "2026-12-29T03:55:08.800Z",
   "targetPublishAt": "2026-12-30T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 0,
-      "accepted": 7,
+      "accepted": 8,
       "rejected": 5,
       "published": 0,
       "failed": 0
@@ -150,6 +150,15 @@
           "trailer oJ161uyLz14: video is region-blocked in India; teaser, not a trailer; duration is too short to be a trailer",
           "trailer qYfNQRrwgLs: video is region-blocked in India; teaser, not a trailer"
         ]
+      },
+      {
+        "title": "Awaara",
+        "year": "1951",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 130) and free/embeddable full movie (168m, score 100)",
+        "poster": "/api/artwork/posters/up-my85ff5linycp7-awaara.jpg",
+        "trailerVideoId": "QslOHTj7Np8",
+        "movieVideoId": "wTamciZrEhs"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1336,6 +1345,59 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-my85ff5linycp7-awaara",
+      "title": "Awaara",
+      "year": "1951",
+      "description": "Awara, also written Awāra and known overseas as The Vagabond, is a 1951 Indian crime drama film, produced and directed by Raj Kapoor, and written by Khwaja Ahmad Abbas and V.P. Sathe. It stars Raj Kapoor along with his real-life father Prithviraj Kapoor, as well as Nargis, Leela Chitnis and K. N. Singh. Other members…",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Raj Kapoor",
+      "stars": "Raj Kapoor, Nargis",
+      "poster": "/api/artwork/posters/up-my85ff5linycp7-awaara.jpg",
+      "trailerVideoId": "QslOHTj7Np8",
+      "movieVideoId": "wTamciZrEhs",
+      "publishAt": "2026-12-30T02:30:00.000Z",
+      "preparedAt": "2026-12-29T03:30:56.505Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my85ff5linycp7-awaara.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from imdb reference (495x768)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://m.media-amazon.com/images/M/MV5BNzEyODIwNmYtNDY5ZC00ZDBlLWExZjItODg1ZmE3YzFlYTJhXkEyXkFqcGc@._V1_.jpg"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "QslOHTj7Np8",
+          "title": "Awaara in Colour | Official Trailer | Raj Kapoor, Nargis 1951 Classic Colourised | GunSom Colors",
+          "channel": "Movie Maniac",
+          "durationSeconds": 152,
+          "score": 130
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "wTamciZrEhs",
+          "title": "Awaara (1951) |COLOR| Hindi Full Movie | Raj Kapoor |Nargis",
+          "channel": "Aashirya Studios",
+          "durationSeconds": 10100,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1522,74 +1584,14 @@
     "8gzGPj32_S4",
     "Kfwtq4TounU",
     "giwV1M86vhg",
-    "NPVzd_7UQRQ"
+    "NPVzd_7UQRQ",
+    "QslOHTj7Np8",
+    "wTamciZrEhs"
   ],
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Awaara",
-      "year": "1951",
-      "description": "A poor boy’s love for a rich girl is tested by class differences and fate.",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Raj Kapoor",
-      "stars": "Raj Kapoor, Nargis"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Awaara",
-      "year": "1951",
-      "description": "Awara, also written Awāra and known overseas as The Vagabond, is a 1951 Indian crime drama film, produced and directed by Raj Kapoor, and written by Khwaja Ahmad Abbas and V.P. Sathe. It stars Raj Kapoor along with his real-life father Prithviraj Kapoor, as well as Nargis, Leela Chitnis and K. N. Singh. Other members…",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Raj Kapoor",
-      "stars": "Raj Kapoor, Nargis"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Awaara",
-      "year": "1951",
-      "runtimeMinutes": 168,
-      "director": "Raj Kapoor",
-      "overview": "Awara, also written Awāra and known overseas as The Vagabond, is a 1951 Indian crime drama film, produced and directed by Raj Kapoor, and written by Khwaja Ahmad Abbas and V.P. Sathe. It stars Raj Kapoor along with his real-life father Prithviraj Kapoor, as well as Nargis, Leela Chitnis and K. N. Singh. Other members…",
-      "language": "Hindustani",
-      "url": "https://en.wikipedia.org/wiki/Awaara",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/0/04/Awaara_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "QslOHTj7Np8",
-        "title": "Awaara in Colour | Official Trailer | Raj Kapoor, Nargis 1951 Classic Colourised | GunSom Colors",
-        "channel": "Movie Maniac",
-        "durationSeconds": 152,
-        "score": 130
-      },
-      "description": "The official trailer of Awaara (1951), now in full colour with all-new songs. Is a man born a criminal, or made one?\nRaj Kapoor's classic, colourised by GunSom Colors.\n\nJudge Raghunath believes that the son of a criminal is born a criminal. When his wife Leela is kidnapped by the bandit Jagga, he doubts her and throws her out of his house while she is carrying his child. Her son Raj grows up poor on the streets of Bombay, where Jagga turns him into a thief. Years later Raj meets Rita, his childh"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "wTamciZrEhs",
-        "title": "Awaara (1951) |COLOR| Hindi Full Movie | Raj Kapoor |Nargis",
-        "channel": "Aashirya Studios",
-        "durationSeconds": 10100,
-        "score": 100
-      },
-      "minutes": 168
-    },
-    "itemId": "up-my85ff5linycp7-awaara"
-  },
-  "phase": "candidates",
+  "pending": null,
+  "phase": "upgrades",
   "posterFallbackUsed": true
 }
