@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-29T03:30:56.505Z",
   "now": "2026-12-29T03:30:56.505Z",
-  "updatedAt": "2026-12-29T03:32:39.237Z",
-  "expiresAt": "2026-12-29T03:52:39.237Z",
+  "updatedAt": "2026-12-29T03:32:47.666Z",
+  "expiresAt": "2026-12-29T03:52:47.666Z",
   "targetPublishAt": "2026-12-30T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -75,19 +75,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Anari",
-      "year": "1959",
-      "description": "A naive but honest man navigates love and betrayal while trying to protect his family.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Hrishikesh Mukherjee",
-      "stars": "Raj Kapoor, Nutan"
-    },
     {
       "title": "Kabhi Haan Kabhi Naa",
       "year": "1994",
@@ -989,7 +976,8 @@
     "amarakbaranthony",
     "chupkechupke",
     "silsila",
-    "mausam"
+    "mausam",
+    "anari"
   ],
   "accepted": [
     {
@@ -1333,6 +1321,57 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Anari",
+      "year": "1959",
+      "description": "A naive but honest man navigates love and betrayal while trying to protect his family.",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Hrishikesh Mukherjee",
+      "stars": "Raj Kapoor, Nutan"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Anari",
+      "year": "1959",
+      "description": "Anari is a 1959 Indian Hindi-language comedy film directed by Hrishikesh Mukherjee. The film stars Raj Kapoor, Nutan, Motilal and Lalita Pawar. The music was by Shankar Jaikishan and the lyrics by Hasrat Jaipuri and Shailendra. This was among the few films in which Lalita Pawar played a positive role and Motilal a…",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Hrishikesh Mukherjee",
+      "stars": "Raj Kapoor Nutan Motilal Lalita Pawar"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Anari",
+      "year": "1959",
+      "runtimeMinutes": 166,
+      "director": "Hrishikesh Mukherjee",
+      "stars": "Raj Kapoor Nutan Motilal Lalita Pawar",
+      "overview": "Anari is a 1959 Indian Hindi-language comedy film directed by Hrishikesh Mukherjee. The film stars Raj Kapoor, Nutan, Motilal and Lalita Pawar. The music was by Shankar Jaikishan and the lyrics by Hasrat Jaipuri and Shailendra. This was among the few films in which Lalita Pawar played a positive role and Motilal a role…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Anari_(1959_film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/26/Anari59.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "I3_DYnuHjtI",
+        "title": "Anari (1959) - Trailer | Raj Kapoor, Nutan",
+        "channel": "Golden Ratio Films",
+        "durationSeconds": 80,
+        "score": 105
+      },
+      "description": "This movie shows us the struggles of a simpleton as he gets accused of a crime he didn't do. Watch 'Anari' now on: http://goo.gl/awl5Tz\n\nYoutube:  Subscribe on: https://goo.gl/ePIKvL\nFacebook:  https://www.facebook.com/muvizz\nTwitter:  https://twitter.com/MuvizzOfficial\nGoogle+:  https://goo.gl/0dCH99\nWebsite: http://www.muvizz.com/index.aspx"
+    }
+  },
   "phase": "candidates"
 }
