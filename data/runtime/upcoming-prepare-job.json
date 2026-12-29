@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-29T03:30:56.505Z",
   "now": "2026-12-29T03:30:56.505Z",
-  "updatedAt": "2026-12-29T03:33:21.369Z",
-  "expiresAt": "2026-12-29T03:53:21.369Z",
+  "updatedAt": "2026-12-29T03:33:24.033Z",
+  "expiresAt": "2026-12-29T03:53:24.033Z",
   "targetPublishAt": "2026-12-30T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1389,7 +1389,7 @@
       "director": "Guru Dutt",
       "stars": "Shashi Kapoor, Sharmila Tagore"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Jab Jab Phool Khile",
       "year": "1965",
@@ -1425,7 +1425,19 @@
         "score": 105
       },
       "description": "After returning from overseas heiress Nanda as Rita is stressed-out and needs to go someplace to unwind. She choses to go to Kashmir and upon arrival there decides to rent a houseboat from the owner Shashi Kapoor as Raja. After a few misunderstandings both are attracted to each other and soon fall in love. This romance is not looked upon favorably by Kamal Kapoor as Raj Bahadur Chunilal Ritas dad. See if the two lovers unite or does Ritas dad have his way. Subscribe now to watch more great video"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "ISQxEQ75rJA",
+        "title": "Jab Jab Phool Khile Full Movie HD | Shashi Kapoor & Nanda | Classic Romantic Movie",
+        "channel": "The Marquee Light",
+        "durationSeconds": 9056,
+        "score": 85
+      },
+      "minutes": 151
+    },
+    "itemId": "up-my85ff5linycp7-jab-jab-phool-khile"
   },
   "phase": "candidates"
 }
