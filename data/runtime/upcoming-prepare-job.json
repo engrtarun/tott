@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-29T03:30:56.505Z",
   "now": "2026-12-29T03:30:56.505Z",
-  "updatedAt": "2026-12-29T03:34:05.371Z",
-  "expiresAt": "2026-12-29T03:54:05.371Z",
+  "updatedAt": "2026-12-29T03:34:07.827Z",
+  "expiresAt": "2026-12-29T03:54:07.827Z",
   "targetPublishAt": "2026-12-30T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1438,7 +1438,7 @@
       "director": "Prakash Mehra",
       "stars": "Amitabh Bachchan, Jaya Bhaduri"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Zanjeer",
       "year": "1973",
@@ -1473,7 +1473,19 @@
         "score": 115
       },
       "description": "Watch out amazing trailer of upcoming hindi movie Zanjeer starring Ram Charan, Priyanka Chopra, Prakash Raj,Sanjay Dutt, Mahi Gill in lead roles.\n\nZanjeer', simultaneously shot in Telugu titled Thoofan produced by RelianceEntertainment, Puneet Prakash Mehra, Sumeet Prakash Mehra and Flying Turtle Films, Co -- Produced by Rampage Motion Pictures and is Directed by Apoorva Lakhia. \n\nReleasing September 6, 2013. \n\n\nEnjoy and stay connected with us!! \n\nSUBSCRIBE T-Series channel for unlimited entert"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "Kfwtq4TounU",
+        "title": "Zanjeer (1973) Full Movie | Amitabh Bachchan | Pran | Jaya Bhaduri | Action Crime Classic",
+        "channel": "Revere Records",
+        "durationSeconds": 8342,
+        "score": 92
+      },
+      "minutes": 139
+    },
+    "itemId": "up-my85ff5linycp7-zanjeer"
   },
   "phase": "candidates"
 }
