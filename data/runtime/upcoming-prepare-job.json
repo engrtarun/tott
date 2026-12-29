@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-29T03:30:56.505Z",
   "now": "2026-12-29T03:30:56.505Z",
-  "updatedAt": "2026-12-29T03:32:27.350Z",
-  "expiresAt": "2026-12-29T03:52:27.350Z",
+  "updatedAt": "2026-12-29T03:32:29.686Z",
+  "expiresAt": "2026-12-29T03:52:29.686Z",
   "targetPublishAt": "2026-12-30T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -66,19 +66,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Mausam",
-      "year": "1975",
-      "description": "A carefree young man’s life changes when he meets a disciplined woman, leading to love and sacrifice.",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Gulzar",
-      "stars": "Shashi Kapoor, Sharmila Tagore"
-    },
     {
       "title": "Anari",
       "year": "1959",
@@ -992,7 +979,8 @@
   "processedKeys": [
     "amarakbaranthony",
     "chupkechupke",
-    "silsila"
+    "silsila",
+    "mausam"
   ],
   "accepted": [
     {
@@ -1281,6 +1269,56 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Mausam",
+      "year": "1975",
+      "description": "A carefree young man’s life changes when he meets a disciplined woman, leading to love and sacrifice.",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Gulzar",
+      "stars": "Shashi Kapoor, Sharmila Tagore"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Mausam",
+      "year": "1975",
+      "description": "Mausam (transl. Season) is a 1975 Indian Hindi-language musical romance film starring Sanjeev Kumar and Sharmila Tagore, and directed by Gulzar. It is loosely based on the 1961 novel, The Judas Tree, by A.J. Cronin. Sharmila Tagore for her acting received The Silver Lotus Award at the 23rd National Film Festival and…",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Gulzar",
+      "stars": "Shashi Kapoor, Sharmila Tagore"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Mausam",
+      "year": "1975",
+      "runtimeMinutes": 156,
+      "director": "Gulzar",
+      "overview": "Mausam (transl. Season) is a 1975 Indian Hindi-language musical romance film starring Sanjeev Kumar and Sharmila Tagore, and directed by Gulzar. It is loosely based on the 1961 novel, The Judas Tree, by A.J. Cronin. Sharmila Tagore for her acting received The Silver Lotus Award at the 23rd National Film Festival and…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Mausam_(1975_film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/b/b6/Mausam1975.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "h8k6ii7BkfI",
+        "title": "''Mausam\" Movie Trailer Feat. Shahid Kapoor, Sonam Kapoor",
+        "channel": "T-Series",
+        "durationSeconds": 100,
+        "score": 105
+      },
+      "description": "Mausam is an upcoming film directed and written by Pankaj Kapur. Enjoy the first look of movie Mausam starring shahid kapoor, sonam kapoor in lead roles. The film is slated for release on September 16, 2011.\n\nEnjoy and stay connected with us!! \n\nSUBSCRIBE T-Series channel for unlimited entertainment\nhttp://www.youtube.com/tseries\n\n \n\n\nLike us on Facebook\nhttp://www.facebook.com/tseriesmusic"
+    }
+  },
   "phase": "candidates"
 }
