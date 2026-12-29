@@ -1,5 +1,80 @@
 [
   {
+    "id": "bc710305-3f64-44eb-9b7a-4a7e816d1ba4",
+    "startedAt": "2026-12-29T02:31:01.333Z",
+    "finishedAt": "2026-12-29T02:31:01.785Z",
+    "trigger": "publish",
+    "kind": "movie-audit",
+    "scope": "Movie audit · 8 titles",
+    "provider": "none",
+    "status": "ok",
+    "summary": {
+      "total": 8,
+      "kept": 8,
+      "replaced": 0,
+      "pinned": 0,
+      "errors": 0
+    },
+    "items": [
+      {
+        "id": "up-my6pzkvvmnnndt-bajrangi-bhaijaan",
+        "title": "Bajrangi Bhaijaan",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my6pzkvvmnnndt-a-silent-voice",
+        "title": "A silent voice",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my6pzkvvmnnndt-humraaz",
+        "title": "Humraaz",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my6pzkvvmnnndt-fitoor",
+        "title": "Fitoor",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my6pzkvvmnnndt-madaari",
+        "title": "Madaari",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my6pzkvvmnnndt-housefull-3",
+        "title": "Housefull 3",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my6pzkvvmnnndt-banjo",
+        "title": "Banjo",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my6pzkvvmnnndt-akira",
+        "title": "Akira",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      }
+    ]
+  },
+  {
     "id": "53926ece-7321-49cf-b6dd-96d86de03918",
     "startedAt": "2026-12-28T20:00:09.393Z",
     "finishedAt": "2026-12-28T20:00:27.860Z",
