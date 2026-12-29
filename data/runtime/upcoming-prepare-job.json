@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-29T03:30:56.505Z",
   "now": "2026-12-29T03:30:56.505Z",
-  "updatedAt": "2026-12-29T03:34:59.442Z",
-  "expiresAt": "2026-12-29T03:54:59.442Z",
+  "updatedAt": "2026-12-29T03:35:03.669Z",
+  "expiresAt": "2026-12-29T03:55:03.669Z",
   "targetPublishAt": "2026-12-30T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -154,21 +154,7 @@
     ],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [
-    {
-      "title": "Awaara",
-      "year": "1951",
-      "description": "A poor boy’s love for a rich girl is tested by class differences and fate.",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Raj Kapoor",
-      "stars": "Raj Kapoor, Nargis"
-    }
-  ],
+  "candidates": [],
   "proposedCount": 13,
   "historyKeys": [
     "bajrangibhaijaan",
@@ -975,7 +961,8 @@
     "chotibahu",
     "zanjeer",
     "don",
-    "mereapne"
+    "mereapne",
+    "awaara"
   ],
   "accepted": [
     {
@@ -1540,7 +1527,57 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Awaara",
+      "year": "1951",
+      "description": "A poor boy’s love for a rich girl is tested by class differences and fate.",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Raj Kapoor",
+      "stars": "Raj Kapoor, Nargis"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Awaara",
+      "year": "1951",
+      "description": "Awara, also written Awāra and known overseas as The Vagabond, is a 1951 Indian crime drama film, produced and directed by Raj Kapoor, and written by Khwaja Ahmad Abbas and V.P. Sathe. It stars Raj Kapoor along with his real-life father Prithviraj Kapoor, as well as Nargis, Leela Chitnis and K. N. Singh. Other members…",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Raj Kapoor",
+      "stars": "Raj Kapoor, Nargis"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Awaara",
+      "year": "1951",
+      "runtimeMinutes": 168,
+      "director": "Raj Kapoor",
+      "overview": "Awara, also written Awāra and known overseas as The Vagabond, is a 1951 Indian crime drama film, produced and directed by Raj Kapoor, and written by Khwaja Ahmad Abbas and V.P. Sathe. It stars Raj Kapoor along with his real-life father Prithviraj Kapoor, as well as Nargis, Leela Chitnis and K. N. Singh. Other members…",
+      "language": "Hindustani",
+      "url": "https://en.wikipedia.org/wiki/Awaara",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/0/04/Awaara_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "QslOHTj7Np8",
+        "title": "Awaara in Colour | Official Trailer | Raj Kapoor, Nargis 1951 Classic Colourised | GunSom Colors",
+        "channel": "Movie Maniac",
+        "durationSeconds": 152,
+        "score": 130
+      },
+      "description": "The official trailer of Awaara (1951), now in full colour with all-new songs. Is a man born a criminal, or made one?\nRaj Kapoor's classic, colourised by GunSom Colors.\n\nJudge Raghunath believes that the son of a criminal is born a criminal. When his wife Leela is kidnapped by the bandit Jagga, he doubts her and throws her out of his house while she is carrying his child. Her son Raj grows up poor on the streets of Bombay, where Jagga turns him into a thief. Years later Raj meets Rita, his childh"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
