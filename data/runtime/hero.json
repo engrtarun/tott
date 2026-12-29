@@ -850,8 +850,8 @@
         "publishedAt": "2026-11-01T05:30:14Z",
         "durationSeconds": 160,
         "verified": true,
-        "verifiedAt": "2026-12-26T05:00:19.596Z",
-        "score": 121,
+        "verifiedAt": "2026-12-29T17:00:19.296Z",
+        "score": 115,
         "source": "search",
         "query": "south indian movie hindi dubbed official trailer 2026",
         "channels": [
@@ -932,10 +932,11 @@
           "Scene"
         ],
         "requireHindi": true,
-        "viewCount": 9790603,
-        "likeCount": 82960,
-        "commentCount": 2102,
-        "statsFetchedAt": "2026-12-26T05:00:19.596Z"
+        "viewCount": 9829632,
+        "likeCount": 83024,
+        "commentCount": 2104,
+        "statsFetchedAt": "2026-12-29T17:00:19.296Z",
+        "published": "1mo ago"
       }
     },
     {
@@ -964,8 +965,8 @@
         "publishedAt": "2026-07-31T12:30:01Z",
         "durationSeconds": 177,
         "verified": true,
-        "verifiedAt": "2026-12-26T05:00:19.596Z",
-        "score": 111,
+        "verifiedAt": "2026-12-29T17:00:19.296Z",
+        "score": 105,
         "source": "search",
         "query": "south indian movie hindi dubbed official trailer 2026",
         "channels": [
@@ -1046,10 +1047,11 @@
           "I'M GAME"
         ],
         "requireHindi": true,
-        "viewCount": 4381004,
-        "likeCount": 50731,
-        "commentCount": 1098,
-        "statsFetchedAt": "2026-12-26T05:00:19.596Z"
+        "viewCount": 4463637,
+        "likeCount": 50976,
+        "commentCount": 1097,
+        "statsFetchedAt": "2026-12-29T17:00:19.296Z",
+        "published": "5mo ago"
       }
     },
     {
@@ -1257,5 +1259,5 @@
     }
   ],
   "source": "agent:openrouter",
-  "updatedAt": "2026-12-28T20:00:26.138Z"
+  "updatedAt": "2026-12-29T17:00:21.113Z"
 }
