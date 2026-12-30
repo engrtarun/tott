@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-30T03:30:56.005Z",
   "now": "2026-12-30T03:30:56.005Z",
-  "updatedAt": "2026-12-30T03:50:23.316Z",
-  "expiresAt": "2026-12-30T04:10:23.316Z",
+  "updatedAt": "2026-12-30T03:50:27.359Z",
+  "expiresAt": "2026-12-30T04:10:27.359Z",
   "targetPublishAt": "2026-12-31T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 40,
       "accepted": 5,
-      "rejected": 32,
+      "rejected": 33,
       "published": 0,
       "failed": 0
     },
@@ -420,20 +420,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Sidharth Roy\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Inkheart",
+        "year": "2026",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Inkheart\" (2026) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Inkheart\" (2026) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Inkheart",
-      "year": "2026",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Nocturna",
       "year": "",
@@ -1280,7 +1280,8 @@
     "secretagentnewsouth",
     "avatar3",
     "mutiny",
-    "sidharthroy"
+    "sidharthroy",
+    "inkheart"
   ],
   "accepted": [
     {
