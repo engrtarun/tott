@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-30T03:30:56.005Z",
   "now": "2026-12-30T03:30:56.005Z",
-  "updatedAt": "2026-12-30T03:32:15.190Z",
-  "expiresAt": "2026-12-30T03:52:15.190Z",
+  "updatedAt": "2026-12-30T03:32:39.826Z",
+  "expiresAt": "2026-12-30T03:52:39.826Z",
   "targetPublishAt": "2026-12-31T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 40,
       "accepted": 1,
-      "rejected": 18,
+      "rejected": 19,
       "published": 0,
       "failed": 0
     },
@@ -249,20 +249,19 @@
         "poster": "/api/artwork/posters/up-my9kv9fpbf1t9p-bol-bachchan.jpg",
         "trailerVideoId": "sjLETaSbNWo",
         "movieVideoId": "9oo5HugCfFw"
+      },
+      {
+        "title": "Sridevi, Adil Hussain, Mehdi Nebbou",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Sridevi, Adil Hussain, Mehdi Nebbou\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Sridevi, Adil Hussain, Mehdi Nebbou\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Sridevi, Adil Hussain, Mehdi Nebbou",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Haal-e-Dil 💔",
       "year": "2008",
@@ -1253,7 +1252,8 @@
     "terenaallovehogaya2012",
     "cityofzombie",
     "rowdykabadla",
-    "bolbachchan"
+    "bolbachchan",
+    "srideviadilhussainmehdinebbou"
   ],
   "accepted": [
     {
