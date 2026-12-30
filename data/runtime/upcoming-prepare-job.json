@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-30T03:30:56.005Z",
   "now": "2026-12-30T03:30:56.005Z",
-  "updatedAt": "2026-12-30T03:32:13.242Z",
-  "expiresAt": "2026-12-30T03:52:13.242Z",
+  "updatedAt": "2026-12-30T03:32:15.190Z",
+  "expiresAt": "2026-12-30T03:52:15.190Z",
   "targetPublishAt": "2026-12-31T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 40,
-      "accepted": 0,
+      "accepted": 1,
       "rejected": 18,
       "published": 0,
       "failed": 0
@@ -240,6 +240,15 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Rowdy Ka Badla\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Bol Bachchan",
+        "year": "2012",
+        "action": "scheduled",
+        "reason": "Verified official portrait fallback poster (imdb 1280x1764), trailer (score 115) and free/embeddable full movie (144m, score 92)",
+        "poster": "/api/artwork/posters/up-my9kv9fpbf1t9p-bol-bachchan.jpg",
+        "trailerVideoId": "sjLETaSbNWo",
+        "movieVideoId": "9oo5HugCfFw"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1246,7 +1255,59 @@
     "rowdykabadla",
     "bolbachchan"
   ],
-  "accepted": [],
+  "accepted": [
+    {
+      "id": "up-my9kv9fpbf1t9p-bol-bachchan",
+      "title": "Bol Bachchan",
+      "year": "2012",
+      "description": "Bol Bachchan is a 2012 Indian Hindi-language action comedy film directed by Rohit Shetty and produced by Ajay Devgn and Dhillin Mehta under Ajay Devgn FFilms and Shree Ashtavinayak Cine Vision respectively, with Fox Star Studios serving as distributor and presenter. Based on a script by writers Yunus Sajwal and…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Rohit Shetty",
+      "poster": "/api/artwork/posters/up-my9kv9fpbf1t9p-bol-bachchan.jpg",
+      "trailerVideoId": "sjLETaSbNWo",
+      "movieVideoId": "9oo5HugCfFw",
+      "publishAt": "2026-12-31T02:30:00.000Z",
+      "preparedAt": "2026-12-30T03:30:56.005Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my9kv9fpbf1t9p-bol-bachchan.jpg",
+          "source": "imdb",
+          "note": "official imdb 1280x1764 portrait poster (quality 82/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudfla",
+          "aspectRatio": "portrait",
+          "width": 1280,
+          "height": 1764,
+          "reference": "https://m.media-amazon.com/images/M/MV5BZTdjNDhmYWQtMWQzZi00NmEyLWJiNDAtZWE3MTEzNmIxMWRkXkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "sjLETaSbNWo",
+          "title": "Bol Bachchan Trailer",
+          "channel": "Rohit Shetty Picturez",
+          "durationSeconds": 143,
+          "score": 115
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "9oo5HugCfFw",
+          "title": "Bol Bachchan Full Movie | Ajay Devgn, Abhishek Bachchan, Prachi Desai | Hindi Comedy",
+          "channel": "Star Studios Premiere",
+          "durationSeconds": 8612,
+          "score": 92
+        }
+      }
+    }
+  ],
   "usedVideoIds": [
     "Kz-ymKdSMTQ",
     "EfNAOr9pg8Q",
@@ -1433,66 +1494,14 @@
     "giwV1M86vhg",
     "NPVzd_7UQRQ",
     "QslOHTj7Np8",
-    "wTamciZrEhs"
+    "wTamciZrEhs",
+    "sjLETaSbNWo",
+    "9oo5HugCfFw"
   ],
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Bol Bachchan",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Bol Bachchan",
-      "year": "2012",
-      "description": "Bol Bachchan is a 2012 Indian Hindi-language action comedy film directed by Rohit Shetty and produced by Ajay Devgn and Dhillin Mehta under Ajay Devgn FFilms and Shree Ashtavinayak Cine Vision respectively, with Fox Star Studios serving as distributor and presenter. Based on a script by writers Yunus Sajwal and…",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Rohit Shetty"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Bol Bachchan",
-      "year": "2012",
-      "runtimeMinutes": 155,
-      "director": "Rohit Shetty",
-      "overview": "Bol Bachchan is a 2012 Indian Hindi-language action comedy film directed by Rohit Shetty and produced by Ajay Devgn and Dhillin Mehta under Ajay Devgn FFilms and Shree Ashtavinayak Cine Vision respectively, with Fox Star Studios serving as distributor and presenter. Based on a script by writers Yunus Sajwal and…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Bol_Bachchan",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/0/0c/Bol_Bachchan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "sjLETaSbNWo",
-        "title": "Bol Bachchan Trailer",
-        "channel": "Rohit Shetty Picturez",
-        "durationSeconds": 143,
-        "score": 115
-      },
-      "description": "Subscribe: https://youtube.com/c/RohitShettyPicturez\n\nSubscribe Now And Press The Bell Icon.\n\nFollow On Instagram: https://instagram.com/rohitshettypicturez\n\n#RohitShettyPicturez #RohitShetty"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "9oo5HugCfFw",
-        "title": "Bol Bachchan Full Movie | Ajay Devgn, Abhishek Bachchan, Prachi Desai | Hindi Comedy",
-        "channel": "Star Studios Premiere",
-        "durationSeconds": 8612,
-        "score": 92
-      },
-      "minutes": 144
-    },
-    "itemId": "up-my9kv9fpbf1t9p-bol-bachchan"
-  },
-  "phase": "candidates"
+  "pending": null,
+  "phase": "candidates",
+  "posterFallbackUsed": true
 }
