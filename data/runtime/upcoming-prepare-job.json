@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-30T03:30:56.005Z",
   "now": "2026-12-30T03:30:56.005Z",
-  "updatedAt": "2026-12-30T03:31:46.205Z",
-  "expiresAt": "2026-12-30T03:51:46.205Z",
+  "updatedAt": "2026-12-30T03:31:48.419Z",
+  "expiresAt": "2026-12-30T03:51:48.419Z",
   "targetPublishAt": "2026-12-31T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 40,
       "accepted": 0,
-      "rejected": 9,
+      "rejected": 10,
       "published": 0,
       "failed": 0
     },
@@ -155,6 +155,23 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"DULQUER SALMAAN South New\" on Wikipedia"
         ]
+      },
+      {
+        "title": "First Love",
+        "year": "1977",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie cL-G9sQ7zig: upload title has no explicit Full Movie marker; runtime 19m is too short for a feature film (>=45m required); runtime 19m is 21% of the verified 91m film runtime; too short to be a full movie",
+        "failures": [
+          "movie cL-G9sQ7zig: upload title has no explicit Full Movie marker; runtime 19m is too short for a feature film (>=45m required); runtime 19m is 21% of the verified 91m film runtime; too short to be a full movie",
+          "movie gMCmXAIThGc: upload title has no explicit Full Movie marker; runtime 1m is too short for a feature film (>=45m required); runtime 1m is 1% of the verified 91m film runtime; no Hindi title/description/audio signal for Korean / English pick",
+          "movie prWEtfo4JBw: runtime 115m is 127% of the verified 91m film runtime",
+          "movie SrvLb03AXok: upload description contains review/explainer/commentary markers; runtime 164m is 180% of the verified 91m film runtime",
+          "movie kG3Kx4PtjfM: runtime 206m is 226% of the verified 91m film runtime",
+          "movie ktel1slgoUk: no Hindi title/description/audio signal for Korean / English pick",
+          "movie G4gU3DUnO7k: no Hindi title/description/audio signal for Korean / English pick",
+          "movie yAml_S96FKg: no Hindi title/description/audio signal for Korean / English pick"
+        ],
+        "trailerVideoId": "N124oNdYQ2Y"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1433,53 +1450,6 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "First Love",
-      "year": "",
-      "description": "",
-      "language": "Korean",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Korean"
-      ]
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "First Love",
-      "year": "1977",
-      "description": "First Love is a 1977 American romantic drama film starring William Katt and Susan Dey and directed by Joan Darling. The movie is based upon the 1957 short story Sentimental Education by Harold Brodkey. The original music score was composed by John Barry. However, much of his score was unused in favor of songs from Cat…",
-      "language": "Korean",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Korean"
-      ],
-      "director": "Joan Darling"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "First Love",
-      "year": "1977",
-      "runtimeMinutes": 91,
-      "director": "Joan Darling",
-      "overview": "First Love is a 1977 American romantic drama film starring William Katt and Susan Dey and directed by Joan Darling. The movie is based upon the 1957 short story Sentimental Education by Harold Brodkey. The original music score was composed by John Barry. However, much of his score was unused in favor of songs from Cat…",
-      "language": "English",
-      "url": "https://en.wikipedia.org/wiki/First_Love_(1977_film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/84/First_Love_%281977%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "N124oNdYQ2Y",
-        "title": "First Love (1977) Original Trailer [HD]",
-        "channel": "HD Retro Trailers",
-        "durationSeconds": 120,
-        "score": 105
-      },
-      "description": "Directed by Joan Darling. Starring William Katt, Susan Dey and John Heard.\nFirst Love Blu-ray : https://amzn.to/4geabvL\nFirst Love Streaming : https://amzn.to/3DhaEif\n\nAKA:\nDen første kærlighed\nEnsi rakkaus\nGiovane amore\nI proti idoni\nJunge Liebe\nO Seu Primeiro Amor\nPrimer amor\nПервая любовь\nファースト・ラブ（1978）"
-    }
-  },
+  "pending": null,
   "phase": "candidates"
 }
