@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-30T03:30:56.005Z",
   "now": "2026-12-30T03:30:56.005Z",
-  "updatedAt": "2026-12-30T03:31:48.419Z",
-  "expiresAt": "2026-12-30T03:51:48.419Z",
+  "updatedAt": "2026-12-30T03:31:51.240Z",
+  "expiresAt": "2026-12-30T03:51:51.240Z",
   "targetPublishAt": "2026-12-31T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -168,7 +168,7 @@
           "movie SrvLb03AXok: upload description contains review/explainer/commentary markers; runtime 164m is 180% of the verified 91m film runtime",
           "movie kG3Kx4PtjfM: runtime 206m is 226% of the verified 91m film runtime",
           "movie ktel1slgoUk: no Hindi title/description/audio signal for Korean / English pick",
-          "movie G4gU3DUnO7k: no Hindi title/description/audio signal for Korean / English pick",
+          "movie qsy9dGkUQs8: runtime 117m is 129% of the verified 91m film runtime; no Hindi title/description/audio signal for Korean / English pick",
           "movie yAml_S96FKg: no Hindi title/description/audio signal for Korean / English pick"
         ],
         "trailerVideoId": "N124oNdYQ2Y"
