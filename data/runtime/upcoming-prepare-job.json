@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-30T03:30:56.005Z",
   "now": "2026-12-30T03:30:56.005Z",
-  "updatedAt": "2026-12-30T03:31:57.921Z",
-  "expiresAt": "2026-12-30T03:51:57.921Z",
+  "updatedAt": "2026-12-30T03:32:00.206Z",
+  "expiresAt": "2026-12-30T03:52:00.206Z",
   "targetPublishAt": "2026-12-31T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 40,
       "accepted": 0,
-      "rejected": 13,
+      "rejected": 14,
       "published": 0,
       "failed": 0
     },
@@ -198,20 +198,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Hollywood Sci-Fi Thriller\" (2016) on Wikipedia"
         ]
+      },
+      {
+        "title": "Ek Hi Raasta { }",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Ek Hi Raasta { }\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Ek Hi Raasta { }\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Ek Hi Raasta { }",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "-70° ICE AGE",
       "year": "",
@@ -1254,7 +1253,8 @@
     "firstlove",
     "fatalencounter",
     "dilwaleraja",
-    "hollywoodscifithriller"
+    "hollywoodscifithriller",
+    "ekhiraasta"
   ],
   "accepted": [],
   "usedVideoIds": [
