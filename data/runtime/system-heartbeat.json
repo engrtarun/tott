@@ -1,32 +1,24 @@
 {
-  "lastTickAt": "2026-12-30T04:00:09.978Z",
+  "lastTickAt": "2026-12-30T04:04:05.832Z",
   "lastOkAt": "2026-12-30T04:00:09.978Z",
-  "lastTickOk": true,
+  "lastTickOk": false,
   "lastSource": "cloudflare-cron",
-  "lastTrigger": "maintenance",
-  "lastDurationMs": 1902,
+  "lastTrigger": "tick",
+  "lastDurationMs": 190153,
   "lastTasks": [
     {
-      "name": "hero",
+      "name": "publish",
       "ok": true,
-      "skipped": true,
-      "durationMs": 1436,
-      "note": "Last refresh completed recently; next automatic refresh in about 9h."
+      "durationMs": 331,
+      "note": "published 0, failed 0, status ok"
     },
     {
-      "name": "movies",
-      "ok": true,
-      "skipped": true,
-      "durationMs": 238,
-      "note": "Last link check was under 20 hours ago."
-    },
-    {
-      "name": "digest",
-      "ok": true,
-      "skipped": true,
-      "durationMs": 228,
-      "note": "Ops brief was generated under 20 hours ago."
+      "name": "prepare",
+      "ok": false,
+      "durationMs": 189822,
+      "note": "job my9kv9fp-bf1t9p",
+      "error": "step 11: GitHub 409: {\"message\":\"data/runtime/upcoming-prepare-job.json does not match 6da80318aa3c1ff4e026cb763eca6abd6c9a68bc\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#create-or-updat"
     }
   ],
-  "updatedAt": "2026-12-30T04:00:09.978Z"
+  "updatedAt": "2026-12-30T04:04:05.832Z"
 }
