@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-30T03:30:56.005Z",
   "now": "2026-12-30T03:30:56.005Z",
-  "updatedAt": "2026-12-30T03:46:00.613Z",
-  "expiresAt": "2026-12-30T04:06:00.613Z",
+  "updatedAt": "2026-12-30T03:46:03.329Z",
+  "expiresAt": "2026-12-30T04:06:03.329Z",
   "targetPublishAt": "2026-12-31T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -304,15 +304,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Bhoothnath",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Salman Khan की सुपरहिट रोमांटिक फिल्म - Yuvvraaj",
       "year": "2008",
@@ -1263,7 +1254,8 @@
     "haaledil",
     "dostana2008",
     "heroes",
-    "missionistaanbul"
+    "missionistaanbul",
+    "bhoothnath"
   ],
   "accepted": [
     {
@@ -1511,7 +1503,53 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Bhoothnath",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Bhoothnath",
+      "year": "2008",
+      "description": "Bhoothnath (transl. Lord of ghosts) is a 2008 Indian Hindi-language supernatural comedy film written and directed by debutant Vivek Sharma and produced by Ravi Chopra in his final film project before his death. An adaptation of Oscar Wilde's 1887 short story \"The Canterville Ghost\", the film stars Amitabh Bachchan as…",
+      "language": "Hindi",
+      "genre": "Film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Vivek Sharma",
+      "stars": "Amitabh Bachchan, Juhi Chawla, Shah Rukh Khan, Aman Siddiqui, Rajpal Yadav"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Bhoothnath",
+      "year": "2008",
+      "runtimeMinutes": 136,
+      "director": "Vivek Sharma",
+      "stars": "Amitabh Bachchan, Juhi Chawla, Shah Rukh Khan, Aman Siddiqui, Rajpal Yadav",
+      "overview": "Bhoothnath (transl. Lord of ghosts) is a 2008 Indian Hindi-language supernatural comedy film written and directed by debutant Vivek Sharma and produced by Ravi Chopra in his final film project before his death. An adaptation of Oscar Wilde's 1887 short story \"The Canterville Ghost\", the film stars Amitabh Bachchan as…",
+      "language": "Hindi",
+      "genre": "Film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Bhoothnath",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/c/cc/Bhoothnath_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "GdJ8rg8Em40",
+        "title": "Bhoothnath (2008) Amitabh Bachchan ,Juhi Chawla,Shah Rukh Khan,Rajpal Yadav | Official Trailer",
+        "channel": "NH LotPot Comedy ",
+        "durationSeconds": 166,
+        "score": 120
+      },
+      "description": "Movie Name : Bhoothnath (2008)\nCast : Amitabh Bachchan,Juhi Chawla,Shah Rukh Khan,Aman Siddiqui,Rajpal Yadav,Priyanshu Chatterjee\nDirector: Vivek Sharma\nProducer : Ravi Chopra\nSynopsis : Banku, his mother, Anjali Sharma and father move in to their new house -- the Nath villa, unaware of the fact that the house is inhabited by a ghost. It is learnt the ghost is not too happy with his new housemates. But what the ghost is not prepared for is his unlikely friendship with Banku. Now Banku must uncov"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
