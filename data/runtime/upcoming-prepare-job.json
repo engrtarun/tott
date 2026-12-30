@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-30T03:30:56.005Z",
   "now": "2026-12-30T03:30:56.005Z",
-  "updatedAt": "2026-12-30T03:46:21.048Z",
-  "expiresAt": "2026-12-30T04:06:21.048Z",
+  "updatedAt": "2026-12-30T03:46:23.363Z",
+  "expiresAt": "2026-12-30T04:06:23.363Z",
   "targetPublishAt": "2026-12-31T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1569,7 +1569,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Tu Hai Meri Kiran",
       "year": "2026",
@@ -1601,7 +1601,19 @@
         "score": 130
       },
       "description": "One connection. Two realities. One truth. \n\nWatch the Official Trailer of #TuHaiMeriKiran, where a special connection takes an unexpected turn as Samar’s feelings for Kiran go beyond love.\n\n#TuHaiMeriKiran – In cinemas 23rd October 2026.\n\n👉 Subscribe to Saregama Music: https://bit.ly/3FkAS0W\n\nCredits:\n\nStarring: Sonakshi Sinha, Zaheer Iqbal, Ankit Gupta, Sherlin Seth, Zarina Wahab & Purnendu Bhattacharya \nPresented by: Echelon Productions \nIn association with PAM Studios & AND Productions \nProd"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "4XEjznmWMmQ",
+        "title": "TU HAI MERI KIRAN (2026) | FULL MOVIE | SONAKSHI SINHA & ZAHEER IQBAL",
+        "channel": "Indian Cinema Tv 002",
+        "durationSeconds": 7366,
+        "score": 100
+      },
+      "minutes": 123
+    },
+    "itemId": "up-my9kv9fpbf1t9p-tu-hai-meri-kiran"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
