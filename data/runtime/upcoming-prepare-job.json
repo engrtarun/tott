@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-30T03:30:56.005Z",
   "now": "2026-12-30T03:30:56.005Z",
-  "updatedAt": "2026-12-30T03:46:55.177Z",
-  "expiresAt": "2026-12-30T04:06:55.177Z",
+  "updatedAt": "2026-12-30T03:47:13.403Z",
+  "expiresAt": "2026-12-30T04:07:13.403Z",
   "targetPublishAt": "2026-12-31T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 40,
       "accepted": 3,
-      "rejected": 27,
+      "rejected": 28,
       "published": 0,
       "failed": 0
     },
@@ -353,6 +353,21 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"24 -Time Story\" (2016) on Wikipedia"
         ]
+      },
+      {
+        "title": "A Flying Jatt",
+        "year": "2016",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie YHK4M7ZyTKo: embedding is disabled or video is paid/restricted",
+        "failures": [
+          "movie YHK4M7ZyTKo: embedding is disabled or video is paid/restricted",
+          "movie yFs6FlRaFf0: embedding is disabled or video is paid/restricted",
+          "movie D9RvTQw0Pao: embedding is disabled or video is paid/restricted",
+          "movie DbvatAUHuL8: embedding is disabled or video is paid/restricted",
+          "movie 63olCZ9B34Q: upload title has no explicit Full Movie marker",
+          "movie 07aiWED_qQg: upload title has no explicit Full Movie marker"
+        ],
+        "trailerVideoId": "swqZYcYNyb0"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1616,53 +1631,7 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "A Flying Jatt",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "A Flying Jatt",
-      "year": "2016",
-      "description": "A Flying Jatt is a 2016 Indian superhero comedy film co-written and directed by Remo D'Souza and produced under the banner of Balaji Motion Pictures. It features Tiger Shroff, Jacqueline Fernandez and Nathan Jones in the lead roles. A Flying Jatt narrates the story of Aman Dhillon, a martial arts instructor (Shroff)…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Remo D'Souza",
-      "stars": "Tiger Shroff Jacqueline Fernandez Nathan Jones"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "A Flying Jatt",
-      "year": "2016",
-      "runtimeMinutes": 151,
-      "director": "Remo D'Souza",
-      "stars": "Tiger Shroff Jacqueline Fernandez Nathan Jones",
-      "overview": "A Flying Jatt is a 2016 Indian superhero comedy film co-written and directed by Remo D'Souza and produced under the banner of Balaji Motion Pictures. It features Tiger Shroff, Jacqueline Fernandez and Nathan Jones in the lead roles. A Flying Jatt narrates the story of Aman Dhillon, a martial arts instructor (Shroff)…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/A_Flying_Jatt",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/5/57/A_Flying_Jatt_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "swqZYcYNyb0",
-        "title": "A Flying Jatt Trailer Official 2016",
-        "channel": "Hindi Cinema",
-        "durationSeconds": 144,
-        "score": 120
-      },
-      "description": "A Flying Jatt Trailer Official 2016 is an upcoming Bollywood superhero action film co written, choreographed and directed by Remo D'Souza under the banner of Balaji Motion Pictures. Tiger Shroff, Jacqueline Fernandez and professional wrestler Nathan Jones are in the lead roles. Shroff is playing the role of a superhero and Fernandez will be playing his love interest in the film. The film is slated for release on 25 August 2016.\nTiger Shroff (born as Jai Hemant Shroff; 2 March 1990) is an Indian "
-    }
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
