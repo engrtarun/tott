@@ -1,24 +1,23 @@
 {
-  "lastTickAt": "2026-12-30T04:04:05.832Z",
-  "lastOkAt": "2026-12-30T04:00:09.978Z",
-  "lastTickOk": false,
+  "lastTickAt": "2026-12-30T04:16:08.466Z",
+  "lastOkAt": "2026-12-30T04:16:08.466Z",
+  "lastTickOk": true,
   "lastSource": "cloudflare-cron",
   "lastTrigger": "tick",
-  "lastDurationMs": 190153,
+  "lastDurationMs": 12431,
   "lastTasks": [
     {
       "name": "publish",
       "ok": true,
-      "durationMs": 331,
+      "durationMs": 864,
       "note": "published 0, failed 0, status ok"
     },
     {
       "name": "prepare",
-      "ok": false,
-      "durationMs": 189822,
-      "note": "job my9kv9fp-bf1t9p",
-      "error": "step 11: GitHub 409: {\"message\":\"data/runtime/upcoming-prepare-job.json does not match 6da80318aa3c1ff4e026cb763eca6abd6c9a68bc\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#create-or-updat"
+      "ok": true,
+      "durationMs": 11567,
+      "note": "done in 2 step(s); accepted 8, rejected 35"
     }
   ],
-  "updatedAt": "2026-12-30T04:04:05.832Z"
+  "updatedAt": "2026-12-30T04:16:08.466Z"
 }
