@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-30T03:30:56.005Z",
   "now": "2026-12-30T03:30:56.005Z",
-  "updatedAt": "2026-12-30T03:32:11.174Z",
-  "expiresAt": "2026-12-30T03:52:11.174Z",
+  "updatedAt": "2026-12-30T03:32:13.242Z",
+  "expiresAt": "2026-12-30T03:52:13.242Z",
   "targetPublishAt": "2026-12-31T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1448,7 +1448,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Bol Bachchan",
       "year": "2012",
@@ -1480,7 +1480,19 @@
         "score": 115
       },
       "description": "Subscribe: https://youtube.com/c/RohitShettyPicturez\n\nSubscribe Now And Press The Bell Icon.\n\nFollow On Instagram: https://instagram.com/rohitshettypicturez\n\n#RohitShettyPicturez #RohitShetty"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "9oo5HugCfFw",
+        "title": "Bol Bachchan Full Movie | Ajay Devgn, Abhishek Bachchan, Prachi Desai | Hindi Comedy",
+        "channel": "Star Studios Premiere",
+        "durationSeconds": 8612,
+        "score": 92
+      },
+      "minutes": 144
+    },
+    "itemId": "up-my9kv9fpbf1t9p-bol-bachchan"
   },
   "phase": "candidates"
 }
