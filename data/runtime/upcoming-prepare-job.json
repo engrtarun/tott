@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-30T03:30:56.005Z",
   "now": "2026-12-30T03:30:56.005Z",
-  "updatedAt": "2026-12-30T03:31:31.775Z",
-  "expiresAt": "2026-12-30T03:51:31.775Z",
+  "updatedAt": "2026-12-30T03:31:34.307Z",
+  "expiresAt": "2026-12-30T03:51:34.307Z",
   "targetPublishAt": "2026-12-31T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -136,21 +136,7 @@
     ],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [
-    {
-      "title": "The Departed",
-      "year": "2006",
-      "description": "An undercover cop and a mole in the police force race to expose each other.",
-      "language": "English",
-      "genre": "Crime",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Martin Scorsese",
-      "stars": "Leonardo DiCaprio, Matt Damon"
-    }
-  ],
+  "candidates": [],
   "proposedCount": 8,
   "historyKeys": [
     "amarakbaranthony",
@@ -916,7 +902,8 @@
     "thesilenceofthelambs",
     "savingprivateryan",
     "schindlerslist",
-    "thegreenmile"
+    "thegreenmile",
+    "thedeparted"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1110,6 +1097,57 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "The Departed",
+      "year": "2006",
+      "description": "An undercover cop and a mole in the police force race to expose each other.",
+      "language": "English",
+      "genre": "Crime",
+      "quality": "1080p",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "Martin Scorsese",
+      "stars": "Leonardo DiCaprio, Matt Damon"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "The Departed",
+      "year": "2006",
+      "description": "The Departed is a 2006 neo-noir crime thriller film, directed by Martin Scorsese and written by William Monahan. A remake of the 2002 Hong Kong film Infernal Affairs, it is also loosely based on real-life people, including the Winter Hill Gang, corrupt FBI agent John Connolly and Irish-American crime boss Whitey…",
+      "language": "English",
+      "genre": "Crime",
+      "quality": "1080p",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "Martin Scorsese",
+      "stars": "Leonardo DiCaprio, Matt Damon"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "The Departed",
+      "year": "2006",
+      "runtimeMinutes": 151,
+      "director": "Martin Scorsese",
+      "overview": "The Departed is a 2006 neo-noir crime thriller film, directed by Martin Scorsese and written by William Monahan. A remake of the 2002 Hong Kong film Infernal Affairs, it is also loosely based on real-life people, including the Winter Hill Gang, corrupt FBI agent John Connolly and Irish-American crime boss Whitey…",
+      "language": "English",
+      "genre": "Rock, country, pop",
+      "url": "https://en.wikipedia.org/wiki/The_Departed",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/5/50/Departed234.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "iojhqm0JTW4",
+        "title": "The Departed (2005) Official Trailer - Matt Damon, Jack Nicholson Movie HD",
+        "channel": "Rotten Tomatoes Classic Trailers",
+        "durationSeconds": 151,
+        "score": 110
+      },
+      "description": "Subscribe to CLASSIC TRAILERS: http://bit.ly/1u43jDe\nSubscribe to TRAILERS: http://bit.ly/sxaw6h\nSubscribe to COMING SOON: http://bit.ly/H2vZUn\nLike us on FACEBOOK: http://bit.ly/1QyRMsE\nFollow us on TWITTER: http://bit.ly/1ghOWmt\nThe Departed (2005) Official Trailer - Matt Damon, Jack Nicholson Movie HD\n\nAn undercover state cop who has infiltrated an Irish gang and a mole in the police force working for the same mob race to track down and identify each other before being exposed to the enemy, a"
+    }
+  },
   "phase": "candidates"
 }
