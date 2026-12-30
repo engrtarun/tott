@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-30T03:30:56.005Z",
   "now": "2026-12-30T03:30:56.005Z",
-  "updatedAt": "2026-12-30T03:49:34.150Z",
-  "expiresAt": "2026-12-30T04:09:34.150Z",
+  "updatedAt": "2026-12-30T03:50:14.248Z",
+  "expiresAt": "2026-12-30T04:10:14.248Z",
   "targetPublishAt": "2026-12-31T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 40,
-      "accepted": 4,
+      "accepted": 5,
       "rejected": 31,
       "published": 0,
       "failed": 0
@@ -403,6 +403,15 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Avatar 3\" (2025) on Wikipedia"
         ]
+      },
+      {
+        "title": "Mutiny",
+        "year": "2026",
+        "action": "scheduled",
+        "reason": "Verified official portrait fallback poster (imdb 2025x3000), trailer (score 120) and free/embeddable full movie (109m, score 92)",
+        "poster": "/api/artwork/posters/up-my9kv9fpbf1t9p-mutiny.jpg",
+        "trailerVideoId": "kGZFCUpBUcM",
+        "movieVideoId": "QJvRCeNp56U"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1479,6 +1488,57 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-my9kv9fpbf1t9p-mutiny",
+      "title": "Mutiny",
+      "year": "2026",
+      "description": "Mutiny is a 2026 action thriller film starring Jason Statham as a billionaire's head of security who uncovers a conspiracy aboard a cargo ship upon which he is a stowaway. It is directed by Jean-François Richet and written by Lindsay Michel and J. P. Davis. The film also stars Annabelle Wallis, Roland Møller, and…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Jean-François Richet",
+      "poster": "/api/artwork/posters/up-my9kv9fpbf1t9p-mutiny.jpg",
+      "trailerVideoId": "kGZFCUpBUcM",
+      "movieVideoId": "QJvRCeNp56U",
+      "publishAt": "2026-12-31T02:30:00.000Z",
+      "preparedAt": "2026-12-30T03:30:56.005Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my9kv9fpbf1t9p-mutiny.jpg",
+          "source": "imdb",
+          "note": "official imdb 2025x3000 portrait poster (quality 82/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudfla",
+          "aspectRatio": "portrait",
+          "width": 2025,
+          "height": 3000,
+          "reference": "https://m.media-amazon.com/images/M/MV5BY2FhN2NlNWMtZDM3OC00MjQzLWEwYzYtMmJhNTY1YmRjZTNmXkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "kGZFCUpBUcM",
+          "title": "MUTINY Official Hindi Trailer",
+          "channel": "FWM Studios",
+          "durationSeconds": 56,
+          "score": 120
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "QJvRCeNp56U",
+          "title": "MUTINY (2026) Hindi Dubbed Full Action Movie | Jason Statham's Most Dangerous Mission Ever",
+          "channel": "NS Digital Media",
+          "durationSeconds": 6522,
+          "score": 92
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1675,67 +1735,14 @@
     "_Hmds6apet4",
     "4XEjznmWMmQ",
     "uZseJFxnsvE",
-    "3t7KWsJ2bY4"
+    "3t7KWsJ2bY4",
+    "kGZFCUpBUcM",
+    "QJvRCeNp56U"
   ],
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Mutiny",
-      "year": "2026",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Mutiny",
-      "year": "2026",
-      "description": "Mutiny is a 2026 action thriller film starring Jason Statham as a billionaire's head of security who uncovers a conspiracy aboard a cargo ship upon which he is a stowaway. It is directed by Jean-François Richet and written by Lindsay Michel and J. P. Davis. The film also stars Annabelle Wallis, Roland Møller, and…",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Jean-François Richet"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Mutiny",
-      "year": "2026",
-      "runtimeMinutes": 95,
-      "director": "Jean-François Richet",
-      "overview": "Mutiny is a 2026 action thriller film starring Jason Statham as a billionaire's head of security who uncovers a conspiracy aboard a cargo ship upon which he is a stowaway. It is directed by Jean-François Richet and written by Lindsay Michel and J. P. Davis. The film also stars Annabelle Wallis, Roland Møller, and…",
-      "language": "English",
-      "url": "https://en.wikipedia.org/wiki/Mutiny_(2026_film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/d3/Mutiny_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "kGZFCUpBUcM",
-        "title": "MUTINY Official Hindi Trailer",
-        "channel": "FWM Studios",
-        "durationSeconds": 56,
-        "score": 120
-      },
-      "description": "#MutinyMovie #Hinditrailer #HindiDubbedMovie \nMutiny (2026) Official Hindi Trailer - Jason Statham\n\nIn MUTINY, after witnessing his billionaire boss’s murder and being framed for the crime, Cole Reed (Jason Statham) boards a cargo ship on a one-man crusade to avenge his boss’ death only to discover an international conspiracy."
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "QJvRCeNp56U",
-        "title": "MUTINY (2026) Hindi Dubbed Full Action Movie | Jason Statham's Most Dangerous Mission Ever",
-        "channel": "NS Digital Media",
-        "durationSeconds": 6522,
-        "score": 92
-      },
-      "minutes": 109
-    },
-    "itemId": "up-my9kv9fpbf1t9p-mutiny"
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
