@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-30T03:30:56.005Z",
   "now": "2026-12-30T03:30:56.005Z",
-  "updatedAt": "2026-12-30T03:47:13.403Z",
-  "expiresAt": "2026-12-30T04:07:13.403Z",
+  "updatedAt": "2026-12-30T03:47:55.123Z",
+  "expiresAt": "2026-12-30T04:07:55.123Z",
   "targetPublishAt": "2026-12-31T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -373,15 +373,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Tezz ( )",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Virus Village",
       "year": "",
@@ -1276,7 +1267,8 @@
     "aatank2",
     "raazreboot2016",
     "24timestory",
-    "aflyingjatt"
+    "aflyingjatt",
+    "tezz"
   ],
   "accepted": [
     {
@@ -1631,7 +1623,52 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Tezz ( )",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Tezz ( )",
+      "year": "2012",
+      "description": "Tezz (transl. Fast) is a 2012 Indian Hindi-language action thriller film directed by Priyadarshan. It stars Anil Kapoor, Ajay Devgn, Kangana Ranaut, Zayed Khan, Sameera Reddy and Boman Irani, with Mohanlal in an extended cameo appearance. The film revolves around a team of Asians who place a bomb on a high-speed train…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Priyadarshan",
+      "stars": "Anil Kapoor, Ajay Devgn, Kangana Ranaut, Sameera Reddy, Boman Irani"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Tezz",
+      "year": "2012",
+      "runtimeMinutes": 122,
+      "director": "Priyadarshan",
+      "stars": "Anil Kapoor, Ajay Devgn, Kangana Ranaut, Sameera Reddy, Boman Irani",
+      "overview": "Tezz (transl. Fast) is a 2012 Indian Hindi-language action thriller film directed by Priyadarshan. It stars Anil Kapoor, Ajay Devgn, Kangana Ranaut, Zayed Khan, Sameera Reddy and Boman Irani, with Mohanlal in an extended cameo appearance. The film revolves around a team of Asians who place a bomb on a high-speed train…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Tezz",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/0/06/Tezz_Movie_First_Look.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "uZseJFxnsvE",
+        "title": "Tezz Theatrical Trailer (HD)",
+        "channel": "Venus Movies",
+        "durationSeconds": 165,
+        "score": 115
+      },
+      "description": "Tezz is the new upcoming hindi bollywood movie with mega starcast including Ajay Devgan, Anil Kapoor, Kangna Ranaut, Sameera Reddy, Mohanlal, Boman Irani, Zayed Khan  & others. The movie is set to release on 27th April 2012 and is directed by Priyadarshan."
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
