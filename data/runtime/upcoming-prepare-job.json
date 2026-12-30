@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-30T03:30:56.005Z",
   "now": "2026-12-30T03:30:56.005Z",
-  "updatedAt": "2026-12-30T03:50:49.279Z",
-  "expiresAt": "2026-12-30T04:10:49.279Z",
+  "updatedAt": "2026-12-30T03:51:19.779Z",
+  "expiresAt": "2026-12-30T04:11:19.779Z",
   "targetPublishAt": "2026-12-31T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 40,
-      "accepted": 5,
+      "accepted": 6,
       "rejected": 33,
       "published": 0,
       "failed": 0
@@ -429,6 +429,15 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Inkheart\" (2026) on Wikipedia"
         ]
+      },
+      {
+        "title": "Nocturna",
+        "year": "2007",
+        "action": "scheduled",
+        "reason": "Verified official portrait fallback poster (imdb 2666x3549), trailer (score 105) and free/embeddable full movie (86m, score 85)",
+        "poster": "/api/artwork/posters/up-my9kv9fpbf1t9p-nocturna.jpg",
+        "trailerVideoId": "N5wJW8D6y1U",
+        "movieVideoId": "XM2ybQ28Dqc"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1532,6 +1541,57 @@
           "score": 92
         }
       }
+    },
+    {
+      "id": "up-my9kv9fpbf1t9p-nocturna",
+      "title": "Nocturna",
+      "year": "2007",
+      "description": "Nocturna is a 2007 Spanish animated fantasy film directed by Adrià García and Víctor Maldonado. The film was produced in 2007 by Filmax Animation and AnimaKids Productions.",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Adrià García Víctor Maldonado",
+      "poster": "/api/artwork/posters/up-my9kv9fpbf1t9p-nocturna.jpg",
+      "trailerVideoId": "N5wJW8D6y1U",
+      "movieVideoId": "XM2ybQ28Dqc",
+      "publishAt": "2026-12-31T02:30:00.000Z",
+      "preparedAt": "2026-12-30T03:30:56.005Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my9kv9fpbf1t9p-nocturna.jpg",
+          "source": "imdb",
+          "note": "official imdb 2666x3549 portrait poster (quality 70/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudfla",
+          "aspectRatio": "portrait",
+          "width": 2666,
+          "height": 3549,
+          "reference": "https://m.media-amazon.com/images/M/MV5BOGY2ZDJhMzUtODQwOS00MWE3LTk5ZjgtMTljYjJlYzkwOTcxXkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "N5wJW8D6y1U",
+          "title": "Nocturna US Release Trailer (2014) - Spanish Animated Adventure HD",
+          "channel": "Rotten Tomatoes Indie",
+          "durationSeconds": 64,
+          "score": 105
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "XM2ybQ28Dqc",
+          "title": "Nocturna full movie hindi dubbed | Nocturnal full movie hindi |  2025 | #youtube #youtuber",
+          "channel": "divine@edits",
+          "durationSeconds": 5174,
+          "score": 85
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1730,67 +1790,14 @@
     "uZseJFxnsvE",
     "3t7KWsJ2bY4",
     "kGZFCUpBUcM",
-    "QJvRCeNp56U"
+    "QJvRCeNp56U",
+    "N5wJW8D6y1U",
+    "XM2ybQ28Dqc"
   ],
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Nocturna",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Nocturna",
-      "year": "2007",
-      "description": "Nocturna is a 2007 Spanish animated fantasy film directed by Adrià García and Víctor Maldonado. The film was produced in 2007 by Filmax Animation and AnimaKids Productions.",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Adrià García Víctor Maldonado"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Nocturna",
-      "year": "2007",
-      "runtimeMinutes": 88,
-      "director": "Adrià García Víctor Maldonado",
-      "overview": "Nocturna is a 2007 Spanish animated fantasy film directed by Adrià García and Víctor Maldonado. The film was produced in 2007 by Filmax Animation and AnimaKids Productions.",
-      "language": "Spanish",
-      "url": "https://en.wikipedia.org/wiki/Nocturna_(film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/97/Nocturna-Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "N5wJW8D6y1U",
-        "title": "Nocturna US Release Trailer (2014) - Spanish Animated Adventure HD",
-        "channel": "Rotten Tomatoes Indie",
-        "durationSeconds": 64,
-        "score": 105
-      },
-      "description": "Subscribe to TRAILERS: http://bit.ly/sxaw6h\nSubscribe to COMING SOON: http://bit.ly/H2vZUn\nSubscribe to INDIE & FILM FESTIVALS: http://bit.ly/1wbkfYg\nLike us on FACEBOOK: http://goo.gl/dHs73\nFollow us on TWITTER: http://bit.ly/1ghOWmt\nNocturna US Release Trailer (2014) - Spanish Animated Adventure HD\n\n\nAn orphan boy named Tim is afraid of the dark. However when the stars start going out in the sky he finds himself exploring the world of the night his new friend, the cat Shepard, to find out why."
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "XM2ybQ28Dqc",
-        "title": "Nocturna full movie hindi dubbed | Nocturnal full movie hindi |  2025 | #youtube #youtuber",
-        "channel": "divine@edits",
-        "durationSeconds": 5174,
-        "score": 85
-      },
-      "minutes": 86
-    },
-    "itemId": "up-my9kv9fpbf1t9p-nocturna"
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
