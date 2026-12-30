@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-30T03:30:56.005Z",
   "now": "2026-12-30T03:30:56.005Z",
-  "updatedAt": "2026-12-30T03:51:19.779Z",
-  "expiresAt": "2026-12-30T04:11:19.779Z",
+  "updatedAt": "2026-12-30T03:51:27.881Z",
+  "expiresAt": "2026-12-30T04:11:27.881Z",
   "targetPublishAt": "2026-12-31T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 40,
       "accepted": 6,
-      "rejected": 33,
+      "rejected": 34,
       "published": 0,
       "failed": 0
     },
@@ -438,21 +438,20 @@
         "poster": "/api/artwork/posters/up-my9kv9fpbf1t9p-nocturna.jpg",
         "trailerVideoId": "N5wJW8D6y1U",
         "movieVideoId": "XM2ybQ28Dqc"
+      },
+      {
+        "title": "Kill NEW",
+        "year": "2026",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Kill NEW\" (2026) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Kill NEW\" (2026) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [
-    {
-      "title": "Kill NEW",
-      "year": "2026",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    }
-  ],
+  "candidates": [],
   "proposedCount": 40,
   "historyKeys": [
     "amarakbaranthony",
@@ -1282,7 +1281,8 @@
     "mutiny",
     "sidharthroy",
     "inkheart",
-    "nocturna"
+    "nocturna",
+    "killnew"
   ],
   "accepted": [
     {
@@ -1798,6 +1798,6 @@
   "discoveryExhausted": false,
   "upgradedIds": [],
   "pending": null,
-  "phase": "candidates",
+  "phase": "discover",
   "posterFallbackUsed": true
 }
