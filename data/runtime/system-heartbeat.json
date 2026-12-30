@@ -1,23 +1,23 @@
 {
-  "lastTickAt": "2026-12-30T00:01:01.249Z",
-  "lastOkAt": "2026-12-30T00:01:01.249Z",
+  "lastTickAt": "2026-12-30T02:01:03.439Z",
+  "lastOkAt": "2026-12-30T02:01:03.439Z",
   "lastTickOk": true,
   "lastSource": "cloudflare-cron",
   "lastTrigger": "tick",
-  "lastDurationMs": 5381,
+  "lastDurationMs": 7781,
   "lastTasks": [
     {
       "name": "publish",
       "ok": true,
-      "durationMs": 2287,
+      "durationMs": 1065,
       "note": "published 0, failed 0, status ok"
     },
     {
       "name": "prepare",
       "ok": true,
-      "durationMs": 3094,
+      "durationMs": 6716,
       "note": "done in 1 step(s); accepted 0, rejected 0"
     }
   ],
-  "updatedAt": "2026-12-30T00:01:01.249Z"
+  "updatedAt": "2026-12-30T02:01:03.439Z"
 }
