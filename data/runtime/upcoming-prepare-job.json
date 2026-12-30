@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-30T03:30:56.005Z",
   "now": "2026-12-30T03:30:56.005Z",
-  "updatedAt": "2026-12-30T03:31:11.126Z",
-  "expiresAt": "2026-12-30T03:51:11.126Z",
+  "updatedAt": "2026-12-30T03:31:14.183Z",
+  "expiresAt": "2026-12-30T03:51:14.183Z",
   "targetPublishAt": "2026-12-31T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -65,19 +65,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Pulp Fiction",
-      "year": "1994",
-      "description": "Interwoven tales of crime, redemption, and pop culture in Los Angeles.",
-      "language": "English",
-      "genre": "Crime",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Quentin Tarantino",
-      "stars": "John Travolta, Uma Thurman"
-    },
     {
       "title": "The Silence of the Lambs",
       "year": "1991",
@@ -904,7 +891,8 @@
   ],
   "processedKeys": [
     "thedarkknight",
-    "thegodfather"
+    "thegodfather",
+    "pulpfiction"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1098,6 +1086,56 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Pulp Fiction",
+      "year": "1994",
+      "description": "Interwoven tales of crime, redemption, and pop culture in Los Angeles.",
+      "language": "English",
+      "genre": "Crime",
+      "quality": "1080p",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "Quentin Tarantino",
+      "stars": "John Travolta, Uma Thurman"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Pulp Fiction",
+      "year": "1994",
+      "description": "Pulp Fiction is a 1994 American crime film written and directed by Quentin Tarantino from a story he conceived with Roger Avary. It tells four intertwining tales of crime and violence in Los Angeles. The film stars John Travolta, Samuel L. Jackson, Bruce Willis, Tim Roth, Ving Rhames, and Uma Thurman. The title refers…",
+      "language": "English",
+      "genre": "Crime",
+      "quality": "1080p",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "Quentin Tarantino",
+      "stars": "John Travolta, Uma Thurman"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Pulp Fiction",
+      "year": "1994",
+      "runtimeMinutes": 154,
+      "director": "Quentin Tarantino",
+      "overview": "Pulp Fiction is a 1994 American crime film written and directed by Quentin Tarantino from a story he conceived with Roger Avary. It tells four intertwining tales of crime and violence in Los Angeles. The film stars John Travolta, Samuel L. Jackson, Bruce Willis, Tim Roth, Ving Rhames, and Uma Thurman. The title refers…",
+      "language": "English",
+      "url": "https://en.wikipedia.org/wiki/Pulp_Fiction",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/3/3b/Pulp_Fiction_%281994%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "s7EdQ4FqbhY",
+        "title": "Pulp Fiction Official Trailer #1 - (1994) HD",
+        "channel": "Movieclips",
+        "durationSeconds": 186,
+        "score": 110
+      },
+      "description": "Pulp Fiction movie clips: http://j.mp/1L5eDtj\nBUY THE MOVIE: http://amzn.to/u4q3x7\nDon't miss the HOTTEST NEW TRAILERS: http://bit.ly/1u2y6pr\n\nCLIP DESCRIPTION:\nHit men, gangsters and robbers converge in Quentin Tarantino's violent tale of revenge. Stars John Travolta Samuel L. Jackson Bruce Willis and Uma Thurman\n\nFILM DESCRIPTION:\nOutrageously violent, time-twisting, and in love with language, Pulp Fiction was widely considered the most influential American movie of the 1990s. Director and co-"
+    }
+  },
   "phase": "candidates"
 }
