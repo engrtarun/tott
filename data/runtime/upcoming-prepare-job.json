@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-30T03:30:56.005Z",
   "now": "2026-12-30T03:30:56.005Z",
-  "updatedAt": "2026-12-30T03:46:03.329Z",
-  "expiresAt": "2026-12-30T04:06:03.329Z",
+  "updatedAt": "2026-12-30T03:46:05.853Z",
+  "expiresAt": "2026-12-30T04:06:05.853Z",
   "targetPublishAt": "2026-12-31T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1513,7 +1513,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Bhoothnath",
       "year": "2008",
@@ -1548,7 +1548,19 @@
         "score": 120
       },
       "description": "Movie Name : Bhoothnath (2008)\nCast : Amitabh Bachchan,Juhi Chawla,Shah Rukh Khan,Aman Siddiqui,Rajpal Yadav,Priyanshu Chatterjee\nDirector: Vivek Sharma\nProducer : Ravi Chopra\nSynopsis : Banku, his mother, Anjali Sharma and father move in to their new house -- the Nath villa, unaware of the fact that the house is inhabited by a ghost. It is learnt the ghost is not too happy with his new housemates. But what the ghost is not prepared for is his unlikely friendship with Banku. Now Banku must uncov"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "7bCva2TK-eM",
+        "title": "Bhoothnath Returns (4K Full Movie) Amitabh Bachchan | Boman Irani | Nitesh Tiwari | Bhushan Kumar",
+        "channel": "T-Series",
+        "durationSeconds": 8690,
+        "score": 100
+      },
+      "minutes": 145
+    },
+    "itemId": "up-my9kv9fpbf1t9p-bhoothnath"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
