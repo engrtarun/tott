@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-30T03:30:56.005Z",
   "now": "2026-12-30T03:30:56.005Z",
-  "updatedAt": "2026-12-30T03:46:05.853Z",
-  "expiresAt": "2026-12-30T04:06:05.853Z",
+  "updatedAt": "2026-12-30T03:46:07.939Z",
+  "expiresAt": "2026-12-30T04:06:07.939Z",
   "targetPublishAt": "2026-12-31T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 40,
-      "accepted": 1,
+      "accepted": 2,
       "rejected": 23,
       "published": 0,
       "failed": 0
@@ -299,6 +299,15 @@
         ],
         "trailerVideoId": "S0sQZsJepUw",
         "movieVideoId": "00P2Vokohew"
+      },
+      {
+        "title": "Bhoothnath",
+        "year": "2008",
+        "action": "scheduled",
+        "reason": "Verified official portrait fallback poster (imdb 1039x1500), trailer (score 120) and free/embeddable full movie (145m, score 100)",
+        "poster": "/api/artwork/posters/up-my9kv9fpbf1t9p-bhoothnath.jpg",
+        "trailerVideoId": "GdJ8rg8Em40",
+        "movieVideoId": "7bCva2TK-eM"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1308,6 +1317,58 @@
           "score": 92
         }
       }
+    },
+    {
+      "id": "up-my9kv9fpbf1t9p-bhoothnath",
+      "title": "Bhoothnath",
+      "year": "2008",
+      "description": "Bhoothnath (transl. Lord of ghosts) is a 2008 Indian Hindi-language supernatural comedy film written and directed by debutant Vivek Sharma and produced by Ravi Chopra in his final film project before his death. An adaptation of Oscar Wilde's 1887 short story \"The Canterville Ghost\", the film stars Amitabh Bachchan as…",
+      "language": "Hindi",
+      "genre": "Film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Vivek Sharma",
+      "stars": "Amitabh Bachchan, Juhi Chawla, Shah Rukh Khan, Aman Siddiqui, Rajpal Yadav",
+      "poster": "/api/artwork/posters/up-my9kv9fpbf1t9p-bhoothnath.jpg",
+      "trailerVideoId": "GdJ8rg8Em40",
+      "movieVideoId": "7bCva2TK-eM",
+      "publishAt": "2026-12-31T02:30:00.000Z",
+      "preparedAt": "2026-12-30T03:30:56.005Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my9kv9fpbf1t9p-bhoothnath.jpg",
+          "source": "imdb",
+          "note": "official imdb 1039x1500 portrait poster (quality 82/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudfla",
+          "aspectRatio": "portrait",
+          "width": 1039,
+          "height": 1500,
+          "reference": "https://m.media-amazon.com/images/M/MV5BOTQ4NmM4YzEtZGUxNy00MmQ5LTg5NzUtMDJjMGQ3ZWRlYjJiXkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "GdJ8rg8Em40",
+          "title": "Bhoothnath (2008) Amitabh Bachchan ,Juhi Chawla,Shah Rukh Khan,Rajpal Yadav | Official Trailer",
+          "channel": "NH LotPot Comedy ",
+          "durationSeconds": 166,
+          "score": 120
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "7bCva2TK-eM",
+          "title": "Bhoothnath Returns (4K Full Movie) Amitabh Bachchan | Boman Irani | Nitesh Tiwari | Bhushan Kumar",
+          "channel": "T-Series",
+          "durationSeconds": 8690,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1498,70 +1559,14 @@
     "QslOHTj7Np8",
     "wTamciZrEhs",
     "sjLETaSbNWo",
-    "9oo5HugCfFw"
+    "9oo5HugCfFw",
+    "GdJ8rg8Em40",
+    "7bCva2TK-eM"
   ],
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Bhoothnath",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Bhoothnath",
-      "year": "2008",
-      "description": "Bhoothnath (transl. Lord of ghosts) is a 2008 Indian Hindi-language supernatural comedy film written and directed by debutant Vivek Sharma and produced by Ravi Chopra in his final film project before his death. An adaptation of Oscar Wilde's 1887 short story \"The Canterville Ghost\", the film stars Amitabh Bachchan as…",
-      "language": "Hindi",
-      "genre": "Film soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Vivek Sharma",
-      "stars": "Amitabh Bachchan, Juhi Chawla, Shah Rukh Khan, Aman Siddiqui, Rajpal Yadav"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Bhoothnath",
-      "year": "2008",
-      "runtimeMinutes": 136,
-      "director": "Vivek Sharma",
-      "stars": "Amitabh Bachchan, Juhi Chawla, Shah Rukh Khan, Aman Siddiqui, Rajpal Yadav",
-      "overview": "Bhoothnath (transl. Lord of ghosts) is a 2008 Indian Hindi-language supernatural comedy film written and directed by debutant Vivek Sharma and produced by Ravi Chopra in his final film project before his death. An adaptation of Oscar Wilde's 1887 short story \"The Canterville Ghost\", the film stars Amitabh Bachchan as…",
-      "language": "Hindi",
-      "genre": "Film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Bhoothnath",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/c/cc/Bhoothnath_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "GdJ8rg8Em40",
-        "title": "Bhoothnath (2008) Amitabh Bachchan ,Juhi Chawla,Shah Rukh Khan,Rajpal Yadav | Official Trailer",
-        "channel": "NH LotPot Comedy ",
-        "durationSeconds": 166,
-        "score": 120
-      },
-      "description": "Movie Name : Bhoothnath (2008)\nCast : Amitabh Bachchan,Juhi Chawla,Shah Rukh Khan,Aman Siddiqui,Rajpal Yadav,Priyanshu Chatterjee\nDirector: Vivek Sharma\nProducer : Ravi Chopra\nSynopsis : Banku, his mother, Anjali Sharma and father move in to their new house -- the Nath villa, unaware of the fact that the house is inhabited by a ghost. It is learnt the ghost is not too happy with his new housemates. But what the ghost is not prepared for is his unlikely friendship with Banku. Now Banku must uncov"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "7bCva2TK-eM",
-        "title": "Bhoothnath Returns (4K Full Movie) Amitabh Bachchan | Boman Irani | Nitesh Tiwari | Bhushan Kumar",
-        "channel": "T-Series",
-        "durationSeconds": 8690,
-        "score": 100
-      },
-      "minutes": 145
-    },
-    "itemId": "up-my9kv9fpbf1t9p-bhoothnath"
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
