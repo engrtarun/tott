@@ -1,39 +1,39 @@
 {
-  "id": "070fd41f-ec57-45d1-97a1-17aef136f0ba",
-  "generatedAt": "2026-12-29T10:00:10.630Z",
-  "dateIst": "2026-12-29",
+  "id": "3b787b27-f0b6-4af4-a34c-be6aa8856bea",
+  "generatedAt": "2026-12-30T07:00:10.065Z",
+  "dateIst": "2026-12-30",
   "trigger": "scheduler",
   "source": "ai",
   "provider": "openrouter",
   "model": "openrouter/auto",
-  "headline": "82 pending Keep/Hide decisions par admin action chahiye, queue mein 0 overdue hai",
-  "summary": "266 entries mein 174 ok, 64 dead, 12 healed, 16 unverified aur 83 hidden hain. Pending Keep/Hide decisions 82 hain (64 pendingDead, 18 pendingAudit) aur inke liye human admin decision chahiye, auto-resolve nahi hoga. Queue mein 85 published, 8 scheduled, 0 overdue hai; next publish 30 Dec 2026, 8:00 AM IST hai. Hero 24h mein 4 runs, 0 failed; last run 14 ghante pehle tha.",
+  "headline": "82 pending Keep/Hide decisions human admin ke liye; 64 dead links pending",
+  "summary": "30 Dec 2026, 12:30 IST par health mein 266 entries hain: 173 ok, 64 dead, 13 healed, 16 unverified, 83 hidden. Pending totals: 82 pendingDecision, 18 pendingAudit, 64 pendingDead; preview sirf 12 entries ka hai. Queue 101 total (8 scheduled, 93 published, 0 overdue), next publish 31 Dec 2026, 8:00 AM IST. Hero last run 29 Dec 2026, 10:30 PM IST (14h pehle), 24h mein 4 runs aur 0 failed.",
   "priorities": [
     {
-      "title": "82 pending decisions clear karo",
-      "detail": "PendingDead 64 aur pendingAudit 18 milakar 82 Keep/Hide decisions pending hain. Preview mein Ek Tha Tiger (audit unlisted: misleading) dikha hai, lekin totals ke liye preview count use mat karo.",
+      "title": "82 pending Keep/Hide decisions",
+      "detail": "health.pendingDecision 82 hai; yeh Keep/Hide decisions human admin ke bina resolve nahi honge. pendingTitles preview capped 12 entries hai, total ke liye 82 use karo.",
       "severity": "high"
     },
     {
-      "title": "Dead aur unverified titles dekho",
-      "detail": "Health mein 64 dead aur 16 unverified hain; last run mein 250 checked gaye the. Preview mein language mismatch (expected hi) aur unavailable/embedding issues wale titles jaise Avengers: Endgame, Fast X dikhe hain.",
+      "title": "64 pending dead links",
+      "detail": "health.pendingDead 64 hai. Last health run ne 250 checked kiye: 173 ok, 64 dead, 13 healed, 16 unverified; provider groq.",
+      "severity": "high"
+    },
+    {
+      "title": "18 pending audit items",
+      "detail": "health.pendingAudit 18 hai. Last audit run checked 8, unlisted 0, restored 0, suspects 0; provider none.",
       "severity": "medium"
     },
     {
-      "title": "Queue schedule confirm karo",
-      "detail": "93 total queue mein 85 published aur 8 scheduled hain, overdue 0 hai. Next publish 30 Dec 2026, 8:00 AM IST par scheduled hai.",
-      "severity": "low"
-    },
-    {
-      "title": "Hero aur audit status theek hai",
-      "detail": "Hero last run 29 Dec 2026, 1:30 AM IST ko hua, 24h mein 4 runs aur 0 failed hain. Audit last run mein 8 checked, 0 suspects, 0 unlisted aur 0 restored mile.",
+      "title": "Queue aur hero status",
+      "detail": "Queue 101 total: 8 scheduled, 93 published, 0 overdue; next publish 31 Dec 2026, 8:00 AM IST. Hero last run 29 Dec 2026, 10:30 PM IST (14h pehle), 24h mein 4 runs, 0 failed.",
       "severity": "info"
     }
   ],
   "facts": {
-    "generatedAt": "2026-12-29T10:00:10.630Z",
-    "dateIst": "2026-12-29",
-    "timeIst": "15:30 IST",
+    "generatedAt": "2026-12-30T07:00:10.065Z",
+    "dateIst": "2026-12-30",
+    "timeIst": "12:30 IST",
     "storage": "github",
     "activeProvider": "auto",
     "configuredProviders": [
@@ -43,38 +43,38 @@
       "gemini"
     ],
     "queue": {
-      "total": 93,
+      "total": 101,
       "scheduled": 8,
-      "published": 85,
+      "published": 93,
       "other": 0,
       "overdue": 0,
-      "nextPublishAt": "2026-12-30T02:30:00.000Z",
-      "nextPublishAtIst": "30 Dec 2026, 8:00 AM IST"
+      "nextPublishAt": "2026-12-31T02:30:00.000Z",
+      "nextPublishAtIst": "31 Dec 2026, 8:00 AM IST"
     },
     "health": {
       "entries": 266,
-      "ok": 174,
+      "ok": 173,
       "dead": 64,
-      "healed": 12,
+      "healed": 13,
       "unverified": 16,
       "hidden": 83,
       "pendingDecision": 82,
       "pendingAudit": 18,
       "pendingDead": 64,
       "lastRun": {
-        "finishedAt": "2026-12-29T07:00:20.382Z",
+        "finishedAt": "2026-12-30T03:00:34.012Z",
         "checked": 250,
-        "ok": 174,
+        "ok": 173,
         "dead": 64,
-        "healed": 12,
+        "healed": 13,
         "unverified": 16,
         "hidden": 83,
-        "provider": "openrouter"
+        "provider": "groq"
       }
     },
     "audit": {
       "lastRun": {
-        "finishedAt": "2026-12-29T02:31:01.785Z",
+        "finishedAt": "2026-12-30T02:31:06.279Z",
         "checked": 8,
         "unlisted": 0,
         "restored": 0,
@@ -83,8 +83,8 @@
       }
     },
     "hero": {
-      "lastRunAt": "2026-12-28T20:00:27.860Z",
-      "lastRunAtIst": "29 Dec 2026, 1:30 AM IST",
+      "lastRunAt": "2026-12-29T17:00:22.655Z",
+      "lastRunAtIst": "29 Dec 2026, 10:30 PM IST",
       "hoursSinceLastRun": 14,
       "runs24h": 4,
       "failed24h": 0
@@ -139,16 +139,16 @@
         "reason": "YouTube audio language \"en\" does not match expected \"hi\""
       },
       {
-        "id": "e-3dmgNJm_8",
-        "title": "Avengers: Endgame",
-        "source": "dead-link",
-        "reason": "video is unavailable (YouTube API returned no data for this id); video does not allow embedding"
-      },
-      {
         "id": "mOcACPM3Pss",
         "title": "Fast X",
         "source": "dead-link",
         "reason": "video is unavailable (YouTube API returned no data for this id); video does not allow embedding"
+      },
+      {
+        "id": "wygIteUoyc0",
+        "title": "Aliens",
+        "source": "dead-link",
+        "reason": "YouTube audio language \"en\" does not match expected \"hi\""
       },
       {
         "id": "VtJQGnsM55k",
