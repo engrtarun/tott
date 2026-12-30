@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-30T03:30:56.005Z",
   "now": "2026-12-30T03:30:56.005Z",
-  "updatedAt": "2026-12-30T03:31:55.739Z",
-  "expiresAt": "2026-12-30T03:51:55.739Z",
+  "updatedAt": "2026-12-30T03:31:57.921Z",
+  "expiresAt": "2026-12-30T03:51:57.921Z",
   "targetPublishAt": "2026-12-31T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 40,
       "accepted": 0,
-      "rejected": 12,
+      "rejected": 13,
       "published": 0,
       "failed": 0
     },
@@ -189,22 +189,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Dilwale Raja ( )\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Hollywood Sci-Fi Thriller",
+        "year": "2016",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Hollywood Sci-Fi Thriller\" (2016) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Hollywood Sci-Fi Thriller\" (2016) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Hollywood Sci-Fi Thriller",
-      "year": "2016",
-      "description": "",
-      "language": "English",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Hollywood"
-      ]
-    },
     {
       "title": "Ek Hi Raasta { }",
       "year": "",
@@ -1255,7 +1253,8 @@
     "dulquersalmaansouthnew",
     "firstlove",
     "fatalencounter",
-    "dilwaleraja"
+    "dilwaleraja",
+    "hollywoodscifithriller"
   ],
   "accepted": [],
   "usedVideoIds": [
