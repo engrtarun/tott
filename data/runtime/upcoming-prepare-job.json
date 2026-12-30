@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-30T03:30:56.005Z",
   "now": "2026-12-30T03:30:56.005Z",
-  "updatedAt": "2026-12-30T03:50:27.359Z",
-  "expiresAt": "2026-12-30T04:10:27.359Z",
+  "updatedAt": "2026-12-30T03:50:29.660Z",
+  "expiresAt": "2026-12-30T04:10:29.660Z",
   "targetPublishAt": "2026-12-31T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -434,15 +434,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Nocturna",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Kill NEW",
       "year": "2026",
@@ -1281,7 +1272,8 @@
     "avatar3",
     "mutiny",
     "sidharthroy",
-    "inkheart"
+    "inkheart",
+    "nocturna"
   ],
   "accepted": [
     {
@@ -1743,7 +1735,50 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Nocturna",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Nocturna",
+      "year": "2007",
+      "description": "Nocturna is a 2007 Spanish animated fantasy film directed by Adrià García and Víctor Maldonado. The film was produced in 2007 by Filmax Animation and AnimaKids Productions.",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Adrià García Víctor Maldonado"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Nocturna",
+      "year": "2007",
+      "runtimeMinutes": 88,
+      "director": "Adrià García Víctor Maldonado",
+      "overview": "Nocturna is a 2007 Spanish animated fantasy film directed by Adrià García and Víctor Maldonado. The film was produced in 2007 by Filmax Animation and AnimaKids Productions.",
+      "language": "Spanish",
+      "url": "https://en.wikipedia.org/wiki/Nocturna_(film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/97/Nocturna-Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "N5wJW8D6y1U",
+        "title": "Nocturna US Release Trailer (2014) - Spanish Animated Adventure HD",
+        "channel": "Rotten Tomatoes Indie",
+        "durationSeconds": 64,
+        "score": 105
+      },
+      "description": "Subscribe to TRAILERS: http://bit.ly/sxaw6h\nSubscribe to COMING SOON: http://bit.ly/H2vZUn\nSubscribe to INDIE & FILM FESTIVALS: http://bit.ly/1wbkfYg\nLike us on FACEBOOK: http://goo.gl/dHs73\nFollow us on TWITTER: http://bit.ly/1ghOWmt\nNocturna US Release Trailer (2014) - Spanish Animated Adventure HD\n\n\nAn orphan boy named Tim is afraid of the dark. However when the stars start going out in the sky he finds himself exploring the world of the night his new friend, the cat Shepard, to find out why."
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
