@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-30T03:30:56.005Z",
   "now": "2026-12-30T03:30:56.005Z",
-  "updatedAt": "2026-12-30T03:31:16.100Z",
-  "expiresAt": "2026-12-30T03:51:16.100Z",
+  "updatedAt": "2026-12-30T03:31:18.647Z",
+  "expiresAt": "2026-12-30T03:51:18.647Z",
   "targetPublishAt": "2026-12-31T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 0,
       "accepted": 0,
-      "rejected": 3,
+      "rejected": 4,
       "published": 0,
       "failed": 0
     },
@@ -75,24 +75,20 @@
           "movie yOZB6mNqhuA: upload title has no explicit Full Movie marker; runtime 10m is too short for a feature film (>=45m required); runtime 10m is 6% of the verified 154m film runtime; no Hindi title/description/audio signal for English / English pick"
         ],
         "trailerVideoId": "s7EdQ4FqbhY"
+      },
+      {
+        "title": "The Silence of the Lambs",
+        "year": "1991",
+        "action": "rejected",
+        "reason": "Web check failed: release year mismatch: planner said 1991, web says 1988 (wikipedia-en)",
+        "failures": [
+          "release year mismatch: planner said 1991, web says 1988 (wikipedia-en)"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "The Silence of the Lambs",
-      "year": "1991",
-      "description": "A rookie FBI agent seeks help from a cannibalistic serial killer to catch another murderer.",
-      "language": "English",
-      "genre": "Thriller",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Jonathan Demme",
-      "stars": "Jodie Foster, Anthony Hopkins"
-    },
     {
       "title": "Saving Private Ryan",
       "year": "1998",
@@ -907,7 +903,8 @@
   "processedKeys": [
     "thedarkknight",
     "thegodfather",
-    "pulpfiction"
+    "pulpfiction",
+    "thesilenceofthelambs"
   ],
   "accepted": [],
   "usedVideoIds": [
