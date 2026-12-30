@@ -1,5 +1,80 @@
 [
   {
+    "id": "f982342e-1666-4e1d-9845-d98d4800dc66",
+    "startedAt": "2026-12-30T02:31:02.805Z",
+    "finishedAt": "2026-12-30T02:31:06.279Z",
+    "trigger": "publish",
+    "kind": "movie-audit",
+    "scope": "Movie audit · 8 titles",
+    "provider": "none",
+    "status": "ok",
+    "summary": {
+      "total": 8,
+      "kept": 8,
+      "replaced": 0,
+      "pinned": 0,
+      "errors": 0
+    },
+    "items": [
+      {
+        "id": "up-my85ff5linycp7-amar-akbar-anthony",
+        "title": "Amar Akbar Anthony",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my85ff5linycp7-chupke-chupke",
+        "title": "Chupke Chupke",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my85ff5linycp7-mausam",
+        "title": "Mausam",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my85ff5linycp7-anari",
+        "title": "Anari",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my85ff5linycp7-jab-jab-phool-khile",
+        "title": "Jab Jab Phool Khile",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my85ff5linycp7-zanjeer",
+        "title": "Zanjeer",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my85ff5linycp7-don",
+        "title": "Don",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-my85ff5linycp7-awaara",
+        "title": "Awaara",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      }
+    ]
+  },
+  {
     "id": "ae45d289-a2a3-44fd-b8e4-58eab6f9581f",
     "startedAt": "2026-12-29T17:00:09.367Z",
     "finishedAt": "2026-12-29T17:00:22.655Z",
