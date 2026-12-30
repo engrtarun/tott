@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-30T03:30:56.005Z",
   "now": "2026-12-30T03:30:56.005Z",
-  "updatedAt": "2026-12-30T03:49:14.283Z",
-  "expiresAt": "2026-12-30T04:09:14.283Z",
+  "updatedAt": "2026-12-30T03:49:18.473Z",
+  "expiresAt": "2026-12-30T04:09:18.473Z",
   "targetPublishAt": "2026-12-31T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -408,15 +408,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Mutiny",
-      "year": "2026",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Sidharth Roy",
       "year": "",
@@ -1279,7 +1270,8 @@
     "tezz",
     "virusvillage",
     "secretagentnewsouth",
-    "avatar3"
+    "avatar3",
+    "mutiny"
   ],
   "accepted": [
     {
@@ -1688,7 +1680,50 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Mutiny",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Mutiny",
+      "year": "2026",
+      "description": "Mutiny is a 2026 action thriller film starring Jason Statham as a billionaire's head of security who uncovers a conspiracy aboard a cargo ship upon which he is a stowaway. It is directed by Jean-François Richet and written by Lindsay Michel and J. P. Davis. The film also stars Annabelle Wallis, Roland Møller, and…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Jean-François Richet"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Mutiny",
+      "year": "2026",
+      "runtimeMinutes": 95,
+      "director": "Jean-François Richet",
+      "overview": "Mutiny is a 2026 action thriller film starring Jason Statham as a billionaire's head of security who uncovers a conspiracy aboard a cargo ship upon which he is a stowaway. It is directed by Jean-François Richet and written by Lindsay Michel and J. P. Davis. The film also stars Annabelle Wallis, Roland Møller, and…",
+      "language": "English",
+      "url": "https://en.wikipedia.org/wiki/Mutiny_(2026_film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/d3/Mutiny_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "kGZFCUpBUcM",
+        "title": "MUTINY Official Hindi Trailer",
+        "channel": "FWM Studios",
+        "durationSeconds": 56,
+        "score": 120
+      },
+      "description": "#MutinyMovie #Hinditrailer #HindiDubbedMovie \nMutiny (2026) Official Hindi Trailer - Jason Statham\n\nIn MUTINY, after witnessing his billionaire boss’s murder and being framed for the crime, Cole Reed (Jason Statham) boards a cargo ship on a one-man crusade to avenge his boss’ death only to discover an international conspiracy."
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
