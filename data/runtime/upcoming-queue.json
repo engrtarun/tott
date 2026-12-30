@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T02:30:59.141Z",
+  "updatedAt": "2026-12-30T04:16:02.877Z",
   "settings": {
     "autoPrepare": true,
     "autoPublish": true,
@@ -4983,9 +4983,668 @@
       },
       "publishedAt": "2026-12-30T02:30:56.212Z",
       "publishedMovieId": "up-my85ff5linycp7-awaara"
+    },
+    {
+      "id": "up-my9kv9fpbf1t9p-bol-bachchan",
+      "title": "Bol Bachchan",
+      "year": "2012",
+      "description": "Bol Bachchan is a 2012 Indian Hindi-language action comedy film directed by Rohit Shetty and produced by Ajay Devgn and Dhillin Mehta under Ajay Devgn FFilms and Shree Ashtavinayak Cine Vision respectively, with Fox Star Studios serving as distributor and presenter. Based on a script by writers Yunus Sajwal and…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Rohit Shetty",
+      "poster": "/api/artwork/posters/up-my9kv9fpbf1t9p-bol-bachchan.jpg",
+      "trailerVideoId": "sjLETaSbNWo",
+      "movieVideoId": "9oo5HugCfFw",
+      "publishAt": "2026-12-31T02:30:00.000Z",
+      "preparedAt": "2026-12-30T03:30:56.005Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my9kv9fpbf1t9p-bol-bachchan.jpg",
+          "source": "imdb",
+          "note": "official imdb 1280x1764 portrait poster (quality 82/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudfla",
+          "aspectRatio": "portrait",
+          "width": 1280,
+          "height": 1764,
+          "reference": "https://m.media-amazon.com/images/M/MV5BZTdjNDhmYWQtMWQzZi00NmEyLWJiNDAtZWE3MTEzNmIxMWRkXkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "sjLETaSbNWo",
+          "title": "Bol Bachchan Trailer",
+          "channel": "Rohit Shetty Picturez",
+          "durationSeconds": 143,
+          "score": 115
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "9oo5HugCfFw",
+          "title": "Bol Bachchan Full Movie | Ajay Devgn, Abhishek Bachchan, Prachi Desai | Hindi Comedy",
+          "channel": "Star Studios Premiere",
+          "durationSeconds": 8612,
+          "score": 92
+        }
+      }
+    },
+    {
+      "id": "up-my9kv9fpbf1t9p-bhoothnath",
+      "title": "Bhoothnath",
+      "year": "2008",
+      "description": "Bhoothnath (transl. Lord of ghosts) is a 2008 Indian Hindi-language supernatural comedy film written and directed by debutant Vivek Sharma and produced by Ravi Chopra in his final film project before his death. An adaptation of Oscar Wilde's 1887 short story \"The Canterville Ghost\", the film stars Amitabh Bachchan as…",
+      "language": "Hindi",
+      "genre": "Film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Vivek Sharma",
+      "stars": "Amitabh Bachchan, Juhi Chawla, Shah Rukh Khan, Aman Siddiqui, Rajpal Yadav",
+      "poster": "/api/artwork/posters/up-my9kv9fpbf1t9p-bhoothnath.jpg",
+      "trailerVideoId": "GdJ8rg8Em40",
+      "movieVideoId": "7bCva2TK-eM",
+      "publishAt": "2026-12-31T02:30:00.000Z",
+      "preparedAt": "2026-12-30T03:30:56.005Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my9kv9fpbf1t9p-bhoothnath.jpg",
+          "source": "imdb",
+          "note": "official imdb 1039x1500 portrait poster (quality 82/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudfla",
+          "aspectRatio": "portrait",
+          "width": 1039,
+          "height": 1500,
+          "reference": "https://m.media-amazon.com/images/M/MV5BOTQ4NmM4YzEtZGUxNy00MmQ5LTg5NzUtMDJjMGQ3ZWRlYjJiXkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "GdJ8rg8Em40",
+          "title": "Bhoothnath (2008) Amitabh Bachchan ,Juhi Chawla,Shah Rukh Khan,Rajpal Yadav | Official Trailer",
+          "channel": "NH LotPot Comedy ",
+          "durationSeconds": 166,
+          "score": 120
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "7bCva2TK-eM",
+          "title": "Bhoothnath Returns (4K Full Movie) Amitabh Bachchan | Boman Irani | Nitesh Tiwari | Bhushan Kumar",
+          "channel": "T-Series",
+          "durationSeconds": 8690,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-my9kv9fpbf1t9p-tu-hai-meri-kiran",
+      "title": "Tu Hai Meri Kiran",
+      "year": "2026",
+      "description": "Tu Hai Meri Kiran is a 2026 Indian Hindi-language psychological romantic thriller film written and directed by Karan Rawal. Produced by Vishal Rana, Sarvesh Goel, Ashwani Kumar, Manoj Darak, and Nrupal Patel under the banners of Echelon Productions, AND Productions, and PAM Studios, the film stars Sonakshi Sinha and…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Karan Rawal",
+      "poster": "/api/artwork/posters/up-my9kv9fpbf1t9p-tu-hai-meri-kiran.jpg",
+      "trailerVideoId": "_Hmds6apet4",
+      "movieVideoId": "4XEjznmWMmQ",
+      "publishAt": "2026-12-31T02:30:00.000Z",
+      "preparedAt": "2026-12-30T03:30:56.005Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my9kv9fpbf1t9p-tu-hai-meri-kiran.jpg",
+          "source": "imdb",
+          "note": "official imdb 1170x1462 portrait poster (quality 70/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudfla",
+          "aspectRatio": "portrait",
+          "width": 1170,
+          "height": 1462,
+          "reference": "https://m.media-amazon.com/images/M/MV5BYjY0MWI4NzctYjUxZS00MDM3LTkwZGMtZWY0N2IzYjc5NzA0XkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "_Hmds6apet4",
+          "title": "Tu Hai Meri Kiran - Official Trailer | Sonakshi Sinha, Zaheer | Karan Rawal | Vishal Rana | 23rd Oct",
+          "channel": "Saregama Music",
+          "durationSeconds": 136,
+          "score": 130
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "4XEjznmWMmQ",
+          "title": "TU HAI MERI KIRAN (2026) | FULL MOVIE | SONAKSHI SINHA & ZAHEER IQBAL",
+          "channel": "Indian Cinema Tv 002",
+          "durationSeconds": 7366,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-my9kv9fpbf1t9p-tezz",
+      "title": "Tezz ( )",
+      "year": "2012",
+      "description": "Tezz (transl. Fast) is a 2012 Indian Hindi-language action thriller film directed by Priyadarshan. It stars Anil Kapoor, Ajay Devgn, Kangana Ranaut, Zayed Khan, Sameera Reddy and Boman Irani, with Mohanlal in an extended cameo appearance. The film revolves around a team of Asians who place a bomb on a high-speed train…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Priyadarshan",
+      "stars": "Anil Kapoor, Ajay Devgn, Kangana Ranaut, Sameera Reddy, Boman Irani",
+      "poster": "/api/artwork/posters/up-my9kv9fpbf1t9p-tezz.jpg",
+      "trailerVideoId": "uZseJFxnsvE",
+      "movieVideoId": "3t7KWsJ2bY4",
+      "publishAt": "2026-12-31T02:30:00.000Z",
+      "preparedAt": "2026-12-30T03:30:56.005Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my9kv9fpbf1t9p-tezz.jpg",
+          "source": "imdb",
+          "note": "official imdb 1038x1500 portrait poster (quality 82/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudfla",
+          "aspectRatio": "portrait",
+          "width": 1038,
+          "height": 1500,
+          "reference": "https://m.media-amazon.com/images/M/MV5BNTRjNTRmZmUtY2ZhNy00NWM5LWI1YjEtYzI1YzQxMTcxZTRiXkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "uZseJFxnsvE",
+          "title": "Tezz Theatrical Trailer (HD)",
+          "channel": "Venus Movies",
+          "durationSeconds": 165,
+          "score": 115
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "3t7KWsJ2bY4",
+          "title": "Tezz | Hindi Full Movie | Ajay Devgn, Anil Kapoor, Kangana Ranaut, Zayed Khan | Hindi Action Movie",
+          "channel": "Venus Movies",
+          "durationSeconds": 7316,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-my9kv9fpbf1t9p-mutiny",
+      "title": "Mutiny",
+      "year": "2026",
+      "description": "Mutiny is a 2026 action thriller film starring Jason Statham as a billionaire's head of security who uncovers a conspiracy aboard a cargo ship upon which he is a stowaway. It is directed by Jean-François Richet and written by Lindsay Michel and J. P. Davis. The film also stars Annabelle Wallis, Roland Møller, and…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Jean-François Richet",
+      "poster": "/api/artwork/posters/up-my9kv9fpbf1t9p-mutiny.jpg",
+      "trailerVideoId": "kGZFCUpBUcM",
+      "movieVideoId": "QJvRCeNp56U",
+      "publishAt": "2026-12-31T02:30:00.000Z",
+      "preparedAt": "2026-12-30T03:30:56.005Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my9kv9fpbf1t9p-mutiny.jpg",
+          "source": "imdb",
+          "note": "official imdb 2025x3000 portrait poster (quality 82/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudfla",
+          "aspectRatio": "portrait",
+          "width": 2025,
+          "height": 3000,
+          "reference": "https://m.media-amazon.com/images/M/MV5BY2FhN2NlNWMtZDM3OC00MjQzLWEwYzYtMmJhNTY1YmRjZTNmXkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "kGZFCUpBUcM",
+          "title": "MUTINY Official Hindi Trailer",
+          "channel": "FWM Studios",
+          "durationSeconds": 56,
+          "score": 120
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "QJvRCeNp56U",
+          "title": "MUTINY (2026) Hindi Dubbed Full Action Movie | Jason Statham's Most Dangerous Mission Ever",
+          "channel": "NS Digital Media",
+          "durationSeconds": 6522,
+          "score": 92
+        }
+      }
+    },
+    {
+      "id": "up-my9kv9fpbf1t9p-nocturna",
+      "title": "Nocturna",
+      "year": "2007",
+      "description": "Nocturna is a 2007 Spanish animated fantasy film directed by Adrià García and Víctor Maldonado. The film was produced in 2007 by Filmax Animation and AnimaKids Productions.",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Adrià García Víctor Maldonado",
+      "poster": "/api/artwork/posters/up-my9kv9fpbf1t9p-nocturna.jpg",
+      "trailerVideoId": "N5wJW8D6y1U",
+      "movieVideoId": "XM2ybQ28Dqc",
+      "publishAt": "2026-12-31T02:30:00.000Z",
+      "preparedAt": "2026-12-30T03:30:56.005Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my9kv9fpbf1t9p-nocturna.jpg",
+          "source": "imdb",
+          "note": "official imdb 2666x3549 portrait poster (quality 70/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudfla",
+          "aspectRatio": "portrait",
+          "width": 2666,
+          "height": 3549,
+          "reference": "https://m.media-amazon.com/images/M/MV5BOGY2ZDJhMzUtODQwOS00MWE3LTk5ZjgtMTljYjJlYzkwOTcxXkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "N5wJW8D6y1U",
+          "title": "Nocturna US Release Trailer (2014) - Spanish Animated Adventure HD",
+          "channel": "Rotten Tomatoes Indie",
+          "durationSeconds": 64,
+          "score": 105
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "XM2ybQ28Dqc",
+          "title": "Nocturna full movie hindi dubbed | Nocturnal full movie hindi |  2025 | #youtube #youtuber",
+          "channel": "divine@edits",
+          "durationSeconds": 5174,
+          "score": 85
+        }
+      }
+    },
+    {
+      "id": "up-my9kv9fpbf1t9p-rahasya",
+      "title": "Rahasya",
+      "year": "2015",
+      "description": "Rahasya (transl. Mystery) is a 2015 Indian murder mystery film which is directed by Manish Gupta. The film stars Kay Kay Menon, Tisca Chopra, Ashish Vidyarthi, Mita Vashisht and Ashwini Kalsekar. The film is inspired by the 2008 Noida double murder case, which was met with some criticism by Rajesh and Nupur Talwar.…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Manish Gupta",
+      "poster": "/api/artwork/posters/up-my9kv9fpbf1t9p-rahasya.jpg",
+      "trailerVideoId": "zD8MA80GQkM",
+      "movieVideoId": "Zo05bC-eFJ0",
+      "publishAt": "2026-12-31T02:30:00.000Z",
+      "preparedAt": "2026-12-30T03:30:56.005Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my9kv9fpbf1t9p-rahasya.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (264x376)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/5/5a/Rahasya_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "zD8MA80GQkM",
+          "title": "Rahasya - Official Trailer | Kay Kay Menon, Tisca Chopra, Ashish Vidyarthi | In Cinemas Now",
+          "channel": "RaHaSya OfficiaL",
+          "durationSeconds": 125,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "Zo05bC-eFJ0",
+          "title": "Kay Kay Menon की Superhit Murder Mystery | Rahasya (2015) | Hindi Full Movie | Tisca Chopra",
+          "channel": "PlayMovies",
+          "durationSeconds": 7484,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-my9kv9fpbf1t9p-oye-lucky-lucky-oye",
+      "title": "Oye Lucky! Lucky Oye!",
+      "year": "2008",
+      "description": "Oye Lucky! Lucky Oye! is a 2008 Indian Hindi-language crime comedy film starring Abhay Deol, Paresh Rawal, Neetu Chandra, Manu Rishi, Manjot Singh and Archana Puran Singh. It was directed by Dibakar Banerjee. The film won the National Film Award for Best Popular Film. The film is inspired by the real life shenanigans…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Dibakar Banerjee",
+      "stars": "Abhay Deol Paresh Rawal Neetu Chandra",
+      "poster": "/api/artwork/posters/up-my9kv9fpbf1t9p-oye-lucky-lucky-oye.jpg",
+      "trailerVideoId": "Siq5wdFuOt4",
+      "movieVideoId": "_DH1YxZBsgA",
+      "publishAt": "2026-12-31T02:30:00.000Z",
+      "preparedAt": "2026-12-30T03:30:56.005Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-my9kv9fpbf1t9p-oye-lucky-lucky-oye.jpg",
+          "source": "imdb",
+          "note": "official imdb 960x1370 portrait poster (quality 82/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 960,
+          "height": 1370,
+          "reference": "https://m.media-amazon.com/images/M/MV5BNjA1MjM2NTM3MV5BMl5BanBnXkFtZTcwODIyMjk5MQ@@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "Siq5wdFuOt4",
+          "title": "Oye Lucky! Lucky Oye! - Trailer",
+          "channel": "Random Channel",
+          "durationSeconds": 53,
+          "score": 105
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "_DH1YxZBsgA",
+          "title": "Oye Lucky Lucky Oye Full Movie | Abhay Deol, Neetu Chandra | Bollywood Crime Comedy | 4K Movie",
+          "channel": "Star Studios",
+          "durationSeconds": 7126,
+          "score": 100
+        }
+      }
     }
   ],
   "runs": [
+    {
+      "id": "my9kv9fp-b2b89a",
+      "kind": "prepare",
+      "startedAt": "2026-12-30T03:30:56.005Z",
+      "finishedAt": "2026-12-30T04:16:00.630Z",
+      "trigger": "cron",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "targetPublishAt": "2026-12-31T02:30:00.000Z",
+      "status": "ok",
+      "summary": {
+        "requested": 8,
+        "proposed": 72,
+        "accepted": 8,
+        "rejected": 35,
+        "published": 0,
+        "failed": 0
+      },
+      "items": [
+        {
+          "title": "The Dark Knight",
+          "year": "2008",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie -Ev5LREraLA: upload description contains review/explainer/commentary markers; runtime 132m is 87% of the verified 152m film runtime",
+          "trailerVideoId": "EXeTwQWrcwY",
+          "failures": [
+            "movie -Ev5LREraLA: upload description contains review/explainer/commentary markers; runtime 132m is 87% of the verified 152m film runtime",
+            "movie N0vqK5H10eY: upload title has no explicit Full Movie marker; runtime 1m is too short for a feature film (>=45m required); runtime 1m is 0% of the verified 152m film runtime; too short to be a full movie",
+            "movie jR43S-d8QB4: upload description contains review/explainer/commentary markers; no Hindi title/description/audio signal for English / English pick",
+            "movie NM7Um5lensU: runtime 130m is 85% of the verified 152m film runtime; no Hindi title/description/audio signal for English / English pick",
+            "movie vmBsav7JfbQ: runtime 94m is 62% of the verified 152m film runtime; no Hindi title/description/audio signal for English / English pick"
+          ]
+        },
+        {
+          "title": "The Godfather",
+          "year": "1972",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie ycycsAggOB8: runtime 147m is 84% of the verified 175m film runtime; title is missing \"The Godfather\"",
+          "trailerVideoId": "1x0GpEZnwa8",
+          "failures": [
+            "movie ycycsAggOB8: runtime 147m is 84% of the verified 175m film runtime; title is missing \"The Godfather\"",
+            "movie 8Khh5G0DMow: runtime 237m is 136% of the verified 175m film runtime; no Hindi title/description/audio signal for English / English pick",
+            "movie _xDGFTy03Gw: runtime 237m is 136% of the verified 175m film runtime",
+            "movie xzviyuMbrew: upload title has no explicit Full Movie marker; runtime 5m is too short for a feature film (>=45m required); runtime 5m is 3% of the verified 175m film runtime; too short to be a full movie",
+            "movie tjlYcN73sQ4: upload title has no explicit Full Movie marker; runtime 70m is 40% of the verified 175m film runtime",
+            "movie LlM_VLIpMkc: upload title has no explicit Full Movie marker; runtime 12m is too short for a feature film (>=45m required); runtime 12m is 7% of the verified 175m film runtime; no Hindi title/description/audio signal for English / English pick",
+            "movie QjWoEKCqk1U: runtime 142m is 81% of the verified 175m film runtime; no Hindi title/description/audio signal for English / English pick; title is missing \"The Godfather\"",
+            "movie P4DYs6hl1m0: runtime 237m is 136% of the verified 175m film runtime"
+          ]
+        },
+        {
+          "title": "Pulp Fiction",
+          "year": "1994",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie CulAEgzr7sE: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for English / English pick",
+          "trailerVideoId": "s7EdQ4FqbhY",
+          "failures": [
+            "movie CulAEgzr7sE: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for English / English pick",
+            "movie L_oLxNvfW6s: upload title has no explicit Full Movie marker; runtime 8m is too short for a feature film (>=45m required); runtime 8m is 5% of the verified 154m film runtime; no Hindi title/description/audio signal for English / English pick",
+            "movie pKH12ieoivc: upload title has no explicit Full Movie marker; runtime 1m is too short for a feature film (>=45m required); runtime 1m is 0% of the verified 154m film runtime; no Hindi title/description/audio signal for English / English pick",
+            "movie EnlHl3ORpBg: upload title has no explicit Full Movie marker; runtime 1m is too short for a feature film (>=45m required); runtime 1m is 1% of the verified 154m film runtime; no Hindi title/description/audio signal for English / English pick",
+            "movie fgNriYo-eqQ: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for English / English pick",
+            "movie yOZB6mNqhuA: upload title has no explicit Full Movie marker; runtime 10m is too short for a feature film (>=45m required); runtime 10m is 6% of the verified 154m film runtime; no Hindi title/description/audio signal for English / English pick"
+          ]
+        },
+        {
+          "title": "The Silence of the Lambs",
+          "year": "1991",
+          "action": "rejected",
+          "reason": "Web check failed: release year mismatch: planner said 1991, web says 1988 (wikipedia-en)",
+          "failures": [
+            "release year mismatch: planner said 1991, web says 1988 (wikipedia-en)"
+          ]
+        },
+        {
+          "title": "Saving Private Ryan",
+          "year": "1998",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie QTixHlqct3o: upload title has no explicit Full Movie marker; runtime 4m is too short for a feature film (>=45m required); runtime 4m is 2% of the verified 170m film runtime; too short to be a full movie",
+          "trailerVideoId": "9CiW_DgxCnQ",
+          "failures": [
+            "movie QTixHlqct3o: upload title has no explicit Full Movie marker; runtime 4m is too short for a feature film (>=45m required); runtime 4m is 2% of the verified 170m film runtime; too short to be a full movie",
+            "movie KI4Hars2Eiw: upload title has no explicit Full Movie marker; runtime 1m is too short for a feature film (>=45m required); runtime 1m is 0% of the verified 170m film runtime; too short to be a full movie",
+            "movie hvAL_RMwWfE: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for English / English pick",
+            "movie wHUV5h3lIpU: upload title has no explicit Full Movie marker; runtime 112m is 66% of the verified 170m film runtime; no Hindi title/description/audio signal for English / English pick",
+            "movie hde7OVJKdgg: upload title has no explicit Full Movie marker; runtime 2m is too short for a feature film (>=45m required); runtime 2m is 1% of the verified 170m film runtime; no Hindi title/description/audio signal for English / English pick",
+            "movie rvwsdDRyXPw: upload title has no explicit Full Movie marker; runtime 8m is too short for a feature film (>=45m required); runtime 8m is 5% of the verified 170m film runtime; no Hindi title/description/audio signal for English / English pick",
+            "movie tY7QYFP_cXI: upload title has no explicit Full Movie marker; runtime 6m is too short for a feature film (>=45m required); runtime 6m is 3% of the verified 170m film runtime; no Hindi title/description/audio signal for English / English pick"
+          ]
+        },
+        {
+          "title": "Schindler's List",
+          "year": "1993",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie eeI3bkDFOKE: upload title has no explicit Full Movie marker; upload title looks like a \"Recap\" clip, not the full movie; upload description contains review/explainer/commentary markers; runtime 119m is 61% of the verified 195m film runtime",
+          "trailerVideoId": "gG22XNhtnoY",
+          "failures": [
+            "movie eeI3bkDFOKE: upload title has no explicit Full Movie marker; upload title looks like a \"Recap\" clip, not the full movie; upload description contains review/explainer/commentary markers; runtime 119m is 61% of the verified 195m film runtime",
+            "movie xKg9L4MnyXA: upload title has no explicit Full Movie marker; runtime 16m is too short for a feature film (>=45m required); runtime 16m is 8% of the verified 195m film runtime; no Hindi title/description/audio signal for English / English pick",
+            "movie MvLvXROoM-4: upload title has no explicit Full Movie marker; runtime 5m is too short for a feature film (>=45m required); runtime 5m is 3% of the verified 195m film runtime; no Hindi title/description/audio signal for English / English pick",
+            "movie SNihufb74is: upload title has no explicit Full Movie marker; upload description contains review/explainer/commentary markers; runtime 22m is too short for a feature film (>=45m required); runtime 22m is 11% of the verified 195m film runtime",
+            "movie TrJy7kl5r-U: upload title has no explicit Full Movie marker; upload title looks like a \"Analysis\" clip, not the full movie; upload description contains review/explainer/commentary markers; runtime 14m is too short for a feature film (>=45m required)",
+            "movie 3NMUV9u5LbA: upload title has no explicit Full Movie marker; upload title looks like a \"Explanation\" clip, not the full movie; upload description contains review/explainer/commentary markers; runtime 30m is too short for a feature film (>=45m required)",
+            "movie W9vj2Wf57rQ: upload title has no explicit Full Movie marker; runtime 5m is too short for a feature film (>=45m required); runtime 5m is 3% of the verified 195m film runtime; no Hindi title/description/audio signal for English / English pick"
+          ]
+        },
+        {
+          "title": "The Green Mile",
+          "year": "1999",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie cJhiYyR_ZYI: runtime 27m is too short for a feature film (>=45m required); runtime 27m is 14% of the verified 189m film runtime",
+          "trailerVideoId": "Ki4haFrqSrw",
+          "failures": [
+            "movie cJhiYyR_ZYI: runtime 27m is too short for a feature film (>=45m required); runtime 27m is 14% of the verified 189m film runtime",
+            "movie 9U-gMCLI1gs: upload title looks like a \"Analysis\" clip, not the full movie; upload description admits it is not the full movie (\"movie review\"); runtime 134m is 71% of the verified 189m film runtime; no Hindi title/description/audio signal for English / English pick",
+            "movie CmxArNBJHFQ: upload title has no explicit Full Movie marker; runtime 5m is too short for a feature film (>=45m required); runtime 5m is 3% of the verified 189m film runtime; no Hindi title/description/audio signal for English / English pick",
+            "movie tGHQXwJjJZY: upload title has no explicit Full Movie marker; runtime 10m is too short for a feature film (>=45m required); runtime 10m is 5% of the verified 189m film runtime; no Hindi title/description/audio signal for English / English pick",
+            "movie JdX8pCQhapU: runtime 114m is 60% of the verified 189m film runtime; no Hindi title/description/audio signal for English / English pick",
+            "movie xoM0S-W2yeg: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for English / English pick",
+            "movie Hlfs8fRPBNo: upload title has no explicit Full Movie marker; runtime 21m is too short for a feature film (>=45m required); runtime 21m is 11% of the verified 189m film runtime; no Hindi title/description/audio signal for English / English pick"
+          ]
+        },
+        {
+          "title": "The Departed",
+          "year": "2006",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie Bt08rec_YCI: runtime 113m is 75% of the verified 151m film runtime; no Hindi title/description/audio signal for English / English pick",
+          "trailerVideoId": "iojhqm0JTW4",
+          "failures": [
+            "movie Bt08rec_YCI: runtime 113m is 75% of the verified 151m film runtime; no Hindi title/description/audio signal for English / English pick",
+            "movie kFvpVAq-Mfw: runtime 100m is 66% of the verified 151m film runtime; no Hindi title/description/audio signal for English / English pick",
+            "movie 37PCH4HQgfc: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for English / English pick",
+            "movie AzeqPmgp8_o: upload title has no explicit Full Movie marker; runtime 5m is too short for a feature film (>=45m required); runtime 5m is 3% of the verified 151m film runtime; no Hindi title/description/audio signal for English / English pick",
+            "movie 6iz7k_tIdEY: upload title has no explicit Full Movie marker; runtime 1m is too short for a feature film (>=45m required); runtime 1m is 1% of the verified 151m film runtime; no Hindi title/description/audio signal for English / English pick",
+            "movie kIsyHKsjftY: upload title has no explicit Full Movie marker; runtime 5m is too short for a feature film (>=45m required); runtime 5m is 3% of the verified 151m film runtime; no Hindi title/description/audio signal for English / English pick"
+          ]
+        },
+        {
+          "title": "DULQUER SALMAAN South New",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"DULQUER SALMAAN South New\" on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"DULQUER SALMAAN South New\" on Wikipedia"
+          ]
+        },
+        {
+          "title": "First Love",
+          "year": "1977",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie cL-G9sQ7zig: upload title has no explicit Full Movie marker; runtime 19m is too short for a feature film (>=45m required); runtime 19m is 21% of the verified 91m film runtime; too short to be a full movie",
+          "trailerVideoId": "N124oNdYQ2Y",
+          "failures": [
+            "movie cL-G9sQ7zig: upload title has no explicit Full Movie marker; runtime 19m is too short for a feature film (>=45m required); runtime 19m is 21% of the verified 91m film runtime; too short to be a full movie",
+            "movie gMCmXAIThGc: upload title has no explicit Full Movie marker; runtime 1m is too short for a feature film (>=45m required); runtime 1m is 1% of the verified 91m film runtime; no Hindi title/description/audio signal for Korean / English pick",
+            "movie prWEtfo4JBw: runtime 115m is 127% of the verified 91m film runtime",
+            "movie SrvLb03AXok: upload description contains review/explainer/commentary markers; runtime 164m is 180% of the verified 91m film runtime",
+            "movie kG3Kx4PtjfM: runtime 206m is 226% of the verified 91m film runtime",
+            "movie ktel1slgoUk: no Hindi title/description/audio signal for Korean / English pick",
+            "movie qsy9dGkUQs8: runtime 117m is 129% of the verified 91m film runtime; no Hindi title/description/audio signal for Korean / English pick",
+            "movie yAml_S96FKg: no Hindi title/description/audio signal for Korean / English pick"
+          ]
+        },
+        {
+          "title": "Fatal Encounter",
+          "year": "2026",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Fatal Encounter\" (2026) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Fatal Encounter\" (2026) on Wikipedia"
+          ]
+        },
+        {
+          "title": "Dilwale Raja ( )",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Dilwale Raja ( )\" on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Dilwale Raja ( )\" on Wikipedia"
+          ]
+        },
+        {
+          "title": "Hollywood Sci-Fi Thriller",
+          "year": "2016",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Hollywood Sci-Fi Thriller\" (2016) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Hollywood Sci-Fi Thriller\" (2016) on Wikipedia"
+          ]
+        },
+        {
+          "title": "Ek Hi Raasta { }",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Ek Hi Raasta { }\" on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Ek Hi Raasta { }\" on Wikipedia"
+          ]
+        },
+        {
+          "title": "-70° ICE AGE",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"-70° ICE AGE\" on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"-70° ICE AGE\" on Wikipedia"
+          ]
+        },
+        {
+          "title": "Tere Naal Love Ho Gaya 2012",
+          "year": "2012",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Tere Naal Love Ho Gaya 2012\" (2012) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Tere Naal Love Ho Gaya 2012\" (2012) on Wikipedia"
+          ]
+        },
+        {
+          "title": "City of Zombie",
+          "year": "2026",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"City of Zombie\" (2026) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"City of Zombie\" (2026) on Wikipedia"
+          ]
+        },
+        {
+          "title": "Rowdy Ka Badla",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Rowdy Ka Badla\" on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Rowdy Ka Badla\" on Wikipedia"
+          ]
+        },
+        {
+          "title": "Bol Bachchan",
+          "year": "2012",
+          "action": "scheduled",
+          "reason": "Verified official portrait fallback poster (imdb 1280x1764), trailer (score 115) and free/embeddable full movie (144m, score 92)",
+          "poster": "/api/artwork/posters/up-my9kv9fpbf1t9p-bol-bachchan.jpg",
+          "trailerVideoId": "sjLETaSbNWo",
+          "movieVideoId": "9oo5HugCfFw"
+        },
+        {
+          "title": "Sridevi, Adil Hussain, Mehdi Nebbou",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Sridevi, Adil Hussain, Mehdi Nebbou\" on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Sridevi, Adil Hussain, Mehdi Nebbou\" on Wikipedia"
+          ]
+        }
+      ]
+    },
     {
       "id": "my9iq3tg-un7kjt",
       "kind": "publish",
@@ -9660,248 +10319,6 @@
             "movie search failed: YouTube search API returned 429",
             "movie search failed: YouTube search API returned 429",
             "movie search failed: YouTube search API returned 429"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "mxt7zopc-rm0hnw",
-      "kind": "prepare",
-      "startedAt": "2026-12-18T16:46:08.592Z",
-      "finishedAt": "2026-12-18T16:55:47.737Z",
-      "trigger": "workflow-dispatch",
-      "provider": "groq",
-      "model": "openai/gpt-oss-120b",
-      "targetPublishAt": "2026-12-19T02:30:00.000Z",
-      "status": "error",
-      "summary": {
-        "requested": 8,
-        "proposed": 56,
-        "accepted": 0,
-        "rejected": 56,
-        "published": 0,
-        "failed": 0
-      },
-      "providerError": "No proposed title passed free/embeddable trailer + movie + 9:16 poster verification.",
-      "items": [
-        {
-          "title": "Khosla Ka Ghosla!",
-          "year": "2006",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer gz00gYCzkMU: title does not identify a trailer",
-          "failures": [
-            "trailer gz00gYCzkMU: title does not identify a trailer",
-            "trailer K-hKGz73hBI: title does not identify a trailer; duration is too long to be a trailer",
-            "trailer gHnOE-33SC0: title does not identify a trailer"
-          ]
-        },
-        {
-          "title": "The Man from Nowhere",
-          "year": "2010",
-          "action": "rejected",
-          "reason": "Full movie not verified: movie 6XRW3rp18Ek: upload title has no explicit Full Movie marker; runtime 84m is 70% of the verified 119m film runtime",
-          "trailerVideoId": "38rPoGSr19U",
-          "failures": [
-            "movie 6XRW3rp18Ek: upload title has no explicit Full Movie marker; runtime 84m is 70% of the verified 119m film runtime",
-            "movie eDL7LO9meHw: upload title has no explicit Full Movie marker; runtime 0m is too short for a feature film (>=45m required); runtime 0m is 0% of the verified 119m film runtime; no Hindi title/description/audio signal for Korean pick",
-            "movie sy_-I-BjE28: upload title has no explicit Full Movie marker; runtime 80m is 67% of the verified 119m film runtime; no Hindi title/description/audio signal for Korean pick",
-            "movie EtshSgOGvng: upload title has no explicit Full Movie marker; runtime 1m is too short for a feature film (>=45m required); runtime 1m is 1% of the verified 119m film runtime; no Hindi title/description/audio signal for Korean pick",
-            "movie Z43b_lSnxWg: upload title has no explicit Full Movie marker; runtime 80m is 67% of the verified 119m film runtime; no Hindi title/description/audio signal for Korean pick",
-            "movie PioZh6-2E1s: upload title has no explicit Full Movie marker; runtime 80m is 67% of the verified 119m film runtime; no Hindi title/description/audio signal for Korean pick"
-          ]
-        },
-        {
-          "title": "Memento",
-          "year": "2000",
-          "action": "rejected",
-          "reason": "Asset gate rejected: youtube: poster URL returned HTTP 404; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 480x360 ref (quality 32): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; pos",
-          "trailerVideoId": "Iyulw47FngE",
-          "movieVideoId": "z6dZsYAKPqw",
-          "failures": [
-            "youtube: poster URL returned HTTP 404; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 480x360 ref (quality 32): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}",
-            "poster URL is missing or not a safe https/local path"
-          ]
-        },
-        {
-          "title": "Pather Panchali",
-          "year": "1955",
-          "action": "rejected",
-          "reason": "Full movie not verified: movie f2B7dpPFuiY: no Hindi title/description/audio signal for Bengali pick",
-          "trailerVideoId": "KNvVucYbSHE",
-          "failures": [
-            "movie f2B7dpPFuiY: no Hindi title/description/audio signal for Bengali pick",
-            "movie 7s67L5HGw3I: no Hindi title/description/audio signal for Bengali pick",
-            "movie 5p3DYBU817I: upload title has no explicit Full Movie marker; runtime 101m is 80% of the verified 126m film runtime; no Hindi title/description/audio signal for Bengali pick",
-            "movie TMKENd6_JY8: upload title has no explicit Full Movie marker",
-            "movie MaXwGl0saPE: no Hindi title/description/audio signal for Bengali pick",
-            "movie D41F3hWiAI0: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for Bengali pick"
-          ]
-        },
-        {
-          "title": "Bhaag Milkha Bhaag",
-          "year": "2013",
-          "action": "rejected",
-          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Bhaag Milkha Bhaag\" (2013) on Wikipedia",
-          "failures": [
-            "not verified on Wikipedia/OMDb: no film page matched \"Bhaag Milkha Bhaag\" (2013) on Wikipedia"
-          ]
-        },
-        {
-          "title": "The Secret of Kells",
-          "year": "2009",
-          "action": "rejected",
-          "reason": "Full movie not verified: movie Q7m1E0l-SZg: upload title has no explicit Full Movie marker; runtime 1m is too short for a feature film (>=45m required); runtime 1m is 1% of the verified 79m film runtime; no Hindi title/description/audio signal for English pick",
-          "trailerVideoId": "tMPhHTtKZ8Q",
-          "failures": [
-            "movie Q7m1E0l-SZg: upload title has no explicit Full Movie marker; runtime 1m is too short for a feature film (>=45m required); runtime 1m is 1% of the verified 79m film runtime; no Hindi title/description/audio signal for English pick",
-            "movie Gmt_taKOMwg: no Hindi title/description/audio signal for English pick",
-            "movie z5ZZHY0M2nc: upload title has no explicit Full Movie marker; runtime 0m is too short for a feature film (>=45m required); runtime 0m is 0% of the verified 79m film runtime; no Hindi title/description/audio signal for English pick",
-            "movie X-LEh3h8y78: no Hindi title/description/audio signal for English pick",
-            "movie uij1NkvLgm0: no Hindi title/description/audio signal for English pick"
-          ]
-        },
-        {
-          "title": "Sairat",
-          "year": "2016",
-          "action": "rejected",
-          "reason": "Asset gate rejected: youtube: poster URL returned HTTP 404; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 480x360 ref (quality 32): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; pos",
-          "trailerVideoId": "iShPI_JF524",
-          "movieVideoId": "1L0fecLWCg8",
-          "failures": [
-            "youtube: poster URL returned HTTP 404; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 480x360 ref (quality 32): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}",
-            "poster URL is missing or not a safe https/local path"
-          ]
-        },
-        {
-          "title": "Kahaani",
-          "year": "2012",
-          "action": "rejected",
-          "reason": "Full movie not verified: movie 24ncnM_darE: upload title looks like a \"Explanation\" clip, not the full movie; upload description admits it is not the full movie (\"movie review\"); runtime 164m is 134% of the verified 122m film runtime",
-          "trailerVideoId": "rsjamVgPoI8",
-          "failures": [
-            "movie 24ncnM_darE: upload title looks like a \"Explanation\" clip, not the full movie; upload description admits it is not the full movie (\"movie review\"); runtime 164m is 134% of the verified 122m film runtime",
-            "movie NL2Nt4EldsY: upload title has no explicit Full Movie marker; runtime 7m is too short for a feature film (>=45m required); runtime 7m is 6% of the verified 122m film runtime; too short to be a full movie",
-            "movie klPZXABLIAg: upload title has no explicit Full Movie marker; runtime 1m is too short for a feature film (>=45m required); runtime 1m is 1% of the verified 122m film runtime; too short to be a full movie"
-          ]
-        },
-        {
-          "title": "Bagheera",
-          "year": "2023",
-          "action": "rejected",
-          "reason": "Asset gate rejected: youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; poster URL is missing or not a safe https",
-          "trailerVideoId": "CEfYokG1SF8",
-          "movieVideoId": "0EnewzqSDnU",
-          "failures": [
-            "youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}",
-            "poster URL is missing or not a safe https/local path"
-          ]
-        },
-        {
-          "title": "SPIDER-MAN &quot; New Hollywood",
-          "year": "2026",
-          "action": "rejected",
-          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"SPIDER-MAN &quot; New Hollywood\" (2026) on Wikipedia",
-          "failures": [
-            "not verified on Wikipedia/OMDb: no film page matched \"SPIDER-MAN &quot; New Hollywood\" (2026) on Wikipedia"
-          ]
-        },
-        {
-          "title": "Bhooth Bangla",
-          "year": "2026",
-          "action": "rejected",
-          "reason": "Asset gate rejected: youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; poster URL is missing or not a safe https",
-          "trailerVideoId": "XW1RkKiRnsg",
-          "movieVideoId": "cYMCfaAH3GM",
-          "failures": [
-            "youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}",
-            "poster URL is missing or not a safe https/local path"
-          ]
-        },
-        {
-          "title": "Black Adam",
-          "year": "2026",
-          "action": "rejected",
-          "reason": "Web check failed: release year mismatch: planner said 2026, web says 2022 (wikipedia-en)",
-          "failures": [
-            "release year mismatch: planner said 2026, web says 2022 (wikipedia-en)"
-          ]
-        },
-        {
-          "title": "Mehmaan",
-          "year": "1973",
-          "action": "rejected",
-          "reason": "Asset gate rejected: youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; poster URL is missing or not a safe https",
-          "trailerVideoId": "UQ7tA0Ethn8",
-          "movieVideoId": "ygTk7LfBlvI",
-          "failures": [
-            "youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}",
-            "poster URL is missing or not a safe https/local path"
-          ]
-        },
-        {
-          "title": "New Released Hindi",
-          "year": "2026",
-          "action": "rejected",
-          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"New Released Hindi\" (2026) on Wikipedia",
-          "failures": [
-            "not verified on Wikipedia/OMDb: no film page matched \"New Released Hindi\" (2026) on Wikipedia"
-          ]
-        },
-        {
-          "title": "Valley No.1",
-          "year": "2026",
-          "action": "rejected",
-          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Valley No.1\" (2026) on Wikipedia",
-          "failures": [
-            "not verified on Wikipedia/OMDb: no film page matched \"Valley No.1\" (2026) on Wikipedia"
-          ]
-        },
-        {
-          "title": "New Hindi Movie : Scam",
-          "action": "rejected",
-          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"New Hindi Movie : Scam\" on Wikipedia",
-          "failures": [
-            "not verified on Wikipedia/OMDb: no film page matched \"New Hindi Movie : Scam\" on Wikipedia"
-          ]
-        },
-        {
-          "title": "Fighter",
-          "year": "2010",
-          "action": "rejected",
-          "reason": "Asset gate rejected: youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; poster URL is missing or not a safe https",
-          "trailerVideoId": "VhpX41osHLU",
-          "movieVideoId": "WdHGqLnAqCk",
-          "failures": [
-            "youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is blocked by Qwen risk control.\",\"type\":\"authentication_error\"}}",
-            "poster URL is missing or not a safe https/local path"
-          ]
-        },
-        {
-          "title": "Pawan Kalyan&#39;s New South Indian Action Movie 2026",
-          "year": "2026",
-          "action": "rejected",
-          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Pawan Kalyan&#39;s New South Indian Action Movie 2026\" (2026) on Wikipedia",
-          "failures": [
-            "not verified on Wikipedia/OMDb: no film page matched \"Pawan Kalyan&#39;s New South Indian Action Movie 2026\" (2026) on Wikipedia"
-          ]
-        },
-        {
-          "title": "Magadheera 2",
-          "year": "2025",
-          "action": "rejected",
-          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Magadheera 2\" (2025) on Wikipedia",
-          "failures": [
-            "not verified on Wikipedia/OMDb: no film page matched \"Magadheera 2\" (2025) on Wikipedia"
-          ]
-        },
-        {
-          "title": "Lucky Baskhar Hindi",
-          "year": "2024",
-          "action": "rejected",
-          "reason": "Full movie not verified: no matching full movie found on YouTube",
-          "trailerVideoId": "w8EDX5KqFLg",
-          "failures": [
-            "no matching full movie found on YouTube"
           ]
         }
       ]
