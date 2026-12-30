@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-30T03:30:56.005Z",
   "now": "2026-12-30T03:30:56.005Z",
-  "updatedAt": "2026-12-30T03:31:51.240Z",
-  "expiresAt": "2026-12-30T03:51:51.240Z",
+  "updatedAt": "2026-12-30T03:31:53.744Z",
+  "expiresAt": "2026-12-30T03:51:53.744Z",
   "targetPublishAt": "2026-12-31T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 40,
       "accepted": 0,
-      "rejected": 10,
+      "rejected": 11,
       "published": 0,
       "failed": 0
     },
@@ -172,22 +172,20 @@
           "movie yAml_S96FKg: no Hindi title/description/audio signal for Korean / English pick"
         ],
         "trailerVideoId": "N124oNdYQ2Y"
+      },
+      {
+        "title": "Fatal Encounter",
+        "year": "2026",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Fatal Encounter\" (2026) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Fatal Encounter\" (2026) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Fatal Encounter",
-      "year": "2026",
-      "description": "",
-      "language": "English",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Hollywood"
-      ]
-    },
     {
       "title": "Dilwale Raja ( )",
       "year": "",
@@ -1256,7 +1254,8 @@
     "thegreenmile",
     "thedeparted",
     "dulquersalmaansouthnew",
-    "firstlove"
+    "firstlove",
+    "fatalencounter"
   ],
   "accepted": [],
   "usedVideoIds": [
