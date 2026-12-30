@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-30T03:30:56.005Z",
   "now": "2026-12-30T03:30:56.005Z",
-  "updatedAt": "2026-12-30T03:31:29.681Z",
-  "expiresAt": "2026-12-30T03:51:29.681Z",
+  "updatedAt": "2026-12-30T03:31:31.775Z",
+  "expiresAt": "2026-12-30T03:51:31.775Z",
   "targetPublishAt": "2026-12-31T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 0,
       "accepted": 0,
-      "rejected": 6,
+      "rejected": 7,
       "published": 0,
       "failed": 0
     },
@@ -116,6 +116,22 @@
           "movie W9vj2Wf57rQ: upload title has no explicit Full Movie marker; runtime 5m is too short for a feature film (>=45m required); runtime 5m is 3% of the verified 195m film runtime; no Hindi title/description/audio signal for English / English pick"
         ],
         "trailerVideoId": "gG22XNhtnoY"
+      },
+      {
+        "title": "The Green Mile",
+        "year": "1999",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie cJhiYyR_ZYI: runtime 27m is too short for a feature film (>=45m required); runtime 27m is 14% of the verified 189m film runtime",
+        "failures": [
+          "movie cJhiYyR_ZYI: runtime 27m is too short for a feature film (>=45m required); runtime 27m is 14% of the verified 189m film runtime",
+          "movie 9U-gMCLI1gs: upload title looks like a \"Analysis\" clip, not the full movie; upload description admits it is not the full movie (\"movie review\"); runtime 134m is 71% of the verified 189m film runtime; no Hindi title/description/audio signal for English / English pick",
+          "movie CmxArNBJHFQ: upload title has no explicit Full Movie marker; runtime 5m is too short for a feature film (>=45m required); runtime 5m is 3% of the verified 189m film runtime; no Hindi title/description/audio signal for English / English pick",
+          "movie tGHQXwJjJZY: upload title has no explicit Full Movie marker; runtime 10m is too short for a feature film (>=45m required); runtime 10m is 5% of the verified 189m film runtime; no Hindi title/description/audio signal for English / English pick",
+          "movie JdX8pCQhapU: runtime 114m is 60% of the verified 189m film runtime; no Hindi title/description/audio signal for English / English pick",
+          "movie xoM0S-W2yeg: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for English / English pick",
+          "movie Hlfs8fRPBNo: upload title has no explicit Full Movie marker; runtime 21m is too short for a feature film (>=45m required); runtime 21m is 11% of the verified 189m film runtime; no Hindi title/description/audio signal for English / English pick"
+        ],
+        "trailerVideoId": "Ki4haFrqSrw"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1094,56 +1110,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "The Green Mile",
-      "year": "1999",
-      "description": "A death‑row guard discovers a gentle giant inmate with a miraculous healing gift.",
-      "language": "English",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Frank Darabont",
-      "stars": "Tom Hanks, Michael Clarke Duncan"
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "The Green Mile",
-      "year": "1999",
-      "description": "The Green Mile is a 1999 American epic fantasy drama film written and directed by Frank Darabont and based on the 1996 novel by Stephen King. It stars Tom Hanks as a death row correctional officer during the Great Depression who witnesses supernatural events following the arrival of an enigmatic convict (Michael…",
-      "language": "English",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Frank Darabont",
-      "stars": "Tom Hanks, Michael Clarke Duncan"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "The Green Mile",
-      "year": "1999",
-      "runtimeMinutes": 189,
-      "director": "Frank Darabont",
-      "overview": "The Green Mile is a 1999 American epic fantasy drama film written and directed by Frank Darabont and based on the 1996 novel by Stephen King. It stars Tom Hanks as a death row correctional officer during the Great Depression who witnesses supernatural events following the arrival of an enigmatic convict (Michael Clarke…",
-      "language": "English",
-      "url": "https://en.wikipedia.org/wiki/The_Green_Mile_(film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/e/e2/The_Green_Mile_%28movie_poster%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "Ki4haFrqSrw",
-        "title": "The Green Mile (1999) Official Trailer - Tom Hanks Movie HD",
-        "channel": "Rotten Tomatoes Classic Trailers",
-        "durationSeconds": 140,
-        "score": 110
-      },
-      "description": "The Green Mile (1999) Official Trailer - Tom Hanks Movie HD\nSubscribe to CLASSIC TRAILERS: http://bit.ly/1u43jDe\nSubscribe to TRAILERS: http://bit.ly/sxaw6h\nSubscribe to COMING SOON: http://bit.ly/H2vZUn\nLike us on FACEBOOK: http://bit.ly/1QyRMsE\nFollow us on TWITTER: http://bit.ly/1ghOWmt\n\nThe lives of guards on Death Row are affected by one of their charges: a black man accused of child murder and rape, yet who has a mysterious gift.\n\nWelcome to the Fandango MOVIECLIPS Trailer Vault Channel. W"
-    }
-  },
+  "pending": null,
   "phase": "candidates"
 }
