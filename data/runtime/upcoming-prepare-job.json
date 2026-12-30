@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-30T03:30:56.005Z",
   "now": "2026-12-30T03:30:56.005Z",
-  "updatedAt": "2026-12-30T03:50:29.660Z",
-  "expiresAt": "2026-12-30T04:10:29.660Z",
+  "updatedAt": "2026-12-30T03:50:49.279Z",
+  "expiresAt": "2026-12-30T04:10:49.279Z",
   "targetPublishAt": "2026-12-31T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1745,7 +1745,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Nocturna",
       "year": "2007",
@@ -1777,7 +1777,19 @@
         "score": 105
       },
       "description": "Subscribe to TRAILERS: http://bit.ly/sxaw6h\nSubscribe to COMING SOON: http://bit.ly/H2vZUn\nSubscribe to INDIE & FILM FESTIVALS: http://bit.ly/1wbkfYg\nLike us on FACEBOOK: http://goo.gl/dHs73\nFollow us on TWITTER: http://bit.ly/1ghOWmt\nNocturna US Release Trailer (2014) - Spanish Animated Adventure HD\n\n\nAn orphan boy named Tim is afraid of the dark. However when the stars start going out in the sky he finds himself exploring the world of the night his new friend, the cat Shepard, to find out why."
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "XM2ybQ28Dqc",
+        "title": "Nocturna full movie hindi dubbed | Nocturnal full movie hindi |  2025 | #youtube #youtuber",
+        "channel": "divine@edits",
+        "durationSeconds": 5174,
+        "score": 85
+      },
+      "minutes": 86
+    },
+    "itemId": "up-my9kv9fpbf1t9p-nocturna"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
