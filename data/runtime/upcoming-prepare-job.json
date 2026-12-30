@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-30T03:30:56.005Z",
   "now": "2026-12-30T03:30:56.005Z",
-  "updatedAt": "2026-12-30T03:32:09.276Z",
-  "expiresAt": "2026-12-30T03:52:09.276Z",
+  "updatedAt": "2026-12-30T03:32:11.174Z",
+  "expiresAt": "2026-12-30T03:52:11.174Z",
   "targetPublishAt": "2026-12-31T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -245,15 +245,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Bol Bachchan",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Sridevi, Adil Hussain, Mehdi Nebbou",
       "year": "",
@@ -1252,7 +1243,8 @@
     "70iceage",
     "terenaallovehogaya2012",
     "cityofzombie",
-    "rowdykabadla"
+    "rowdykabadla",
+    "bolbachchan"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1446,6 +1438,49 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Bol Bachchan",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Bol Bachchan",
+      "year": "2012",
+      "description": "Bol Bachchan is a 2012 Indian Hindi-language action comedy film directed by Rohit Shetty and produced by Ajay Devgn and Dhillin Mehta under Ajay Devgn FFilms and Shree Ashtavinayak Cine Vision respectively, with Fox Star Studios serving as distributor and presenter. Based on a script by writers Yunus Sajwal and…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Rohit Shetty"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Bol Bachchan",
+      "year": "2012",
+      "runtimeMinutes": 155,
+      "director": "Rohit Shetty",
+      "overview": "Bol Bachchan is a 2012 Indian Hindi-language action comedy film directed by Rohit Shetty and produced by Ajay Devgn and Dhillin Mehta under Ajay Devgn FFilms and Shree Ashtavinayak Cine Vision respectively, with Fox Star Studios serving as distributor and presenter. Based on a script by writers Yunus Sajwal and…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Bol_Bachchan",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/0/0c/Bol_Bachchan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "sjLETaSbNWo",
+        "title": "Bol Bachchan Trailer",
+        "channel": "Rohit Shetty Picturez",
+        "durationSeconds": 143,
+        "score": 115
+      },
+      "description": "Subscribe: https://youtube.com/c/RohitShettyPicturez\n\nSubscribe Now And Press The Bell Icon.\n\nFollow On Instagram: https://instagram.com/rohitshettypicturez\n\n#RohitShettyPicturez #RohitShetty"
+    }
+  },
   "phase": "candidates"
 }
