@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-30T03:30:56.005Z",
   "now": "2026-12-30T03:30:56.005Z",
-  "updatedAt": "2026-12-30T03:51:27.881Z",
-  "expiresAt": "2026-12-30T04:11:27.881Z",
+  "updatedAt": "2026-12-30T04:00:58.746Z",
+  "expiresAt": "2026-12-30T04:20:58.746Z",
   "targetPublishAt": "2026-12-31T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -23,7 +23,7 @@
     "status": "error",
     "summary": {
       "requested": 8,
-      "proposed": 40,
+      "proposed": 72,
       "accepted": 6,
       "rejected": 34,
       "published": 0,
@@ -451,8 +451,297 @@
     ],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [],
-  "proposedCount": 40,
+  "candidates": [
+    {
+      "title": "Rahasya",
+      "year": "2015",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Pyar Ka Comeback 【",
+      "year": "",
+      "description": "",
+      "language": "Chinese",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Oye Lucky! Lucky Oye!",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Your Name",
+      "year": "",
+      "description": "",
+      "language": "Japanese",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "What Doesn't Kill You (Crime)",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "EP 1–12",
+      "year": "",
+      "description": "",
+      "language": "Japanese",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "अलीगढ़ - Aligarh /8K",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Sai Pallavi",
+      "year": "",
+      "description": "",
+      "language": "Tamil",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "अलीगढ़ - Aligarh",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Telugu Dubb",
+      "year": "",
+      "description": "",
+      "language": "Telugu",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Kashi",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Tokyo Revengers Season1",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "A Turtle's Tale: Sammy's Adventures",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "3D",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Boonie Bears The Hidden Protector",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "🎬 Peter Rabbit",
+      "year": "2018",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "THE Forbidden Kingdom 🐻",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Kill",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Fighter",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Racharikam",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Yamlok",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Dumdaar Khiladi 2",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "दानव ( )",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Lucky Baskhar",
+      "year": "2025",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Extra Ordinary Man",
+      "year": "2025",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Sarkari 2",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Darbar",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Bikhari 2.0",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Jailer 2",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Tuck Jagadish 2021",
+      "year": "2021",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Ravanasura Latest",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Ramam Raghavam New Release South",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    }
+  ],
+  "proposedCount": 72,
   "historyKeys": [
     "amarakbaranthony",
     "chupkechupke",
@@ -1240,7 +1529,40 @@
     "cityofzombie",
     "firstlove",
     "nocturna",
-    "killnew"
+    "killnew",
+    "rahasya",
+    "oyeluckyluckyoye",
+    "whatdoesntkillyoucrime",
+    "अलीगढ़aligarh8k",
+    "अलीगढ़aligarh",
+    "kashi",
+    "pyarkacomeback",
+    "tokyorevengersseason1",
+    "yourname",
+    "ep112",
+    "aturtlestalesammysadventures",
+    "3d",
+    "booniebearsthehiddenprotector",
+    "peterrabbit",
+    "theforbiddenkingdom",
+    "forbiddenkingdom",
+    "kill",
+    "fighter",
+    "racharikam",
+    "yamlok",
+    "dumdaarkhiladi2",
+    "saipallavi",
+    "दानव",
+    "luckybaskhar",
+    "extraordinaryman",
+    "sarkari2",
+    "darbar",
+    "bikhari20",
+    "jailer2",
+    "tuckjagadish2021",
+    "ravanasuralatest",
+    "telugudubb",
+    "ramamraghavamnewreleasesouth"
   ],
   "processedKeys": [
     "thedarkknight",
@@ -1794,10 +2116,10 @@
     "N5wJW8D6y1U",
     "XM2ybQ28Dqc"
   ],
-  "discoveryRounds": 1,
+  "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
   "pending": null,
-  "phase": "discover",
+  "phase": "candidates",
   "posterFallbackUsed": true
 }
