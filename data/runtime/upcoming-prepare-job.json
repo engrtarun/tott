@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-30T03:30:56.005Z",
   "now": "2026-12-30T03:30:56.005Z",
-  "updatedAt": "2026-12-30T03:47:55.123Z",
-  "expiresAt": "2026-12-30T04:07:55.123Z",
+  "updatedAt": "2026-12-30T03:48:10.671Z",
+  "expiresAt": "2026-12-30T04:08:10.671Z",
   "targetPublishAt": "2026-12-31T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1633,7 +1633,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Tezz ( )",
       "year": "2012",
@@ -1667,7 +1667,19 @@
         "score": 115
       },
       "description": "Tezz is the new upcoming hindi bollywood movie with mega starcast including Ajay Devgan, Anil Kapoor, Kangna Ranaut, Sameera Reddy, Mohanlal, Boman Irani, Zayed Khan  & others. The movie is set to release on 27th April 2012 and is directed by Priyadarshan."
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "3t7KWsJ2bY4",
+        "title": "Tezz | Hindi Full Movie | Ajay Devgn, Anil Kapoor, Kangana Ranaut, Zayed Khan | Hindi Action Movie",
+        "channel": "Venus Movies",
+        "durationSeconds": 7316,
+        "score": 100
+      },
+      "minutes": 122
+    },
+    "itemId": "up-my9kv9fpbf1t9p-tezz"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
