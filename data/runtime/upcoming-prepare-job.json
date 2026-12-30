@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-30T03:30:56.005Z",
   "now": "2026-12-30T03:30:56.005Z",
-  "updatedAt": "2026-12-30T03:46:18.638Z",
-  "expiresAt": "2026-12-30T04:06:18.638Z",
+  "updatedAt": "2026-12-30T03:46:21.048Z",
+  "expiresAt": "2026-12-30T04:06:21.048Z",
   "targetPublishAt": "2026-12-31T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -322,15 +322,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Tu Hai Meri Kiran",
-      "year": "2026",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Aatank 2",
       "year": "2016",
@@ -1265,7 +1256,8 @@
     "heroes",
     "missionistaanbul",
     "bhoothnath",
-    "salmankhanकीसुपरहिटरोमांटिकफिल्मyuvvraaj"
+    "salmankhanकीसुपरहिटरोमांटिकफिल्मyuvvraaj",
+    "tuhaimerikiran"
   ],
   "accepted": [
     {
@@ -1567,7 +1559,50 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Tu Hai Meri Kiran",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Tu Hai Meri Kiran",
+      "year": "2026",
+      "description": "Tu Hai Meri Kiran is a 2026 Indian Hindi-language psychological romantic thriller film written and directed by Karan Rawal. Produced by Vishal Rana, Sarvesh Goel, Ashwani Kumar, Manoj Darak, and Nrupal Patel under the banners of Echelon Productions, AND Productions, and PAM Studios, the film stars Sonakshi Sinha and…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Karan Rawal"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Tu Hai Meri Kiran",
+      "year": "2026",
+      "runtimeMinutes": 123,
+      "director": "Karan Rawal",
+      "overview": "Tu Hai Meri Kiran is a 2026 Indian Hindi-language psychological romantic thriller film written and directed by Karan Rawal. Produced by Vishal Rana, Sarvesh Goel, Ashwani Kumar, Manoj Darak, and Nrupal Patel under the banners of Echelon Productions, AND Productions, and PAM Studios, the film stars Sonakshi Sinha and…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Tu_Hai_Meri_Kiran",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/2e/Tu_Hai_Meri_Kiran.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "_Hmds6apet4",
+        "title": "Tu Hai Meri Kiran - Official Trailer | Sonakshi Sinha, Zaheer | Karan Rawal | Vishal Rana | 23rd Oct",
+        "channel": "Saregama Music",
+        "durationSeconds": 136,
+        "score": 130
+      },
+      "description": "One connection. Two realities. One truth. \n\nWatch the Official Trailer of #TuHaiMeriKiran, where a special connection takes an unexpected turn as Samar’s feelings for Kiran go beyond love.\n\n#TuHaiMeriKiran – In cinemas 23rd October 2026.\n\n👉 Subscribe to Saregama Music: https://bit.ly/3FkAS0W\n\nCredits:\n\nStarring: Sonakshi Sinha, Zaheer Iqbal, Ankit Gupta, Sherlin Seth, Zarina Wahab & Purnendu Bhattacharya \nPresented by: Echelon Productions \nIn association with PAM Studios & AND Productions \nProd"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
