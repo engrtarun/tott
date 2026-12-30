@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-30T03:30:56.005Z",
   "now": "2026-12-30T03:30:56.005Z",
-  "updatedAt": "2026-12-30T03:31:00.705Z",
-  "expiresAt": "2026-12-30T03:51:00.705Z",
+  "updatedAt": "2026-12-30T03:31:04.058Z",
+  "expiresAt": "2026-12-30T03:51:04.058Z",
   "targetPublishAt": "2026-12-31T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -33,19 +33,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "The Dark Knight",
-      "year": "2008",
-      "description": "Batman faces the chaotic Joker, who seeks to undermine his influence on Gotham.",
-      "language": "English",
-      "genre": "Action",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Christopher Nolan",
-      "stars": "Christian Bale, Heath Ledger"
-    },
     {
       "title": "The Godfather",
       "year": "1972",
@@ -896,7 +883,9 @@
     "thedeparted",
     "departed"
   ],
-  "processedKeys": [],
+  "processedKeys": [
+    "thedarkknight"
+  ],
   "accepted": [],
   "usedVideoIds": [
     "Kz-ymKdSMTQ",
@@ -1089,6 +1078,56 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "The Dark Knight",
+      "year": "2008",
+      "description": "Batman faces the chaotic Joker, who seeks to undermine his influence on Gotham.",
+      "language": "English",
+      "genre": "Action",
+      "quality": "1080p",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "Christopher Nolan",
+      "stars": "Christian Bale, Heath Ledger"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "The Dark Knight",
+      "year": "2008",
+      "description": "The Dark Knight is a 2008 superhero film directed by Christopher Nolan, who co-wrote the screenplay with his brother Jonathan. Based on the DC Comics superhero Batman, it is the sequel to Batman Begins (2005), and the second installment in The Dark Knight trilogy. The plot follows the vigilante Batman, police…",
+      "language": "English",
+      "genre": "Action",
+      "quality": "1080p",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "Christopher Nolan",
+      "stars": "Christian Bale, Heath Ledger"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "The Dark Knight",
+      "year": "2008",
+      "runtimeMinutes": 152,
+      "director": "Christopher Nolan",
+      "overview": "The Dark Knight is a 2008 superhero film directed by Christopher Nolan, who co-wrote the screenplay with his brother Jonathan. Based on the DC Comics superhero Batman, it is the sequel to Batman Begins (2005), and the second installment in The Dark Knight trilogy. The plot follows the vigilante Batman, police…",
+      "language": "English",
+      "url": "https://en.wikipedia.org/wiki/The_Dark_Knight",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/1/1c/The_Dark_Knight_%282008_film%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "EXeTwQWrcwY",
+        "title": "The Dark Knight (2008) Official Trailer #1 - Christopher Nolan Movie HD",
+        "channel": "Rotten Tomatoes Classic Trailers",
+        "durationSeconds": 151,
+        "score": 110
+      },
+      "description": "The Dark Knight (2008) Official Trailer #1 - Christopher Nolan Movie HD\nSubscribe to CLASSIC TRAILERS: http://bit.ly/1u43jDe\nSubscribe to TRAILERS: http://bit.ly/sxaw6h\nSubscribe to COMING SOON: http://bit.ly/H2vZUn\nLike us on FACEBOOK: http://bit.ly/1QyRMsE\nFollow us on TWITTER: http://bit.ly/1ghOWmt\n\nA skilled extractor is offered a chance to regain his old life as payment for a task considered to be impossible.\n\nWelcome to the Fandango MOVIECLIPS Trailer Vault Channel. Where trailers from the"
+    }
+  },
   "phase": "candidates"
 }
