@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T03:35:23.151Z",
+  "updatedAt": "2026-12-30T02:30:59.141Z",
   "settings": {
     "autoPrepare": true,
     "autoPublish": true,
@@ -4561,7 +4561,7 @@
       "movieVideoId": "CCIpH3tpUiA",
       "publishAt": "2026-12-30T02:30:00.000Z",
       "preparedAt": "2026-12-29T03:30:56.505Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -4594,7 +4594,9 @@
           "durationSeconds": 9901,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-30T02:30:56.212Z",
+      "publishedMovieId": "up-my85ff5linycp7-amar-akbar-anthony"
     },
     {
       "id": "up-my85ff5linycp7-chupke-chupke",
@@ -4614,7 +4616,7 @@
       "movieVideoId": "Ej6IR0Xl0SU",
       "publishAt": "2026-12-30T02:30:00.000Z",
       "preparedAt": "2026-12-29T03:30:56.505Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -4647,7 +4649,9 @@
           "durationSeconds": 8745,
           "score": 92
         }
-      }
+      },
+      "publishedAt": "2026-12-30T02:30:56.212Z",
+      "publishedMovieId": "up-my85ff5linycp7-chupke-chupke"
     },
     {
       "id": "up-my85ff5linycp7-mausam",
@@ -4667,7 +4671,7 @@
       "movieVideoId": "fqdxtuaxbw4",
       "publishAt": "2026-12-30T02:30:00.000Z",
       "preparedAt": "2026-12-29T03:30:56.505Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -4700,7 +4704,9 @@
           "durationSeconds": 8248,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-30T02:30:56.212Z",
+      "publishedMovieId": "up-my85ff5linycp7-mausam"
     },
     {
       "id": "up-my85ff5linycp7-anari",
@@ -4720,7 +4726,7 @@
       "movieVideoId": "I1ja-q81nJI",
       "publishAt": "2026-12-30T02:30:00.000Z",
       "preparedAt": "2026-12-29T03:30:56.505Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -4753,7 +4759,9 @@
           "durationSeconds": 9375,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-30T02:30:56.212Z",
+      "publishedMovieId": "up-my85ff5linycp7-anari"
     },
     {
       "id": "up-my85ff5linycp7-jab-jab-phool-khile",
@@ -4773,7 +4781,7 @@
       "movieVideoId": "ISQxEQ75rJA",
       "publishAt": "2026-12-30T02:30:00.000Z",
       "preparedAt": "2026-12-29T03:30:56.505Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -4806,7 +4814,9 @@
           "durationSeconds": 9056,
           "score": 85
         }
-      }
+      },
+      "publishedAt": "2026-12-30T02:30:56.212Z",
+      "publishedMovieId": "up-my85ff5linycp7-jab-jab-phool-khile"
     },
     {
       "id": "up-my85ff5linycp7-zanjeer",
@@ -4826,7 +4836,7 @@
       "movieVideoId": "Kfwtq4TounU",
       "publishAt": "2026-12-30T02:30:00.000Z",
       "preparedAt": "2026-12-29T03:30:56.505Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -4859,7 +4869,9 @@
           "durationSeconds": 8342,
           "score": 92
         }
-      }
+      },
+      "publishedAt": "2026-12-30T02:30:56.212Z",
+      "publishedMovieId": "up-my85ff5linycp7-zanjeer"
     },
     {
       "id": "up-my85ff5linycp7-don",
@@ -4879,7 +4891,7 @@
       "movieVideoId": "NPVzd_7UQRQ",
       "publishAt": "2026-12-30T02:30:00.000Z",
       "preparedAt": "2026-12-29T03:30:56.505Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -4913,7 +4925,9 @@
           "durationSeconds": 9585,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-30T02:30:56.212Z",
+      "publishedMovieId": "up-my85ff5linycp7-don"
     },
     {
       "id": "up-my85ff5linycp7-awaara",
@@ -4933,7 +4947,7 @@
       "movieVideoId": "wTamciZrEhs",
       "publishAt": "2026-12-30T02:30:00.000Z",
       "preparedAt": "2026-12-29T03:30:56.505Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -4966,10 +4980,103 @@
           "durationSeconds": 10100,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-30T02:30:56.212Z",
+      "publishedMovieId": "up-my85ff5linycp7-awaara"
     }
   ],
   "runs": [
+    {
+      "id": "my9iq3tg-un7kjt",
+      "kind": "publish",
+      "startedAt": "2026-12-30T02:30:56.212Z",
+      "finishedAt": "2026-12-30T02:30:59.141Z",
+      "trigger": "cron",
+      "provider": "queue",
+      "status": "ok",
+      "summary": {
+        "requested": 8,
+        "proposed": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "published": 8,
+        "failed": 0
+      },
+      "items": [
+        {
+          "title": "Amar Akbar Anthony",
+          "year": "1977",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my85ff5linycp7-amar-akbar-anthony.jpg",
+          "trailerVideoId": "pi7dpC0ZeYI",
+          "movieVideoId": "CCIpH3tpUiA"
+        },
+        {
+          "title": "Anari",
+          "year": "1959",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my85ff5linycp7-anari.jpg",
+          "trailerVideoId": "I3_DYnuHjtI",
+          "movieVideoId": "I1ja-q81nJI"
+        },
+        {
+          "title": "Awaara",
+          "year": "1951",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my85ff5linycp7-awaara.jpg",
+          "trailerVideoId": "QslOHTj7Np8",
+          "movieVideoId": "wTamciZrEhs"
+        },
+        {
+          "title": "Chupke Chupke",
+          "year": "1975",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my85ff5linycp7-chupke-chupke.jpg",
+          "trailerVideoId": "Gr_u_017_i4",
+          "movieVideoId": "Ej6IR0Xl0SU"
+        },
+        {
+          "title": "Don",
+          "year": "1978",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my85ff5linycp7-don.jpg",
+          "trailerVideoId": "giwV1M86vhg",
+          "movieVideoId": "NPVzd_7UQRQ"
+        },
+        {
+          "title": "Jab Jab Phool Khile",
+          "year": "1965",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my85ff5linycp7-jab-jab-phool-khile.jpg",
+          "trailerVideoId": "79IVQ-BZ6QE",
+          "movieVideoId": "ISQxEQ75rJA"
+        },
+        {
+          "title": "Mausam",
+          "year": "1975",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my85ff5linycp7-mausam.jpg",
+          "trailerVideoId": "h8k6ii7BkfI",
+          "movieVideoId": "fqdxtuaxbw4"
+        },
+        {
+          "title": "Zanjeer",
+          "year": "1973",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my85ff5linycp7-zanjeer.jpg",
+          "trailerVideoId": "8gzGPj32_S4",
+          "movieVideoId": "Kfwtq4TounU"
+        }
+      ]
+    },
     {
       "id": "my85ff5l-1c26ha",
       "kind": "prepare",
@@ -9798,27 +9905,6 @@
           ]
         }
       ]
-    },
-    {
-      "id": "mxt7lsf1-7wr7yo",
-      "kind": "prepare",
-      "startedAt": "2026-12-18T16:35:20.221Z",
-      "finishedAt": "2026-12-18T16:35:35.017Z",
-      "trigger": "workflow-dispatch",
-      "provider": "groq",
-      "model": "openai/gpt-oss-120b",
-      "targetPublishAt": "2026-12-19T02:30:00.000Z",
-      "status": "error",
-      "summary": {
-        "requested": 8,
-        "proposed": 0,
-        "accepted": 0,
-        "rejected": 0,
-        "published": 0,
-        "failed": 0
-      },
-      "providerError": "Groq returned no text",
-      "items": []
     }
   ]
 }
