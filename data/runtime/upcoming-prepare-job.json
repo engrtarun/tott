@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-30T03:30:56.005Z",
   "now": "2026-12-30T03:30:56.005Z",
-  "updatedAt": "2026-12-30T03:31:26.987Z",
-  "expiresAt": "2026-12-30T03:51:26.987Z",
+  "updatedAt": "2026-12-30T03:31:29.681Z",
+  "expiresAt": "2026-12-30T03:51:29.681Z",
   "targetPublishAt": "2026-12-31T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -121,19 +121,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "The Green Mile",
-      "year": "1999",
-      "description": "A death‑row guard discovers a gentle giant inmate with a miraculous healing gift.",
-      "language": "English",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Frank Darabont",
-      "stars": "Tom Hanks, Michael Clarke Duncan"
-    },
     {
       "title": "The Departed",
       "year": "2006",
@@ -912,7 +899,8 @@
     "pulpfiction",
     "thesilenceofthelambs",
     "savingprivateryan",
-    "schindlerslist"
+    "schindlerslist",
+    "thegreenmile"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1106,6 +1094,56 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "The Green Mile",
+      "year": "1999",
+      "description": "A death‑row guard discovers a gentle giant inmate with a miraculous healing gift.",
+      "language": "English",
+      "genre": "Drama",
+      "quality": "1080p",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "Frank Darabont",
+      "stars": "Tom Hanks, Michael Clarke Duncan"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "The Green Mile",
+      "year": "1999",
+      "description": "The Green Mile is a 1999 American epic fantasy drama film written and directed by Frank Darabont and based on the 1996 novel by Stephen King. It stars Tom Hanks as a death row correctional officer during the Great Depression who witnesses supernatural events following the arrival of an enigmatic convict (Michael…",
+      "language": "English",
+      "genre": "Drama",
+      "quality": "1080p",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "Frank Darabont",
+      "stars": "Tom Hanks, Michael Clarke Duncan"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "The Green Mile",
+      "year": "1999",
+      "runtimeMinutes": 189,
+      "director": "Frank Darabont",
+      "overview": "The Green Mile is a 1999 American epic fantasy drama film written and directed by Frank Darabont and based on the 1996 novel by Stephen King. It stars Tom Hanks as a death row correctional officer during the Great Depression who witnesses supernatural events following the arrival of an enigmatic convict (Michael Clarke…",
+      "language": "English",
+      "url": "https://en.wikipedia.org/wiki/The_Green_Mile_(film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/e/e2/The_Green_Mile_%28movie_poster%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "Ki4haFrqSrw",
+        "title": "The Green Mile (1999) Official Trailer - Tom Hanks Movie HD",
+        "channel": "Rotten Tomatoes Classic Trailers",
+        "durationSeconds": 140,
+        "score": 110
+      },
+      "description": "The Green Mile (1999) Official Trailer - Tom Hanks Movie HD\nSubscribe to CLASSIC TRAILERS: http://bit.ly/1u43jDe\nSubscribe to TRAILERS: http://bit.ly/sxaw6h\nSubscribe to COMING SOON: http://bit.ly/H2vZUn\nLike us on FACEBOOK: http://bit.ly/1QyRMsE\nFollow us on TWITTER: http://bit.ly/1ghOWmt\n\nThe lives of guards on Death Row are affected by one of their charges: a black man accused of child murder and rape, yet who has a mysterious gift.\n\nWelcome to the Fandango MOVIECLIPS Trailer Vault Channel. W"
+    }
+  },
   "phase": "candidates"
 }
