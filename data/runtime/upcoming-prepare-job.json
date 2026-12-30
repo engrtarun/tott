@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-30T03:30:56.005Z",
   "now": "2026-12-30T03:30:56.005Z",
-  "updatedAt": "2026-12-30T03:32:07.021Z",
-  "expiresAt": "2026-12-30T03:52:07.021Z",
+  "updatedAt": "2026-12-30T03:32:09.276Z",
+  "expiresAt": "2026-12-30T03:52:09.276Z",
   "targetPublishAt": "2026-12-31T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 40,
       "accepted": 0,
-      "rejected": 17,
+      "rejected": 18,
       "published": 0,
       "failed": 0
     },
@@ -232,20 +232,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"City of Zombie\" (2026) on Wikipedia"
         ]
+      },
+      {
+        "title": "Rowdy Ka Badla",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Rowdy Ka Badla\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Rowdy Ka Badla\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Rowdy Ka Badla",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Bol Bachchan",
       "year": "",
@@ -1252,7 +1251,8 @@
     "ekhiraasta",
     "70iceage",
     "terenaallovehogaya2012",
-    "cityofzombie"
+    "cityofzombie",
+    "rowdykabadla"
   ],
   "accepted": [],
   "usedVideoIds": [
