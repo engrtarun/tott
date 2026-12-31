@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-31T03:30:56.896Z",
   "now": "2026-12-31T03:30:56.896Z",
-  "updatedAt": "2026-12-31T03:46:19.105Z",
-  "expiresAt": "2026-12-31T04:06:19.105Z",
+  "updatedAt": "2026-12-31T03:46:22.411Z",
+  "expiresAt": "2026-12-31T04:06:22.411Z",
   "targetPublishAt": "2027-01-01T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 37,
       "accepted": 6,
-      "rejected": 22,
+      "rejected": 23,
       "published": 0,
       "failed": 0
     },
@@ -302,20 +302,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Avatar 3\" (2025) on Wikipedia"
         ]
+      },
+      {
+        "title": "Virus Village",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Virus Village\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Virus Village\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Virus Village",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Kill NEW",
       "year": "2026",
@@ -1243,7 +1242,8 @@
     "kashi",
     "jimmyshergill",
     "raazreboot2016",
-    "avatar3"
+    "avatar3",
+    "virusvillage"
   ],
   "accepted": [
     {
