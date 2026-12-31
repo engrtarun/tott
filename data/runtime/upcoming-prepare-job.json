@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-31T03:30:56.896Z",
   "now": "2026-12-31T03:30:56.896Z",
-  "updatedAt": "2026-12-31T03:31:51.452Z",
-  "expiresAt": "2026-12-31T03:51:51.452Z",
+  "updatedAt": "2026-12-31T03:31:54.852Z",
+  "expiresAt": "2026-12-31T03:51:54.852Z",
   "targetPublishAt": "2027-01-01T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1159,7 +1159,7 @@
       "director": "Sanjay Gadhvi",
       "stars": "Hrithik Roshan, Aishwarya Rai"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Dhoom 2",
       "year": "2006",
@@ -1193,7 +1193,19 @@
         "score": 120
       },
       "description": "‘Dhoom:2’ reinvents the action comedy genre. Ali (Uday Chopra) is now ACP Jai Dixit’s (Abhishek Bachchan) right hand man. Enter Mr.A (Hrithik Roshan),a high tech international thief whose next target is Mumbai. Once in Mumbai, Mr. A finds his match in Sunehri (Aishwarya Rai), a clever thief. She makes him an offer he finds hard to refuse. And so, the game begins. Watch the trailer of the film ‘Dhoom:2’.\n► Subscribe Now: https://goo.gl/xs3mrY 🔔 Stay updated! \n► YRF New Releases: https://www.yout"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "riHOVpD7H1w",
+        "title": "DHOOM:2 FULL MOVIE|SUB INDONESIA",
+        "channel": "@movies tv",
+        "durationSeconds": 9105,
+        "score": 95
+      },
+      "minutes": 152
+    },
+    "itemId": "up-myb0b4sgzykaox-dhoom-2"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
