@@ -1,39 +1,39 @@
 {
-  "id": "3b787b27-f0b6-4af4-a34c-be6aa8856bea",
-  "generatedAt": "2026-12-30T07:00:10.065Z",
-  "dateIst": "2026-12-30",
+  "id": "4dcc7273-e197-4747-82ae-00da7af52fb1",
+  "generatedAt": "2026-12-31T03:00:10.229Z",
+  "dateIst": "2026-12-31",
   "trigger": "scheduler",
   "source": "ai",
   "provider": "openrouter",
   "model": "openrouter/auto",
-  "headline": "82 pending Keep/Hide decisions human admin ke liye; 64 dead links pending",
-  "summary": "30 Dec 2026, 12:30 IST par health mein 266 entries hain: 173 ok, 64 dead, 13 healed, 16 unverified, 83 hidden. Pending totals: 82 pendingDecision, 18 pendingAudit, 64 pendingDead; preview sirf 12 entries ka hai. Queue 101 total (8 scheduled, 93 published, 0 overdue), next publish 31 Dec 2026, 8:00 AM IST. Hero last run 29 Dec 2026, 10:30 PM IST (14h pehle), 24h mein 4 runs aur 0 failed.",
+  "headline": "82 pending Keep/Hide decisions admin review ke liye hain, queue clean hai",
+  "summary": "Aaj 31 Dec 2026 08:30 IST tak 266 entries mein se 172 ok aur 14 healed hain, jabki 83 hidden aur 16 unverified hain. PendingDecision 82 hai jismein 64 pendingDead aur 18 pendingAudit hain, isliye human admin review zaroori hai. Queue clean hai kyunki 101 published hain aur 0 scheduled aur 0 overdue hai.",
   "priorities": [
     {
-      "title": "82 pending Keep/Hide decisions",
-      "detail": "health.pendingDecision 82 hai; yeh Keep/Hide decisions human admin ke bina resolve nahi honge. pendingTitles preview capped 12 entries hai, total ke liye 82 use karo.",
+      "title": "82 pending decisions review karein",
+      "detail": "pendingDecision total 82 hai, jismein 64 pendingDead aur 18 pendingAudit shamil hain. Keep ya Hide ka faisla auto nahi hoga, admin ko manually review karna hoga.",
       "severity": "high"
     },
     {
-      "title": "64 pending dead links",
-      "detail": "health.pendingDead 64 hai. Last health run ne 250 checked kiye: 173 ok, 64 dead, 13 healed, 16 unverified; provider groq.",
+      "title": "Dead links aur language mismatch dekhein",
+      "detail": "64 dead entries pendingDead mein hain aur admin review chahiye. Preview mein Hunt, Emergency Declaration aur The Negotiation mein language mismatch hai, jabki Mr & Mrs Smith unavailable dikh raha hai.",
       "severity": "high"
     },
     {
-      "title": "18 pending audit items",
-      "detail": "health.pendingAudit 18 hai. Last audit run checked 8, unlisted 0, restored 0, suspects 0; provider none.",
+      "title": "Audit wala Ek Tha Tiger check karein",
+      "detail": "Preview mein Ek Tha Tiger audit unlisted misleading reason ke saath pending hai. Last audit run mein 8 checked hue aur 0 suspects mile.",
       "severity": "medium"
     },
     {
-      "title": "Queue aur hero status",
-      "detail": "Queue 101 total: 8 scheduled, 93 published, 0 overdue; next publish 31 Dec 2026, 8:00 AM IST. Hero last run 29 Dec 2026, 10:30 PM IST (14h pehle), 24h mein 4 runs, 0 failed.",
+      "title": "Queue aur hero status clean hai",
+      "detail": "101 titles published hain, 0 scheduled aur 0 overdue hai. Hero 24h mein 4 runs ke saath 0 failed raha aur last run 13 hours pehle hua tha.",
       "severity": "info"
     }
   ],
   "facts": {
-    "generatedAt": "2026-12-30T07:00:10.065Z",
-    "dateIst": "2026-12-30",
-    "timeIst": "12:30 IST",
+    "generatedAt": "2026-12-31T03:00:10.229Z",
+    "dateIst": "2026-12-31",
+    "timeIst": "08:30 IST",
     "storage": "github",
     "activeProvider": "auto",
     "configuredProviders": [
@@ -44,37 +44,37 @@
     ],
     "queue": {
       "total": 101,
-      "scheduled": 8,
-      "published": 93,
+      "scheduled": 0,
+      "published": 101,
       "other": 0,
       "overdue": 0,
-      "nextPublishAt": "2026-12-31T02:30:00.000Z",
-      "nextPublishAtIst": "31 Dec 2026, 8:00 AM IST"
+      "nextPublishAt": null,
+      "nextPublishAtIst": null
     },
     "health": {
       "entries": 266,
-      "ok": 173,
+      "ok": 172,
       "dead": 64,
-      "healed": 13,
+      "healed": 14,
       "unverified": 16,
       "hidden": 83,
       "pendingDecision": 82,
       "pendingAudit": 18,
       "pendingDead": 64,
       "lastRun": {
-        "finishedAt": "2026-12-30T03:00:34.012Z",
+        "finishedAt": "2026-12-31T00:00:16.858Z",
         "checked": 250,
-        "ok": 173,
+        "ok": 172,
         "dead": 64,
-        "healed": 13,
+        "healed": 14,
         "unverified": 16,
         "hidden": 83,
-        "provider": "groq"
+        "provider": "openrouter"
       }
     },
     "audit": {
       "lastRun": {
-        "finishedAt": "2026-12-30T02:31:06.279Z",
+        "finishedAt": "2026-12-31T02:31:04.205Z",
         "checked": 8,
         "unlisted": 0,
         "restored": 0,
@@ -83,9 +83,9 @@
       }
     },
     "hero": {
-      "lastRunAt": "2026-12-29T17:00:22.655Z",
-      "lastRunAtIst": "29 Dec 2026, 10:30 PM IST",
-      "hoursSinceLastRun": 14,
+      "lastRunAt": "2026-12-30T14:00:28.275Z",
+      "lastRunAtIst": "30 Dec 2026, 7:30 PM IST",
+      "hoursSinceLastRun": 13,
       "runs24h": 4,
       "failed24h": 0
     },
@@ -139,12 +139,6 @@
         "reason": "YouTube audio language \"en\" does not match expected \"hi\""
       },
       {
-        "id": "mOcACPM3Pss",
-        "title": "Fast X",
-        "source": "dead-link",
-        "reason": "video is unavailable (YouTube API returned no data for this id); video does not allow embedding"
-      },
-      {
         "id": "wygIteUoyc0",
         "title": "Aliens",
         "source": "dead-link",
@@ -159,6 +153,12 @@
       {
         "id": "zfwfg_eM1wc",
         "title": "The Exorcism of God",
+        "source": "dead-link",
+        "reason": "YouTube audio language \"en-in\" does not match expected \"hi\""
+      },
+      {
+        "id": "9FHiGIA3Hx4",
+        "title": "2067",
         "source": "dead-link",
         "reason": "YouTube audio language \"en-in\" does not match expected \"hi\""
       }
