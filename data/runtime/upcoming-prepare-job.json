@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-31T03:30:56.896Z",
   "now": "2026-12-31T03:30:56.896Z",
-  "updatedAt": "2026-12-31T03:32:26.374Z",
-  "expiresAt": "2026-12-31T03:52:26.374Z",
+  "updatedAt": "2026-12-31T03:32:35.544Z",
+  "expiresAt": "2026-12-31T03:52:35.544Z",
   "targetPublishAt": "2027-01-01T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -23,7 +23,7 @@
     "status": "error",
     "summary": {
       "requested": 8,
-      "proposed": 0,
+      "proposed": 37,
       "accepted": 2,
       "rejected": 3,
       "published": 0,
@@ -91,8 +91,301 @@
     ],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [],
-  "proposedCount": 5,
+  "candidates": [
+    {
+      "title": "Bahubali: The Beginning",
+      "year": "2015",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Perfect Heist",
+      "year": "2026",
+      "description": "",
+      "language": "English",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Hollywood"
+      ]
+    },
+    {
+      "title": "Pyar Ka Comeback 【",
+      "year": "",
+      "description": "",
+      "language": "Chinese",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Ab Tak Chappan 2",
+      "year": "2015",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "2030 Volcano",
+      "year": "",
+      "description": "",
+      "language": "English",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Hollywood"
+      ]
+    },
+    {
+      "title": "EP 1–12",
+      "year": "",
+      "description": "",
+      "language": "Japanese",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Khiladi 786",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Dabangg 2",
+      "year": "2012",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "3 Bachelors",
+      "year": "2012",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Rab Ne Bana Di Jodi",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Dostana 2008",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Haal-e-Dil 💔",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Hello Sharman Joshi, Sohail Khan",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Heroes",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Mission Istaanbul",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Gumnaam: The Mystery",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Aatank 2",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Ki & Ka - की एंड का",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Bhouri - Most Bold Hindi Movie Ever",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Kashi",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Jimmy Shergill",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Raaz Reboot 2016",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Avatar 3",
+      "year": "2025",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Virus Village",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Kill NEW",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Ok Tara",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Kill",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Tokyo Revengers Season1",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "A Whisker Away",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "3D",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "THE Forbidden Kingdom 🐻",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "A Turtle's Tale: Sammy's Adventures",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    }
+  ],
+  "proposedCount": 37,
   "historyKeys": [
     "bolbachchan",
     "bhoothnath",
@@ -883,7 +1176,40 @@
     "theavengers",
     "avengers",
     "spiritedaway",
-    "awednesday"
+    "awednesday",
+    "bahubalithebeginning",
+    "abtakchappan2",
+    "khiladi786",
+    "dabangg2",
+    "3bachelors",
+    "rabnebanadijodi",
+    "dostana2008",
+    "haaledil",
+    "hellosharmanjoshisohailkhan",
+    "heroes",
+    "missionistaanbul",
+    "gumnaamthemystery",
+    "aatank2",
+    "kiandkaकीएंडका",
+    "bhourimostboldhindimovieever",
+    "kashi",
+    "jimmyshergill",
+    "raazreboot2016",
+    "avatar3",
+    "virusvillage",
+    "killnew",
+    "perfectheist",
+    "2030volcano",
+    "oktara",
+    "kill",
+    "pyarkacomeback",
+    "tokyorevengersseason1",
+    "awhiskeraway",
+    "ep112",
+    "3d",
+    "theforbiddenkingdom",
+    "forbiddenkingdom",
+    "aturtlestalesammysadventures"
   ],
   "processedKeys": [
     "lagaanonceuponatimeinindia",
@@ -1207,10 +1533,10 @@
     "LGfwASavWNQ",
     "9kIY1RJCbhU"
   ],
-  "discoveryRounds": 0,
+  "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
   "pending": null,
-  "phase": "discover",
+  "phase": "candidates",
   "posterFallbackUsed": true
 }
