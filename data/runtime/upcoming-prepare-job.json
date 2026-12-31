@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-31T03:30:56.896Z",
   "now": "2026-12-31T03:30:56.896Z",
-  "updatedAt": "2026-12-31T03:31:46.043Z",
-  "expiresAt": "2026-12-31T03:51:46.043Z",
+  "updatedAt": "2026-12-31T03:31:48.729Z",
+  "expiresAt": "2026-12-31T03:51:48.729Z",
   "targetPublishAt": "2027-01-01T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 0,
       "accepted": 1,
-      "rejected": 1,
+      "rejected": 2,
       "published": 0,
       "failed": 0
     },
@@ -49,6 +49,23 @@
         "poster": "/api/artwork/posters/up-myb0b4sgzykaox-the-avengers.jpg",
         "trailerVideoId": "eOrNdBpGMv8",
         "movieVideoId": "5vraCy85O3o"
+      },
+      {
+        "title": "Spirited Away",
+        "year": "2001",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie b1XZE3UA4VE: upload description contains review/explainer/commentary markers; runtime 12m is too short for a feature film (>=45m required); runtime 12m is 9% of the verified 124m film runtime; too short to be a full movie",
+        "failures": [
+          "movie b1XZE3UA4VE: upload description contains review/explainer/commentary markers; runtime 12m is too short for a feature film (>=45m required); runtime 12m is 9% of the verified 124m film runtime; too short to be a full movie",
+          "movie svnhuMPFavc: runtime 0m is too short for a feature film (>=45m required); runtime 0m is 0% of the verified 124m film runtime; too short to be a full movie",
+          "movie 4l1CdpG5YV0: upload title has no explicit Full Movie marker; runtime 0m is too short for a feature film (>=45m required); runtime 0m is 0% of the verified 124m film runtime; too short to be a full movie",
+          "movie 5oam8zWBRVM: upload title has no explicit Full Movie marker; upload title looks like a \"summary\" clip, not the full movie; runtime 12m is too short for a feature film (>=45m required); runtime 12m is 10% of the verified 124m film runtime",
+          "movie XJH_Wp4Sl3Y: upload title has no explicit Full Movie marker; runtime 0m is too short for a feature film (>=45m required); runtime 0m is 0% of the verified 124m film runtime; too short to be a full movie",
+          "movie -SjQnwi_EbI: upload title has no explicit Full Movie marker; runtime 1m is too short for a feature film (>=45m required); runtime 1m is 1% of the verified 124m film runtime; no Hindi title/description/audio signal for Japanese / Japanese pick",
+          "movie H7cIkLZH8UA: upload title has no explicit Full Movie marker; upload title looks like a \"Recap\" clip, not the full movie; runtime 5m is too short for a feature film (>=45m required); runtime 5m is 4% of the verified 124m film runtime",
+          "movie W5szC4XgR1s: upload title has no explicit Full Movie marker; runtime 2m is too short for a feature film (>=45m required); runtime 2m is 1% of the verified 124m film runtime; no Hindi title/description/audio signal for Japanese / Japanese pick"
+        ],
+        "trailerVideoId": "ByXuk9QqQkk"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1140,53 +1157,7 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Spirited Away",
-      "year": "2001",
-      "description": "A girl navigates a magical bathhouse to rescue her parents turned into pigs.",
-      "language": "Japanese",
-      "genre": "Fantasy",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Hayao Miyazaki",
-      "stars": "Rumi Hiiragi, Miyu Irino"
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "Spirited Away",
-      "year": "2001",
-      "description": "Spirited Away is a 2001 Japanese animated fantasy film written and directed by Hayao Miyazaki. It was produced by Toshio Suzuki, animated by Studio Ghibli, and distributed by Toho. The film stars Rumi Hiiragi, alongside Miyu Irino, Mari Natsuki, Takashi Naito, Yasuko Sawaguchi, Tsunehiko Kamijō, Takehiko Ono, and…",
-      "language": "Japanese",
-      "genre": "Fantasy",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Hayao Miyazaki",
-      "stars": "Rumi Hiiragi, Miyu Irino"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Spirited Away",
-      "year": "2001",
-      "runtimeMinutes": 124,
-      "director": "Hayao Miyazaki",
-      "overview": "Spirited Away is a 2001 Japanese animated fantasy film written and directed by Hayao Miyazaki. It was produced by Toshio Suzuki, animated by Studio Ghibli, and distributed by Toho. The film stars Rumi Hiiragi, alongside Miyu Irino, Mari Natsuki, Takashi Naito, Yasuko Sawaguchi, Tsunehiko Kamijō, Takehiko Ono, and Bunta…",
-      "language": "Japanese",
-      "url": "https://en.wikipedia.org/wiki/Spirited_Away",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/db/Spirited_Away_Japanese_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "ByXuk9QqQkk",
-        "title": "Spirited Away - Official Trailer",
-        "channel": "Crunchyroll Store Australia",
-        "durationSeconds": 147,
-        "score": 110
-      },
-      "description": "From Hayao Miyazaki, one of the most celebrated filmmakers in the history of animated cinema, comes the Academy Award winning masterpiece, Spirited Away.\n\nSpirited Away is a wondrous fantasy about a young girl named Chihiro who discovers a secret world of strange spirits, creatures and sorcery. When her parents are mysteriously transformed, she must call upon the courage she never knew she had to free herself and return her family to the outside world.\n\nDirector: Hayao Miyazaki\nYear of Productio"
-    }
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
