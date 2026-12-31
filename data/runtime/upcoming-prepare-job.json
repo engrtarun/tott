@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-31T03:30:56.896Z",
   "now": "2026-12-31T03:30:56.896Z",
-  "updatedAt": "2026-12-31T03:47:07.876Z",
-  "expiresAt": "2026-12-31T04:07:07.876Z",
+  "updatedAt": "2026-12-31T03:47:23.613Z",
+  "expiresAt": "2026-12-31T04:07:23.613Z",
   "targetPublishAt": "2027-01-01T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -2112,7 +2112,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Ki & Ka",
       "year": "2016",
@@ -2147,7 +2147,19 @@
         "score": 110
       },
       "description": "They say a woman can achieve anything a man can. But what about the men? Are you prepared for the ultimate role reversal? Find out in the quirkiest film of the year 'Ki & Ka' starring Arjun Kapoor and Kareena Kapoor.\n\nCast: Kareena Kapoor & Arjun Kapoor\nWritten & Directed By: R.Balki\nProduced By: R. Balki\nMusic By: Ilaiyaraaja & Ankit Tiwari\n\n'Ki And Ka' releases in theatres on 1st April, 2016.\nKi and Ka Trailer\nKi and Ka Chemistry\nki and ka trailer official"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "eN_TEbOa4i0",
+        "title": "Ki & Ka - की & का (2016) | Kareena Kapoor Khan, Arjun Kapoor | Romantic Comedy | Full Movie (HD)",
+        "channel": "Eros Universe Movie Preview",
+        "durationSeconds": 7119,
+        "score": 100
+      },
+      "minutes": 119
+    },
+    "itemId": "up-myb0b4sgzykaox-ki-and-ka"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
