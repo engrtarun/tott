@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-31T03:30:56.896Z",
   "now": "2026-12-31T03:30:56.896Z",
-  "updatedAt": "2026-12-31T03:46:54.274Z",
-  "expiresAt": "2026-12-31T04:06:54.274Z",
+  "updatedAt": "2026-12-31T03:46:56.498Z",
+  "expiresAt": "2026-12-31T04:06:56.498Z",
   "targetPublishAt": "2027-01-01T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 69,
       "accepted": 6,
-      "rejected": 32,
+      "rejected": 33,
       "published": 0,
       "failed": 0
     },
@@ -394,20 +394,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Players 2012\" (2012) on Wikipedia"
         ]
+      },
+      {
+        "title": "The Super Khiladi (Brindavanam)",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"The Super Khiladi (Brindavanam)\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"The Super Khiladi (Brindavanam)\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "The Super Khiladi (Brindavanam)",
-      "year": "",
-      "description": "",
-      "language": "Telugu",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Salman Khan की सुपरहिट रोमांटिक फिल्म - Yuvvraaj",
       "year": "2008",
@@ -1576,7 +1575,8 @@
     "3d",
     "theforbiddenkingdom",
     "aturtlestalesammysadventures",
-    "players2012"
+    "players2012",
+    "thesuperkhiladibrindavanam"
   ],
   "accepted": [
     {
