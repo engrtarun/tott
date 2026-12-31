@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-31T03:30:56.896Z",
   "now": "2026-12-31T03:30:56.896Z",
-  "updatedAt": "2026-12-31T03:46:35.938Z",
-  "expiresAt": "2026-12-31T04:06:35.938Z",
+  "updatedAt": "2026-12-31T03:46:39.716Z",
+  "expiresAt": "2026-12-31T04:06:39.716Z",
   "targetPublishAt": "2027-01-01T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 37,
       "accepted": 6,
-      "rejected": 29,
+      "rejected": 30,
       "published": 0,
       "failed": 0
     },
@@ -367,20 +367,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"3D\" on Wikipedia"
         ]
+      },
+      {
+        "title": "THE Forbidden Kingdom 🐻",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"THE Forbidden Kingdom 🐻\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"THE Forbidden Kingdom 🐻\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "THE Forbidden Kingdom 🐻",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "A Turtle's Tale: Sammy's Adventures",
       "year": "",
@@ -1252,7 +1251,8 @@
     "kill",
     "tokyorevengersseason1",
     "awhiskeraway",
-    "3d"
+    "3d",
+    "theforbiddenkingdom"
   ],
   "accepted": [
     {
