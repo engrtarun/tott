@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-31T03:30:56.896Z",
   "now": "2026-12-31T03:30:56.896Z",
-  "updatedAt": "2026-12-31T03:31:17.097Z",
-  "expiresAt": "2026-12-31T03:51:17.097Z",
+  "updatedAt": "2026-12-31T03:31:19.060Z",
+  "expiresAt": "2026-12-31T03:51:19.060Z",
   "targetPublishAt": "2027-01-01T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 0,
-      "accepted": 0,
+      "accepted": 1,
       "rejected": 1,
       "published": 0,
       "failed": 0
@@ -40,6 +40,15 @@
           "movie MDWRdlxd5y8: upload title has no explicit Full Movie marker; runtime 4m is too short for a feature film (>=45m required); runtime 4m is 2% of the verified 233m film runtime; too short to be a full movie"
         ],
         "trailerVideoId": "Nhi4Azs2nEw"
+      },
+      {
+        "title": "The Avengers",
+        "year": "2012",
+        "action": "scheduled",
+        "reason": "Verified official portrait fallback poster (imdb 800x1184), trailer (score 110) and free/embeddable full movie (163m, score 100)",
+        "poster": "/api/artwork/posters/up-myb0b4sgzykaox-the-avengers.jpg",
+        "trailerVideoId": "eOrNdBpGMv8",
+        "movieVideoId": "5vraCy85O3o"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -876,7 +885,62 @@
     "lagaanonceuponatimeinindia",
     "theavengers"
   ],
-  "accepted": [],
+  "accepted": [
+    {
+      "id": "up-myb0b4sgzykaox-the-avengers",
+      "title": "The Avengers",
+      "year": "2012",
+      "description": "Marvel's The Avengers (titled Marvel Avengers Assemble in the United Kingdom and Ireland and commonly referred to as simply The Avengers) is a 2012 American superhero film based on the Marvel Comics superhero team the Avengers. Produced by Marvel Studios and distributed by Walt Disney Studios Motion Pictures, it is…",
+      "language": "English",
+      "genre": "Superhero",
+      "quality": "1080p",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "Joss Whedon",
+      "stars": "Robert Downey Jr., Chris Evans",
+      "poster": "/api/artwork/posters/up-myb0b4sgzykaox-the-avengers.jpg",
+      "trailerVideoId": "eOrNdBpGMv8",
+      "movieVideoId": "5vraCy85O3o",
+      "publishAt": "2027-01-01T02:30:00.000Z",
+      "preparedAt": "2026-12-31T03:30:56.896Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-myb0b4sgzykaox-the-avengers.jpg",
+          "source": "imdb",
+          "note": "official imdb 800x1184 portrait poster (quality 82/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 800,
+          "height": 1184,
+          "reference": "https://m.media-amazon.com/images/M/MV5BNGE0YTVjNzUtNzJjOS00NGNlLTgxMzctZTY4YTE1Y2Y1ZTU4XkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "eOrNdBpGMv8",
+          "title": "Marvel's The Avengers- Trailer (OFFICIAL)",
+          "channel": "Marvel Entertainment",
+          "durationSeconds": 125,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "5vraCy85O3o",
+          "title": "The Avengers 2012 full movie in hindi | Latest Hollywood movie hindi | dubbed in hindi | HD",
+          "channel": "Tech Studio",
+          "durationSeconds": 9784,
+          "score": 100
+        }
+      }
+    }
+  ],
   "usedVideoIds": [
     "Kz-ymKdSMTQ",
     "EfNAOr9pg8Q",
@@ -1079,73 +1143,14 @@
     "zD8MA80GQkM",
     "Zo05bC-eFJ0",
     "Siq5wdFuOt4",
-    "_DH1YxZBsgA"
+    "_DH1YxZBsgA",
+    "eOrNdBpGMv8",
+    "5vraCy85O3o"
   ],
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "The Avengers",
-      "year": "2012",
-      "description": "Earth’s mightiest heroes unite to stop an alien invasion and save humanity.",
-      "language": "English",
-      "genre": "Superhero",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Joss Whedon",
-      "stars": "Robert Downey Jr., Chris Evans"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "The Avengers",
-      "year": "2012",
-      "description": "Marvel's The Avengers (titled Marvel Avengers Assemble in the United Kingdom and Ireland and commonly referred to as simply The Avengers) is a 2012 American superhero film based on the Marvel Comics superhero team the Avengers. Produced by Marvel Studios and distributed by Walt Disney Studios Motion Pictures, it is…",
-      "language": "English",
-      "genre": "Superhero",
-      "quality": "1080p",
-      "tags": [
-        "Hollywood"
-      ],
-      "director": "Joss Whedon",
-      "stars": "Robert Downey Jr., Chris Evans"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "The Avengers",
-      "year": "2012",
-      "runtimeMinutes": 143,
-      "director": "Joss Whedon",
-      "overview": "Marvel's The Avengers (titled Marvel Avengers Assemble in the United Kingdom and Ireland and commonly referred to as simply The Avengers) is a 2012 American superhero film based on the Marvel Comics superhero team the Avengers. Produced by Marvel Studios and distributed by Walt Disney Studios Motion Pictures, it is the…",
-      "language": "English",
-      "url": "https://en.wikipedia.org/wiki/The_Avengers_(2012_film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/8a/The_Avengers_%282012_film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "eOrNdBpGMv8",
-        "title": "Marvel's The Avengers- Trailer (OFFICIAL)",
-        "channel": "Marvel Entertainment",
-        "durationSeconds": 125,
-        "score": 110
-      },
-      "description": "Watch the first trailer for \"Marvel's The Avengers\", in theaters May 4, 2012."
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "5vraCy85O3o",
-        "title": "The Avengers 2012 full movie in hindi | Latest Hollywood movie hindi | dubbed in hindi | HD",
-        "channel": "Tech Studio",
-        "durationSeconds": 9784,
-        "score": 100
-      },
-      "minutes": 163
-    },
-    "itemId": "up-myb0b4sgzykaox-the-avengers"
-  },
-  "phase": "candidates"
+  "pending": null,
+  "phase": "candidates",
+  "posterFallbackUsed": true
 }
