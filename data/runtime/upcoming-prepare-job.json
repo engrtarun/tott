@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-31T03:30:56.896Z",
   "now": "2026-12-31T03:30:56.896Z",
-  "updatedAt": "2026-12-31T03:47:23.613Z",
-  "expiresAt": "2026-12-31T04:07:23.613Z",
+  "updatedAt": "2026-12-31T03:47:42.939Z",
+  "expiresAt": "2026-12-31T04:07:42.939Z",
   "targetPublishAt": "2027-01-01T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 69,
-      "accepted": 6,
+      "accepted": 7,
       "rejected": 37,
       "published": 0,
       "failed": 0
@@ -436,6 +436,15 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Sai Pallavi\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Ki & Ka",
+        "year": "2016",
+        "action": "scheduled",
+        "reason": "Verified official portrait fallback poster (imdb 720x1036), trailer (score 110) and free/embeddable full movie (119m, score 100)",
+        "poster": "/api/artwork/posters/up-myb0b4sgzykaox-ki-and-ka.jpg",
+        "trailerVideoId": "CbXyfvvVCgQ",
+        "movieVideoId": "eN_TEbOa4i0"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1881,6 +1890,58 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-myb0b4sgzykaox-ki-and-ka",
+      "title": "Ki & Ka",
+      "year": "2016",
+      "description": "Ki & Ka (transl. Hers & His) is a 2016 Indian Hindi-language romantic comedy film written, directed and produced by R. Balki. The film stars Kareena Kapoor Khan and Arjun Kapoor. It was released theatrically on 1 April 2016 to mixed reviews and became a hit, grossing over ₹100.33 crore (US$11 million) worldwide.",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "R. Balki",
+      "stars": "Kareena Kapoor Khan Arjun Kapoor",
+      "poster": "/api/artwork/posters/up-myb0b4sgzykaox-ki-and-ka.jpg",
+      "trailerVideoId": "CbXyfvvVCgQ",
+      "movieVideoId": "eN_TEbOa4i0",
+      "publishAt": "2027-01-01T02:30:00.000Z",
+      "preparedAt": "2026-12-31T03:30:56.896Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-myb0b4sgzykaox-ki-and-ka.jpg",
+          "source": "imdb",
+          "note": "official imdb 720x1036 portrait poster (quality 82/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 720,
+          "height": 1036,
+          "reference": "https://m.media-amazon.com/images/M/MV5BZDE2NjdhMGUtNzM0ZC00MWU1LTllMzItOWJlMTA3M2IxYmQ4XkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "CbXyfvvVCgQ",
+          "title": "Ki & Ka Official Trailer with English Subtitle | Kareena Kapoor, Arjun Kapoor | R. Balki",
+          "channel": "Entertainment",
+          "durationSeconds": 130,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "eN_TEbOa4i0",
+          "title": "Ki & Ka - की & का (2016) | Kareena Kapoor Khan, Arjun Kapoor | Romantic Comedy | Full Movie (HD)",
+          "channel": "Eros Universe Movie Preview",
+          "durationSeconds": 7119,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -2097,70 +2158,14 @@
     "pP8OeZ5eLAc",
     "YIA_Xa8hSps",
     "eBi8syxPd14",
-    "WhD8vID6_ok"
+    "WhD8vID6_ok",
+    "CbXyfvvVCgQ",
+    "eN_TEbOa4i0"
   ],
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Ki & Ka",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Ki & Ka",
-      "year": "2016",
-      "description": "Ki & Ka (transl. Hers & His) is a 2016 Indian Hindi-language romantic comedy film written, directed and produced by R. Balki. The film stars Kareena Kapoor Khan and Arjun Kapoor. It was released theatrically on 1 April 2016 to mixed reviews and became a hit, grossing over ₹100.33 crore (US$11 million) worldwide.",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "R. Balki",
-      "stars": "Kareena Kapoor Khan Arjun Kapoor"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Ki & Ka",
-      "year": "2016",
-      "runtimeMinutes": 126,
-      "director": "R. Balki",
-      "stars": "Kareena Kapoor Khan Arjun Kapoor",
-      "overview": "Ki & Ka (transl. Hers & His) is a 2016 Indian Hindi-language romantic comedy film written, directed and produced by R. Balki. The film stars Kareena Kapoor Khan and Arjun Kapoor. It was released theatrically on 1 April 2016 to mixed reviews and became a hit, grossing over ₹100.33 crore (US$11 million) worldwide.",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Ki_%26_Ka",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/b/b2/Ki_%26_Ka_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "CbXyfvvVCgQ",
-        "title": "Ki & Ka Official Trailer with English Subtitle | Kareena Kapoor, Arjun Kapoor | R. Balki",
-        "channel": "Entertainment",
-        "durationSeconds": 130,
-        "score": 110
-      },
-      "description": "They say a woman can achieve anything a man can. But what about the men? Are you prepared for the ultimate role reversal? Find out in the quirkiest film of the year 'Ki & Ka' starring Arjun Kapoor and Kareena Kapoor.\n\nCast: Kareena Kapoor & Arjun Kapoor\nWritten & Directed By: R.Balki\nProduced By: R. Balki\nMusic By: Ilaiyaraaja & Ankit Tiwari\n\n'Ki And Ka' releases in theatres on 1st April, 2016.\nKi and Ka Trailer\nKi and Ka Chemistry\nki and ka trailer official"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "eN_TEbOa4i0",
-        "title": "Ki & Ka - की & का (2016) | Kareena Kapoor Khan, Arjun Kapoor | Romantic Comedy | Full Movie (HD)",
-        "channel": "Eros Universe Movie Preview",
-        "durationSeconds": 7119,
-        "score": 100
-      },
-      "minutes": 119
-    },
-    "itemId": "up-myb0b4sgzykaox-ki-and-ka"
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
