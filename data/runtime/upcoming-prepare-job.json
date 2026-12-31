@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-31T03:30:56.896Z",
   "now": "2026-12-31T03:30:56.896Z",
-  "updatedAt": "2026-12-31T03:33:01.713Z",
-  "expiresAt": "2026-12-31T03:53:01.713Z",
+  "updatedAt": "2026-12-31T03:33:04.224Z",
+  "expiresAt": "2026-12-31T03:53:04.224Z",
   "targetPublishAt": "2027-01-01T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1537,7 +1537,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Khiladi 786",
       "year": "2012",
@@ -1572,7 +1572,19 @@
         "score": 110
       },
       "description": "Stream & watch back to back Full Movies only on Eros Now - https://goo.gl/GfuYux\n\nThe Khiladi is back! Check out the exclusive Theatrical Trailer of 'Khiladi 786' featuring The Khiladi - 'Akshay Kumar' alongside Asin, Himesh Reshammiya and Mithun Chakraborty.\n\nEros International presents a HariOm Entertainment Company & HR Musik film 'Khiladi 786' directed by Ashish R Mohan. Khiladi 786 is produced by Twinkle Khanna, Sunil Lulla and Himesh Reshammiya.\n\nMusic by - Himesh Reshammiya.\n\nFor all the "
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "HxMTVsbVlb8",
+        "title": "Khiladi 786 (2012) Full Hindi Movie | Akshay Kumar, Asin, Mithun Chakraborty, Raj | Action Comedy",
+        "channel": "Soham Rockstar Entertainment",
+        "durationSeconds": 8201,
+        "score": 100
+      },
+      "minutes": 137
+    },
+    "itemId": "up-myb0b4sgzykaox-khiladi-786"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
