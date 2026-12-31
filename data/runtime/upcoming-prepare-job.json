@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-31T03:30:56.896Z",
   "now": "2026-12-31T03:30:56.896Z",
-  "updatedAt": "2026-12-31T03:48:13.535Z",
-  "expiresAt": "2026-12-31T04:08:13.535Z",
+  "updatedAt": "2026-12-31T03:48:29.194Z",
+  "expiresAt": "2026-12-31T04:08:29.194Z",
   "targetPublishAt": "2027-01-01T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 69,
       "accepted": 7,
-      "rejected": 39,
+      "rejected": 40,
       "published": 0,
       "failed": 0
     },
@@ -462,6 +462,21 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"24 -Time Story\" (2016) on Wikipedia"
         ]
+      },
+      {
+        "title": "A Flying Jatt",
+        "year": "2016",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie YHK4M7ZyTKo: embedding is disabled or video is paid/restricted",
+        "failures": [
+          "movie YHK4M7ZyTKo: embedding is disabled or video is paid/restricted",
+          "movie yFs6FlRaFf0: embedding is disabled or video is paid/restricted",
+          "movie D9RvTQw0Pao: embedding is disabled or video is paid/restricted",
+          "movie DbvatAUHuL8: embedding is disabled or video is paid/restricted",
+          "movie 63olCZ9B34Q: upload title has no explicit Full Movie marker",
+          "movie 07aiWED_qQg: upload title has no explicit Full Movie marker"
+        ],
+        "trailerVideoId": "1J9Z0qhKZqo"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -2158,53 +2173,7 @@
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "A Flying Jatt",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "A Flying Jatt",
-      "year": "2016",
-      "description": "A Flying Jatt is a 2016 Indian superhero comedy film co-written and directed by Remo D'Souza and produced under the banner of Balaji Motion Pictures. It features Tiger Shroff, Jacqueline Fernandez and Nathan Jones in the lead roles. A Flying Jatt narrates the story of Aman Dhillon, a martial arts instructor (Shroff)…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Remo D'Souza",
-      "stars": "Tiger Shroff Jacqueline Fernandez Nathan Jones"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "A Flying Jatt",
-      "year": "2016",
-      "runtimeMinutes": 151,
-      "director": "Remo D'Souza",
-      "stars": "Tiger Shroff Jacqueline Fernandez Nathan Jones",
-      "overview": "A Flying Jatt is a 2016 Indian superhero comedy film co-written and directed by Remo D'Souza and produced under the banner of Balaji Motion Pictures. It features Tiger Shroff, Jacqueline Fernandez and Nathan Jones in the lead roles. A Flying Jatt narrates the story of Aman Dhillon, a martial arts instructor (Shroff)…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/A_Flying_Jatt",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/5/57/A_Flying_Jatt_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "1J9Z0qhKZqo",
-        "title": "A Flying Jatt | Official Trailer | Tiger Shroff, Jacqueline Fernandez and Nathan Jones",
-        "channel": "Balaji Motion Pictures",
-        "durationSeconds": 172,
-        "score": 110
-      },
-      "description": "Turning the concept of a Superhero on its head, A Flying Jatt is a fantastic account of India's youngest superhero. He also happens to be the one-of-a-kind reluctant superhero who is... Scared of heights! \nFunny and Fierce in equal measure this Jatt kicks butt as he rids the world of evil. \nUntil one day he meets the Supervillain-Raka and the face-off, of the century begins! \nBalaji Motion Pictures presents A Flying Jatt. Produced by Shobha Kapoor and Ekta Kapoor, the movie is directed by Remo D"
-    }
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
