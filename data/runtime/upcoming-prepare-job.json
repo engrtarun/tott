@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-31T03:30:56.896Z",
   "now": "2026-12-31T03:30:56.896Z",
-  "updatedAt": "2026-12-31T03:34:33.158Z",
-  "expiresAt": "2026-12-31T03:54:33.158Z",
+  "updatedAt": "2026-12-31T03:34:35.303Z",
+  "expiresAt": "2026-12-31T03:54:35.303Z",
   "targetPublishAt": "2027-01-01T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 37,
-      "accepted": 5,
+      "accepted": 6,
       "rejected": 9,
       "published": 0,
       "failed": 0
@@ -165,6 +165,15 @@
         "poster": "/api/artwork/posters/up-myb0b4sgzykaox-3-bachelors.jpg",
         "trailerVideoId": "pP8OeZ5eLAc",
         "movieVideoId": "YIA_Xa8hSps"
+      },
+      {
+        "title": "Rab Ne Bana Di Jodi",
+        "year": "2008",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 120) and free/embeddable full movie (164m, score 100)",
+        "poster": "/api/artwork/posters/up-myb0b4sgzykaox-rab-ne-bana-di-jodi.jpg",
+        "trailerVideoId": "eBi8syxPd14",
+        "movieVideoId": "WhD8vID6_ok"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1471,6 +1480,56 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-myb0b4sgzykaox-rab-ne-bana-di-jodi",
+      "title": "Rab Ne Bana Di Jodi",
+      "year": "2008",
+      "description": "Rab Ne Bana Di Jodi (transl. 'A match made by god'), also known by its initialism as RNBDJ, is a 2008 Indian Hindi-language romantic comedy film written and directed by Aditya Chopra and produced by his father Yash Chopra under their production banner of Yash Raj Films. It marked Aditya Chopra's return to direction…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Aditya Chopra",
+      "poster": "/api/artwork/posters/up-myb0b4sgzykaox-rab-ne-bana-di-jodi.jpg",
+      "trailerVideoId": "eBi8syxPd14",
+      "movieVideoId": "WhD8vID6_ok",
+      "publishAt": "2027-01-01T02:30:00.000Z",
+      "preparedAt": "2026-12-31T03:30:56.896Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-myb0b4sgzykaox-rab-ne-bana-di-jodi.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (265x374)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/a/ab/Rab_Ne_Bana_Di_Jodi.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "eBi8syxPd14",
+          "title": "Rab Ne Bana Di Jodi | Official Trailer with English Subtitles | Shah Rukh Khan | Anushka Sharma",
+          "channel": "YRF",
+          "durationSeconds": 126,
+          "score": 120
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "WhD8vID6_ok",
+          "title": "Rab Ne Bana Di Jodi (2008) Full Hindi Movie ",
+          "channel": "Ameer LIT",
+          "durationSeconds": 9858,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1685,67 +1744,14 @@
     "uZD7ziPpYHc",
     "LcGU1fFHHKY",
     "pP8OeZ5eLAc",
-    "YIA_Xa8hSps"
+    "YIA_Xa8hSps",
+    "eBi8syxPd14",
+    "WhD8vID6_ok"
   ],
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Rab Ne Bana Di Jodi",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Rab Ne Bana Di Jodi",
-      "year": "2008",
-      "description": "Rab Ne Bana Di Jodi (transl. 'A match made by god'), also known by its initialism as RNBDJ, is a 2008 Indian Hindi-language romantic comedy film written and directed by Aditya Chopra and produced by his father Yash Chopra under their production banner of Yash Raj Films. It marked Aditya Chopra's return to direction…",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Aditya Chopra"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Rab Ne Bana Di Jodi",
-      "year": "2008",
-      "runtimeMinutes": 164,
-      "director": "Aditya Chopra",
-      "overview": "Rab Ne Bana Di Jodi (transl. 'A match made by god'), also known by its initialism as RNBDJ, is a 2008 Indian Hindi-language romantic comedy film written and directed by Aditya Chopra and produced by his father Yash Chopra under their production banner of Yash Raj Films. It marked Aditya Chopra's return to direction…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Rab_Ne_Bana_Di_Jodi",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/ab/Rab_Ne_Bana_Di_Jodi.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "eBi8syxPd14",
-        "title": "Rab Ne Bana Di Jodi | Official Trailer with English Subtitles | Shah Rukh Khan | Anushka Sharma",
-        "channel": "YRF",
-        "durationSeconds": 126,
-        "score": 120
-      },
-      "description": "Watch this extra ordinary trailer of this this extra ordinary love story! You can’t resist fall in love with it.\n►Subscribe Now: https://goo.gl/xs3mrY 🔔 Stay updated!\n#YRFnewreleases - https://www.youtube.com/playlist?list=PLCB05E03DA939D484\n\nStay in the filmy loop: \n► Like us on Facebook: Facebook/yrf \n► Follow us on X: x.com/yrf\n► Follow us on Instagram: Instagram/yrf \n► Visit us on: yashrajfilms.com\n\n🎬 Movie Credits:\nStarring: Shah Rukh Khan, Anushka Sharma & Vinay Pathak\nDirector: Aditya C"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "WhD8vID6_ok",
-        "title": "Rab Ne Bana Di Jodi (2008) Full Hindi Movie ",
-        "channel": "Ameer LIT",
-        "durationSeconds": 9858,
-        "score": 100
-      },
-      "minutes": 164
-    },
-    "itemId": "up-myb0b4sgzykaox-rab-ne-bana-di-jodi"
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
