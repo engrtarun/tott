@@ -1,23 +1,23 @@
 {
-  "lastTickAt": "2026-12-31T01:16:01.196Z",
-  "lastOkAt": "2026-12-31T01:16:01.196Z",
+  "lastTickAt": "2026-12-31T03:35:40.567Z",
+  "lastOkAt": "2026-12-31T03:35:40.567Z",
   "lastTickOk": true,
   "lastSource": "cloudflare-cron",
   "lastTrigger": "tick",
-  "lastDurationMs": 5532,
+  "lastDurationMs": 284803,
   "lastTasks": [
     {
       "name": "publish",
       "ok": true,
-      "durationMs": 1700,
+      "durationMs": 1130,
       "note": "published 0, failed 0, status ok"
     },
     {
       "name": "prepare",
       "ok": true,
-      "durationMs": 3832,
-      "note": "done in 1 step(s); accepted 0, rejected 0"
+      "durationMs": 283673,
+      "note": "budget reached at 40 step(s); 6/8 verified, checking Mission Istaanbul (movie)"
     }
   ],
-  "updatedAt": "2026-12-31T01:16:01.196Z"
+  "updatedAt": "2026-12-31T03:35:40.567Z"
 }
