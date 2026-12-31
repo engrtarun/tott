@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-31T03:30:56.896Z",
   "now": "2026-12-31T03:30:56.896Z",
-  "updatedAt": "2026-12-31T03:34:12.751Z",
-  "expiresAt": "2026-12-31T03:54:12.751Z",
+  "updatedAt": "2026-12-31T03:34:29.259Z",
+  "expiresAt": "2026-12-31T03:54:29.259Z",
   "targetPublishAt": "2027-01-01T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -170,15 +170,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Rab Ne Bana Di Jodi",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Dostana 2008",
       "year": "2008",
@@ -1218,7 +1209,8 @@
     "ep112",
     "khiladi786",
     "dabangg2",
-    "3bachelors"
+    "3bachelors",
+    "rabnebanadijodi"
   ],
   "accepted": [
     {
@@ -1698,7 +1690,50 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Rab Ne Bana Di Jodi",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Rab Ne Bana Di Jodi",
+      "year": "2008",
+      "description": "Rab Ne Bana Di Jodi (transl. 'A match made by god'), also known by its initialism as RNBDJ, is a 2008 Indian Hindi-language romantic comedy film written and directed by Aditya Chopra and produced by his father Yash Chopra under their production banner of Yash Raj Films. It marked Aditya Chopra's return to direction…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Aditya Chopra"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Rab Ne Bana Di Jodi",
+      "year": "2008",
+      "runtimeMinutes": 164,
+      "director": "Aditya Chopra",
+      "overview": "Rab Ne Bana Di Jodi (transl. 'A match made by god'), also known by its initialism as RNBDJ, is a 2008 Indian Hindi-language romantic comedy film written and directed by Aditya Chopra and produced by his father Yash Chopra under their production banner of Yash Raj Films. It marked Aditya Chopra's return to direction…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Rab_Ne_Bana_Di_Jodi",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/ab/Rab_Ne_Bana_Di_Jodi.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "eBi8syxPd14",
+        "title": "Rab Ne Bana Di Jodi | Official Trailer with English Subtitles | Shah Rukh Khan | Anushka Sharma",
+        "channel": "YRF",
+        "durationSeconds": 126,
+        "score": 120
+      },
+      "description": "Watch this extra ordinary trailer of this this extra ordinary love story! You can’t resist fall in love with it.\n►Subscribe Now: https://goo.gl/xs3mrY 🔔 Stay updated!\n#YRFnewreleases - https://www.youtube.com/playlist?list=PLCB05E03DA939D484\n\nStay in the filmy loop: \n► Like us on Facebook: Facebook/yrf \n► Follow us on X: x.com/yrf\n► Follow us on Instagram: Instagram/yrf \n► Visit us on: yashrajfilms.com\n\n🎬 Movie Credits:\nStarring: Shah Rukh Khan, Anushka Sharma & Vinay Pathak\nDirector: Aditya C"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
