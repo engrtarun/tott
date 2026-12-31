@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-31T03:30:56.896Z",
   "now": "2026-12-31T03:30:56.896Z",
-  "updatedAt": "2026-12-31T03:46:02.909Z",
-  "expiresAt": "2026-12-31T04:06:02.909Z",
+  "updatedAt": "2026-12-31T03:46:04.903Z",
+  "expiresAt": "2026-12-31T04:06:04.903Z",
   "targetPublishAt": "2027-01-01T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 37,
       "accepted": 6,
-      "rejected": 14,
+      "rejected": 15,
       "published": 0,
       "failed": 0
     },
@@ -225,6 +225,21 @@
         ],
         "trailerVideoId": "S0sQZsJepUw",
         "movieVideoId": "00P2Vokohew"
+      },
+      {
+        "title": "Gumnaam: The Mystery",
+        "year": "2008",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie z5M0qHRdHdY: upload description contains review/explainer/commentary markers; runtime 115m is 84% of the verified 137m film runtime",
+        "failures": [
+          "movie z5M0qHRdHdY: upload description contains review/explainer/commentary markers; runtime 115m is 84% of the verified 137m film runtime",
+          "movie TVNlvqnghJo: runtime 95m is 70% of the verified 137m film runtime",
+          "movie sjyUx2iDZyY: runtime 112m is 82% of the verified 137m film runtime",
+          "movie 6EhoyUkH2gM: runtime 106m is 77% of the verified 137m film runtime",
+          "movie mJk8K85NIqA: runtime 96m is 70% of the verified 137m film runtime",
+          "movie kXmP2VB0vFI: upload title has no explicit Full Movie marker; runtime 6m is too short for a feature film (>=45m required); runtime 6m is 4% of the verified 137m film runtime; too short to be a full movie"
+        ],
+        "trailerVideoId": "r0Wei3EDxdg"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1754,52 +1769,7 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Gumnaam: The Mystery",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "Gumnaam: The Mystery",
-      "year": "2008",
-      "description": "Gumnaam – The Mystery is a 2008 Indian Hindi-language thriller film written and directed by Neeraj Pathak starring Dino Morea and Mahima Chaudhry.",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Neeraj Pathak",
-      "stars": "Mahima Chaudhry Dino Morea Suman Ranganathan Irrfan Khan"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Gumnaam – The Mystery",
-      "year": "2008",
-      "runtimeMinutes": 137,
-      "director": "Neeraj Pathak",
-      "stars": "Mahima Chaudhry Dino Morea Suman Ranganathan Irrfan Khan",
-      "overview": "Gumnaam – The Mystery is a 2008 Indian Hindi-language thriller film written and directed by Neeraj Pathak starring Dino Morea and Mahima Chaudhry.",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Gumnaam_%E2%80%93_The_Mystery",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/78/Gumnaam_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "r0Wei3EDxdg",
-        "title": "Gumnaam – The Mystery (2008)  Mahima Chaudhry, Dino Morea | Offical Trailer",
-        "channel": "NH LotPot Comedy ",
-        "durationSeconds": 154,
-        "score": 105
-      },
-      "description": "Movie Name : Gumnaam – The Mystery (2008)\nCast : Mahima Chaudhry, Dino Morea, Suman Ranganat, Razak Khan, Govind Namdev\nDirector : Neeraj Pathak\nProducer : Shubir S. Mukherji\nMusic : Naresh Sharma, Nadeem Saifee, Shravan Rathod\nSynopsis : Mumbai-based model and aspiring actress, Ria (Mahima Chaudhary), meets with stuntman, Dev (Dino Morea), and both fall in love. Shortly thereafter, she gets an offer to act as a lead actress with renowned film-maker, Muni Gandhi, and accordingly re-locates to Sh"
-    }
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
