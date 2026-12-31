@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-31T03:30:56.896Z",
   "now": "2026-12-31T03:30:56.896Z",
-  "updatedAt": "2026-12-31T04:01:00.127Z",
-  "expiresAt": "2026-12-31T04:21:00.127Z",
+  "updatedAt": "2026-12-31T04:01:02.735Z",
+  "expiresAt": "2026-12-31T04:21:02.735Z",
   "targetPublishAt": "2027-01-01T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -2180,7 +2180,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Spies in Disguise",
       "year": "2019",
@@ -2212,7 +2212,19 @@
         "score": 115
       },
       "description": "#spiesindisguise#agent#walter\nI Would Like To Recommend You EarPhones For The Video...\n\n\nFollow me on insta for more videos :- https://www.instagram.com/amazing_abhie/\n\n\nOriginal video link : https://www.youtube.com/watch?v=LSSGHvzMY60\n\nAdnan Shakeel Channel Subscribe Now - https://www.youtube.com/channel/UCVUi...\n\n\nVoice of Agent Stering - Abhie Vyas \nVoice of Computer AI  - Pallavi Sarraf\nVoice of Walter - Adnan Shakeel\n\nThis Video Is Fan Dubbed...\n\nHey Guys This Video Is All About Entertainme"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "Hmo3zfPgcRQ",
+        "title": "Spies in Disguise(2019) full movie | hindi dubbed",
+        "channel": "A̤n̤i̤m̤a̤t̤i̤o̤n̤_war_7",
+        "durationSeconds": 5567,
+        "score": 92
+      },
+      "minutes": 93
+    },
+    "itemId": "up-myb0b4sgzykaox-spies-in-disguise"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
