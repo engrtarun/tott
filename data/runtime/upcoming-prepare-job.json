@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-31T03:30:56.896Z",
   "now": "2026-12-31T03:30:56.896Z",
-  "updatedAt": "2026-12-31T03:46:00.285Z",
-  "expiresAt": "2026-12-31T04:06:00.285Z",
+  "updatedAt": "2026-12-31T03:46:02.909Z",
+  "expiresAt": "2026-12-31T04:06:02.909Z",
   "targetPublishAt": "2027-01-01T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -230,15 +230,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Gumnaam: The Mystery",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Aatank 2",
       "year": "2016",
@@ -1230,7 +1221,8 @@
     "haaledil",
     "hellosharmanjoshisohailkhan",
     "heroes",
-    "missionistaanbul"
+    "missionistaanbul",
+    "gumnaamthemystery"
   ],
   "accepted": [
     {
@@ -1762,7 +1754,52 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Gumnaam: The Mystery",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Gumnaam: The Mystery",
+      "year": "2008",
+      "description": "Gumnaam – The Mystery is a 2008 Indian Hindi-language thriller film written and directed by Neeraj Pathak starring Dino Morea and Mahima Chaudhry.",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Neeraj Pathak",
+      "stars": "Mahima Chaudhry Dino Morea Suman Ranganathan Irrfan Khan"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Gumnaam – The Mystery",
+      "year": "2008",
+      "runtimeMinutes": 137,
+      "director": "Neeraj Pathak",
+      "stars": "Mahima Chaudhry Dino Morea Suman Ranganathan Irrfan Khan",
+      "overview": "Gumnaam – The Mystery is a 2008 Indian Hindi-language thriller film written and directed by Neeraj Pathak starring Dino Morea and Mahima Chaudhry.",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Gumnaam_%E2%80%93_The_Mystery",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/78/Gumnaam_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "r0Wei3EDxdg",
+        "title": "Gumnaam – The Mystery (2008)  Mahima Chaudhry, Dino Morea | Offical Trailer",
+        "channel": "NH LotPot Comedy ",
+        "durationSeconds": 154,
+        "score": 105
+      },
+      "description": "Movie Name : Gumnaam – The Mystery (2008)\nCast : Mahima Chaudhry, Dino Morea, Suman Ranganat, Razak Khan, Govind Namdev\nDirector : Neeraj Pathak\nProducer : Shubir S. Mukherji\nMusic : Naresh Sharma, Nadeem Saifee, Shravan Rathod\nSynopsis : Mumbai-based model and aspiring actress, Ria (Mahima Chaudhary), meets with stuntman, Dev (Dino Morea), and both fall in love. Shortly thereafter, she gets an offer to act as a lead actress with renowned film-maker, Muni Gandhi, and accordingly re-locates to Sh"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
