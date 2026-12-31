@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-31T03:30:56.896Z",
   "now": "2026-12-31T03:30:56.896Z",
-  "updatedAt": "2026-12-31T03:34:29.259Z",
-  "expiresAt": "2026-12-31T03:54:29.259Z",
+  "updatedAt": "2026-12-31T03:34:33.158Z",
+  "expiresAt": "2026-12-31T03:54:33.158Z",
   "targetPublishAt": "2027-01-01T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1700,7 +1700,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Rab Ne Bana Di Jodi",
       "year": "2008",
@@ -1732,7 +1732,19 @@
         "score": 120
       },
       "description": "Watch this extra ordinary trailer of this this extra ordinary love story! You can’t resist fall in love with it.\n►Subscribe Now: https://goo.gl/xs3mrY 🔔 Stay updated!\n#YRFnewreleases - https://www.youtube.com/playlist?list=PLCB05E03DA939D484\n\nStay in the filmy loop: \n► Like us on Facebook: Facebook/yrf \n► Follow us on X: x.com/yrf\n► Follow us on Instagram: Instagram/yrf \n► Visit us on: yashrajfilms.com\n\n🎬 Movie Credits:\nStarring: Shah Rukh Khan, Anushka Sharma & Vinay Pathak\nDirector: Aditya C"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "WhD8vID6_ok",
+        "title": "Rab Ne Bana Di Jodi (2008) Full Hindi Movie ",
+        "channel": "Ameer LIT",
+        "durationSeconds": 9858,
+        "score": 100
+      },
+      "minutes": 164
+    },
+    "itemId": "up-myb0b4sgzykaox-rab-ne-bana-di-jodi"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
