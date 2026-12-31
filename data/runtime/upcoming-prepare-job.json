@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-31T03:30:56.896Z",
   "now": "2026-12-31T03:30:56.896Z",
-  "updatedAt": "2026-12-31T04:01:02.735Z",
-  "expiresAt": "2026-12-31T04:21:02.735Z",
+  "updatedAt": "2026-12-31T04:01:06.187Z",
+  "expiresAt": "2026-12-31T04:21:06.187Z",
   "targetPublishAt": "2027-01-01T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 69,
-      "accepted": 7,
+      "accepted": 8,
       "rejected": 43,
       "published": 0,
       "failed": 0
@@ -506,6 +506,15 @@
           "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
           "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
         ]
+      },
+      {
+        "title": "Spies in Disguise",
+        "year": "2019",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 115) and free/embeddable full movie (93m, score 92)",
+        "poster": "/api/artwork/posters/up-myb0b4sgzykaox-spies-in-disguise.jpg",
+        "trailerVideoId": "4Is7SSiIaPA",
+        "movieVideoId": "Hmo3zfPgcRQ"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1947,6 +1956,56 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-myb0b4sgzykaox-spies-in-disguise",
+      "title": "Spies in Disguise",
+      "year": "2019",
+      "description": "Spies in Disguise is a 2019 American animated spy comedy film starring Will Smith and Tom Holland. Directed by Troy Quane and Nick Bruno, and based on the 2009 short film Pigeon: Impossible, the film follows secret agent Lance Sterling (Smith) who, upon transforming into a pigeon, reluctantly teams up with a young…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Troy Quane Nick Bruno",
+      "poster": "/api/artwork/posters/up-myb0b4sgzykaox-spies-in-disguise.jpg",
+      "trailerVideoId": "4Is7SSiIaPA",
+      "movieVideoId": "Hmo3zfPgcRQ",
+      "publishAt": "2027-01-01T02:30:00.000Z",
+      "preparedAt": "2026-12-31T03:30:56.896Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-myb0b4sgzykaox-spies-in-disguise.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (259x383)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/f/f7/Spies_in_Disguise_Final_Poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "4Is7SSiIaPA",
+          "title": "Spies in Disguise | Hindi Trailer 2019 | Abhie Vyas",
+          "channel": "my world 5.0",
+          "durationSeconds": 102,
+          "score": 115
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "Hmo3zfPgcRQ",
+          "title": "Spies in Disguise(2019) full movie | hindi dubbed",
+          "channel": "A̤n̤i̤m̤a̤t̤i̤o̤n̤_war_7",
+          "durationSeconds": 5567,
+          "score": 92
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -2165,67 +2224,14 @@
     "eBi8syxPd14",
     "WhD8vID6_ok",
     "CbXyfvvVCgQ",
-    "eN_TEbOa4i0"
+    "eN_TEbOa4i0",
+    "4Is7SSiIaPA",
+    "Hmo3zfPgcRQ"
   ],
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Spies in Disguise",
-      "year": "2019",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Spies in Disguise",
-      "year": "2019",
-      "description": "Spies in Disguise is a 2019 American animated spy comedy film starring Will Smith and Tom Holland. Directed by Troy Quane and Nick Bruno, and based on the 2009 short film Pigeon: Impossible, the film follows secret agent Lance Sterling (Smith) who, upon transforming into a pigeon, reluctantly teams up with a young…",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Troy Quane Nick Bruno"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Spies in Disguise",
-      "year": "2019",
-      "runtimeMinutes": 102,
-      "director": "Troy Quane Nick Bruno",
-      "overview": "Spies in Disguise is a 2019 American animated spy comedy film starring Will Smith and Tom Holland. Directed by Troy Quane and Nick Bruno, and based on the 2009 short film Pigeon: Impossible, the film follows secret agent Lance Sterling (Smith) who, upon transforming into a pigeon, reluctantly teams up with a young…",
-      "language": "English",
-      "url": "https://en.wikipedia.org/wiki/Spies_in_Disguise",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/f/f7/Spies_in_Disguise_Final_Poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "4Is7SSiIaPA",
-        "title": "Spies in Disguise | Hindi Trailer 2019 | Abhie Vyas",
-        "channel": "my world 5.0",
-        "durationSeconds": 102,
-        "score": 115
-      },
-      "description": "#spiesindisguise#agent#walter\nI Would Like To Recommend You EarPhones For The Video...\n\n\nFollow me on insta for more videos :- https://www.instagram.com/amazing_abhie/\n\n\nOriginal video link : https://www.youtube.com/watch?v=LSSGHvzMY60\n\nAdnan Shakeel Channel Subscribe Now - https://www.youtube.com/channel/UCVUi...\n\n\nVoice of Agent Stering - Abhie Vyas \nVoice of Computer AI  - Pallavi Sarraf\nVoice of Walter - Adnan Shakeel\n\nThis Video Is Fan Dubbed...\n\nHey Guys This Video Is All About Entertainme"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "Hmo3zfPgcRQ",
-        "title": "Spies in Disguise(2019) full movie | hindi dubbed",
-        "channel": "A̤n̤i̤m̤a̤t̤i̤o̤n̤_war_7",
-        "durationSeconds": 5567,
-        "score": 92
-      },
-      "minutes": 93
-    },
-    "itemId": "up-myb0b4sgzykaox-spies-in-disguise"
-  },
-  "phase": "candidates",
+  "pending": null,
+  "phase": "upgrades",
   "posterFallbackUsed": true
 }
