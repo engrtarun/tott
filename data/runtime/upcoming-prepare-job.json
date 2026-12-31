@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-31T03:30:56.896Z",
   "now": "2026-12-31T03:30:56.896Z",
-  "updatedAt": "2026-12-31T03:32:23.937Z",
-  "expiresAt": "2026-12-31T03:52:23.937Z",
+  "updatedAt": "2026-12-31T03:32:26.374Z",
+  "expiresAt": "2026-12-31T03:52:26.374Z",
   "targetPublishAt": "2027-01-01T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 0,
-      "accepted": 1,
+      "accepted": 2,
       "rejected": 3,
       "published": 0,
       "failed": 0
@@ -78,6 +78,15 @@
         ],
         "trailerVideoId": "oRIIeyIa6nE",
         "movieVideoId": "riHOVpD7H1w"
+      },
+      {
+        "title": "A Wednesday!",
+        "year": "2008",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 110) and free/embeddable full movie (100m, score 100)",
+        "poster": "/api/artwork/posters/up-myb0b4sgzykaox-a-wednesday.jpg",
+        "trailerVideoId": "LGfwASavWNQ",
+        "movieVideoId": "9kIY1RJCbhU"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -937,6 +946,57 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-myb0b4sgzykaox-a-wednesday",
+      "title": "A Wednesday!",
+      "year": "2008",
+      "description": "A Wednesday! is a 2008 Indian Hindi-language thriller film written and directed by Neeraj Pandey and produced by Ronnie Screwvala, Anjum Rizvi and Shital Bhatia under UTV Motion Pictures and Friday Filmworks. The film stars Naseeruddin Shah and Anupam Kher in the lead roles. The film depicts a confrontation between a…",
+      "language": "Hindi",
+      "genre": "Thriller",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Neeraj Pandey",
+      "stars": "Naseeruddin Shah Anupam Kher Aamir Bashir Jimmy Shergill",
+      "poster": "/api/artwork/posters/up-myb0b4sgzykaox-a-wednesday.jpg",
+      "trailerVideoId": "LGfwASavWNQ",
+      "movieVideoId": "9kIY1RJCbhU",
+      "publishAt": "2027-01-01T02:30:00.000Z",
+      "preparedAt": "2026-12-31T03:30:56.896Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-myb0b4sgzykaox-a-wednesday.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from imdb reference (700x1000)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://m.media-amazon.com/images/M/MV5BMjNhOGI3NmQtODJmNy00MWM5LWIzYmMtZWEwZDkwMWUwZGZlXkEyXkFqcGc@._V1_.jpg"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "LGfwASavWNQ",
+          "title": "A Wednesday I Official Trailer 2008 I Naseeruddin Shah I Anupam Kher I Jimmy Shergil",
+          "channel": "UTV Motion Pictures",
+          "durationSeconds": 77,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "9kIY1RJCbhU",
+          "title": "A Wednesday Full Movie 4K | Naseeruddin Shah & Anupam Kher | Hindi Thriller Movie",
+          "channel": "Star Studios Premiere",
+          "durationSeconds": 5980,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1143,71 +1203,14 @@
     "Siq5wdFuOt4",
     "_DH1YxZBsgA",
     "eOrNdBpGMv8",
-    "5vraCy85O3o"
+    "5vraCy85O3o",
+    "LGfwASavWNQ",
+    "9kIY1RJCbhU"
   ],
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "A Wednesday!",
-      "year": "2008",
-      "description": "A common man threatens to bomb the city unless his demands are met, exposing systemic flaws.",
-      "language": "Hindi",
-      "genre": "Thriller",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Neeraj Pandey",
-      "stars": "Naseeruddin Shah, Anupam Kher"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "A Wednesday!",
-      "year": "2008",
-      "description": "A Wednesday! is a 2008 Indian Hindi-language thriller film written and directed by Neeraj Pandey and produced by Ronnie Screwvala, Anjum Rizvi and Shital Bhatia under UTV Motion Pictures and Friday Filmworks. The film stars Naseeruddin Shah and Anupam Kher in the lead roles. The film depicts a confrontation between a…",
-      "language": "Hindi",
-      "genre": "Thriller",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Neeraj Pandey",
-      "stars": "Naseeruddin Shah Anupam Kher Aamir Bashir Jimmy Shergill"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "A Wednesday!",
-      "year": "2008",
-      "runtimeMinutes": 99,
-      "director": "Neeraj Pandey",
-      "stars": "Naseeruddin Shah Anupam Kher Aamir Bashir Jimmy Shergill",
-      "overview": "A Wednesday! is a 2008 Indian Hindi-language thriller film written and directed by Neeraj Pandey and produced by Ronnie Screwvala, Anjum Rizvi and Shital Bhatia under UTV Motion Pictures and Friday Filmworks. The film stars Naseeruddin Shah and Anupam Kher in the lead roles. The film depicts a confrontation between a…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/A_Wednesday!",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/77/A_Wednesday_Poster.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "LGfwASavWNQ",
-        "title": "A Wednesday I Official Trailer 2008 I Naseeruddin Shah I Anupam Kher I Jimmy Shergil",
-        "channel": "UTV Motion Pictures",
-        "durationSeconds": 77,
-        "score": 110
-      },
-      "description": "Watch the video to see the official trailer of the movie A Wednesday ! starring Naseruddin Shah, Anupam Kher and Jimmy Shergill."
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "9kIY1RJCbhU",
-        "title": "A Wednesday Full Movie 4K | Naseeruddin Shah & Anupam Kher | Hindi Thriller Movie",
-        "channel": "Star Studios Premiere",
-        "durationSeconds": 5980,
-        "score": 100
-      },
-      "minutes": 100
-    },
-    "itemId": "up-myb0b4sgzykaox-a-wednesday"
-  },
-  "phase": "candidates",
+  "pending": null,
+  "phase": "discover",
   "posterFallbackUsed": true
 }
