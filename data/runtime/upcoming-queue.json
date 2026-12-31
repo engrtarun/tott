@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T02:30:58.188Z",
+  "updatedAt": "2026-12-31T04:01:24.907Z",
   "settings": {
     "autoPrepare": true,
     "autoPublish": true,
@@ -5409,9 +5409,637 @@
       },
       "publishedAt": "2026-12-31T02:30:56.481Z",
       "publishedMovieId": "up-my9kv9fpbf1t9p-oye-lucky-lucky-oye"
+    },
+    {
+      "id": "up-myb0b4sgzykaox-the-avengers",
+      "title": "The Avengers",
+      "year": "2012",
+      "description": "Marvel's The Avengers (titled Marvel Avengers Assemble in the United Kingdom and Ireland and commonly referred to as simply The Avengers) is a 2012 American superhero film based on the Marvel Comics superhero team the Avengers. Produced by Marvel Studios and distributed by Walt Disney Studios Motion Pictures, it is…",
+      "language": "English",
+      "genre": "Superhero",
+      "quality": "1080p",
+      "tags": [
+        "Hollywood"
+      ],
+      "director": "Joss Whedon",
+      "stars": "Robert Downey Jr., Chris Evans",
+      "poster": "/api/artwork/posters/up-myb0b4sgzykaox-the-avengers.jpg",
+      "trailerVideoId": "eOrNdBpGMv8",
+      "movieVideoId": "5vraCy85O3o",
+      "publishAt": "2027-01-01T02:30:00.000Z",
+      "preparedAt": "2026-12-31T03:30:56.896Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-myb0b4sgzykaox-the-avengers.jpg",
+          "source": "imdb",
+          "note": "official imdb 800x1184 portrait poster (quality 82/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 800,
+          "height": 1184,
+          "reference": "https://m.media-amazon.com/images/M/MV5BNGE0YTVjNzUtNzJjOS00NGNlLTgxMzctZTY4YTE1Y2Y1ZTU4XkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "eOrNdBpGMv8",
+          "title": "Marvel's The Avengers- Trailer (OFFICIAL)",
+          "channel": "Marvel Entertainment",
+          "durationSeconds": 125,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "5vraCy85O3o",
+          "title": "The Avengers 2012 full movie in hindi | Latest Hollywood movie hindi | dubbed in hindi | HD",
+          "channel": "Tech Studio",
+          "durationSeconds": 9784,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-myb0b4sgzykaox-a-wednesday",
+      "title": "A Wednesday!",
+      "year": "2008",
+      "description": "A Wednesday! is a 2008 Indian Hindi-language thriller film written and directed by Neeraj Pandey and produced by Ronnie Screwvala, Anjum Rizvi and Shital Bhatia under UTV Motion Pictures and Friday Filmworks. The film stars Naseeruddin Shah and Anupam Kher in the lead roles. The film depicts a confrontation between a…",
+      "language": "Hindi",
+      "genre": "Thriller",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Neeraj Pandey",
+      "stars": "Naseeruddin Shah Anupam Kher Aamir Bashir Jimmy Shergill",
+      "poster": "/api/artwork/posters/up-myb0b4sgzykaox-a-wednesday.jpg",
+      "trailerVideoId": "LGfwASavWNQ",
+      "movieVideoId": "9kIY1RJCbhU",
+      "publishAt": "2027-01-01T02:30:00.000Z",
+      "preparedAt": "2026-12-31T03:30:56.896Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-myb0b4sgzykaox-a-wednesday.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from imdb reference (700x1000)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://m.media-amazon.com/images/M/MV5BMjNhOGI3NmQtODJmNy00MWM5LWIzYmMtZWEwZDkwMWUwZGZlXkEyXkFqcGc@._V1_.jpg"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "LGfwASavWNQ",
+          "title": "A Wednesday I Official Trailer 2008 I Naseeruddin Shah I Anupam Kher I Jimmy Shergil",
+          "channel": "UTV Motion Pictures",
+          "durationSeconds": 77,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "9kIY1RJCbhU",
+          "title": "A Wednesday Full Movie 4K | Naseeruddin Shah & Anupam Kher | Hindi Thriller Movie",
+          "channel": "Star Studios Premiere",
+          "durationSeconds": 5980,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-myb0b4sgzykaox-khiladi-786",
+      "title": "Khiladi 786",
+      "year": "2012",
+      "description": "Khiladi 786 is a 2012 Indian Hindi-language action comedy film directed by Ashish R Mohan. The film stars Mithun Chakraborty, Akshay Kumar, Raj Babbar, Asin (in her penultimate Hindi film appearance), Himesh Reshammiya, and Mukesh Rishi. It is the eighth and final installment in the Khiladi film series.",
+      "language": "Hindi",
+      "genre": "Film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Ashish R Mohan",
+      "stars": "Mithun Chakraborty, Akshay Kumar, Raj Babbar, Asin, Himesh Reshammiya",
+      "poster": "/api/artwork/posters/up-myb0b4sgzykaox-khiladi-786.jpg",
+      "trailerVideoId": "NXTuxaW23gA",
+      "movieVideoId": "HxMTVsbVlb8",
+      "publishAt": "2027-01-01T02:30:00.000Z",
+      "preparedAt": "2026-12-31T03:30:56.896Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-myb0b4sgzykaox-khiladi-786.jpg",
+          "source": "imdb",
+          "note": "official imdb 1280x1863 portrait poster (quality 82/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 1280,
+          "height": 1863,
+          "reference": "https://m.media-amazon.com/images/M/MV5BNWEzOWMyODMtMzQ4Yy00ODMxLTllZWQtNjQ5YTAxNGZkNDE1XkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "NXTuxaW23gA",
+          "title": "Khiladi 786 | Official Theatrical Trailer | Akshay Kumar, Asin",
+          "channel": "Eros Universe Movie Preview",
+          "durationSeconds": 74,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "HxMTVsbVlb8",
+          "title": "Khiladi 786 (2012) Full Hindi Movie | Akshay Kumar, Asin, Mithun Chakraborty, Raj | Action Comedy",
+          "channel": "Soham Rockstar Entertainment",
+          "durationSeconds": 8201,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-myb0b4sgzykaox-dabangg-2",
+      "title": "Dabangg 2",
+      "year": "2012",
+      "description": "Dabangg 2 (transl. Fearless 2) is a 2012 Indian Hindi-language action comedy film directed and produced by Arbaaz Khan under Arbaaz Khan Productions. It is a sequel to Dabangg (2010), and the second installment of the Dabangg series. Salman Khan, Sonakshi Sinha, Arbaaz Khan, Mahie Gill and Vinod Khanna reprise their…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Arbaaz Khan",
+      "poster": "/api/artwork/posters/up-myb0b4sgzykaox-dabangg-2.jpg",
+      "trailerVideoId": "uZD7ziPpYHc",
+      "movieVideoId": "LcGU1fFHHKY",
+      "publishAt": "2027-01-01T02:30:00.000Z",
+      "preparedAt": "2026-12-31T03:30:56.896Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-myb0b4sgzykaox-dabangg-2.jpg",
+          "source": "imdb",
+          "note": "official imdb 1000x1500 portrait poster (quality 82/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 1000,
+          "height": 1500,
+          "reference": "https://m.media-amazon.com/images/M/MV5BNWEzMTQ3NDItYTI2Ni00MjU0LWIyMGUtYzE5MmI2ZWE5YzNiXkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "uZD7ziPpYHc",
+          "title": "Dabangg 2: Official Trailer | Salman Khan | Sonakshi Sinha | Vinod Khanna | Pankaj Tripathi",
+          "channel": "Bollywood Trailers",
+          "durationSeconds": 99,
+          "score": 120
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "LcGU1fFHHKY",
+          "title": "Dabangg 2 Full Hindi Movie (4K) Salman Khan & Sonakshi Sinha | Bollywood Action Movie | Prakash Raj",
+          "channel": "Ultra Movie Parlour",
+          "durationSeconds": 7432,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-myb0b4sgzykaox-3-bachelors",
+      "title": "3 Bachelors",
+      "year": "2012",
+      "description": "3 Bachelors is a 2012 Indian Hindi-language romantic comedy film directed by Ajai Sinha and starring Sharman Joshi, Manish Nagpal and Manoj Pahwa in the titular roles with Himani Shivpuri, Raima Sen and Riya Sen.",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Ajai Sinha",
+      "poster": "/api/artwork/posters/up-myb0b4sgzykaox-3-bachelors.jpg",
+      "trailerVideoId": "pP8OeZ5eLAc",
+      "movieVideoId": "YIA_Xa8hSps",
+      "publishAt": "2027-01-01T02:30:00.000Z",
+      "preparedAt": "2026-12-31T03:30:56.896Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-myb0b4sgzykaox-3-bachelors.jpg",
+          "source": "imdb",
+          "note": "official imdb 550x742 portrait poster (quality 65/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 550,
+          "height": 742,
+          "reference": "https://m.media-amazon.com/images/M/MV5BYWY0MzY1YWMtOGNkNC00NmY0LWI4NzAtMDVjZDk3MzE4Nzk5XkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "pP8OeZ5eLAc",
+          "title": "3 Bachelors Hindi Movie Trailer",
+          "channel": "Murali krishna",
+          "durationSeconds": 59,
+          "score": 115
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "YIA_Xa8hSps",
+          "title": "3 BACHELORS\" (2012) - Full Hindi Bollywood Comedy Movie | Sharman Joshi, Riya Sen, Himani Shivpuri",
+          "channel": "RDC Bollywood Entertainment",
+          "durationSeconds": 5858,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-myb0b4sgzykaox-rab-ne-bana-di-jodi",
+      "title": "Rab Ne Bana Di Jodi",
+      "year": "2008",
+      "description": "Rab Ne Bana Di Jodi (transl. 'A match made by god'), also known by its initialism as RNBDJ, is a 2008 Indian Hindi-language romantic comedy film written and directed by Aditya Chopra and produced by his father Yash Chopra under their production banner of Yash Raj Films. It marked Aditya Chopra's return to direction…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Aditya Chopra",
+      "poster": "/api/artwork/posters/up-myb0b4sgzykaox-rab-ne-bana-di-jodi.jpg",
+      "trailerVideoId": "eBi8syxPd14",
+      "movieVideoId": "WhD8vID6_ok",
+      "publishAt": "2027-01-01T02:30:00.000Z",
+      "preparedAt": "2026-12-31T03:30:56.896Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-myb0b4sgzykaox-rab-ne-bana-di-jodi.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (265x374)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/a/ab/Rab_Ne_Bana_Di_Jodi.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "eBi8syxPd14",
+          "title": "Rab Ne Bana Di Jodi | Official Trailer with English Subtitles | Shah Rukh Khan | Anushka Sharma",
+          "channel": "YRF",
+          "durationSeconds": 126,
+          "score": 120
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "WhD8vID6_ok",
+          "title": "Rab Ne Bana Di Jodi (2008) Full Hindi Movie ",
+          "channel": "Ameer LIT",
+          "durationSeconds": 9858,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-myb0b4sgzykaox-ki-and-ka",
+      "title": "Ki & Ka",
+      "year": "2016",
+      "description": "Ki & Ka (transl. Hers & His) is a 2016 Indian Hindi-language romantic comedy film written, directed and produced by R. Balki. The film stars Kareena Kapoor Khan and Arjun Kapoor. It was released theatrically on 1 April 2016 to mixed reviews and became a hit, grossing over ₹100.33 crore (US$11 million) worldwide.",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "R. Balki",
+      "stars": "Kareena Kapoor Khan Arjun Kapoor",
+      "poster": "/api/artwork/posters/up-myb0b4sgzykaox-ki-and-ka.jpg",
+      "trailerVideoId": "CbXyfvvVCgQ",
+      "movieVideoId": "eN_TEbOa4i0",
+      "publishAt": "2027-01-01T02:30:00.000Z",
+      "preparedAt": "2026-12-31T03:30:56.896Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-myb0b4sgzykaox-ki-and-ka.jpg",
+          "source": "imdb",
+          "note": "official imdb 720x1036 portrait poster (quality 82/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 720,
+          "height": 1036,
+          "reference": "https://m.media-amazon.com/images/M/MV5BZDE2NjdhMGUtNzM0ZC00MWU1LTllMzItOWJlMTA3M2IxYmQ4XkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "CbXyfvvVCgQ",
+          "title": "Ki & Ka Official Trailer with English Subtitle | Kareena Kapoor, Arjun Kapoor | R. Balki",
+          "channel": "Entertainment",
+          "durationSeconds": 130,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "eN_TEbOa4i0",
+          "title": "Ki & Ka - की & का (2016) | Kareena Kapoor Khan, Arjun Kapoor | Romantic Comedy | Full Movie (HD)",
+          "channel": "Eros Universe Movie Preview",
+          "durationSeconds": 7119,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-myb0b4sgzykaox-spies-in-disguise",
+      "title": "Spies in Disguise",
+      "year": "2019",
+      "description": "Spies in Disguise is a 2019 American animated spy comedy film starring Will Smith and Tom Holland. Directed by Troy Quane and Nick Bruno, and based on the 2009 short film Pigeon: Impossible, the film follows secret agent Lance Sterling (Smith) who, upon transforming into a pigeon, reluctantly teams up with a young…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Troy Quane Nick Bruno",
+      "poster": "/api/artwork/posters/up-myb0b4sgzykaox-spies-in-disguise.jpg",
+      "trailerVideoId": "4Is7SSiIaPA",
+      "movieVideoId": "Hmo3zfPgcRQ",
+      "publishAt": "2027-01-01T02:30:00.000Z",
+      "preparedAt": "2026-12-31T03:30:56.896Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-myb0b4sgzykaox-spies-in-disguise.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (259x383)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/f/f7/Spies_in_Disguise_Final_Poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "4Is7SSiIaPA",
+          "title": "Spies in Disguise | Hindi Trailer 2019 | Abhie Vyas",
+          "channel": "my world 5.0",
+          "durationSeconds": 102,
+          "score": 115
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "Hmo3zfPgcRQ",
+          "title": "Spies in Disguise(2019) full movie | hindi dubbed",
+          "channel": "A̤n̤i̤m̤a̤t̤i̤o̤n̤_war_7",
+          "durationSeconds": 5567,
+          "score": 92
+        }
+      }
     }
   ],
   "runs": [
+    {
+      "id": "myb0b4sg-c7jsae",
+      "kind": "prepare",
+      "startedAt": "2026-12-31T03:30:56.896Z",
+      "finishedAt": "2026-12-31T04:01:23.003Z",
+      "trigger": "cron",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "targetPublishAt": "2027-01-01T02:30:00.000Z",
+      "status": "ok",
+      "summary": {
+        "requested": 8,
+        "proposed": 69,
+        "accepted": 8,
+        "rejected": 43,
+        "published": 0,
+        "failed": 0
+      },
+      "items": [
+        {
+          "title": "Lagaan: Once Upon a Time in India",
+          "year": "2001",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie p9IzaCWSsg8: upload title has no explicit Full Movie marker; runtime 180m is 77% of the verified 233m film runtime",
+          "trailerVideoId": "Nhi4Azs2nEw",
+          "failures": [
+            "movie p9IzaCWSsg8: upload title has no explicit Full Movie marker; runtime 180m is 77% of the verified 233m film runtime",
+            "movie MDWRdlxd5y8: upload title has no explicit Full Movie marker; runtime 4m is too short for a feature film (>=45m required); runtime 4m is 2% of the verified 233m film runtime; too short to be a full movie"
+          ]
+        },
+        {
+          "title": "The Avengers",
+          "year": "2012",
+          "action": "scheduled",
+          "reason": "Verified official portrait fallback poster (imdb 800x1184), trailer (score 110) and free/embeddable full movie (163m, score 100)",
+          "poster": "/api/artwork/posters/up-myb0b4sgzykaox-the-avengers.jpg",
+          "trailerVideoId": "eOrNdBpGMv8",
+          "movieVideoId": "5vraCy85O3o"
+        },
+        {
+          "title": "Spirited Away",
+          "year": "2001",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie b1XZE3UA4VE: upload description contains review/explainer/commentary markers; runtime 12m is too short for a feature film (>=45m required); runtime 12m is 9% of the verified 124m film runtime; too short to be a full movie",
+          "trailerVideoId": "ByXuk9QqQkk",
+          "failures": [
+            "movie b1XZE3UA4VE: upload description contains review/explainer/commentary markers; runtime 12m is too short for a feature film (>=45m required); runtime 12m is 9% of the verified 124m film runtime; too short to be a full movie",
+            "movie svnhuMPFavc: runtime 0m is too short for a feature film (>=45m required); runtime 0m is 0% of the verified 124m film runtime; too short to be a full movie",
+            "movie 4l1CdpG5YV0: upload title has no explicit Full Movie marker; runtime 0m is too short for a feature film (>=45m required); runtime 0m is 0% of the verified 124m film runtime; too short to be a full movie",
+            "movie 5oam8zWBRVM: upload title has no explicit Full Movie marker; upload title looks like a \"summary\" clip, not the full movie; runtime 12m is too short for a feature film (>=45m required); runtime 12m is 10% of the verified 124m film runtime",
+            "movie XJH_Wp4Sl3Y: upload title has no explicit Full Movie marker; runtime 0m is too short for a feature film (>=45m required); runtime 0m is 0% of the verified 124m film runtime; too short to be a full movie",
+            "movie -SjQnwi_EbI: upload title has no explicit Full Movie marker; runtime 1m is too short for a feature film (>=45m required); runtime 1m is 1% of the verified 124m film runtime; no Hindi title/description/audio signal for Japanese / Japanese pick",
+            "movie H7cIkLZH8UA: upload title has no explicit Full Movie marker; upload title looks like a \"Recap\" clip, not the full movie; runtime 5m is too short for a feature film (>=45m required); runtime 5m is 4% of the verified 124m film runtime",
+            "movie W5szC4XgR1s: upload title has no explicit Full Movie marker; runtime 2m is too short for a feature film (>=45m required); runtime 2m is 1% of the verified 124m film runtime; no Hindi title/description/audio signal for Japanese / Japanese pick"
+          ]
+        },
+        {
+          "title": "Dhoom 2",
+          "year": "2006",
+          "action": "rejected",
+          "reason": "Asset gate rejected: wikipedia 270x371 ref (quality 58): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; imdb 300x400 ref (quality 52): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen b",
+          "trailerVideoId": "oRIIeyIa6nE",
+          "movieVideoId": "riHOVpD7H1w",
+          "failures": [
+            "wikipedia 270x371 ref (quality 58): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; imdb 300x400 ref (quality 52): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam",
+            "poster URL is missing or not a safe https/local path"
+          ]
+        },
+        {
+          "title": "A Wednesday!",
+          "year": "2008",
+          "action": "scheduled",
+          "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 110) and free/embeddable full movie (100m, score 100)",
+          "poster": "/api/artwork/posters/up-myb0b4sgzykaox-a-wednesday.jpg",
+          "trailerVideoId": "LGfwASavWNQ",
+          "movieVideoId": "9kIY1RJCbhU"
+        },
+        {
+          "title": "Bahubali: The Beginning",
+          "year": "2015",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Bahubali: The Beginning\" (2015) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Bahubali: The Beginning\" (2015) on Wikipedia"
+          ]
+        },
+        {
+          "title": "Perfect Heist",
+          "year": "2026",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Perfect Heist\" (2026) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Perfect Heist\" (2026) on Wikipedia"
+          ]
+        },
+        {
+          "title": "Pyar Ka Comeback 【",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Pyar Ka Comeback 【\" on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Pyar Ka Comeback 【\" on Wikipedia"
+          ]
+        },
+        {
+          "title": "Ab Tak Chappan 2",
+          "year": "2015",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Ab Tak Chappan 2\" (2015) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Ab Tak Chappan 2\" (2015) on Wikipedia"
+          ]
+        },
+        {
+          "title": "2030 Volcano",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"2030 Volcano\" on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"2030 Volcano\" on Wikipedia"
+          ]
+        },
+        {
+          "title": "EP 1–12",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"EP 1–12\" on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"EP 1–12\" on Wikipedia"
+          ]
+        },
+        {
+          "title": "Khiladi 786",
+          "year": "2012",
+          "action": "scheduled",
+          "reason": "Verified official portrait fallback poster (imdb 1280x1863), trailer (score 110) and free/embeddable full movie (137m, score 100)",
+          "poster": "/api/artwork/posters/up-myb0b4sgzykaox-khiladi-786.jpg",
+          "trailerVideoId": "NXTuxaW23gA",
+          "movieVideoId": "HxMTVsbVlb8"
+        },
+        {
+          "title": "Dabangg 2",
+          "year": "2012",
+          "action": "scheduled",
+          "reason": "Verified official portrait fallback poster (imdb 1000x1500), trailer (score 120) and free/embeddable full movie (124m, score 100)",
+          "poster": "/api/artwork/posters/up-myb0b4sgzykaox-dabangg-2.jpg",
+          "trailerVideoId": "uZD7ziPpYHc",
+          "movieVideoId": "LcGU1fFHHKY"
+        },
+        {
+          "title": "3 Bachelors",
+          "year": "2012",
+          "action": "scheduled",
+          "reason": "Verified official portrait fallback poster (imdb 550x742), trailer (score 115) and free/embeddable full movie (98m, score 100)",
+          "poster": "/api/artwork/posters/up-myb0b4sgzykaox-3-bachelors.jpg",
+          "trailerVideoId": "pP8OeZ5eLAc",
+          "movieVideoId": "YIA_Xa8hSps"
+        },
+        {
+          "title": "Rab Ne Bana Di Jodi",
+          "year": "2008",
+          "action": "scheduled",
+          "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 120) and free/embeddable full movie (164m, score 100)",
+          "poster": "/api/artwork/posters/up-myb0b4sgzykaox-rab-ne-bana-di-jodi.jpg",
+          "trailerVideoId": "eBi8syxPd14",
+          "movieVideoId": "WhD8vID6_ok"
+        },
+        {
+          "title": "Dostana 2008",
+          "year": "2008",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Dostana 2008\" (2008) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Dostana 2008\" (2008) on Wikipedia"
+          ]
+        },
+        {
+          "title": "Haal-e-Dil 💔",
+          "year": "2008",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Haal-e-Dil 💔\" (2008) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Haal-e-Dil 💔\" (2008) on Wikipedia"
+          ]
+        },
+        {
+          "title": "Hello Sharman Joshi, Sohail Khan",
+          "year": "2008",
+          "action": "rejected",
+          "reason": "Trailer not verified: no matching trailer found on YouTube",
+          "failures": [
+            "no matching trailer found on YouTube"
+          ]
+        },
+        {
+          "title": "Heroes",
+          "year": "2008",
+          "action": "rejected",
+          "reason": "Asset gate rejected: imdb 382x500 ref (quality 52): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; wikipedia 253x347 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen b",
+          "trailerVideoId": "g9O2YTtdaZA",
+          "movieVideoId": "IjOBXWz-wic",
+          "failures": [
+            "imdb 382x500 ref (quality 52): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; wikipedia 253x347 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam",
+            "poster URL is missing or not a safe https/local path"
+          ]
+        },
+        {
+          "title": "Mission Istaanbul",
+          "year": "2008",
+          "action": "rejected",
+          "reason": "Asset gate rejected: wikipedia 209x299: low resolution 209x299; poster URL is missing or not a safe https/local path",
+          "trailerVideoId": "S0sQZsJepUw",
+          "movieVideoId": "00P2Vokohew",
+          "failures": [
+            "wikipedia 209x299: low resolution 209x299",
+            "poster URL is missing or not a safe https/local path"
+          ]
+        }
+      ]
+    },
     {
       "id": "myay5yox-gnmgw1",
       "kind": "publish",
@@ -10056,147 +10684,6 @@
           "failures": [
             "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
             "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "mxtqjqp4-qnus16",
-      "kind": "prepare",
-      "startedAt": "2026-12-19T01:25:37.384Z",
-      "finishedAt": "2026-12-19T01:27:25.010Z",
-      "trigger": "workflow-dispatch",
-      "provider": "groq",
-      "model": "openai/gpt-oss-120b",
-      "targetPublishAt": "2026-12-19T02:30:00.000Z",
-      "status": "error",
-      "summary": {
-        "requested": 8,
-        "proposed": 12,
-        "accepted": 0,
-        "rejected": 12,
-        "published": 0,
-        "failed": 0
-      },
-      "providerError": "Planner and YouTube discovery returned no new usable titles.",
-      "items": [
-        {
-          "title": "Krrish",
-          "year": "2006",
-          "action": "rejected",
-          "reason": "Full movie not verified: movie bxkGSKS9tI8: video does not allow embedding",
-          "trailerVideoId": "3qa3L9rTEG0",
-          "failures": [
-            "movie bxkGSKS9tI8: video does not allow embedding",
-            "movie zKr29vLaUm0: runtime 145m is 83% of the verified 175m film runtime",
-            "movie yj4bnTrqwvA: video does not allow embedding; upload title has no explicit Full Movie marker",
-            "movie kksJ8ICwBH4: upload title has no explicit Full Movie marker"
-          ]
-        },
-        {
-          "title": "Satrangi",
-          "year": "1995",
-          "action": "rejected",
-          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Satrangi\" (1995) on Wikipedia",
-          "failures": [
-            "not verified on Wikipedia/OMDb: no film page matched \"Satrangi\" (1995) on Wikipedia"
-          ]
-        },
-        {
-          "title": "K.G.F: Chapter 1",
-          "year": "2018",
-          "action": "rejected",
-          "reason": "Full movie not verified: movie PTN0hfuPNg4: runtime 1m is too short for a feature film (>=45m required); runtime 1m is 1% of the verified 155m film runtime; too short to be a full movie",
-          "trailerVideoId": "fnGW4iQzVLw",
-          "failures": [
-            "movie PTN0hfuPNg4: runtime 1m is too short for a feature film (>=45m required); runtime 1m is 1% of the verified 155m film runtime; too short to be a full movie",
-            "movie euOlZqZk8hQ: runtime 0m is too short for a feature film (>=45m required); runtime 0m is 0% of the verified 155m film runtime; too short to be a full movie",
-            "movie ZihBin0_b6Q: runtime 1m is too short for a feature film (>=45m required); runtime 1m is 1% of the verified 155m film runtime; too short to be a full movie",
-            "movie 62b-0Nwc--I: upload title looks like a \"analysis\" clip, not the full movie; upload description admits it is not the full movie (\"movie review\"); runtime 208m is 134% of the verified 155m film runtime",
-            "movie search failed: YouTube search API returned 429"
-          ]
-        },
-        {
-          "title": "Dhoom 2",
-          "year": "2006",
-          "action": "rejected",
-          "reason": "Full movie not verified: movie 3TyAzjdfPWM: runtime 129m is 85% of the verified 152m film runtime",
-          "trailerVideoId": "oRIIeyIa6nE",
-          "failures": [
-            "movie 3TyAzjdfPWM: runtime 129m is 85% of the verified 152m film runtime",
-            "movie W8SfsWygXFU: upload title has no explicit Full Movie marker; runtime 4m is too short for a feature film (>=45m required); runtime 4m is 3% of the verified 152m film runtime; too short to be a full movie",
-            "movie search failed: YouTube search API returned 429"
-          ]
-        },
-        {
-          "title": "Maine Pyar Kiya",
-          "year": "1989",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer search failed: YouTube search API returned 429",
-          "failures": [
-            "trailer search failed: YouTube search API returned 429",
-            "trailer search failed: YouTube search API returned 429"
-          ]
-        },
-        {
-          "title": "Fakira",
-          "year": "1976",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer search failed: YouTube search API returned 429",
-          "failures": [
-            "trailer search failed: YouTube search API returned 429",
-            "trailer search failed: YouTube search API returned 429"
-          ]
-        },
-        {
-          "title": "Manje Bistra 3",
-          "action": "rejected",
-          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Manje Bistra 3\" on Wikipedia",
-          "failures": [
-            "not verified on Wikipedia/OMDb: no film page matched \"Manje Bistra 3\" on Wikipedia"
-          ]
-        },
-        {
-          "title": "Pistol",
-          "year": "2026",
-          "action": "rejected",
-          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Pistol\" (2026) on Wikipedia",
-          "failures": [
-            "not verified on Wikipedia/OMDb: no film page matched \"Pistol\" (2026) on Wikipedia"
-          ]
-        },
-        {
-          "title": "Cycle 2",
-          "action": "rejected",
-          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Cycle 2\" on Wikipedia",
-          "failures": [
-            "not verified on Wikipedia/OMDb: no film page matched \"Cycle 2\" on Wikipedia"
-          ]
-        },
-        {
-          "title": "Jayy Randhawa New",
-          "year": "2026",
-          "action": "rejected",
-          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Jayy Randhawa New\" (2026) on Wikipedia",
-          "failures": [
-            "not verified on Wikipedia/OMDb: no film page matched \"Jayy Randhawa New\" (2026) on Wikipedia"
-          ]
-        },
-        {
-          "title": "Ishq Ruhani",
-          "action": "rejected",
-          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Ishq Ruhani\" on Wikipedia",
-          "failures": [
-            "not verified on Wikipedia/OMDb: no film page matched \"Ishq Ruhani\" on Wikipedia"
-          ]
-        },
-        {
-          "title": "Ishqnama",
-          "year": "2026",
-          "action": "rejected",
-          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Ishqnama\" (2026) on Wikipedia",
-          "failures": [
-            "not verified on Wikipedia/OMDb: no film page matched \"Ishqnama\" (2026) on Wikipedia"
           ]
         }
       ]
