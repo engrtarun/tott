@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-31T03:30:56.896Z",
   "now": "2026-12-31T03:30:56.896Z",
-  "updatedAt": "2026-12-31T03:46:39.716Z",
-  "expiresAt": "2026-12-31T04:06:39.716Z",
+  "updatedAt": "2026-12-31T03:46:43.729Z",
+  "expiresAt": "2026-12-31T04:06:43.729Z",
   "targetPublishAt": "2027-01-01T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 37,
       "accepted": 6,
-      "rejected": 30,
+      "rejected": 31,
       "published": 0,
       "failed": 0
     },
@@ -375,21 +375,21 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"THE Forbidden Kingdom 🐻\" on Wikipedia"
         ]
+      },
+      {
+        "title": "A Turtle's Tale: Sammy's Adventures",
+        "year": "2010",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer SyTUnqT626o: video is region-blocked in India; title does not identify a trailer; duration is too long to be a trailer",
+        "failures": [
+          "trailer SyTUnqT626o: video is region-blocked in India; title does not identify a trailer; duration is too long to be a trailer",
+          "trailer Cwa1i7bnFSk: video is region-blocked in India; title does not identify a trailer; duration is too long to be a trailer"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [
-    {
-      "title": "A Turtle's Tale: Sammy's Adventures",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    }
-  ],
+  "candidates": [],
   "proposedCount": 37,
   "historyKeys": [
     "bolbachchan",
@@ -1252,7 +1252,8 @@
     "tokyorevengersseason1",
     "awhiskeraway",
     "3d",
-    "theforbiddenkingdom"
+    "theforbiddenkingdom",
+    "aturtlestalesammysadventures"
   ],
   "accepted": [
     {
@@ -1785,6 +1786,6 @@
   "discoveryExhausted": false,
   "upgradedIds": [],
   "pending": null,
-  "phase": "candidates",
+  "phase": "discover",
   "posterFallbackUsed": true
 }
