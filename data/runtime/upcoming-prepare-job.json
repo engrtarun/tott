@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-31T03:30:56.896Z",
   "now": "2026-12-31T03:30:56.896Z",
-  "updatedAt": "2026-12-31T03:32:57.595Z",
-  "expiresAt": "2026-12-31T03:52:57.595Z",
+  "updatedAt": "2026-12-31T03:33:01.713Z",
+  "expiresAt": "2026-12-31T03:53:01.713Z",
   "targetPublishAt": "2027-01-01T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -143,15 +143,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Khiladi 786",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Dabangg 2",
       "year": "2012",
@@ -1215,7 +1206,8 @@
     "pyarkacomeback",
     "abtakchappan2",
     "2030volcano",
-    "ep112"
+    "ep112",
+    "khiladi786"
   ],
   "accepted": [
     {
@@ -1535,7 +1527,53 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Khiladi 786",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Khiladi 786",
+      "year": "2012",
+      "description": "Khiladi 786 is a 2012 Indian Hindi-language action comedy film directed by Ashish R Mohan. The film stars Mithun Chakraborty, Akshay Kumar, Raj Babbar, Asin (in her penultimate Hindi film appearance), Himesh Reshammiya, and Mukesh Rishi. It is the eighth and final installment in the Khiladi film series.",
+      "language": "Hindi",
+      "genre": "Film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Ashish R Mohan",
+      "stars": "Mithun Chakraborty, Akshay Kumar, Raj Babbar, Asin, Himesh Reshammiya"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Khiladi 786",
+      "year": "2012",
+      "runtimeMinutes": 141,
+      "director": "Ashish R Mohan",
+      "stars": "Mithun Chakraborty, Akshay Kumar, Raj Babbar, Asin, Himesh Reshammiya",
+      "overview": "Khiladi 786 is a 2012 Indian Hindi-language action comedy film directed by Ashish R Mohan. The film stars Mithun Chakraborty, Akshay Kumar, Raj Babbar, Asin (in her penultimate Hindi film appearance), Himesh Reshammiya, and Mukesh Rishi. It is the eighth and final installment in the Khiladi film series.",
+      "language": "Hindi",
+      "genre": "Film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Khiladi_786",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/1/13/Khiladi_786_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "NXTuxaW23gA",
+        "title": "Khiladi 786 | Official Theatrical Trailer | Akshay Kumar, Asin",
+        "channel": "Eros Universe Movie Preview",
+        "durationSeconds": 74,
+        "score": 110
+      },
+      "description": "Stream & watch back to back Full Movies only on Eros Now - https://goo.gl/GfuYux\n\nThe Khiladi is back! Check out the exclusive Theatrical Trailer of 'Khiladi 786' featuring The Khiladi - 'Akshay Kumar' alongside Asin, Himesh Reshammiya and Mithun Chakraborty.\n\nEros International presents a HariOm Entertainment Company & HR Musik film 'Khiladi 786' directed by Ashish R Mohan. Khiladi 786 is produced by Twinkle Khanna, Sunil Lulla and Himesh Reshammiya.\n\nMusic by - Himesh Reshammiya.\n\nFor all the "
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
