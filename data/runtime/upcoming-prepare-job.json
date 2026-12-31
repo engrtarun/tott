@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-31T03:30:56.896Z",
   "now": "2026-12-31T03:30:56.896Z",
-  "updatedAt": "2026-12-31T03:33:35.983Z",
-  "expiresAt": "2026-12-31T03:53:35.983Z",
+  "updatedAt": "2026-12-31T03:33:38.410Z",
+  "expiresAt": "2026-12-31T03:53:38.410Z",
   "targetPublishAt": "2027-01-01T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 37,
-      "accepted": 3,
+      "accepted": 4,
       "rejected": 9,
       "published": 0,
       "failed": 0
@@ -147,6 +147,15 @@
         "poster": "/api/artwork/posters/up-myb0b4sgzykaox-khiladi-786.jpg",
         "trailerVideoId": "NXTuxaW23gA",
         "movieVideoId": "HxMTVsbVlb8"
+      },
+      {
+        "title": "Dabangg 2",
+        "year": "2012",
+        "action": "scheduled",
+        "reason": "Verified official portrait fallback poster (imdb 1000x1500), trailer (score 120) and free/embeddable full movie (124m, score 100)",
+        "poster": "/api/artwork/posters/up-myb0b4sgzykaox-dabangg-2.jpg",
+        "trailerVideoId": "uZD7ziPpYHc",
+        "movieVideoId": "LcGU1fFHHKY"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1367,6 +1376,57 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-myb0b4sgzykaox-dabangg-2",
+      "title": "Dabangg 2",
+      "year": "2012",
+      "description": "Dabangg 2 (transl. Fearless 2) is a 2012 Indian Hindi-language action comedy film directed and produced by Arbaaz Khan under Arbaaz Khan Productions. It is a sequel to Dabangg (2010), and the second installment of the Dabangg series. Salman Khan, Sonakshi Sinha, Arbaaz Khan, Mahie Gill and Vinod Khanna reprise their…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Arbaaz Khan",
+      "poster": "/api/artwork/posters/up-myb0b4sgzykaox-dabangg-2.jpg",
+      "trailerVideoId": "uZD7ziPpYHc",
+      "movieVideoId": "LcGU1fFHHKY",
+      "publishAt": "2027-01-01T02:30:00.000Z",
+      "preparedAt": "2026-12-31T03:30:56.896Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-myb0b4sgzykaox-dabangg-2.jpg",
+          "source": "imdb",
+          "note": "official imdb 1000x1500 portrait poster (quality 82/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 1000,
+          "height": 1500,
+          "reference": "https://m.media-amazon.com/images/M/MV5BNWEzMTQ3NDItYTI2Ni00MjU0LWIyMGUtYzE5MmI2ZWE5YzNiXkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "uZD7ziPpYHc",
+          "title": "Dabangg 2: Official Trailer | Salman Khan | Sonakshi Sinha | Vinod Khanna | Pankaj Tripathi",
+          "channel": "Bollywood Trailers",
+          "durationSeconds": 99,
+          "score": 120
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "LcGU1fFHHKY",
+          "title": "Dabangg 2 Full Hindi Movie (4K) Salman Khan & Sonakshi Sinha | Bollywood Action Movie | Prakash Raj",
+          "channel": "Ultra Movie Parlour",
+          "durationSeconds": 7432,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1577,67 +1637,14 @@
     "LGfwASavWNQ",
     "9kIY1RJCbhU",
     "NXTuxaW23gA",
-    "HxMTVsbVlb8"
+    "HxMTVsbVlb8",
+    "uZD7ziPpYHc",
+    "LcGU1fFHHKY"
   ],
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Dabangg 2",
-      "year": "2012",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Dabangg 2",
-      "year": "2012",
-      "description": "Dabangg 2 (transl. Fearless 2) is a 2012 Indian Hindi-language action comedy film directed and produced by Arbaaz Khan under Arbaaz Khan Productions. It is a sequel to Dabangg (2010), and the second installment of the Dabangg series. Salman Khan, Sonakshi Sinha, Arbaaz Khan, Mahie Gill and Vinod Khanna reprise their…",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Arbaaz Khan"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Dabangg 2",
-      "year": "2012",
-      "runtimeMinutes": 123,
-      "director": "Arbaaz Khan",
-      "overview": "Dabangg 2 (transl. Fearless 2) is a 2012 Indian Hindi-language action comedy film directed and produced by Arbaaz Khan under Arbaaz Khan Productions. It is a sequel to Dabangg (2010), and the second installment of the Dabangg series. Salman Khan, Sonakshi Sinha, Arbaaz Khan, Mahie Gill and Vinod Khanna reprise their…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Dabangg_2",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/93/DABANGG_2_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "uZD7ziPpYHc",
-        "title": "Dabangg 2: Official Trailer | Salman Khan | Sonakshi Sinha | Vinod Khanna | Pankaj Tripathi",
-        "channel": "Bollywood Trailers",
-        "durationSeconds": 99,
-        "score": 120
-      },
-      "description": "Subscribe for More Hindi Bollywood Movie Trailers - https://bit.ly/BollywoodTrailers\n\nCredits -\nMovie : Dabang 2\nSalman Khan as Inspector Chulbul Pandey\nSonakshi Sinha as Rajjo Pandey\nArbaaz Khan as Makhanchand \"Makkhi\" Pandey\nPrakash Raj as Thakur Bachcha Lal Singh, a politician, and the main antagonist (Voice dubbed by Rajesh Jolly)\nVinod Khanna as Prajapati Pandey\nMahie Gill as Nirmala Pandey\nPankaj Tripathi as Filawar\nNikitin Dheer as Chunni, the secondary antagonist\nDeepak Dobriyal as Genda"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "LcGU1fFHHKY",
-        "title": "Dabangg 2 Full Hindi Movie (4K) Salman Khan & Sonakshi Sinha | Bollywood Action Movie | Prakash Raj",
-        "channel": "Ultra Movie Parlour",
-        "durationSeconds": 7432,
-        "score": 100
-      },
-      "minutes": 124
-    },
-    "itemId": "up-myb0b4sgzykaox-dabangg-2"
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
