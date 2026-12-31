@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2026-12-31T03:30:56.896Z",
   "now": "2026-12-31T03:30:56.896Z",
-  "updatedAt": "2026-12-31T03:47:02.732Z",
-  "expiresAt": "2026-12-31T04:07:02.732Z",
+  "updatedAt": "2026-12-31T03:47:04.512Z",
+  "expiresAt": "2026-12-31T04:07:04.512Z",
   "targetPublishAt": "2027-01-01T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 69,
       "accepted": 6,
-      "rejected": 36,
+      "rejected": 37,
       "published": 0,
       "failed": 0
     },
@@ -428,20 +428,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"SALMAN KHAN Romantc\" (2008) on Wikipedia"
         ]
+      },
+      {
+        "title": "Sai Pallavi",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Sai Pallavi\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Sai Pallavi\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Sai Pallavi",
-      "year": "",
-      "description": "",
-      "language": "Tamil",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Ki & Ka",
       "year": "",
@@ -1578,7 +1577,8 @@
     "thesuperkhiladibrindavanam",
     "salmankhanकीसुपरहिटरोमांटिकफिल्मyuvvraaj",
     "tamildubb",
-    "salmankhanromantc"
+    "salmankhanromantc",
+    "saipallavi"
   ],
   "accepted": [
     {
