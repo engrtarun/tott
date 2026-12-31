@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T04:16:02.877Z",
+  "updatedAt": "2026-12-31T02:30:58.188Z",
   "settings": {
     "autoPrepare": true,
     "autoPublish": true,
@@ -4999,7 +4999,7 @@
       "movieVideoId": "9oo5HugCfFw",
       "publishAt": "2026-12-31T02:30:00.000Z",
       "preparedAt": "2026-12-30T03:30:56.005Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -5033,7 +5033,9 @@
           "durationSeconds": 8612,
           "score": 92
         }
-      }
+      },
+      "publishedAt": "2026-12-31T02:30:56.481Z",
+      "publishedMovieId": "up-my9kv9fpbf1t9p-bol-bachchan"
     },
     {
       "id": "up-my9kv9fpbf1t9p-bhoothnath",
@@ -5051,7 +5053,7 @@
       "movieVideoId": "7bCva2TK-eM",
       "publishAt": "2026-12-31T02:30:00.000Z",
       "preparedAt": "2026-12-30T03:30:56.005Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -5085,7 +5087,9 @@
           "durationSeconds": 8690,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-31T02:30:56.481Z",
+      "publishedMovieId": "up-my9kv9fpbf1t9p-bhoothnath"
     },
     {
       "id": "up-my9kv9fpbf1t9p-tu-hai-meri-kiran",
@@ -5102,7 +5106,7 @@
       "movieVideoId": "4XEjznmWMmQ",
       "publishAt": "2026-12-31T02:30:00.000Z",
       "preparedAt": "2026-12-30T03:30:56.005Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -5136,7 +5140,9 @@
           "durationSeconds": 7366,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-31T02:30:56.481Z",
+      "publishedMovieId": "up-my9kv9fpbf1t9p-tu-hai-meri-kiran"
     },
     {
       "id": "up-my9kv9fpbf1t9p-tezz",
@@ -5154,7 +5160,7 @@
       "movieVideoId": "3t7KWsJ2bY4",
       "publishAt": "2026-12-31T02:30:00.000Z",
       "preparedAt": "2026-12-30T03:30:56.005Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -5188,7 +5194,9 @@
           "durationSeconds": 7316,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-31T02:30:56.481Z",
+      "publishedMovieId": "up-my9kv9fpbf1t9p-tezz"
     },
     {
       "id": "up-my9kv9fpbf1t9p-mutiny",
@@ -5205,7 +5213,7 @@
       "movieVideoId": "QJvRCeNp56U",
       "publishAt": "2026-12-31T02:30:00.000Z",
       "preparedAt": "2026-12-30T03:30:56.005Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -5239,7 +5247,9 @@
           "durationSeconds": 6522,
           "score": 92
         }
-      }
+      },
+      "publishedAt": "2026-12-31T02:30:56.481Z",
+      "publishedMovieId": "up-my9kv9fpbf1t9p-mutiny"
     },
     {
       "id": "up-my9kv9fpbf1t9p-nocturna",
@@ -5256,7 +5266,7 @@
       "movieVideoId": "XM2ybQ28Dqc",
       "publishAt": "2026-12-31T02:30:00.000Z",
       "preparedAt": "2026-12-30T03:30:56.005Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -5290,7 +5300,9 @@
           "durationSeconds": 5174,
           "score": 85
         }
-      }
+      },
+      "publishedAt": "2026-12-31T02:30:56.481Z",
+      "publishedMovieId": "up-my9kv9fpbf1t9p-nocturna"
     },
     {
       "id": "up-my9kv9fpbf1t9p-rahasya",
@@ -5307,7 +5319,7 @@
       "movieVideoId": "Zo05bC-eFJ0",
       "publishAt": "2026-12-31T02:30:00.000Z",
       "preparedAt": "2026-12-30T03:30:56.005Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -5340,7 +5352,9 @@
           "durationSeconds": 7484,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-31T02:30:56.481Z",
+      "publishedMovieId": "up-my9kv9fpbf1t9p-rahasya"
     },
     {
       "id": "up-my9kv9fpbf1t9p-oye-lucky-lucky-oye",
@@ -5358,7 +5372,7 @@
       "movieVideoId": "_DH1YxZBsgA",
       "publishAt": "2026-12-31T02:30:00.000Z",
       "preparedAt": "2026-12-30T03:30:56.005Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -5392,10 +5406,103 @@
           "durationSeconds": 7126,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2026-12-31T02:30:56.481Z",
+      "publishedMovieId": "up-my9kv9fpbf1t9p-oye-lucky-lucky-oye"
     }
   ],
   "runs": [
+    {
+      "id": "myay5yox-gnmgw1",
+      "kind": "publish",
+      "startedAt": "2026-12-31T02:30:56.481Z",
+      "finishedAt": "2026-12-31T02:30:58.188Z",
+      "trigger": "cron",
+      "provider": "queue",
+      "status": "ok",
+      "summary": {
+        "requested": 8,
+        "proposed": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "published": 8,
+        "failed": 0
+      },
+      "items": [
+        {
+          "title": "Bhoothnath",
+          "year": "2008",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my9kv9fpbf1t9p-bhoothnath.jpg",
+          "trailerVideoId": "GdJ8rg8Em40",
+          "movieVideoId": "7bCva2TK-eM"
+        },
+        {
+          "title": "Bol Bachchan",
+          "year": "2012",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my9kv9fpbf1t9p-bol-bachchan.jpg",
+          "trailerVideoId": "sjLETaSbNWo",
+          "movieVideoId": "9oo5HugCfFw"
+        },
+        {
+          "title": "Mutiny",
+          "year": "2026",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my9kv9fpbf1t9p-mutiny.jpg",
+          "trailerVideoId": "kGZFCUpBUcM",
+          "movieVideoId": "QJvRCeNp56U"
+        },
+        {
+          "title": "Nocturna",
+          "year": "2007",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my9kv9fpbf1t9p-nocturna.jpg",
+          "trailerVideoId": "N5wJW8D6y1U",
+          "movieVideoId": "XM2ybQ28Dqc"
+        },
+        {
+          "title": "Oye Lucky! Lucky Oye!",
+          "year": "2008",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my9kv9fpbf1t9p-oye-lucky-lucky-oye.jpg",
+          "trailerVideoId": "Siq5wdFuOt4",
+          "movieVideoId": "_DH1YxZBsgA"
+        },
+        {
+          "title": "Rahasya",
+          "year": "2015",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my9kv9fpbf1t9p-rahasya.jpg",
+          "trailerVideoId": "zD8MA80GQkM",
+          "movieVideoId": "Zo05bC-eFJ0"
+        },
+        {
+          "title": "Tezz ( )",
+          "year": "2012",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my9kv9fpbf1t9p-tezz.jpg",
+          "trailerVideoId": "uZseJFxnsvE",
+          "movieVideoId": "3t7KWsJ2bY4"
+        },
+        {
+          "title": "Tu Hai Meri Kiran",
+          "year": "2026",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-my9kv9fpbf1t9p-tu-hai-meri-kiran.jpg",
+          "trailerVideoId": "_Hmds6apet4",
+          "movieVideoId": "4XEjznmWMmQ"
+        }
+      ]
+    },
     {
       "id": "my9kv9fp-b2b89a",
       "kind": "prepare",
@@ -10090,235 +10197,6 @@
           "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Ishqnama\" (2026) on Wikipedia",
           "failures": [
             "not verified on Wikipedia/OMDb: no film page matched \"Ishqnama\" (2026) on Wikipedia"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "mxtb81u2-wjeehs",
-      "kind": "prepare",
-      "startedAt": "2026-12-18T18:16:37.706Z",
-      "finishedAt": "2026-12-18T18:19:43.508Z",
-      "trigger": "cron",
-      "provider": "groq",
-      "model": "openai/gpt-oss-120b",
-      "targetPublishAt": "2026-12-19T02:30:00.000Z",
-      "status": "error",
-      "summary": {
-        "requested": 8,
-        "proposed": 43,
-        "accepted": 0,
-        "rejected": 43,
-        "published": 0,
-        "failed": 0
-      },
-      "providerError": "No proposed title passed free/embeddable trailer + movie + 9:16 poster verification.",
-      "items": [
-        {
-          "title": "3 Idiots",
-          "year": "2009",
-          "action": "rejected",
-          "reason": "Asset gate rejected: youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>502</title>\n    <style>@font-face {\n  font-family: \"Roobert\";\n  font-w; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=",
-          "trailerVideoId": "K0eDlFX9GMc",
-          "movieVideoId": "3O8fRVOnx9k",
-          "failures": [
-            "youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>502</title>\n    <style>@font-face {\n  font-family: \"Roobert\";\n  font-w; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>502</title>\n    <style>@font-face {\n  font-family: \"Roobert\";\n  font-w",
-            "poster URL is missing or not a safe https/local path"
-          ]
-        },
-        {
-          "title": "Chhoriyan Chhoron Se Kam Nahi Hoti",
-          "year": "2023",
-          "action": "rejected",
-          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Chhoriyan Chhoron Se Kam Nahi Hoti\" (2023) on Wikipedia",
-          "failures": [
-            "not verified on Wikipedia/OMDb: no film page matched \"Chhoriyan Chhoron Se Kam Nahi Hoti\" (2023) on Wikipedia"
-          ]
-        },
-        {
-          "title": "Parasite",
-          "year": "2019",
-          "action": "rejected",
-          "reason": "Full movie not verified: movie Yrb8zGYF8DU: no Hindi title/description/audio signal for Korean pick",
-          "trailerVideoId": "5xH0HfJHsaY",
-          "failures": [
-            "movie Yrb8zGYF8DU: no Hindi title/description/audio signal for Korean pick",
-            "movie Ql3hHyD6fTc: upload title has no explicit Full Movie marker; runtime 0m is too short for a feature film (>=45m required); runtime 0m is 0% of the verified 132m film runtime; too short to be a full movie",
-            "movie QNGHCx33-fU: runtime 112m is 85% of the verified 132m film runtime",
-            "movie zOkfBRksIaw: upload title has no explicit Full Movie marker; upload title looks like a \"Explain\" clip, not the full movie; upload description contains review/explainer/commentary markers; runtime 18m is too short for a feature film (>=45m required)",
-            "movie rjENksGJDVs: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for Korean pick",
-            "movie AUsmZpMVcQw: upload title has no explicit Full Movie marker; runtime 11m is too short for a feature film (>=45m required); runtime 11m is 9% of the verified 132m film runtime; no Hindi title/description/audio signal for Korean pick"
-          ]
-        },
-        {
-          "title": "The Shawshank Redemption",
-          "year": "1994",
-          "action": "rejected",
-          "reason": "Full movie not verified: movie W8llP6fKyxs: runtime 1m is too short for a feature film (>=45m required); runtime 1m is 1% of the verified 142m film runtime; too short to be a full movie; title is missing \"The Shawshank Redemption\"",
-          "trailerVideoId": "PLl99DlL6b4",
-          "failures": [
-            "movie W8llP6fKyxs: runtime 1m is too short for a feature film (>=45m required); runtime 1m is 1% of the verified 142m film runtime; too short to be a full movie; title is missing \"The Shawshank Redemption\"",
-            "movie gs-6VC-My0Y: upload title has no explicit Full Movie marker; runtime 16m is too short for a feature film (>=45m required); runtime 16m is 11% of the verified 142m film runtime; no Hindi title/description/audio signal for English pick",
-            "movie VrRr3sUmC18: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for English pick",
-            "movie accOHNw_qX8: upload title has no explicit Full Movie marker; runtime 55m is 39% of the verified 142m film runtime; no Hindi title/description/audio signal for English pick; match score 60 is below the 65 threshold",
-            "movie CF4V91cFesM: runtime 79m is 56% of the verified 142m film runtime; no Hindi title/description/audio signal for English pick; title is missing \"The Shawshank Redemption\"",
-            "movie 19THOH_dvxg: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for English pick"
-          ]
-        },
-        {
-          "title": "Super Deluxe",
-          "year": "2019",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer search failed: YouTube search API returned 429",
-          "failures": [
-            "trailer search failed: YouTube search API returned 429",
-            "trailer search failed: YouTube search API returned 429"
-          ]
-        },
-        {
-          "title": "Dangal",
-          "year": "2016",
-          "action": "rejected",
-          "reason": "Asset gate rejected: youtube: poster URL returned HTTP 404; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>502</title>\n    <style>@font-face {\n  font-family: \"Roobert\";\n  font-w; youtube 480x360 ref (quality 32): Qwen poster failed: Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n   ",
-          "trailerVideoId": "x_7YlGv9u1g",
-          "movieVideoId": "J9tyr3Op-eA",
-          "failures": [
-            "youtube: poster URL returned HTTP 404; youtube 1280x720 ref (quality 55): Qwen poster failed: Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>502</title>\n    <style>@font-face {\n  font-family: \"Roobert\";\n  font-w; youtube 480x360 ref (quality 32): Qwen poster failed: Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>502</title>\n    <style>@font-face {\n  font-family: \"Roobert\";\n  font-w",
-            "poster URL is missing or not a safe https/local path"
-          ]
-        },
-        {
-          "title": "Satrangi Re",
-          "year": "2022",
-          "action": "rejected",
-          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Satrangi Re\" (2022) on Wikipedia",
-          "failures": [
-            "not verified on Wikipedia/OMDb: no film page matched \"Satrangi Re\" (2022) on Wikipedia"
-          ]
-        },
-        {
-          "title": "Train to Busan Presents: Peninsula",
-          "year": "2020",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer search failed: YouTube search API returned 429",
-          "failures": [
-            "trailer search failed: YouTube search API returned 429",
-            "trailer search failed: YouTube search API returned 429"
-          ]
-        },
-        {
-          "title": "Forrest Gump",
-          "year": "1994",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer search failed: YouTube search API returned 429",
-          "failures": [
-            "trailer search failed: YouTube search API returned 429",
-            "trailer search failed: YouTube search API returned 429"
-          ]
-        },
-        {
-          "title": "Baahubali: The Beginning",
-          "year": "2015",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer search failed: YouTube search API returned 429",
-          "failures": [
-            "trailer search failed: YouTube search API returned 429",
-            "trailer search failed: YouTube search API returned 429"
-          ]
-        },
-        {
-          "title": "Barfi!",
-          "year": "2012",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer search failed: YouTube search API returned 429",
-          "failures": [
-            "trailer search failed: YouTube search API returned 429",
-            "trailer search failed: YouTube search API returned 429"
-          ]
-        },
-        {
-          "title": "Jatt & Juliet 2",
-          "year": "2013",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer search failed: YouTube search API returned 429",
-          "failures": [
-            "trailer search failed: YouTube search API returned 429",
-            "trailer search failed: YouTube search API returned 429"
-          ]
-        },
-        {
-          "title": "Sangarsh(संघर्ष)",
-          "action": "rejected",
-          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Sangarsh(संघर्ष)\" on Wikipedia",
-          "failures": [
-            "not verified on Wikipedia/OMDb: no film page matched \"Sangarsh(संघर्ष)\" on Wikipedia"
-          ]
-        },
-        {
-          "title": "घर क्लेश",
-          "action": "rejected",
-          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"घर क्लेश\" on Wikipedia",
-          "failures": [
-            "not verified on Wikipedia/OMDb: no film page matched \"घर क्लेश\" on Wikipedia"
-          ]
-        },
-        {
-          "title": "The Extraction",
-          "year": "2026",
-          "action": "rejected",
-          "reason": "Web check failed: release year mismatch: planner said 2026, web says 2015 (wikipedia-en)",
-          "failures": [
-            "release year mismatch: planner said 2026, web says 2015 (wikipedia-en)"
-          ]
-        },
-        {
-          "title": "Krishnamma Latest Telugu Action Drama",
-          "year": "2024",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer search failed: YouTube search API returned 429",
-          "failures": [
-            "trailer search failed: YouTube search API returned 429",
-            "trailer search failed: YouTube search API returned 429"
-          ]
-        },
-        {
-          "title": "Hindi Dubbed Action Thriller",
-          "year": "2019",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer search failed: YouTube search API returned 429",
-          "failures": [
-            "trailer search failed: YouTube search API returned 429",
-            "trailer search failed: YouTube search API returned 429"
-          ]
-        },
-        {
-          "title": "Hollywood Sci-Fi Thriller",
-          "year": "2016",
-          "action": "rejected",
-          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Hollywood Sci-Fi Thriller\" (2016) on Wikipedia",
-          "failures": [
-            "not verified on Wikipedia/OMDb: no film page matched \"Hollywood Sci-Fi Thriller\" (2016) on Wikipedia"
-          ]
-        },
-        {
-          "title": "Avatar 3",
-          "year": "2025",
-          "action": "rejected",
-          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Avatar 3\" (2025) on Wikipedia",
-          "failures": [
-            "not verified on Wikipedia/OMDb: no film page matched \"Avatar 3\" (2025) on Wikipedia"
-          ]
-        },
-        {
-          "title": "Troll",
-          "year": "1986",
-          "action": "rejected",
-          "reason": "Full movie not verified: movie search failed: YouTube search API returned 429",
-          "trailerVideoId": "AiohkY_XQYQ",
-          "failures": [
-            "movie search failed: YouTube search API returned 429",
-            "movie search failed: YouTube search API returned 429",
-            "movie search failed: YouTube search API returned 429"
           ]
         }
       ]
