@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T03:52:32.867Z",
-  "expiresAt": "2027-01-01T04:12:32.867Z",
+  "updatedAt": "2027-01-01T04:01:00.555Z",
+  "expiresAt": "2027-01-01T04:21:00.555Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 67,
       "accepted": 6,
-      "rejected": 49,
+      "rejected": 50,
       "published": 0,
       "failed": 0
     },
@@ -543,20 +543,19 @@
           "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
           "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
         ]
+      },
+      {
+        "title": "Jallad",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Jallad\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Jallad\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Jallad",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Dashing CM Bharath",
       "year": "",
@@ -1611,7 +1610,8 @@
     "quackerz2",
     "theprincessandthemagicmirror",
     "dumdaarkhiladi2",
-    "aakasamlookatara"
+    "aakasamlookatara",
+    "jallad"
   ],
   "accepted": [
     {
