@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T03:52:18.822Z",
-  "expiresAt": "2027-01-01T04:12:18.822Z",
+  "updatedAt": "2027-01-01T03:52:22.885Z",
+  "expiresAt": "2027-01-01T04:12:22.885Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 67,
       "accepted": 6,
-      "rejected": 46,
+      "rejected": 47,
       "published": 0,
       "failed": 0
     },
@@ -516,20 +516,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Quackerz 2\" on Wikipedia"
         ]
+      },
+      {
+        "title": "The Princess and the Magic Mirror",
+        "year": "2014",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"The Princess and the Magic Mirror\" (2014) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"The Princess and the Magic Mirror\" (2014) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "The Princess and the Magic Mirror",
-      "year": "2014",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Dumdaar Khiladi 2",
       "year": "",
@@ -1608,7 +1608,8 @@
     "अलीगढ़aligarh",
     "fighter",
     "shivarajkumarandupendras45",
-    "quackerz2"
+    "quackerz2",
+    "theprincessandthemagicmirror"
   ],
   "accepted": [
     {
