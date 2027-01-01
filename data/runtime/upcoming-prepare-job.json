@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T03:32:03.244Z",
-  "expiresAt": "2027-01-01T03:52:03.244Z",
+  "updatedAt": "2027-01-01T03:32:05.267Z",
+  "expiresAt": "2027-01-01T03:52:05.267Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1512,7 +1512,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Alone",
       "year": "2015",
@@ -1545,7 +1545,19 @@
         "score": 105
       },
       "description": "Watch the first trailer of Bipasha Basu's next horror flick Alone. After her desperate attempts to look scared, and scare people in earlier films, the actor seems to have chosen another disaster to revive her fledgling career in specialising in supernatural thrillers.More than being scary, the film's plot will blow your mind: It is about two sisters, conjoined at birth. And here's the horror: One of them dies under mysterious circumstances, and after many years, the ghost of the dead sister come"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "vnWpyUPRkNw",
+        "title": "Alone (2015) Full Hindi Movie | Bipasha Basu, Karan Singh Grover | Horror Thriller HD",
+        "channel": "cinkager",
+        "durationSeconds": 7778,
+        "score": 100
+      },
+      "minutes": 130
+    },
+    "itemId": "up-mycfqyqrsbp4jc-alone"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
