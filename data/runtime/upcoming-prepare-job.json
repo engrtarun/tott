@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T03:32:32.483Z",
-  "expiresAt": "2027-01-01T03:52:32.483Z",
+  "updatedAt": "2027-01-01T03:32:34.308Z",
+  "expiresAt": "2027-01-01T03:52:34.308Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1576,7 +1576,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "OMG – Oh My God!",
       "year": "2012",
@@ -1611,7 +1611,19 @@
         "score": 110
       },
       "description": "Presenting the exclusive theatrical trailer of the most awaited divine comedy, OMG Oh My God starring Akshay Kumar & Paresh Rawal\n\nProduced by : Viacom 18 Motion Pictures, Dr. B. K. Modi, Grazing Goat Pictures & Playtime Creationn\nDirected by: Umesh Shukla\nMusic : Himesh Reshammiya\n\nOMG Oh My God is releasing on 28th September, 2012.\n\nFor all the updates on our movies and more:\n\nwww.twitter.com/GrazingGoatPix\nwww.facebook.com/GrazingGoatPictures"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "r5Bjk71KATE",
+        "title": "|| OMG : Oh My God 2012 Hindi 720p HD full movie ||",
+        "channel": "JISHNU MOVIES",
+        "durationSeconds": 7773,
+        "score": 100
+      },
+      "minutes": 130
+    },
+    "itemId": "up-mycfqyqrsbp4jc-omg-oh-my-god"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
