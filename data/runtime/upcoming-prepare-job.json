@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T04:01:03.417Z",
-  "expiresAt": "2027-01-01T04:21:03.417Z",
+  "updatedAt": "2027-01-01T04:01:06.806Z",
+  "expiresAt": "2027-01-01T04:21:06.806Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 67,
       "accepted": 6,
-      "rejected": 51,
+      "rejected": 52,
       "published": 0,
       "failed": 0
     },
@@ -559,20 +559,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Dashing CM Bharath\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Jr. NTR's BOSS REDDY",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Jr. NTR's BOSS REDDY\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Jr. NTR's BOSS REDDY\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Jr. NTR's BOSS REDDY",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Darbar",
       "year": "",
@@ -1611,7 +1610,8 @@
     "dumdaarkhiladi2",
     "aakasamlookatara",
     "jallad",
-    "dashingcmbharath"
+    "dashingcmbharath",
+    "jrntrsbossreddy"
   ],
   "accepted": [
     {
