@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T03:46:44.525Z",
-  "expiresAt": "2027-01-01T04:06:44.525Z",
+  "updatedAt": "2027-01-01T03:46:46.666Z",
+  "expiresAt": "2027-01-01T04:06:46.666Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 35,
-      "accepted": 4,
+      "accepted": 5,
       "rejected": 23,
       "published": 0,
       "failed": 0
@@ -295,6 +295,15 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Tokyo Revengers Season1\" on Wikipedia"
         ]
+      },
+      {
+        "title": "A Turtle's Tale: Sammy's Adventures",
+        "year": "2010",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 110) and free/embeddable full movie (93m, score 100)",
+        "poster": "/api/artwork/posters/up-mycfqyqrsbp4jc-a-turtle-s-tale-sammy-s-.jpg",
+        "trailerVideoId": "FFu9CXyQQ0Y",
+        "movieVideoId": "0-Fb9Yu1SPU"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1466,6 +1475,56 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-mycfqyqrsbp4jc-a-turtle-s-tale-sammy-s-",
+      "title": "A Turtle's Tale: Sammy's Adventures",
+      "year": "2010",
+      "description": "A Turtle's Tale: Sammy's Adventures (known as Sammy's Adventures: The Secret Passage in the progress) is a 2010 animated adventure film co-produced and directed by Ben Stassen. The film was released on 12 June 2010 in California, and on 11 August 2010 in France. The British version stars Dominic Cooper, Gemma Arterton…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Ben Stassen",
+      "poster": "/api/artwork/posters/up-mycfqyqrsbp4jc-a-turtle-s-tale-sammy-s-.jpg",
+      "trailerVideoId": "FFu9CXyQQ0Y",
+      "movieVideoId": "0-Fb9Yu1SPU",
+      "publishAt": "2027-01-02T02:30:00.000Z",
+      "preparedAt": "2027-01-01T03:30:55.971Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mycfqyqrsbp4jc-a-turtle-s-tale-sammy-s-.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from imdb reference (713x1000)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://m.media-amazon.com/images/M/MV5BYjk0MTkwZDEtYzQ0MC00MWU2LWFmOGEtZGU1MTZmNTE1YmI2XkEyXkFqcGc@._V1_.jpg"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "FFu9CXyQQ0Y",
+          "title": "A Turtle's Tale: Sammy's Adventures in 3D Official Trailer",
+          "channel": "Volta Pictures",
+          "durationSeconds": 84,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "0-Fb9Yu1SPU",
+          "title": "A Turtle's Tale: Sammy's Adventures Full Movie in Hindi Dubbed",
+          "channel": "Mr. Ismail Official",
+          "durationSeconds": 5571,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1694,67 +1753,14 @@
     "eSfJ9NTE0OE",
     "r5Bjk71KATE",
     "1478WVJv8mc",
-    "308JD1HvsPw"
+    "308JD1HvsPw",
+    "FFu9CXyQQ0Y",
+    "0-Fb9Yu1SPU"
   ],
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "A Turtle's Tale: Sammy's Adventures",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "A Turtle's Tale: Sammy's Adventures",
-      "year": "2010",
-      "description": "A Turtle's Tale: Sammy's Adventures (known as Sammy's Adventures: The Secret Passage in the progress) is a 2010 animated adventure film co-produced and directed by Ben Stassen. The film was released on 12 June 2010 in California, and on 11 August 2010 in France. The British version stars Dominic Cooper, Gemma Arterton…",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Ben Stassen"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "A Turtle's Tale: Sammy's Adventures",
-      "year": "2010",
-      "runtimeMinutes": 86,
-      "director": "Ben Stassen",
-      "overview": "A Turtle's Tale: Sammy's Adventures (known as Sammy's Adventures: The Secret Passage in the progress) is a 2010 animated adventure film co-produced and directed by Ben Stassen. The film was released on 12 June 2010 in California, and on 11 August 2010 in France. The British version stars Dominic Cooper, Gemma Arterton…",
-      "language": "English French Dutch",
-      "url": "https://en.wikipedia.org/wiki/A_Turtle's_Tale%3A_Sammy's_Adventures",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/1/15/Sammy%27s_Adventures.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "FFu9CXyQQ0Y",
-        "title": "A Turtle's Tale: Sammy's Adventures in 3D Official Trailer",
-        "channel": "Volta Pictures",
-        "durationSeconds": 84,
-        "score": 110
-      },
-      "description": "In cinemas from March 25th. Released in Ireland by Element Pictures Distribution on behalf of Optimum Releasing. Starring Dominic Cooper, Gemma Arterton, John Hurt, Kayvan Novak, Robert Sheehan. A spectacular 3D animation of the wonderful adventures of Sammy the sea turtle searching the ocean for his one true love. As he scrambles to the sea shortly after his birth on a California beach, sammy finds and loses the love of his life, a pretty hatchling called Shelly. On the epic journey across the "
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "0-Fb9Yu1SPU",
-        "title": "A Turtle's Tale: Sammy's Adventures Full Movie in Hindi Dubbed",
-        "channel": "Mr. Ismail Official",
-        "durationSeconds": 5571,
-        "score": 100
-      },
-      "minutes": 93
-    },
-    "itemId": "up-mycfqyqrsbp4jc-a-turtle-s-tale-sammy-s-"
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
