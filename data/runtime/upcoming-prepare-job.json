@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T03:47:52.734Z",
-  "expiresAt": "2027-01-01T04:07:52.734Z",
+  "updatedAt": "2027-01-01T03:47:59.257Z",
+  "expiresAt": "2027-01-01T04:07:59.257Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 67,
       "accepted": 6,
-      "rejected": 29,
+      "rejected": 30,
       "published": 0,
       "failed": 0
     },
@@ -362,20 +362,22 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Rowdy Rajkumar\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Saudagar",
+        "year": "1991",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer S3fWAKGhE6g: metadata unavailable",
+        "failures": [
+          "trailer S3fWAKGhE6g: metadata unavailable",
+          "trailer edURmoY1OKI: metadata unavailable",
+          "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Saudagar",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Highland Horror",
       "year": "",
@@ -1592,7 +1594,8 @@
     "billyandmandysbigboogeyadventurein",
     "balaramasouthactionmovies",
     "oktara",
-    "rowdyrajkumar"
+    "rowdyrajkumar",
+    "saudagar"
   ],
   "accepted": [
     {
