@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T03:51:21.188Z",
-  "expiresAt": "2027-01-01T04:11:21.188Z",
+  "updatedAt": "2027-01-01T03:51:25.396Z",
+  "expiresAt": "2027-01-01T04:11:25.396Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 67,
       "accepted": 6,
-      "rejected": 39,
+      "rejected": 40,
       "published": 0,
       "failed": 0
     },
@@ -456,20 +456,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Salman Khan Hello 2008\" (2008) on Wikipedia"
         ]
+      },
+      {
+        "title": "Bengali Officer South",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Bengali Officer South\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Bengali Officer South\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Bengali Officer South",
-      "year": "",
-      "description": "",
-      "language": "Bengali",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "अलीगढ़ - Aligarh /8K",
       "year": "2016",
@@ -1604,7 +1603,8 @@
     "iwanttoeatyourpancreas",
     "singhiskinng",
     "nezha",
-    "salmankhanhello2008"
+    "salmankhanhello2008",
+    "bengaliofficersouth"
   ],
   "accepted": [
     {
