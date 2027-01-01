@@ -1,5 +1,610 @@
 [
   {
+    "id": "a7b477a7-c2ef-4ba2-b84c-6e4236588187",
+    "startedAt": "2027-01-01T08:00:10.240Z",
+    "finishedAt": "2027-01-01T08:02:44.875Z",
+    "trigger": "scheduler",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "status": "ok",
+    "summary": {
+      "total": 18,
+      "kept": 13,
+      "replaced": 0,
+      "pinned": 3,
+      "errors": 0,
+      "added": 2,
+      "removed": 2
+    },
+    "discovery": {
+      "query": "hollywood movie hindi dubbed official trailer 2027",
+      "found": 10,
+      "added": 2,
+      "skipped": 1,
+      "reason": "nwFU73IkvBo: teaser, not a trailer"
+    },
+    "artwork": {
+      "generated": 1
+    },
+    "items": [
+      {
+        "id": "maalik-movie",
+        "title": "MAALIK",
+        "action": "pinned",
+        "from": "4tUkrRrXl2Q",
+        "reason": "Pinned slide — never replaced automatically",
+        "rejected": [],
+        "stage": "catalog",
+        "score": 40,
+        "keepReasons": [
+          "Pinned by admin",
+          "Catalogue (Stored stage \"catalog\" (no release date set))",
+          "Audience 81/100: Hindi/Indian audience, action, thriller",
+          "Hype 20/100: No YouTube statistics fetched yet",
+          "Release relevance +0"
+        ]
+      },
+      {
+        "id": "love-aaj-kal-2-movie",
+        "title": "LOVE AAJ KAL 2",
+        "action": "pinned",
+        "from": "4QvqHwH_je8",
+        "reason": "Pinned slide — never replaced automatically",
+        "rejected": [],
+        "stage": "catalog",
+        "score": 38,
+        "keepReasons": [
+          "Pinned by admin",
+          "Catalogue (Stored stage \"catalog\" (no release date set))",
+          "Audience 74/100: Hindi/Indian audience, romance, drama",
+          "Hype 20/100: No YouTube statistics fetched yet",
+          "Release relevance +0"
+        ]
+      },
+      {
+        "id": "an-action-hero-movie",
+        "title": "AN ACTION HERO",
+        "action": "pinned",
+        "from": "vCTt_PnWHPg",
+        "reason": "Pinned slide — never replaced automatically",
+        "rejected": [],
+        "stage": "catalog",
+        "score": 41,
+        "keepReasons": [
+          "Pinned by admin",
+          "Catalogue (Stored stage \"catalog\" (no release date set))",
+          "Audience 83/100: Hindi/Indian audience, action, comedy",
+          "Hype 20/100: No YouTube statistics fetched yet",
+          "Release relevance +0"
+        ]
+      },
+      {
+        "id": "avengers-doomsday-movie",
+        "title": "AVENGERS: DOOMSDAY",
+        "action": "kept",
+        "from": "WwXD5OTlyHg",
+        "currentScore": 120,
+        "reason": "Current trailer is still valid. Slate: upcoming · score 83 (Upcoming (Stored stage \"upcoming\" (no release date set)))",
+        "rejected": [],
+        "proposed": [
+          {
+            "videoId": "WwXD5OTlyHg",
+            "confidence": 0.99,
+            "reason": "Official Hindi trailer uploaded by IndiaMarvel",
+            "source": "ai"
+          }
+        ],
+        "stage": "upcoming",
+        "score": 83,
+        "keepReasons": [
+          "Upcoming (Stored stage \"upcoming\" (no release date set))",
+          "Audience 83/100: Hindi/Indian audience, action, superhero",
+          "Hype 90/100: 37.5M views, 448.0K likes, trailer is 38d old",
+          "Release relevance +14 (upcoming release)"
+        ]
+      },
+      {
+        "id": "love-and-war-movie",
+        "title": "LOVE & WAR",
+        "action": "kept",
+        "from": "Tu2Akm0mWTM",
+        "currentScore": 115,
+        "reason": "Current trailer is still valid. Slate: upcoming · score 83 (Upcoming (Stored stage \"upcoming\" (no release date set)))",
+        "rejected": [
+          {
+            "videoId": "",
+            "reason": "No AI candidates and search fallback was skipped"
+          }
+        ],
+        "stage": "upcoming",
+        "score": 83,
+        "keepReasons": [
+          "Upcoming (Stored stage \"upcoming\" (no release date set))",
+          "Audience 75/100: Hindi/Indian audience, romance, war",
+          "Hype 98/100: 130.6M views, 275.8K likes, trailer is 22d old",
+          "Release relevance +14 (upcoming release)"
+        ]
+      },
+      {
+        "id": "call-me-bae-2-series",
+        "title": "CALL ME BAE S2",
+        "action": "kept",
+        "from": "7NvpvLDMDss",
+        "currentScore": 125,
+        "reason": "Current trailer is still valid. Slate: upcoming · score 81 (Upcoming (Stored stage \"upcoming\" (no release date set)))",
+        "rejected": [
+          {
+            "videoId": "",
+            "reason": "No AI candidates and search fallback was skipped"
+          }
+        ],
+        "stage": "upcoming",
+        "score": 81,
+        "keepReasons": [
+          "Upcoming (Stored stage \"upcoming\" (no release date set))",
+          "Audience 79/100: Hindi/Indian audience, comedy, romance",
+          "Hype 88/100: 26.9M views, 14.0K likes, trailer is 25d old",
+          "Release relevance +14 (upcoming release)"
+        ]
+      },
+      {
+        "id": "chor-nikal-ke-bhaga-2-movie",
+        "title": "CHOR NIKAL KE BHAGA 2",
+        "action": "kept",
+        "from": "GdQmEBFxuJg",
+        "currentScore": 115,
+        "reason": "Current trailer is still valid. Slate: upcoming · score 80 (Upcoming (Stored stage \"upcoming\" (no release date set)))",
+        "rejected": [
+          {
+            "videoId": "",
+            "reason": "No AI candidates and search fallback was skipped"
+          }
+        ],
+        "stage": "upcoming",
+        "score": 80,
+        "keepReasons": [
+          "Upcoming (Stored stage \"upcoming\" (no release date set))",
+          "Audience 75/100: Hindi/Indian audience, thriller, crime",
+          "Hype 90/100: 25.4M views, 39.6K likes, trailer is 27d old",
+          "Release relevance +14 (upcoming release)"
+        ]
+      },
+      {
+        "id": "jumanji-open-world-movie",
+        "title": "JUMANJI: OPEN WORLD",
+        "action": "kept",
+        "from": "70HigVtQ3cU",
+        "currentScore": 120,
+        "reason": "Current trailer is still valid. Slate: upcoming · score 77 (Upcoming (Stored stage \"upcoming\" (no release date set)))",
+        "rejected": [
+          {
+            "videoId": "",
+            "reason": "No AI candidates and search fallback was skipped"
+          }
+        ],
+        "stage": "upcoming",
+        "score": 77,
+        "keepReasons": [
+          "Upcoming (Stored stage \"upcoming\" (no release date set))",
+          "Audience 77/100: Hindi/Indian audience, comedy, fantasy",
+          "Hype 80/100: 6.8M views, 34.2K likes, trailer is 63d old",
+          "Release relevance +14 (upcoming release)"
+        ]
+      },
+      {
+        "id": "rangbaaz-khauf-ka-khel-movie",
+        "title": "RANGBAAZ:KHAUF KA KHEL",
+        "action": "kept",
+        "from": "yqVShYU78WE",
+        "currentScore": 115,
+        "reason": "Current trailer is still valid. Slate: upcoming · score 76 (Upcoming (Stored stage \"upcoming\" (no release date set)))",
+        "rejected": [
+          {
+            "videoId": "",
+            "reason": "No AI candidates and search fallback was skipped"
+          }
+        ],
+        "stage": "upcoming",
+        "score": 76,
+        "keepReasons": [
+          "Upcoming (Stored stage \"upcoming\" (no release date set))",
+          "Audience 65/100: Hindi/Indian audience",
+          "Hype 90/100: 45.3M views, 13.9K likes, trailer is 19d old",
+          "Release relevance +14 (upcoming release)"
+        ]
+      },
+      {
+        "id": "golmaal-5-movie",
+        "title": "GOLMAAL 5",
+        "action": "kept",
+        "from": "k1p_XkC4-70",
+        "currentScore": 125,
+        "reason": "Current trailer is still valid. Slate: upcoming · score 75 (Upcoming (Stored stage \"upcoming\" (no release date set)))",
+        "rejected": [
+          {
+            "videoId": "",
+            "reason": "No AI candidates and search fallback was skipped"
+          }
+        ],
+        "stage": "upcoming",
+        "score": 75,
+        "keepReasons": [
+          "Upcoming (Stored stage \"upcoming\" (no release date set))",
+          "Audience 65/100: Hindi/Indian audience",
+          "Hype 88/100: 9.0M views, 75.9K likes, trailer is 12d old",
+          "Release relevance +14 (upcoming release)"
+        ]
+      },
+      {
+        "id": "dune-part-three-movie",
+        "title": "DUNE: PART THREE",
+        "action": "kept",
+        "from": "WTBnlP4IRRo",
+        "currentScore": 120,
+        "candidateScore": 118,
+        "reason": "Current trailer is still valid. Best candidate scored 118.. Slate: upcoming · score 74 (Upcoming (Stored stage \"upcoming\" (no release date set)))",
+        "rejected": [
+          {
+            "videoId": "MK6YskZ9jUI",
+            "title": "ड्यून पार्ट थ्री (Dune: Part Three) | Official Hindi Teaser Trailer",
+            "channel": "Warner Bros. India",
+            "reason": "title contains blocked word \"teaser\"; teaser, not a trailer"
+          }
+        ],
+        "proposed": [
+          {
+            "videoId": "mDnQTWJ8l-Y",
+            "confidence": 0.3,
+            "reason": "YouTube search: Warner Bros. India",
+            "source": "search"
+          },
+          {
+            "videoId": "MK6YskZ9jUI",
+            "confidence": 0.3,
+            "reason": "YouTube search: Warner Bros. India",
+            "source": "search"
+          }
+        ],
+        "stage": "upcoming",
+        "score": 74,
+        "keepReasons": [
+          "Upcoming (Stored stage \"upcoming\" (no release date set))",
+          "Audience 74/100: Hindi/Indian audience, sci- fi, adventure",
+          "Hype 75/100: 1.9M views, 17.7K likes, trailer is 65d old",
+          "Release relevance +14 (upcoming release)"
+        ]
+      },
+      {
+        "id": "mysaa-movie",
+        "title": "MYSAA",
+        "action": "kept",
+        "from": "gEAcPM_d3kw",
+        "currentScore": 120,
+        "reason": "Current trailer is still valid. Slate: upcoming · score 74 (Upcoming (Stored stage \"upcoming\" (no release date set)))",
+        "rejected": [
+          {
+            "videoId": "nCa4BGy3MJ8",
+            "title": "Eetha | Official Trailer | Shraddha Kapoor | Randeep H | Dinesh V | Laxman U | In Cinemas 4th Dec ",
+            "channel": "Maddock Films",
+            "reason": "title is missing required phrase \"MYSAA\"; Hindi audio/title not detected"
+          },
+          {
+            "videoId": "hJy8XoK2ZBY",
+            "title": "Baawri - Official Trailer | Taapsee Pannu | Prime Video India",
+            "channel": "Prime Video India",
+            "reason": "title is missing required phrase \"MYSAA\""
+          }
+        ],
+        "proposed": [
+          {
+            "videoId": "nCa4BGy3MJ8",
+            "confidence": 0.3,
+            "reason": "YouTube search: Maddock Films",
+            "source": "search"
+          },
+          {
+            "videoId": "hJy8XoK2ZBY",
+            "confidence": 0.3,
+            "reason": "YouTube search: Prime Video India",
+            "source": "search"
+          }
+        ],
+        "stage": "upcoming",
+        "score": 74,
+        "keepReasons": [
+          "Upcoming (Stored stage \"upcoming\" (no release date set))",
+          "Audience 65/100: Hindi/Indian audience",
+          "Hype 85/100: 5.1M views, 38.2K likes, trailer is 11d old",
+          "Release relevance +14 (upcoming release)"
+        ]
+      },
+      {
+        "id": "baawri-movie",
+        "title": "BAAWRI",
+        "action": "kept",
+        "from": "hJy8XoK2ZBY",
+        "currentScore": 121,
+        "reason": "Current trailer is still valid. Slate: upcoming · score 73 (Upcoming (Stored stage \"upcoming\" (no release date set)))",
+        "rejected": [
+          {
+            "videoId": "uCjkRVV0-qU",
+            "title": "Hotstar Specials: Pritam and Pedro | Rajkumar Hirani | Official Trailer | July 3 | JioHotstar",
+            "channel": "JioHotstar",
+            "reason": "title is missing required phrase \"Baawri\""
+          },
+          {
+            "videoId": "BwFuJbHNE4o",
+            "title": "Gajab Raat | Official Trailer | Manoj Bajpayee | Divya Dutta | Nushrratt B. | Netflix India",
+            "channel": "Netflix India",
+            "reason": "title is missing required phrase \"Baawri\"; Hindi audio/title not detected"
+          }
+        ],
+        "proposed": [
+          {
+            "videoId": "uCjkRVV0-qU",
+            "confidence": 0.3,
+            "reason": "YouTube search: JioHotstar",
+            "source": "search"
+          },
+          {
+            "videoId": "BwFuJbHNE4o",
+            "confidence": 0.3,
+            "reason": "YouTube search: Netflix India",
+            "source": "search"
+          }
+        ],
+        "stage": "upcoming",
+        "score": 73,
+        "keepReasons": [
+          "Upcoming (Stored stage \"upcoming\" (no release date set))",
+          "Audience 65/100: Hindi/Indian audience",
+          "Hype 83/100: 4.6M views, 10.5K likes, trailer is 4d old",
+          "Release relevance +14 (upcoming release)"
+        ]
+      },
+      {
+        "id": "scene-movie",
+        "title": "SCENE",
+        "action": "kept",
+        "from": "Be3e0-3-Stg",
+        "currentScore": 115,
+        "reason": "Current trailer is still valid. Slate: upcoming · score 73 (Upcoming (Stored stage \"upcoming\" (no release date set)))",
+        "rejected": [
+          {
+            "videoId": "gEAcPM_d3kw",
+            "title": "MYSAA Trailer (Hindi) | Rashmika | Rawindra Pulle | Jakes Bejoy | UnFormula Films",
+            "channel": "T-Series",
+            "reason": "title is missing required phrase \"Scene\""
+          },
+          {
+            "videoId": "qHy-kKuLgz8",
+            "title": "Brother (2026) New Released Hindi Dubbed Movie | Jayam Ravi, Priyanka Mohan, Bhumika Chawla",
+            "channel": "Goldmines",
+            "reason": "title is missing required phrase \"Scene\"; title does not identify a trailer; duration is too long to be a trailer"
+          }
+        ],
+        "proposed": [
+          {
+            "videoId": "gEAcPM_d3kw",
+            "confidence": 0.3,
+            "reason": "YouTube search: T-Series",
+            "source": "search"
+          },
+          {
+            "videoId": "qHy-kKuLgz8",
+            "confidence": 0.3,
+            "reason": "YouTube search: Goldmines",
+            "source": "search"
+          }
+        ],
+        "stage": "upcoming",
+        "score": 73,
+        "keepReasons": [
+          "Upcoming (Stored stage \"upcoming\" (no release date set))",
+          "Audience 65/100: Hindi/Indian audience",
+          "Hype 83/100: 9.8M views, 83.0K likes, trailer is 61d old",
+          "Release relevance +14 (upcoming release)"
+        ]
+      },
+      {
+        "id": "baththa-movie",
+        "title": "BATHTHA",
+        "action": "kept",
+        "from": "jVKwbD9hST8",
+        "currentScore": 116,
+        "reason": "Current trailer is still valid. Slate: upcoming · score 70 (Upcoming (Stored stage \"upcoming\" (no release date set)))",
+        "rejected": [
+          {
+            "videoId": "gEAcPM_d3kw",
+            "title": "MYSAA Trailer (Hindi) | Rashmika | Rawindra Pulle | Jakes Bejoy | UnFormula Films",
+            "channel": "T-Series",
+            "reason": "title is missing required phrase \"Baththa\""
+          },
+          {
+            "videoId": "G2aaDEXNq20",
+            "title": "I'M GAME - Official Trailer (Hindi) | Dulquer Salmaan | Kayadu Lohar | Samyuktha | Nahas Hidhayath",
+            "channel": "Zee Music Company",
+            "reason": "title is missing required phrase \"Baththa\""
+          }
+        ],
+        "proposed": [
+          {
+            "videoId": "gEAcPM_d3kw",
+            "confidence": 0.3,
+            "reason": "YouTube search: T-Series",
+            "source": "search"
+          },
+          {
+            "videoId": "G2aaDEXNq20",
+            "confidence": 0.3,
+            "reason": "YouTube search: Zee Music Company",
+            "source": "search"
+          }
+        ],
+        "stage": "upcoming",
+        "score": 70,
+        "keepReasons": [
+          "Upcoming (Stored stage \"upcoming\" (no release date set))",
+          "Audience 65/100: Hindi/Indian audience",
+          "Hype 76/100: 2.9M views, 16.0K likes, trailer is 65d old",
+          "Release relevance +14 (upcoming release)"
+        ]
+      },
+      {
+        "id": "i-m-game-movie",
+        "title": "I'M GAME",
+        "action": "kept",
+        "from": "G2aaDEXNq20",
+        "currentScore": 105,
+        "reason": "Current trailer is still valid. Slate: upcoming · score 69 (Upcoming (Stored stage \"upcoming\" (no release date set)))",
+        "rejected": [
+          {
+            "videoId": "gEAcPM_d3kw",
+            "title": "MYSAA Trailer (Hindi) | Rashmika | Rawindra Pulle | Jakes Bejoy | UnFormula Films",
+            "channel": "T-Series",
+            "reason": "title is missing required phrase \"I'M GAME\""
+          },
+          {
+            "videoId": "qHy-kKuLgz8",
+            "title": "Brother (2026) New Released Hindi Dubbed Movie | Jayam Ravi, Priyanka Mohan, Bhumika Chawla",
+            "channel": "Goldmines",
+            "reason": "title is missing required phrase \"I'M GAME\"; title does not identify a trailer; duration is too long to be a trailer"
+          }
+        ],
+        "proposed": [
+          {
+            "videoId": "gEAcPM_d3kw",
+            "confidence": 0.3,
+            "reason": "YouTube search: T-Series",
+            "source": "search"
+          },
+          {
+            "videoId": "qHy-kKuLgz8",
+            "confidence": 0.3,
+            "reason": "YouTube search: Goldmines",
+            "source": "search"
+          }
+        ],
+        "stage": "upcoming",
+        "score": 69,
+        "keepReasons": [
+          "Upcoming (Stored stage \"upcoming\" (no release date set))",
+          "Audience 65/100: Hindi/Indian audience",
+          "Hype 73/100: 4.5M views, 51.0K likes, trailer is 153d old",
+          "Release relevance +14 (upcoming release)"
+        ]
+      },
+      {
+        "id": "maatrubhumi-movie",
+        "title": "MAATRUBHUMI",
+        "action": "removed",
+        "from": "fA8-gXDoAk8",
+        "currentScore": 120,
+        "reason": "Current trailer is still valid. Removed from lineup: Lower ranked than new discovery \"SPIDER-MAN: BEYOND THE SPIDER-VERSE\" (74 vs 68); Lineup cap 18 reached",
+        "rejected": [
+          {
+            "videoId": "WWthtnGbxUM",
+            "title": "Maatrubhumi - Teaser | Salman Khan, Chitrangada Singh | Apoorva Lakhia",
+            "channel": "Salman Khan Films",
+            "reason": "title contains blocked word \"teaser\"; teaser, not a trailer"
+          },
+          {
+            "videoId": "5WE-dX6YCp8",
+            "title": "Maatrubhumi - Dialogue Promo | Salman Khan, Chitrangda Singh | Apoorva Lakhia | In Cinemas Now",
+            "channel": "Salman Khan Films",
+            "reason": "title contains blocked word \"promo\"; duration is too short to be a trailer"
+          }
+        ],
+        "proposed": [
+          {
+            "videoId": "WWthtnGbxUM",
+            "confidence": 0.3,
+            "reason": "YouTube search: Salman Khan Films",
+            "source": "search"
+          },
+          {
+            "videoId": "5WE-dX6YCp8",
+            "confidence": 0.3,
+            "reason": "YouTube search: Salman Khan Films",
+            "source": "search"
+          }
+        ],
+        "stage": "catalog",
+        "score": 68,
+        "removeReasons": [
+          "Lower ranked than new discovery \"SPIDER-MAN: BEYOND THE SPIDER-VERSE\" (74 vs 68)",
+          "Lineup cap 18 reached"
+        ],
+        "keepReasons": [
+          "Catalogue (Stored stage \"catalog\" (no release date set))",
+          "Audience 79/100: Hindi/Indian audience, action, war",
+          "Hype 91/100: 62.4M views, 501.6K likes, trailer is 51d old",
+          "Release relevance +0"
+        ]
+      },
+      {
+        "id": "yeh-prem-mol-liya-movie",
+        "title": "YEH PREM MOL LIYA",
+        "action": "removed",
+        "from": "vdhNar4uxm4",
+        "currentScore": 125,
+        "reason": "Current trailer is still valid. Removed from lineup: Lower ranked than new discovery \"NARNIA: THE MAGICIAN'S NEPHEW\" (75 vs 65); Lineup cap 18 reached",
+        "rejected": [
+          {
+            "videoId": "",
+            "reason": "No AI candidates and search fallback was skipped"
+          }
+        ],
+        "stage": "catalog",
+        "score": 65,
+        "removeReasons": [
+          "Lower ranked than new discovery \"NARNIA: THE MAGICIAN'S NEPHEW\" (75 vs 65)",
+          "Lineup cap 18 reached"
+        ],
+        "keepReasons": [
+          "Catalogue (Stored stage \"catalog\" (no release date set))",
+          "Audience 75/100: Hindi/Indian audience, romance, family",
+          "Hype 87/100: 50.0M views, 78.0K likes, trailer is 43d old",
+          "Release relevance +0"
+        ]
+      },
+      {
+        "id": "narnia-the-magician-s-nephew-movie",
+        "title": "NARNIA: THE MAGICIAN'S NEPHEW",
+        "action": "added",
+        "to": "CaS4dB4Lt1g",
+        "stage": "upcoming",
+        "score": 75,
+        "keepReasons": [
+          "In cinemas 2027-02-12 (Release date 2027-02-12 is in the future)",
+          "Audience 65/100: Hindi/Indian audience",
+          "Hype 78/100: 5.4M views, 19.6K likes, trailer is 78d old",
+          "Release relevance +18 (upcoming release)"
+        ],
+        "reason": "Added by daily auto-discovery: score 75 (upcoming). In cinemas 2027-02-12 (Release date 2027-02-12 is in the future); Audience 65/100: Hindi/Indian audience",
+        "rejected": [],
+        "proposed": []
+      },
+      {
+        "id": "spider-man-beyond-the-spider-verse-movie",
+        "title": "SPIDER-MAN: BEYOND THE SPIDER-VERSE",
+        "action": "added",
+        "to": "cGJqrZwJ-cQ",
+        "stage": "upcoming",
+        "score": 74,
+        "keepReasons": [
+          "In cinemas 2027-06-18 (Release date 2027-06-18 is in the future)",
+          "Audience 65/100: Hindi/Indian audience",
+          "Hype 85/100: 6.7M views, 26.9K likes, trailer is 23d old",
+          "Release relevance +14 (upcoming release)"
+        ],
+        "reason": "Added by daily auto-discovery: score 74 (upcoming). In cinemas 2027-06-18 (Release date 2027-06-18 is in the future); Audience 65/100: Hindi/Indian audience",
+        "rejected": [],
+        "proposed": []
+      }
+    ]
+  },
+  {
     "id": "f89c0d2e-e867-4240-8925-bc0d0ca1b0a4",
     "startedAt": "2027-01-01T02:31:00.457Z",
     "finishedAt": "2027-01-01T02:31:00.967Z",
@@ -16269,271 +16874,6 @@
       "total": 230,
       "kept": 229,
       "replaced": 1,
-      "pinned": 0,
-      "errors": 0
-    },
-    "items": [
-      {
-        "id": "J1r5hG9Z91E",
-        "title": "Hera Pheri",
-        "action": "kept",
-        "from": "J1r5hG9Z91E",
-        "to": "TIQ5hrfermg",
-        "reason": "Replacement re-upload is still playable and embeddable",
-        "rejected": []
-      },
-      {
-        "id": "e_z2zH5mS5k",
-        "title": "Chup Chup Ke",
-        "action": "kept",
-        "from": "e_z2zH5mS5k",
-        "to": "ko9v0_S16C4",
-        "reason": "Replacement re-upload is still playable and embeddable",
-        "rejected": []
-      },
-      {
-        "id": "GBs2XIW9Dnw",
-        "title": "Pyaar Ka Punchnama",
-        "action": "kept",
-        "from": "GBs2XIW9Dnw",
-        "reason": "Playable and embeddable",
-        "rejected": []
-      },
-      {
-        "id": "DbNsEXLKSkA",
-        "title": "Pyaar Ka Punchnama 2",
-        "action": "kept",
-        "from": "DbNsEXLKSkA",
-        "reason": "Playable and embeddable",
-        "rejected": []
-      },
-      {
-        "id": "ePO5M5DE01I",
-        "title": "Ek Tha Tiger",
-        "action": "kept",
-        "from": "ePO5M5DE01I",
-        "reason": "Playable and embeddable",
-        "rejected": []
-      },
-      {
-        "id": "ePO5M5DE01I_1",
-        "title": "Tiger Zinda Hai",
-        "action": "kept",
-        "from": "ePO5M5DE01I",
-        "reason": "Playable and embeddable",
-        "rejected": []
-      },
-      {
-        "id": "tQ0yjYUVDnI",
-        "title": "War",
-        "action": "kept",
-        "from": "tQ0yjYUVDnI",
-        "to": "5kpOnndb72g",
-        "reason": "Replacement re-upload is still playable and embeddable",
-        "rejected": []
-      },
-      {
-        "id": "vqu4z34wENw",
-        "title": "Pathaan",
-        "action": "kept",
-        "from": "vqu4z34wENw",
-        "reason": "Playable and embeddable",
-        "rejected": []
-      },
-      {
-        "id": "J1r5hG9Z91E_1",
-        "title": "Tiger 3",
-        "action": "kept",
-        "from": "J1r5hG9Z91E",
-        "to": "08-D6JXCax4",
-        "reason": "Replacement re-upload is still playable and embeddable",
-        "rejected": []
-      },
-      {
-        "id": "tQ0yjYUVDnI_1",
-        "title": "War 2",
-        "action": "kept",
-        "from": "tQ0yjYUVDnI",
-        "to": "gRYFM4aQnrU",
-        "reason": "Replacement re-upload is still playable and embeddable",
-        "rejected": []
-      },
-      {
-        "id": "vqu4z34wENw_1",
-        "title": "Alpha",
-        "action": "kept",
-        "from": "vqu4z34wENw",
-        "reason": "Playable and embeddable",
-        "rejected": []
-      },
-      {
-        "id": "eKwcg4mveTg",
-        "title": "Train to Busan",
-        "action": "kept",
-        "from": "eKwcg4mveTg",
-        "reason": "Playable and embeddable",
-        "rejected": []
-      },
-      {
-        "id": "L53aCiLDzQg",
-        "title": "The Outlaws",
-        "action": "kept",
-        "from": "L53aCiLDzQg",
-        "reason": "Playable and embeddable",
-        "rejected": []
-      },
-      {
-        "id": "tmdz1rmiDRg",
-        "title": "The Roundup",
-        "action": "kept",
-        "from": "tmdz1rmiDRg",
-        "reason": "Playable and embeddable",
-        "rejected": []
-      },
-      {
-        "id": "gDSeacknLPg",
-        "title": "The Roundup: No Way Out",
-        "action": "kept",
-        "from": "gDSeacknLPg",
-        "reason": "Playable and embeddable",
-        "rejected": []
-      },
-      {
-        "id": "nv06DwO0MYg",
-        "title": "The Roundup: Punishment",
-        "action": "kept",
-        "from": "nv06DwO0MYg",
-        "reason": "Playable and embeddable",
-        "rejected": []
-      },
-      {
-        "id": "pdYteeK5s1s",
-        "title": "The Gangster, the Cop, the Devil",
-        "action": "kept",
-        "from": "pdYteeK5s1s",
-        "reason": "Playable and embeddable",
-        "rejected": []
-      },
-      {
-        "id": "NeYbrALqwq0",
-        "title": "Confidential Assignment",
-        "action": "kept",
-        "from": "NeYbrALqwq0",
-        "reason": "Playable and embeddable",
-        "rejected": []
-      },
-      {
-        "id": "C36Z8qS2xNc",
-        "title": "Hard Hit",
-        "action": "kept",
-        "from": "C36Z8qS2xNc",
-        "reason": "Playable and embeddable",
-        "rejected": []
-      },
-      {
-        "id": "_wZj-hP1I-8",
-        "title": "I Saw the Devil",
-        "action": "kept",
-        "from": "_wZj-hP1I-8",
-        "reason": "Playable and embeddable",
-        "rejected": []
-      },
-      {
-        "id": "OPr-hCxRTvU",
-        "title": "The Chaser",
-        "action": "kept",
-        "from": "OPr-hCxRTvU",
-        "reason": "Playable and embeddable",
-        "rejected": []
-      },
-      {
-        "id": "wJ8Nrsn3eZM",
-        "title": "The Host",
-        "action": "kept",
-        "from": "wJ8Nrsn3eZM",
-        "reason": "Playable and embeddable",
-        "rejected": []
-      },
-      {
-        "id": "99YfpPyyvYo",
-        "title": "A Tale of Two Sisters",
-        "action": "kept",
-        "from": "99YfpPyyvYo",
-        "reason": "Playable and embeddable",
-        "rejected": []
-      },
-      {
-        "id": "gHy76EzLsao",
-        "title": "Tunnel",
-        "action": "kept",
-        "from": "gHy76EzLsao",
-        "reason": "Playable and embeddable",
-        "rejected": []
-      },
-      {
-        "id": "Fl6ysePG3hU",
-        "title": "Memories of Murder",
-        "action": "kept",
-        "from": "Fl6ysePG3hU",
-        "reason": "Playable and embeddable",
-        "rejected": []
-      },
-      {
-        "id": "YixiI3gXbFQ",
-        "title": "The Good, the Bad, the Weird",
-        "action": "kept",
-        "from": "YixiI3gXbFQ",
-        "reason": "Playable and embeddable",
-        "rejected": []
-      },
-      {
-        "id": "M4w4dLiGjTQ",
-        "title": "A Taxi Driver",
-        "action": "kept",
-        "from": "M4w4dLiGjTQ",
-        "reason": "Playable and embeddable",
-        "rejected": []
-      },
-      {
-        "id": "h0w4DG7goNQ",
-        "title": "War of the Arrows",
-        "action": "kept",
-        "from": "h0w4DG7goNQ",
-        "reason": "Playable and embeddable",
-        "rejected": []
-      },
-      {
-        "id": "GEAiO3YGxfw",
-        "title": "The Villainess",
-        "action": "kept",
-        "from": "GEAiO3YGxfw",
-        "reason": "Playable and embeddable",
-        "rejected": []
-      },
-      {
-        "id": "Uqhge1Mh69w",
-        "title": "The Negotiation",
-        "action": "kept",
-        "from": "Uqhge1Mh69w",
-        "reason": "Playable and embeddable",
-        "rejected": []
-      }
-    ]
-  },
-  {
-    "id": "5c19f66c-3ed4-4563-94b0-48b0d963027b",
-    "startedAt": "2026-12-17T10:45:15.211Z",
-    "finishedAt": "2026-12-17T10:45:40.567Z",
-    "trigger": "cron",
-    "kind": "dead-link",
-    "scope": "Movie catalog · 230 titles",
-    "provider": "groq",
-    "model": "openai/gpt-oss-120b",
-    "status": "ok",
-    "summary": {
-      "total": 230,
-      "kept": 228,
-      "replaced": 2,
       "pinned": 0,
       "errors": 0
     },
