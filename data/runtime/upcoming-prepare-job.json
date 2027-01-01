@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T03:33:30.291Z",
-  "expiresAt": "2027-01-01T03:53:30.291Z",
+  "updatedAt": "2027-01-01T03:33:32.229Z",
+  "expiresAt": "2027-01-01T03:53:32.229Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1636,7 +1636,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Your Name",
       "year": "2016",
@@ -1668,7 +1668,19 @@
         "score": 105
       },
       "description": "Available now on Blu-ray and DVD! Order from Amazon here: http://amzn.to/2hqsnVL\n-------\nExclusive screenings in UK & Ireland cinemas on 24th November 2016. Book tickets at http://YourNameTheMovie.co.uk \n\nSynopsis: Mitsuha and Taki are total strangers living completely different lives. But when Mitsuha makes a wish to leave her mountain town for the bustling city of Tokyo, they become connected in a bizarre way. She dreams she is a boy living in Tokyo while Taki dreams he is a girl from a rural "
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "OB-hKC-mRbs",
+        "title": "Your Name Full movie hindi dubbed | Anime movie | #anime #yourname",
+        "channel": "Anime world lndia ",
+        "durationSeconds": 6381,
+        "score": 90
+      },
+      "minutes": 106
+    },
+    "itemId": "up-mycfqyqrsbp4jc-your-name"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
