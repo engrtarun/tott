@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T03:33:25.973Z",
-  "expiresAt": "2027-01-01T03:53:25.973Z",
+  "updatedAt": "2027-01-01T03:33:28.195Z",
+  "expiresAt": "2027-01-01T03:53:28.195Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 35,
       "accepted": 3,
-      "rejected": 9,
+      "rejected": 10,
       "published": 0,
       "failed": 0
     },
@@ -154,20 +154,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Only For Hidden Love\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Salman Khan की सुपरहिट रोमांटिक फिल्म - Yuvvraaj",
+        "year": "2008",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Salman Khan की सुपरहिट रोमांटिक फिल्म - Yuvvraaj\" (2008) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Salman Khan की सुपरहिट रोमांटिक फिल्म - Yuvvraaj\" (2008) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Salman Khan की सुपरहिट रोमांटिक फिल्म - Yuvvraaj",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Your Name",
       "year": "",
@@ -1244,7 +1244,8 @@
     "omgohmygod",
     "mycruelhusband",
     "heroes",
-    "onlyforhiddenlove"
+    "onlyforhiddenlove",
+    "salmankhanकीसुपरहिटरोमांटिकफिल्मyuvvraaj"
   ],
   "accepted": [
     {
