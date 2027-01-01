@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T03:32:35.993Z",
-  "expiresAt": "2027-01-01T03:52:35.993Z",
+  "updatedAt": "2027-01-01T03:32:59.718Z",
+  "expiresAt": "2027-01-01T03:52:59.718Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 35,
       "accepted": 3,
-      "rejected": 6,
+      "rejected": 7,
       "published": 0,
       "failed": 0
     },
@@ -126,20 +126,19 @@
         "poster": "/api/artwork/posters/up-mycfqyqrsbp4jc-omg-oh-my-god.jpg",
         "trailerVideoId": "eSfJ9NTE0OE",
         "movieVideoId": "r5Bjk71KATE"
+      },
+      {
+        "title": "My Cruel Husband",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"My Cruel Husband\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"My Cruel Husband\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "My Cruel Husband",
-      "year": "",
-      "description": "",
-      "language": "Chinese",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Heroes",
       "year": "2008",
@@ -1240,7 +1239,8 @@
     "myloveforyou",
     "players2012",
     "wemetbyfate",
-    "omgohmygod"
+    "omgohmygod",
+    "mycruelhusband"
   ],
   "accepted": [
     {
