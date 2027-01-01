@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T04:01:35.030Z",
-  "expiresAt": "2027-01-01T04:21:35.030Z",
+  "updatedAt": "2027-01-01T04:01:37.959Z",
+  "expiresAt": "2027-01-01T04:21:37.959Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -590,15 +590,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Anbil Avan",
-      "year": "2026",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Ramam Raghavam New Release South",
       "year": "2026",
@@ -1613,7 +1604,8 @@
     "dashingcmbharath",
     "jrntrsbossreddy",
     "darbar",
-    "pallimani"
+    "pallimani",
+    "anbilavan"
   ],
   "accepted": [
     {
@@ -2213,7 +2205,52 @@
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Anbil Avan",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Anbil Avan",
+      "year": "2026",
+      "description": "Anbil Avan (transl. He is in love) is a 2026 Indian Tamil-language romantic action thriller film directed by R. Kaarthikeyan in his directorial debut from a screenplay he co-wrote with Vignesh Raja, Ashok Selvan and Ashameera Aiyappan and story by Vignesh Raja. Produced by Ayngaran International and Happy High…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "R. Kaarthikeyan",
+      "stars": "{{plainlist| *Ashok Selvan *Preity Mukhundhan"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Anbil Avan",
+      "year": "2026",
+      "runtimeMinutes": 157,
+      "director": "R. Kaarthikeyan",
+      "stars": "{{plainlist| *Ashok Selvan *Preity Mukhundhan",
+      "overview": "Anbil Avan (transl. He is in love) is a 2026 Indian Tamil-language romantic action thriller film directed by R. Kaarthikeyan in his directorial debut from a screenplay he co-wrote with Vignesh Raja, Ashok Selvan and Ashameera Aiyappan and story by Vignesh Raja. Produced by Ayngaran International and Happy High…",
+      "language": "Tamil",
+      "url": "https://en.wikipedia.org/wiki/Anbil_Avan",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/91/Anbil_Avan_Movie_Poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "PPff4dbcWfc",
+        "title": "Anbil Avan Official Trailer Hindi | Anbil Avan Trailer In Hindi | Anbil Avan Hindi Trailer | Sonyliv",
+        "channel": "Vicky’s CineSouth",
+        "durationSeconds": 94,
+        "score": 130
+      },
+      "description": "Anbil Avan Official Trailer Hindi | Anbil Avan Trailer In Hindi | Anbil Avan Hindi Trailer | Sonyliv\n\n\nYour Question :- \n\nAnbil Avan Official Trailer Hindi, Anbil Avan Trailer In Hindi, Anbil Avan Hindi Trailer, Anbil Avan SonyLIV, Anbil Avan Movie Trailer, Anbil Avan Trailer, Anbil Avan Hindi Dubbed, Anbil Avan Hindi Version, Anbil Avan 2026, Anbil Avan Tamil Movie, Anbil Avan SonyLIV Release, Anbil Avan Web Series, Anbil Avan Movie, SonyLIV New Movie, SonyLIV Latest Release, South Indian Movie"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
