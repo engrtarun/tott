@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T03:46:15.308Z",
-  "expiresAt": "2027-01-01T04:06:15.308Z",
+  "updatedAt": "2027-01-01T03:46:23.228Z",
+  "expiresAt": "2027-01-01T04:06:23.228Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 35,
       "accepted": 4,
-      "rejected": 19,
+      "rejected": 20,
       "published": 0,
       "failed": 0
     },
@@ -262,20 +262,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Avatar 3\" (2025) on Wikipedia"
         ]
+      },
+      {
+        "title": "Secret Agent New South",
+        "year": "2025",
+        "action": "rejected",
+        "reason": "Trailer not verified: no matching trailer found on YouTube",
+        "failures": [
+          "no matching trailer found on YouTube"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Secret Agent New South",
-      "year": "2026",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Sidharth Roy",
       "year": "",
@@ -1264,7 +1264,8 @@
     "24timestory",
     "aflyingjatt",
     "racharikam",
-    "avatar3"
+    "avatar3",
+    "secretagentnewsouth"
   ],
   "accepted": [
     {
