@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T03:46:23.228Z",
-  "expiresAt": "2027-01-01T04:06:23.228Z",
+  "updatedAt": "2027-01-01T03:46:27.713Z",
+  "expiresAt": "2027-01-01T04:06:27.713Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 35,
       "accepted": 4,
-      "rejected": 20,
+      "rejected": 21,
       "published": 0,
       "failed": 0
     },
@@ -271,20 +271,19 @@
         "failures": [
           "no matching trailer found on YouTube"
         ]
+      },
+      {
+        "title": "Sidharth Roy",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Sidharth Roy\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Sidharth Roy\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Sidharth Roy",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Bhale unnade south",
       "year": "",
@@ -1265,7 +1264,8 @@
     "aflyingjatt",
     "racharikam",
     "avatar3",
-    "secretagentnewsouth"
+    "secretagentnewsouth",
+    "sidharthroy"
   ],
   "accepted": [
     {
