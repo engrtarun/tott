@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T03:34:04.902Z",
-  "expiresAt": "2027-01-01T03:54:04.902Z",
+  "updatedAt": "2027-01-01T03:46:00.235Z",
+  "expiresAt": "2027-01-01T04:06:00.235Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 35,
-      "accepted": 3,
+      "accepted": 4,
       "rejected": 18,
       "published": 0,
       "failed": 0
@@ -244,6 +244,15 @@
           "movie 63olCZ9B34Q: upload title has no explicit Full Movie marker"
         ],
         "trailerVideoId": "1J9Z0qhKZqo"
+      },
+      {
+        "title": "Racharikam",
+        "year": "2025",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 130) and free/embeddable full movie (121m, score 100)",
+        "poster": "/api/artwork/posters/up-mycfqyqrsbp4jc-racharikam.jpg",
+        "trailerVideoId": "1478WVJv8mc",
+        "movieVideoId": "308JD1HvsPw"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1412,6 +1421,57 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-mycfqyqrsbp4jc-racharikam",
+      "title": "Racharikam",
+      "year": "2025",
+      "description": "Racharikam is a 2025 Indian Telugu-language political drama film written and directed by Suresh Lankalapalli. The film features Vijay Shankar, Varun Sandesh and Apsara Rani in lead roles. The film was released on 31 January 2025. The film is set in Rachakonda in the 1980s, 'Racharikam' revolves around siblings…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Suresh Lankalapalli",
+      "stars": "{{plain list| * Vijay Shankar * Varun Sandesh * Apsara Rani",
+      "poster": "/api/artwork/posters/up-mycfqyqrsbp4jc-racharikam.jpg",
+      "trailerVideoId": "1478WVJv8mc",
+      "movieVideoId": "308JD1HvsPw",
+      "publishAt": "2027-01-02T02:30:00.000Z",
+      "preparedAt": "2027-01-01T03:30:55.971Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mycfqyqrsbp4jc-racharikam.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from imdb reference (720x900)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://m.media-amazon.com/images/M/MV5BNTBiMDJkNDMtNTQzOS00ZDQzLTk3YzgtNmU5OWEyY2FiNTczXkEyXkFqcGc@._V1_.jpg"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "1478WVJv8mc",
+          "title": "Racharikam Official Trailer In Hindi | Racharikam Hindi Trailer | Racharikam 2025 Trailer In Hindi ",
+          "channel": "Vicky’s CineSouth",
+          "durationSeconds": 118,
+          "score": 130
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "308JD1HvsPw",
+          "title": "Racharikam Full Movie Hindi Dubbed | Vijay, Apsara | Latest Movie 2026 | First Time on YouTube | 4K",
+          "channel": "HNS Movies",
+          "durationSeconds": 7252,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1638,69 +1698,14 @@
     "Pr0D5y1A49o",
     "vnWpyUPRkNw",
     "eSfJ9NTE0OE",
-    "r5Bjk71KATE"
+    "r5Bjk71KATE",
+    "1478WVJv8mc",
+    "308JD1HvsPw"
   ],
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Racharikam",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Racharikam",
-      "year": "2025",
-      "description": "Racharikam is a 2025 Indian Telugu-language political drama film written and directed by Suresh Lankalapalli. The film features Vijay Shankar, Varun Sandesh and Apsara Rani in lead roles. The film was released on 31 January 2025. The film is set in Rachakonda in the 1980s, 'Racharikam' revolves around siblings…",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Suresh Lankalapalli",
-      "stars": "{{plain list| * Vijay Shankar * Varun Sandesh * Apsara Rani"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Racharikam",
-      "year": "2025",
-      "runtimeMinutes": 135,
-      "director": "Suresh Lankalapalli",
-      "stars": "{{plain list| * Vijay Shankar * Varun Sandesh * Apsara Rani",
-      "overview": "Racharikam is a 2025 Indian Telugu-language political drama film written and directed by Suresh Lankalapalli. The film features Vijay Shankar, Varun Sandesh and Apsara Rani in lead roles. The film was released on 31 January 2025. The film is set in Rachakonda in the 1980s, 'Racharikam' revolves around siblings Bhargavi…",
-      "language": "Telugu",
-      "url": "https://en.wikipedia.org/wiki/Racharikam",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/db/Racharikam_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "1478WVJv8mc",
-        "title": "Racharikam Official Trailer In Hindi | Racharikam Hindi Trailer | Racharikam 2025 Trailer In Hindi ",
-        "channel": "Vicky’s CineSouth",
-        "durationSeconds": 118,
-        "score": 130
-      },
-      "description": "Racharikam Official Trailer In Hindi | Racharikam Hindi Trailer | Racharikam 2025 Trailer In Hindi \n\n\nYour Question :- \n\nracharikam official trailer, racharikam 2025, racharikam trailer in hindi, racharikam official, racharikam full movie hindi dubbed 2025, racharikam trailer, racharikam, racharikam full movie 2025, trailer, racharikam movie trailer, racharikam movie hindi, racharikram movie hindi, racharikram, racharikam hindi dubbed, chal (चल) 2025 hindi full movie, south new movie 2025 hindi "
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "308JD1HvsPw",
-        "title": "Racharikam Full Movie Hindi Dubbed | Vijay, Apsara | Latest Movie 2026 | First Time on YouTube | 4K",
-        "channel": "HNS Movies",
-        "durationSeconds": 7252,
-        "score": 100
-      },
-      "minutes": 121
-    },
-    "itemId": "up-mycfqyqrsbp4jc-racharikam"
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
