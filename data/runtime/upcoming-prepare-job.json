@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T03:47:59.257Z",
-  "expiresAt": "2027-01-01T04:07:59.257Z",
+  "updatedAt": "2027-01-01T03:48:34.214Z",
+  "expiresAt": "2027-01-01T04:08:34.214Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 67,
       "accepted": 6,
-      "rejected": 30,
+      "rejected": 31,
       "published": 0,
       "failed": 0
     },
@@ -373,22 +373,19 @@
           "trailer edURmoY1OKI: metadata unavailable",
           "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
         ]
+      },
+      {
+        "title": "Highland Horror",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Highland Horror\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Highland Horror\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Highland Horror",
-      "year": "",
-      "description": "",
-      "language": "English",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Hollywood"
-      ]
-    },
     {
       "title": "English Translation",
       "year": "",
@@ -1595,7 +1592,8 @@
     "balaramasouthactionmovies",
     "oktara",
     "rowdyrajkumar",
-    "saudagar"
+    "saudagar",
+    "highlandhorror"
   ],
   "accepted": [
     {
