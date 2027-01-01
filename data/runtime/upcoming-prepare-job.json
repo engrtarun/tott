@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T03:33:05.467Z",
-  "expiresAt": "2027-01-01T03:53:05.467Z",
+  "updatedAt": "2027-01-01T03:33:25.973Z",
+  "expiresAt": "2027-01-01T03:53:25.973Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 35,
       "accepted": 3,
-      "rejected": 8,
+      "rejected": 9,
       "published": 0,
       "failed": 0
     },
@@ -146,20 +146,19 @@
         ],
         "trailerVideoId": "g9O2YTtdaZA",
         "movieVideoId": "IjOBXWz-wic"
+      },
+      {
+        "title": "Only For Hidden Love",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Only For Hidden Love\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Only For Hidden Love\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Only For Hidden Love",
-      "year": "",
-      "description": "",
-      "language": "Chinese",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Salman Khan की सुपरहिट रोमांटिक फिल्म - Yuvvraaj",
       "year": "2008",
@@ -1244,7 +1243,8 @@
     "wemetbyfate",
     "omgohmygod",
     "mycruelhusband",
-    "heroes"
+    "heroes",
+    "onlyforhiddenlove"
   ],
   "accepted": [
     {
