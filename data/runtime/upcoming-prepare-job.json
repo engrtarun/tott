@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T03:51:37.131Z",
-  "expiresAt": "2027-01-01T04:11:37.131Z",
+  "updatedAt": "2027-01-01T03:51:42.289Z",
+  "expiresAt": "2027-01-01T04:11:42.289Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 67,
       "accepted": 6,
-      "rejected": 43,
+      "rejected": 44,
       "published": 0,
       "failed": 0
     },
@@ -490,20 +490,21 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"अलीगढ़ - Aligarh\" (2016) on Wikipedia"
         ]
+      },
+      {
+        "title": "Fighter",
+        "year": "2010",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+        "failures": [
+          "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+          "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Fighter",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Shiva Rajkumar & Upendra's 45",
       "year": "",
@@ -1606,7 +1607,8 @@
     "bengaliofficersouth",
     "अलीगढ़aligarh8k",
     "thesuperkhiladi3nenusailaja",
-    "अलीगढ़aligarh"
+    "अलीगढ़aligarh",
+    "fighter"
   ],
   "accepted": [
     {
