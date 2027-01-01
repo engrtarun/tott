@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T04:01:13.600Z",
-  "expiresAt": "2027-01-01T04:21:13.600Z",
+  "updatedAt": "2027-01-01T04:01:16.039Z",
+  "expiresAt": "2027-01-01T04:21:16.039Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 67,
-      "accepted": 6,
+      "accepted": 7,
       "rejected": 52,
       "published": 0,
       "failed": 0
@@ -567,6 +567,15 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Jr. NTR's BOSS REDDY\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Darbar",
+        "year": "2020",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 120) and free/embeddable full movie (152m, score 100)",
+        "poster": "/api/artwork/posters/up-mycfqyqrsbp4jc-darbar.jpg",
+        "trailerVideoId": "5B9o6LXOiBA",
+        "movieVideoId": "vUu2S8452bw"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1913,6 +1922,57 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-mycfqyqrsbp4jc-darbar",
+      "title": "Darbar",
+      "year": "2020",
+      "description": "Darbar ( transl. Court) is a 2020 Indian Tamil-language action thriller film written and directed by AR Murugadoss, and produced by Allirajah Subaskaran under the banner Lyca Productions. The film stars Rajinikanth, Suniel Shetty, Nayanthara and Nivetha Thomas. It follows Aaditya Arunasalam (Rajinikanth), the…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "AR Murugadoss",
+      "stars": "Rajinikanth, Suniel Shetty, Nayanthara, Nivetha Thomas",
+      "poster": "/api/artwork/posters/up-mycfqyqrsbp4jc-darbar.jpg",
+      "trailerVideoId": "5B9o6LXOiBA",
+      "movieVideoId": "vUu2S8452bw",
+      "publishAt": "2027-01-02T02:30:00.000Z",
+      "preparedAt": "2027-01-01T03:30:55.971Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mycfqyqrsbp4jc-darbar.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (220x300)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/3/3e/Darbar_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "5B9o6LXOiBA",
+          "title": "DARBAR (Hindi) - Official Trailer | Rajinikanth | A.R. Murugadoss | Anirudh | In Cinemas Now",
+          "channel": "RelianceEntertainment",
+          "durationSeconds": 109,
+          "score": 120
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "vUu2S8452bw",
+          "title": "Darbar full movie | superstar Rajinikanth | hindi dubbed movie ",
+          "channel": "The Movie club",
+          "durationSeconds": 9141,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -2145,70 +2205,14 @@
     "FFu9CXyQQ0Y",
     "0-Fb9Yu1SPU",
     "VJWDQyUu22U",
-    "bbD8qyT7eq4"
+    "bbD8qyT7eq4",
+    "5B9o6LXOiBA",
+    "vUu2S8452bw"
   ],
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Darbar",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Darbar",
-      "year": "2020",
-      "description": "Darbar ( transl. Court) is a 2020 Indian Tamil-language action thriller film written and directed by AR Murugadoss, and produced by Allirajah Subaskaran under the banner Lyca Productions. The film stars Rajinikanth, Suniel Shetty, Nayanthara and Nivetha Thomas. It follows Aaditya Arunasalam (Rajinikanth), the…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "AR Murugadoss",
-      "stars": "Rajinikanth, Suniel Shetty, Nayanthara, Nivetha Thomas"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Darbar",
-      "year": "2020",
-      "runtimeMinutes": 159,
-      "director": "AR Murugadoss",
-      "stars": "Rajinikanth, Suniel Shetty, Nayanthara, Nivetha Thomas",
-      "overview": "Darbar ( transl. Court) is a 2020 Indian Tamil-language action thriller film written and directed by AR Murugadoss, and produced by Allirajah Subaskaran under the banner Lyca Productions. The film stars Rajinikanth, Suniel Shetty, Nayanthara and Nivetha Thomas. It follows Aaditya Arunasalam (Rajinikanth), the…",
-      "language": "Tamil",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Darbar_(film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/3/3e/Darbar_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "5B9o6LXOiBA",
-        "title": "DARBAR (Hindi) - Official Trailer | Rajinikanth | A.R. Murugadoss | Anirudh | In Cinemas Now",
-        "channel": "RelianceEntertainment",
-        "durationSeconds": 109,
-        "score": 120
-      },
-      "description": "Presenting the Official Trailer of 'DARBAR (Hindi)'; Starring Rajinikanth & Nayanthara in lead roles, Music Composed by Anirudh Ravichander, Produced by Lyca Productions & Directed by AR Murugadoss.\n\nLyca Productions 'Subaskaran' presents ‘DARBAR’\n\nCasts : Rajinikanth | Nayanthara | Nivetha Thomas | Suniel Shetty | Yogi Babu | Thambi Ramaiya | Sriman | Prateik Babbar | Jatin Sarna | Nawab Shah | Dalip Tahil\n\nWritten & Directed by A.R. Murugadoss\nProduced by Subaskaran\nMusic: Anirudh Ravichander\n"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "vUu2S8452bw",
-        "title": "Darbar full movie | superstar Rajinikanth | hindi dubbed movie ",
-        "channel": "The Movie club",
-        "durationSeconds": 9141,
-        "score": 100
-      },
-      "minutes": 152
-    },
-    "itemId": "up-mycfqyqrsbp4jc-darbar"
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
