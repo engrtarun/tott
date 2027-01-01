@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T03:46:36.995Z",
-  "expiresAt": "2027-01-01T04:06:36.995Z",
+  "updatedAt": "2027-01-01T03:46:41.064Z",
+  "expiresAt": "2027-01-01T04:06:41.064Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -300,15 +300,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "A Turtle's Tale: Sammy's Adventures",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "3D",
       "year": "",
@@ -1265,7 +1256,8 @@
     "secretagentnewsouth",
     "sidharthroy",
     "bhaleunnadesouth",
-    "tokyorevengersseason1"
+    "tokyorevengersseason1",
+    "aturtlestalesammysadventures"
   ],
   "accepted": [
     {
@@ -1707,7 +1699,50 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "A Turtle's Tale: Sammy's Adventures",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "A Turtle's Tale: Sammy's Adventures",
+      "year": "2010",
+      "description": "A Turtle's Tale: Sammy's Adventures (known as Sammy's Adventures: The Secret Passage in the progress) is a 2010 animated adventure film co-produced and directed by Ben Stassen. The film was released on 12 June 2010 in California, and on 11 August 2010 in France. The British version stars Dominic Cooper, Gemma Arterton…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Ben Stassen"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "A Turtle's Tale: Sammy's Adventures",
+      "year": "2010",
+      "runtimeMinutes": 86,
+      "director": "Ben Stassen",
+      "overview": "A Turtle's Tale: Sammy's Adventures (known as Sammy's Adventures: The Secret Passage in the progress) is a 2010 animated adventure film co-produced and directed by Ben Stassen. The film was released on 12 June 2010 in California, and on 11 August 2010 in France. The British version stars Dominic Cooper, Gemma Arterton…",
+      "language": "English French Dutch",
+      "url": "https://en.wikipedia.org/wiki/A_Turtle's_Tale%3A_Sammy's_Adventures",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/1/15/Sammy%27s_Adventures.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "FFu9CXyQQ0Y",
+        "title": "A Turtle's Tale: Sammy's Adventures in 3D Official Trailer",
+        "channel": "Volta Pictures",
+        "durationSeconds": 84,
+        "score": 110
+      },
+      "description": "In cinemas from March 25th. Released in Ireland by Element Pictures Distribution on behalf of Optimum Releasing. Starring Dominic Cooper, Gemma Arterton, John Hurt, Kayvan Novak, Robert Sheehan. A spectacular 3D animation of the wonderful adventures of Sammy the sea turtle searching the ocean for his one true love. As he scrambles to the sea shortly after his birth on a California beach, sammy finds and loses the love of his life, a pretty hatchling called Shelly. On the epic journey across the "
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
