@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T03:47:06.264Z",
-  "expiresAt": "2027-01-01T04:07:06.264Z",
+  "updatedAt": "2027-01-01T03:47:11.880Z",
+  "expiresAt": "2027-01-01T04:07:11.880Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -317,15 +317,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Boonie Bears The Hidden Protector",
-      "year": "2026",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "THE Forbidden Kingdom 🐻",
       "year": "",
@@ -1266,7 +1257,8 @@
     "bhaleunnadesouth",
     "tokyorevengersseason1",
     "aturtlestalesammysadventures",
-    "3d"
+    "3d",
+    "booniebearsthehiddenprotector"
   ],
   "accepted": [
     {
@@ -1760,7 +1752,52 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Boonie Bears The Hidden Protector",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Boonie Bears The Hidden Protector",
+      "year": "2026",
+      "description": "Boonie Bears: The Hidden Protector (Chinese: 熊出没·年年有熊) is a 2026 Chinese animated fantasy comedy film directed by Lin Huida and produced by Fantawild Animation. It is the twelfth installment in the Boonie Bears film series and was released in mainland China on 17 February 2026, coinciding with the Chinese New Year…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Lin Huida",
+      "stars": "Zhang Bingjun Tan Xiao Zhang Wei"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Boonie Bears: The Hidden Protector",
+      "year": "2026",
+      "runtimeMinutes": 118,
+      "director": "Lin Huida",
+      "stars": "Zhang Bingjun Tan Xiao Zhang Wei",
+      "overview": "Boonie Bears: The Hidden Protector (Chinese: 熊出没·年年有熊) is a 2026 Chinese animated fantasy comedy film directed by Lin Huida and produced by Fantawild Animation. It is the twelfth installment in the Boonie Bears film series and was released in mainland China on 17 February 2026, coinciding with the Chinese New Year…",
+      "language": "Mandarin",
+      "url": "https://en.wikipedia.org/wiki/Boonie_Bears%3A_The_Hidden_Protector",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/f/f9/Boonie_Bears_The_Hidden_Protector.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "VJWDQyUu22U",
+        "title": "🎬Boonie Bears:The Hidden Protector Official Trailer EN",
+        "channel": "Boonie Bears - Official Channel",
+        "durationSeconds": 86,
+        "score": 110
+      },
+      "description": "When an unexpected visitor passes her magical abilities onto🐻🐻 Briar, Bramble, and 👦🏻Vick, Briar tussles with the loss of his role as the undisputed “big brother” of the forest.\n\nSoon finding himself the weakest of the now-magical trio, he unintentionally stumbles into the heart of a sinister scheme to bring about a catastrophic crisis which could destroy the human and immortal worlds."
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
