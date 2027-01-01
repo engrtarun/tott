@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T04:01:24.907Z",
+  "updatedAt": "2027-01-01T02:30:57.254Z",
   "settings": {
     "autoPrepare": true,
     "autoPublish": true,
@@ -5428,7 +5428,7 @@
       "movieVideoId": "5vraCy85O3o",
       "publishAt": "2027-01-01T02:30:00.000Z",
       "preparedAt": "2026-12-31T03:30:56.896Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -5462,7 +5462,9 @@
           "durationSeconds": 9784,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2027-01-01T02:30:55.687Z",
+      "publishedMovieId": "up-myb0b4sgzykaox-the-avengers"
     },
     {
       "id": "up-myb0b4sgzykaox-a-wednesday",
@@ -5480,7 +5482,7 @@
       "movieVideoId": "9kIY1RJCbhU",
       "publishAt": "2027-01-01T02:30:00.000Z",
       "preparedAt": "2026-12-31T03:30:56.896Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -5513,7 +5515,9 @@
           "durationSeconds": 5980,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2027-01-01T02:30:55.687Z",
+      "publishedMovieId": "up-myb0b4sgzykaox-a-wednesday"
     },
     {
       "id": "up-myb0b4sgzykaox-khiladi-786",
@@ -5531,7 +5535,7 @@
       "movieVideoId": "HxMTVsbVlb8",
       "publishAt": "2027-01-01T02:30:00.000Z",
       "preparedAt": "2026-12-31T03:30:56.896Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -5565,7 +5569,9 @@
           "durationSeconds": 8201,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2027-01-01T02:30:55.687Z",
+      "publishedMovieId": "up-myb0b4sgzykaox-khiladi-786"
     },
     {
       "id": "up-myb0b4sgzykaox-dabangg-2",
@@ -5582,7 +5588,7 @@
       "movieVideoId": "LcGU1fFHHKY",
       "publishAt": "2027-01-01T02:30:00.000Z",
       "preparedAt": "2026-12-31T03:30:56.896Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -5616,7 +5622,9 @@
           "durationSeconds": 7432,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2027-01-01T02:30:55.687Z",
+      "publishedMovieId": "up-myb0b4sgzykaox-dabangg-2"
     },
     {
       "id": "up-myb0b4sgzykaox-3-bachelors",
@@ -5633,7 +5641,7 @@
       "movieVideoId": "YIA_Xa8hSps",
       "publishAt": "2027-01-01T02:30:00.000Z",
       "preparedAt": "2026-12-31T03:30:56.896Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -5667,7 +5675,9 @@
           "durationSeconds": 5858,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2027-01-01T02:30:55.687Z",
+      "publishedMovieId": "up-myb0b4sgzykaox-3-bachelors"
     },
     {
       "id": "up-myb0b4sgzykaox-rab-ne-bana-di-jodi",
@@ -5684,7 +5694,7 @@
       "movieVideoId": "WhD8vID6_ok",
       "publishAt": "2027-01-01T02:30:00.000Z",
       "preparedAt": "2026-12-31T03:30:56.896Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -5717,7 +5727,9 @@
           "durationSeconds": 9858,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2027-01-01T02:30:55.687Z",
+      "publishedMovieId": "up-myb0b4sgzykaox-rab-ne-bana-di-jodi"
     },
     {
       "id": "up-myb0b4sgzykaox-ki-and-ka",
@@ -5735,7 +5747,7 @@
       "movieVideoId": "eN_TEbOa4i0",
       "publishAt": "2027-01-01T02:30:00.000Z",
       "preparedAt": "2026-12-31T03:30:56.896Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -5769,7 +5781,9 @@
           "durationSeconds": 7119,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2027-01-01T02:30:55.687Z",
+      "publishedMovieId": "up-myb0b4sgzykaox-ki-and-ka"
     },
     {
       "id": "up-myb0b4sgzykaox-spies-in-disguise",
@@ -5786,7 +5800,7 @@
       "movieVideoId": "Hmo3zfPgcRQ",
       "publishAt": "2027-01-01T02:30:00.000Z",
       "preparedAt": "2026-12-31T03:30:56.896Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -5819,10 +5833,103 @@
           "durationSeconds": 5567,
           "score": 92
         }
-      }
+      },
+      "publishedAt": "2027-01-01T02:30:55.687Z",
+      "publishedMovieId": "up-myb0b4sgzykaox-spies-in-disguise"
     }
   ],
   "runs": [
+    {
+      "id": "mycdlsqv-lpati8",
+      "kind": "publish",
+      "startedAt": "2027-01-01T02:30:55.687Z",
+      "finishedAt": "2027-01-01T02:30:57.254Z",
+      "trigger": "cron",
+      "provider": "queue",
+      "status": "ok",
+      "summary": {
+        "requested": 8,
+        "proposed": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "published": 8,
+        "failed": 0
+      },
+      "items": [
+        {
+          "title": "3 Bachelors",
+          "year": "2012",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-myb0b4sgzykaox-3-bachelors.jpg",
+          "trailerVideoId": "pP8OeZ5eLAc",
+          "movieVideoId": "YIA_Xa8hSps"
+        },
+        {
+          "title": "A Wednesday!",
+          "year": "2008",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-myb0b4sgzykaox-a-wednesday.jpg",
+          "trailerVideoId": "LGfwASavWNQ",
+          "movieVideoId": "9kIY1RJCbhU"
+        },
+        {
+          "title": "Dabangg 2",
+          "year": "2012",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-myb0b4sgzykaox-dabangg-2.jpg",
+          "trailerVideoId": "uZD7ziPpYHc",
+          "movieVideoId": "LcGU1fFHHKY"
+        },
+        {
+          "title": "Khiladi 786",
+          "year": "2012",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-myb0b4sgzykaox-khiladi-786.jpg",
+          "trailerVideoId": "NXTuxaW23gA",
+          "movieVideoId": "HxMTVsbVlb8"
+        },
+        {
+          "title": "Ki & Ka",
+          "year": "2016",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-myb0b4sgzykaox-ki-and-ka.jpg",
+          "trailerVideoId": "CbXyfvvVCgQ",
+          "movieVideoId": "eN_TEbOa4i0"
+        },
+        {
+          "title": "Rab Ne Bana Di Jodi",
+          "year": "2008",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-myb0b4sgzykaox-rab-ne-bana-di-jodi.jpg",
+          "trailerVideoId": "eBi8syxPd14",
+          "movieVideoId": "WhD8vID6_ok"
+        },
+        {
+          "title": "Spies in Disguise",
+          "year": "2019",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-myb0b4sgzykaox-spies-in-disguise.jpg",
+          "trailerVideoId": "4Is7SSiIaPA",
+          "movieVideoId": "Hmo3zfPgcRQ"
+        },
+        {
+          "title": "The Avengers",
+          "year": "2012",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-myb0b4sgzykaox-the-avengers.jpg",
+          "trailerVideoId": "eOrNdBpGMv8",
+          "movieVideoId": "5vraCy85O3o"
+        }
+      ]
+    },
     {
       "id": "myb0b4sg-c7jsae",
       "kind": "prepare",
@@ -10510,180 +10617,6 @@
           "failures": [
             "youtube: poster URL returned HTTP 404; wikipedia 264x379 ref (quality 53): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; youtube 1280x720 ref (quality 55): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is",
             "poster URL is missing or not a safe https/local path"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "mxtssjrt-zfhpjp",
-      "kind": "prepare",
-      "startedAt": "2026-12-19T02:28:27.545Z",
-      "finishedAt": "2026-12-19T02:30:05.655Z",
-      "trigger": "workflow-dispatch",
-      "provider": "groq",
-      "model": "openai/gpt-oss-120b",
-      "targetPublishAt": "2026-12-19T02:30:00.000Z",
-      "status": "error",
-      "summary": {
-        "requested": 8,
-        "proposed": 15,
-        "accepted": 0,
-        "rejected": 15,
-        "published": 0,
-        "failed": 0
-      },
-      "providerError": "Planner and YouTube discovery returned no new usable titles.",
-      "items": [
-        {
-          "title": "Sholay",
-          "year": "1975",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer fefaxq2nXoE: metadata unavailable",
-          "failures": [
-            "trailer fefaxq2nXoE: metadata unavailable",
-            "trailer qbdX6vFbXPw: metadata unavailable",
-            "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
-          ]
-        },
-        {
-          "title": "My Sassy Girl",
-          "year": "2001",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
-          "failures": [
-            "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
-            "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
-          ]
-        },
-        {
-          "title": "The Matrix",
-          "year": "1999",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
-          "failures": [
-            "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
-            "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
-          ]
-        },
-        {
-          "title": "Baahubali: The Beginning",
-          "year": "2015",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
-          "failures": [
-            "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
-            "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
-          ]
-        },
-        {
-          "title": "Dilwale Dulhania Le Jayenge",
-          "year": "1995",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
-          "failures": [
-            "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
-            "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
-          ]
-        },
-        {
-          "title": "Oldboy",
-          "year": "2003",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
-          "failures": [
-            "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
-            "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
-          ]
-        },
-        {
-          "title": "Gladiator",
-          "year": "2000",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer P5ieIbInFpg: metadata unavailable",
-          "failures": [
-            "trailer P5ieIbInFpg: metadata unavailable",
-            "trailer TcYIqlBihW4: metadata unavailable",
-            "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
-          ]
-        },
-        {
-          "title": "Baahubali 2: The Conclusion",
-          "year": "2017",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
-          "failures": [
-            "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
-            "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
-          ]
-        },
-        {
-          "title": "Lagaan: Once Upon a Time in India",
-          "year": "2001",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
-          "failures": [
-            "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
-            "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
-          ]
-        },
-        {
-          "title": "Forrest Gump",
-          "year": "1994",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
-          "failures": [
-            "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
-            "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
-          ]
-        },
-        {
-          "title": "Kabali",
-          "year": "2016",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
-          "failures": [
-            "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
-            "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
-          ]
-        },
-        {
-          "title": "3 Idiots",
-          "year": "2009",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
-          "failures": [
-            "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
-            "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
-          ]
-        },
-        {
-          "title": "The Intouchables",
-          "year": "2011",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
-          "failures": [
-            "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
-            "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
-          ]
-        },
-        {
-          "title": "Dangal",
-          "year": "2016",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
-          "failures": [
-            "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
-            "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
-          ]
-        },
-        {
-          "title": "Crouching Tiger, Hidden Dragon",
-          "year": "2000",
-          "action": "rejected",
-          "reason": "Trailer not verified: trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
-          "failures": [
-            "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
-            "trailer search failed: YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
           ]
         }
       ]
