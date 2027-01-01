@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T03:47:17.768Z",
-  "expiresAt": "2027-01-01T04:07:17.768Z",
+  "updatedAt": "2027-01-01T03:47:31.942Z",
+  "expiresAt": "2027-01-01T04:07:31.942Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 35,
       "accepted": 6,
-      "rejected": 24,
+      "rejected": 25,
       "published": 0,
       "failed": 0
     },
@@ -321,20 +321,19 @@
         "poster": "/api/artwork/posters/up-mycfqyqrsbp4jc-boonie-bears-the-hidden-.jpg",
         "trailerVideoId": "VJWDQyUu22U",
         "movieVideoId": "bbD8qyT7eq4"
+      },
+      {
+        "title": "THE Forbidden Kingdom 🐻",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"THE Forbidden Kingdom 🐻\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"THE Forbidden Kingdom 🐻\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "THE Forbidden Kingdom 🐻",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Billy and Mandy's Big Boogey Adventure in",
       "year": "",
@@ -1267,7 +1266,8 @@
     "tokyorevengersseason1",
     "aturtlestalesammysadventures",
     "3d",
-    "booniebearsthehiddenprotector"
+    "booniebearsthehiddenprotector",
+    "theforbiddenkingdom"
   ],
   "accepted": [
     {
