@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T04:01:43.571Z",
-  "expiresAt": "2027-01-01T04:21:43.571Z",
+  "updatedAt": "2027-01-01T04:01:46.693Z",
+  "expiresAt": "2027-01-01T04:21:46.693Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -614,15 +614,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Jailer 2",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Ravanasura Latest",
       "year": "",
@@ -1621,7 +1612,8 @@
     "darbar",
     "pallimani",
     "anbilavan",
-    "ramamraghavamnewreleasesouth"
+    "ramamraghavamnewreleasesouth",
+    "jailer2"
   ],
   "accepted": [
     {
@@ -2221,7 +2213,50 @@
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Jailer 2",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Jailer 2",
+      "year": "2026",
+      "description": "Jailer 2 is a 2026 Indian Tamil-language action comedy film written and directed by Nelson Dilipkumar. It was produced by Kalanithi Maran through Sun Pictures. A sequel to Jailer (2023), the film stars Rajinikanth, Ramya Krishnan, Yogi Babu, Mirnaa and Rithvik reprising their roles from the predecessor, with S. J.…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Nelson Dilipkumar"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Jailer 2",
+      "year": "2026",
+      "runtimeMinutes": 165,
+      "director": "Nelson Dilipkumar",
+      "overview": "Jailer 2 is a 2026 Indian Tamil-language action comedy film written and directed by Nelson Dilipkumar. It was produced by Kalanithi Maran through Sun Pictures. A sequel to Jailer (2023), the film stars Rajinikanth, Ramya Krishnan, Yogi Babu, Mirnaa and Rithvik reprising their roles from the predecessor, with S. J.…",
+      "language": "Tamil",
+      "url": "https://en.wikipedia.org/wiki/Jailer_2",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/dc/Jailer_2_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "PWuJ5-WiEgY",
+        "title": "RAJINI THE JAILER 2 - Official Hindi Trailer | Superstar Rajinikanth | Sun Pictures| Anirudh| Nelson",
+        "channel": "Sun Neo TV",
+        "durationSeconds": 145,
+        "score": 130
+      },
+      "description": "Presenting the official Hindi Trailer from Superstar Rajinikanth’s \"Rajini The Jailer 2\".\nDirected by Nelson, Music by Anirudh & Produced by Sun Pictures.\n\n#RajinitheJailer2OfficialOfficialHindiTrailer #SuperstarRajinikanth #SunPictures #jailer2  #Nelson #Anirudh #JailerShowcase #thalaivarrajinikanth #Rajinikanth\n\n--------------------------------------------------------------\nListen to the full album tracks on your favourite music service: 🎵 \nhttps://orcd.co/rajinithejailer2hindifullalbum\n-----"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
