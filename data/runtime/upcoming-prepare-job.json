@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T03:47:43.913Z",
-  "expiresAt": "2027-01-01T04:07:43.913Z",
+  "updatedAt": "2027-01-01T03:47:48.047Z",
+  "expiresAt": "2027-01-01T04:07:48.047Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 35,
       "accepted": 6,
-      "rejected": 28,
+      "rejected": 29,
       "published": 0,
       "failed": 0
     },
@@ -354,21 +354,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Ok Tara\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Rowdy Rajkumar",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Rowdy Rajkumar\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Rowdy Rajkumar\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [
-    {
-      "title": "Rowdy Rajkumar",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    }
-  ],
+  "candidates": [],
   "proposedCount": 35,
   "historyKeys": [
     "awednesday",
@@ -1268,7 +1266,8 @@
     "theforbiddenkingdom",
     "billyandmandysbigboogeyadventurein",
     "balaramasouthactionmovies",
-    "oktara"
+    "oktara",
+    "rowdyrajkumar"
   ],
   "accepted": [
     {
@@ -1816,6 +1815,6 @@
   "discoveryExhausted": false,
   "upgradedIds": [],
   "pending": null,
-  "phase": "candidates",
+  "phase": "discover",
   "posterFallbackUsed": true
 }
