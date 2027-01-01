@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T03:46:00.235Z",
-  "expiresAt": "2027-01-01T04:06:00.235Z",
+  "updatedAt": "2027-01-01T03:46:15.308Z",
+  "expiresAt": "2027-01-01T04:06:15.308Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 35,
       "accepted": 4,
-      "rejected": 18,
+      "rejected": 19,
       "published": 0,
       "failed": 0
     },
@@ -253,20 +253,20 @@
         "poster": "/api/artwork/posters/up-mycfqyqrsbp4jc-racharikam.jpg",
         "trailerVideoId": "1478WVJv8mc",
         "movieVideoId": "308JD1HvsPw"
+      },
+      {
+        "title": "Avatar 3",
+        "year": "2025",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Avatar 3\" (2025) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Avatar 3\" (2025) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Avatar 3",
-      "year": "2025",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Secret Agent New South",
       "year": "2026",
@@ -1263,7 +1263,8 @@
     "raazreboot2016",
     "24timestory",
     "aflyingjatt",
-    "racharikam"
+    "racharikam",
+    "avatar3"
   ],
   "accepted": [
     {
