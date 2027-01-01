@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T03:47:48.047Z",
-  "expiresAt": "2027-01-01T04:07:48.047Z",
+  "updatedAt": "2027-01-01T03:47:52.734Z",
+  "expiresAt": "2027-01-01T04:07:52.734Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -23,7 +23,7 @@
     "status": "error",
     "summary": {
       "requested": 8,
-      "proposed": 35,
+      "proposed": 67,
       "accepted": 6,
       "rejected": 29,
       "published": 0,
@@ -366,8 +366,299 @@
     ],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [],
-  "proposedCount": 35,
+  "candidates": [
+    {
+      "title": "Saudagar",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Highland Horror",
+      "year": "",
+      "description": "",
+      "language": "English",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Hollywood"
+      ]
+    },
+    {
+      "title": "English Translation",
+      "year": "",
+      "description": "",
+      "language": "Chinese",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Hello",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "My Strong Girl",
+      "year": "",
+      "description": "",
+      "language": "Chinese",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Yuvvraaj",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "I Want To Eat Your Pancreas",
+      "year": "",
+      "description": "",
+      "language": "Japanese",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Singh Is Kinng",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Nezha",
+      "year": "",
+      "description": "",
+      "language": "Chinese",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Salman Khan Hello 2008",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Bengali Officer South",
+      "year": "",
+      "description": "",
+      "language": "Bengali",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "अलीगढ़ - Aligarh /8K",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "The Super Khiladi 3 (Nenu Sailaja)",
+      "year": "",
+      "description": "",
+      "language": "Telugu",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "अलीगढ़ - Aligarh",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Fighter",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Shiva Rajkumar & Upendra's 45",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Quackerz 2",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "The Princess and the Magic Mirror",
+      "year": "2014",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Dumdaar Khiladi 2",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Aakasamlo Oka Tara",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Jallad",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Dashing CM Bharath",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Jr. NTR's BOSS REDDY",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Darbar",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Pallimani",
+      "year": "2024",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Anbil Avan",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Ramam Raghavam New Release South",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Jailer 2",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Ravanasura Latest",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Sarrainodu ( ULTRA )",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Nani New South",
+      "year": "2025",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Extra Ordinary Man",
+      "year": "2025",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    }
+  ],
+  "proposedCount": 67,
   "historyKeys": [
     "awednesday",
     "khiladi786",
@@ -1230,7 +1521,41 @@
     "billyandmandysbigboogeyadventurein",
     "balaramasouthactionmovies",
     "oktara",
-    "rowdyrajkumar"
+    "rowdyrajkumar",
+    "saudagar",
+    "hello",
+    "yuvvraaj",
+    "singhiskinng",
+    "salmankhanhello2008",
+    "अलीगढ़aligarh8k",
+    "अलीगढ़aligarh",
+    "highlandhorror",
+    "fighter",
+    "shivarajkumarandupendras45",
+    "englishtranslation",
+    "mystronggirl",
+    "iwanttoeatyourpancreas",
+    "quackerz2",
+    "nezha",
+    "theprincessandthemagicmirror",
+    "princessandthemagicmirror",
+    "dumdaarkhiladi2",
+    "aakasamlookatara",
+    "jallad",
+    "dashingcmbharath",
+    "bengaliofficersouth",
+    "jrntrsbossreddy",
+    "darbar",
+    "pallimani",
+    "anbilavan",
+    "ramamraghavamnewreleasesouth",
+    "jailer2",
+    "ravanasuralatest",
+    "sarrainoduultra",
+    "naninewsouth",
+    "thesuperkhiladi3nenusailaja",
+    "superkhiladi3nenusailaja",
+    "extraordinaryman"
   ],
   "processedKeys": [
     "mainepyarkiya",
@@ -1811,10 +2136,10 @@
     "VJWDQyUu22U",
     "bbD8qyT7eq4"
   ],
-  "discoveryRounds": 1,
+  "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
   "pending": null,
-  "phase": "discover",
+  "phase": "candidates",
   "posterFallbackUsed": true
 }
