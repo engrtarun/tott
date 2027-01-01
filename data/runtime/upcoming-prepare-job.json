@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T03:34:00.756Z",
-  "expiresAt": "2027-01-01T03:54:00.756Z",
+  "updatedAt": "2027-01-01T03:34:02.924Z",
+  "expiresAt": "2027-01-01T03:54:02.924Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -249,15 +249,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Racharikam",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Avatar 3",
       "year": "2025",
@@ -1262,7 +1253,8 @@
     "aatank2",
     "raazreboot2016",
     "24timestory",
-    "aflyingjatt"
+    "aflyingjatt",
+    "racharikam"
   ],
   "accepted": [
     {
@@ -1651,7 +1643,52 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Racharikam",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Racharikam",
+      "year": "2025",
+      "description": "Racharikam is a 2025 Indian Telugu-language political drama film written and directed by Suresh Lankalapalli. The film features Vijay Shankar, Varun Sandesh and Apsara Rani in lead roles. The film was released on 31 January 2025. The film is set in Rachakonda in the 1980s, 'Racharikam' revolves around siblings…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Suresh Lankalapalli",
+      "stars": "{{plain list| * Vijay Shankar * Varun Sandesh * Apsara Rani"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Racharikam",
+      "year": "2025",
+      "runtimeMinutes": 135,
+      "director": "Suresh Lankalapalli",
+      "stars": "{{plain list| * Vijay Shankar * Varun Sandesh * Apsara Rani",
+      "overview": "Racharikam is a 2025 Indian Telugu-language political drama film written and directed by Suresh Lankalapalli. The film features Vijay Shankar, Varun Sandesh and Apsara Rani in lead roles. The film was released on 31 January 2025. The film is set in Rachakonda in the 1980s, 'Racharikam' revolves around siblings Bhargavi…",
+      "language": "Telugu",
+      "url": "https://en.wikipedia.org/wiki/Racharikam",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/db/Racharikam_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "1478WVJv8mc",
+        "title": "Racharikam Official Trailer In Hindi | Racharikam Hindi Trailer | Racharikam 2025 Trailer In Hindi ",
+        "channel": "Vicky’s CineSouth",
+        "durationSeconds": 118,
+        "score": 130
+      },
+      "description": "Racharikam Official Trailer In Hindi | Racharikam Hindi Trailer | Racharikam 2025 Trailer In Hindi \n\n\nYour Question :- \n\nracharikam official trailer, racharikam 2025, racharikam trailer in hindi, racharikam official, racharikam full movie hindi dubbed 2025, racharikam trailer, racharikam, racharikam full movie 2025, trailer, racharikam movie trailer, racharikam movie hindi, racharikram movie hindi, racharikram, racharikam hindi dubbed, chal (चल) 2025 hindi full movie, south new movie 2025 hindi "
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
