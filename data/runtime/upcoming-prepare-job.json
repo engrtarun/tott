@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T03:32:34.308Z",
-  "expiresAt": "2027-01-01T03:52:34.308Z",
+  "updatedAt": "2027-01-01T03:32:35.993Z",
+  "expiresAt": "2027-01-01T03:52:35.993Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 35,
-      "accepted": 2,
+      "accepted": 3,
       "rejected": 6,
       "published": 0,
       "failed": 0
@@ -117,6 +117,15 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"We Met By Fate\" on Wikipedia"
         ]
+      },
+      {
+        "title": "OMG – Oh My God!",
+        "year": "2012",
+        "action": "scheduled",
+        "reason": "Verified official portrait fallback poster (imdb 968x1559), trailer (score 110) and free/embeddable full movie (130m, score 100)",
+        "poster": "/api/artwork/posters/up-mycfqyqrsbp4jc-omg-oh-my-god.jpg",
+        "trailerVideoId": "eSfJ9NTE0OE",
+        "movieVideoId": "r5Bjk71KATE"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1337,6 +1346,58 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-mycfqyqrsbp4jc-omg-oh-my-god",
+      "title": "OMG – Oh My God!",
+      "year": "2012",
+      "description": "Oh My God! is a 2012 Indian Hindi-language fantasy satirical comedy drama film written and directed by Umesh Shukla and produced by Viacom 18 Motion Pictures, S Spice Studios, Grazing Goat Pictures, and Playtime Creations. The storyline is based on the Gujarati stage-play Kanji Virudh Kanji, itself inspired by the…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Umesh Shukla",
+      "stars": "Akshay Kumar Paresh Rawal Mithun Chakraborty",
+      "poster": "/api/artwork/posters/up-mycfqyqrsbp4jc-omg-oh-my-god.jpg",
+      "trailerVideoId": "eSfJ9NTE0OE",
+      "movieVideoId": "r5Bjk71KATE",
+      "publishAt": "2027-01-02T02:30:00.000Z",
+      "preparedAt": "2027-01-01T03:30:55.971Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mycfqyqrsbp4jc-omg-oh-my-god.jpg",
+          "source": "imdb",
+          "note": "official imdb 968x1559 portrait poster (quality 82/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 968,
+          "height": 1559,
+          "reference": "https://m.media-amazon.com/images/M/MV5BY2MyMTJhYWUtZWIzNy00MTVkLWFiOGUtOWNlN2ExYjJmNmM3XkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "eSfJ9NTE0OE",
+          "title": "OMG Oh My God : Official Theatrical Trailer - Akshay Kumar & Paresh Rawal",
+          "channel": "GrazingGoatPictures",
+          "durationSeconds": 198,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "r5Bjk71KATE",
+          "title": "|| OMG : Oh My God 2012 Hindi 720p HD full movie ||",
+          "channel": "JISHNU MOVIES",
+          "durationSeconds": 7773,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1561,70 +1622,14 @@
     "5K-JbMF1Oo4",
     "6DG3kmV19wk",
     "Pr0D5y1A49o",
-    "vnWpyUPRkNw"
+    "vnWpyUPRkNw",
+    "eSfJ9NTE0OE",
+    "r5Bjk71KATE"
   ],
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "OMG – Oh My God!",
-      "year": "2012",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "OMG – Oh My God!",
-      "year": "2012",
-      "description": "Oh My God! is a 2012 Indian Hindi-language fantasy satirical comedy drama film written and directed by Umesh Shukla and produced by Viacom 18 Motion Pictures, S Spice Studios, Grazing Goat Pictures, and Playtime Creations. The storyline is based on the Gujarati stage-play Kanji Virudh Kanji, itself inspired by the…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Umesh Shukla",
-      "stars": "Akshay Kumar Paresh Rawal Mithun Chakraborty"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "OMG – Oh My God!",
-      "year": "2012",
-      "runtimeMinutes": 130,
-      "director": "Umesh Shukla",
-      "stars": "Akshay Kumar Paresh Rawal Mithun Chakraborty",
-      "overview": "Oh My God! is a 2012 Indian Hindi-language fantasy satirical comedy drama film written and directed by Umesh Shukla and produced by Viacom 18 Motion Pictures, S Spice Studios, Grazing Goat Pictures, and Playtime Creations. The storyline is based on the Gujarati stage-play Kanji Virudh Kanji, itself inspired by the…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/OMG_%E2%80%93_Oh_My_God!",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/e/e0/OMG_Poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "eSfJ9NTE0OE",
-        "title": "OMG Oh My God : Official Theatrical Trailer - Akshay Kumar & Paresh Rawal",
-        "channel": "GrazingGoatPictures",
-        "durationSeconds": 198,
-        "score": 110
-      },
-      "description": "Presenting the exclusive theatrical trailer of the most awaited divine comedy, OMG Oh My God starring Akshay Kumar & Paresh Rawal\n\nProduced by : Viacom 18 Motion Pictures, Dr. B. K. Modi, Grazing Goat Pictures & Playtime Creationn\nDirected by: Umesh Shukla\nMusic : Himesh Reshammiya\n\nOMG Oh My God is releasing on 28th September, 2012.\n\nFor all the updates on our movies and more:\n\nwww.twitter.com/GrazingGoatPix\nwww.facebook.com/GrazingGoatPictures"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "r5Bjk71KATE",
-        "title": "|| OMG : Oh My God 2012 Hindi 720p HD full movie ||",
-        "channel": "JISHNU MOVIES",
-        "durationSeconds": 7773,
-        "score": 100
-      },
-      "minutes": 130
-    },
-    "itemId": "up-mycfqyqrsbp4jc-omg-oh-my-god"
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
