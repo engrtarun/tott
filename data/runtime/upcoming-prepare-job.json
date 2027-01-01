@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T03:51:25.396Z",
-  "expiresAt": "2027-01-01T04:11:25.396Z",
+  "updatedAt": "2027-01-01T03:51:29.609Z",
+  "expiresAt": "2027-01-01T04:11:29.609Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 67,
       "accepted": 6,
-      "rejected": 40,
+      "rejected": 41,
       "published": 0,
       "failed": 0
     },
@@ -464,20 +464,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Bengali Officer South\" on Wikipedia"
         ]
+      },
+      {
+        "title": "अलीगढ़ - Aligarh /8K",
+        "year": "2016",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"अलीगढ़ - Aligarh /8K\" (2016) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"अलीगढ़ - Aligarh /8K\" (2016) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "अलीगढ़ - Aligarh /8K",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "The Super Khiladi 3 (Nenu Sailaja)",
       "year": "",
@@ -1604,7 +1604,8 @@
     "singhiskinng",
     "nezha",
     "salmankhanhello2008",
-    "bengaliofficersouth"
+    "bengaliofficersouth",
+    "अलीगढ़aligarh8k"
   ],
   "accepted": [
     {
