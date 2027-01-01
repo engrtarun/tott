@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T03:51:29.609Z",
-  "expiresAt": "2027-01-01T04:11:29.609Z",
+  "updatedAt": "2027-01-01T03:51:32.925Z",
+  "expiresAt": "2027-01-01T04:11:32.925Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 67,
       "accepted": 6,
-      "rejected": 41,
+      "rejected": 42,
       "published": 0,
       "failed": 0
     },
@@ -473,20 +473,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"अलीगढ़ - Aligarh /8K\" (2016) on Wikipedia"
         ]
+      },
+      {
+        "title": "The Super Khiladi 3 (Nenu Sailaja)",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"The Super Khiladi 3 (Nenu Sailaja)\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"The Super Khiladi 3 (Nenu Sailaja)\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "The Super Khiladi 3 (Nenu Sailaja)",
-      "year": "",
-      "description": "",
-      "language": "Telugu",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "अलीगढ़ - Aligarh",
       "year": "2016",
@@ -1605,7 +1604,8 @@
     "nezha",
     "salmankhanhello2008",
     "bengaliofficersouth",
-    "अलीगढ़aligarh8k"
+    "अलीगढ़aligarh8k",
+    "thesuperkhiladi3nenusailaja"
   ],
   "accepted": [
     {
