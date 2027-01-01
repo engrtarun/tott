@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T03:31:57.352Z",
-  "expiresAt": "2027-01-01T03:51:57.352Z",
+  "updatedAt": "2027-01-01T03:32:03.244Z",
+  "expiresAt": "2027-01-01T03:52:03.244Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -68,15 +68,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Alone",
-      "year": "2015",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Troll",
       "year": "",
@@ -1227,7 +1218,8 @@
   "processedKeys": [
     "mainepyarkiya",
     "dil",
-    "taarezameenpar"
+    "taarezameenpar",
+    "alone"
   ],
   "accepted": [
     {
@@ -1510,7 +1502,51 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Alone",
+      "year": "2015",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Alone",
+      "year": "2015",
+      "description": "Alone is a 2015 Indian Hindi-language horror film directed by Bhushan Patel, starring Bipasha Basu and Karan Singh Grover. The film is a remake of the 2007 Thai film of the same name.",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Bhushan Patel"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Alone",
+      "year": "2015",
+      "runtimeMinutes": 134,
+      "director": "Bhushan Patel",
+      "overview": "Alone is a 2015 Indian Hindi-language horror film directed by Bhushan Patel, starring Bipasha Basu and Karan Singh Grover. The film is a remake of the 2007 Thai film of the same name.",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Alone_(2015_Hindi_film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/7a/Alone_-_2015_Hindi_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "Pr0D5y1A49o",
+        "title": "Alone Trailer- Bipasha Basu's next horror film",
+        "channel": "Hindustan Times",
+        "durationSeconds": 174,
+        "score": 105
+      },
+      "description": "Watch the first trailer of Bipasha Basu's next horror flick Alone. After her desperate attempts to look scared, and scare people in earlier films, the actor seems to have chosen another disaster to revive her fledgling career in specialising in supernatural thrillers.More than being scary, the film's plot will blow your mind: It is about two sisters, conjoined at birth. And here's the horror: One of them dies under mysterious circumstances, and after many years, the ghost of the dead sister come"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
