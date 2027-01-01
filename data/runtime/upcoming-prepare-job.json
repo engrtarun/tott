@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T04:01:49.565Z",
-  "expiresAt": "2027-01-01T04:21:49.565Z",
+  "updatedAt": "2027-01-01T04:01:52.177Z",
+  "expiresAt": "2027-01-01T04:21:52.177Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 67,
-      "accepted": 7,
+      "accepted": 8,
       "rejected": 55,
       "published": 0,
       "failed": 0
@@ -609,6 +609,15 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Ramam Raghavam New Release South\" (2026) on Wikipedia"
         ]
+      },
+      {
+        "title": "Jailer 2",
+        "year": "2026",
+        "action": "scheduled",
+        "reason": "Verified official portrait fallback poster (imdb 1366x2048), trailer (score 130) and free/embeddable full movie (160m, score 100)",
+        "poster": "/api/artwork/posters/up-mycfqyqrsbp4jc-jailer-2.jpg",
+        "trailerVideoId": "PWuJ5-WiEgY",
+        "movieVideoId": "nF4GwAJlg9Y"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1974,6 +1983,57 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-mycfqyqrsbp4jc-jailer-2",
+      "title": "Jailer 2",
+      "year": "2026",
+      "description": "Jailer 2 is a 2026 Indian Tamil-language action comedy film written and directed by Nelson Dilipkumar. It was produced by Kalanithi Maran through Sun Pictures. A sequel to Jailer (2023), the film stars Rajinikanth, Ramya Krishnan, Yogi Babu, Mirnaa and Rithvik reprising their roles from the predecessor, with S. J.…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Nelson Dilipkumar",
+      "poster": "/api/artwork/posters/up-mycfqyqrsbp4jc-jailer-2.jpg",
+      "trailerVideoId": "PWuJ5-WiEgY",
+      "movieVideoId": "nF4GwAJlg9Y",
+      "publishAt": "2027-01-02T02:30:00.000Z",
+      "preparedAt": "2027-01-01T03:30:55.971Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mycfqyqrsbp4jc-jailer-2.jpg",
+          "source": "imdb",
+          "note": "official imdb 1366x2048 portrait poster (quality 82/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 1366,
+          "height": 2048,
+          "reference": "https://m.media-amazon.com/images/M/MV5BYmJiYzc1ODctZjQzZS00NzEzLWI0NDEtZGVkNjI4YzEzNGRjXkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "PWuJ5-WiEgY",
+          "title": "RAJINI THE JAILER 2 - Official Hindi Trailer | Superstar Rajinikanth | Sun Pictures| Anirudh| Nelson",
+          "channel": "Sun Neo TV",
+          "durationSeconds": 145,
+          "score": 130
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "nF4GwAJlg9Y",
+          "title": "Jailer 2 Full Hindi Dubbed Movie | Rajinikanth, Hrithik Roshan | Action Crime Thriller Movie",
+          "channel": "CineRaaj Movies",
+          "durationSeconds": 9581,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -2208,67 +2268,14 @@
     "VJWDQyUu22U",
     "bbD8qyT7eq4",
     "5B9o6LXOiBA",
-    "vUu2S8452bw"
+    "vUu2S8452bw",
+    "PWuJ5-WiEgY",
+    "nF4GwAJlg9Y"
   ],
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Jailer 2",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Jailer 2",
-      "year": "2026",
-      "description": "Jailer 2 is a 2026 Indian Tamil-language action comedy film written and directed by Nelson Dilipkumar. It was produced by Kalanithi Maran through Sun Pictures. A sequel to Jailer (2023), the film stars Rajinikanth, Ramya Krishnan, Yogi Babu, Mirnaa and Rithvik reprising their roles from the predecessor, with S. J.…",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Nelson Dilipkumar"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Jailer 2",
-      "year": "2026",
-      "runtimeMinutes": 165,
-      "director": "Nelson Dilipkumar",
-      "overview": "Jailer 2 is a 2026 Indian Tamil-language action comedy film written and directed by Nelson Dilipkumar. It was produced by Kalanithi Maran through Sun Pictures. A sequel to Jailer (2023), the film stars Rajinikanth, Ramya Krishnan, Yogi Babu, Mirnaa and Rithvik reprising their roles from the predecessor, with S. J.…",
-      "language": "Tamil",
-      "url": "https://en.wikipedia.org/wiki/Jailer_2",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/dc/Jailer_2_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "PWuJ5-WiEgY",
-        "title": "RAJINI THE JAILER 2 - Official Hindi Trailer | Superstar Rajinikanth | Sun Pictures| Anirudh| Nelson",
-        "channel": "Sun Neo TV",
-        "durationSeconds": 145,
-        "score": 130
-      },
-      "description": "Presenting the official Hindi Trailer from Superstar Rajinikanth’s \"Rajini The Jailer 2\".\nDirected by Nelson, Music by Anirudh & Produced by Sun Pictures.\n\n#RajinitheJailer2OfficialOfficialHindiTrailer #SuperstarRajinikanth #SunPictures #jailer2  #Nelson #Anirudh #JailerShowcase #thalaivarrajinikanth #Rajinikanth\n\n--------------------------------------------------------------\nListen to the full album tracks on your favourite music service: 🎵 \nhttps://orcd.co/rajinithejailer2hindifullalbum\n-----"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "nF4GwAJlg9Y",
-        "title": "Jailer 2 Full Hindi Dubbed Movie | Rajinikanth, Hrithik Roshan | Action Crime Thriller Movie",
-        "channel": "CineRaaj Movies",
-        "durationSeconds": 9581,
-        "score": 100
-      },
-      "minutes": 160
-    },
-    "itemId": "up-mycfqyqrsbp4jc-jailer-2"
-  },
-  "phase": "candidates",
+  "pending": null,
+  "phase": "upgrades",
   "posterFallbackUsed": true
 }
