@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T03:33:50.692Z",
-  "expiresAt": "2027-01-01T03:53:50.692Z",
+  "updatedAt": "2027-01-01T03:33:52.639Z",
+  "expiresAt": "2027-01-01T03:53:52.639Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 35,
       "accepted": 3,
-      "rejected": 14,
+      "rejected": 15,
       "published": 0,
       "failed": 0
     },
@@ -202,20 +202,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Ki & Ka - की एंड का\" (2016) on Wikipedia"
         ]
+      },
+      {
+        "title": "Aatank 2",
+        "year": "2016",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Aatank 2\" (2016) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Aatank 2\" (2016) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Aatank 2",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Raaz Reboot 2016",
       "year": "2016",
@@ -1252,7 +1252,8 @@
     "yourname",
     "bollywoodcomedyonetwothree",
     "salmankhanromantc",
-    "kiandkaकीएंडका"
+    "kiandkaकीएंडका",
+    "aatank2"
   ],
   "accepted": [
     {
