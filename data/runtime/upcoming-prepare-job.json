@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T03:32:30.631Z",
-  "expiresAt": "2027-01-01T03:52:30.631Z",
+  "updatedAt": "2027-01-01T03:32:32.483Z",
+  "expiresAt": "2027-01-01T03:52:32.483Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -122,15 +122,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "OMG – Oh My God!",
-      "year": "2012",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "My Cruel Husband",
       "year": "",
@@ -1239,7 +1230,8 @@
     "troll",
     "myloveforyou",
     "players2012",
-    "wemetbyfate"
+    "wemetbyfate",
+    "omgohmygod"
   ],
   "accepted": [
     {
@@ -1574,7 +1566,53 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "OMG – Oh My God!",
+      "year": "2012",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "OMG – Oh My God!",
+      "year": "2012",
+      "description": "Oh My God! is a 2012 Indian Hindi-language fantasy satirical comedy drama film written and directed by Umesh Shukla and produced by Viacom 18 Motion Pictures, S Spice Studios, Grazing Goat Pictures, and Playtime Creations. The storyline is based on the Gujarati stage-play Kanji Virudh Kanji, itself inspired by the…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Umesh Shukla",
+      "stars": "Akshay Kumar Paresh Rawal Mithun Chakraborty"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "OMG – Oh My God!",
+      "year": "2012",
+      "runtimeMinutes": 130,
+      "director": "Umesh Shukla",
+      "stars": "Akshay Kumar Paresh Rawal Mithun Chakraborty",
+      "overview": "Oh My God! is a 2012 Indian Hindi-language fantasy satirical comedy drama film written and directed by Umesh Shukla and produced by Viacom 18 Motion Pictures, S Spice Studios, Grazing Goat Pictures, and Playtime Creations. The storyline is based on the Gujarati stage-play Kanji Virudh Kanji, itself inspired by the…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/OMG_%E2%80%93_Oh_My_God!",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/e/e0/OMG_Poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "eSfJ9NTE0OE",
+        "title": "OMG Oh My God : Official Theatrical Trailer - Akshay Kumar & Paresh Rawal",
+        "channel": "GrazingGoatPictures",
+        "durationSeconds": 198,
+        "score": 110
+      },
+      "description": "Presenting the exclusive theatrical trailer of the most awaited divine comedy, OMG Oh My God starring Akshay Kumar & Paresh Rawal\n\nProduced by : Viacom 18 Motion Pictures, Dr. B. K. Modi, Grazing Goat Pictures & Playtime Creationn\nDirected by: Umesh Shukla\nMusic : Himesh Reshammiya\n\nOMG Oh My God is releasing on 28th September, 2012.\n\nFor all the updates on our movies and more:\n\nwww.twitter.com/GrazingGoatPix\nwww.facebook.com/GrazingGoatPictures"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
