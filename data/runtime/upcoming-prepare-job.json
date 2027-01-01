@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T03:47:35.153Z",
-  "expiresAt": "2027-01-01T04:07:35.153Z",
+  "updatedAt": "2027-01-01T03:47:39.421Z",
+  "expiresAt": "2027-01-01T04:07:39.421Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 35,
       "accepted": 6,
-      "rejected": 26,
+      "rejected": 27,
       "published": 0,
       "failed": 0
     },
@@ -337,20 +337,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Billy and Mandy's Big Boogey Adventure in\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Balarama South Action Movies ( )",
+        "year": "2026",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Balarama South Action Movies ( )\" (2026) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Balarama South Action Movies ( )\" (2026) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Balarama South Action Movies ( )",
-      "year": "2026",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Ok Tara",
       "year": "",
@@ -1267,7 +1267,8 @@
     "3d",
     "booniebearsthehiddenprotector",
     "theforbiddenkingdom",
-    "billyandmandysbigboogeyadventurein"
+    "billyandmandysbigboogeyadventurein",
+    "balaramasouthactionmovies"
   ],
   "accepted": [
     {
