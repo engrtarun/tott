@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T03:33:28.195Z",
-  "expiresAt": "2027-01-01T03:53:28.195Z",
+  "updatedAt": "2027-01-01T03:33:30.291Z",
+  "expiresAt": "2027-01-01T03:53:30.291Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -168,15 +168,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Your Name",
-      "year": "",
-      "description": "",
-      "language": "Japanese",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Bollywood Comedy ONE TWO THREE",
       "year": "2008",
@@ -1245,7 +1236,8 @@
     "mycruelhusband",
     "heroes",
     "onlyforhiddenlove",
-    "salmankhanकीसुपरहिटरोमांटिकफिल्मyuvvraaj"
+    "salmankhanकीसुपरहिटरोमांटिकफिल्मyuvvraaj",
+    "yourname"
   ],
   "accepted": [
     {
@@ -1634,7 +1626,50 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Your Name",
+      "year": "",
+      "description": "",
+      "language": "Japanese",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Your Name",
+      "year": "2016",
+      "description": "Your Name (Japanese: 君の名は。, Hepburn: Kimi no Na wa; lit. 'Your Name is...') is a 2016 Japanese animated romantic fantasy film written, directed, shot, and edited by Makoto Shinkai. It follows high school students Taki Tachibana and Mitsuha Miyamizu, who suddenly begin to swap bodies despite never having met, creating…",
+      "language": "Japanese",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Makoto Shinkai"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Your Name",
+      "year": "2016",
+      "runtimeMinutes": 107,
+      "director": "Makoto Shinkai",
+      "overview": "Your Name (Japanese: 君の名は。, Hepburn: Kimi no Na wa; lit. 'Your Name is...') is a 2016 Japanese animated romantic fantasy film written, directed, shot, and edited by Makoto Shinkai. It follows high school students Taki Tachibana and Mitsuha Miyamizu, who suddenly begin to swap bodies despite never having met, creating…",
+      "language": "Japanese",
+      "url": "https://en.wikipedia.org/wiki/Your_Name",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/0/0b/Your_Name_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "xU47nhruN-Q",
+        "title": "Your Name - Trailer [English Subtitled]",
+        "channel": "All the Anime",
+        "durationSeconds": 99,
+        "score": 105
+      },
+      "description": "Available now on Blu-ray and DVD! Order from Amazon here: http://amzn.to/2hqsnVL\n-------\nExclusive screenings in UK & Ireland cinemas on 24th November 2016. Book tickets at http://YourNameTheMovie.co.uk \n\nSynopsis: Mitsuha and Taki are total strangers living completely different lives. But when Mitsuha makes a wish to leave her mountain town for the bustling city of Tokyo, they become connected in a bizarre way. She dreams she is a boy living in Tokyo while Taki dreams he is a girl from a rural "
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
