@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T03:47:15.786Z",
-  "expiresAt": "2027-01-01T04:07:15.786Z",
+  "updatedAt": "2027-01-01T03:47:17.768Z",
+  "expiresAt": "2027-01-01T04:07:17.768Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 35,
-      "accepted": 5,
+      "accepted": 6,
       "rejected": 24,
       "published": 0,
       "failed": 0
@@ -312,6 +312,15 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"3D\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Boonie Bears The Hidden Protector",
+        "year": "2026",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 110) and free/embeddable full movie (113m, score 100)",
+        "poster": "/api/artwork/posters/up-mycfqyqrsbp4jc-boonie-bears-the-hidden-.jpg",
+        "trailerVideoId": "VJWDQyUu22U",
+        "movieVideoId": "bbD8qyT7eq4"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1517,6 +1526,57 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-mycfqyqrsbp4jc-boonie-bears-the-hidden-",
+      "title": "Boonie Bears The Hidden Protector",
+      "year": "2026",
+      "description": "Boonie Bears: The Hidden Protector (Chinese: 熊出没·年年有熊) is a 2026 Chinese animated fantasy comedy film directed by Lin Huida and produced by Fantawild Animation. It is the twelfth installment in the Boonie Bears film series and was released in mainland China on 17 February 2026, coinciding with the Chinese New Year…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Lin Huida",
+      "stars": "Zhang Bingjun Tan Xiao Zhang Wei",
+      "poster": "/api/artwork/posters/up-mycfqyqrsbp4jc-boonie-bears-the-hidden-.jpg",
+      "trailerVideoId": "VJWDQyUu22U",
+      "movieVideoId": "bbD8qyT7eq4",
+      "publishAt": "2027-01-02T02:30:00.000Z",
+      "preparedAt": "2027-01-01T03:30:55.971Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mycfqyqrsbp4jc-boonie-bears-the-hidden-.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from imdb reference (840x1200)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://m.media-amazon.com/images/M/MV5BMDM1MzYxZWItYTliNS00NzYxLTg5ZWItNWRhNTNiYmRlMGQ4XkEyXkFqcGc@._V1_.jpg"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "VJWDQyUu22U",
+          "title": "🎬Boonie Bears:The Hidden Protector Official Trailer EN",
+          "channel": "Boonie Bears - Official Channel",
+          "durationSeconds": 86,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "bbD8qyT7eq4",
+          "title": "Boonie Bears The Hidden Protector Full Movie in hindi Dubbed 2026 | Hindi Animated Movies",
+          "channel": "Hindi Animated Movies",
+          "durationSeconds": 6806,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1747,69 +1807,14 @@
     "1478WVJv8mc",
     "308JD1HvsPw",
     "FFu9CXyQQ0Y",
-    "0-Fb9Yu1SPU"
+    "0-Fb9Yu1SPU",
+    "VJWDQyUu22U",
+    "bbD8qyT7eq4"
   ],
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Boonie Bears The Hidden Protector",
-      "year": "2026",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Boonie Bears The Hidden Protector",
-      "year": "2026",
-      "description": "Boonie Bears: The Hidden Protector (Chinese: 熊出没·年年有熊) is a 2026 Chinese animated fantasy comedy film directed by Lin Huida and produced by Fantawild Animation. It is the twelfth installment in the Boonie Bears film series and was released in mainland China on 17 February 2026, coinciding with the Chinese New Year…",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Lin Huida",
-      "stars": "Zhang Bingjun Tan Xiao Zhang Wei"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Boonie Bears: The Hidden Protector",
-      "year": "2026",
-      "runtimeMinutes": 118,
-      "director": "Lin Huida",
-      "stars": "Zhang Bingjun Tan Xiao Zhang Wei",
-      "overview": "Boonie Bears: The Hidden Protector (Chinese: 熊出没·年年有熊) is a 2026 Chinese animated fantasy comedy film directed by Lin Huida and produced by Fantawild Animation. It is the twelfth installment in the Boonie Bears film series and was released in mainland China on 17 February 2026, coinciding with the Chinese New Year…",
-      "language": "Mandarin",
-      "url": "https://en.wikipedia.org/wiki/Boonie_Bears%3A_The_Hidden_Protector",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/f/f9/Boonie_Bears_The_Hidden_Protector.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "VJWDQyUu22U",
-        "title": "🎬Boonie Bears:The Hidden Protector Official Trailer EN",
-        "channel": "Boonie Bears - Official Channel",
-        "durationSeconds": 86,
-        "score": 110
-      },
-      "description": "When an unexpected visitor passes her magical abilities onto🐻🐻 Briar, Bramble, and 👦🏻Vick, Briar tussles with the loss of his role as the undisputed “big brother” of the forest.\n\nSoon finding himself the weakest of the now-magical trio, he unintentionally stumbles into the heart of a sinister scheme to bring about a catastrophic crisis which could destroy the human and immortal worlds."
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "bbD8qyT7eq4",
-        "title": "Boonie Bears The Hidden Protector Full Movie in hindi Dubbed 2026 | Hindi Animated Movies",
-        "channel": "Hindi Animated Movies",
-        "durationSeconds": 6806,
-        "score": 100
-      },
-      "minutes": 113
-    },
-    "itemId": "up-mycfqyqrsbp4jc-boonie-bears-the-hidden-"
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
