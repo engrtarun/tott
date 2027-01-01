@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T04:01:10.490Z",
-  "expiresAt": "2027-01-01T04:21:10.490Z",
+  "updatedAt": "2027-01-01T04:01:13.600Z",
+  "expiresAt": "2027-01-01T04:21:13.600Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -2160,7 +2160,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Darbar",
       "year": "2020",
@@ -2195,7 +2195,19 @@
         "score": 120
       },
       "description": "Presenting the Official Trailer of 'DARBAR (Hindi)'; Starring Rajinikanth & Nayanthara in lead roles, Music Composed by Anirudh Ravichander, Produced by Lyca Productions & Directed by AR Murugadoss.\n\nLyca Productions 'Subaskaran' presents ‘DARBAR’\n\nCasts : Rajinikanth | Nayanthara | Nivetha Thomas | Suniel Shetty | Yogi Babu | Thambi Ramaiya | Sriman | Prateik Babbar | Jatin Sarna | Nawab Shah | Dalip Tahil\n\nWritten & Directed by A.R. Murugadoss\nProduced by Subaskaran\nMusic: Anirudh Ravichander\n"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "vUu2S8452bw",
+        "title": "Darbar full movie | superstar Rajinikanth | hindi dubbed movie ",
+        "channel": "The Movie club",
+        "durationSeconds": 9141,
+        "score": 100
+      },
+      "minutes": 152
+    },
+    "itemId": "up-mycfqyqrsbp4jc-darbar"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
