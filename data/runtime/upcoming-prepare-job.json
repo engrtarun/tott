@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T04:01:46.693Z",
-  "expiresAt": "2027-01-01T04:21:46.693Z",
+  "updatedAt": "2027-01-01T04:01:49.565Z",
+  "expiresAt": "2027-01-01T04:21:49.565Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -2223,7 +2223,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Jailer 2",
       "year": "2026",
@@ -2255,7 +2255,19 @@
         "score": 130
       },
       "description": "Presenting the official Hindi Trailer from Superstar Rajinikanth’s \"Rajini The Jailer 2\".\nDirected by Nelson, Music by Anirudh & Produced by Sun Pictures.\n\n#RajinitheJailer2OfficialOfficialHindiTrailer #SuperstarRajinikanth #SunPictures #jailer2  #Nelson #Anirudh #JailerShowcase #thalaivarrajinikanth #Rajinikanth\n\n--------------------------------------------------------------\nListen to the full album tracks on your favourite music service: 🎵 \nhttps://orcd.co/rajinithejailer2hindifullalbum\n-----"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "nF4GwAJlg9Y",
+        "title": "Jailer 2 Full Hindi Dubbed Movie | Rajinikanth, Hrithik Roshan | Action Crime Thriller Movie",
+        "channel": "CineRaaj Movies",
+        "durationSeconds": 9581,
+        "score": 100
+      },
+      "minutes": 160
+    },
+    "itemId": "up-mycfqyqrsbp4jc-jailer-2"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
