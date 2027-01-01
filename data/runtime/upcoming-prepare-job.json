@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T04:01:06.806Z",
-  "expiresAt": "2027-01-01T04:21:06.806Z",
+  "updatedAt": "2027-01-01T04:01:10.490Z",
+  "expiresAt": "2027-01-01T04:21:10.490Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -572,15 +572,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Darbar",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Pallimani",
       "year": "2024",
@@ -1611,7 +1602,8 @@
     "aakasamlookatara",
     "jallad",
     "dashingcmbharath",
-    "jrntrsbossreddy"
+    "jrntrsbossreddy",
+    "darbar"
   ],
   "accepted": [
     {
@@ -2158,7 +2150,53 @@
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Darbar",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Darbar",
+      "year": "2020",
+      "description": "Darbar ( transl. Court) is a 2020 Indian Tamil-language action thriller film written and directed by AR Murugadoss, and produced by Allirajah Subaskaran under the banner Lyca Productions. The film stars Rajinikanth, Suniel Shetty, Nayanthara and Nivetha Thomas. It follows Aaditya Arunasalam (Rajinikanth), the…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "AR Murugadoss",
+      "stars": "Rajinikanth, Suniel Shetty, Nayanthara, Nivetha Thomas"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Darbar",
+      "year": "2020",
+      "runtimeMinutes": 159,
+      "director": "AR Murugadoss",
+      "stars": "Rajinikanth, Suniel Shetty, Nayanthara, Nivetha Thomas",
+      "overview": "Darbar ( transl. Court) is a 2020 Indian Tamil-language action thriller film written and directed by AR Murugadoss, and produced by Allirajah Subaskaran under the banner Lyca Productions. The film stars Rajinikanth, Suniel Shetty, Nayanthara and Nivetha Thomas. It follows Aaditya Arunasalam (Rajinikanth), the…",
+      "language": "Tamil",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Darbar_(film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/3/3e/Darbar_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "5B9o6LXOiBA",
+        "title": "DARBAR (Hindi) - Official Trailer | Rajinikanth | A.R. Murugadoss | Anirudh | In Cinemas Now",
+        "channel": "RelianceEntertainment",
+        "durationSeconds": 109,
+        "score": 120
+      },
+      "description": "Presenting the Official Trailer of 'DARBAR (Hindi)'; Starring Rajinikanth & Nayanthara in lead roles, Music Composed by Anirudh Ravichander, Produced by Lyca Productions & Directed by AR Murugadoss.\n\nLyca Productions 'Subaskaran' presents ‘DARBAR’\n\nCasts : Rajinikanth | Nayanthara | Nivetha Thomas | Suniel Shetty | Yogi Babu | Thambi Ramaiya | Sriman | Prateik Babbar | Jatin Sarna | Nawab Shah | Dalip Tahil\n\nWritten & Directed by A.R. Murugadoss\nProduced by Subaskaran\nMusic: Anirudh Ravichander\n"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
