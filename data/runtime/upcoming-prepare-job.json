@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T03:46:46.666Z",
-  "expiresAt": "2027-01-01T04:06:46.666Z",
+  "updatedAt": "2027-01-01T03:47:06.264Z",
+  "expiresAt": "2027-01-01T04:07:06.264Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 35,
       "accepted": 5,
-      "rejected": 23,
+      "rejected": 24,
       "published": 0,
       "failed": 0
     },
@@ -304,20 +304,19 @@
         "poster": "/api/artwork/posters/up-mycfqyqrsbp4jc-a-turtle-s-tale-sammy-s-.jpg",
         "trailerVideoId": "FFu9CXyQQ0Y",
         "movieVideoId": "0-Fb9Yu1SPU"
+      },
+      {
+        "title": "3D",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"3D\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"3D\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "3D",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Boonie Bears The Hidden Protector",
       "year": "2026",
@@ -1266,7 +1265,8 @@
     "sidharthroy",
     "bhaleunnadesouth",
     "tokyorevengersseason1",
-    "aturtlestalesammysadventures"
+    "aturtlestalesammysadventures",
+    "3d"
   ],
   "accepted": [
     {
