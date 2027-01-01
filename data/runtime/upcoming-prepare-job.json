@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T03:33:56.356Z",
-  "expiresAt": "2027-01-01T03:53:56.356Z",
+  "updatedAt": "2027-01-01T03:33:58.360Z",
+  "expiresAt": "2027-01-01T03:53:58.360Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -234,15 +234,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "A Flying Jatt",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Racharikam",
       "year": "",
@@ -1255,7 +1246,8 @@
     "kiandkaकीएंडका",
     "aatank2",
     "raazreboot2016",
-    "24timestory"
+    "24timestory",
+    "aflyingjatt"
   ],
   "accepted": [
     {
@@ -1644,7 +1636,53 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "A Flying Jatt",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "A Flying Jatt",
+      "year": "2016",
+      "description": "A Flying Jatt is a 2016 Indian superhero comedy film co-written and directed by Remo D'Souza and produced under the banner of Balaji Motion Pictures. It features Tiger Shroff, Jacqueline Fernandez and Nathan Jones in the lead roles. A Flying Jatt narrates the story of Aman Dhillon, a martial arts instructor (Shroff)…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Remo D'Souza",
+      "stars": "Tiger Shroff Jacqueline Fernandez Nathan Jones"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "A Flying Jatt",
+      "year": "2016",
+      "runtimeMinutes": 151,
+      "director": "Remo D'Souza",
+      "stars": "Tiger Shroff Jacqueline Fernandez Nathan Jones",
+      "overview": "A Flying Jatt is a 2016 Indian superhero comedy film co-written and directed by Remo D'Souza and produced under the banner of Balaji Motion Pictures. It features Tiger Shroff, Jacqueline Fernandez and Nathan Jones in the lead roles. A Flying Jatt narrates the story of Aman Dhillon, a martial arts instructor (Shroff)…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/A_Flying_Jatt",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/5/57/A_Flying_Jatt_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "1J9Z0qhKZqo",
+        "title": "A Flying Jatt | Official Trailer | Tiger Shroff, Jacqueline Fernandez and Nathan Jones",
+        "channel": "Balaji Motion Pictures",
+        "durationSeconds": 172,
+        "score": 120
+      },
+      "description": "Turning the concept of a Superhero on its head, A Flying Jatt is a fantastic account of India's youngest superhero. He also happens to be the one-of-a-kind reluctant superhero who is... Scared of heights! \nFunny and Fierce in equal measure this Jatt kicks butt as he rids the world of evil. \nUntil one day he meets the Supervillain-Raka and the face-off, of the century begins! \nBalaji Motion Pictures presents A Flying Jatt. Produced by Shobha Kapoor and Ekta Kapoor, the movie is directed by Remo D"
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
