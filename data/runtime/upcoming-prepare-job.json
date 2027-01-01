@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T03:47:31.942Z",
-  "expiresAt": "2027-01-01T04:07:31.942Z",
+  "updatedAt": "2027-01-01T03:47:35.153Z",
+  "expiresAt": "2027-01-01T04:07:35.153Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 35,
       "accepted": 6,
-      "rejected": 25,
+      "rejected": 26,
       "published": 0,
       "failed": 0
     },
@@ -329,20 +329,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"THE Forbidden Kingdom 🐻\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Billy and Mandy's Big Boogey Adventure in",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Billy and Mandy's Big Boogey Adventure in\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Billy and Mandy's Big Boogey Adventure in\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Billy and Mandy's Big Boogey Adventure in",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Balarama South Action Movies ( )",
       "year": "2026",
@@ -1267,7 +1266,8 @@
     "aturtlestalesammysadventures",
     "3d",
     "booniebearsthehiddenprotector",
-    "theforbiddenkingdom"
+    "theforbiddenkingdom",
+    "billyandmandysbigboogeyadventurein"
   ],
   "accepted": [
     {
