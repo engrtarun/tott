@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T03:47:11.880Z",
-  "expiresAt": "2027-01-01T04:07:11.880Z",
+  "updatedAt": "2027-01-01T03:47:15.786Z",
+  "expiresAt": "2027-01-01T04:07:15.786Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1762,7 +1762,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Boonie Bears The Hidden Protector",
       "year": "2026",
@@ -1796,7 +1796,19 @@
         "score": 110
       },
       "description": "When an unexpected visitor passes her magical abilities onto🐻🐻 Briar, Bramble, and 👦🏻Vick, Briar tussles with the loss of his role as the undisputed “big brother” of the forest.\n\nSoon finding himself the weakest of the now-magical trio, he unintentionally stumbles into the heart of a sinister scheme to bring about a catastrophic crisis which could destroy the human and immortal worlds."
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "bbD8qyT7eq4",
+        "title": "Boonie Bears The Hidden Protector Full Movie in hindi Dubbed 2026 | Hindi Animated Movies",
+        "channel": "Hindi Animated Movies",
+        "durationSeconds": 6806,
+        "score": 100
+      },
+      "minutes": 113
+    },
+    "itemId": "up-mycfqyqrsbp4jc-boonie-bears-the-hidden-"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
