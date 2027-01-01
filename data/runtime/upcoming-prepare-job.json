@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T03:31:09.719Z",
-  "expiresAt": "2027-01-01T03:51:09.719Z",
+  "updatedAt": "2027-01-01T03:31:12.232Z",
+  "expiresAt": "2027-01-01T03:51:12.232Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 0,
-      "accepted": 0,
+      "accepted": 1,
       "rejected": 1,
       "published": 0,
       "failed": 0
@@ -42,6 +42,15 @@
           "movie VuQaNFVJwLI: runtime 10m is too short for a feature film (>=45m required); runtime 10m is 5% of the verified 192m film runtime; too short to be a full movie"
         ],
         "trailerVideoId": "kW3gjVoXv9I"
+      },
+      {
+        "title": "Dil",
+        "year": "1990",
+        "action": "scheduled",
+        "reason": "Verified official portrait fallback poster (imdb 1159x1500), trailer (score 115) and free/embeddable full movie (163m, score 100)",
+        "poster": "/api/artwork/posters/up-mycfqyqrsbp4jc-dil.jpg",
+        "trailerVideoId": "5K-JbMF1Oo4",
+        "movieVideoId": "6DG3kmV19wk"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -895,7 +904,62 @@
     "mainepyarkiya",
     "dil"
   ],
-  "accepted": [],
+  "accepted": [
+    {
+      "id": "up-mycfqyqrsbp4jc-dil",
+      "title": "Dil",
+      "year": "1990",
+      "description": "Dil (transl. Heart) is a 1990 Indian Hindi-language romantic action film, starring Aamir Khan, Madhuri Dixit, Anupam Kher, and Saeed Jaffrey. It was directed by Indra Kumar in his directorial debut, written by Naushir Khatau and Kamlesh Pandey, with music composed by Anand–Milind. Dil was released on 15 June 1990 and…",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "720p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Indra Kumar",
+      "stars": "Aamir Khan Madhuri Dixit Anupam Kher Saeed Jaffrey",
+      "poster": "/api/artwork/posters/up-mycfqyqrsbp4jc-dil.jpg",
+      "trailerVideoId": "5K-JbMF1Oo4",
+      "movieVideoId": "6DG3kmV19wk",
+      "publishAt": "2027-01-02T02:30:00.000Z",
+      "preparedAt": "2027-01-01T03:30:55.971Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mycfqyqrsbp4jc-dil.jpg",
+          "source": "imdb",
+          "note": "official imdb 1159x1500 portrait poster (quality 70/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 1159,
+          "height": 1500,
+          "reference": "https://m.media-amazon.com/images/M/MV5BMjkwNzc5NjUtNmJkNy00NzI2LWFlMGMtMGMzNTlhZWIzNzI1XkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "5K-JbMF1Oo4",
+          "title": "Dil Se Tribute Trailer| Maniratnam | Shah Rukh Khan | Manisha Koirala | A R Rahman | Rcm",
+          "channel": "RCM promo & remix",
+          "durationSeconds": 213,
+          "score": 115
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "6DG3kmV19wk",
+          "title": "Dil (1990) Full Movie HD | Aamir Khan & Madhuri Dixit | Blockbuster Romantic Movie | Anupam Kher",
+          "channel": "Hindi Movies",
+          "durationSeconds": 9762,
+          "score": 100
+        }
+      }
+    }
+  ],
   "usedVideoIds": [
     "Kz-ymKdSMTQ",
     "EfNAOr9pg8Q",
@@ -1114,74 +1178,14 @@
     "CbXyfvvVCgQ",
     "eN_TEbOa4i0",
     "4Is7SSiIaPA",
-    "Hmo3zfPgcRQ"
+    "Hmo3zfPgcRQ",
+    "5K-JbMF1Oo4",
+    "6DG3kmV19wk"
   ],
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Dil",
-      "year": "1990",
-      "description": "A college student struggles with love, friendship, and family expectations.",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Indra Kumar",
-      "stars": "Aamir Khan, Madhuri Dixit"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Dil",
-      "year": "1990",
-      "description": "Dil (transl. Heart) is a 1990 Indian Hindi-language romantic action film, starring Aamir Khan, Madhuri Dixit, Anupam Kher, and Saeed Jaffrey. It was directed by Indra Kumar in his directorial debut, written by Naushir Khatau and Kamlesh Pandey, with music composed by Anand–Milind. Dil was released on 15 June 1990 and…",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "720p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Indra Kumar",
-      "stars": "Aamir Khan Madhuri Dixit Anupam Kher Saeed Jaffrey"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Dil",
-      "year": "1990",
-      "runtimeMinutes": 180,
-      "director": "Indra Kumar",
-      "stars": "Aamir Khan Madhuri Dixit Anupam Kher Saeed Jaffrey",
-      "overview": "Dil (transl. Heart) is a 1990 Indian Hindi-language romantic action film, starring Aamir Khan, Madhuri Dixit, Anupam Kher, and Saeed Jaffrey. It was directed by Indra Kumar in his directorial debut, written by Naushir Khatau and Kamlesh Pandey, with music composed by Anand–Milind. Dil was released on 15 June 1990 and…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Dil_(1990_film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/1/1c/Dil_%281990_film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "5K-JbMF1Oo4",
-        "title": "Dil Se Tribute Trailer| Maniratnam | Shah Rukh Khan | Manisha Koirala | A R Rahman | Rcm",
-        "channel": "RCM promo & remix",
-        "durationSeconds": 213,
-        "score": 115
-      },
-      "description": "Presenting 23 years special trailer of Dil Se 1998\n\nEdited By : Pranav Sri Prasad\nInstagram : https://www.instagram.com/real_cinema_man/\nE-Mail : pranavsriprasad63@gmail.com\n\n\nWatch Dilse Full Movie\n-------------------------------------\nYoutube Movies : https://youtu.be/f6SxK88jNEU\nNetflix : https://www.netflix.com/title/17671454\n\nMovie info\nMovie name : Dil Se\nDirected by : Mani Ratnam\nProduced by : Madras Talkies \nStory by : Mani Ratnam\nCinematography: Santosh Sivan Asc Isc\nEdited by : Suresh "
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "6DG3kmV19wk",
-        "title": "Dil (1990) Full Movie HD | Aamir Khan & Madhuri Dixit | Blockbuster Romantic Movie | Anupam Kher",
-        "channel": "Hindi Movies",
-        "durationSeconds": 9762,
-        "score": 100
-      },
-      "minutes": 163
-    },
-    "itemId": "up-mycfqyqrsbp4jc-dil"
-  },
-  "phase": "candidates"
+  "pending": null,
+  "phase": "candidates",
+  "posterFallbackUsed": true
 }
