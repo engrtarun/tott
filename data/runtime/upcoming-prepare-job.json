@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T03:46:41.064Z",
-  "expiresAt": "2027-01-01T04:06:41.064Z",
+  "updatedAt": "2027-01-01T03:46:44.525Z",
+  "expiresAt": "2027-01-01T04:06:44.525Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1709,7 +1709,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "A Turtle's Tale: Sammy's Adventures",
       "year": "2010",
@@ -1741,7 +1741,19 @@
         "score": 110
       },
       "description": "In cinemas from March 25th. Released in Ireland by Element Pictures Distribution on behalf of Optimum Releasing. Starring Dominic Cooper, Gemma Arterton, John Hurt, Kayvan Novak, Robert Sheehan. A spectacular 3D animation of the wonderful adventures of Sammy the sea turtle searching the ocean for his one true love. As he scrambles to the sea shortly after his birth on a California beach, sammy finds and loses the love of his life, a pretty hatchling called Shelly. On the epic journey across the "
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "0-Fb9Yu1SPU",
+        "title": "A Turtle's Tale: Sammy's Adventures Full Movie in Hindi Dubbed",
+        "channel": "Mr. Ismail Official",
+        "durationSeconds": 5571,
+        "score": 100
+      },
+      "minutes": 93
+    },
+    "itemId": "up-mycfqyqrsbp4jc-a-turtle-s-tale-sammy-s-"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
