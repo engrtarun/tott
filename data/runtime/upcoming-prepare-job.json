@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T03:47:39.421Z",
-  "expiresAt": "2027-01-01T04:07:39.421Z",
+  "updatedAt": "2027-01-01T03:47:43.913Z",
+  "expiresAt": "2027-01-01T04:07:43.913Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 35,
       "accepted": 6,
-      "rejected": 27,
+      "rejected": 28,
       "published": 0,
       "failed": 0
     },
@@ -346,20 +346,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Balarama South Action Movies ( )\" (2026) on Wikipedia"
         ]
+      },
+      {
+        "title": "Ok Tara",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Ok Tara\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Ok Tara\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Ok Tara",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Rowdy Rajkumar",
       "year": "",
@@ -1268,7 +1267,8 @@
     "booniebearsthehiddenprotector",
     "theforbiddenkingdom",
     "billyandmandysbigboogeyadventurein",
-    "balaramasouthactionmovies"
+    "balaramasouthactionmovies",
+    "oktara"
   ],
   "accepted": [
     {
