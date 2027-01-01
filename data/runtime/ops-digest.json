@@ -1,39 +1,39 @@
 {
-  "id": "bac0bffb-fd7f-4192-b1b9-d7fe957a70ac",
-  "generatedAt": "2027-01-01T00:00:09.972Z",
-  "dateIst": "2027-01-01",
+  "id": "ac274dd5-3397-4cbe-ba32-4cc665f3ebf2",
+  "generatedAt": "2027-01-01T21:00:11.320Z",
+  "dateIst": "2027-01-02",
   "trigger": "scheduler",
   "source": "ai",
   "provider": "openrouter",
   "model": "openrouter/auto",
-  "headline": "82 pending decisions par admin action urgent hai, queue aur hero clean hain",
-  "summary": "Health mein 266 entries hain, 172 ok hain lekin 64 dead aur 16 unverified hain. PendingDecision 82 hai, jisme 64 pendingDead aur 18 pendingAudit shamil hain, iske liye human admin Keep/Hide decision chahiye. Queue mein 101 published aur 8 scheduled hain, overdue 0 hai aur next publish 1 Jan 2027, 8:00 AM IST par hai.",
+  "headline": "Ops brief: 81 pending Keep/Hide decisions admin ke wait mein hain",
+  "summary": "Health scan (last run 1 Jan, 16:00 UTC, openrouter) mein 267 entries check hui: 173 ok, 62 dead, 15 healed, 17 unverified, 82 hidden. 81 pending Keep/Hide decisions human admin ke bina resolve nahi honge, aur 62 dead + 19 audit items bhi pending hain. Queue theek hai: 117 total, 109 published, 8 scheduled, 0 overdue; agla publish 2 Jan 2027, 8:00 AM IST. Hero run 13 ghante purana hai (24h mein 3 runs, 0 fail).",
   "priorities": [
     {
-      "title": "82 pending Keep/Hide decisions review karo",
-      "detail": "PendingDecision 82 hai - 64 pendingDead aur 18 pendingAudit. Ye auto-resolve nahi honge, admin ko human decision lena hoga.",
+      "title": "81 pending Keep/Hide decisions — admin action chahiye",
+      "detail": "health.pendingDecision 81 hai aur ye decisions human admin ke bina auto-resolve nahi honge. pendingTitles preview sirf 12 entries dikhata hai, total ke liye 81 hi maane.",
       "severity": "high"
     },
     {
-      "title": "64 dead aur 16 unverified links check karo",
-      "detail": "Health mein dead 64 aur unverified 16 hain, jabki ok 172 aur healed 14 hain. Preview mein Ek Tha Tiger audit unlisted misleading mila hai.",
+      "title": "62 dead links pending hain",
+      "detail": "health.pendingDead 62 hai; last health run (1 Jan, 16:00 UTC, openrouter) mein 62 dead entries mile. Inhe verify karke Keep/Hide call lena hai.",
       "severity": "high"
     },
     {
-      "title": "Queue schedule theek hai, koi overdue nahi",
-      "detail": "Total 109 mein 101 published aur 8 scheduled hain, overdue 0 hai. Next publish 1 Jan 2027, 8:00 AM IST par scheduled hai.",
-      "severity": "info"
+      "title": "19 pending audit items — 1 unlisted suspect",
+      "detail": "Audit last run (1 Jan, 02:31 UTC) ne 8 entries check kiye, 1 unlisted mila (preview mein Ek Tha Tiger, reason: misleading). Total 19 audit items pending hain.",
+      "severity": "medium"
     },
     {
-      "title": "Hero aur audit runs clean hain",
-      "detail": "Hero last run 31 Dec 2026, 4:30 PM IST ko hua, 24h mein 4 runs aur 0 failed hain. Audit last run mein 8 checked aur 0 suspects mile.",
+      "title": "Hero run 13 ghante purana hai; queue clean",
+      "detail": "Hero last run 1 Jan 2027, 1:32 PM IST, 24h mein 3 runs aur 0 failed. Queue mein 0 overdue, agla publish 2 Jan 2027, 8:00 AM IST.",
       "severity": "info"
     }
   ],
   "facts": {
-    "generatedAt": "2027-01-01T00:00:09.972Z",
-    "dateIst": "2027-01-01",
-    "timeIst": "05:30 IST",
+    "generatedAt": "2027-01-01T21:00:11.320Z",
+    "dateIst": "2027-01-02",
+    "timeIst": "02:30 IST",
     "storage": "github",
     "activeProvider": "auto",
     "configuredProviders": [
@@ -43,50 +43,50 @@
       "gemini"
     ],
     "queue": {
-      "total": 109,
+      "total": 117,
       "scheduled": 8,
-      "published": 101,
+      "published": 109,
       "other": 0,
       "overdue": 0,
-      "nextPublishAt": "2027-01-01T02:30:00.000Z",
-      "nextPublishAtIst": "1 Jan 2027, 8:00 AM IST"
+      "nextPublishAt": "2027-01-02T02:30:00.000Z",
+      "nextPublishAtIst": "2 Jan 2027, 8:00 AM IST"
     },
     "health": {
-      "entries": 266,
-      "ok": 172,
-      "dead": 64,
-      "healed": 14,
-      "unverified": 16,
-      "hidden": 83,
-      "pendingDecision": 82,
-      "pendingAudit": 18,
-      "pendingDead": 64,
+      "entries": 267,
+      "ok": 173,
+      "dead": 62,
+      "healed": 15,
+      "unverified": 17,
+      "hidden": 82,
+      "pendingDecision": 81,
+      "pendingAudit": 19,
+      "pendingDead": 62,
       "lastRun": {
-        "finishedAt": "2026-12-31T20:00:23.589Z",
+        "finishedAt": "2027-01-01T16:00:17.857Z",
         "checked": 250,
-        "ok": 172,
-        "dead": 64,
-        "healed": 14,
-        "unverified": 16,
-        "hidden": 83,
+        "ok": 173,
+        "dead": 62,
+        "healed": 15,
+        "unverified": 17,
+        "hidden": 82,
         "provider": "openrouter"
       }
     },
     "audit": {
       "lastRun": {
-        "finishedAt": "2026-12-31T02:31:04.205Z",
+        "finishedAt": "2027-01-01T02:31:00.967Z",
         "checked": 8,
-        "unlisted": 0,
+        "unlisted": 1,
         "restored": 0,
         "suspects": 0,
         "provider": "none"
       }
     },
     "hero": {
-      "lastRunAt": "2026-12-31T11:00:28.725Z",
-      "lastRunAtIst": "31 Dec 2026, 4:30 PM IST",
+      "lastRunAt": "2027-01-01T08:02:44.875Z",
+      "lastRunAtIst": "1 Jan 2027, 1:32 PM IST",
       "hoursSinceLastRun": 13,
-      "runs24h": 4,
+      "runs24h": 3,
       "failed24h": 0
     },
     "pendingTitles": [
@@ -139,18 +139,6 @@
         "reason": "YouTube audio language \"en\" does not match expected \"hi\""
       },
       {
-        "id": "wygIteUoyc0",
-        "title": "Aliens",
-        "source": "dead-link",
-        "reason": "YouTube audio language \"en\" does not match expected \"hi\""
-      },
-      {
-        "id": "VtJQGnsM55k",
-        "title": "Mr. & Mrs. Smith",
-        "source": "dead-link",
-        "reason": "video is unavailable (YouTube API returned no data for this id); video does not allow embedding"
-      },
-      {
         "id": "zfwfg_eM1wc",
         "title": "The Exorcism of God",
         "source": "dead-link",
@@ -161,6 +149,18 @@
         "title": "2067",
         "source": "dead-link",
         "reason": "YouTube audio language \"en-in\" does not match expected \"hi\""
+      },
+      {
+        "id": "bHn5FWJJ9LA",
+        "title": "Freelance",
+        "source": "dead-link",
+        "reason": "YouTube audio language \"en-in\" does not match expected \"hi\""
+      },
+      {
+        "id": "udL5HGVX4y8",
+        "title": "Mission: Impossible",
+        "source": "dead-link",
+        "reason": "YouTube audio language \"en\" does not match expected \"hi\""
       }
     ],
     "recentFailures": []
