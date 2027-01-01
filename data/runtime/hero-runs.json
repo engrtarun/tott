@@ -1,5 +1,80 @@
 [
   {
+    "id": "f89c0d2e-e867-4240-8925-bc0d0ca1b0a4",
+    "startedAt": "2027-01-01T02:31:00.457Z",
+    "finishedAt": "2027-01-01T02:31:00.967Z",
+    "trigger": "publish",
+    "kind": "movie-audit",
+    "scope": "Movie audit · 8 titles",
+    "provider": "none",
+    "status": "partial",
+    "summary": {
+      "total": 8,
+      "kept": 7,
+      "replaced": 1,
+      "pinned": 0,
+      "errors": 0
+    },
+    "items": [
+      {
+        "id": "up-myb0b4sgzykaox-the-avengers",
+        "title": "The Avengers",
+        "action": "unlisted",
+        "reason": "english-only: English-only title (1080p, Hollywood, English, Superhero) — no Hindi/regional language signal",
+        "rejected": []
+      },
+      {
+        "id": "up-myb0b4sgzykaox-a-wednesday",
+        "title": "A Wednesday!",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-myb0b4sgzykaox-khiladi-786",
+        "title": "Khiladi 786",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-myb0b4sgzykaox-dabangg-2",
+        "title": "Dabangg 2",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-myb0b4sgzykaox-3-bachelors",
+        "title": "3 Bachelors",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-myb0b4sgzykaox-rab-ne-bana-di-jodi",
+        "title": "Rab Ne Bana Di Jodi",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-myb0b4sgzykaox-ki-and-ka",
+        "title": "Ki & Ka",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      },
+      {
+        "id": "up-myb0b4sgzykaox-spies-in-disguise",
+        "title": "Spies in Disguise",
+        "action": "kept",
+        "reason": "Clean",
+        "rejected": []
+      }
+    ]
+  },
+  {
     "id": "99a0d58f-8bd4-4b68-9dde-a49afac4163d",
     "startedAt": "2026-12-31T20:00:09.648Z",
     "finishedAt": "2026-12-31T20:00:23.589Z",
