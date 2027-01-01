@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-01T03:30:55.971Z",
   "now": "2027-01-01T03:30:55.971Z",
-  "updatedAt": "2027-01-01T03:33:54.599Z",
-  "expiresAt": "2027-01-01T03:53:54.599Z",
+  "updatedAt": "2027-01-01T03:33:56.356Z",
+  "expiresAt": "2027-01-01T03:53:56.356Z",
   "targetPublishAt": "2027-01-02T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 35,
       "accepted": 3,
-      "rejected": 16,
+      "rejected": 17,
       "published": 0,
       "failed": 0
     },
@@ -220,20 +220,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Raaz Reboot 2016\" (2016) on Wikipedia"
         ]
+      },
+      {
+        "title": "24 -Time Story",
+        "year": "2016",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"24 -Time Story\" (2016) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"24 -Time Story\" (2016) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "24 -Time Story",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "A Flying Jatt",
       "year": "2016",
@@ -1254,7 +1254,8 @@
     "salmankhanromantc",
     "kiandkaकीएंडका",
     "aatank2",
-    "raazreboot2016"
+    "raazreboot2016",
+    "24timestory"
   ],
   "accepted": [
     {
