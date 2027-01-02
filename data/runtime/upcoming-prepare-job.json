@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:49:07.757Z",
-  "expiresAt": "2027-01-02T04:09:07.757Z",
+  "updatedAt": "2027-01-02T03:49:10.308Z",
+  "expiresAt": "2027-01-02T04:09:10.308Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 72,
       "accepted": 5,
-      "rejected": 43,
+      "rejected": 44,
       "published": 0,
       "failed": 0
     },
@@ -486,20 +486,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Salman Khan Hello 2008\" (2008) on Wikipedia"
         ]
+      },
+      {
+        "title": "The Super Khiladi (Brindavanam)",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"The Super Khiladi (Brindavanam)\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"The Super Khiladi (Brindavanam)\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "The Super Khiladi (Brindavanam)",
-      "year": "",
-      "description": "",
-      "language": "Telugu",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Jodhaa Akbar",
       "year": "2008",
@@ -1670,7 +1669,8 @@
     "hotspot",
     "yuvvraaj",
     "tamildubb",
-    "salmankhanhello2008"
+    "salmankhanhello2008",
+    "thesuperkhiladibrindavanam"
   ],
   "accepted": [
     {
