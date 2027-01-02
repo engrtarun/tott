@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:33:10.338Z",
-  "expiresAt": "2027-01-02T03:53:10.338Z",
+  "updatedAt": "2027-01-02T03:33:14.059Z",
+  "expiresAt": "2027-01-02T03:53:14.059Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 40,
       "accepted": 2,
-      "rejected": 10,
+      "rejected": 11,
       "published": 0,
       "failed": 0
     },
@@ -161,22 +161,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Blue\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Red Dragon",
+        "year": "2026",
+        "action": "rejected",
+        "reason": "Web check failed: release year mismatch: planner said 2026, web says 2002 (wikipedia-en)",
+        "failures": [
+          "release year mismatch: planner said 2026, web says 2002 (wikipedia-en)"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Red Dragon",
-      "year": "2026",
-      "description": "",
-      "language": "English",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Hollywood"
-      ]
-    },
     {
       "title": "Your Name",
       "year": "",
@@ -1319,7 +1317,8 @@
     "chiyaanvikrami",
     "30millionheist",
     "thewhitelotus",
-    "blue"
+    "blue",
+    "reddragon"
   ],
   "accepted": [
     {
