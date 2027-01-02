@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:30:56.511Z",
   "now": "2027-01-02T06:30:56.511Z",
-  "updatedAt": "2027-01-02T06:47:09.252Z",
-  "expiresAt": "2027-01-02T07:07:09.252Z",
+  "updatedAt": "2027-01-02T06:47:12.796Z",
+  "expiresAt": "2027-01-02T07:07:12.796Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -25,7 +25,7 @@
       "requested": 3,
       "proposed": 49,
       "accepted": 1,
-      "rejected": 44,
+      "rejected": 45,
       "published": 0,
       "failed": 0
     },
@@ -481,20 +481,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Sarrainodu ( ULTRA )\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Dashing CM Bharath",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Dashing CM Bharath\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Dashing CM Bharath\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Dashing CM Bharath",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Dumdaar Khiladi 2",
       "year": "",
@@ -1493,7 +1492,8 @@
     "kill",
     "shivam",
     "secretagentnewsouth",
-    "sarrainoduultra"
+    "sarrainoduultra",
+    "dashingcmbharath"
   ],
   "accepted": [
     {
