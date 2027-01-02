@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:30:56.511Z",
   "now": "2027-01-02T06:30:56.511Z",
-  "updatedAt": "2027-01-02T06:32:14.417Z",
-  "expiresAt": "2027-01-02T06:52:14.417Z",
+  "updatedAt": "2027-01-02T06:32:18.475Z",
+  "expiresAt": "2027-01-02T06:52:18.475Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -25,7 +25,7 @@
       "requested": 3,
       "proposed": 27,
       "accepted": 0,
-      "rejected": 19,
+      "rejected": 20,
       "published": 0,
       "failed": 0
     },
@@ -233,20 +233,23 @@
           "trailer u9M_lzVuNf4: metadata unavailable",
           "trailer shYyy9tNlOk: metadata unavailable"
         ]
+      },
+      {
+        "title": "Azhar",
+        "year": "2016",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer C1MOI8vaQos: metadata unavailable",
+        "failures": [
+          "trailer C1MOI8vaQos: metadata unavailable",
+          "trailer YjopU-nQqaE: metadata unavailable",
+          "trailer Po2bVhAo6qQ: metadata unavailable",
+          "trailer YGf8j9Fxn4w: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Azhar",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Nil Battey Sannata",
       "year": "2016",
@@ -1232,7 +1235,8 @@
     "dilmaangemore",
     "singhiskinng",
     "gumnaamthemystery",
-    "force2"
+    "force2",
+    "azhar"
   ],
   "accepted": [],
   "usedVideoIds": [
