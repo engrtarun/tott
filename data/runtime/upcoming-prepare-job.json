@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:31:06.915Z",
-  "expiresAt": "2027-01-02T03:51:06.915Z",
+  "updatedAt": "2027-01-02T03:31:10.196Z",
+  "expiresAt": "2027-01-02T03:51:10.196Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1216,7 +1216,7 @@
       "director": "Rakesh Roshan",
       "stars": "Hrithik Roshan, Amisha Patel"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Kaho Naa... Pyaar Hai",
       "year": "2000",
@@ -1250,7 +1250,19 @@
         "score": 115
       },
       "description": "​ @BollywoodPremium  #hrithikroshan #hritikroshan #hrithik #ameeshapatel #actionthrillerfilm #romance #romantic #romanticsong #drama #movie #love #hindisong #entertainment #action #full #hindimovie #fullhindisong #fullhindimovie #ameeshapatelsong #luckyali #ashabhosle #uditnarayan #uditnarayansongs \n\nFull Movie Trailer out now.\nFull Movie releasing tomorrow.\n\nStarcast -\nHrithik Roshan as Rohit & Raj Chopra\nAmeesha Patel as Sonia Saxena\nAnupam Kher as Mr. Saxena\nDalip Tahil as Shakti Malik\nMohnis"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "Uy5YFZPyeD8",
+        "title": "Kaho Naa Pyaar Hai (2000) | Bollywood Romantic Movie | Hrithik Roshan, Ameesha Patel | Full Movie 4K",
+        "channel": "Ultra Filmy",
+        "durationSeconds": 9734,
+        "score": 100
+      },
+      "minutes": 162
+    },
+    "itemId": "up-mydv6uhvqivh76-kaho-naa-pyaar-hai"
   },
   "phase": "candidates"
 }
