@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:30:56.511Z",
   "now": "2027-01-02T06:30:56.511Z",
-  "updatedAt": "2027-01-02T06:31:10.233Z",
-  "expiresAt": "2027-01-02T06:51:10.233Z",
+  "updatedAt": "2027-01-02T06:31:14.033Z",
+  "expiresAt": "2027-01-02T06:51:14.033Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -25,7 +25,7 @@
       "requested": 3,
       "proposed": 0,
       "accepted": 0,
-      "rejected": 2,
+      "rejected": 3,
       "published": 0,
       "failed": 0
     },
@@ -53,24 +53,23 @@
           "trailer Hd2GHab-tjo: metadata unavailable",
           "trailer 2TT0YQN8pSc: metadata unavailable"
         ]
+      },
+      {
+        "title": "Kal Ho Naa Ho",
+        "year": "2003",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer tVMAQAsjsOU: metadata unavailable",
+        "failures": [
+          "trailer tVMAQAsjsOU: metadata unavailable",
+          "trailer 1g1cJ56Zgvw: metadata unavailable",
+          "trailer qpaibdxspPg: metadata unavailable",
+          "trailer a5d81pp9fEk: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Kal Ho Naa Ho",
-      "year": "2003",
-      "description": "A terminally ill man helps his friends find love while keeping his own feelings hidden.",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "1080p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Nikkhil Advani",
-      "stars": "Shah Rukh Khan, Preity Zinta, Saif Ali Khan"
-    },
     {
       "title": "Rang De Basanti",
       "year": "2006",
@@ -976,7 +975,8 @@
   ],
   "processedKeys": [
     "dilwaledulhanialejayenge",
-    "diltopagalhai"
+    "diltopagalhai",
+    "kalhonaaho"
   ],
   "accepted": [],
   "usedVideoIds": [
