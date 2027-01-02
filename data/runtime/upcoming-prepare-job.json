@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:46:44.030Z",
-  "expiresAt": "2027-01-02T04:06:44.030Z",
+  "updatedAt": "2027-01-02T03:46:49.119Z",
+  "expiresAt": "2027-01-02T04:06:49.119Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 40,
       "accepted": 4,
-      "rejected": 30,
+      "rejected": 31,
       "published": 0,
       "failed": 0
     },
@@ -360,20 +360,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Black Magic Case: Chapter 1\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Balarama South Action Movies ( )",
+        "year": "2026",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Balarama South Action Movies ( )\" (2026) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Balarama South Action Movies ( )\" (2026) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Balarama South Action Movies ( )",
-      "year": "2026",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Rowdy Rajkumar",
       "year": "",
@@ -1334,7 +1334,8 @@
     "theprincessandthemagicmirror",
     "krishnakilovestory",
     "secretagentnewsouth",
-    "blackmagiccasechapter1"
+    "blackmagiccasechapter1",
+    "balaramasouthactionmovies"
   ],
   "accepted": [
     {
