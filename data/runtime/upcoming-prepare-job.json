@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:30:56.511Z",
   "now": "2027-01-02T06:30:56.511Z",
-  "updatedAt": "2027-01-02T06:32:55.947Z",
-  "expiresAt": "2027-01-02T06:52:55.947Z",
+  "updatedAt": "2027-01-02T06:32:59.992Z",
+  "expiresAt": "2027-01-02T06:52:59.992Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -25,7 +25,7 @@
       "requested": 3,
       "proposed": 49,
       "accepted": 0,
-      "rejected": 29,
+      "rejected": 30,
       "published": 0,
       "failed": 0
     },
@@ -331,20 +331,23 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"New Chinese Drama in\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Paathshaala",
+        "year": "2010",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer -KsUbQa6QpM: metadata unavailable",
+        "failures": [
+          "trailer -KsUbQa6QpM: metadata unavailable",
+          "trailer zWtspFyoojw: metadata unavailable",
+          "trailer DnAy0a0VrZw: metadata unavailable",
+          "trailer 0g9XMFf8nQg: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Paathshaala",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Crazy Buddha",
       "year": "",
@@ -1471,7 +1474,8 @@
     "oktara",
     "20thcenturygirl",
     "matrukibijleekamandola",
-    "newchinesedramain"
+    "newchinesedramain",
+    "paathshaala"
   ],
   "accepted": [],
   "usedVideoIds": [
