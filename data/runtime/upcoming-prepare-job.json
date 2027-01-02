@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:30:56.511Z",
   "now": "2027-01-02T06:30:56.511Z",
-  "updatedAt": "2027-01-02T06:46:18.678Z",
-  "expiresAt": "2027-01-02T07:06:18.678Z",
+  "updatedAt": "2027-01-02T06:46:24.387Z",
+  "expiresAt": "2027-01-02T07:06:24.387Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -25,7 +25,7 @@
       "requested": 3,
       "proposed": 49,
       "accepted": 0,
-      "rejected": 41,
+      "rejected": 42,
       "published": 0,
       "failed": 0
     },
@@ -446,20 +446,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Demon Slayer: Infinity Castle FINAL PART 🔥\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Kill",
+        "year": "2026",
+        "action": "rejected",
+        "reason": "Web check failed: release year mismatch: planner said 2026, web says 2023 (wikipedia-en)",
+        "failures": [
+          "release year mismatch: planner said 2026, web says 2023 (wikipedia-en)"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Kill",
-      "year": "2026",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Shivam",
       "year": "",
@@ -1490,7 +1490,8 @@
     "3d",
     "robinsoncrusoe22026",
     "3bahadur2025animationnew",
-    "demonslayerinfinitycastlefinalpart"
+    "demonslayerinfinitycastlefinalpart",
+    "kill"
   ],
   "accepted": [],
   "usedVideoIds": [
