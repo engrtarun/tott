@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T04:02:19.634Z",
+  "updatedAt": "2027-01-02T02:30:58.270Z",
   "settings": {
     "autoPrepare": true,
     "autoPublish": true,
@@ -5855,7 +5855,7 @@
       "movieVideoId": "6DG3kmV19wk",
       "publishAt": "2027-01-02T02:30:00.000Z",
       "preparedAt": "2027-01-01T03:30:55.971Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -5889,7 +5889,9 @@
           "durationSeconds": 9762,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2027-01-02T02:30:56.401Z",
+      "publishedMovieId": "up-mycfqyqrsbp4jc-dil"
     },
     {
       "id": "up-mycfqyqrsbp4jc-alone",
@@ -5906,7 +5908,7 @@
       "movieVideoId": "vnWpyUPRkNw",
       "publishAt": "2027-01-02T02:30:00.000Z",
       "preparedAt": "2027-01-01T03:30:55.971Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -5939,7 +5941,9 @@
           "durationSeconds": 7778,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2027-01-02T02:30:56.401Z",
+      "publishedMovieId": "up-mycfqyqrsbp4jc-alone"
     },
     {
       "id": "up-mycfqyqrsbp4jc-omg-oh-my-god",
@@ -5957,7 +5961,7 @@
       "movieVideoId": "r5Bjk71KATE",
       "publishAt": "2027-01-02T02:30:00.000Z",
       "preparedAt": "2027-01-01T03:30:55.971Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -5991,7 +5995,9 @@
           "durationSeconds": 7773,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2027-01-02T02:30:56.401Z",
+      "publishedMovieId": "up-mycfqyqrsbp4jc-omg-oh-my-god"
     },
     {
       "id": "up-mycfqyqrsbp4jc-racharikam",
@@ -6009,7 +6015,7 @@
       "movieVideoId": "308JD1HvsPw",
       "publishAt": "2027-01-02T02:30:00.000Z",
       "preparedAt": "2027-01-01T03:30:55.971Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -6042,7 +6048,9 @@
           "durationSeconds": 7252,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2027-01-02T02:30:56.401Z",
+      "publishedMovieId": "up-mycfqyqrsbp4jc-racharikam"
     },
     {
       "id": "up-mycfqyqrsbp4jc-a-turtle-s-tale-sammy-s-",
@@ -6059,7 +6067,7 @@
       "movieVideoId": "0-Fb9Yu1SPU",
       "publishAt": "2027-01-02T02:30:00.000Z",
       "preparedAt": "2027-01-01T03:30:55.971Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -6092,7 +6100,9 @@
           "durationSeconds": 5571,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2027-01-02T02:30:56.401Z",
+      "publishedMovieId": "up-mycfqyqrsbp4jc-a-turtle-s-tale-sammy-s-"
     },
     {
       "id": "up-mycfqyqrsbp4jc-boonie-bears-the-hidden-",
@@ -6110,7 +6120,7 @@
       "movieVideoId": "bbD8qyT7eq4",
       "publishAt": "2027-01-02T02:30:00.000Z",
       "preparedAt": "2027-01-01T03:30:55.971Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -6143,7 +6153,9 @@
           "durationSeconds": 6806,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2027-01-02T02:30:56.401Z",
+      "publishedMovieId": "up-mycfqyqrsbp4jc-boonie-bears-the-hidden-"
     },
     {
       "id": "up-mycfqyqrsbp4jc-darbar",
@@ -6161,7 +6173,7 @@
       "movieVideoId": "vUu2S8452bw",
       "publishAt": "2027-01-02T02:30:00.000Z",
       "preparedAt": "2027-01-01T03:30:55.971Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -6194,7 +6206,9 @@
           "durationSeconds": 9141,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2027-01-02T02:30:56.401Z",
+      "publishedMovieId": "up-mycfqyqrsbp4jc-darbar"
     },
     {
       "id": "up-mycfqyqrsbp4jc-jailer-2",
@@ -6211,7 +6225,7 @@
       "movieVideoId": "nF4GwAJlg9Y",
       "publishAt": "2027-01-02T02:30:00.000Z",
       "preparedAt": "2027-01-01T03:30:55.971Z",
-      "status": "scheduled",
+      "status": "published",
       "source": {
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
@@ -6245,10 +6259,103 @@
           "durationSeconds": 9581,
           "score": 100
         }
-      }
+      },
+      "publishedAt": "2027-01-02T02:30:56.401Z",
+      "publishedMovieId": "up-mycfqyqrsbp4jc-jailer-2"
     }
   ],
   "runs": [
+    {
+      "id": "mydt1nyp-gh8gyt",
+      "kind": "publish",
+      "startedAt": "2027-01-02T02:30:56.401Z",
+      "finishedAt": "2027-01-02T02:30:58.270Z",
+      "trigger": "cron",
+      "provider": "queue",
+      "status": "ok",
+      "summary": {
+        "requested": 8,
+        "proposed": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "published": 8,
+        "failed": 0
+      },
+      "items": [
+        {
+          "title": "A Turtle's Tale: Sammy's Adventures",
+          "year": "2010",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mycfqyqrsbp4jc-a-turtle-s-tale-sammy-s-.jpg",
+          "trailerVideoId": "FFu9CXyQQ0Y",
+          "movieVideoId": "0-Fb9Yu1SPU"
+        },
+        {
+          "title": "Alone",
+          "year": "2015",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mycfqyqrsbp4jc-alone.jpg",
+          "trailerVideoId": "Pr0D5y1A49o",
+          "movieVideoId": "vnWpyUPRkNw"
+        },
+        {
+          "title": "Boonie Bears The Hidden Protector",
+          "year": "2026",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mycfqyqrsbp4jc-boonie-bears-the-hidden-.jpg",
+          "trailerVideoId": "VJWDQyUu22U",
+          "movieVideoId": "bbD8qyT7eq4"
+        },
+        {
+          "title": "Darbar",
+          "year": "2020",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mycfqyqrsbp4jc-darbar.jpg",
+          "trailerVideoId": "5B9o6LXOiBA",
+          "movieVideoId": "vUu2S8452bw"
+        },
+        {
+          "title": "Dil",
+          "year": "1990",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mycfqyqrsbp4jc-dil.jpg",
+          "trailerVideoId": "5K-JbMF1Oo4",
+          "movieVideoId": "6DG3kmV19wk"
+        },
+        {
+          "title": "Jailer 2",
+          "year": "2026",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mycfqyqrsbp4jc-jailer-2.jpg",
+          "trailerVideoId": "PWuJ5-WiEgY",
+          "movieVideoId": "nF4GwAJlg9Y"
+        },
+        {
+          "title": "OMG – Oh My God!",
+          "year": "2012",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mycfqyqrsbp4jc-omg-oh-my-god.jpg",
+          "trailerVideoId": "eSfJ9NTE0OE",
+          "movieVideoId": "r5Bjk71KATE"
+        },
+        {
+          "title": "Racharikam",
+          "year": "2025",
+          "action": "published",
+          "reason": "Published from the queue (published row is the catalog)",
+          "poster": "/api/artwork/posters/up-mycfqyqrsbp4jc-racharikam.jpg",
+          "trailerVideoId": "1478WVJv8mc",
+          "movieVideoId": "308JD1HvsPw"
+        }
+      ]
+    },
     {
       "id": "mycfqyqr-axc6or",
       "kind": "prepare",
@@ -10901,97 +11008,6 @@
           "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-rowdy-rathore.jpg",
           "trailerVideoId": "zVl1Jw1DUDc",
           "movieVideoId": "ey-B7T1yDoA"
-        }
-      ]
-    },
-    {
-      "id": "mxv8l4hz-eozx9v",
-      "kind": "publish",
-      "startedAt": "2026-12-20T02:38:21.191Z",
-      "finishedAt": "2026-12-20T02:38:24.084Z",
-      "trigger": "lazy",
-      "provider": "queue",
-      "status": "ok",
-      "summary": {
-        "requested": 8,
-        "proposed": 0,
-        "accepted": 0,
-        "rejected": 0,
-        "published": 8,
-        "failed": 0
-      },
-      "items": [
-        {
-          "title": "3 Idiots",
-          "year": "2009",
-          "action": "published",
-          "reason": "Published from the queue (published row is the catalog)",
-          "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-3-idiots.jpg",
-          "trailerVideoId": "K0eDlFX9GMc",
-          "movieVideoId": "lWvqPZeL8Lw"
-        },
-        {
-          "title": "Baahubali: The Beginning",
-          "year": "2015",
-          "action": "published",
-          "reason": "Published from the queue (published row is the catalog)",
-          "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-baahubali-the-beginning.jpg",
-          "trailerVideoId": "3NQRhE772b0",
-          "movieVideoId": "X22mQWTch2A"
-        },
-        {
-          "title": "Dangal",
-          "year": "2016",
-          "action": "published",
-          "reason": "Published from the queue (published row is the catalog)",
-          "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-dangal.jpg",
-          "trailerVideoId": "x_7YlGv9u1g",
-          "movieVideoId": "J9tyr3Op-eA"
-        },
-        {
-          "title": "Guzaarish",
-          "year": "2010",
-          "action": "published",
-          "reason": "Published from the queue (published row is the catalog)",
-          "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-guzaarish.jpg",
-          "trailerVideoId": "7J8doeXYY8Y",
-          "movieVideoId": "5OmfPv662dM"
-        },
-        {
-          "title": "Jazbaa",
-          "year": "2015",
-          "action": "published",
-          "reason": "Published from the queue (published row is the catalog)",
-          "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-jazba.jpg",
-          "trailerVideoId": "bSwS9CFggJY",
-          "movieVideoId": "U515CMbOsY0"
-        },
-        {
-          "title": "Khoobsurat",
-          "year": "2014",
-          "action": "published",
-          "reason": "Published from the queue (published row is the catalog)",
-          "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-khoobsurat.jpg",
-          "trailerVideoId": "pOreDBy1YfI",
-          "movieVideoId": "nBIW8V6pAZk"
-        },
-        {
-          "title": "Phantom",
-          "year": "2015",
-          "action": "published",
-          "reason": "Published from the queue (published row is the catalog)",
-          "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-phantom.jpg",
-          "trailerVideoId": "sotrgeTvOIo",
-          "movieVideoId": "2TvVZrSRPcU"
-        },
-        {
-          "title": "Tanu Weds Manu Returns",
-          "year": "2015",
-          "action": "published",
-          "reason": "Published from the queue (published row is the catalog)",
-          "poster": "/api/artwork/posters/up-mxtt8ouemgzm0x-tanu-weds-manu-returns.jpg",
-          "trailerVideoId": "gRcXHUfa6Oo",
-          "movieVideoId": "jdMtwXfAYP8"
         }
       ]
     }
