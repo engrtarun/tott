@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:34:42.826Z",
-  "expiresAt": "2027-01-02T03:54:42.826Z",
+  "updatedAt": "2027-01-02T03:45:59.925Z",
+  "expiresAt": "2027-01-02T04:05:59.925Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1780,7 +1780,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Heroes",
       "year": "2008",
@@ -1813,7 +1813,19 @@
         "score": 110
       },
       "description": "When alien invaders kidnap Earth's superheroes, their kids are whisked away to a government safe house. But whip-smart tween Missy Moreno (Yaya Gosselin) will stop at nothing to rescue her superhero dad, Marcus Moreno (Pedro Pascal). Missy teams up with the rest of the superkids to escape their mysterious government babysitter, Ms. Granada (Priyanka Chopra Jonas). If they're going to save their parents, they'll have to work together by using their individual powers — from elasticity to time cont"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "IjOBXWz-wic",
+        "title": "Heroes (2008) Hindi Full Movie (4K) Salman Khan & Sunny Deol & Bobby Deol | Preity Zinta | Patriotic",
+        "channel": "Ultra Movie Parlour",
+        "durationSeconds": 8388,
+        "score": 100
+      },
+      "minutes": 140
+    },
+    "itemId": "up-mydv6uhvqivh76-heroes"
   },
   "phase": "candidates"
 }
