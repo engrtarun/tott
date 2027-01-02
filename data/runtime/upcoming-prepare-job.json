@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:46:05.598Z",
-  "expiresAt": "2027-01-02T04:06:05.598Z",
+  "updatedAt": "2027-01-02T03:46:07.941Z",
+  "expiresAt": "2027-01-02T04:06:07.941Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 40,
       "accepted": 4,
-      "rejected": 16,
+      "rejected": 17,
       "published": 0,
       "failed": 0
     },
@@ -240,20 +240,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Thai Commando\" on Wikipedia"
         ]
+      },
+      {
+        "title": "अलीगढ़ - Aligarh /8K",
+        "year": "2016",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"अलीगढ़ - Aligarh /8K\" (2016) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"अलीगढ़ - Aligarh /8K\" (2016) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "अलीगढ़ - Aligarh /8K",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "अलीगढ़ - Aligarh",
       "year": "2016",
@@ -1326,7 +1326,8 @@
     "ready",
     "infinitywar",
     "heroes",
-    "thaicommando"
+    "thaicommando",
+    "अलीगढ़aligarh8k"
   ],
   "accepted": [
     {
