@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:33:06.077Z",
-  "expiresAt": "2027-01-02T03:53:06.077Z",
+  "updatedAt": "2027-01-02T03:33:10.338Z",
+  "expiresAt": "2027-01-02T03:53:10.338Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 40,
       "accepted": 2,
-      "rejected": 9,
+      "rejected": 10,
       "published": 0,
       "failed": 0
     },
@@ -153,20 +153,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"The White Lotus\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Blue",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Blue\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Blue\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Blue",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Red Dragon",
       "year": "2026",
@@ -1319,7 +1318,8 @@
     "humdildechukesanam",
     "chiyaanvikrami",
     "30millionheist",
-    "thewhitelotus"
+    "thewhitelotus",
+    "blue"
   ],
   "accepted": [
     {
