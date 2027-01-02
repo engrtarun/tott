@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T08:45:57.056Z",
   "now": "2027-01-02T08:45:57.056Z",
-  "updatedAt": "2027-01-02T08:46:02.329Z",
-  "expiresAt": "2027-01-02T09:06:02.329Z",
+  "updatedAt": "2027-01-02T08:46:05.559Z",
+  "expiresAt": "2027-01-02T09:06:05.559Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 2,
   "wantFromModel": 10,
@@ -33,17 +33,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Beta",
-      "year": "1992",
-      "description": "A devoted son battles his manipulative stepmother and her son to protect his family's honor.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "720p",
-      "tags": [],
-      "director": "Indra Kumar",
-      "stars": "Anil Kapoor, Madhuri Dixit, Aruna Irani"
-    },
     {
       "title": "Khalnayak",
       "year": "1993",
@@ -981,7 +970,9 @@
     "maqbool",
     "krrish"
   ],
-  "processedKeys": [],
+  "processedKeys": [
+    "beta"
+  ],
   "accepted": [],
   "usedVideoIds": [
     "Kz-ymKdSMTQ",
@@ -1234,6 +1225,53 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Beta",
+      "year": "1992",
+      "description": "A devoted son battles his manipulative stepmother and her son to protect his family's honor.",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "720p",
+      "tags": [],
+      "director": "Indra Kumar",
+      "stars": "Anil Kapoor, Madhuri Dixit, Aruna Irani"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Beta",
+      "year": "1992",
+      "description": "Beta (Translation: Son) is a 1992 Indian Hindi drama film, directed by Indra Kumar and written by Naushir Khatau and Kamlesh Pandey. It featured Anil Kapoor, Madhuri Dixit and Aruna Irani in lead roles. The soundtrack was composed by Anand-Milind. The film was one of the Biggest Blockbusters of 1990s. The film is an…",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "720p",
+      "tags": [],
+      "director": "Indra Kumar",
+      "stars": "Anil Kapoor Madhuri Dixit Aruna Irani"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Beta",
+      "year": "1992",
+      "runtimeMinutes": 172,
+      "director": "Indra Kumar",
+      "stars": "Anil Kapoor Madhuri Dixit Aruna Irani",
+      "overview": "Beta (Translation: Son) is a 1992 Indian Hindi drama film, directed by Indra Kumar and written by Naushir Khatau and Kamlesh Pandey. It featured Anil Kapoor, Madhuri Dixit and Aruna Irani in lead roles. The soundtrack was composed by Anand-Milind. The film was one of the Biggest Blockbusters of 1990s. The film is an…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Beta_(film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/1/1c/Betafilm.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "MdcXjbtH9kg",
+        "title": "Beta Movie Official Trailer 1992",
+        "channel": "Filmy Old Is Gold",
+        "durationSeconds": 100,
+        "score": 110
+      },
+      "description": ""
+    }
+  },
   "phase": "candidates"
 }
