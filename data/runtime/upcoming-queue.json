@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T04:05:03.295Z",
+  "updatedAt": "2027-01-02T06:47:35.339Z",
   "settings": {
     "autoPrepare": true,
     "autoPublish": true,
@@ -6517,9 +6517,298 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-mye1mb5rpvsawd-shivam",
+      "title": "Shivam",
+      "year": "2015",
+      "description": "Shivam is a 2015 Indian Telugu-language romantic action comedy film directed by Sreenivasa Reddy and produced by Sravanthi Ravi Kishore. The film is produced under Sri Sravanthi Movies banner. The film stars Ram Pothineni and Raashii Khanna.",
+      "language": "Hindi",
+      "genre": "Soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Sreenivasa Reddy",
+      "stars": "Ram Pothineni Raashii Khanna",
+      "poster": "/api/artwork/posters/up-mye1mb5rpvsawd-shivam.jpg",
+      "trailerVideoId": "xxQ1gneLvms",
+      "movieVideoId": "lZ-alp1L_YQ",
+      "publishAt": "2027-01-03T02:30:00.000Z",
+      "preparedAt": "2027-01-02T06:30:56.511Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mye1mb5rpvsawd-shivam.jpg",
+          "source": "imdb",
+          "note": "official imdb 720x1020 portrait poster (quality 82/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 720,
+          "height": 1020,
+          "reference": "https://m.media-amazon.com/images/M/MV5BNjJiOWFmOGQtMjczOC00OWRiLWE4MWYtNjM3NDZiNWUyMTE3XkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "xxQ1gneLvms",
+          "title": "Ram's Shivam Movie Official Theatrical Trailer - Ram, Rashi Khanna, Devi Sri Prasad.",
+          "channel": "Aditya Music",
+          "durationSeconds": 132,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "lZ-alp1L_YQ",
+          "title": "Shivam - Hindi Dubbed Full Movie - Ram Pothineni, Raashi Khanna, Brahmanandam, Abhimanyu Singh",
+          "channel": "Zee Movies Hindi",
+          "durationSeconds": 9381,
+          "score": 92
+        }
+      }
     }
   ],
   "runs": [
+    {
+      "id": "mye1mb5r-ekmsw4",
+      "kind": "prepare",
+      "startedAt": "2027-01-02T06:30:56.511Z",
+      "finishedAt": "2027-01-02T06:47:33.037Z",
+      "trigger": "cron",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "targetPublishAt": "2027-01-03T02:30:00.000Z",
+      "status": "partial",
+      "summary": {
+        "requested": 3,
+        "proposed": 49,
+        "accepted": 1,
+        "rejected": 48,
+        "published": 0,
+        "failed": 0
+      },
+      "items": [
+        {
+          "title": "Dilwale Dulhania Le Jayenge",
+          "year": "1995",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie BskYu01InOI: metadata unavailable",
+          "trailerVideoId": "cmax1C1p660",
+          "failures": [
+            "movie BskYu01InOI: metadata unavailable",
+            "movie y_5GBlZ2Qnk: metadata unavailable",
+            "movie Cn274_RqtVk: metadata unavailable"
+          ]
+        },
+        {
+          "title": "Dil To Pagal Hai",
+          "year": "1997",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer BdhPleFcEJ0: metadata unavailable",
+          "failures": [
+            "trailer BdhPleFcEJ0: metadata unavailable",
+            "trailer goU8RB3XzbU: metadata unavailable",
+            "trailer Hd2GHab-tjo: metadata unavailable",
+            "trailer 2TT0YQN8pSc: metadata unavailable"
+          ]
+        },
+        {
+          "title": "Kal Ho Naa Ho",
+          "year": "2003",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer tVMAQAsjsOU: metadata unavailable",
+          "failures": [
+            "trailer tVMAQAsjsOU: metadata unavailable",
+            "trailer 1g1cJ56Zgvw: metadata unavailable",
+            "trailer qpaibdxspPg: metadata unavailable",
+            "trailer a5d81pp9fEk: metadata unavailable"
+          ]
+        },
+        {
+          "title": "Rang De Basanti",
+          "year": "2006",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer QHhnhqxB4E8: metadata unavailable",
+          "failures": [
+            "trailer QHhnhqxB4E8: metadata unavailable",
+            "trailer 3Nk0dfonZHA: metadata unavailable",
+            "trailer 3s25YMB7S1I: metadata unavailable",
+            "trailer ISc7iPdP654: metadata unavailable"
+          ]
+        },
+        {
+          "title": "Taare Zameen Par",
+          "year": "2007",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer tn_2Ie_jtX8: metadata unavailable",
+          "failures": [
+            "trailer tn_2Ie_jtX8: metadata unavailable",
+            "trailer 64xV9l7O3cg: metadata unavailable",
+            "trailer YH6k5weqwy8: metadata unavailable",
+            "trailer 0g_R4-jbVx8: metadata unavailable"
+          ]
+        },
+        {
+          "title": "Mard",
+          "year": "1998",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer jojfr0nfV2Q: metadata unavailable",
+          "failures": [
+            "trailer jojfr0nfV2Q: metadata unavailable",
+            "trailer sXnmbUCNxqs: metadata unavailable",
+            "trailer t_2Z2k649tE: metadata unavailable"
+          ]
+        },
+        {
+          "title": "Paris Affair",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Paris Affair\" on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Paris Affair\" on Wikipedia"
+          ]
+        },
+        {
+          "title": "My Strong Girl",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"My Strong Girl\" on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"My Strong Girl\" on Wikipedia"
+          ]
+        },
+        {
+          "title": "Jazba",
+          "year": "2015",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer nx7z1enCLWs: metadata unavailable",
+          "failures": [
+            "trailer nx7z1enCLWs: metadata unavailable",
+            "trailer e7hNR4OTgYg: metadata unavailable",
+            "trailer CdAs35rqqqQ: metadata unavailable",
+            "trailer 00wzsX9rkd0: metadata unavailable"
+          ]
+        },
+        {
+          "title": "Rampage",
+          "year": "2026",
+          "action": "rejected",
+          "reason": "Web check failed: release year mismatch: planner said 2026, web says 1987 (wikipedia-en)",
+          "failures": [
+            "release year mismatch: planner said 2026, web says 1987 (wikipedia-en)"
+          ]
+        },
+        {
+          "title": "Return Of Heroes",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Return Of Heroes\" on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Return Of Heroes\" on Wikipedia"
+          ]
+        },
+        {
+          "title": "Sanam RE",
+          "year": "2016",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer fvQZkpnb764: metadata unavailable",
+          "failures": [
+            "trailer fvQZkpnb764: metadata unavailable",
+            "trailer 3lSuh_ixSjg: metadata unavailable",
+            "trailer 4F9suOH8xJs: metadata unavailable",
+            "trailer csPs-_hC52c: metadata unavailable"
+          ]
+        },
+        {
+          "title": "2012 : Doomsday",
+          "year": "2012",
+          "action": "rejected",
+          "reason": "Web check failed: release year mismatch: planner said 2012, web says 2008 (wikipedia-en)",
+          "failures": [
+            "release year mismatch: planner said 2012, web says 2008 (wikipedia-en)"
+          ]
+        },
+        {
+          "title": "Jab Tak Hai Jaan",
+          "year": "2012",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer 6Mp-7kM3Uqg: metadata unavailable",
+          "failures": [
+            "trailer 6Mp-7kM3Uqg: metadata unavailable",
+            "trailer ApoyH11WJWo: metadata unavailable",
+            "trailer v0UXgoJ9Shg: metadata unavailable",
+            "trailer Z1kW1MbNI5Y: metadata unavailable"
+          ]
+        },
+        {
+          "title": "Bittoo Boss",
+          "year": "2012",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer 1CCA3reNOOY: metadata unavailable",
+          "failures": [
+            "trailer 1CCA3reNOOY: metadata unavailable",
+            "trailer MLrDsaIp1IU: metadata unavailable",
+            "trailer KXl6VRyBQss: metadata unavailable",
+            "trailer -tAjrDhP7Qo: metadata unavailable"
+          ]
+        },
+        {
+          "title": "Dil Maange More",
+          "year": "2004",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer xv-6M_jCwwc: metadata unavailable",
+          "failures": [
+            "trailer xv-6M_jCwwc: metadata unavailable",
+            "trailer pKGiJ8f0w6Q: metadata unavailable",
+            "trailer AMU_v2badYY: metadata unavailable"
+          ]
+        },
+        {
+          "title": "Singh Is Kinng",
+          "year": "2008",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer F4ZPRwDPEEw: metadata unavailable",
+          "failures": [
+            "trailer F4ZPRwDPEEw: metadata unavailable",
+            "trailer jZK3EtaP8vo: metadata unavailable",
+            "trailer iCE7EVho-Tc: metadata unavailable"
+          ]
+        },
+        {
+          "title": "Gumnaam: The Mystery",
+          "year": "2008",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer r0Wei3EDxdg: metadata unavailable",
+          "failures": [
+            "trailer r0Wei3EDxdg: metadata unavailable"
+          ]
+        },
+        {
+          "title": "Force 2",
+          "year": "2016",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer r4O4Xec60_k: metadata unavailable",
+          "failures": [
+            "trailer r4O4Xec60_k: metadata unavailable",
+            "trailer mI68oY49jxs: metadata unavailable",
+            "trailer u9M_lzVuNf4: metadata unavailable",
+            "trailer shYyy9tNlOk: metadata unavailable"
+          ]
+        },
+        {
+          "title": "Azhar",
+          "year": "2016",
+          "action": "rejected",
+          "reason": "Trailer not verified: trailer C1MOI8vaQos: metadata unavailable",
+          "failures": [
+            "trailer C1MOI8vaQos: metadata unavailable",
+            "trailer YjopU-nQqaE: metadata unavailable",
+            "trailer Po2bVhAo6qQ: metadata unavailable",
+            "trailer YGf8j9Fxn4w: metadata unavailable"
+          ]
+        }
+      ]
+    },
     {
       "id": "mydv6uhv-vmd4k4",
       "kind": "prepare",
@@ -11162,97 +11451,6 @@
             "imdb 720x1020 ref (quality 82): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 256x388 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is",
             "poster URL is missing or not a safe https/local path"
           ]
-        }
-      ]
-    },
-    {
-      "id": "mxwnqn76-uenntz",
-      "kind": "publish",
-      "startedAt": "2026-12-21T02:30:19.122Z",
-      "finishedAt": "2026-12-21T02:30:20.796Z",
-      "trigger": "lazy",
-      "provider": "queue",
-      "status": "ok",
-      "summary": {
-        "requested": 8,
-        "proposed": 0,
-        "accepted": 0,
-        "rejected": 0,
-        "published": 8,
-        "failed": 0
-      },
-      "items": [
-        {
-          "title": "Barfi!",
-          "year": "2012",
-          "action": "published",
-          "reason": "Published from the queue (published row is the catalog)",
-          "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-barfi.jpg",
-          "trailerVideoId": "fDpjzEKJjsM",
-          "movieVideoId": "OQJDNUUZhxk"
-        },
-        {
-          "title": "Chori Chori",
-          "year": "1956",
-          "action": "published",
-          "reason": "Published from the queue (published row is the catalog)",
-          "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-chori-chori.jpg",
-          "trailerVideoId": "2vwkAubevTY",
-          "movieVideoId": "jz5YLpKPdwc"
-        },
-        {
-          "title": "Drishyam",
-          "year": "2013",
-          "action": "published",
-          "reason": "Published from the queue (published row is the catalog)",
-          "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-drishyam.jpg",
-          "trailerVideoId": "64xJLmcA2K8",
-          "movieVideoId": "MRuOa7D9-3c"
-        },
-        {
-          "title": "EMI",
-          "year": "2008",
-          "action": "published",
-          "reason": "Published from the queue (published row is the catalog)",
-          "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-emi.jpg",
-          "trailerVideoId": "YO-ASYST24Q",
-          "movieVideoId": "bPyc01Obg78"
-        },
-        {
-          "title": "Rowdy Rathore",
-          "year": "2012",
-          "action": "published",
-          "reason": "Published from the queue (published row is the catalog)",
-          "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-rowdy-rathore.jpg",
-          "trailerVideoId": "zVl1Jw1DUDc",
-          "movieVideoId": "ey-B7T1yDoA"
-        },
-        {
-          "title": "Sanam Teri Kasam",
-          "year": "2016",
-          "action": "published",
-          "reason": "Published from the queue (published row is the catalog)",
-          "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-sanam-teri-kasam.jpg",
-          "trailerVideoId": "upAe4PtiMnw",
-          "movieVideoId": "gMMLSHjY6cU"
-        },
-        {
-          "title": "Sangdil Sanam ( )",
-          "year": "1994",
-          "action": "published",
-          "reason": "Published from the queue (published row is the catalog)",
-          "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-sangdil-sanam.jpg",
-          "trailerVideoId": "oLbw_lUrYPw",
-          "movieVideoId": "-eRcrj5CzPc"
-        },
-        {
-          "title": "Tevar",
-          "year": "2015",
-          "action": "published",
-          "reason": "Published from the queue (published row is the catalog)",
-          "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-tevar.jpg",
-          "trailerVideoId": "LvMpWn2CNzs",
-          "movieVideoId": "ndb0CrQg0v4"
         }
       ]
     }
