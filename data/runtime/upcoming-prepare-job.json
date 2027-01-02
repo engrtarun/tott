@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T04:02:50.252Z",
-  "expiresAt": "2027-01-02T04:22:50.252Z",
+  "updatedAt": "2027-01-02T04:02:52.270Z",
+  "expiresAt": "2027-01-02T04:22:52.270Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 72,
       "accepted": 5,
-      "rejected": 62,
+      "rejected": 63,
       "published": 0,
       "failed": 0
     },
@@ -657,20 +657,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Pradhama Drishtya Kuttakar\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Asthra",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Asthra\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Asthra\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Asthra",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Varshangalkku Shesham",
       "year": "",
@@ -1689,7 +1688,8 @@
     "dumdaarkhiladi2",
     "bromance",
     "purushapretham",
-    "pradhamadrishtyakuttakar"
+    "pradhamadrishtyakuttakar",
+    "asthra"
   ],
   "accepted": [
     {
