@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T04:01:43.199Z",
-  "expiresAt": "2027-01-02T04:21:43.199Z",
+  "updatedAt": "2027-01-02T04:01:46.203Z",
+  "expiresAt": "2027-01-02T04:21:46.203Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 72,
       "accepted": 5,
-      "rejected": 58,
+      "rejected": 59,
       "published": 0,
       "failed": 0
     },
@@ -621,20 +621,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Nani New South\" (2025) on Wikipedia"
         ]
+      },
+      {
+        "title": "Dumdaar Khiladi 2",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Dumdaar Khiladi 2\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Dumdaar Khiladi 2\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Dumdaar Khiladi 2",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Bromance",
       "year": "",
@@ -1685,7 +1684,8 @@
     "extraordinaryman",
     "ramamraghavamnewreleasesouth",
     "ravanasuralatest",
-    "naninewsouth"
+    "naninewsouth",
+    "dumdaarkhiladi2"
   ],
   "accepted": [
     {
