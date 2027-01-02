@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:00:56.481Z",
   "now": "2027-01-02T06:00:56.481Z",
-  "updatedAt": "2027-01-02T06:01:09.965Z",
-  "expiresAt": "2027-01-02T06:21:09.965Z",
+  "updatedAt": "2027-01-02T06:01:12.373Z",
+  "expiresAt": "2027-01-02T06:21:12.373Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -25,11 +25,24 @@
       "requested": 3,
       "proposed": 0,
       "accepted": 0,
-      "rejected": 0,
+      "rejected": 1,
       "published": 0,
       "failed": 0
     },
-    "items": [],
+    "items": [
+      {
+        "title": "Dilwale Dulhania Le Jayenge",
+        "year": "1995",
+        "action": "rejected",
+        "reason": "Asset gate rejected: wikipedia 265x363 ref (quality 58): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; imdb 300x400 ref (quality 52): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 429: Too Many Requests\n); poster URL is missing or not a safe https/local path",
+        "failures": [
+          "wikipedia 265x363 ref (quality 58): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; imdb 300x400 ref (quality 52): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 429: Too Many Requests\n)",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "EIKZ7amRGwk",
+        "movieVideoId": "IDby9SQvQpY"
+      }
+    ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
@@ -1203,69 +1216,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Dilwale Dulhania Le Jayenge",
-      "year": "1995",
-      "description": "A carefree young man and a spirited woman fall in love during a European trip, but must win over her traditional family.",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "1080p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Aditya Chopra",
-      "stars": "Shah Rukh Khan, Kajol"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Dilwale Dulhania Le Jayenge",
-      "year": "1995",
-      "description": "Dilwale Dulhania Le Jayenge (transl. The Brave-Hearted Will Take the Bride), also known by the initialism DDLJ, is a 1995 Indian Hindi-language romantic comedy film written and directed by Aditya Chopra (in his directorial debut) and produced by his father Yash Chopra. The film stars Shah Rukh Khan and Kajol as Raj…",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "1080p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Aditya Chopra",
-      "stars": "Shah Rukh Khan Kajol"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Dilwale Dulhania Le Jayenge",
-      "year": "1995",
-      "runtimeMinutes": 189,
-      "director": "Aditya Chopra",
-      "stars": "Shah Rukh Khan Kajol",
-      "overview": "Dilwale Dulhania Le Jayenge (transl. The Brave-Hearted Will Take the Bride), also known by the initialism DDLJ, is a 1995 Indian Hindi-language romantic comedy film written and directed by Aditya Chopra (in his directorial debut) and produced by his father Yash Chopra. The film stars Shah Rukh Khan and Kajol as Raj and…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Dilwale_Dulhania_Le_Jayenge",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/80/Dilwale_Dulhania_Le_Jayenge_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "EIKZ7amRGwk",
-        "title": "Dilwale Dulhania Le Jayenge - Trailer (with English Subtitles)",
-        "channel": "YRF Trailers",
-        "durationSeconds": 106,
-        "score": 105
-      },
-      "description": "Release Date: 20 Oct 1995\nStarring: Shah Rukh Khan, Kajol, Amrish Puri, Farida Jalal, Anupam Kher, Satish Shah, Parmeet Sethi, Mandira Bedi, Achla Sachdev, Himani Shivpuri, Pooja Ruparel.\nLyrics: Anand Bakshi\nMusic: Jatin - Lalit\nProduced By: Yash Chopra\nStory, Screenplay& Directed By: Aditya Chopra\n\n► Grab your copy of the DDLJ Book: http://goo.gl/LEKqCE\n\nWhen Raj (Shahrukh Khan) & Simran (Kajol) first met on an inter-rail holiday in Europe, it wasn't exactly Love at first sight...but when Simr"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "IDby9SQvQpY",
-        "title": "Dilwale Dulhania Le Jayenge (1995) BluRay Hindi Full Movie",
-        "channel": "Popular Movies",
-        "durationSeconds": 11400,
-        "score": 100
-      },
-      "minutes": 190
-    },
-    "itemId": "up-mye0jq8xaqg2sv-dilwale-dulhania-le-jaye"
-  },
+  "pending": null,
   "phase": "candidates"
 }
