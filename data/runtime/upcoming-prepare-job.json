@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:30:56.511Z",
   "now": "2027-01-02T06:30:56.511Z",
-  "updatedAt": "2027-01-02T06:46:32.549Z",
-  "expiresAt": "2027-01-02T07:06:32.549Z",
+  "updatedAt": "2027-01-02T06:46:35.158Z",
+  "expiresAt": "2027-01-02T07:06:35.158Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 3,
       "proposed": 49,
-      "accepted": 0,
+      "accepted": 1,
       "rejected": 42,
       "published": 0,
       "failed": 0
@@ -455,6 +455,15 @@
         "failures": [
           "release year mismatch: planner said 2026, web says 2023 (wikipedia-en)"
         ]
+      },
+      {
+        "title": "Shivam",
+        "year": "2015",
+        "action": "scheduled",
+        "reason": "Verified official portrait fallback poster (imdb 720x1020), trailer (score 110) and free/embeddable full movie (156m, score 92)",
+        "poster": "/api/artwork/posters/up-mye1mb5rpvsawd-shivam.jpg",
+        "trailerVideoId": "xxQ1gneLvms",
+        "movieVideoId": "lZ-alp1L_YQ"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1485,7 +1494,60 @@
     "kill",
     "shivam"
   ],
-  "accepted": [],
+  "accepted": [
+    {
+      "id": "up-mye1mb5rpvsawd-shivam",
+      "title": "Shivam",
+      "year": "2015",
+      "description": "Shivam is a 2015 Indian Telugu-language romantic action comedy film directed by Sreenivasa Reddy and produced by Sravanthi Ravi Kishore. The film is produced under Sri Sravanthi Movies banner. The film stars Ram Pothineni and Raashii Khanna.",
+      "language": "Hindi",
+      "genre": "Soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Sreenivasa Reddy",
+      "stars": "Ram Pothineni Raashii Khanna",
+      "poster": "/api/artwork/posters/up-mye1mb5rpvsawd-shivam.jpg",
+      "trailerVideoId": "xxQ1gneLvms",
+      "movieVideoId": "lZ-alp1L_YQ",
+      "publishAt": "2027-01-03T02:30:00.000Z",
+      "preparedAt": "2027-01-02T06:30:56.511Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mye1mb5rpvsawd-shivam.jpg",
+          "source": "imdb",
+          "note": "official imdb 720x1020 portrait poster (quality 82/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 720,
+          "height": 1020,
+          "reference": "https://m.media-amazon.com/images/M/MV5BNjJiOWFmOGQtMjczOC00OWRiLWE4MWYtNjM3NDZiNWUyMTE3XkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "xxQ1gneLvms",
+          "title": "Ram's Shivam Movie Official Theatrical Trailer - Ram, Rashi Khanna, Devi Sri Prasad.",
+          "channel": "Aditya Music",
+          "durationSeconds": 132,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "lZ-alp1L_YQ",
+          "title": "Shivam - Hindi Dubbed Full Movie - Ram Pothineni, Raashi Khanna, Brahmanandam, Abhimanyu Singh",
+          "channel": "Zee Movies Hindi",
+          "durationSeconds": 9381,
+          "score": 92
+        }
+      }
+    }
+  ],
   "usedVideoIds": [
     "Kz-ymKdSMTQ",
     "EfNAOr9pg8Q",
@@ -1730,69 +1792,14 @@
     "6ib1KUNMZAw",
     "KSNRxNv7omM",
     "5LMIo1g-sQs",
-    "lyfOzaFiptE"
+    "lyfOzaFiptE",
+    "xxQ1gneLvms",
+    "lZ-alp1L_YQ"
   ],
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Shivam",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Shivam",
-      "year": "2015",
-      "description": "Shivam is a 2015 Indian Telugu-language romantic action comedy film directed by Sreenivasa Reddy and produced by Sravanthi Ravi Kishore. The film is produced under Sri Sravanthi Movies banner. The film stars Ram Pothineni and Raashii Khanna.",
-      "language": "Hindi",
-      "genre": "Soundtrack",
-      "quality": "HD",
-      "tags": [],
-      "director": "Sreenivasa Reddy",
-      "stars": "Ram Pothineni Raashii Khanna"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Shivam",
-      "year": "2015",
-      "runtimeMinutes": 168,
-      "director": "Sreenivasa Reddy",
-      "stars": "Ram Pothineni Raashii Khanna",
-      "overview": "Shivam is a 2015 Indian Telugu-language romantic action comedy film directed by Sreenivasa Reddy and produced by Sravanthi Ravi Kishore. The film is produced under Sri Sravanthi Movies banner. The film stars Ram Pothineni and Raashii Khanna.",
-      "language": "Telugu",
-      "genre": "Soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Shivam_(2015_Telugu_film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/e/e1/SHIVAM_Movie_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "xxQ1gneLvms",
-        "title": "Ram's Shivam Movie Official Theatrical Trailer - Ram, Rashi Khanna, Devi Sri Prasad.",
-        "channel": "Aditya Music",
-        "durationSeconds": 132,
-        "score": 110
-      },
-      "description": "Watch & Enjoy to Shivam Movie Official Theatrical Trailer Starring Ram, Rashi Khanna, DSP.\n\nSubscribe to our Youtube Channel - http://goo.gl/tVbmAU\nEnjoy and stay connected with us!!\nLike us: http://www.facebook.com/adityamusic\nFollow us : http://www.twitter.com/adityamusic\nCircle us : https://plus.google.com/+adityamusic\n\nSUBSCRIBE Aditya Music Channels for unlimited entertainment :\nAditya Movies : http://www.youtube.com/Adityamovies\nAditya MusicnMovies : https://www.youtube.com/AdityaMusicNMov"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "lZ-alp1L_YQ",
-        "title": "Shivam - Hindi Dubbed Full Movie - Ram Pothineni, Raashi Khanna, Brahmanandam, Abhimanyu Singh",
-        "channel": "Zee Movies Hindi",
-        "durationSeconds": 9381,
-        "score": 92
-      },
-      "minutes": 156
-    },
-    "itemId": "up-mye1mb5rpvsawd-shivam"
-  },
-  "phase": "candidates"
+  "pending": null,
+  "phase": "candidates",
+  "posterFallbackUsed": true
 }
