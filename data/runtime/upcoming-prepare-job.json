@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:30:56.511Z",
   "now": "2027-01-02T06:30:56.511Z",
-  "updatedAt": "2027-01-02T06:31:30.986Z",
-  "expiresAt": "2027-01-02T06:51:30.986Z",
+  "updatedAt": "2027-01-02T06:31:34.226Z",
+  "expiresAt": "2027-01-02T06:51:34.226Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -25,7 +25,7 @@
       "requested": 3,
       "proposed": 27,
       "accepted": 0,
-      "rejected": 6,
+      "rejected": 7,
       "published": 0,
       "failed": 0
     },
@@ -100,22 +100,19 @@
           "trailer sXnmbUCNxqs: metadata unavailable",
           "trailer t_2Z2k649tE: metadata unavailable"
         ]
+      },
+      {
+        "title": "Paris Affair",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Paris Affair\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Paris Affair\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Paris Affair",
-      "year": "",
-      "description": "",
-      "language": "English",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Hollywood"
-      ]
-    },
     {
       "title": "My Strong Girl",
       "year": "",
@@ -1207,7 +1204,8 @@
     "kalhonaaho",
     "rangdebasanti",
     "taarezameenpar",
-    "mard"
+    "mard",
+    "parisaffair"
   ],
   "accepted": [],
   "usedVideoIds": [
