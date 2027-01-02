@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:30:56.511Z",
   "now": "2027-01-02T06:30:56.511Z",
-  "updatedAt": "2027-01-02T06:46:10.173Z",
-  "expiresAt": "2027-01-02T07:06:10.173Z",
+  "updatedAt": "2027-01-02T06:46:14.362Z",
+  "expiresAt": "2027-01-02T07:06:14.362Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -25,7 +25,7 @@
       "requested": 3,
       "proposed": 49,
       "accepted": 0,
-      "rejected": 39,
+      "rejected": 40,
       "published": 0,
       "failed": 0
     },
@@ -429,20 +429,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Robinson Crusoe 2 2026\" (2026) on Wikipedia"
         ]
+      },
+      {
+        "title": "3 Bahadur 2025 Animation New",
+        "year": "2025",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"3 Bahadur 2025 Animation New\" (2025) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"3 Bahadur 2025 Animation New\" (2025) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "3 Bahadur 2025 Animation New",
-      "year": "2025",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Demon Slayer: Infinity Castle FINAL PART 🔥",
       "year": "",
@@ -1489,7 +1489,8 @@
     "piku",
     "tokyorevengersseason1",
     "3d",
-    "robinsoncrusoe22026"
+    "robinsoncrusoe22026",
+    "3bahadur2025animationnew"
   ],
   "accepted": [],
   "usedVideoIds": [
