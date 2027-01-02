@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:30:56.511Z",
   "now": "2027-01-02T06:30:56.511Z",
-  "updatedAt": "2027-01-02T06:32:45.200Z",
-  "expiresAt": "2027-01-02T06:52:45.200Z",
+  "updatedAt": "2027-01-02T06:32:52.325Z",
+  "expiresAt": "2027-01-02T06:52:52.325Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -25,7 +25,7 @@
       "requested": 3,
       "proposed": 49,
       "accepted": 0,
-      "rejected": 27,
+      "rejected": 28,
       "published": 0,
       "failed": 0
     },
@@ -311,20 +311,23 @@
           "trailer KFS4_qevE7M: metadata unavailable",
           "trailer TupK6c5OSh4: metadata unavailable"
         ]
+      },
+      {
+        "title": "Matru Ki Bijlee Ka Mandola",
+        "year": "2013",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer FSQMeHhZYV0: metadata unavailable",
+        "failures": [
+          "trailer FSQMeHhZYV0: metadata unavailable",
+          "trailer t4dlqPo9ke8: metadata unavailable",
+          "trailer -P8CFSiiJqg: metadata unavailable",
+          "trailer Aj2ObZvd-q4: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Matru Ki Bijlee Ka Mandola",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "New Chinese Drama in",
       "year": "",
@@ -1467,7 +1470,8 @@
     "avatar3",
     "inkheart",
     "oktara",
-    "20thcenturygirl"
+    "20thcenturygirl",
+    "matrukibijleekamandola"
   ],
   "accepted": [],
   "usedVideoIds": [
