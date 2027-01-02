@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:33:20.624Z",
-  "expiresAt": "2027-01-02T03:53:20.624Z",
+  "updatedAt": "2027-01-02T03:33:22.901Z",
+  "expiresAt": "2027-01-02T03:53:22.901Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 40,
       "accepted": 2,
-      "rejected": 11,
+      "rejected": 12,
       "published": 0,
       "failed": 0
     },
@@ -170,6 +170,18 @@
         "failures": [
           "release year mismatch: planner said 2026, web says 2002 (wikipedia-en)"
         ]
+      },
+      {
+        "title": "Your Name",
+        "year": "2016",
+        "action": "rejected",
+        "reason": "Asset gate rejected: imdb: poster reference image is too large; wikipedia 265x376 ref (quality 58): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "imdb: poster reference image is too large; wikipedia 265x376 ref (quality 58): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "27q1kdb3sNY",
+        "movieVideoId": "OB-hKC-mRbs"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1659,61 +1671,6 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Your Name",
-      "year": "",
-      "description": "",
-      "language": "Japanese",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Your Name",
-      "year": "2016",
-      "description": "Your Name (Japanese: 君の名は。, Hepburn: Kimi no Na wa; lit. 'Your Name is...') is a 2016 Japanese animated romantic fantasy film written, directed, shot, and edited by Makoto Shinkai. It follows high school students Taki Tachibana and Mitsuha Miyamizu, who suddenly begin to swap bodies despite never having met, creating…",
-      "language": "Japanese",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Makoto Shinkai"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Your Name",
-      "year": "2016",
-      "runtimeMinutes": 107,
-      "director": "Makoto Shinkai",
-      "overview": "Your Name (Japanese: 君の名は。, Hepburn: Kimi no Na wa; lit. 'Your Name is...') is a 2016 Japanese animated romantic fantasy film written, directed, shot, and edited by Makoto Shinkai. It follows high school students Taki Tachibana and Mitsuha Miyamizu, who suddenly begin to swap bodies despite never having met, creating…",
-      "language": "Japanese",
-      "url": "https://en.wikipedia.org/wiki/Your_Name",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/0/0b/Your_Name_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "27q1kdb3sNY",
-        "title": "Your Name (Japanese) - Coming Soon Trailer",
-        "channel": "Crunchyroll Store Australia",
-        "durationSeconds": 96,
-        "score": 105
-      },
-      "description": "Tell me your name!\n\nMitsuha and Taki are two total strangers living completely different lives. But when Mitsuha makes a wish to leave her mountain town for the bustling city of Tokyo, they become connected in a bizarre way. She dreams she is a boy living in Tokyo while Taki dreams he is a girl from a rural town he's never been to. \n\nWhat does their newfound connection mean? And how will it bring them together?\n\nYour Name is coming to DVD, Blu-Ray and Digital November 8!\n\nPreorder your copy now:"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "OB-hKC-mRbs",
-        "title": "Your Name Full movie hindi dubbed | Anime movie | #anime #yourname",
-        "channel": "Anime world lndia ",
-        "durationSeconds": 6381,
-        "score": 90
-      },
-      "minutes": 106
-    },
-    "itemId": "up-mydv6uhvqivh76-your-name"
-  },
+  "pending": null,
   "phase": "candidates"
 }
