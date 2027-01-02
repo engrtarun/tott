@@ -1,24 +1,23 @@
 {
-  "lastTickAt": "2027-01-02T06:04:46.492Z",
-  "lastOkAt": "2027-01-02T04:31:01.597Z",
-  "lastTickOk": false,
+  "lastTickAt": "2027-01-02T06:33:23.979Z",
+  "lastOkAt": "2027-01-02T06:33:23.979Z",
+  "lastTickOk": true,
   "lastSource": "cloudflare-cron",
   "lastTrigger": "tick",
-  "lastDurationMs": 230855,
+  "lastDurationMs": 148355,
   "lastTasks": [
     {
       "name": "publish",
       "ok": true,
-      "durationMs": 844,
+      "durationMs": 885,
       "note": "published 0, failed 0, status ok"
     },
     {
       "name": "prepare",
-      "ok": false,
-      "durationMs": 230011,
-      "note": "job mye0jq8x-aqg2sv",
-      "error": "paused at step 13 (will resume next tick): timeout after 90000ms"
+      "ok": true,
+      "durationMs": 147470,
+      "note": "budget reached at 40 step(s); 0/3 verified, 13 candidate(s) left"
     }
   ],
-  "updatedAt": "2027-01-02T06:04:46.492Z"
+  "updatedAt": "2027-01-02T06:33:23.979Z"
 }
