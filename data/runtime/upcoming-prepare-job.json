@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T04:01:08.155Z",
-  "expiresAt": "2027-01-02T04:21:08.155Z",
+  "updatedAt": "2027-01-02T04:01:10.922Z",
+  "expiresAt": "2027-01-02T04:21:10.922Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 72,
       "accepted": 5,
-      "rejected": 51,
+      "rejected": 52,
       "published": 0,
       "failed": 0
     },
@@ -558,20 +558,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"South Psycho Thriller\" (2025) on Wikipedia"
         ]
+      },
+      {
+        "title": "LUCKY MAN South Indian Comedy Drama",
+        "year": "2026",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"LUCKY MAN South Indian Comedy Drama\" (2026) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"LUCKY MAN South Indian Comedy Drama\" (2026) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "LUCKY MAN South Indian Comedy Drama",
-      "year": "2026",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Sarrainodu ( ULTRA )",
       "year": "",
@@ -1678,7 +1678,8 @@
     "inkheart",
     "theforbiddenkingdom",
     "policewala",
-    "southpsychothriller"
+    "southpsychothriller",
+    "luckymansouthindiancomedydrama"
   ],
   "accepted": [
     {
