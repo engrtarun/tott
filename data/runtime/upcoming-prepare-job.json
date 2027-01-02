@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T08:45:57.056Z",
   "now": "2027-01-02T08:45:57.056Z",
-  "updatedAt": "2027-01-02T08:47:06.053Z",
-  "expiresAt": "2027-01-02T09:07:06.053Z",
+  "updatedAt": "2027-01-02T08:47:09.457Z",
+  "expiresAt": "2027-01-02T09:07:09.457Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 2,
   "wantFromModel": 10,
@@ -1294,7 +1294,7 @@
       "director": "K. S. Rohit",
       "stars": "Saif Ali Khan, Madhuri Dixit"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Hum Tumhare Hain Sanam",
       "year": "2002",
@@ -1329,7 +1329,19 @@
         "score": 110
       },
       "description": "Stream & watch back to back Full Movies only on Eros Now - https://goo.gl/GfuYux\n\nFor more love movies click here: http://bit.ly/BollywoodsSeasonOfLove\n\nWatch the official trailer of Hum Tumhare Hai Sanam.\n\nFilm – Hum Tumhare Hain Sanam\nMusic – Nadeem-Shravan, Daboo Malik, Bappi Lahiri & Sajid-Wajid\nActor –  Shahrukh Khan, Salman Khan, Madhuri Dixit & Atul Agnihotri\nProduced by – K. C. Bokadia\nDirected by - K. S. Adhiyaman \n\nFor Mobile Downloads Click: http://m.erosnow.com\n\nTo watch more log on "
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "gGRCPkv4A0o",
+        "title": "Hum Tumhare Hain Sanam | Salman Khan, Shah Rukh Khan, Madhuri, Aishwarya | Full Movie (HD) 🥰💘",
+        "channel": "Shemaroo",
+        "durationSeconds": 10025,
+        "score": 100
+      },
+      "minutes": 167
+    },
+    "itemId": "up-mye6fxkw01rrh3-hum-tumhare-hain-sanam"
   },
   "phase": "candidates",
   "posterFallbackUsed": true
