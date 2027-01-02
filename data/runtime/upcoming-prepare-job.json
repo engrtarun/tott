@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T08:45:57.056Z",
   "now": "2027-01-02T08:45:57.056Z",
-  "updatedAt": "2027-01-02T08:46:39.524Z",
-  "expiresAt": "2027-01-02T09:06:39.524Z",
+  "updatedAt": "2027-01-02T08:47:06.053Z",
+  "expiresAt": "2027-01-02T09:07:06.053Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 2,
   "wantFromModel": 10,
@@ -55,17 +55,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Hum Tumhare Hain Sanam",
-      "year": "2002",
-      "description": "Two childhood friends reunite as adults, discovering love amidst family expectations and misunderstandings.",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "720p",
-      "tags": [],
-      "director": "K. S. Rohit",
-      "stars": "Saif Ali Khan, Madhuri Dixit"
-    },
     {
       "title": "Maqbool",
       "year": "2003",
@@ -983,7 +972,8 @@
   ],
   "processedKeys": [
     "beta",
-    "khalnayak"
+    "khalnayak",
+    "humtumharehainsanam"
   ],
   "accepted": [
     {
@@ -1292,7 +1282,55 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Hum Tumhare Hain Sanam",
+      "year": "2002",
+      "description": "Two childhood friends reunite as adults, discovering love amidst family expectations and misunderstandings.",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "720p",
+      "tags": [],
+      "director": "K. S. Rohit",
+      "stars": "Saif Ali Khan, Madhuri Dixit"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Hum Tumhare Hain Sanam",
+      "year": "2002",
+      "description": "Hum Tumhare Hain Sanam (transl. I am yours, darling) is a 2002 Indian Hindi-language romantic drama film directed by K. S. Adhiyaman. The film stars Salman Khan, Shah Rukh Khan and Madhuri Dixit, with Aishwarya Rai in a guest appearance. Hum Tumhare Hain Sanam was delayed for six years as a result of production…",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "720p",
+      "tags": [],
+      "director": "K. S. Adhiyaman",
+      "stars": "Salman Khan Shah Rukh Khan Madhuri Dixit"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Hum Tumhare Hain Sanam",
+      "year": "2002",
+      "runtimeMinutes": 175,
+      "director": "K. S. Adhiyaman",
+      "stars": "Salman Khan Shah Rukh Khan Madhuri Dixit",
+      "overview": "Hum Tumhare Hain Sanam (transl. I am yours, darling) is a 2002 Indian Hindi-language romantic drama film directed by K. S. Adhiyaman. The film stars Salman Khan, Shah Rukh Khan and Madhuri Dixit, with Aishwarya Rai in a guest appearance. Hum Tumhare Hain Sanam was delayed for six years as a result of production issues.…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Hum_Tumhare_Hain_Sanam",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/73/Hum_Tumhare_Hain_Sanam.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "fZd8ks-7_D0",
+        "title": "Hum Tumhare Hain Sanam (Official Trailer) | Shahrukh Khan, Salman Khan & Madhuri Dixit",
+        "channel": "Eros Universe",
+        "durationSeconds": 129,
+        "score": 110
+      },
+      "description": "Stream & watch back to back Full Movies only on Eros Now - https://goo.gl/GfuYux\n\nFor more love movies click here: http://bit.ly/BollywoodsSeasonOfLove\n\nWatch the official trailer of Hum Tumhare Hai Sanam.\n\nFilm – Hum Tumhare Hain Sanam\nMusic – Nadeem-Shravan, Daboo Malik, Bappi Lahiri & Sajid-Wajid\nActor –  Shahrukh Khan, Salman Khan, Madhuri Dixit & Atul Agnihotri\nProduced by – K. C. Bokadia\nDirected by - K. S. Adhiyaman \n\nFor Mobile Downloads Click: http://m.erosnow.com\n\nTo watch more log on "
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
