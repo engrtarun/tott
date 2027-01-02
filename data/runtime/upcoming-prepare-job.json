@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:30:56.511Z",
   "now": "2027-01-02T06:30:56.511Z",
-  "updatedAt": "2027-01-02T06:32:18.475Z",
-  "expiresAt": "2027-01-02T06:52:18.475Z",
+  "updatedAt": "2027-01-02T06:32:22.081Z",
+  "expiresAt": "2027-01-02T06:52:22.081Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -25,7 +25,7 @@
       "requested": 3,
       "proposed": 27,
       "accepted": 0,
-      "rejected": 20,
+      "rejected": 21,
       "published": 0,
       "failed": 0
     },
@@ -245,20 +245,21 @@
           "trailer Po2bVhAo6qQ: metadata unavailable",
           "trailer YGf8j9Fxn4w: metadata unavailable"
         ]
+      },
+      {
+        "title": "Nil Battey Sannata",
+        "year": "2015",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer rGrhXaVyltc: metadata unavailable",
+        "failures": [
+          "trailer rGrhXaVyltc: metadata unavailable",
+          "trailer J8bJgs16X4Y: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Nil Battey Sannata",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Tu Hai Meri Kiran Latest",
       "year": "2026",
@@ -1236,7 +1237,8 @@
     "singhiskinng",
     "gumnaamthemystery",
     "force2",
-    "azhar"
+    "azhar",
+    "nilbatteysannata"
   ],
   "accepted": [],
   "usedVideoIds": [
