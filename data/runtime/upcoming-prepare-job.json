@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:30:56.511Z",
   "now": "2027-01-02T06:30:56.511Z",
-  "updatedAt": "2027-01-02T06:32:22.081Z",
-  "expiresAt": "2027-01-02T06:52:22.081Z",
+  "updatedAt": "2027-01-02T06:32:25.141Z",
+  "expiresAt": "2027-01-02T06:52:25.141Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -25,7 +25,7 @@
       "requested": 3,
       "proposed": 27,
       "accepted": 0,
-      "rejected": 21,
+      "rejected": 22,
       "published": 0,
       "failed": 0
     },
@@ -255,20 +255,20 @@
           "trailer rGrhXaVyltc: metadata unavailable",
           "trailer J8bJgs16X4Y: metadata unavailable"
         ]
+      },
+      {
+        "title": "Tu Hai Meri Kiran Latest",
+        "year": "2026",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Tu Hai Meri Kiran Latest\" (2026) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Tu Hai Meri Kiran Latest\" (2026) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Tu Hai Meri Kiran Latest",
-      "year": "2026",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Force 2016",
       "year": "2016",
@@ -1238,7 +1238,8 @@
     "gumnaamthemystery",
     "force2",
     "azhar",
-    "nilbatteysannata"
+    "nilbatteysannata",
+    "tuhaimerikiranlatest"
   ],
   "accepted": [],
   "usedVideoIds": [
