@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:47:08.913Z",
-  "expiresAt": "2027-01-02T04:07:08.913Z",
+  "updatedAt": "2027-01-02T03:47:11.010Z",
+  "expiresAt": "2027-01-02T04:07:11.010Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -23,7 +23,7 @@
     "status": "error",
     "summary": {
       "requested": 8,
-      "proposed": 40,
+      "proposed": 72,
       "accepted": 5,
       "rejected": 35,
       "published": 0,
@@ -414,8 +414,299 @@
     ],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [],
-  "proposedCount": 40,
+  "candidates": [
+    {
+      "title": "2012 : Doomsday",
+      "year": "2012",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Rampage",
+      "year": "2026",
+      "description": "",
+      "language": "English",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Hollywood"
+      ]
+    },
+    {
+      "title": "My Classmate My Crush",
+      "year": "",
+      "description": "",
+      "language": "Chinese",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Hello",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Hot Spot",
+      "year": "2024",
+      "description": "",
+      "language": "Tamil",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Yuvvraaj",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Tamil Dubb",
+      "year": "",
+      "description": "",
+      "language": "Tamil",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Salman Khan Hello 2008",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "The Super Khiladi (Brindavanam)",
+      "year": "",
+      "description": "",
+      "language": "Telugu",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Jodhaa Akbar",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Eko",
+      "year": "2025",
+      "description": "",
+      "language": "Malayalam",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Tiger Shroff Action A FLYING JATT 2016",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Inkheart",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "THE Forbidden Kingdom 🐻",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Policewala",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "South Psycho Thriller",
+      "year": "2025",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "LUCKY MAN South Indian Comedy Drama",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Sarrainodu ( ULTRA )",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Srinivasa Kalyanam",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Extra Ordinary Man",
+      "year": "2025",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Ramam Raghavam New Release South",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Ravanasura Latest",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Nani New South",
+      "year": "2025",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Dumdaar Khiladi 2",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Bromance",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Purusha Pretham",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Pradhama Drishtya Kuttakar",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Asthra",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Varshangalkku Shesham",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Churuli",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Bougainvillea",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Anbil Avan",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    }
+  ],
+  "proposedCount": 72,
   "historyKeys": [
     "dil",
     "alone",
@@ -1293,7 +1584,41 @@
     "odela3",
     "immortal",
     "alluarjunpoojahegdesuperhitromantic",
-    "ipssathya"
+    "ipssathya",
+    "2012doomsday",
+    "hello",
+    "yuvvraaj",
+    "salmankhanhello2008",
+    "jodhaaakbar",
+    "tigershroffactionaflyingjatt2016",
+    "inkheart",
+    "rampage",
+    "myclassmatemycrush",
+    "theforbiddenkingdom",
+    "forbiddenkingdom",
+    "policewala",
+    "southpsychothriller",
+    "luckymansouthindiancomedydrama",
+    "sarrainoduultra",
+    "srinivasakalyanam",
+    "extraordinaryman",
+    "hotspot",
+    "ramamraghavamnewreleasesouth",
+    "tamildubb",
+    "ravanasuralatest",
+    "thesuperkhiladibrindavanam",
+    "superkhiladibrindavanam",
+    "naninewsouth",
+    "dumdaarkhiladi2",
+    "bromance",
+    "purushapretham",
+    "pradhamadrishtyakuttakar",
+    "asthra",
+    "varshangalkkushesham",
+    "churuli",
+    "bougainvillea",
+    "anbilavan",
+    "eko"
   ],
   "processedKeys": [
     "kahonaapyaarhai",
@@ -1840,10 +2165,10 @@
     "5LMIo1g-sQs",
     "lyfOzaFiptE"
   ],
-  "discoveryRounds": 1,
+  "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
   "pending": null,
-  "phase": "discover",
+  "phase": "candidates",
   "posterFallbackUsed": true
 }
