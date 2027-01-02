@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:00:56.481Z",
   "now": "2027-01-02T06:00:56.481Z",
-  "updatedAt": "2027-01-02T06:02:35.977Z",
-  "expiresAt": "2027-01-02T06:22:35.977Z",
+  "updatedAt": "2027-01-02T06:02:54.700Z",
+  "expiresAt": "2027-01-02T06:22:54.700Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -25,7 +25,7 @@
       "requested": 3,
       "proposed": 0,
       "accepted": 0,
-      "rejected": 3,
+      "rejected": 4,
       "published": 0,
       "failed": 0
     },
@@ -66,6 +66,18 @@
           "movie GCzG6-fUHdE: upload title has no explicit Full Movie marker; runtime 122m is 68% of the verified 179m film runtime; match score 60 is below the 65 threshold"
         ],
         "trailerVideoId": "KmPvEh4O4tE"
+      },
+      {
+        "title": "Maine Dil Tujhko Diya",
+        "year": "2002",
+        "action": "rejected",
+        "reason": "Asset gate rejected: imdb 345x475 ref (quality 59): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 429: Too Many Requests\n); wikipedia 269x370 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 429: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "imdb 345x475 ref (quality 59): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 429: Too Many Requests\n); wikipedia 269x370 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 429: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "7ms3L_L2yzM",
+        "movieVideoId": "KXUZUkxuza0"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1206,66 +1218,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Maine Dil Tujhko Diya",
-      "year": "2002",
-      "description": "A small-town boy moves to the city, confronting love, ambition, and family expectations.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [],
-      "director": "K. Ravi Shankar",
-      "stars": "Mithun Chakraborty, Raveena Tandon"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Maine Dil Tujhko Diya",
-      "year": "2002",
-      "description": "Maine Dil Tujhko Diya (English: I gave my heart to you) is a 2002 Indian Hindi-language romantic action film, directed, produced, written by and starring Sohail Khan, who makes his acting debut along with another debutante, Sameera Reddy. The film also features Sanjay Dutt, Kabir Bedi and Dalip Tahil in supporting…",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Sohail Khan",
-      "stars": "Sohail Khan"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Maine Dil Tujhko Diya",
-      "year": "2002",
-      "runtimeMinutes": 159,
-      "director": "Sohail Khan",
-      "stars": "Sohail Khan",
-      "overview": "Maine Dil Tujhko Diya (English: I gave my heart to you) is a 2002 Indian Hindi-language romantic action film, directed, produced, written by and starring Sohail Khan, who makes his acting debut along with another debutante, Sameera Reddy. The film also features Sanjay Dutt, Kabir Bedi and Dalip Tahil in supporting…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Maine_Dil_Tujhko_Diya",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/82/Maine_Dil_Tujhko_Diya.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "7ms3L_L2yzM",
-        "title": "Maine Dil Tujhko Diya trailer",
-        "channel": "Adenkcollections",
-        "durationSeconds": 219,
-        "score": 105
-      },
-      "description": "ADENKcollections"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "KXUZUkxuza0",
-        "title": "Maine Dil Tujhko Diya (Eng Subs) Hindi Full Movie - Sohail Khan, Sanjay Dutt, Sameera Reddy",
-        "channel": "Shemaroo Movies",
-        "durationSeconds": 9866,
-        "score": 100
-      },
-      "minutes": 164
-    },
-    "itemId": "up-mye0jq8xaqg2sv-maine-dil-tujhko-diya"
-  },
-  "phase": "candidates"
+  "pending": null,
+  "phase": "discover"
 }
