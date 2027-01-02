@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:32:10.334Z",
-  "expiresAt": "2027-01-02T03:52:10.334Z",
+  "updatedAt": "2027-01-02T03:32:33.474Z",
+  "expiresAt": "2027-01-02T03:52:33.474Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 0,
       "accepted": 1,
-      "rejected": 5,
+      "rejected": 6,
       "published": 0,
       "failed": 0
     },
@@ -110,22 +110,20 @@
         ],
         "trailerVideoId": "BdhPleFcEJ0",
         "movieVideoId": "Z3lgDZ-latI"
+      },
+      {
+        "title": "Mera Gaon Mera Desh",
+        "year": "1991",
+        "action": "rejected",
+        "reason": "Web check failed: release year mismatch: planner said 1991, web says 1971 (wikipedia-en)",
+        "failures": [
+          "release year mismatch: planner said 1991, web says 1971 (wikipedia-en)"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Mera Gaon Mera Desh",
-      "year": "1991",
-      "description": "A village hero battles a ruthless gangster to protect his community and uphold justice.",
-      "language": "Hindi",
-      "genre": "Action",
-      "quality": "720p",
-      "tags": [],
-      "director": "Raj Khosla",
-      "stars": "Sunny Deol, Meenakshi Sheshadri"
-    },
     {
       "title": "Hum Dil De Chuke Sanam",
       "year": "1999",
@@ -990,7 +988,8 @@
     "dilchahtahai",
     "gladiator",
     "kabhihaankabhinaa",
-    "diltopagalhai"
+    "diltopagalhai",
+    "meragaonmeradesh"
   ],
   "accepted": [
     {
