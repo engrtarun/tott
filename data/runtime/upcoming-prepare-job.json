@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:30:56.511Z",
   "now": "2027-01-02T06:30:56.511Z",
-  "updatedAt": "2027-01-02T06:33:04.082Z",
-  "expiresAt": "2027-01-02T06:53:04.082Z",
+  "updatedAt": "2027-01-02T06:33:07.539Z",
+  "expiresAt": "2027-01-02T06:53:07.539Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -25,7 +25,7 @@
       "requested": 3,
       "proposed": 49,
       "accepted": 0,
-      "rejected": 31,
+      "rejected": 32,
       "published": 0,
       "failed": 0
     },
@@ -351,20 +351,23 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Crazy Buddha\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Delhi-6",
+        "year": "2009",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer rahLN2TUAqc: metadata unavailable",
+        "failures": [
+          "trailer rahLN2TUAqc: metadata unavailable",
+          "trailer hMRBpIse3ZI: metadata unavailable",
+          "trailer yC4pYEFufZ0: metadata unavailable",
+          "trailer smygaMULedc: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Delhi-6",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "MY EX IS MY Boss💞【",
       "year": "",
@@ -1475,7 +1478,8 @@
     "matrukibijleekamandola",
     "newchinesedramain",
     "paathshaala",
-    "crazybuddha"
+    "crazybuddha",
+    "delhi6"
   ],
   "accepted": [],
   "usedVideoIds": [
