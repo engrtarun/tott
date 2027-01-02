@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:46:20.664Z",
-  "expiresAt": "2027-01-02T04:06:20.664Z",
+  "updatedAt": "2027-01-02T03:46:23.909Z",
+  "expiresAt": "2027-01-02T04:06:23.909Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 40,
       "accepted": 4,
-      "rejected": 21,
+      "rejected": 22,
       "published": 0,
       "failed": 0
     },
@@ -285,20 +285,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Avatar 3\" (2025) on Wikipedia"
         ]
+      },
+      {
+        "title": "Ok Tara",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Ok Tara\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Ok Tara\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Ok Tara",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Kill",
       "year": "2026",
@@ -1331,7 +1330,8 @@
     "अलीगढ़aligarh",
     "jimmyshergill",
     "madaari2016thriller",
-    "avatar3"
+    "avatar3",
+    "oktara"
   ],
   "accepted": [
     {
