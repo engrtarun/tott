@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:30:56.511Z",
   "now": "2027-01-02T06:30:56.511Z",
-  "updatedAt": "2027-01-02T06:46:14.362Z",
-  "expiresAt": "2027-01-02T07:06:14.362Z",
+  "updatedAt": "2027-01-02T06:46:18.678Z",
+  "expiresAt": "2027-01-02T07:06:18.678Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -25,7 +25,7 @@
       "requested": 3,
       "proposed": 49,
       "accepted": 0,
-      "rejected": 40,
+      "rejected": 41,
       "published": 0,
       "failed": 0
     },
@@ -438,20 +438,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"3 Bahadur 2025 Animation New\" (2025) on Wikipedia"
         ]
+      },
+      {
+        "title": "Demon Slayer: Infinity Castle FINAL PART 🔥",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Demon Slayer: Infinity Castle FINAL PART 🔥\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Demon Slayer: Infinity Castle FINAL PART 🔥\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Demon Slayer: Infinity Castle FINAL PART 🔥",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Kill",
       "year": "2026",
@@ -1490,7 +1489,8 @@
     "tokyorevengersseason1",
     "3d",
     "robinsoncrusoe22026",
-    "3bahadur2025animationnew"
+    "3bahadur2025animationnew",
+    "demonslayerinfinitycastlefinalpart"
   ],
   "accepted": [],
   "usedVideoIds": [
