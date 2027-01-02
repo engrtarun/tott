@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:32:38.449Z",
-  "expiresAt": "2027-01-02T03:52:38.449Z",
+  "updatedAt": "2027-01-02T03:32:40.455Z",
+  "expiresAt": "2027-01-02T03:52:40.455Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 8,
       "proposed": 0,
-      "accepted": 1,
+      "accepted": 2,
       "rejected": 6,
       "published": 0,
       "failed": 0
@@ -119,6 +119,15 @@
         "failures": [
           "release year mismatch: planner said 1991, web says 1971 (wikipedia-en)"
         ]
+      },
+      {
+        "title": "Hum Dil De Chuke Sanam",
+        "year": "1999",
+        "action": "scheduled",
+        "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 115) and free/embeddable full movie (189m, score 100)",
+        "poster": "/api/artwork/posters/up-mydv6uhvqivh76-hum-dil-de-chuke-sanam.jpg",
+        "trailerVideoId": "woc3b6Leszs",
+        "movieVideoId": "n3YwHhKVYAM"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1031,6 +1040,57 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-mydv6uhvqivh76-hum-dil-de-chuke-sanam",
+      "title": "Hum Dil De Chuke Sanam",
+      "year": "1999",
+      "description": "Hum Dil De Chuke Sanam, released internationally as Straight From the Heart, is a 1999 Indian Hindi-language romantic drama musical film directed, co-written, and produced by Sanjay Leela Bhansali. The film stars Salman Khan, Ajay Devgn, and Aishwarya Rai. Based on Jhaverchand Meghani's play Shetal ne Kathe, the film…",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Sanjay Leela Bhansali",
+      "stars": "Salman Khan Ajay Devgn Aishwarya Rai",
+      "poster": "/api/artwork/posters/up-mydv6uhvqivh76-hum-dil-de-chuke-sanam.jpg",
+      "trailerVideoId": "woc3b6Leszs",
+      "movieVideoId": "n3YwHhKVYAM",
+      "publishAt": "2027-01-03T02:30:00.000Z",
+      "preparedAt": "2027-01-02T03:30:57.379Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mydv6uhvqivh76-hum-dil-de-chuke-sanam.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (264x376)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/2/2f/Hum_Dil_De_Chuke_Sanam.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "woc3b6Leszs",
+          "title": "HUM DIL DE CHUKE SANAM - Hindi Trailer | Salman Khan, Aishwarya Rai, Ajay Devgan | Bollywood Movie",
+          "channel": "Grand Master Movies",
+          "durationSeconds": 183,
+          "score": 115
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "n3YwHhKVYAM",
+          "title": "Hum Dil De Chuke Sanam(1999) Full Movie in 8K/4K Ultra HD | Salman Khan | Aishwarya Rai | Ajay Devgn",
+          "channel": "Eros Universe",
+          "durationSeconds": 11314,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1269,71 +1329,13 @@
     "PWuJ5-WiEgY",
     "nF4GwAJlg9Y",
     "wSWbyKC2PcY",
-    "Uy5YFZPyeD8"
+    "Uy5YFZPyeD8",
+    "woc3b6Leszs",
+    "n3YwHhKVYAM"
   ],
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Hum Dil De Chuke Sanam",
-      "year": "1999",
-      "description": "A love triangle unfolds when a man must choose between his childhood sweetheart and a passionate newcomer.",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Sanjay Leela Bhansali",
-      "stars": "Aamir Khan, Ajay Devgn, Manisha Koirala"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Hum Dil De Chuke Sanam",
-      "year": "1999",
-      "description": "Hum Dil De Chuke Sanam, released internationally as Straight From the Heart, is a 1999 Indian Hindi-language romantic drama musical film directed, co-written, and produced by Sanjay Leela Bhansali. The film stars Salman Khan, Ajay Devgn, and Aishwarya Rai. Based on Jhaverchand Meghani's play Shetal ne Kathe, the film…",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Sanjay Leela Bhansali",
-      "stars": "Salman Khan Ajay Devgn Aishwarya Rai"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Hum Dil De Chuke Sanam",
-      "year": "1999",
-      "runtimeMinutes": 188,
-      "director": "Sanjay Leela Bhansali",
-      "stars": "Salman Khan Ajay Devgn Aishwarya Rai",
-      "overview": "Hum Dil De Chuke Sanam, released internationally as Straight From the Heart, is a 1999 Indian Hindi-language romantic drama musical film directed, co-written, and produced by Sanjay Leela Bhansali. The film stars Salman Khan, Ajay Devgn, and Aishwarya Rai. Based on Jhaverchand Meghani's play Shetal ne Kathe, the film…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Hum_Dil_De_Chuke_Sanam",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/2f/Hum_Dil_De_Chuke_Sanam.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "woc3b6Leszs",
-        "title": "HUM DIL DE CHUKE SANAM - Hindi Trailer | Salman Khan, Aishwarya Rai, Ajay Devgan | Bollywood Movie",
-        "channel": "Grand Master Movies",
-        "durationSeconds": 183,
-        "score": 115
-      },
-      "description": "Presenting Hindi Trailer of Superhit Blockbuster Bollywood Romantic Movie (Full Hindi Movie, हिंदी कॉमेडी मूवी, बॉलीवुड मूवी) \"HUM DIL DE CHUKE SANAM हम दिल दे चुके सनम (1999)\" Starring Salman Khan, Ajay Devgan, Aishwarya Rai, Vikram Gokhale, Smita Jayakar, Rekha Rao, Rajeev Verma, Kenneth Desai, Ghanshyam Nayak, Vinay Pathak & Sheeba Chaddha. Exclusively on  @GrandMasterMoviesOfficial \n\nSubscribe To  @GrandMasterMoviesOfficial For Our New Movie Release Notification.\nhttps://bit.ly/GrandMasterMo"
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "n3YwHhKVYAM",
-        "title": "Hum Dil De Chuke Sanam(1999) Full Movie in 8K/4K Ultra HD | Salman Khan | Aishwarya Rai | Ajay Devgn",
-        "channel": "Eros Universe",
-        "durationSeconds": 11314,
-        "score": 100
-      },
-      "minutes": 189
-    },
-    "itemId": "up-mydv6uhvqivh76-hum-dil-de-chuke-sanam"
-  },
-  "phase": "candidates"
+  "pending": null,
+  "phase": "discover"
 }
