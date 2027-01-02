@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:33:22.901Z",
-  "expiresAt": "2027-01-02T03:53:22.901Z",
+  "updatedAt": "2027-01-02T03:33:35.988Z",
+  "expiresAt": "2027-01-02T03:53:35.988Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -187,15 +187,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "DO Knot Disturb",
-      "year": "2009",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Vengeful",
       "year": "",
@@ -1322,7 +1313,8 @@
     "thewhitelotus",
     "blue",
     "reddragon",
-    "yourname"
+    "yourname",
+    "doknotdisturb"
   ],
   "accepted": [
     {
@@ -1671,6 +1663,49 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "DO Knot Disturb",
+      "year": "2009",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "DO Knot Disturb",
+      "year": "2009",
+      "description": "Do Knot Disturb is a 2009 Indian comedy film directed by David Dhawan. The film is a remake of the 2006 French film The Valet (French: La Doublure). The film stars Govinda, Riteish Deshmukh, Lara Dutta, Sushmita Sen, Ranvir Shorey, Sohail Khan and Rajpal Yadav. It was released on 2 October 2009, and received generally…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "David Dhawan"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Do Knot Disturb",
+      "year": "2009",
+      "runtimeMinutes": 126,
+      "director": "David Dhawan",
+      "overview": "Do Knot Disturb is a 2009 Indian comedy film directed by David Dhawan. The film is a remake of the 2006 French film The Valet (French: La Doublure). The film stars Govinda, Riteish Deshmukh, Lara Dutta, Sushmita Sen, Ranvir Shorey, Sohail Khan and Rajpal Yadav. It was released on 2 October 2009, and received generally…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Do_Knot_Disturb",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/b/b3/Do_Knot_Disturb.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "pBdUqqPdv2A",
+        "title": "Do Knot Disturb 2009 Hindi Movie Trailer",
+        "channel": "dostanagirl1",
+        "durationSeconds": 121,
+        "score": 115
+      },
+      "description": "Starring:Govinda, Ritesh, Lara Dutta, Susmita Sen, David Dhawan, Sohail Khan \nFilm : Do Knot Disturb"
+    }
+  },
   "phase": "candidates"
 }
