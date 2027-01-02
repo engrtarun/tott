@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:30:56.511Z",
   "now": "2027-01-02T06:30:56.511Z",
-  "updatedAt": "2027-01-02T06:46:05.094Z",
-  "expiresAt": "2027-01-02T07:06:05.094Z",
+  "updatedAt": "2027-01-02T06:46:10.173Z",
+  "expiresAt": "2027-01-02T07:06:10.173Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -25,7 +25,7 @@
       "requested": 3,
       "proposed": 49,
       "accepted": 0,
-      "rejected": 38,
+      "rejected": 39,
       "published": 0,
       "failed": 0
     },
@@ -420,20 +420,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"3D\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Robinson Crusoe 2 2026",
+        "year": "2026",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Robinson Crusoe 2 2026\" (2026) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Robinson Crusoe 2 2026\" (2026) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Robinson Crusoe 2 2026",
-      "year": "2026",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "3 Bahadur 2025 Animation New",
       "year": "2025",
@@ -1488,7 +1488,8 @@
     "therealdhoom",
     "piku",
     "tokyorevengersseason1",
-    "3d"
+    "3d",
+    "robinsoncrusoe22026"
   ],
   "accepted": [],
   "usedVideoIds": [
