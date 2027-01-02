@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:47:01.329Z",
-  "expiresAt": "2027-01-02T04:07:01.329Z",
+  "updatedAt": "2027-01-02T03:47:06.442Z",
+  "expiresAt": "2027-01-02T04:07:06.442Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 40,
       "accepted": 5,
-      "rejected": 33,
+      "rejected": 34,
       "published": 0,
       "failed": 0
     },
@@ -394,20 +394,19 @@
         "poster": "/api/artwork/posters/up-mydv6uhvqivh76-immortal.jpg",
         "trailerVideoId": "5LMIo1g-sQs",
         "movieVideoId": "lyfOzaFiptE"
+      },
+      {
+        "title": "Allu Arjun Pooja Hegde Superhit Romantic",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Allu Arjun Pooja Hegde Superhit Romantic\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Allu Arjun Pooja Hegde Superhit Romantic\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Allu Arjun Pooja Hegde Superhit Romantic",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "IPS Sathya",
       "year": "",
@@ -1336,7 +1335,8 @@
     "balaramasouthactionmovies",
     "rowdyrajkumar",
     "odela3",
-    "immortal"
+    "immortal",
+    "alluarjunpoojahegdesuperhitromantic"
   ],
   "accepted": [
     {
