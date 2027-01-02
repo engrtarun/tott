@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:30:56.511Z",
   "now": "2027-01-02T06:30:56.511Z",
-  "updatedAt": "2027-01-02T06:32:27.808Z",
-  "expiresAt": "2027-01-02T06:52:27.808Z",
+  "updatedAt": "2027-01-02T06:32:31.910Z",
+  "expiresAt": "2027-01-02T06:52:31.910Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -25,7 +25,7 @@
       "requested": 3,
       "proposed": 27,
       "accepted": 0,
-      "rejected": 23,
+      "rejected": 24,
       "published": 0,
       "failed": 0
     },
@@ -273,20 +273,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Force 2016\" (2016) on Wikipedia"
         ]
+      },
+      {
+        "title": "Avatar 3",
+        "year": "2025",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Avatar 3\" (2025) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Avatar 3\" (2025) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Avatar 3",
-      "year": "2025",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Inkheart",
       "year": "2026",
@@ -1240,7 +1240,8 @@
     "azhar",
     "nilbatteysannata",
     "tuhaimerikiranlatest",
-    "force2016"
+    "force2016",
+    "avatar3"
   ],
   "accepted": [],
   "usedVideoIds": [
