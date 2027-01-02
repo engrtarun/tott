@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T06:47:35.339Z",
+  "updatedAt": "2027-01-02T08:47:37.605Z",
   "settings": {
     "autoPrepare": true,
     "autoPublish": true,
@@ -6569,9 +6569,164 @@
           "score": 92
         }
       }
+    },
+    {
+      "id": "up-mye6fxkw01rrh3-khalnayak",
+      "title": "Khalnayak",
+      "year": "1993",
+      "description": "Khal Nayak (transl. Villain) is a 1993 Indian Hindi-language action crime film written, directed, and produced by Subhash Ghai under his banner Mukta Arts Ltd. It stars Sanjay Dutt, Madhuri Dixit, and Jackie Shroff in the lead roles. The film follows the escape and attempted recapture of criminal Ballu (Dutt) by…",
+      "language": "Hindi",
+      "genre": "Action",
+      "quality": "720p",
+      "tags": [],
+      "director": "Subhash Ghai",
+      "stars": "Sanjay Dutt Madhuri Dixit Jackie Shroff",
+      "poster": "/api/artwork/posters/up-mye6fxkw01rrh3-khalnayak.jpg",
+      "trailerVideoId": "oaTU5lt7Qt0",
+      "movieVideoId": "-T3CySDnAL8",
+      "publishAt": "2027-01-03T02:30:00.000Z",
+      "preparedAt": "2027-01-02T08:45:57.056Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mye6fxkw01rrh3-khalnayak.jpg",
+          "source": "imdb",
+          "note": "official imdb 640x960 portrait poster (quality 77/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 640,
+          "height": 960,
+          "reference": "https://m.media-amazon.com/images/M/MV5BODYxMDQ3OWYtYzZkNC00ZDk2LTlkMTctOTk0ZWMwZWQ3ZTIwXkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "oaTU5lt7Qt0",
+          "title": "Khalnayak Movie | Official Trailer | Sanjay Dutt | Madhuri Dixit | Jackie Shroff | Full Hd",
+          "channel": "Filmy Old Is Gold",
+          "durationSeconds": 74,
+          "score": 120
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "-T3CySDnAL8",
+          "title": "KHALNAYAK 1993 Action Full Movie 4K | SANJAY DUTT BLOCKBUSTER  | Madhuri Dixit, Jackie Shroff",
+          "channel": "Ultra 4K Movies",
+          "durationSeconds": 10222,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-mye6fxkw01rrh3-hum-tumhare-hain-sanam",
+      "title": "Hum Tumhare Hain Sanam",
+      "year": "2002",
+      "description": "Hum Tumhare Hain Sanam (transl. I am yours, darling) is a 2002 Indian Hindi-language romantic drama film directed by K. S. Adhiyaman. The film stars Salman Khan, Shah Rukh Khan and Madhuri Dixit, with Aishwarya Rai in a guest appearance. Hum Tumhare Hain Sanam was delayed for six years as a result of production…",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "720p",
+      "tags": [],
+      "director": "K. S. Adhiyaman",
+      "stars": "Salman Khan Shah Rukh Khan Madhuri Dixit",
+      "poster": "/api/artwork/posters/up-mye6fxkw01rrh3-hum-tumhare-hain-sanam.jpg",
+      "trailerVideoId": "fZd8ks-7_D0",
+      "movieVideoId": "gGRCPkv4A0o",
+      "publishAt": "2027-01-03T02:30:00.000Z",
+      "preparedAt": "2027-01-02T08:45:57.056Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mye6fxkw01rrh3-hum-tumhare-hain-sanam.jpg",
+          "source": "imdb",
+          "note": "official imdb 1039x1500 portrait poster (quality 82/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 1039,
+          "height": 1500,
+          "reference": "https://m.media-amazon.com/images/M/MV5BMGM3YjdkZjAtZjZmYS00YzVjLWE4ZTMtMmI1M2YzYzFiN2EwXkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "fZd8ks-7_D0",
+          "title": "Hum Tumhare Hain Sanam (Official Trailer) | Shahrukh Khan, Salman Khan & Madhuri Dixit",
+          "channel": "Eros Universe",
+          "durationSeconds": 129,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "gGRCPkv4A0o",
+          "title": "Hum Tumhare Hain Sanam | Salman Khan, Shah Rukh Khan, Madhuri, Aishwarya | Full Movie (HD) 🥰💘",
+          "channel": "Shemaroo",
+          "durationSeconds": 10025,
+          "score": 100
+        }
+      }
     }
   ],
   "runs": [
+    {
+      "id": "mye6fxkw-moux5s",
+      "kind": "prepare",
+      "startedAt": "2027-01-02T08:45:57.056Z",
+      "finishedAt": "2027-01-02T08:47:35.625Z",
+      "trigger": "cron",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "targetPublishAt": "2027-01-03T02:30:00.000Z",
+      "status": "ok",
+      "summary": {
+        "requested": 2,
+        "proposed": 5,
+        "accepted": 2,
+        "rejected": 1,
+        "published": 0,
+        "failed": 0
+      },
+      "items": [
+        {
+          "title": "Beta",
+          "year": "1992",
+          "action": "rejected",
+          "reason": "Asset gate rejected: imdb 439x587 ref (quality 58): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; wikipedia 235x313 ref (quality 41): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen b",
+          "trailerVideoId": "MdcXjbtH9kg",
+          "movieVideoId": "HgyPdfU7Cfk",
+          "failures": [
+            "imdb 439x587 ref (quality 58): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; wikipedia 235x313 ref (quality 41): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam",
+            "poster URL is missing or not a safe https/local path"
+          ]
+        },
+        {
+          "title": "Khalnayak",
+          "year": "1993",
+          "action": "scheduled",
+          "reason": "Verified official portrait fallback poster (imdb 640x960), trailer (score 120) and free/embeddable full movie (170m, score 100)",
+          "poster": "/api/artwork/posters/up-mye6fxkw01rrh3-khalnayak.jpg",
+          "trailerVideoId": "oaTU5lt7Qt0",
+          "movieVideoId": "-T3CySDnAL8"
+        },
+        {
+          "title": "Hum Tumhare Hain Sanam",
+          "year": "2002",
+          "action": "scheduled",
+          "reason": "Verified official portrait fallback poster (imdb 1039x1500), trailer (score 110) and free/embeddable full movie (167m, score 100)",
+          "poster": "/api/artwork/posters/up-mye6fxkw01rrh3-hum-tumhare-hain-sanam.jpg",
+          "trailerVideoId": "fZd8ks-7_D0",
+          "movieVideoId": "gGRCPkv4A0o"
+        }
+      ]
+    },
     {
       "id": "mye1mb5r-ekmsw4",
       "kind": "prepare",
@@ -11178,279 +11333,6 @@
           "poster": "/api/artwork/posters/up-mxx2qia7ufzwpp-rustom.jpg",
           "trailerVideoId": "L83qMnbJ198",
           "movieVideoId": "jQ5R5KL7vXU"
-        }
-      ]
-    },
-    {
-      "id": "mxx2qia7-qvoovt",
-      "kind": "prepare",
-      "startedAt": "2026-12-21T09:30:06.991Z",
-      "finishedAt": "2026-12-21T09:41:51.590Z",
-      "trigger": "cron",
-      "provider": "groq",
-      "model": "openai/gpt-oss-20b",
-      "targetPublishAt": "2026-12-22T02:30:00.000Z",
-      "status": "ok",
-      "summary": {
-        "requested": 8,
-        "proposed": 47,
-        "accepted": 8,
-        "rejected": 34,
-        "published": 0,
-        "failed": 0
-      },
-      "items": [
-        {
-          "title": "Sholay",
-          "year": "1975",
-          "action": "rejected",
-          "reason": "Asset gate rejected: imdb 1000x1500 ref (quality 82): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; wikipedia 276x361 ref (quality 41): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen",
-          "trailerVideoId": "fefaxq2nXoE",
-          "movieVideoId": "WZFmR5WIKxw",
-          "failures": [
-            "imdb 1000x1500 ref (quality 82): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; wikipedia 276x361 ref (quality 41): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam",
-            "poster URL is missing or not a safe https/local path"
-          ]
-        },
-        {
-          "title": "The Godfather",
-          "year": "1972",
-          "action": "rejected",
-          "reason": "Full movie not verified: movie ycycsAggOB8: runtime 147m is 84% of the verified 175m film runtime; title is missing \"The Godfather\"",
-          "trailerVideoId": "1x0GpEZnwa8",
-          "failures": [
-            "movie ycycsAggOB8: runtime 147m is 84% of the verified 175m film runtime; title is missing \"The Godfather\"",
-            "movie 8Khh5G0DMow: runtime 237m is 136% of the verified 175m film runtime; no Hindi title/description/audio signal for English / English pick",
-            "movie _xDGFTy03Gw: runtime 237m is 136% of the verified 175m film runtime",
-            "movie w5TMt5APOWA: runtime 152m is 87% of the verified 175m film runtime; no Hindi title/description/audio signal for English / English pick; title is missing \"The Godfather\"",
-            "movie tjlYcN73sQ4: upload title has no explicit Full Movie marker; runtime 70m is 40% of the verified 175m film runtime",
-            "movie P4DYs6hl1m0: runtime 237m is 136% of the verified 175m film runtime",
-            "movie QjWoEKCqk1U: runtime 142m is 81% of the verified 175m film runtime; no Hindi title/description/audio signal for English / English pick; title is missing \"The Godfather\"",
-            "movie WsyanPZFcNk: upload title looks like a \"Analysis\" clip, not the full movie; runtime 98m is 56% of the verified 175m film runtime; no Hindi title/description/audio signal for English / English pick"
-          ]
-        },
-        {
-          "title": "Mughal-e-Azam",
-          "year": "1960",
-          "action": "scheduled",
-          "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 105) and free/embeddable full movie (197m, score 100)",
-          "poster": "/api/artwork/posters/up-mxx2qia7ufzwpp-mughal-e-azam.jpg",
-          "trailerVideoId": "Wkr-vHiIzG4",
-          "movieVideoId": "-wiDqcU-JCA"
-        },
-        {
-          "title": "The Godfather Part II",
-          "year": "1974",
-          "action": "rejected",
-          "reason": "Full movie not verified: movie P4DYs6hl1m0: runtime 237m is 118% of the verified 202m film runtime",
-          "trailerVideoId": "9O1Iy9od7-A",
-          "failures": [
-            "movie P4DYs6hl1m0: runtime 237m is 118% of the verified 202m film runtime",
-            "movie oXO9ERlmvvM: upload description admits it is not the full movie (\"movie review\"); runtime 97m is 48% of the verified 202m film runtime; no Hindi title/description/audio signal for English / {{Plainlist| * English * Sicilian pick",
-            "movie -MIW7W3AMqk: upload title has no explicit Full Movie marker; runtime 4m is too short for a feature film (>=45m required); runtime 4m is 2% of the verified 202m film runtime; too short to be a full movie",
-            "movie VC0344JvJVw: runtime 237m is 118% of the verified 202m film runtime",
-            "movie feKXMLwcV0g: upload title has no explicit Full Movie marker; upload title looks like a \"Analysis\" clip, not the full movie; runtime 30m is too short for a feature film (>=45m required); runtime 30m is 15% of the verified 202m film runtime",
-            "movie XEmbFDXGzMg: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for English / {{Plainlist| * English * Sicilian pick; title is missing \"The Godfather Part II\"",
-            "movie uKJjzE0ueE0: upload title has no explicit Full Movie marker; upload title looks like a \"Recap\" clip, not the full movie; runtime 104m is 51% of the verified 202m film runtime; no Hindi title/description/audio signal for English / {{Plainlist| * English * Sicilian pick",
-            "movie BGLksb77TVo: upload title has no explicit Full Movie marker; runtime 88m is 43% of the verified 202m film runtime; no Hindi title/description/audio signal for English / {{Plainlist| * English * Sicilian pick"
-          ]
-        },
-        {
-          "title": "Kuch Kuch Hota Hai",
-          "year": "1998",
-          "action": "rejected",
-          "reason": "Asset gate rejected: imdb 1080x1536 ref (quality 82): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 273x364 ref (quality 41): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen",
-          "trailerVideoId": "pGnkWAB6_KU",
-          "movieVideoId": "7QX1jSpgw_Q",
-          "failures": [
-            "imdb 1080x1536 ref (quality 82): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 273x364 ref (quality 41): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is",
-            "poster URL is missing or not a safe https/local path"
-          ]
-        },
-        {
-          "title": "The Godfather Part III",
-          "year": "1990",
-          "action": "rejected",
-          "reason": "Full movie not verified: movie VC0344JvJVw: runtime 237m is 147% of the verified 162m film runtime",
-          "trailerVideoId": "UUkG37KSWf0",
-          "failures": [
-            "movie VC0344JvJVw: runtime 237m is 147% of the verified 162m film runtime",
-            "movie BGLksb77TVo: upload title has no explicit Full Movie marker; runtime 88m is 54% of the verified 162m film runtime; no Hindi title/description/audio signal for English / English pick",
-            "movie jGjOuHhwMFY: upload title has no explicit Full Movie marker; runtime 6m is too short for a feature film (>=45m required); runtime 6m is 4% of the verified 162m film runtime; no Hindi title/description/audio signal for English / English pick",
-            "movie rfkxQ7in0ZM: upload title has no explicit Full Movie marker; runtime 4m is too short for a feature film (>=45m required); runtime 4m is 3% of the verified 162m film runtime; no Hindi title/description/audio signal for English / English pick",
-            "movie w2asFMHbu3M: upload title has no explicit Full Movie marker; runtime 9m is too short for a feature film (>=45m required); runtime 9m is 5% of the verified 162m film runtime; no Hindi title/description/audio signal for English / English pick"
-          ]
-        },
-        {
-          "title": "Hum Aapke Hain Koun..!",
-          "year": "1994",
-          "action": "scheduled",
-          "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 105) and free/embeddable full movie (181m, score 82)",
-          "poster": "/api/artwork/posters/up-mxx2qia7ufzwpp-hum-aapke-hain-koun.jpg",
-          "trailerVideoId": "45JY12a6zJA",
-          "movieVideoId": "rF7n61rwxGs"
-        },
-        {
-          "title": "The Wizard of Oz",
-          "year": "1939",
-          "action": "rejected",
-          "reason": "Full movie not verified: movie 1OJMcDJAMTs: runtime 27m is too short for a feature film (>=45m required); runtime 27m is 26% of the verified 102m film runtime; no Hindi title/description/audio signal for English / English pick; title is missing \"The Wizard of Oz\"",
-          "trailerVideoId": "H_3T4DGw10U",
-          "failures": [
-            "movie 1OJMcDJAMTs: runtime 27m is too short for a feature film (>=45m required); runtime 27m is 26% of the verified 102m film runtime; no Hindi title/description/audio signal for English / English pick; title is missing \"The Wizard of Oz\"",
-            "movie KnKIO-Q2oLI: no Hindi title/description/audio signal for English / English pick; title is missing \"The Wizard of Oz\"",
-            "movie MI_9o0az8GU: no Hindi title/description/audio signal for English / English pick; title is missing \"The Wizard of Oz\"",
-            "movie EU-zmn6vzJQ: upload title has no explicit Full Movie marker; runtime 15m is too short for a feature film (>=45m required); runtime 15m is 14% of the verified 102m film runtime; too short to be a full movie",
-            "movie oPm4cP_Xw6k: video does not allow embedding; upload title has no explicit Full Movie marker; runtime 13m is too short for a feature film (>=45m required); runtime 13m is 12% of the verified 102m film runtime",
-            "movie pl0jjsrk2c8: upload title has no explicit Full Movie marker; runtime 0m is too short for a feature film (>=45m required); runtime 0m is 0% of the verified 102m film runtime; no Hindi title/description/audio signal for English / English pick",
-            "movie _tRv4h4NdPE: runtime 78m is 76% of the verified 102m film runtime; no Hindi title/description/audio signal for English / English pick",
-            "movie 29heMRr4ZG8: runtime 72m is 70% of the verified 102m film runtime; no Hindi title/description/audio signal for English / English pick"
-          ]
-        },
-        {
-          "title": "Kabhi Khushi Kabhie Gham",
-          "year": "2001",
-          "action": "rejected",
-          "reason": "Asset gate rejected: imdb 736x949 ref (quality 70): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 251x396 ref (quality 53): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen b",
-          "trailerVideoId": "7uY1JbWZKPA",
-          "movieVideoId": "qYEN7XoKjWw",
-          "failures": [
-            "imdb 736x949 ref (quality 70): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 251x396 ref (quality 53): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is",
-            "poster URL is missing or not a safe https/local path"
-          ]
-        },
-        {
-          "title": "The Sound of Music",
-          "year": "1965",
-          "action": "rejected",
-          "reason": "Full movie not verified: movie _BjnyPJQ04Q: upload title has no explicit Full Movie marker; runtime 2m is too short for a feature film (>=45m required); runtime 2m is 1% of the verified 174m film runtime; no Hindi title/description/audio signal for English / English pick",
-          "trailerVideoId": "aMMgcAqOYbI",
-          "failures": [
-            "movie _BjnyPJQ04Q: upload title has no explicit Full Movie marker; runtime 2m is too short for a feature film (>=45m required); runtime 2m is 1% of the verified 174m film runtime; no Hindi title/description/audio signal for English / English pick",
-            "movie PKZ6FB7FBgA: upload title has no explicit Full Movie marker; runtime 13m is too short for a feature film (>=45m required); runtime 13m is 7% of the verified 174m film runtime; no Hindi title/description/audio signal for English / English pick",
-            "movie JULOSRnHPoU: upload title has no explicit Full Movie marker; runtime 1m is too short for a feature film (>=45m required); runtime 1m is 1% of the verified 174m film runtime; no Hindi title/description/audio signal for English / English pick",
-            "movie 6f0T6UV-HiI: upload title has no explicit Full Movie marker; runtime 2m is too short for a feature film (>=45m required); runtime 2m is 1% of the verified 174m film runtime; no Hindi title/description/audio signal for English / English pick",
-            "movie LJTRZI2HThU: upload title has no explicit Full Movie marker; runtime 3m is too short for a feature film (>=45m required); runtime 3m is 2% of the verified 174m film runtime; no Hindi title/description/audio signal for English / English pick",
-            "movie ekyURclrK60: upload title has no explicit Full Movie marker; runtime 3m is too short for a feature film (>=45m required); runtime 3m is 2% of the verified 174m film runtime; no Hindi title/description/audio signal for English / English pick",
-            "movie shhbRS-t20Y: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for English / English pick",
-            "movie oKH9LYtDS-E: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for English / English pick"
-          ]
-        },
-        {
-          "title": "Dil To Pagal Hai",
-          "year": "1997",
-          "action": "rejected",
-          "reason": "Asset gate rejected: imdb 300x400 ref (quality 52): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 259x385 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen b",
-          "trailerVideoId": "BdhPleFcEJ0",
-          "movieVideoId": "Z3lgDZ-latI",
-          "failures": [
-            "imdb 300x400 ref (quality 52): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 259x385 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is",
-            "poster URL is missing or not a safe https/local path"
-          ]
-        },
-        {
-          "title": "The Lion King",
-          "year": "1994",
-          "action": "rejected",
-          "reason": "Asset gate rejected: imdb 1995x2964 ref (quality 82): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 248x368 ref (quality 53): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen",
-          "trailerVideoId": "lFzVJEksoDY",
-          "movieVideoId": "cctthg8sVXA",
-          "failures": [
-            "imdb 1995x2964 ref (quality 82): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 248x368 ref (quality 53): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is",
-            "poster URL is missing or not a safe https/local path"
-          ]
-        },
-        {
-          "title": "Hum Dil De Chuke Sanam",
-          "year": "1999",
-          "action": "rejected",
-          "reason": "Asset gate rejected: wikipedia 264x376 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; poster URL is missing or not a safe https/local path",
-          "trailerVideoId": "woc3b6Leszs",
-          "movieVideoId": "_eCaEahivwg",
-          "failures": [
-            "wikipedia 264x376 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is",
-            "poster URL is missing or not a safe https/local path"
-          ]
-        },
-        {
-          "title": "Hum Saath-Saath Hain",
-          "year": "1999",
-          "action": "rejected",
-          "reason": "Full movie not verified: movie alrlZJfpL3c: upload title looks like a \"Analysis\" clip, not the full movie; upload description admits it is not the full movie (\"movie review\")",
-          "trailerVideoId": "eeQ3CV-J3Ls",
-          "failures": [
-            "movie alrlZJfpL3c: upload title looks like a \"Analysis\" clip, not the full movie; upload description admits it is not the full movie (\"movie review\")",
-            "movie Zx7BMxJlwA4: upload title has no explicit Full Movie marker",
-            "movie I8dxut_-RdM: upload title has no explicit Full Movie marker; runtime 12m is too short for a feature film (>=45m required); runtime 12m is 7% of the verified 177m film runtime; too short to be a full movie",
-            "movie F5lfQn4ECTA: upload title has no explicit Full Movie marker; runtime 4m is too short for a feature film (>=45m required); runtime 4m is 2% of the verified 177m film runtime; too short to be a full movie",
-            "movie rueJWu0HwzY: upload title has no explicit Full Movie marker; runtime 28m is too short for a feature film (>=45m required); runtime 28m is 16% of the verified 177m film runtime; match score 50 is below the 65 threshold",
-            "movie ninsb8n8cRE: upload title has no explicit Full Movie marker; runtime 4m is too short for a feature film (>=45m required); runtime 4m is 2% of the verified 177m film runtime; too short to be a full movie"
-          ]
-        },
-        {
-          "title": "Koi... Mil Gaya",
-          "year": "2003",
-          "action": "scheduled",
-          "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 105) and free/embeddable full movie (166m, score 100)",
-          "poster": "/api/artwork/posters/up-mxx2qia7ufzwpp-koi-mil-gaya.jpg",
-          "trailerVideoId": "IBpZH-CFgZ0",
-          "movieVideoId": "Mhb4OOLk9W0"
-        },
-        {
-          "title": "Dilwale Raja ( )",
-          "action": "rejected",
-          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Dilwale Raja ( )\" on Wikipedia",
-          "failures": [
-            "not verified on Wikipedia/OMDb: no film page matched \"Dilwale Raja ( )\" on Wikipedia"
-          ]
-        },
-        {
-          "title": "Rahasya",
-          "year": "2015",
-          "action": "rejected",
-          "reason": "Full movie not verified: movie HPQKdoZbF6I: video does not allow embedding",
-          "trailerVideoId": "zD8MA80GQkM",
-          "failures": [
-            "movie HPQKdoZbF6I: video does not allow embedding",
-            "movie 23qBep9fMDY: runtime 91m is 74% of the verified 123m film runtime",
-            "movie RWITMbd1l1M: video does not allow embedding",
-            "movie sP4tSrYea58: runtime 84m is 68% of the verified 123m film runtime",
-            "movie fsPPTa04i_8: video does not allow embedding",
-            "movie kMEcGq9zSC0: video does not allow embedding"
-          ]
-        },
-        {
-          "title": "Ek Hi Raasta { }",
-          "year": "1939",
-          "action": "rejected",
-          "reason": "Asset gate rejected: no usable poster reference found; poster URL is missing or not a safe https/local path",
-          "trailerVideoId": "IFgjSn6RAbE",
-          "movieVideoId": "edn5UwTA9k8",
-          "failures": [
-            "no usable poster reference found",
-            "poster URL is missing or not a safe https/local path"
-          ]
-        },
-        {
-          "title": "Airlift",
-          "year": "2016",
-          "action": "scheduled",
-          "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 105) and free/embeddable full movie (120m, score 100)",
-          "poster": "/api/artwork/posters/up-mxx2qia7ufzwpp-airlift.jpg",
-          "trailerVideoId": "vb5xCMbMfZ0",
-          "movieVideoId": "9uw7D0i55Og"
-        },
-        {
-          "title": "Shivam",
-          "year": "2015",
-          "action": "rejected",
-          "reason": "Asset gate rejected: imdb 720x1020 ref (quality 82): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 256x388 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen ",
-          "trailerVideoId": "CawptvcOZuc",
-          "movieVideoId": "lZ-alp1L_YQ",
-          "failures": [
-            "imdb 720x1020 ref (quality 82): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 256x388 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is",
-            "poster URL is missing or not a safe https/local path"
-          ]
         }
       ]
     }
