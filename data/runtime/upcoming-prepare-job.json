@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:32:33.474Z",
-  "expiresAt": "2027-01-02T03:52:33.474Z",
+  "updatedAt": "2027-01-02T03:32:35.515Z",
+  "expiresAt": "2027-01-02T03:52:35.515Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -123,19 +123,7 @@
     ],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [
-    {
-      "title": "Hum Dil De Chuke Sanam",
-      "year": "1999",
-      "description": "A love triangle unfolds when a man must choose between his childhood sweetheart and a passionate newcomer.",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Sanjay Leela Bhansali",
-      "stars": "Aamir Khan, Ajay Devgn, Manisha Koirala"
-    }
-  ],
+  "candidates": [],
   "proposedCount": 8,
   "historyKeys": [
     "dil",
@@ -989,7 +977,8 @@
     "gladiator",
     "kabhihaankabhinaa",
     "diltopagalhai",
-    "meragaonmeradesh"
+    "meragaonmeradesh",
+    "humdildechukesanam"
   ],
   "accepted": [
     {
@@ -1285,6 +1274,54 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Hum Dil De Chuke Sanam",
+      "year": "1999",
+      "description": "A love triangle unfolds when a man must choose between his childhood sweetheart and a passionate newcomer.",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Sanjay Leela Bhansali",
+      "stars": "Aamir Khan, Ajay Devgn, Manisha Koirala"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Hum Dil De Chuke Sanam",
+      "year": "1999",
+      "description": "Hum Dil De Chuke Sanam, released internationally as Straight From the Heart, is a 1999 Indian Hindi-language romantic drama musical film directed, co-written, and produced by Sanjay Leela Bhansali. The film stars Salman Khan, Ajay Devgn, and Aishwarya Rai. Based on Jhaverchand Meghani's play Shetal ne Kathe, the film…",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Sanjay Leela Bhansali",
+      "stars": "Salman Khan Ajay Devgn Aishwarya Rai"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Hum Dil De Chuke Sanam",
+      "year": "1999",
+      "runtimeMinutes": 188,
+      "director": "Sanjay Leela Bhansali",
+      "stars": "Salman Khan Ajay Devgn Aishwarya Rai",
+      "overview": "Hum Dil De Chuke Sanam, released internationally as Straight From the Heart, is a 1999 Indian Hindi-language romantic drama musical film directed, co-written, and produced by Sanjay Leela Bhansali. The film stars Salman Khan, Ajay Devgn, and Aishwarya Rai. Based on Jhaverchand Meghani's play Shetal ne Kathe, the film…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Hum_Dil_De_Chuke_Sanam",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/2f/Hum_Dil_De_Chuke_Sanam.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "woc3b6Leszs",
+        "title": "HUM DIL DE CHUKE SANAM - Hindi Trailer | Salman Khan, Aishwarya Rai, Ajay Devgan | Bollywood Movie",
+        "channel": "Grand Master Movies",
+        "durationSeconds": 183,
+        "score": 115
+      },
+      "description": "Presenting Hindi Trailer of Superhit Blockbuster Bollywood Romantic Movie (Full Hindi Movie, हिंदी कॉमेडी मूवी, बॉलीवुड मूवी) \"HUM DIL DE CHUKE SANAM हम दिल दे चुके सनम (1999)\" Starring Salman Khan, Ajay Devgan, Aishwarya Rai, Vikram Gokhale, Smita Jayakar, Rekha Rao, Rajeev Verma, Kenneth Desai, Ghanshyam Nayak, Vinay Pathak & Sheeba Chaddha. Exclusively on  @GrandMasterMoviesOfficial \n\nSubscribe To  @GrandMasterMoviesOfficial For Our New Movie Release Notification.\nhttps://bit.ly/GrandMasterMo"
+    }
+  },
   "phase": "candidates"
 }
