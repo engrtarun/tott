@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:47:06.442Z",
-  "expiresAt": "2027-01-02T04:07:06.442Z",
+  "updatedAt": "2027-01-02T03:47:08.913Z",
+  "expiresAt": "2027-01-02T04:07:08.913Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 40,
       "accepted": 5,
-      "rejected": 34,
+      "rejected": 35,
       "published": 0,
       "failed": 0
     },
@@ -402,21 +402,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Allu Arjun Pooja Hegde Superhit Romantic\" on Wikipedia"
         ]
+      },
+      {
+        "title": "IPS Sathya",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"IPS Sathya\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"IPS Sathya\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [
-    {
-      "title": "IPS Sathya",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    }
-  ],
+  "candidates": [],
   "proposedCount": 40,
   "historyKeys": [
     "dil",
@@ -1336,7 +1334,8 @@
     "rowdyrajkumar",
     "odela3",
     "immortal",
-    "alluarjunpoojahegdesuperhitromantic"
+    "alluarjunpoojahegdesuperhitromantic",
+    "ipssathya"
   ],
   "accepted": [
     {
@@ -1845,6 +1844,6 @@
   "discoveryExhausted": false,
   "upgradedIds": [],
   "pending": null,
-  "phase": "candidates",
+  "phase": "discover",
   "posterFallbackUsed": true
 }
