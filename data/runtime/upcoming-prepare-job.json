@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:30:56.511Z",
   "now": "2027-01-02T06:30:56.511Z",
-  "updatedAt": "2027-01-02T06:46:24.387Z",
-  "expiresAt": "2027-01-02T07:06:24.387Z",
+  "updatedAt": "2027-01-02T06:46:28.008Z",
+  "expiresAt": "2027-01-02T07:06:28.008Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -460,15 +460,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Shivam",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Secret Agent New South",
       "year": "2026",
@@ -1491,7 +1482,8 @@
     "robinsoncrusoe22026",
     "3bahadur2025animationnew",
     "demonslayerinfinitycastlefinalpart",
-    "kill"
+    "kill",
+    "shivam"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1743,6 +1735,52 @@
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Shivam",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Shivam",
+      "year": "2015",
+      "description": "Shivam is a 2015 Indian Telugu-language romantic action comedy film directed by Sreenivasa Reddy and produced by Sravanthi Ravi Kishore. The film is produced under Sri Sravanthi Movies banner. The film stars Ram Pothineni and Raashii Khanna.",
+      "language": "Hindi",
+      "genre": "Soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Sreenivasa Reddy",
+      "stars": "Ram Pothineni Raashii Khanna"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Shivam",
+      "year": "2015",
+      "runtimeMinutes": 168,
+      "director": "Sreenivasa Reddy",
+      "stars": "Ram Pothineni Raashii Khanna",
+      "overview": "Shivam is a 2015 Indian Telugu-language romantic action comedy film directed by Sreenivasa Reddy and produced by Sravanthi Ravi Kishore. The film is produced under Sri Sravanthi Movies banner. The film stars Ram Pothineni and Raashii Khanna.",
+      "language": "Telugu",
+      "genre": "Soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Shivam_(2015_Telugu_film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/e/e1/SHIVAM_Movie_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "xxQ1gneLvms",
+        "title": "Ram's Shivam Movie Official Theatrical Trailer - Ram, Rashi Khanna, Devi Sri Prasad.",
+        "channel": "Aditya Music",
+        "durationSeconds": 132,
+        "score": 110
+      },
+      "description": "Watch & Enjoy to Shivam Movie Official Theatrical Trailer Starring Ram, Rashi Khanna, DSP.\n\nSubscribe to our Youtube Channel - http://goo.gl/tVbmAU\nEnjoy and stay connected with us!!\nLike us: http://www.facebook.com/adityamusic\nFollow us : http://www.twitter.com/adityamusic\nCircle us : https://plus.google.com/+adityamusic\n\nSUBSCRIBE Aditya Music Channels for unlimited entertainment :\nAditya Movies : http://www.youtube.com/Adityamovies\nAditya MusicnMovies : https://www.youtube.com/AdityaMusicNMov"
+    }
+  },
   "phase": "candidates"
 }
