@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:46:53.573Z",
-  "expiresAt": "2027-01-02T04:06:53.573Z",
+  "updatedAt": "2027-01-02T03:46:57.050Z",
+  "expiresAt": "2027-01-02T04:06:57.050Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -390,15 +390,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Immortal",
-      "year": "2026",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Allu Arjun Pooja Hegde Superhit Romantic",
       "year": "",
@@ -1335,7 +1326,8 @@
     "blackmagiccasechapter1",
     "balaramasouthactionmovies",
     "rowdyrajkumar",
-    "odela3"
+    "odela3",
+    "immortal"
   ],
   "accepted": [
     {
@@ -1789,6 +1781,52 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Immortal",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Immortal",
+      "year": "2026",
+      "description": "Immortal is a 2026 Indian Tamil-language romantic horror thriller film written and directed by newcomer Mariyappan Chinna. The film stars G. V. Prakash Kumar and Kayadu Lohar. The cast also includes T. M. Karthik, Kumar Natarajan, Lollu Sabha Maaran, Aaditya Kathir, Arshu Maharjan, Pema Tsamchoe, and Sunita Shrestha.…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Mariyappan Chinna",
+      "stars": "{{plainlist| * G. V. Prakash Kumar * Kayadu Lohar"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Immortal",
+      "year": "2026",
+      "runtimeMinutes": 131,
+      "director": "Mariyappan Chinna",
+      "stars": "{{plainlist| * G. V. Prakash Kumar * Kayadu Lohar",
+      "overview": "Immortal is a 2026 Indian Tamil-language romantic horror thriller film written and directed by newcomer Mariyappan Chinna. The film stars G. V. Prakash Kumar and Kayadu Lohar. The cast also includes T. M. Karthik, Kumar Natarajan, Lollu Sabha Maaran, Aaditya Kathir, Arshu Maharjan, Pema Tsamchoe, and Sunita Shrestha.…",
+      "language": "Tamil",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Immortal_(2026_film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/3/34/Immortal_2026_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "5LMIo1g-sQs",
+        "title": "Immortal - Trailer (Telugu) | GV Prakash | Kayadu Lohar | Sam CS | Mariyappan Chinna | Arunkumar",
+        "channel": "Think Music Telugu",
+        "durationSeconds": 176,
+        "score": 115
+      },
+      "description": "Here's the Official Telugu Trailer of \"Immortal\", starring GV Prakash Kumar, Kayadu Lohar & others, written and directed by Mariyappan Chinna, produced by Arunkumar Dhanasekaran, music Composed by Sam CS. \n\n𝐌𝐨𝐯𝐢𝐞 𝐂𝐫𝐞𝐝𝐢𝐭𝐬:\n\nStarring : GV Prakash Kumar, Kayadu Lohar, TM Karthik, Kumar Natarajan, Lollu Sabha Maaran, Aaditya Kathir, Arshu Maharjan, Pema Tsamchoe, Sunita Shrestha & Others.\n\nBanner : AK Film Factory\nWriter and Director : Mariyappan Chinna \nDirector of Photography : Arun Ra"
+    }
+  },
   "phase": "candidates"
 }
