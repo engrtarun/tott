@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T08:45:57.056Z",
   "now": "2027-01-02T08:45:57.056Z",
-  "updatedAt": "2027-01-02T08:46:09.851Z",
-  "expiresAt": "2027-01-02T09:06:09.851Z",
+  "updatedAt": "2027-01-02T08:46:12.037Z",
+  "expiresAt": "2027-01-02T09:06:12.037Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 2,
   "wantFromModel": 10,
@@ -25,11 +25,24 @@
       "requested": 2,
       "proposed": 0,
       "accepted": 0,
-      "rejected": 0,
+      "rejected": 1,
       "published": 0,
       "failed": 0
     },
-    "items": [],
+    "items": [
+      {
+        "title": "Beta",
+        "year": "1992",
+        "action": "rejected",
+        "reason": "Asset gate rejected: imdb 439x587 ref (quality 58): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; wikipedia 235x313 ref (quality 41): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; poster URL is missing or not a safe https/local path",
+        "failures": [
+          "imdb 439x587 ref (quality 58): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; wikipedia 235x313 ref (quality 41): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam",
+          "poster URL is missing or not a safe https/local path"
+        ],
+        "trailerVideoId": "MdcXjbtH9kg",
+        "movieVideoId": "HgyPdfU7Cfk"
+      }
+    ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
@@ -1225,65 +1238,6 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Beta",
-      "year": "1992",
-      "description": "A devoted son battles his manipulative stepmother and her son to protect his family's honor.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "720p",
-      "tags": [],
-      "director": "Indra Kumar",
-      "stars": "Anil Kapoor, Madhuri Dixit, Aruna Irani"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Beta",
-      "year": "1992",
-      "description": "Beta (Translation: Son) is a 1992 Indian Hindi drama film, directed by Indra Kumar and written by Naushir Khatau and Kamlesh Pandey. It featured Anil Kapoor, Madhuri Dixit and Aruna Irani in lead roles. The soundtrack was composed by Anand-Milind. The film was one of the Biggest Blockbusters of 1990s. The film is an…",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "720p",
-      "tags": [],
-      "director": "Indra Kumar",
-      "stars": "Anil Kapoor Madhuri Dixit Aruna Irani"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Beta",
-      "year": "1992",
-      "runtimeMinutes": 172,
-      "director": "Indra Kumar",
-      "stars": "Anil Kapoor Madhuri Dixit Aruna Irani",
-      "overview": "Beta (Translation: Son) is a 1992 Indian Hindi drama film, directed by Indra Kumar and written by Naushir Khatau and Kamlesh Pandey. It featured Anil Kapoor, Madhuri Dixit and Aruna Irani in lead roles. The soundtrack was composed by Anand-Milind. The film was one of the Biggest Blockbusters of 1990s. The film is an…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Beta_(film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/1/1c/Betafilm.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "MdcXjbtH9kg",
-        "title": "Beta Movie Official Trailer 1992",
-        "channel": "Filmy Old Is Gold",
-        "durationSeconds": 100,
-        "score": 110
-      },
-      "description": ""
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "HgyPdfU7Cfk",
-        "title": "Beta (1992) Full HD Movie | Anil Kapoor, Madhuri Dixit | Blockbuster Bollywood Comedy Classic",
-        "channel": "Hindi Movies",
-        "durationSeconds": 9357,
-        "score": 100
-      },
-      "minutes": 156
-    },
-    "itemId": "up-mye6fxkw01rrh3-beta"
-  },
+  "pending": null,
   "phase": "candidates"
 }
