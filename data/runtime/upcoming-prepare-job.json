@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:34:07.863Z",
-  "expiresAt": "2027-01-02T03:54:07.863Z",
+  "updatedAt": "2027-01-02T03:34:10.801Z",
+  "expiresAt": "2027-01-02T03:54:10.801Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -204,15 +204,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Ready",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Infinity War",
       "year": "2018",
@@ -1321,7 +1312,8 @@
     "reddragon",
     "yourname",
     "doknotdisturb",
-    "vengeful"
+    "vengeful",
+    "ready"
   ],
   "accepted": [
     {
@@ -1722,6 +1714,52 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Ready",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Ready",
+      "year": "2008",
+      "description": "Ready is a 2008 Indian Telugu-language action comedy film directed by Srinu Vaitla. Produced by Sravanthi Ravi Kishore under the Sri Sravanthi Movies banner, the film stars Ram Pothineni and Genelia, while Nassar, Brahmanandam, Sunil, Chandra Mohan, Tanikella Bharani, Kota Srinivasa Rao and Jaya Prakash Reddy play…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Srinu Vaitla",
+      "stars": "Ram Pothineni * Genelia D'Souza"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Ready",
+      "year": "2008",
+      "runtimeMinutes": 175,
+      "director": "Srinu Vaitla",
+      "stars": "Ram Pothineni * Genelia D'Souza",
+      "overview": "Ready is a 2008 Indian Telugu-language action comedy film directed by Srinu Vaitla. Produced by Sravanthi Ravi Kishore under the Sri Sravanthi Movies banner, the film stars Ram Pothineni and Genelia, while Nassar, Brahmanandam, Sunil, Chandra Mohan, Tanikella Bharani, Kota Srinivasa Rao and Jaya Prakash Reddy play…",
+      "language": "Telugu",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Ready_(2008_film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/75/Ready_telugu_2008_film_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "6ib1KUNMZAw",
+        "title": "\"Ready\" Trailer (Official) Feat. Salman Khan, Asin",
+        "channel": "T-Series",
+        "durationSeconds": 129,
+        "score": 110
+      },
+      "description": "'Ready' is an Indian comedy film directed by Anees Bazmee starring 'Salman Khan' and Asin in the lead roles.It also features Paresh Rawal,Arya Babbar and Mahesh Manjrekar in supporting roles,while Ajay Devgan, Sanjay Dutt, Kangana Ranaut, Zarine Khan and Arbaaz Khan will make cameo appearances.\n\nEnjoy and stay connected with us !!\n\nSUBSCRIBE T-Series channel for unlimited entertainment\nhttp://www.youtube.com/tseries\n\n \n\n\nLike us on Facebook\nhttp://www.facebook.com/tseriesmusic\n\nFollow us\nhttp://"
+    }
+  },
   "phase": "candidates"
 }
