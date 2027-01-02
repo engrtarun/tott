@@ -1,22 +1,22 @@
 {
-  "id": "mye0jq8x-aqg2sv",
-  "owner": "prepare-mye0jq8x-3zvvuv",
+  "id": "mye1mb5r-pvsawd",
+  "owner": "prepare-mye1mb5r-m0hm6z",
   "trigger": "cron",
   "dryRun": false,
-  "startedAt": "2027-01-02T06:00:56.481Z",
-  "now": "2027-01-02T06:00:56.481Z",
-  "updatedAt": "2027-01-02T06:02:54.700Z",
-  "expiresAt": "2027-01-02T06:22:54.700Z",
+  "startedAt": "2027-01-02T06:30:56.511Z",
+  "now": "2027-01-02T06:30:56.511Z",
+  "updatedAt": "2027-01-02T06:31:01.433Z",
+  "expiresAt": "2027-01-02T06:51:01.433Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "run": {
-    "id": "mye0jq8x-3t8xyy",
+    "id": "mye1mb5r-ekmsw4",
     "kind": "prepare",
-    "startedAt": "2027-01-02T06:00:56.481Z",
-    "finishedAt": "2027-01-02T06:00:56.481Z",
+    "startedAt": "2027-01-02T06:30:56.511Z",
+    "finishedAt": "2027-01-02T06:30:56.511Z",
     "trigger": "cron",
     "provider": "groq",
     "targetPublishAt": "2027-01-03T02:30:00.000Z",
@@ -25,65 +25,77 @@
       "requested": 3,
       "proposed": 0,
       "accepted": 0,
-      "rejected": 4,
+      "rejected": 0,
       "published": 0,
       "failed": 0
     },
-    "items": [
-      {
-        "title": "Dilwale Dulhania Le Jayenge",
-        "year": "1995",
-        "action": "rejected",
-        "reason": "Asset gate rejected: wikipedia 265x363 ref (quality 58): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; imdb 300x400 ref (quality 52): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 429: Too Many Requests\n); poster URL is missing or not a safe https/local path",
-        "failures": [
-          "wikipedia 265x363 ref (quality 58): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; imdb 300x400 ref (quality 52): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 429: Too Many Requests\n)",
-          "poster URL is missing or not a safe https/local path"
-        ],
-        "trailerVideoId": "EIKZ7amRGwk",
-        "movieVideoId": "IDby9SQvQpY"
-      },
-      {
-        "title": "Dil To Pagal Hai",
-        "year": "1997",
-        "action": "rejected",
-        "reason": "Asset gate rejected: imdb 300x400 ref (quality 52): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 429: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-; wikipedia 259x385 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 429: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-; poster URL is missing or not a safe https/local path",
-        "failures": [
-          "imdb 300x400 ref (quality 52): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 429: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-; wikipedia 259x385 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 429: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-",
-          "poster URL is missing or not a safe https/local path"
-        ],
-        "trailerVideoId": "BdhPleFcEJ0",
-        "movieVideoId": "Z3lgDZ-latI"
-      },
-      {
-        "title": "Chandni",
-        "year": "1989",
-        "action": "rejected",
-        "reason": "Full movie not verified: movie BglqsQMesuo: upload title has no explicit Full Movie marker; runtime 1m is too short for a feature film (>=45m required); runtime 1m is 0% of the verified 179m film runtime; too short to be a full movie",
-        "failures": [
-          "movie BglqsQMesuo: upload title has no explicit Full Movie marker; runtime 1m is too short for a feature film (>=45m required); runtime 1m is 0% of the verified 179m film runtime; too short to be a full movie",
-          "movie GL8DBfUYTAM: upload title has no explicit Full Movie marker; runtime 77m is 43% of the verified 179m film runtime",
-          "movie 8wacqPwgEP0: upload title has no explicit Full Movie marker; runtime 126m is 70% of the verified 179m film runtime; match score 55 is below the 65 threshold",
-          "movie GCzG6-fUHdE: upload title has no explicit Full Movie marker; runtime 122m is 68% of the verified 179m film runtime; match score 60 is below the 65 threshold"
-        ],
-        "trailerVideoId": "KmPvEh4O4tE"
-      },
-      {
-        "title": "Maine Dil Tujhko Diya",
-        "year": "2002",
-        "action": "rejected",
-        "reason": "Asset gate rejected: imdb 345x475 ref (quality 59): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 429: Too Many Requests\n); wikipedia 269x370 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 429: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-; poster URL is missing or not a safe https/local path",
-        "failures": [
-          "imdb 345x475 ref (quality 59): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 429: Too Many Requests\n); wikipedia 269x370 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 429: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-",
-          "poster URL is missing or not a safe https/local path"
-        ],
-        "trailerVideoId": "7ms3L_L2yzM",
-        "movieVideoId": "KXUZUkxuza0"
-      }
-    ],
+    "items": [],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [],
-  "proposedCount": 4,
+  "candidates": [
+    {
+      "title": "Dilwale Dulhania Le Jayenge",
+      "year": "1995",
+      "description": "A carefree Indian man and a spirited woman fall in love on a European trip, but must win over her traditional family.",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "1080p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Aditya Chopra",
+      "stars": "Shah Rukh Khan, Kajol"
+    },
+    {
+      "title": "Dil To Pagal Hai",
+      "year": "1997",
+      "description": "A charismatic dancer leads a troupe, while love triangles emerge among his troupe members.",
+      "language": "Hindi",
+      "genre": "Musical",
+      "quality": "1080p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Yash Chopra",
+      "stars": "Shah Rukh Khan, Madhuri Dixit, Karisma Kapoor"
+    },
+    {
+      "title": "Kal Ho Naa Ho",
+      "year": "2003",
+      "description": "A terminally ill man helps his friends find love while keeping his own feelings hidden.",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "1080p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Nikkhil Advani",
+      "stars": "Shah Rukh Khan, Preity Zinta, Saif Ali Khan"
+    },
+    {
+      "title": "Rang De Basanti",
+      "year": "2006",
+      "description": "College students awaken to activism after reenacting India's freedom fighters' stories.",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Rakeysh Omprakash Mehra",
+      "stars": "Aamir Khan, Siddharth, Sharman Joshi"
+    },
+    {
+      "title": "Taare Zameen Par",
+      "year": "2007",
+      "description": "A compassionate teacher helps a dyslexic child discover his hidden talents.",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Aamir Khan",
+      "stars": "Aamir Khan, Darsheel Safary"
+    }
+  ],
+  "proposedCount": 5,
   "historyKeys": [
     "dil",
     "alone",
@@ -959,15 +971,11 @@
     "quickacting",
     "dilwaledulhanialejayenge",
     "diltopagalhai",
-    "chandni",
-    "mainediltujhkodiya"
+    "kalhonaaho",
+    "rangdebasanti",
+    "taarezameenpar"
   ],
-  "processedKeys": [
-    "dilwaledulhanialejayenge",
-    "diltopagalhai",
-    "chandni",
-    "mainediltujhkodiya"
-  ],
+  "processedKeys": [],
   "accepted": [],
   "usedVideoIds": [
     "Kz-ymKdSMTQ",
@@ -1219,5 +1227,5 @@
   "discoveryExhausted": false,
   "upgradedIds": [],
   "pending": null,
-  "phase": "discover"
+  "phase": "candidates"
 }
