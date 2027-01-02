@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:47:20.230Z",
-  "expiresAt": "2027-01-02T04:07:20.230Z",
+  "updatedAt": "2027-01-02T03:47:22.381Z",
+  "expiresAt": "2027-01-02T04:07:22.381Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 72,
       "accepted": 5,
-      "rejected": 37,
+      "rejected": 38,
       "published": 0,
       "failed": 0
     },
@@ -428,20 +428,19 @@
         "failures": [
           "release year mismatch: planner said 2026, web says 1987 (wikipedia-en)"
         ]
+      },
+      {
+        "title": "My Classmate My Crush",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"My Classmate My Crush\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"My Classmate My Crush\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "My Classmate My Crush",
-      "year": "",
-      "description": "",
-      "language": "Chinese",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Hello",
       "year": "2008",
@@ -1660,7 +1659,8 @@
     "alluarjunpoojahegdesuperhitromantic",
     "ipssathya",
     "2012doomsday",
-    "rampage"
+    "rampage",
+    "myclassmatemycrush"
   ],
   "accepted": [
     {
