@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T08:45:57.056Z",
   "now": "2027-01-02T08:45:57.056Z",
-  "updatedAt": "2027-01-02T08:47:09.457Z",
-  "expiresAt": "2027-01-02T09:07:09.457Z",
+  "updatedAt": "2027-01-02T08:47:11.661Z",
+  "expiresAt": "2027-01-02T09:07:11.661Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 2,
   "wantFromModel": 10,
@@ -24,7 +24,7 @@
     "summary": {
       "requested": 2,
       "proposed": 0,
-      "accepted": 1,
+      "accepted": 2,
       "rejected": 1,
       "published": 0,
       "failed": 0
@@ -50,6 +50,15 @@
         "poster": "/api/artwork/posters/up-mye6fxkw01rrh3-khalnayak.jpg",
         "trailerVideoId": "oaTU5lt7Qt0",
         "movieVideoId": "-T3CySDnAL8"
+      },
+      {
+        "title": "Hum Tumhare Hain Sanam",
+        "year": "2002",
+        "action": "scheduled",
+        "reason": "Verified official portrait fallback poster (imdb 1039x1500), trailer (score 110) and free/embeddable full movie (167m, score 100)",
+        "poster": "/api/artwork/posters/up-mye6fxkw01rrh3-hum-tumhare-hain-sanam.jpg",
+        "trailerVideoId": "fZd8ks-7_D0",
+        "movieVideoId": "gGRCPkv4A0o"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -1027,6 +1036,58 @@
           "score": 100
         }
       }
+    },
+    {
+      "id": "up-mye6fxkw01rrh3-hum-tumhare-hain-sanam",
+      "title": "Hum Tumhare Hain Sanam",
+      "year": "2002",
+      "description": "Hum Tumhare Hain Sanam (transl. I am yours, darling) is a 2002 Indian Hindi-language romantic drama film directed by K. S. Adhiyaman. The film stars Salman Khan, Shah Rukh Khan and Madhuri Dixit, with Aishwarya Rai in a guest appearance. Hum Tumhare Hain Sanam was delayed for six years as a result of production…",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "720p",
+      "tags": [],
+      "director": "K. S. Adhiyaman",
+      "stars": "Salman Khan Shah Rukh Khan Madhuri Dixit",
+      "poster": "/api/artwork/posters/up-mye6fxkw01rrh3-hum-tumhare-hain-sanam.jpg",
+      "trailerVideoId": "fZd8ks-7_D0",
+      "movieVideoId": "gGRCPkv4A0o",
+      "publishAt": "2027-01-03T02:30:00.000Z",
+      "preparedAt": "2027-01-02T08:45:57.056Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mye6fxkw01rrh3-hum-tumhare-hain-sanam.jpg",
+          "source": "imdb",
+          "note": "official imdb 1039x1500 portrait poster (quality 82/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qw",
+          "aspectRatio": "portrait",
+          "width": 1039,
+          "height": 1500,
+          "reference": "https://m.media-amazon.com/images/M/MV5BMGM3YjdkZjAtZjZmYS00YzVjLWE4ZTMtMmI1M2YzYzFiN2EwXkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "fZd8ks-7_D0",
+          "title": "Hum Tumhare Hain Sanam (Official Trailer) | Shahrukh Khan, Salman Khan & Madhuri Dixit",
+          "channel": "Eros Universe",
+          "durationSeconds": 129,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "gGRCPkv4A0o",
+          "title": "Hum Tumhare Hain Sanam | Salman Khan, Shah Rukh Khan, Madhuri, Aishwarya | Full Movie (HD) 🥰💘",
+          "channel": "Shemaroo",
+          "durationSeconds": 10025,
+          "score": 100
+        }
+      }
     }
   ],
   "usedVideoIds": [
@@ -1277,72 +1338,14 @@
     "xxQ1gneLvms",
     "lZ-alp1L_YQ",
     "oaTU5lt7Qt0",
-    "-T3CySDnAL8"
+    "-T3CySDnAL8",
+    "fZd8ks-7_D0",
+    "gGRCPkv4A0o"
   ],
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Hum Tumhare Hain Sanam",
-      "year": "2002",
-      "description": "Two childhood friends reunite as adults, discovering love amidst family expectations and misunderstandings.",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "720p",
-      "tags": [],
-      "director": "K. S. Rohit",
-      "stars": "Saif Ali Khan, Madhuri Dixit"
-    },
-    "stage": "poster",
-    "enriched": {
-      "title": "Hum Tumhare Hain Sanam",
-      "year": "2002",
-      "description": "Hum Tumhare Hain Sanam (transl. I am yours, darling) is a 2002 Indian Hindi-language romantic drama film directed by K. S. Adhiyaman. The film stars Salman Khan, Shah Rukh Khan and Madhuri Dixit, with Aishwarya Rai in a guest appearance. Hum Tumhare Hain Sanam was delayed for six years as a result of production…",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "720p",
-      "tags": [],
-      "director": "K. S. Adhiyaman",
-      "stars": "Salman Khan Shah Rukh Khan Madhuri Dixit"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Hum Tumhare Hain Sanam",
-      "year": "2002",
-      "runtimeMinutes": 175,
-      "director": "K. S. Adhiyaman",
-      "stars": "Salman Khan Shah Rukh Khan Madhuri Dixit",
-      "overview": "Hum Tumhare Hain Sanam (transl. I am yours, darling) is a 2002 Indian Hindi-language romantic drama film directed by K. S. Adhiyaman. The film stars Salman Khan, Shah Rukh Khan and Madhuri Dixit, with Aishwarya Rai in a guest appearance. Hum Tumhare Hain Sanam was delayed for six years as a result of production issues.…",
-      "language": "Hindi",
-      "genre": "Feature film soundtrack",
-      "url": "https://en.wikipedia.org/wiki/Hum_Tumhare_Hain_Sanam",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/73/Hum_Tumhare_Hain_Sanam.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "fZd8ks-7_D0",
-        "title": "Hum Tumhare Hain Sanam (Official Trailer) | Shahrukh Khan, Salman Khan & Madhuri Dixit",
-        "channel": "Eros Universe",
-        "durationSeconds": 129,
-        "score": 110
-      },
-      "description": "Stream & watch back to back Full Movies only on Eros Now - https://goo.gl/GfuYux\n\nFor more love movies click here: http://bit.ly/BollywoodsSeasonOfLove\n\nWatch the official trailer of Hum Tumhare Hai Sanam.\n\nFilm – Hum Tumhare Hain Sanam\nMusic – Nadeem-Shravan, Daboo Malik, Bappi Lahiri & Sajid-Wajid\nActor –  Shahrukh Khan, Salman Khan, Madhuri Dixit & Atul Agnihotri\nProduced by – K. C. Bokadia\nDirected by - K. S. Adhiyaman \n\nFor Mobile Downloads Click: http://m.erosnow.com\n\nTo watch more log on "
-    },
-    "movie": {
-      "check": {
-        "ok": true,
-        "videoId": "gGRCPkv4A0o",
-        "title": "Hum Tumhare Hain Sanam | Salman Khan, Shah Rukh Khan, Madhuri, Aishwarya | Full Movie (HD) 🥰💘",
-        "channel": "Shemaroo",
-        "durationSeconds": 10025,
-        "score": 100
-      },
-      "minutes": 167
-    },
-    "itemId": "up-mye6fxkw01rrh3-hum-tumhare-hain-sanam"
-  },
-  "phase": "candidates",
+  "pending": null,
+  "phase": "upgrades",
   "posterFallbackUsed": true
 }
