@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:46:18.282Z",
-  "expiresAt": "2027-01-02T04:06:18.282Z",
+  "updatedAt": "2027-01-02T03:46:20.664Z",
+  "expiresAt": "2027-01-02T04:06:20.664Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 40,
       "accepted": 4,
-      "rejected": 20,
+      "rejected": 21,
       "published": 0,
       "failed": 0
     },
@@ -276,20 +276,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Madaari 2016 Thriller\" (2016) on Wikipedia"
         ]
+      },
+      {
+        "title": "Avatar 3",
+        "year": "2025",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Avatar 3\" (2025) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Avatar 3\" (2025) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Avatar 3",
-      "year": "2025",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Ok Tara",
       "year": "",
@@ -1330,7 +1330,8 @@
     "अलीगढ़aligarh8k",
     "अलीगढ़aligarh",
     "jimmyshergill",
-    "madaari2016thriller"
+    "madaari2016thriller",
+    "avatar3"
   ],
   "accepted": [
     {
