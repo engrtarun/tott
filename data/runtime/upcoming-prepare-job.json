@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:46:14.367Z",
-  "expiresAt": "2027-01-02T04:06:14.367Z",
+  "updatedAt": "2027-01-02T03:46:18.282Z",
+  "expiresAt": "2027-01-02T04:06:18.282Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 40,
       "accepted": 4,
-      "rejected": 19,
+      "rejected": 20,
       "published": 0,
       "failed": 0
     },
@@ -267,20 +267,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Jimmy Shergill\" (2016) on Wikipedia"
         ]
+      },
+      {
+        "title": "Madaari 2016 Thriller",
+        "year": "2016",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Madaari 2016 Thriller\" (2016) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Madaari 2016 Thriller\" (2016) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Madaari 2016 Thriller",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Avatar 3",
       "year": "2025",
@@ -1329,7 +1329,8 @@
     "thaicommando",
     "अलीगढ़aligarh8k",
     "अलीगढ़aligarh",
-    "jimmyshergill"
+    "jimmyshergill",
+    "madaari2016thriller"
   ],
   "accepted": [
     {
