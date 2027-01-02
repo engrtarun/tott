@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:50:14.731Z",
-  "expiresAt": "2027-01-02T04:10:14.731Z",
+  "updatedAt": "2027-01-02T04:01:00.034Z",
+  "expiresAt": "2027-01-02T04:21:00.034Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 72,
       "accepted": 5,
-      "rejected": 47,
+      "rejected": 48,
       "published": 0,
       "failed": 0
     },
@@ -523,20 +523,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Tiger Shroff Action A FLYING JATT 2016\" (2016) on Wikipedia"
         ]
+      },
+      {
+        "title": "Inkheart",
+        "year": "2026",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Inkheart\" (2026) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Inkheart\" (2026) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Inkheart",
-      "year": "2026",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "THE Forbidden Kingdom 🐻",
       "year": "",
@@ -1675,7 +1675,8 @@
     "thesuperkhiladibrindavanam",
     "jodhaaakbar",
     "eko",
-    "tigershroffactionaflyingjatt2016"
+    "tigershroffactionaflyingjatt2016",
+    "inkheart"
   ],
   "accepted": [
     {
