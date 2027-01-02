@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:30:56.511Z",
   "now": "2027-01-02T06:30:56.511Z",
-  "updatedAt": "2027-01-02T06:32:52.325Z",
-  "expiresAt": "2027-01-02T06:52:52.325Z",
+  "updatedAt": "2027-01-02T06:32:55.947Z",
+  "expiresAt": "2027-01-02T06:52:55.947Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -25,7 +25,7 @@
       "requested": 3,
       "proposed": 49,
       "accepted": 0,
-      "rejected": 28,
+      "rejected": 29,
       "published": 0,
       "failed": 0
     },
@@ -323,20 +323,19 @@
           "trailer -P8CFSiiJqg: metadata unavailable",
           "trailer Aj2ObZvd-q4: metadata unavailable"
         ]
+      },
+      {
+        "title": "New Chinese Drama in",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"New Chinese Drama in\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"New Chinese Drama in\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "New Chinese Drama in",
-      "year": "",
-      "description": "",
-      "language": "Chinese",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Paathshaala",
       "year": "",
@@ -1471,7 +1470,8 @@
     "inkheart",
     "oktara",
     "20thcenturygirl",
-    "matrukibijleekamandola"
+    "matrukibijleekamandola",
+    "newchinesedramain"
   ],
   "accepted": [],
   "usedVideoIds": [
