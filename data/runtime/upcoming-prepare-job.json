@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:46:28.793Z",
-  "expiresAt": "2027-01-02T04:06:28.793Z",
+  "updatedAt": "2027-01-02T03:46:31.037Z",
+  "expiresAt": "2027-01-02T04:06:31.037Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 40,
       "accepted": 4,
-      "rejected": 24,
+      "rejected": 25,
       "published": 0,
       "failed": 0
     },
@@ -310,20 +310,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Tokyo Revengers Season1\" on Wikipedia"
         ]
+      },
+      {
+        "title": "3D",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"3D\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"3D\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "3D",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Quackerz 2",
       "year": "",
@@ -1332,7 +1331,8 @@
     "avatar3",
     "oktara",
     "kill",
-    "tokyorevengersseason1"
+    "tokyorevengersseason1",
+    "3d"
   ],
   "accepted": [
     {
