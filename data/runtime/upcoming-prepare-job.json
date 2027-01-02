@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:47:11.010Z",
-  "expiresAt": "2027-01-02T04:07:11.010Z",
+  "updatedAt": "2027-01-02T03:47:18.352Z",
+  "expiresAt": "2027-01-02T04:07:18.352Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 72,
       "accepted": 5,
-      "rejected": 35,
+      "rejected": 36,
       "published": 0,
       "failed": 0
     },
@@ -410,20 +410,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"IPS Sathya\" on Wikipedia"
         ]
+      },
+      {
+        "title": "2012 : Doomsday",
+        "year": "2012",
+        "action": "rejected",
+        "reason": "Web check failed: release year mismatch: planner said 2012, web says 2008 (wikipedia-en)",
+        "failures": [
+          "release year mismatch: planner said 2012, web says 2008 (wikipedia-en)"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "2012 : Doomsday",
-      "year": "2012",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Rampage",
       "year": "2026",
@@ -1660,7 +1660,8 @@
     "odela3",
     "immortal",
     "alluarjunpoojahegdesuperhitromantic",
-    "ipssathya"
+    "ipssathya",
+    "2012doomsday"
   ],
   "accepted": [
     {
