@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T04:01:40.338Z",
-  "expiresAt": "2027-01-02T04:21:40.338Z",
+  "updatedAt": "2027-01-02T04:01:43.199Z",
+  "expiresAt": "2027-01-02T04:21:43.199Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 72,
       "accepted": 5,
-      "rejected": 57,
+      "rejected": 58,
       "published": 0,
       "failed": 0
     },
@@ -612,20 +612,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Ravanasura Latest\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Nani New South",
+        "year": "2025",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Nani New South\" (2025) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Nani New South\" (2025) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Nani New South",
-      "year": "2025",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Dumdaar Khiladi 2",
       "year": "",
@@ -1684,7 +1684,8 @@
     "srinivasakalyanam",
     "extraordinaryman",
     "ramamraghavamnewreleasesouth",
-    "ravanasuralatest"
+    "ravanasuralatest",
+    "naninewsouth"
   ],
   "accepted": [
     {
