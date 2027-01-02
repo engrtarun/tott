@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:00:56.481Z",
   "now": "2027-01-02T06:00:56.481Z",
-  "updatedAt": "2027-01-02T06:02:10.174Z",
-  "expiresAt": "2027-01-02T06:22:10.174Z",
+  "updatedAt": "2027-01-02T06:02:12.821Z",
+  "expiresAt": "2027-01-02T06:22:12.821Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -70,19 +70,7 @@
     ],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [
-    {
-      "title": "Maine Dil Tujhko Diya",
-      "year": "2002",
-      "description": "A small-town boy moves to the city, confronting love, ambition, and family expectations.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [],
-      "director": "K. Ravi Shankar",
-      "stars": "Mithun Chakraborty, Raveena Tandon"
-    }
-  ],
+  "candidates": [],
   "proposedCount": 4,
   "historyKeys": [
     "dil",
@@ -965,7 +953,8 @@
   "processedKeys": [
     "dilwaledulhanialejayenge",
     "diltopagalhai",
-    "chandni"
+    "chandni",
+    "mainediltujhkodiya"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1217,6 +1206,54 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Maine Dil Tujhko Diya",
+      "year": "2002",
+      "description": "A small-town boy moves to the city, confronting love, ambition, and family expectations.",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "1080p",
+      "tags": [],
+      "director": "K. Ravi Shankar",
+      "stars": "Mithun Chakraborty, Raveena Tandon"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Maine Dil Tujhko Diya",
+      "year": "2002",
+      "description": "Maine Dil Tujhko Diya (English: I gave my heart to you) is a 2002 Indian Hindi-language romantic action film, directed, produced, written by and starring Sohail Khan, who makes his acting debut along with another debutante, Sameera Reddy. The film also features Sanjay Dutt, Kabir Bedi and Dalip Tahil in supporting…",
+      "language": "Hindi",
+      "genre": "Drama",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Sohail Khan",
+      "stars": "Sohail Khan"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Maine Dil Tujhko Diya",
+      "year": "2002",
+      "runtimeMinutes": 159,
+      "director": "Sohail Khan",
+      "stars": "Sohail Khan",
+      "overview": "Maine Dil Tujhko Diya (English: I gave my heart to you) is a 2002 Indian Hindi-language romantic action film, directed, produced, written by and starring Sohail Khan, who makes his acting debut along with another debutante, Sameera Reddy. The film also features Sanjay Dutt, Kabir Bedi and Dalip Tahil in supporting…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "url": "https://en.wikipedia.org/wiki/Maine_Dil_Tujhko_Diya",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/82/Maine_Dil_Tujhko_Diya.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "7ms3L_L2yzM",
+        "title": "Maine Dil Tujhko Diya trailer",
+        "channel": "Adenkcollections",
+        "durationSeconds": 219,
+        "score": 105
+      },
+      "description": "ADENKcollections"
+    }
+  },
   "phase": "candidates"
 }
