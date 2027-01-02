@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:30:56.511Z",
   "now": "2027-01-02T06:30:56.511Z",
-  "updatedAt": "2027-01-02T06:46:28.008Z",
-  "expiresAt": "2027-01-02T07:06:28.008Z",
+  "updatedAt": "2027-01-02T06:46:32.549Z",
+  "expiresAt": "2027-01-02T07:06:32.549Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -1745,7 +1745,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Shivam",
       "year": "2015",
@@ -1780,7 +1780,19 @@
         "score": 110
       },
       "description": "Watch & Enjoy to Shivam Movie Official Theatrical Trailer Starring Ram, Rashi Khanna, DSP.\n\nSubscribe to our Youtube Channel - http://goo.gl/tVbmAU\nEnjoy and stay connected with us!!\nLike us: http://www.facebook.com/adityamusic\nFollow us : http://www.twitter.com/adityamusic\nCircle us : https://plus.google.com/+adityamusic\n\nSUBSCRIBE Aditya Music Channels for unlimited entertainment :\nAditya Movies : http://www.youtube.com/Adityamovies\nAditya MusicnMovies : https://www.youtube.com/AdityaMusicNMov"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "lZ-alp1L_YQ",
+        "title": "Shivam - Hindi Dubbed Full Movie - Ram Pothineni, Raashi Khanna, Brahmanandam, Abhimanyu Singh",
+        "channel": "Zee Movies Hindi",
+        "durationSeconds": 9381,
+        "score": 92
+      },
+      "minutes": 156
+    },
+    "itemId": "up-mye1mb5rpvsawd-shivam"
   },
   "phase": "candidates"
 }
