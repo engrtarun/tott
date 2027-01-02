@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:30:56.511Z",
   "now": "2027-01-02T06:30:56.511Z",
-  "updatedAt": "2027-01-02T06:33:17.651Z",
-  "expiresAt": "2027-01-02T06:53:17.651Z",
+  "updatedAt": "2027-01-02T06:33:20.718Z",
+  "expiresAt": "2027-01-02T06:53:20.718Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -25,7 +25,7 @@
       "requested": 3,
       "proposed": 49,
       "accepted": 0,
-      "rejected": 35,
+      "rejected": 36,
       "published": 0,
       "failed": 0
     },
@@ -392,20 +392,23 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"The Real Dhoom\" (2016) on Wikipedia"
         ]
+      },
+      {
+        "title": "Piku",
+        "year": "2015",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer oeiKUlUUNQ8: metadata unavailable",
+        "failures": [
+          "trailer oeiKUlUUNQ8: metadata unavailable",
+          "trailer ZKfyxSBNl8U: metadata unavailable",
+          "trailer -rsIYfzCd0s: metadata unavailable",
+          "trailer V3yDcy33X70: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Piku",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Tokyo Revengers Season1",
       "year": "",
@@ -1484,7 +1487,8 @@
     "delhi6",
     "myexismyboss",
     "soorma",
-    "therealdhoom"
+    "therealdhoom",
+    "piku"
   ],
   "accepted": [],
   "usedVideoIds": [
