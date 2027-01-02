@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T04:02:19.437Z",
-  "expiresAt": "2027-01-02T04:22:19.437Z",
+  "updatedAt": "2027-01-02T04:02:50.252Z",
+  "expiresAt": "2027-01-02T04:22:50.252Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 72,
       "accepted": 5,
-      "rejected": 61,
+      "rejected": 62,
       "published": 0,
       "failed": 0
     },
@@ -649,20 +649,19 @@
           "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
           "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
         ]
+      },
+      {
+        "title": "Pradhama Drishtya Kuttakar",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Pradhama Drishtya Kuttakar\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Pradhama Drishtya Kuttakar\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Pradhama Drishtya Kuttakar",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Asthra",
       "year": "",
@@ -1689,7 +1688,8 @@
     "naninewsouth",
     "dumdaarkhiladi2",
     "bromance",
-    "purushapretham"
+    "purushapretham",
+    "pradhamadrishtyakuttakar"
   ],
   "accepted": [
     {
