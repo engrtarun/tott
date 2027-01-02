@@ -883,7 +883,8 @@
         "likeCount": 26863,
         "commentCount": 822,
         "statsFetchedAt": "2027-01-01T08:02:35.967Z"
-      }
+      },
+      "poster": "/api/artwork/hero/spider-man-beyond-the-spider-verse-movie.jpg"
     },
     {
       "id": "dune-part-three-movie",
@@ -1197,7 +1198,7 @@
         "publishedAt": "2026-11-01T05:30:14Z",
         "durationSeconds": 160,
         "verified": true,
-        "verifiedAt": "2026-12-29T17:00:19.296Z",
+        "verifiedAt": "2027-01-02T05:00:24.185Z",
         "score": 115,
         "source": "search",
         "query": "south indian movie hindi dubbed official trailer 2026",
@@ -1279,11 +1280,11 @@
           "Scene"
         ],
         "requireHindi": true,
-        "viewCount": 9829632,
-        "likeCount": 83024,
-        "commentCount": 2104,
-        "statsFetchedAt": "2026-12-29T17:00:19.296Z",
-        "published": "1mo ago"
+        "viewCount": 9863675,
+        "likeCount": 83051,
+        "commentCount": 2107,
+        "statsFetchedAt": "2027-01-02T05:00:24.185Z",
+        "published": "2mo ago"
       }
     },
     {
@@ -1426,7 +1427,7 @@
         "publishedAt": "2026-07-31T12:30:01Z",
         "durationSeconds": 177,
         "verified": true,
-        "verifiedAt": "2026-12-29T17:00:19.296Z",
+        "verifiedAt": "2027-01-02T05:00:24.185Z",
         "score": 105,
         "source": "search",
         "query": "south indian movie hindi dubbed official trailer 2026",
@@ -1508,14 +1509,14 @@
           "I'M GAME"
         ],
         "requireHindi": true,
-        "viewCount": 4463637,
-        "likeCount": 50976,
-        "commentCount": 1097,
-        "statsFetchedAt": "2026-12-29T17:00:19.296Z",
+        "viewCount": 4554191,
+        "likeCount": 51222,
+        "commentCount": 1098,
+        "statsFetchedAt": "2027-01-02T05:00:24.185Z",
         "published": "5mo ago"
       }
     }
   ],
-  "source": "agent:groq",
-  "updatedAt": "2027-01-01T08:02:42.878Z"
+  "source": "agent:openrouter",
+  "updatedAt": "2027-01-02T05:00:33.005Z"
 }
