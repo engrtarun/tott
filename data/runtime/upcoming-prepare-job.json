@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:46:57.050Z",
-  "expiresAt": "2027-01-02T04:06:57.050Z",
+  "updatedAt": "2027-01-02T03:46:59.258Z",
+  "expiresAt": "2027-01-02T04:06:59.258Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1791,7 +1791,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Immortal",
       "year": "2026",
@@ -1826,7 +1826,19 @@
         "score": 115
       },
       "description": "Here's the Official Telugu Trailer of \"Immortal\", starring GV Prakash Kumar, Kayadu Lohar & others, written and directed by Mariyappan Chinna, produced by Arunkumar Dhanasekaran, music Composed by Sam CS. \n\n𝐌𝐨𝐯𝐢𝐞 𝐂𝐫𝐞𝐝𝐢𝐭𝐬:\n\nStarring : GV Prakash Kumar, Kayadu Lohar, TM Karthik, Kumar Natarajan, Lollu Sabha Maaran, Aaditya Kathir, Arshu Maharjan, Pema Tsamchoe, Sunita Shrestha & Others.\n\nBanner : AK Film Factory\nWriter and Director : Mariyappan Chinna \nDirector of Photography : Arun Ra"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "lyfOzaFiptE",
+        "title": "Immortal (2026) Hindi Dubbed Full Movie In 4K UHD | Starring G. V. Prakash & Kayadu Lohar",
+        "channel": "RG Entertainment",
+        "durationSeconds": 7251,
+        "score": 100
+      },
+      "minutes": 121
+    },
+    "itemId": "up-mydv6uhvqivh76-immortal"
   },
   "phase": "candidates"
 }
