@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:32:57.785Z",
-  "expiresAt": "2027-01-02T03:52:57.785Z",
+  "updatedAt": "2027-01-02T03:33:02.573Z",
+  "expiresAt": "2027-01-02T03:53:02.573Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 40,
       "accepted": 2,
-      "rejected": 7,
+      "rejected": 8,
       "published": 0,
       "failed": 0
     },
@@ -137,22 +137,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Chiyaan Vikram - I\" (2015) on Wikipedia"
         ]
+      },
+      {
+        "title": "$30 Million Heist",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"$30 Million Heist\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"$30 Million Heist\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "$30 Million Heist",
-      "year": "",
-      "description": "",
-      "language": "English",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Hollywood"
-      ]
-    },
     {
       "title": "The White Lotus",
       "year": "",
@@ -1321,7 +1318,8 @@
     "diltopagalhai",
     "meragaonmeradesh",
     "humdildechukesanam",
-    "chiyaanvikrami"
+    "chiyaanvikrami",
+    "30millionheist"
   ],
   "accepted": [
     {
