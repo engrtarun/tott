@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:30:56.511Z",
   "now": "2027-01-02T06:30:56.511Z",
-  "updatedAt": "2027-01-02T06:47:03.431Z",
-  "expiresAt": "2027-01-02T07:07:03.431Z",
+  "updatedAt": "2027-01-02T06:47:09.252Z",
+  "expiresAt": "2027-01-02T07:07:09.252Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -25,7 +25,7 @@
       "requested": 3,
       "proposed": 49,
       "accepted": 1,
-      "rejected": 43,
+      "rejected": 44,
       "published": 0,
       "failed": 0
     },
@@ -473,20 +473,19 @@
         "failures": [
           "no matching trailer found on YouTube"
         ]
+      },
+      {
+        "title": "Sarrainodu ( ULTRA )",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Sarrainodu ( ULTRA )\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Sarrainodu ( ULTRA )\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Sarrainodu ( ULTRA )",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Dashing CM Bharath",
       "year": "",
@@ -1493,7 +1492,8 @@
     "demonslayerinfinitycastlefinalpart",
     "kill",
     "shivam",
-    "secretagentnewsouth"
+    "secretagentnewsouth",
+    "sarrainoduultra"
   ],
   "accepted": [
     {
