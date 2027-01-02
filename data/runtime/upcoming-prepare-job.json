@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:00:56.481Z",
   "now": "2027-01-02T06:00:56.481Z",
-  "updatedAt": "2027-01-02T06:02:12.821Z",
-  "expiresAt": "2027-01-02T06:22:12.821Z",
+  "updatedAt": "2027-01-02T06:02:35.977Z",
+  "expiresAt": "2027-01-02T06:22:35.977Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -1218,7 +1218,7 @@
       "director": "K. Ravi Shankar",
       "stars": "Mithun Chakraborty, Raveena Tandon"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Maine Dil Tujhko Diya",
       "year": "2002",
@@ -1253,7 +1253,19 @@
         "score": 105
       },
       "description": "ADENKcollections"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "KXUZUkxuza0",
+        "title": "Maine Dil Tujhko Diya (Eng Subs) Hindi Full Movie - Sohail Khan, Sanjay Dutt, Sameera Reddy",
+        "channel": "Shemaroo Movies",
+        "durationSeconds": 9866,
+        "score": 100
+      },
+      "minutes": 164
+    },
+    "itemId": "up-mye0jq8xaqg2sv-maine-dil-tujhko-diya"
   },
   "phase": "candidates"
 }
