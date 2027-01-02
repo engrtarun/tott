@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:30:56.511Z",
   "now": "2027-01-02T06:30:56.511Z",
-  "updatedAt": "2027-01-02T06:33:14.170Z",
-  "expiresAt": "2027-01-02T06:53:14.170Z",
+  "updatedAt": "2027-01-02T06:33:17.651Z",
+  "expiresAt": "2027-01-02T06:53:17.651Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -25,7 +25,7 @@
       "requested": 3,
       "proposed": 49,
       "accepted": 0,
-      "rejected": 34,
+      "rejected": 35,
       "published": 0,
       "failed": 0
     },
@@ -383,20 +383,20 @@
           "trailer pTDjvuk5sMk: metadata unavailable",
           "trailer WMRNB-fNaDA: metadata unavailable"
         ]
+      },
+      {
+        "title": "The Real Dhoom",
+        "year": "2016",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"The Real Dhoom\" (2016) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"The Real Dhoom\" (2016) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "The Real Dhoom",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Piku",
       "year": "",
@@ -1483,7 +1483,8 @@
     "crazybuddha",
     "delhi6",
     "myexismyboss",
-    "soorma"
+    "soorma",
+    "therealdhoom"
   ],
   "accepted": [],
   "usedVideoIds": [
