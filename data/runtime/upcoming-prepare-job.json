@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T04:01:15.611Z",
-  "expiresAt": "2027-01-02T04:21:15.611Z",
+  "updatedAt": "2027-01-02T04:01:35.205Z",
+  "expiresAt": "2027-01-02T04:21:35.205Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 72,
       "accepted": 5,
-      "rejected": 54,
+      "rejected": 55,
       "published": 0,
       "failed": 0
     },
@@ -586,20 +586,20 @@
           "trailer FUK_nrDQzX8: metadata unavailable",
           "trailer c5MJsNVqE6s: metadata unavailable"
         ]
+      },
+      {
+        "title": "Extra Ordinary Man",
+        "year": "2025",
+        "action": "rejected",
+        "reason": "Web check failed: release year mismatch: planner said 2025, web says 2023 (wikipedia-en)",
+        "failures": [
+          "release year mismatch: planner said 2025, web says 2023 (wikipedia-en)"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Extra Ordinary Man",
-      "year": "2025",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Ramam Raghavam New Release South",
       "year": "2026",
@@ -1682,7 +1682,8 @@
     "southpsychothriller",
     "luckymansouthindiancomedydrama",
     "sarrainoduultra",
-    "srinivasakalyanam"
+    "srinivasakalyanam",
+    "extraordinaryman"
   ],
   "accepted": [
     {
