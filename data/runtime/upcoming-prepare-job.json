@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:30:56.511Z",
   "now": "2027-01-02T06:30:56.511Z",
-  "updatedAt": "2027-01-02T06:32:35.818Z",
-  "expiresAt": "2027-01-02T06:52:35.818Z",
+  "updatedAt": "2027-01-02T06:32:38.832Z",
+  "expiresAt": "2027-01-02T06:52:38.832Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -25,7 +25,7 @@
       "requested": 3,
       "proposed": 27,
       "accepted": 0,
-      "rejected": 25,
+      "rejected": 26,
       "published": 0,
       "failed": 0
     },
@@ -291,20 +291,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Inkheart\" (2026) on Wikipedia"
         ]
+      },
+      {
+        "title": "Ok Tara",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Ok Tara\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Ok Tara\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Ok Tara",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "20th century girl",
       "year": "",
@@ -1242,7 +1241,8 @@
     "tuhaimerikiranlatest",
     "force2016",
     "avatar3",
-    "inkheart"
+    "inkheart",
+    "oktara"
   ],
   "accepted": [],
   "usedVideoIds": [
