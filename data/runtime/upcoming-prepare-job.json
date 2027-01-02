@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:34:34.882Z",
-  "expiresAt": "2027-01-02T03:54:34.882Z",
+  "updatedAt": "2027-01-02T03:34:37.730Z",
+  "expiresAt": "2027-01-02T03:54:37.730Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1778,7 +1778,7 @@
         "Hollywood"
       ]
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Infinity War",
       "year": "2018",
@@ -1807,7 +1807,19 @@
         "score": 110
       },
       "description": "\"There was an idea…\" Avengers: Infinity War. In theaters April 27.\n\n► Subscribe to Marvel: http://bit.ly/WeO3YJ\n\nFollow Marvel on Twitter: ‪https://twitter.com/marvel\nLike Marvel on FaceBook: ‪https://www.facebook.com/Marvel\n\nFor even more news, stay tuned to:\nTumblr: ‪http://marvelentertainment.tumblr.com/\nInstagram: https://www.instagram.com/marvel\nGoogle+: ‪https://plus.google.com/+marvel\nPinterest: ‪http://pinterest.com/marvelofficial"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "vh6eMNQoFNI",
+        "title": "Avengers infinity war full movie in hindi dubbed",
+        "channel": "Free-Movies",
+        "durationSeconds": 5244,
+        "score": 80
+      },
+      "minutes": 87
+    },
+    "itemId": "up-mydv6uhvqivh76-infinity-war"
   },
   "phase": "candidates"
 }
