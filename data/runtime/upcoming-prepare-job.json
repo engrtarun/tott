@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:46:01.975Z",
-  "expiresAt": "2027-01-02T04:06:01.975Z",
+  "updatedAt": "2027-01-02T03:46:05.598Z",
+  "expiresAt": "2027-01-02T04:06:05.598Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 40,
       "accepted": 4,
-      "rejected": 15,
+      "rejected": 16,
       "published": 0,
       "failed": 0
     },
@@ -232,22 +232,19 @@
         ],
         "trailerVideoId": "g9O2YTtdaZA",
         "movieVideoId": "IjOBXWz-wic"
+      },
+      {
+        "title": "Thai Commando",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Thai Commando\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Thai Commando\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Thai Commando",
-      "year": "",
-      "description": "",
-      "language": "English",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Hollywood"
-      ]
-    },
     {
       "title": "अलीगढ़ - Aligarh /8K",
       "year": "2016",
@@ -1328,7 +1325,8 @@
     "vengeful",
     "ready",
     "infinitywar",
-    "heroes"
+    "heroes",
+    "thaicommando"
   ],
   "accepted": [
     {
