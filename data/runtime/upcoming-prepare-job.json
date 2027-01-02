@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:00:56.481Z",
   "now": "2027-01-02T06:00:56.481Z",
-  "updatedAt": "2027-01-02T06:01:05.752Z",
-  "expiresAt": "2027-01-02T06:21:05.752Z",
+  "updatedAt": "2027-01-02T06:01:09.965Z",
+  "expiresAt": "2027-01-02T06:21:09.965Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -1217,7 +1217,7 @@
       "director": "Aditya Chopra",
       "stars": "Shah Rukh Khan, Kajol"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Dilwale Dulhania Le Jayenge",
       "year": "1995",
@@ -1253,7 +1253,19 @@
         "score": 105
       },
       "description": "Release Date: 20 Oct 1995\nStarring: Shah Rukh Khan, Kajol, Amrish Puri, Farida Jalal, Anupam Kher, Satish Shah, Parmeet Sethi, Mandira Bedi, Achla Sachdev, Himani Shivpuri, Pooja Ruparel.\nLyrics: Anand Bakshi\nMusic: Jatin - Lalit\nProduced By: Yash Chopra\nStory, Screenplay& Directed By: Aditya Chopra\n\n► Grab your copy of the DDLJ Book: http://goo.gl/LEKqCE\n\nWhen Raj (Shahrukh Khan) & Simran (Kajol) first met on an inter-rail holiday in Europe, it wasn't exactly Love at first sight...but when Simr"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "IDby9SQvQpY",
+        "title": "Dilwale Dulhania Le Jayenge (1995) BluRay Hindi Full Movie",
+        "channel": "Popular Movies",
+        "durationSeconds": 11400,
+        "score": 100
+      },
+      "minutes": 190
+    },
+    "itemId": "up-mye0jq8xaqg2sv-dilwale-dulhania-le-jaye"
   },
   "phase": "candidates"
 }
