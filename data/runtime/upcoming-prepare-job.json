@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:30:56.511Z",
   "now": "2027-01-02T06:30:56.511Z",
-  "updatedAt": "2027-01-02T06:32:41.687Z",
-  "expiresAt": "2027-01-02T06:52:41.687Z",
+  "updatedAt": "2027-01-02T06:32:45.200Z",
+  "expiresAt": "2027-01-02T06:52:45.200Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -23,7 +23,7 @@
     "status": "error",
     "summary": {
       "requested": 3,
-      "proposed": 27,
+      "proposed": 49,
       "accepted": 0,
       "rejected": 27,
       "published": 0,
@@ -315,8 +315,207 @@
     ],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [],
-  "proposedCount": 27,
+  "candidates": [
+    {
+      "title": "Matru Ki Bijlee Ka Mandola",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "New Chinese Drama in",
+      "year": "",
+      "description": "",
+      "language": "Chinese",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Paathshaala",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Crazy Buddha",
+      "year": "",
+      "description": "",
+      "language": "Chinese",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Delhi-6",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "MY EX IS MY Boss💞【",
+      "year": "",
+      "description": "",
+      "language": "Chinese",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Soorma",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "The Real Dhoom",
+      "year": "2016",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Piku",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Tokyo Revengers Season1",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "3D",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Robinson Crusoe 2 2026",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "3 Bahadur 2025 Animation New",
+      "year": "2025",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Demon Slayer: Infinity Castle FINAL PART 🔥",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Kill",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Shivam",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Secret Agent New South",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Sarrainodu ( ULTRA )",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Dashing CM Bharath",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Dumdaar Khiladi 2",
+      "year": "",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Bikhari 2.0",
+      "year": "2026",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    {
+      "title": "Extra Ordinary Man",
+      "year": "2025",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    }
+  ],
+  "proposedCount": 49,
   "historyKeys": [
     "dil",
     "alone",
@@ -1216,7 +1415,30 @@
     "oktara",
     "20thcenturygirl",
     "mystronggirl",
-    "returnofheroes"
+    "returnofheroes",
+    "matrukibijleekamandola",
+    "paathshaala",
+    "delhi6",
+    "soorma",
+    "therealdhoom",
+    "realdhoom",
+    "piku",
+    "newchinesedramain",
+    "crazybuddha",
+    "myexismyboss",
+    "tokyorevengersseason1",
+    "3d",
+    "robinsoncrusoe22026",
+    "3bahadur2025animationnew",
+    "demonslayerinfinitycastlefinalpart",
+    "kill",
+    "shivam",
+    "secretagentnewsouth",
+    "sarrainoduultra",
+    "dashingcmbharath",
+    "dumdaarkhiladi2",
+    "bikhari20",
+    "extraordinaryman"
   ],
   "processedKeys": [
     "dilwaledulhanialejayenge",
@@ -1494,9 +1716,9 @@
     "5LMIo1g-sQs",
     "lyfOzaFiptE"
   ],
-  "discoveryRounds": 1,
+  "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
   "pending": null,
-  "phase": "discover"
+  "phase": "candidates"
 }
