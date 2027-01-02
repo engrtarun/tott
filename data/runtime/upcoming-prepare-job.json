@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:46:51.429Z",
-  "expiresAt": "2027-01-02T04:06:51.429Z",
+  "updatedAt": "2027-01-02T03:46:53.573Z",
+  "expiresAt": "2027-01-02T04:06:53.573Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 40,
       "accepted": 4,
-      "rejected": 32,
+      "rejected": 33,
       "published": 0,
       "failed": 0
     },
@@ -377,20 +377,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Rowdy Rajkumar\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Odela 3",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Odela 3\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Odela 3\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Odela 3",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Immortal",
       "year": "2026",
@@ -1335,7 +1334,8 @@
     "secretagentnewsouth",
     "blackmagiccasechapter1",
     "balaramasouthactionmovies",
-    "rowdyrajkumar"
+    "rowdyrajkumar",
+    "odela3"
   ],
   "accepted": [
     {
