@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:49:05.535Z",
-  "expiresAt": "2027-01-02T04:09:05.535Z",
+  "updatedAt": "2027-01-02T03:49:07.757Z",
+  "expiresAt": "2027-01-02T04:09:07.757Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 72,
       "accepted": 5,
-      "rejected": 42,
+      "rejected": 43,
       "published": 0,
       "failed": 0
     },
@@ -477,20 +477,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Tamil Dubb\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Salman Khan Hello 2008",
+        "year": "2008",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Salman Khan Hello 2008\" (2008) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Salman Khan Hello 2008\" (2008) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Salman Khan Hello 2008",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "The Super Khiladi (Brindavanam)",
       "year": "",
@@ -1669,7 +1669,8 @@
     "hello",
     "hotspot",
     "yuvvraaj",
-    "tamildubb"
+    "tamildubb",
+    "salmankhanhello2008"
   ],
   "accepted": [
     {
