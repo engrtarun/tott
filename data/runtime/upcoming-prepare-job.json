@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:30:56.511Z",
   "now": "2027-01-02T06:30:56.511Z",
-  "updatedAt": "2027-01-02T06:32:31.910Z",
-  "expiresAt": "2027-01-02T06:52:31.910Z",
+  "updatedAt": "2027-01-02T06:32:35.818Z",
+  "expiresAt": "2027-01-02T06:52:35.818Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -25,7 +25,7 @@
       "requested": 3,
       "proposed": 27,
       "accepted": 0,
-      "rejected": 24,
+      "rejected": 25,
       "published": 0,
       "failed": 0
     },
@@ -282,20 +282,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Avatar 3\" (2025) on Wikipedia"
         ]
+      },
+      {
+        "title": "Inkheart",
+        "year": "2026",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Inkheart\" (2026) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Inkheart\" (2026) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Inkheart",
-      "year": "2026",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Ok Tara",
       "year": "",
@@ -1241,7 +1241,8 @@
     "nilbatteysannata",
     "tuhaimerikiranlatest",
     "force2016",
-    "avatar3"
+    "avatar3",
+    "inkheart"
   ],
   "accepted": [],
   "usedVideoIds": [
