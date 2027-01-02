@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:30:56.511Z",
   "now": "2027-01-02T06:30:56.511Z",
-  "updatedAt": "2027-01-02T06:32:25.141Z",
-  "expiresAt": "2027-01-02T06:52:25.141Z",
+  "updatedAt": "2027-01-02T06:32:27.808Z",
+  "expiresAt": "2027-01-02T06:52:27.808Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -25,7 +25,7 @@
       "requested": 3,
       "proposed": 27,
       "accepted": 0,
-      "rejected": 22,
+      "rejected": 23,
       "published": 0,
       "failed": 0
     },
@@ -264,20 +264,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Tu Hai Meri Kiran Latest\" (2026) on Wikipedia"
         ]
+      },
+      {
+        "title": "Force 2016",
+        "year": "2016",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Force 2016\" (2016) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Force 2016\" (2016) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Force 2016",
-      "year": "2016",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Avatar 3",
       "year": "2025",
@@ -1239,7 +1239,8 @@
     "force2",
     "azhar",
     "nilbatteysannata",
-    "tuhaimerikiranlatest"
+    "tuhaimerikiranlatest",
+    "force2016"
   ],
   "accepted": [],
   "usedVideoIds": [
