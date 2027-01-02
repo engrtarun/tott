@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:33:02.573Z",
-  "expiresAt": "2027-01-02T03:53:02.573Z",
+  "updatedAt": "2027-01-02T03:33:06.077Z",
+  "expiresAt": "2027-01-02T03:53:06.077Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 40,
       "accepted": 2,
-      "rejected": 8,
+      "rejected": 9,
       "published": 0,
       "failed": 0
     },
@@ -145,20 +145,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"$30 Million Heist\" on Wikipedia"
         ]
+      },
+      {
+        "title": "The White Lotus",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"The White Lotus\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"The White Lotus\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "The White Lotus",
-      "year": "",
-      "description": "",
-      "language": "Chinese",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Blue",
       "year": "",
@@ -1319,7 +1318,8 @@
     "meragaonmeradesh",
     "humdildechukesanam",
     "chiyaanvikrami",
-    "30millionheist"
+    "30millionheist",
+    "thewhitelotus"
   ],
   "accepted": [
     {
