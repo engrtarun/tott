@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T04:01:46.203Z",
-  "expiresAt": "2027-01-02T04:21:46.203Z",
+  "updatedAt": "2027-01-02T04:01:48.447Z",
+  "expiresAt": "2027-01-02T04:21:48.447Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 72,
       "accepted": 5,
-      "rejected": 59,
+      "rejected": 60,
       "published": 0,
       "failed": 0
     },
@@ -629,20 +629,21 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Dumdaar Khiladi 2\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Bromance",
+        "year": "2025",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+        "failures": [
+          "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+          "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Bromance",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Purusha Pretham",
       "year": "",
@@ -1685,7 +1686,8 @@
     "ramamraghavamnewreleasesouth",
     "ravanasuralatest",
     "naninewsouth",
-    "dumdaarkhiladi2"
+    "dumdaarkhiladi2",
+    "bromance"
   ],
   "accepted": [
     {
