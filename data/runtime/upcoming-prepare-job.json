@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:48:36.751Z",
-  "expiresAt": "2027-01-02T04:08:36.751Z",
+  "updatedAt": "2027-01-02T03:49:05.535Z",
+  "expiresAt": "2027-01-02T04:09:05.535Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 72,
       "accepted": 5,
-      "rejected": 41,
+      "rejected": 42,
       "published": 0,
       "failed": 0
     },
@@ -469,20 +469,19 @@
           "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
           "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
         ]
+      },
+      {
+        "title": "Tamil Dubb",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Tamil Dubb\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Tamil Dubb\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Tamil Dubb",
-      "year": "",
-      "description": "",
-      "language": "Tamil",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Salman Khan Hello 2008",
       "year": "2008",
@@ -1669,7 +1668,8 @@
     "myclassmatemycrush",
     "hello",
     "hotspot",
-    "yuvvraaj"
+    "yuvvraaj",
+    "tamildubb"
   ],
   "accepted": [
     {
