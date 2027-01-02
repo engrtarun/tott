@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:34:16.413Z",
-  "expiresAt": "2027-01-02T03:54:16.413Z",
+  "updatedAt": "2027-01-02T03:34:34.882Z",
+  "expiresAt": "2027-01-02T03:54:34.882Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -213,17 +213,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Infinity War",
-      "year": "2018",
-      "description": "",
-      "language": "English",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Hollywood"
-      ]
-    },
     {
       "title": "Heroes",
       "year": "2008",
@@ -1322,7 +1311,8 @@
     "yourname",
     "doknotdisturb",
     "vengeful",
-    "ready"
+    "ready",
+    "infinitywar"
   ],
   "accepted": [
     {
@@ -1776,6 +1766,48 @@
   "discoveryRounds": 1,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Infinity War",
+      "year": "2018",
+      "description": "",
+      "language": "English",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Hollywood"
+      ]
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Infinity War",
+      "year": "2018",
+      "description": "Avengers: Infinity War is a 2018 American superhero film. Infinity War may also refer to: The Infinity War, a 1992 comic book storyline Infinity Wars, a 2018 comic book storyline Infinity War (event), the fictional war depicted in the film Infinity Wars, a 2014 digital trading card game",
+      "language": "English",
+      "genre": "",
+      "quality": "HD",
+      "tags": [
+        "Hollywood"
+      ]
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Infinity War (disambiguation)",
+      "year": "2018",
+      "overview": "Avengers: Infinity War is a 2018 American superhero film. Infinity War may also refer to: The Infinity War, a 1992 comic book storyline Infinity Wars, a 2018 comic book storyline Infinity War (event), the fictional war depicted in the film Infinity Wars, a 2014 digital trading card game",
+      "url": "https://en.wikipedia.org/wiki/Infinity_War_(disambiguation)"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "6ZfuNTqbHE8",
+        "title": "Marvel Studios' Avengers: Infinity War Official Trailer",
+        "channel": "Marvel Entertainment",
+        "durationSeconds": 145,
+        "score": 110
+      },
+      "description": "\"There was an idea…\" Avengers: Infinity War. In theaters April 27.\n\n► Subscribe to Marvel: http://bit.ly/WeO3YJ\n\nFollow Marvel on Twitter: ‪https://twitter.com/marvel\nLike Marvel on FaceBook: ‪https://www.facebook.com/Marvel\n\nFor even more news, stay tuned to:\nTumblr: ‪http://marvelentertainment.tumblr.com/\nInstagram: https://www.instagram.com/marvel\nGoogle+: ‪https://plus.google.com/+marvel\nPinterest: ‪http://pinterest.com/marvelofficial"
+    }
+  },
   "phase": "candidates"
 }
