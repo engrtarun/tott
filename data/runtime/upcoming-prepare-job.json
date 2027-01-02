@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T08:45:57.056Z",
   "now": "2027-01-02T08:45:57.056Z",
-  "updatedAt": "2027-01-02T08:47:11.661Z",
-  "expiresAt": "2027-01-02T09:07:11.661Z",
+  "updatedAt": "2027-01-02T08:47:33.808Z",
+  "expiresAt": "2027-01-02T09:07:33.808Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 2,
   "wantFromModel": 10,
@@ -1346,6 +1346,6 @@
   "discoveryExhausted": false,
   "upgradedIds": [],
   "pending": null,
-  "phase": "upgrades",
+  "phase": "finish",
   "posterFallbackUsed": true
 }
