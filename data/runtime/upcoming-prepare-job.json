@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:47:22.381Z",
-  "expiresAt": "2027-01-02T04:07:22.381Z",
+  "updatedAt": "2027-01-02T03:47:24.697Z",
+  "expiresAt": "2027-01-02T04:07:24.697Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -441,15 +441,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Hello",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Hot Spot",
       "year": "2024",
@@ -1660,7 +1651,8 @@
     "ipssathya",
     "2012doomsday",
     "rampage",
-    "myclassmatemycrush"
+    "myclassmatemycrush",
+    "hello"
   ],
   "accepted": [
     {
@@ -2168,7 +2160,49 @@
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Hello",
+      "year": "2008",
+      "description": "",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": []
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Hello",
+      "year": "2008",
+      "description": "Hello is a 2008 Indian Hindi-language comedy thriller film directed by Atul Agnihotri, starring Sharman Joshi, Sohail Khan, Gul Panag, Isha Koppikar, Amrita Arora, and Sharat Saxena in the lead roles. The film is based on Chetan Bhagat's novel, One Night @ the Call Center. Salman Khan and Katrina Kaif made cameo…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "Atul Agnihotri"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Hello",
+      "year": "2008",
+      "director": "Atul Agnihotri",
+      "overview": "Hello is a 2008 Indian Hindi-language comedy thriller film directed by Atul Agnihotri, starring Sharman Joshi, Sohail Khan, Gul Panag, Isha Koppikar, Amrita Arora, and Sharat Saxena in the lead roles. The film is based on Chetan Bhagat's novel, One Night @ the Call Center. Salman Khan and Katrina Kaif made cameo…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Hello_(2008_film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/71/Hello2008.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "sYViHvwYPw8",
+        "title": "Film Hello Trailer",
+        "channel": "viqar4ever",
+        "durationSeconds": 85,
+        "score": 105
+      },
+      "description": "'Hello!'is based on Chetan Bhagat's book One Night at a Call Centre. Its directed by atul agnihotri and cast is salman khan, katrina kaif, Sharman Joshi, Sohail Khan, Amrita Arora, Gul Panag and Isha Koppikar."
+    }
+  },
   "phase": "candidates",
   "posterFallbackUsed": true
 }
