@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:34:10.801Z",
-  "expiresAt": "2027-01-02T03:54:10.801Z",
+  "updatedAt": "2027-01-02T03:34:14.336Z",
+  "expiresAt": "2027-01-02T03:54:14.336Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1724,7 +1724,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Ready",
       "year": "2008",
@@ -1759,7 +1759,19 @@
         "score": 110
       },
       "description": "'Ready' is an Indian comedy film directed by Anees Bazmee starring 'Salman Khan' and Asin in the lead roles.It also features Paresh Rawal,Arya Babbar and Mahesh Manjrekar in supporting roles,while Ajay Devgan, Sanjay Dutt, Kangana Ranaut, Zarine Khan and Arbaaz Khan will make cameo appearances.\n\nEnjoy and stay connected with us !!\n\nSUBSCRIBE T-Series channel for unlimited entertainment\nhttp://www.youtube.com/tseries\n\n \n\n\nLike us on Facebook\nhttp://www.facebook.com/tseriesmusic\n\nFollow us\nhttp://"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "KSNRxNv7omM",
+        "title": "Ready Telugu Full Movie 4K | Ram Pothineni | Genelia | Brahmanandam | Sunil | Srinu Vaitla | DSP",
+        "channel": "Telugu Filmnagar",
+        "durationSeconds": 10371,
+        "score": 100
+      },
+      "minutes": 173
+    },
+    "itemId": "up-mydv6uhvqivh76-ready"
   },
   "phase": "candidates"
 }
