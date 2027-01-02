@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T02:30:58.270Z",
+  "updatedAt": "2027-01-02T04:05:03.295Z",
   "settings": {
     "autoPrepare": true,
     "autoPublish": true,
@@ -6262,9 +6262,496 @@
       },
       "publishedAt": "2027-01-02T02:30:56.401Z",
       "publishedMovieId": "up-mycfqyqrsbp4jc-jailer-2"
+    },
+    {
+      "id": "up-mydv6uhvqivh76-kaho-naa-pyaar-hai",
+      "title": "Kaho Naa... Pyaar Hai",
+      "year": "2000",
+      "description": "Kaho Naa... Pyaar Hai (transl. Say It... It's Love ) also known by its initialism KNPH, is a 2000 Indian Hindi-language musical romantic action film written, directed, and produced by Rakesh Roshan. The film marked the acting debuts of Hrithik Roshan and Ameesha Patel, and features a supporting cast that includes…",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Rakesh Roshan",
+      "stars": "Hrithik Roshan, Ameesha Patel, Anupam Kher, Dalip Tahil, Mohnish Bahl",
+      "poster": "/api/artwork/posters/up-mydv6uhvqivh76-kaho-naa-pyaar-hai.jpg",
+      "trailerVideoId": "wSWbyKC2PcY",
+      "movieVideoId": "Uy5YFZPyeD8",
+      "publishAt": "2027-01-03T02:30:00.000Z",
+      "preparedAt": "2027-01-02T03:30:57.379Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mydv6uhvqivh76-kaho-naa-pyaar-hai.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from imdb reference (992x1376)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://m.media-amazon.com/images/M/MV5BYjM0YjY2YTctYjRlMy00MGViLWFmMTktNDA4MDRjZGQ4MWM5XkEyXkFqcGc@._V1_.jpg"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "wSWbyKC2PcY",
+          "title": "Kaho Naa Pyaar Hai (2000) - Full Trailer - Releasing Tomorrow - Hrithik Roshan & Ameesha Patel",
+          "channel": "Bollywood Premium",
+          "durationSeconds": 117,
+          "score": 115
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "Uy5YFZPyeD8",
+          "title": "Kaho Naa Pyaar Hai (2000) | Bollywood Romantic Movie | Hrithik Roshan, Ameesha Patel | Full Movie 4K",
+          "channel": "Ultra Filmy",
+          "durationSeconds": 9734,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-mydv6uhvqivh76-hum-dil-de-chuke-sanam",
+      "title": "Hum Dil De Chuke Sanam",
+      "year": "1999",
+      "description": "Hum Dil De Chuke Sanam, released internationally as Straight From the Heart, is a 1999 Indian Hindi-language romantic drama musical film directed, co-written, and produced by Sanjay Leela Bhansali. The film stars Salman Khan, Ajay Devgn, and Aishwarya Rai. Based on Jhaverchand Meghani's play Shetal ne Kathe, the film…",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "1080p",
+      "tags": [],
+      "director": "Sanjay Leela Bhansali",
+      "stars": "Salman Khan Ajay Devgn Aishwarya Rai",
+      "poster": "/api/artwork/posters/up-mydv6uhvqivh76-hum-dil-de-chuke-sanam.jpg",
+      "trailerVideoId": "woc3b6Leszs",
+      "movieVideoId": "n3YwHhKVYAM",
+      "publishAt": "2027-01-03T02:30:00.000Z",
+      "preparedAt": "2027-01-02T03:30:57.379Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mydv6uhvqivh76-hum-dil-de-chuke-sanam.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (264x376)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/2/2f/Hum_Dil_De_Chuke_Sanam.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "woc3b6Leszs",
+          "title": "HUM DIL DE CHUKE SANAM - Hindi Trailer | Salman Khan, Aishwarya Rai, Ajay Devgan | Bollywood Movie",
+          "channel": "Grand Master Movies",
+          "durationSeconds": 183,
+          "score": 115
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "n3YwHhKVYAM",
+          "title": "Hum Dil De Chuke Sanam(1999) Full Movie in 8K/4K Ultra HD | Salman Khan | Aishwarya Rai | Ajay Devgn",
+          "channel": "Eros Universe",
+          "durationSeconds": 11314,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-mydv6uhvqivh76-do-knot-disturb",
+      "title": "DO Knot Disturb",
+      "year": "2009",
+      "description": "Do Knot Disturb is a 2009 Indian comedy film directed by David Dhawan. The film is a remake of the 2006 French film The Valet (French: La Doublure). The film stars Govinda, Riteish Deshmukh, Lara Dutta, Sushmita Sen, Ranvir Shorey, Sohail Khan and Rajpal Yadav. It was released on 2 October 2009, and received generally…",
+      "language": "Hindi",
+      "genre": "",
+      "quality": "HD",
+      "tags": [],
+      "director": "David Dhawan",
+      "poster": "/api/artwork/posters/up-mydv6uhvqivh76-do-knot-disturb.jpg",
+      "trailerVideoId": "pBdUqqPdv2A",
+      "movieVideoId": "UqfWuiVH2wI",
+      "publishAt": "2027-01-03T02:30:00.000Z",
+      "preparedAt": "2027-01-02T03:30:57.379Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mydv6uhvqivh76-do-knot-disturb.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (262x379)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/b/b3/Do_Knot_Disturb.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "pBdUqqPdv2A",
+          "title": "Do Knot Disturb 2009 Hindi Movie Trailer",
+          "channel": "dostanagirl1",
+          "durationSeconds": 121,
+          "score": 115
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "UqfWuiVH2wI",
+          "title": "DO KNOT DISTURB (2009) Full Movie 4K | Govinda, Riteish Deshmukh, Rajpal Yadav | Blockbuster Comedy",
+          "channel": "Hindi Movies",
+          "durationSeconds": 7204,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-mydv6uhvqivh76-ready",
+      "title": "Ready",
+      "year": "2008",
+      "description": "Ready is a 2008 Indian Telugu-language action comedy film directed by Srinu Vaitla. Produced by Sravanthi Ravi Kishore under the Sri Sravanthi Movies banner, the film stars Ram Pothineni and Genelia, while Nassar, Brahmanandam, Sunil, Chandra Mohan, Tanikella Bharani, Kota Srinivasa Rao and Jaya Prakash Reddy play…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Srinu Vaitla",
+      "stars": "Ram Pothineni * Genelia D'Souza",
+      "poster": "/api/artwork/posters/up-mydv6uhvqivh76-ready.jpg",
+      "trailerVideoId": "6ib1KUNMZAw",
+      "movieVideoId": "KSNRxNv7omM",
+      "publishAt": "2027-01-03T02:30:00.000Z",
+      "preparedAt": "2027-01-02T03:30:57.379Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mydv6uhvqivh76-ready.jpg",
+          "source": "workers-ai",
+          "note": "9:16 poster generated via workers-ai from wikipedia reference (265x374)",
+          "aspectRatio": "9:16",
+          "width": 864,
+          "height": 1536,
+          "reference": "https://upload.wikimedia.org/wikipedia/en/7/75/Ready_telugu_2008_film_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "6ib1KUNMZAw",
+          "title": "\"Ready\" Trailer (Official) Feat. Salman Khan, Asin",
+          "channel": "T-Series",
+          "durationSeconds": 129,
+          "score": 110
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "KSNRxNv7omM",
+          "title": "Ready Telugu Full Movie 4K | Ram Pothineni | Genelia | Brahmanandam | Sunil | Srinu Vaitla | DSP",
+          "channel": "Telugu Filmnagar",
+          "durationSeconds": 10371,
+          "score": 100
+        }
+      }
+    },
+    {
+      "id": "up-mydv6uhvqivh76-immortal",
+      "title": "Immortal",
+      "year": "2026",
+      "description": "Immortal is a 2026 Indian Tamil-language romantic horror thriller film written and directed by newcomer Mariyappan Chinna. The film stars G. V. Prakash Kumar and Kayadu Lohar. The cast also includes T. M. Karthik, Kumar Natarajan, Lollu Sabha Maaran, Aaditya Kathir, Arshu Maharjan, Pema Tsamchoe, and Sunita Shrestha.…",
+      "language": "Hindi",
+      "genre": "Feature film soundtrack",
+      "quality": "HD",
+      "tags": [],
+      "director": "Mariyappan Chinna",
+      "stars": "{{plainlist| * G. V. Prakash Kumar * Kayadu Lohar",
+      "poster": "/api/artwork/posters/up-mydv6uhvqivh76-immortal.jpg",
+      "trailerVideoId": "5LMIo1g-sQs",
+      "movieVideoId": "lyfOzaFiptE",
+      "publishAt": "2027-01-03T02:30:00.000Z",
+      "preparedAt": "2027-01-02T03:30:57.379Z",
+      "status": "scheduled",
+      "source": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "trigger": "cron"
+      },
+      "checks": {
+        "poster": {
+          "ok": true,
+          "url": "/api/artwork/posters/up-mydv6uhvqivh76-immortal.jpg",
+          "source": "imdb",
+          "note": "official imdb 682x1024 portrait poster (quality 77/100) kept because 9:16 generation failed: Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudfla",
+          "aspectRatio": "portrait",
+          "width": 682,
+          "height": 1024,
+          "reference": "https://m.media-amazon.com/images/M/MV5BYmZkMTgwOTctMDQ4Yy00MmIzLTk3NTctZmQ5YWZkMzIwNjU2XkEyXkFqcGc@._V1_.jpg",
+          "fallback": true
+        },
+        "trailer": {
+          "ok": true,
+          "videoId": "5LMIo1g-sQs",
+          "title": "Immortal - Trailer (Telugu) | GV Prakash | Kayadu Lohar | Sam CS | Mariyappan Chinna | Arunkumar",
+          "channel": "Think Music Telugu",
+          "durationSeconds": 176,
+          "score": 115
+        },
+        "movie": {
+          "ok": true,
+          "videoId": "lyfOzaFiptE",
+          "title": "Immortal (2026) Hindi Dubbed Full Movie In 4K UHD | Starring G. V. Prakash & Kayadu Lohar",
+          "channel": "RG Entertainment",
+          "durationSeconds": 7251,
+          "score": 100
+        }
+      }
     }
   ],
   "runs": [
+    {
+      "id": "mydv6uhv-vmd4k4",
+      "kind": "prepare",
+      "startedAt": "2027-01-02T03:30:57.379Z",
+      "finishedAt": "2027-01-02T04:05:01.766Z",
+      "trigger": "cron",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "targetPublishAt": "2027-01-03T02:30:00.000Z",
+      "status": "partial",
+      "summary": {
+        "requested": 8,
+        "proposed": 72,
+        "accepted": 5,
+        "rejected": 67,
+        "published": 0,
+        "failed": 0
+      },
+      "items": [
+        {
+          "title": "Kaho Naa... Pyaar Hai",
+          "year": "2000",
+          "action": "scheduled",
+          "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 115) and free/embeddable full movie (162m, score 100)",
+          "poster": "/api/artwork/posters/up-mydv6uhvqivh76-kaho-naa-pyaar-hai.jpg",
+          "trailerVideoId": "wSWbyKC2PcY",
+          "movieVideoId": "Uy5YFZPyeD8"
+        },
+        {
+          "title": "The Matrix",
+          "year": "1999",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie g_tPkPTRnOw: runtime 173m is 127% of the verified 136m film runtime",
+          "trailerVideoId": "vKQi3bBA1y8",
+          "failures": [
+            "movie g_tPkPTRnOw: runtime 173m is 127% of the verified 136m film runtime",
+            "movie Hx9U-N-7l1A: no Hindi title/description/audio signal for English / English pick",
+            "movie pqSH06Uv29s: upload title has no explicit Full Movie marker; runtime 70m is 51% of the verified 136m film runtime",
+            "movie UCZx3uiAWeg: runtime 70m is 52% of the verified 136m film runtime; title is missing \"The Matrix\"",
+            "movie f6Lg6pW9-24: no Hindi title/description/audio signal for English / English pick; title is missing \"The Matrix\"",
+            "movie LDKGOcIpjlo: upload description contains review/explainer/commentary markers; runtime 120m is 88% of the verified 136m film runtime; no Hindi title/description/audio signal for English / English pick",
+            "movie gpnf-ROLaV8: upload title has no explicit Full Movie marker; upload description contains review/explainer/commentary markers; runtime 37m is too short for a feature film (>=45m required); runtime 37m is 27% of the verified 136m film runtime"
+          ]
+        },
+        {
+          "title": "Dil Chahta Hai",
+          "year": "2001",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie i1yr1ZJnSho: upload title has no explicit Full Movie marker; runtime 9m is too short for a feature film (>=45m required); runtime 9m is 5% of the verified 185m film runtime; too short to be a full movie",
+          "trailerVideoId": "OBAcYSSUf6o",
+          "failures": [
+            "movie i1yr1ZJnSho: upload title has no explicit Full Movie marker; runtime 9m is too short for a feature film (>=45m required); runtime 9m is 5% of the verified 185m film runtime; too short to be a full movie",
+            "movie 9coA7bcpJII: upload title has no explicit Full Movie marker; runtime 3m is too short for a feature film (>=45m required); runtime 3m is 1% of the verified 185m film runtime; too short to be a full movie",
+            "movie 5N3est4Yj3Y: upload title has no explicit Full Movie marker; runtime 39m is too short for a feature film (>=45m required); runtime 39m is 21% of the verified 185m film runtime; title looks like a \"song\" upload, not the full movie",
+            "movie KV2dwgzHcr4: runtime 132m is 71% of the verified 185m film runtime",
+            "movie ZkwaiIGoyT4: upload title has no explicit Full Movie marker; runtime 6m is too short for a feature film (>=45m required); runtime 6m is 3% of the verified 185m film runtime; too short to be a full movie",
+            "movie ifQ1ZREbgE8: upload title has no explicit Full Movie marker; runtime 6m is too short for a feature film (>=45m required); runtime 6m is 3% of the verified 185m film runtime; too short to be a full movie"
+          ]
+        },
+        {
+          "title": "Gladiator",
+          "year": "2000",
+          "action": "rejected",
+          "reason": "Full movie not verified: movie pfKHzb_Faoo: runtime 92m is 59% of the verified 155m film runtime",
+          "trailerVideoId": "P5ieIbInFpg",
+          "failures": [
+            "movie pfKHzb_Faoo: runtime 92m is 59% of the verified 155m film runtime",
+            "movie hRbkdQbk77M: runtime 89m is 57% of the verified 155m film runtime",
+            "movie nNvkXJ-R2Hc: upload description admits it is not the full movie (\"movie review\"); no Hindi title/description/audio signal for English / English pick",
+            "movie qUjSr38GbQE: runtime 91m is 59% of the verified 155m film runtime",
+            "movie 0oG5tdcFiUk: upload title has no explicit Full Movie marker; runtime 10m is too short for a feature film (>=45m required); runtime 10m is 7% of the verified 155m film runtime; no Hindi title/description/audio signal for English / English pick",
+            "movie NbGzu0Bb3pw: upload title has no explicit Full Movie marker; runtime 10m is too short for a feature film (>=45m required); runtime 10m is 6% of the verified 155m film runtime; no Hindi title/description/audio signal for English / English pick",
+            "movie whZ_jUGYPnA: runtime 107m is 69% of the verified 155m film runtime; no Hindi title/description/audio signal for English / English pick",
+            "movie pteZi613nAE: runtime 89m is 57% of the verified 155m film runtime; no Hindi title/description/audio signal for English / English pick"
+          ]
+        },
+        {
+          "title": "Kabhi Haan Kabhi Naa",
+          "year": "1993",
+          "action": "rejected",
+          "reason": "Asset gate rejected: wikipedia 270x363 ref (quality 46): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; poster URL is missing or not a safe https/local path",
+          "trailerVideoId": "XvsJd6tEyBE",
+          "movieVideoId": "CtTRJEmskpQ",
+          "failures": [
+            "wikipedia 270x363 ref (quality 46): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam",
+            "poster URL is missing or not a safe https/local path"
+          ]
+        },
+        {
+          "title": "Dil To Pagal Hai",
+          "year": "1997",
+          "action": "rejected",
+          "reason": "Asset gate rejected: imdb 300x400 ref (quality 52): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; wikipedia 259x385 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen b",
+          "trailerVideoId": "BdhPleFcEJ0",
+          "movieVideoId": "Z3lgDZ-latI",
+          "failures": [
+            "imdb 300x400 ref (quality 52): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; wikipedia 259x385 ref (quality 48): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam",
+            "poster URL is missing or not a safe https/local path"
+          ]
+        },
+        {
+          "title": "Mera Gaon Mera Desh",
+          "year": "1991",
+          "action": "rejected",
+          "reason": "Web check failed: release year mismatch: planner said 1991, web says 1971 (wikipedia-en)",
+          "failures": [
+            "release year mismatch: planner said 1991, web says 1971 (wikipedia-en)"
+          ]
+        },
+        {
+          "title": "Hum Dil De Chuke Sanam",
+          "year": "1999",
+          "action": "scheduled",
+          "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 115) and free/embeddable full movie (189m, score 100)",
+          "poster": "/api/artwork/posters/up-mydv6uhvqivh76-hum-dil-de-chuke-sanam.jpg",
+          "trailerVideoId": "woc3b6Leszs",
+          "movieVideoId": "n3YwHhKVYAM"
+        },
+        {
+          "title": "Chiyaan Vikram - I",
+          "year": "2015",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Chiyaan Vikram - I\" (2015) on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Chiyaan Vikram - I\" (2015) on Wikipedia"
+          ]
+        },
+        {
+          "title": "$30 Million Heist",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"$30 Million Heist\" on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"$30 Million Heist\" on Wikipedia"
+          ]
+        },
+        {
+          "title": "The White Lotus",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"The White Lotus\" on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"The White Lotus\" on Wikipedia"
+          ]
+        },
+        {
+          "title": "Blue",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Blue\" on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Blue\" on Wikipedia"
+          ]
+        },
+        {
+          "title": "Red Dragon",
+          "year": "2026",
+          "action": "rejected",
+          "reason": "Web check failed: release year mismatch: planner said 2026, web says 2002 (wikipedia-en)",
+          "failures": [
+            "release year mismatch: planner said 2026, web says 2002 (wikipedia-en)"
+          ]
+        },
+        {
+          "title": "Your Name",
+          "year": "2016",
+          "action": "rejected",
+          "reason": "Asset gate rejected: imdb: poster reference image is too large; wikipedia 265x376 ref (quality 58): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; poster URL is missing or not a safe https/local path",
+          "trailerVideoId": "27q1kdb3sNY",
+          "movieVideoId": "OB-hKC-mRbs",
+          "failures": [
+            "imdb: poster reference image is too large; wikipedia 265x376 ref (quality 58): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam",
+            "poster URL is missing or not a safe https/local path"
+          ]
+        },
+        {
+          "title": "DO Knot Disturb",
+          "year": "2009",
+          "action": "scheduled",
+          "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 115) and free/embeddable full movie (120m, score 100)",
+          "poster": "/api/artwork/posters/up-mydv6uhvqivh76-do-knot-disturb.jpg",
+          "trailerVideoId": "pBdUqqPdv2A",
+          "movieVideoId": "UqfWuiVH2wI"
+        },
+        {
+          "title": "Vengeful",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Vengeful\" on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Vengeful\" on Wikipedia"
+          ]
+        },
+        {
+          "title": "Ready",
+          "year": "2008",
+          "action": "scheduled",
+          "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 110) and free/embeddable full movie (173m, score 100)",
+          "poster": "/api/artwork/posters/up-mydv6uhvqivh76-ready.jpg",
+          "trailerVideoId": "6ib1KUNMZAw",
+          "movieVideoId": "KSNRxNv7omM"
+        },
+        {
+          "title": "Infinity War",
+          "year": "2018",
+          "action": "rejected",
+          "reason": "Asset gate rejected: no usable poster reference found; poster URL is missing or not a safe https/local path",
+          "trailerVideoId": "6ZfuNTqbHE8",
+          "movieVideoId": "vh6eMNQoFNI",
+          "failures": [
+            "no usable poster reference found",
+            "poster URL is missing or not a safe https/local path"
+          ]
+        },
+        {
+          "title": "Heroes",
+          "year": "2008",
+          "action": "rejected",
+          "reason": "Asset gate rejected: imdb 382x500 ref (quality 52): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<h; wikipedia 253x347 ref (quality 48): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's",
+          "trailerVideoId": "g9O2YTtdaZA",
+          "movieVideoId": "IjOBXWz-wic",
+          "failures": [
+            "imdb 382x500 ref (quality 52): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<h; wikipedia 253x347 ref (quality 48): Poster generation failed: Workers AI failed (4006: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage.); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<h",
+            "poster URL is missing or not a safe https/local path"
+          ]
+        },
+        {
+          "title": "Thai Commando",
+          "action": "rejected",
+          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Thai Commando\" on Wikipedia",
+          "failures": [
+            "not verified on Wikipedia/OMDb: no film page matched \"Thai Commando\" on Wikipedia"
+          ]
+        }
+      ]
+    },
     {
       "id": "mydt1nyp-gh8gyt",
       "kind": "publish",
@@ -10766,248 +11253,6 @@
           "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-tevar.jpg",
           "trailerVideoId": "LvMpWn2CNzs",
           "movieVideoId": "ndb0CrQg0v4"
-        }
-      ]
-    },
-    {
-      "id": "mxvhoth1-udmkb2",
-      "kind": "prepare",
-      "startedAt": "2026-12-20T06:53:10.069Z",
-      "finishedAt": "2026-12-20T07:05:10.028Z",
-      "trigger": "cron",
-      "provider": "groq",
-      "model": "openai/gpt-oss-120b",
-      "targetPublishAt": "2026-12-21T02:30:00.000Z",
-      "status": "ok",
-      "summary": {
-        "requested": 8,
-        "proposed": 71,
-        "accepted": 8,
-        "rejected": 38,
-        "published": 0,
-        "failed": 0
-      },
-      "items": [
-        {
-          "title": "Sholay",
-          "year": "1975",
-          "action": "rejected",
-          "reason": "Asset gate rejected: imdb 1000x1500 ref (quality 82): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; wikipedia 276x361 ref (quality 41): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen",
-          "trailerVideoId": "fefaxq2nXoE",
-          "movieVideoId": "ruz-3qV6Sb4",
-          "failures": [
-            "imdb 1000x1500 ref (quality 82): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; wikipedia 276x361 ref (quality 41): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam",
-            "poster URL is missing or not a safe https/local path"
-          ]
-        },
-        {
-          "title": "Baahubali: The Conclusion",
-          "year": "2017",
-          "action": "rejected",
-          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Baahubali: The Conclusion\" (2017) on Wikipedia",
-          "failures": [
-            "not verified on Wikipedia/OMDb: no film page matched \"Baahubali: The Conclusion\" (2017) on Wikipedia"
-          ]
-        },
-        {
-          "title": "Dil Chahta Hai",
-          "year": "2001",
-          "action": "rejected",
-          "reason": "Full movie not verified: movie KV2dwgzHcr4: runtime 132m is 71% of the verified 185m film runtime",
-          "trailerVideoId": "OBAcYSSUf6o",
-          "failures": [
-            "movie KV2dwgzHcr4: runtime 132m is 71% of the verified 185m film runtime",
-            "movie VTAWi0El5E0: upload title has no explicit Full Movie marker",
-            "movie i1yr1ZJnSho: upload title has no explicit Full Movie marker; runtime 9m is too short for a feature film (>=45m required); runtime 9m is 5% of the verified 185m film runtime; too short to be a full movie",
-            "movie bEuxCye82ko: upload title has no explicit Full Movie marker; runtime 1m is too short for a feature film (>=45m required); runtime 1m is 1% of the verified 185m film runtime; too short to be a full movie",
-            "movie nB7bO-bCeDw: upload title has no explicit Full Movie marker; runtime 4m is too short for a feature film (>=45m required); runtime 4m is 2% of the verified 185m film runtime; too short to be a full movie",
-            "movie SHZ8R6xHTCo: upload title has no explicit Full Movie marker; runtime 2m is too short for a feature film (>=45m required); runtime 2m is 1% of the verified 185m film runtime; too short to be a full movie"
-          ]
-        },
-        {
-          "title": "Amélie",
-          "year": "2001",
-          "action": "rejected",
-          "reason": "Full movie not verified: movie OSO_V4WXYks: upload title has no explicit Full Movie marker; runtime 0m is too short for a feature film (>=45m required); runtime 0m is 0% of the verified 123m film runtime; no Hindi title/description/audio signal for French pick",
-          "trailerVideoId": "Py7cDXQae2U",
-          "failures": [
-            "movie OSO_V4WXYks: upload title has no explicit Full Movie marker; runtime 0m is too short for a feature film (>=45m required); runtime 0m is 0% of the verified 123m film runtime; no Hindi title/description/audio signal for French pick",
-            "movie EzgFyhHCIEE: upload title has no explicit Full Movie marker; runtime 16m is too short for a feature film (>=45m required); runtime 16m is 13% of the verified 123m film runtime; no Hindi title/description/audio signal for French pick",
-            "movie Rh_xG9RYMjQ: upload title has no explicit Full Movie marker; upload title looks like a \"Explanation\" clip, not the full movie; upload description contains review/explainer/commentary markers; runtime 21m is too short for a feature film (>=45m required)",
-            "movie EHcud1WT3Wg: upload title has no explicit Full Movie marker; no Hindi title/description/audio signal for French pick",
-            "movie 5pAdxSfPGGY: upload title has no explicit Full Movie marker; runtime 2m is too short for a feature film (>=45m required); runtime 2m is 1% of the verified 123m film runtime; no Hindi title/description/audio signal for French pick",
-            "movie 2-4IaPStKTs: upload title has no explicit Full Movie marker; runtime 1m is too short for a feature film (>=45m required); runtime 1m is 0% of the verified 123m film runtime; no Hindi title/description/audio signal for French pick",
-            "movie yx9iPJ9OrlA: upload title has no explicit Full Movie marker; runtime 9m is too short for a feature film (>=45m required); runtime 9m is 7% of the verified 123m film runtime; no Hindi title/description/audio signal for French pick",
-            "movie sIEUsxM3hl0: upload title has no explicit Full Movie marker; runtime 2m is too short for a feature film (>=45m required); runtime 2m is 2% of the verified 123m film runtime; no Hindi title/description/audio signal for French pick"
-          ]
-        },
-        {
-          "title": "Kaho Naa... Pyaar Hai",
-          "year": "2000",
-          "action": "rejected",
-          "reason": "Full movie not verified: movie 4gG-dIu_MYg: video does not allow embedding",
-          "trailerVideoId": "wSWbyKC2PcY",
-          "failures": [
-            "movie 4gG-dIu_MYg: video does not allow embedding",
-            "movie rJg5hLW93Vs: runtime 19m is too short for a feature film (>=45m required); runtime 19m is 10% of the verified 177m film runtime; too short to be a full movie",
-            "movie W7xiCmp_iRA: upload title has no explicit Full Movie marker; runtime 0m is too short for a feature film (>=45m required); runtime 0m is 0% of the verified 177m film runtime; too short to be a full movie",
-            "movie 9VXv9iRPdmc: video does not allow embedding",
-            "movie zv2AqciEfg8: video does not allow embedding",
-            "movie 16pQebt2spk: video does not allow embedding"
-          ]
-        },
-        {
-          "title": "Munna Bhai M.B.B.S.",
-          "year": "2003",
-          "action": "rejected",
-          "reason": "Asset gate rejected: imdb 780x1108 ref (quality 82): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; wikipedia 266x374 ref (quality 53): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen ",
-          "trailerVideoId": "s1fR0a3xe84",
-          "movieVideoId": "eOwTa_ObOHI",
-          "failures": [
-            "imdb 780x1108 ref (quality 82): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam; wikipedia 266x374 ref (quality 53): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 502: <!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta nam",
-            "poster URL is missing or not a safe https/local path"
-          ]
-        },
-        {
-          "title": "Lagaan: Once Upon a Time in India",
-          "year": "2001",
-          "action": "rejected",
-          "reason": "Full movie not verified: movie p9IzaCWSsg8: upload title has no explicit Full Movie marker; runtime 180m is 77% of the verified 233m film runtime",
-          "trailerVideoId": "Nhi4Azs2nEw",
-          "failures": [
-            "movie p9IzaCWSsg8: upload title has no explicit Full Movie marker; runtime 180m is 77% of the verified 233m film runtime",
-            "movie MDWRdlxd5y8: upload title has no explicit Full Movie marker; runtime 4m is too short for a feature film (>=45m required); runtime 4m is 2% of the verified 233m film runtime; too short to be a full movie"
-          ]
-        },
-        {
-          "title": "Bajrangi Bhaijaan",
-          "year": "2015",
-          "action": "rejected",
-          "reason": "Full movie not verified: movie 74z6rvKLPP0: runtime 121m is 76% of the verified 159m film runtime",
-          "trailerVideoId": "4nwAra0mz_Q",
-          "failures": [
-            "movie 74z6rvKLPP0: runtime 121m is 76% of the verified 159m film runtime",
-            "movie kLvYTQhlFzA: runtime 114m is 72% of the verified 159m film runtime",
-            "movie qLPfzbFx-BI: runtime 121m is 76% of the verified 159m film runtime",
-            "movie 6Y8QeVNkigA: runtime 121m is 76% of the verified 159m film runtime",
-            "movie bGIfi9Kzkak: upload title has no explicit Full Movie marker; runtime 0m is too short for a feature film (>=45m required); runtime 0m is 0% of the verified 159m film runtime; too short to be a full movie",
-            "movie 6Z8azDrmVIM: upload title has no explicit Full Movie marker; match score 55 is below the 65 threshold"
-          ]
-        },
-        {
-          "title": "Welcome Back",
-          "year": "2015",
-          "action": "rejected",
-          "reason": "Asset gate rejected: imdb 540x757 ref (quality 77): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 267x374 ref (quality 53): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen b",
-          "trailerVideoId": "-goiXwqC8yE",
-          "movieVideoId": "Z_RV2bYK5GM",
-          "failures": [
-            "imdb 540x757 ref (quality 77): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 267x374 ref (quality 53): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is",
-            "poster URL is missing or not a safe https/local path"
-          ]
-        },
-        {
-          "title": "Tevar",
-          "year": "2015",
-          "action": "scheduled",
-          "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 110) and free/embeddable full movie (150m, score 100)",
-          "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-tevar.jpg",
-          "trailerVideoId": "LvMpWn2CNzs",
-          "movieVideoId": "ndb0CrQg0v4"
-        },
-        {
-          "title": "Gabbar Is Back 2015",
-          "year": "2015",
-          "action": "rejected",
-          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Gabbar Is Back 2015\" (2015) on Wikipedia",
-          "failures": [
-            "not verified on Wikipedia/OMDb: no film page matched \"Gabbar Is Back 2015\" (2015) on Wikipedia"
-          ]
-        },
-        {
-          "title": "Tamasha",
-          "year": "2015",
-          "action": "rejected",
-          "reason": "Asset gate rejected: imdb 600x869 ref (quality 77): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 262x381 ref (quality 53): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen b",
-          "trailerVideoId": "o-e5eWVCzx8",
-          "movieVideoId": "JPg-UPxhdoE",
-          "failures": [
-            "imdb 600x869 ref (quality 77): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 262x381 ref (quality 53): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is",
-            "poster URL is missing or not a safe https/local path"
-          ]
-        },
-        {
-          "title": "Issak Taari - \"I\" 2015 South",
-          "year": "2015",
-          "action": "rejected",
-          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Issak Taari - \"I\" 2015 South\" (2015) on Wikipedia",
-          "failures": [
-            "not verified on Wikipedia/OMDb: no film page matched \"Issak Taari - \"I\" 2015 South\" (2015) on Wikipedia"
-          ]
-        },
-        {
-          "title": "Drishyam",
-          "year": "2013",
-          "action": "scheduled",
-          "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 110) and free/embeddable full movie (151m, score 87)",
-          "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-drishyam.jpg",
-          "trailerVideoId": "64xJLmcA2K8",
-          "movieVideoId": "MRuOa7D9-3c"
-        },
-        {
-          "title": "Police Action Thriller",
-          "action": "rejected",
-          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Police Action Thriller\" on Wikipedia",
-          "failures": [
-            "not verified on Wikipedia/OMDb: no film page matched \"Police Action Thriller\" on Wikipedia"
-          ]
-        },
-        {
-          "title": "Nandamuri Balakrishna",
-          "action": "rejected",
-          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Nandamuri Balakrishna\" on Wikipedia",
-          "failures": [
-            "not verified on Wikipedia/OMDb: no film page matched \"Nandamuri Balakrishna\" on Wikipedia"
-          ]
-        },
-        {
-          "title": "OMG 2012",
-          "year": "2012",
-          "action": "rejected",
-          "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"OMG 2012\" (2012) on Wikipedia",
-          "failures": [
-            "not verified on Wikipedia/OMDb: no film page matched \"OMG 2012\" (2012) on Wikipedia"
-          ]
-        },
-        {
-          "title": "Barfi!",
-          "year": "2012",
-          "action": "scheduled",
-          "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 110) and free/embeddable full movie (144m, score 100)",
-          "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-barfi.jpg",
-          "trailerVideoId": "fDpjzEKJjsM",
-          "movieVideoId": "OQJDNUUZhxk"
-        },
-        {
-          "title": "Gangs of Wasseypur",
-          "year": "2012",
-          "action": "rejected",
-          "reason": "Asset gate rejected: imdb 935x1446 ref (quality 82): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 263x380 ref (quality 58): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen ",
-          "trailerVideoId": "5B9d1tpiQNY",
-          "movieVideoId": "tVe-cw_toEo",
-          "failures": [
-            "imdb 935x1446 ref (quality 82): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is; wikipedia 263x380 ref (quality 58): Poster generation failed: Workers AI failed (3030: Your output has been flagged. Please choose another prompt / input image combination); Qwen bridge fallback failed (Qwen bridge 401: {\"error\":{\"message\":\"The qwen provider needs QWEN_TOKEN. Anonymous guest access is",
-            "poster URL is missing or not a safe https/local path"
-          ]
-        },
-        {
-          "title": "Rowdy Rathore",
-          "year": "2012",
-          "action": "scheduled",
-          "reason": "Verified 9:16 poster (workers-ai 864x1536), trailer (score 105) and free/embeddable full movie (138m, score 100)",
-          "poster": "/api/artwork/posters/up-mxvhoth1zfyuwh-rowdy-rathore.jpg",
-          "trailerVideoId": "zVl1Jw1DUDc",
-          "movieVideoId": "ey-B7T1yDoA"
         }
       ]
     }
