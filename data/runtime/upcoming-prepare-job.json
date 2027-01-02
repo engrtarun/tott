@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:47:24.697Z",
-  "expiresAt": "2027-01-02T04:07:24.697Z",
+  "updatedAt": "2027-01-02T03:47:27.018Z",
+  "expiresAt": "2027-01-02T04:07:27.018Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 72,
       "accepted": 5,
-      "rejected": 38,
+      "rejected": 39,
       "published": 0,
       "failed": 0
     },
@@ -436,6 +436,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"My Classmate My Crush\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Hello",
+        "year": "2008",
+        "action": "rejected",
+        "reason": "Full movie not verified: movie z8ldYolpLXg: metadata unavailable",
+        "failures": [
+          "movie z8ldYolpLXg: metadata unavailable",
+          "movie oVW-wCsbSx0: metadata unavailable",
+          "movie zlPfCkpCArI: metadata unavailable",
+          "movie search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
+        ],
+        "trailerVideoId": "sYViHvwYPw8"
       }
     ],
     "model": "openai/gpt-oss-120b"
@@ -2160,49 +2173,7 @@
   "discoveryRounds": 2,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": {
-    "candidate": {
-      "title": "Hello",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
-    "stage": "movie",
-    "enriched": {
-      "title": "Hello",
-      "year": "2008",
-      "description": "Hello is a 2008 Indian Hindi-language comedy thriller film directed by Atul Agnihotri, starring Sharman Joshi, Sohail Khan, Gul Panag, Isha Koppikar, Amrita Arora, and Sharat Saxena in the lead roles. The film is based on Chetan Bhagat's novel, One Night @ the Call Center. Salman Khan and Katrina Kaif made cameo…",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": [],
-      "director": "Atul Agnihotri"
-    },
-    "facts": {
-      "source": "wikipedia-en",
-      "title": "Hello",
-      "year": "2008",
-      "director": "Atul Agnihotri",
-      "overview": "Hello is a 2008 Indian Hindi-language comedy thriller film directed by Atul Agnihotri, starring Sharman Joshi, Sohail Khan, Gul Panag, Isha Koppikar, Amrita Arora, and Sharat Saxena in the lead roles. The film is based on Chetan Bhagat's novel, One Night @ the Call Center. Salman Khan and Katrina Kaif made cameo…",
-      "language": "Hindi",
-      "url": "https://en.wikipedia.org/wiki/Hello_(2008_film)",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/71/Hello2008.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-    },
-    "trailer": {
-      "check": {
-        "ok": true,
-        "videoId": "sYViHvwYPw8",
-        "title": "Film Hello Trailer",
-        "channel": "viqar4ever",
-        "durationSeconds": 85,
-        "score": 105
-      },
-      "description": "'Hello!'is based on Chetan Bhagat's book One Night at a Call Centre. Its directed by atul agnihotri and cast is salman khan, katrina kaif, Sharman Joshi, Sohail Khan, Amrita Arora, Gul Panag and Isha Koppikar."
-    }
-  },
+  "pending": null,
   "phase": "candidates",
   "posterFallbackUsed": true
 }
