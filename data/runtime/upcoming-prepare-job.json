@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:33:35.988Z",
-  "expiresAt": "2027-01-02T03:53:35.988Z",
+  "updatedAt": "2027-01-02T03:33:38.792Z",
+  "expiresAt": "2027-01-02T03:53:38.792Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -1673,7 +1673,7 @@
       "quality": "HD",
       "tags": []
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "DO Knot Disturb",
       "year": "2009",
@@ -1705,7 +1705,19 @@
         "score": 115
       },
       "description": "Starring:Govinda, Ritesh, Lara Dutta, Susmita Sen, David Dhawan, Sohail Khan \nFilm : Do Knot Disturb"
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "UqfWuiVH2wI",
+        "title": "DO KNOT DISTURB (2009) Full Movie 4K | Govinda, Riteish Deshmukh, Rajpal Yadav | Blockbuster Comedy",
+        "channel": "Hindi Movies",
+        "durationSeconds": 7204,
+        "score": 100
+      },
+      "minutes": 120
+    },
+    "itemId": "up-mydv6uhvqivh76-do-knot-disturb"
   },
   "phase": "candidates"
 }
