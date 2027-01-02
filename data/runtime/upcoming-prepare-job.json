@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:30:56.511Z",
   "now": "2027-01-02T06:30:56.511Z",
-  "updatedAt": "2027-01-02T06:31:07.010Z",
-  "expiresAt": "2027-01-02T06:51:07.010Z",
+  "updatedAt": "2027-01-02T06:31:10.233Z",
+  "expiresAt": "2027-01-02T06:51:10.233Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -25,7 +25,7 @@
       "requested": 3,
       "proposed": 0,
       "accepted": 0,
-      "rejected": 1,
+      "rejected": 2,
       "published": 0,
       "failed": 0
     },
@@ -41,24 +41,23 @@
           "movie Cn274_RqtVk: metadata unavailable"
         ],
         "trailerVideoId": "cmax1C1p660"
+      },
+      {
+        "title": "Dil To Pagal Hai",
+        "year": "1997",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer BdhPleFcEJ0: metadata unavailable",
+        "failures": [
+          "trailer BdhPleFcEJ0: metadata unavailable",
+          "trailer goU8RB3XzbU: metadata unavailable",
+          "trailer Hd2GHab-tjo: metadata unavailable",
+          "trailer 2TT0YQN8pSc: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Dil To Pagal Hai",
-      "year": "1997",
-      "description": "A charismatic dancer leads a troupe, while love triangles emerge among his troupe members.",
-      "language": "Hindi",
-      "genre": "Musical",
-      "quality": "1080p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Yash Chopra",
-      "stars": "Shah Rukh Khan, Madhuri Dixit, Karisma Kapoor"
-    },
     {
       "title": "Kal Ho Naa Ho",
       "year": "2003",
@@ -976,7 +975,8 @@
     "taarezameenpar"
   ],
   "processedKeys": [
-    "dilwaledulhanialejayenge"
+    "dilwaledulhanialejayenge",
+    "diltopagalhai"
   ],
   "accepted": [],
   "usedVideoIds": [
