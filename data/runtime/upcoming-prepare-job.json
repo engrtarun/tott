@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:30:56.511Z",
   "now": "2027-01-02T06:30:56.511Z",
-  "updatedAt": "2027-01-02T06:31:41.020Z",
-  "expiresAt": "2027-01-02T06:51:41.020Z",
+  "updatedAt": "2027-01-02T06:31:44.129Z",
+  "expiresAt": "2027-01-02T06:51:44.129Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -25,7 +25,7 @@
       "requested": 3,
       "proposed": 27,
       "accepted": 0,
-      "rejected": 9,
+      "rejected": 10,
       "published": 0,
       "failed": 0
     },
@@ -128,22 +128,20 @@
           "trailer CdAs35rqqqQ: metadata unavailable",
           "trailer 00wzsX9rkd0: metadata unavailable"
         ]
+      },
+      {
+        "title": "Rampage",
+        "year": "2026",
+        "action": "rejected",
+        "reason": "Web check failed: release year mismatch: planner said 2026, web says 1987 (wikipedia-en)",
+        "failures": [
+          "release year mismatch: planner said 2026, web says 1987 (wikipedia-en)"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Rampage",
-      "year": "2026",
-      "description": "",
-      "language": "English",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Hollywood"
-      ]
-    },
     {
       "title": "Return Of Heroes",
       "year": "",
@@ -1209,7 +1207,8 @@
     "mard",
     "parisaffair",
     "mystronggirl",
-    "jazba"
+    "jazba",
+    "rampage"
   ],
   "accepted": [],
   "usedVideoIds": [
