@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:30:56.511Z",
   "now": "2027-01-02T06:30:56.511Z",
-  "updatedAt": "2027-01-02T06:32:07.645Z",
-  "expiresAt": "2027-01-02T06:52:07.645Z",
+  "updatedAt": "2027-01-02T06:32:11.139Z",
+  "expiresAt": "2027-01-02T06:52:11.139Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -25,7 +25,7 @@
       "requested": 3,
       "proposed": 27,
       "accepted": 0,
-      "rejected": 17,
+      "rejected": 18,
       "published": 0,
       "failed": 0
     },
@@ -212,20 +212,20 @@
           "trailer jZK3EtaP8vo: metadata unavailable",
           "trailer iCE7EVho-Tc: metadata unavailable"
         ]
+      },
+      {
+        "title": "Gumnaam: The Mystery",
+        "year": "2008",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer r0Wei3EDxdg: metadata unavailable",
+        "failures": [
+          "trailer r0Wei3EDxdg: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Gumnaam: The Mystery",
-      "year": "2008",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Force 2",
       "year": "2016",
@@ -1227,7 +1227,8 @@
     "jabtakhaijaan",
     "bittooboss",
     "dilmaangemore",
-    "singhiskinng"
+    "singhiskinng",
+    "gumnaamthemystery"
   ],
   "accepted": [],
   "usedVideoIds": [
