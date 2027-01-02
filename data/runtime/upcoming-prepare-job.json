@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:30:56.511Z",
   "now": "2027-01-02T06:30:56.511Z",
-  "updatedAt": "2027-01-02T06:31:44.129Z",
-  "expiresAt": "2027-01-02T06:51:44.129Z",
+  "updatedAt": "2027-01-02T06:31:46.739Z",
+  "expiresAt": "2027-01-02T06:51:46.739Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -25,7 +25,7 @@
       "requested": 3,
       "proposed": 27,
       "accepted": 0,
-      "rejected": 10,
+      "rejected": 11,
       "published": 0,
       "failed": 0
     },
@@ -137,20 +137,19 @@
         "failures": [
           "release year mismatch: planner said 2026, web says 1987 (wikipedia-en)"
         ]
+      },
+      {
+        "title": "Return Of Heroes",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Return Of Heroes\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Return Of Heroes\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Return Of Heroes",
-      "year": "",
-      "description": "",
-      "language": "Chinese",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Sanam RE",
       "year": "",
@@ -1208,7 +1207,8 @@
     "parisaffair",
     "mystronggirl",
     "jazba",
-    "rampage"
+    "rampage",
+    "returnofheroes"
   ],
   "accepted": [],
   "usedVideoIds": [
