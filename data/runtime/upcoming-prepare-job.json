@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:46:36.131Z",
-  "expiresAt": "2027-01-02T04:06:36.131Z",
+  "updatedAt": "2027-01-02T03:46:38.785Z",
+  "expiresAt": "2027-01-02T04:06:38.785Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 40,
       "accepted": 4,
-      "rejected": 27,
+      "rejected": 28,
       "published": 0,
       "failed": 0
     },
@@ -335,20 +335,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"The Princess and the Magic Mirror\" (2014) on Wikipedia"
         ]
+      },
+      {
+        "title": "Krishna Ki Love Story",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Krishna Ki Love Story\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Krishna Ki Love Story\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Krishna Ki Love Story",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Secret Agent New South",
       "year": "2026",
@@ -1333,7 +1332,8 @@
     "tokyorevengersseason1",
     "3d",
     "quackerz2",
-    "theprincessandthemagicmirror"
+    "theprincessandthemagicmirror",
+    "krishnakilovestory"
   ],
   "accepted": [
     {
