@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:46:38.785Z",
-  "expiresAt": "2027-01-02T04:06:38.785Z",
+  "updatedAt": "2027-01-02T03:46:41.180Z",
+  "expiresAt": "2027-01-02T04:06:41.180Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 40,
       "accepted": 4,
-      "rejected": 28,
+      "rejected": 29,
       "published": 0,
       "failed": 0
     },
@@ -343,20 +343,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Krishna Ki Love Story\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Secret Agent New South",
+        "year": "2025",
+        "action": "rejected",
+        "reason": "Trailer not verified: no matching trailer found on YouTube",
+        "failures": [
+          "no matching trailer found on YouTube"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Secret Agent New South",
-      "year": "2026",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Black Magic Case: Chapter 1",
       "year": "",
@@ -1333,7 +1333,8 @@
     "3d",
     "quackerz2",
     "theprincessandthemagicmirror",
-    "krishnakilovestory"
+    "krishnakilovestory",
+    "secretagentnewsouth"
   ],
   "accepted": [
     {
