@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:33:41.009Z",
-  "expiresAt": "2027-01-02T03:53:41.009Z",
+  "updatedAt": "2027-01-02T03:34:07.863Z",
+  "expiresAt": "2027-01-02T03:54:07.863Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 40,
       "accepted": 3,
-      "rejected": 12,
+      "rejected": 13,
       "published": 0,
       "failed": 0
     },
@@ -191,22 +191,19 @@
         "poster": "/api/artwork/posters/up-mydv6uhvqivh76-do-knot-disturb.jpg",
         "trailerVideoId": "pBdUqqPdv2A",
         "movieVideoId": "UqfWuiVH2wI"
+      },
+      {
+        "title": "Vengeful",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Vengeful\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Vengeful\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Vengeful",
-      "year": "",
-      "description": "",
-      "language": "English",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Hollywood"
-      ]
-    },
     {
       "title": "Ready",
       "year": "",
@@ -1323,7 +1320,8 @@
     "blue",
     "reddragon",
     "yourname",
-    "doknotdisturb"
+    "doknotdisturb",
+    "vengeful"
   ],
   "accepted": [
     {
