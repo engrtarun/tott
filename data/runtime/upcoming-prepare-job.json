@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:47:27.018Z",
-  "expiresAt": "2027-01-02T04:07:27.018Z",
+  "updatedAt": "2027-01-02T03:48:02.440Z",
+  "expiresAt": "2027-01-02T04:08:02.440Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 72,
       "accepted": 5,
-      "rejected": 39,
+      "rejected": 40,
       "published": 0,
       "failed": 0
     },
@@ -449,20 +449,21 @@
           "movie search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
         ],
         "trailerVideoId": "sYViHvwYPw8"
+      },
+      {
+        "title": "Hot Spot",
+        "year": "2024",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+        "failures": [
+          "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge",
+          "trailer search failed: YouTube InnerTube search failed: YouTube InnerTube search returned HTTP 403; YouTube page scrape failed: YouTube page scrape is paused after a sign-in/bot-verification challenge"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Hot Spot",
-      "year": "2024",
-      "description": "",
-      "language": "Tamil",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Yuvvraaj",
       "year": "2008",
@@ -1665,7 +1666,8 @@
     "2012doomsday",
     "rampage",
     "myclassmatemycrush",
-    "hello"
+    "hello",
+    "hotspot"
   ],
   "accepted": [
     {
