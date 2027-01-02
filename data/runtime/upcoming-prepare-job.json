@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T08:45:57.056Z",
   "now": "2027-01-02T08:45:57.056Z",
-  "updatedAt": "2027-01-02T08:46:34.712Z",
-  "expiresAt": "2027-01-02T09:06:34.712Z",
+  "updatedAt": "2027-01-02T08:46:37.397Z",
+  "expiresAt": "2027-01-02T09:06:37.397Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 2,
   "wantFromModel": 10,
@@ -1240,7 +1240,7 @@
       "director": "Subhash Ghai",
       "stars": "Sanjay Dutt, Madhuri Dixit, Jackie Shroff"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Khalnayak",
       "year": "1993",
@@ -1274,7 +1274,19 @@
         "score": 120
       },
       "description": "All Credits 👇🏻\n\nKhal Nayak (transl. Villain) is a 1993 Indian Hindi-language action crime film written, directed and produced by Subhash Ghai under Mukta Arts Ltd. The film stars Sanjay Dutt (as the villain), Madhuri Dixit and Jackie Shroff. The plot focuses on the escape and attempted capture of criminal Ballu (Dutt) by Inspector Ram (Shroff) and his cop girlfriend Ganga (Dixit)."
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "-T3CySDnAL8",
+        "title": "KHALNAYAK 1993 Action Full Movie 4K | SANJAY DUTT BLOCKBUSTER  | Madhuri Dixit, Jackie Shroff",
+        "channel": "Ultra 4K Movies",
+        "durationSeconds": 10222,
+        "score": 100
+      },
+      "minutes": 170
+    },
+    "itemId": "up-mye6fxkw01rrh3-khalnayak"
   },
   "phase": "candidates"
 }
