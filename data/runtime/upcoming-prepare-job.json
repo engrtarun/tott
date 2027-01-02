@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:47:18.352Z",
-  "expiresAt": "2027-01-02T04:07:18.352Z",
+  "updatedAt": "2027-01-02T03:47:20.230Z",
+  "expiresAt": "2027-01-02T04:07:20.230Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 72,
       "accepted": 5,
-      "rejected": 36,
+      "rejected": 37,
       "published": 0,
       "failed": 0
     },
@@ -419,22 +419,20 @@
         "failures": [
           "release year mismatch: planner said 2012, web says 2008 (wikipedia-en)"
         ]
+      },
+      {
+        "title": "Rampage",
+        "year": "2026",
+        "action": "rejected",
+        "reason": "Web check failed: release year mismatch: planner said 2026, web says 1987 (wikipedia-en)",
+        "failures": [
+          "release year mismatch: planner said 2026, web says 1987 (wikipedia-en)"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Rampage",
-      "year": "2026",
-      "description": "",
-      "language": "English",
-      "genre": "",
-      "quality": "HD",
-      "tags": [
-        "Hollywood"
-      ]
-    },
     {
       "title": "My Classmate My Crush",
       "year": "",
@@ -1661,7 +1659,8 @@
     "immortal",
     "alluarjunpoojahegdesuperhitromantic",
     "ipssathya",
-    "2012doomsday"
+    "2012doomsday",
+    "rampage"
   ],
   "accepted": [
     {
