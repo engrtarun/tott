@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:30:56.511Z",
   "now": "2027-01-02T06:30:56.511Z",
-  "updatedAt": "2027-01-02T06:32:38.832Z",
-  "expiresAt": "2027-01-02T06:52:38.832Z",
+  "updatedAt": "2027-01-02T06:32:41.687Z",
+  "expiresAt": "2027-01-02T06:52:41.687Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -25,7 +25,7 @@
       "requested": 3,
       "proposed": 27,
       "accepted": 0,
-      "rejected": 26,
+      "rejected": 27,
       "published": 0,
       "failed": 0
     },
@@ -299,21 +299,23 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Ok Tara\" on Wikipedia"
         ]
+      },
+      {
+        "title": "20th century girl",
+        "year": "2022",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer 4fw1GtNx2B8: metadata unavailable",
+        "failures": [
+          "trailer 4fw1GtNx2B8: metadata unavailable",
+          "trailer f8r9uxod4og: metadata unavailable",
+          "trailer KFS4_qevE7M: metadata unavailable",
+          "trailer TupK6c5OSh4: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [
-    {
-      "title": "20th century girl",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    }
-  ],
+  "candidates": [],
   "proposedCount": 27,
   "historyKeys": [
     "dil",
@@ -1242,7 +1244,8 @@
     "force2016",
     "avatar3",
     "inkheart",
-    "oktara"
+    "oktara",
+    "20thcenturygirl"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1495,5 +1498,5 @@
   "discoveryExhausted": false,
   "upgradedIds": [],
   "pending": null,
-  "phase": "candidates"
+  "phase": "discover"
 }
