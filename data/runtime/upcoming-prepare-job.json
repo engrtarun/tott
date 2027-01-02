@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:46:23.909Z",
-  "expiresAt": "2027-01-02T04:06:23.909Z",
+  "updatedAt": "2027-01-02T03:46:26.600Z",
+  "expiresAt": "2027-01-02T04:06:26.600Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 40,
       "accepted": 4,
-      "rejected": 22,
+      "rejected": 23,
       "published": 0,
       "failed": 0
     },
@@ -293,20 +293,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Ok Tara\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Kill",
+        "year": "2026",
+        "action": "rejected",
+        "reason": "Web check failed: release year mismatch: planner said 2026, web says 2023 (wikipedia-en)",
+        "failures": [
+          "release year mismatch: planner said 2026, web says 2023 (wikipedia-en)"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Kill",
-      "year": "2026",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Tokyo Revengers Season1",
       "year": "",
@@ -1331,7 +1331,8 @@
     "jimmyshergill",
     "madaari2016thriller",
     "avatar3",
-    "oktara"
+    "oktara",
+    "kill"
   ],
   "accepted": [
     {
