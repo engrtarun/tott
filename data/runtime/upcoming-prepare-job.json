@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:30:56.511Z",
   "now": "2027-01-02T06:30:56.511Z",
-  "updatedAt": "2027-01-02T06:31:14.033Z",
-  "expiresAt": "2027-01-02T06:51:14.033Z",
+  "updatedAt": "2027-01-02T06:31:18.091Z",
+  "expiresAt": "2027-01-02T06:51:18.091Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -25,7 +25,7 @@
       "requested": 3,
       "proposed": 0,
       "accepted": 0,
-      "rejected": 3,
+      "rejected": 4,
       "published": 0,
       "failed": 0
     },
@@ -65,22 +65,23 @@
           "trailer qpaibdxspPg: metadata unavailable",
           "trailer a5d81pp9fEk: metadata unavailable"
         ]
+      },
+      {
+        "title": "Rang De Basanti",
+        "year": "2006",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer QHhnhqxB4E8: metadata unavailable",
+        "failures": [
+          "trailer QHhnhqxB4E8: metadata unavailable",
+          "trailer 3Nk0dfonZHA: metadata unavailable",
+          "trailer 3s25YMB7S1I: metadata unavailable",
+          "trailer ISc7iPdP654: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Rang De Basanti",
-      "year": "2006",
-      "description": "College students awaken to activism after reenacting India's freedom fighters' stories.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Rakeysh Omprakash Mehra",
-      "stars": "Aamir Khan, Siddharth, Sharman Joshi"
-    },
     {
       "title": "Taare Zameen Par",
       "year": "2007",
@@ -976,7 +977,8 @@
   "processedKeys": [
     "dilwaledulhanialejayenge",
     "diltopagalhai",
-    "kalhonaaho"
+    "kalhonaaho",
+    "rangdebasanti"
   ],
   "accepted": [],
   "usedVideoIds": [
