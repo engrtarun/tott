@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:30:56.511Z",
   "now": "2027-01-02T06:30:56.511Z",
-  "updatedAt": "2027-01-02T06:31:18.091Z",
-  "expiresAt": "2027-01-02T06:51:18.091Z",
+  "updatedAt": "2027-01-02T06:31:21.946Z",
+  "expiresAt": "2027-01-02T06:51:21.946Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -25,7 +25,7 @@
       "requested": 3,
       "proposed": 0,
       "accepted": 0,
-      "rejected": 4,
+      "rejected": 5,
       "published": 0,
       "failed": 0
     },
@@ -77,23 +77,23 @@
           "trailer 3s25YMB7S1I: metadata unavailable",
           "trailer ISc7iPdP654: metadata unavailable"
         ]
+      },
+      {
+        "title": "Taare Zameen Par",
+        "year": "2007",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer tn_2Ie_jtX8: metadata unavailable",
+        "failures": [
+          "trailer tn_2Ie_jtX8: metadata unavailable",
+          "trailer 64xV9l7O3cg: metadata unavailable",
+          "trailer YH6k5weqwy8: metadata unavailable",
+          "trailer 0g_R4-jbVx8: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [
-    {
-      "title": "Taare Zameen Par",
-      "year": "2007",
-      "description": "A compassionate teacher helps a dyslexic child discover his hidden talents.",
-      "language": "Hindi",
-      "genre": "Drama",
-      "quality": "1080p",
-      "tags": [],
-      "director": "Aamir Khan",
-      "stars": "Aamir Khan, Darsheel Safary"
-    }
-  ],
+  "candidates": [],
   "proposedCount": 5,
   "historyKeys": [
     "dil",
@@ -978,7 +978,8 @@
     "dilwaledulhanialejayenge",
     "diltopagalhai",
     "kalhonaaho",
-    "rangdebasanti"
+    "rangdebasanti",
+    "taarezameenpar"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1231,5 +1232,5 @@
   "discoveryExhausted": false,
   "upgradedIds": [],
   "pending": null,
-  "phase": "candidates"
+  "phase": "discover"
 }
