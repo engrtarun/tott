@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T08:45:57.056Z",
   "now": "2027-01-02T08:45:57.056Z",
-  "updatedAt": "2027-01-02T08:46:05.559Z",
-  "expiresAt": "2027-01-02T09:06:05.559Z",
+  "updatedAt": "2027-01-02T08:46:09.851Z",
+  "expiresAt": "2027-01-02T09:06:09.851Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 2,
   "wantFromModel": 10,
@@ -1237,7 +1237,7 @@
       "director": "Indra Kumar",
       "stars": "Anil Kapoor, Madhuri Dixit, Aruna Irani"
     },
-    "stage": "movie",
+    "stage": "poster",
     "enriched": {
       "title": "Beta",
       "year": "1992",
@@ -1271,7 +1271,19 @@
         "score": 110
       },
       "description": ""
-    }
+    },
+    "movie": {
+      "check": {
+        "ok": true,
+        "videoId": "HgyPdfU7Cfk",
+        "title": "Beta (1992) Full HD Movie | Anil Kapoor, Madhuri Dixit | Blockbuster Bollywood Comedy Classic",
+        "channel": "Hindi Movies",
+        "durationSeconds": 9357,
+        "score": 100
+      },
+      "minutes": 156
+    },
+    "itemId": "up-mye6fxkw01rrh3-beta"
   },
   "phase": "candidates"
 }
