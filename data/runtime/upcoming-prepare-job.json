@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:30:56.511Z",
   "now": "2027-01-02T06:30:56.511Z",
-  "updatedAt": "2027-01-02T06:46:00.348Z",
-  "expiresAt": "2027-01-02T07:06:00.348Z",
+  "updatedAt": "2027-01-02T06:46:05.094Z",
+  "expiresAt": "2027-01-02T07:06:05.094Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -25,7 +25,7 @@
       "requested": 3,
       "proposed": 49,
       "accepted": 0,
-      "rejected": 37,
+      "rejected": 38,
       "published": 0,
       "failed": 0
     },
@@ -412,20 +412,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Tokyo Revengers Season1\" on Wikipedia"
         ]
+      },
+      {
+        "title": "3D",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"3D\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"3D\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "3D",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Robinson Crusoe 2 2026",
       "year": "2026",
@@ -1488,7 +1487,8 @@
     "soorma",
     "therealdhoom",
     "piku",
-    "tokyorevengersseason1"
+    "tokyorevengersseason1",
+    "3d"
   ],
   "accepted": [],
   "usedVideoIds": [
