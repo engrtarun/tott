@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T04:01:10.922Z",
-  "expiresAt": "2027-01-02T04:21:10.922Z",
+  "updatedAt": "2027-01-02T04:01:13.617Z",
+  "expiresAt": "2027-01-02T04:21:13.617Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 72,
       "accepted": 5,
-      "rejected": 52,
+      "rejected": 53,
       "published": 0,
       "failed": 0
     },
@@ -567,20 +567,19 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"LUCKY MAN South Indian Comedy Drama\" (2026) on Wikipedia"
         ]
+      },
+      {
+        "title": "Sarrainodu ( ULTRA )",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"Sarrainodu ( ULTRA )\" on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"Sarrainodu ( ULTRA )\" on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Sarrainodu ( ULTRA )",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Srinivasa Kalyanam",
       "year": "",
@@ -1679,7 +1678,8 @@
     "theforbiddenkingdom",
     "policewala",
     "southpsychothriller",
-    "luckymansouthindiancomedydrama"
+    "luckymansouthindiancomedydrama",
+    "sarrainoduultra"
   ],
   "accepted": [
     {
