@@ -1,5 +1,323 @@
 [
   {
+    "id": "364557c5-6f6c-4ae4-b87f-1a2549684369",
+    "startedAt": "2027-01-02T13:00:09.773Z",
+    "finishedAt": "2027-01-02T13:00:19.756Z",
+    "trigger": "scheduler",
+    "kind": "dead-link",
+    "scope": "Movie catalog · 250 titles",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "status": "partial",
+    "summary": {
+      "total": 250,
+      "kept": 188,
+      "replaced": 0,
+      "pinned": 17,
+      "errors": 62
+    },
+    "items": [
+      {
+        "id": "J1r5hG9Z91E",
+        "title": "Hera Pheri",
+        "action": "kept",
+        "from": "J1r5hG9Z91E",
+        "to": "TIQ5hrfermg",
+        "reason": "Replacement re-upload is still playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "e_z2zH5mS5k",
+        "title": "Chup Chup Ke",
+        "action": "kept",
+        "from": "e_z2zH5mS5k",
+        "to": "dZRwGG9LW84",
+        "reason": "Replacement re-upload is still playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "GBs2XIW9Dnw",
+        "title": "Pyaar Ka Punchnama",
+        "action": "kept",
+        "from": "GBs2XIW9Dnw",
+        "to": "51uZytTLgCU",
+        "reason": "Replacement re-upload is still playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "DbNsEXLKSkA",
+        "title": "Pyaar Ka Punchnama 2",
+        "action": "kept",
+        "from": "DbNsEXLKSkA",
+        "to": "-nVkJvaEHBA",
+        "reason": "Replacement re-upload is still playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "ePO5M5DE01I",
+        "title": "Ek Tha Tiger",
+        "action": "kept",
+        "from": "ePO5M5DE01I",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "ePO5M5DE01I_1",
+        "title": "Tiger Zinda Hai",
+        "action": "kept",
+        "from": "ePO5M5DE01I",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "tQ0yjYUVDnI",
+        "title": "War",
+        "action": "kept",
+        "from": "tQ0yjYUVDnI",
+        "to": "5kpOnndb72g",
+        "reason": "Replacement re-upload is still playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "vqu4z34wENw",
+        "title": "Pathaan",
+        "action": "kept",
+        "from": "vqu4z34wENw",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "J1r5hG9Z91E_1",
+        "title": "Tiger 3",
+        "action": "kept",
+        "from": "J1r5hG9Z91E",
+        "to": "08-D6JXCax4",
+        "reason": "Replacement re-upload is still playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "tQ0yjYUVDnI_1",
+        "title": "War 2",
+        "action": "kept",
+        "from": "tQ0yjYUVDnI",
+        "to": "gRYFM4aQnrU",
+        "reason": "Replacement re-upload is still playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "vqu4z34wENw_1",
+        "title": "Alpha",
+        "action": "kept",
+        "from": "vqu4z34wENw",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "eKwcg4mveTg",
+        "title": "Train to Busan",
+        "action": "kept",
+        "from": "eKwcg4mveTg",
+        "to": "zRE9dMh47T8",
+        "reason": "Replacement re-upload is still playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "L53aCiLDzQg",
+        "title": "The Outlaws",
+        "action": "kept",
+        "from": "L53aCiLDzQg",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "tmdz1rmiDRg",
+        "title": "The Roundup",
+        "action": "kept",
+        "from": "tmdz1rmiDRg",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "gDSeacknLPg",
+        "title": "The Roundup: No Way Out",
+        "action": "kept",
+        "from": "gDSeacknLPg",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "nv06DwO0MYg",
+        "title": "The Roundup: Punishment",
+        "action": "kept",
+        "from": "nv06DwO0MYg",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "pdYteeK5s1s",
+        "title": "The Gangster, the Cop, the Devil",
+        "action": "kept",
+        "from": "pdYteeK5s1s",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "NeYbrALqwq0",
+        "title": "Confidential Assignment",
+        "action": "kept",
+        "from": "NeYbrALqwq0",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "C36Z8qS2xNc",
+        "title": "Hard Hit",
+        "action": "kept",
+        "from": "C36Z8qS2xNc",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "_wZj-hP1I-8",
+        "title": "I Saw the Devil",
+        "action": "kept",
+        "from": "_wZj-hP1I-8",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "OPr-hCxRTvU",
+        "title": "The Chaser",
+        "action": "kept",
+        "from": "OPr-hCxRTvU",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "wJ8Nrsn3eZM",
+        "title": "The Host",
+        "action": "kept",
+        "from": "wJ8Nrsn3eZM",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "99YfpPyyvYo",
+        "title": "A Tale of Two Sisters",
+        "action": "kept",
+        "from": "99YfpPyyvYo",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "gHy76EzLsao",
+        "title": "Tunnel",
+        "action": "kept",
+        "from": "gHy76EzLsao",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "Fl6ysePG3hU",
+        "title": "Memories of Murder",
+        "action": "kept",
+        "from": "Fl6ysePG3hU",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "YixiI3gXbFQ",
+        "title": "The Good, the Bad, the Weird",
+        "action": "kept",
+        "from": "YixiI3gXbFQ",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "M4w4dLiGjTQ",
+        "title": "A Taxi Driver",
+        "action": "kept",
+        "from": "M4w4dLiGjTQ",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "h0w4DG7goNQ",
+        "title": "War of the Arrows",
+        "action": "kept",
+        "from": "h0w4DG7goNQ",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "GEAiO3YGxfw",
+        "title": "The Villainess",
+        "action": "kept",
+        "from": "GEAiO3YGxfw",
+        "reason": "Playable and embeddable",
+        "rejected": []
+      },
+      {
+        "id": "Uqhge1Mh69w",
+        "title": "The Negotiation",
+        "action": "error",
+        "from": "Uqhge1Mh69w",
+        "reason": "YouTube audio language \"zxx\" does not match expected \"hi\"; no safe re-upload found — hidden from users until admin decides",
+        "rejected": [
+          {
+            "videoId": "j07gzJYtAyM",
+            "title": "The Negotiation 2018 Crime/Thriller Full Movie Facts & Review | Hyun Bin, Son Ye-jin, Choi Byung-mo",
+            "channel": "Plot Pro Movies",
+            "reason": "YouTube audio language \"en\" does not match expected \"hi\"; title looks like a \"review\" upload, not the full movie"
+          },
+          {
+            "videoId": "4xIaVKyO6L8",
+            "title": "The Negotiation Trailer #1 (2018) | Movieclips Indie",
+            "channel": "Rotten Tomatoes Indie",
+            "reason": "YouTube audio language \"en\" does not match expected \"hi\"; too short to be a full movie; title looks like a \"trailer\" upload, not the full movie"
+          },
+          {
+            "videoId": "kQNg95Fu4CE",
+            "title": "#kino ЦАРАЙЛАГ цагдаа БАРЬЦААЛАГЧ хоёрын тохироо.. The Negotiation 2018",
+            "channel": "kinochid",
+            "reason": "YouTube audio language \"mn\" does not match expected \"hi\""
+          },
+          {
+            "videoId": "B4eCqARHZsQ",
+            "title": "The Negotiation  Movie | Son Ye-jin | Hyun Bin | Full Story Breakdown & Review",
+            "channel": "SK Cinema",
+            "reason": "title looks like a \"review\" upload, not the full movie"
+          },
+          {
+            "videoId": "ijwiXS9_Gr4",
+            "title": "|Korean  Movie | Negotiation | Full movie Dubbed in Hindi   #koreanmovie #dubbedmovies",
+            "channel": "DUBBED GURU",
+            "reason": "title is missing \"The Negotiation\""
+          },
+          {
+            "videoId": "XfVGwqFGDEQ",
+            "title": "The Negotiator full movie/Eng Sub",
+            "channel": "Linzhie",
+            "reason": "title is missing \"The Negotiation\""
+          },
+          {
+            "videoId": "iYT8D0Not74",
+            "title": "[ENG] Hyun Bin 현빈 x Son Ye Jin 손예진 | The Negotiation Movie Interview 🎙",
+            "channel": "HYUNBINSFIANCEE",
+            "reason": "too short to be a full movie; title looks like a \"interview\" upload, not the full movie"
+          },
+          {
+            "videoId": "pKYBmD5kcbg",
+            "title": "'협상' 메인 예고편",
+            "channel": "CJ ENM Movie",
+            "reason": "too short to be a full movie; title is missing \"The Negotiation\""
+          }
+        ],
+        "proposed": []
+      }
+    ]
+  },
+  {
     "id": "3f9ae307-c25d-4306-a385-5a792e2d50c0",
     "startedAt": "2027-01-02T05:00:09.253Z",
     "finishedAt": "2027-01-02T05:00:34.284Z",
@@ -17237,235 +17555,6 @@
         "action": "kept",
         "from": "Uqhge1Mh69w",
         "reason": "Playable and embeddable",
-        "rejected": []
-      }
-    ]
-  },
-  {
-    "id": "afbdea8a-c42c-46b6-94c2-5678117c3b84",
-    "startedAt": "2026-12-20T03:38:48.061Z",
-    "finishedAt": "2026-12-20T03:38:51.500Z",
-    "trigger": "deploy",
-    "kind": "movie-audit",
-    "scope": "Movie audit · 277 titles",
-    "provider": "none",
-    "status": "ok",
-    "summary": {
-      "total": 277,
-      "kept": 277,
-      "replaced": 0,
-      "pinned": 0,
-      "errors": 0
-    },
-    "items": [
-      {
-        "id": "J1r5hG9Z91E",
-        "title": "Hera Pheri",
-        "action": "kept",
-        "reason": "Clean",
-        "rejected": []
-      },
-      {
-        "id": "e_z2zH5mS5k",
-        "title": "Chup Chup Ke",
-        "action": "kept",
-        "reason": "Clean",
-        "rejected": []
-      },
-      {
-        "id": "GBs2XIW9Dnw",
-        "title": "Pyaar Ka Punchnama",
-        "action": "kept",
-        "reason": "Clean",
-        "rejected": []
-      },
-      {
-        "id": "DbNsEXLKSkA",
-        "title": "Pyaar Ka Punchnama 2",
-        "action": "kept",
-        "reason": "Clean",
-        "rejected": []
-      },
-      {
-        "id": "stree",
-        "title": "Stree",
-        "action": "kept",
-        "reason": "no-watch-link: Catalogue id \"stree\" is a placeholder slug, not a playable YouTube id",
-        "rejected": []
-      },
-      {
-        "id": "bhediya",
-        "title": "Bhediya",
-        "action": "kept",
-        "reason": "no-watch-link: Catalogue id \"bhediya\" is a placeholder slug, not a playable YouTube id",
-        "rejected": []
-      },
-      {
-        "id": "munjya",
-        "title": "Munjya",
-        "action": "kept",
-        "reason": "no-watch-link: Catalogue id \"munjya\" is a placeholder slug, not a playable YouTube id",
-        "rejected": []
-      },
-      {
-        "id": "stree2",
-        "title": "Stree 2",
-        "action": "kept",
-        "reason": "no-watch-link: Catalogue id \"stree2\" is a placeholder slug, not a playable YouTube id",
-        "rejected": []
-      },
-      {
-        "id": "thaama",
-        "title": "Thaama",
-        "action": "kept",
-        "reason": "no-watch-link: Catalogue id \"thaama\" is a placeholder slug, not a playable YouTube id",
-        "rejected": []
-      },
-      {
-        "id": "shaktishalini",
-        "title": "Shakti Shalini",
-        "action": "kept",
-        "reason": "no-watch-link: Catalogue id \"shaktishalini\" is a placeholder slug, not a playable YouTube id",
-        "rejected": []
-      },
-      {
-        "id": "bhediya2",
-        "title": "Bhediya 2",
-        "action": "kept",
-        "reason": "no-watch-link: Catalogue id \"bhediya2\" is a placeholder slug, not a playable YouTube id",
-        "rejected": []
-      },
-      {
-        "id": "stree3",
-        "title": "Stree 3",
-        "action": "kept",
-        "reason": "no-watch-link: Catalogue id \"stree3\" is a placeholder slug, not a playable YouTube id",
-        "rejected": []
-      },
-      {
-        "id": "chamunda",
-        "title": "Chamunda",
-        "action": "kept",
-        "reason": "no-watch-link: Catalogue id \"chamunda\" is a placeholder slug, not a playable YouTube id",
-        "rejected": []
-      },
-      {
-        "id": "mahamunjya",
-        "title": "Maha Munjya",
-        "action": "kept",
-        "reason": "no-watch-link: Catalogue id \"mahamunjya\" is a placeholder slug, not a playable YouTube id",
-        "rejected": []
-      },
-      {
-        "id": "pehlahahayudh",
-        "title": "Pehla Mahayudh",
-        "action": "kept",
-        "reason": "no-watch-link: Catalogue id \"pehlahahayudh\" is a placeholder slug, not a playable YouTube id",
-        "rejected": []
-      },
-      {
-        "id": "doosaramahayudh",
-        "title": "Doosara Mahayudh",
-        "action": "kept",
-        "reason": "no-watch-link: Catalogue id \"doosaramahayudh\" is a placeholder slug, not a playable YouTube id",
-        "rejected": []
-      },
-      {
-        "id": "ePO5M5DE01I",
-        "title": "Ek Tha Tiger",
-        "action": "kept",
-        "reason": "misleading: Video \"Tiger Zinda Hai | Official Trailer | Salman Khan | Katrina Kaif | Ali Abbas Zafar | YRF Spy Universe\" does not match the catalogue title — Trailer for Tiger Zinda Hai, not Ek Tha Tiger.",
-        "rejected": []
-      },
-      {
-        "id": "ePO5M5DE01I_1",
-        "title": "Tiger Zinda Hai",
-        "action": "kept",
-        "reason": "Clean",
-        "rejected": []
-      },
-      {
-        "id": "tQ0yjYUVDnI",
-        "title": "War",
-        "action": "kept",
-        "reason": "Clean",
-        "rejected": []
-      },
-      {
-        "id": "vqu4z34wENw",
-        "title": "Pathaan",
-        "action": "kept",
-        "reason": "Clean",
-        "rejected": []
-      },
-      {
-        "id": "J1r5hG9Z91E_1",
-        "title": "Tiger 3",
-        "action": "kept",
-        "reason": "Clean",
-        "rejected": []
-      },
-      {
-        "id": "tQ0yjYUVDnI_1",
-        "title": "War 2",
-        "action": "kept",
-        "reason": "Clean",
-        "rejected": []
-      },
-      {
-        "id": "vqu4z34wENw_1",
-        "title": "Alpha",
-        "action": "kept",
-        "reason": "misleading: Video \"Pathaan Trailer | Shah Rukh Khan | Deepika Padukone | John Abraham | Siddharth A | YRF Spy Universe\" does not match the catalogue title — Pathaan trailer, not Alpha.",
-        "rejected": []
-      },
-      {
-        "id": "pathaan2-upcoming",
-        "title": "Pathaan 2",
-        "action": "kept",
-        "reason": "no-watch-link: Catalogue id \"pathaan2-upcoming\" is a placeholder slug, not a playable YouTube id",
-        "rejected": []
-      },
-      {
-        "id": "tigervspathaan-upcoming",
-        "title": "Tiger vs Pathaan",
-        "action": "kept",
-        "reason": "no-watch-link: Catalogue id \"tigervspathaan-upcoming\" is a placeholder slug, not a playable YouTube id",
-        "rejected": []
-      },
-      {
-        "id": "eKwcg4mveTg",
-        "title": "Train to Busan",
-        "action": "kept",
-        "reason": "Clean",
-        "rejected": []
-      },
-      {
-        "id": "L53aCiLDzQg",
-        "title": "The Outlaws",
-        "action": "kept",
-        "reason": "Clean",
-        "rejected": []
-      },
-      {
-        "id": "tmdz1rmiDRg",
-        "title": "The Roundup",
-        "action": "kept",
-        "reason": "Clean",
-        "rejected": []
-      },
-      {
-        "id": "gDSeacknLPg",
-        "title": "The Roundup: No Way Out",
-        "action": "kept",
-        "reason": "Clean",
-        "rejected": []
-      },
-      {
-        "id": "nv06DwO0MYg",
-        "title": "The Roundup: Punishment",
-        "action": "kept",
-        "reason": "Clean",
         "rejected": []
       }
     ]
