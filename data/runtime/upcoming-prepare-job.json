@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:30:56.511Z",
   "now": "2027-01-02T06:30:56.511Z",
-  "updatedAt": "2027-01-02T06:47:22.886Z",
-  "expiresAt": "2027-01-02T07:07:22.886Z",
+  "updatedAt": "2027-01-02T06:47:28.507Z",
+  "expiresAt": "2027-01-02T07:07:28.507Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -25,7 +25,7 @@
       "requested": 3,
       "proposed": 49,
       "accepted": 1,
-      "rejected": 47,
+      "rejected": 48,
       "published": 0,
       "failed": 0
     },
@@ -506,21 +506,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Bikhari 2.0\" (2026) on Wikipedia"
         ]
+      },
+      {
+        "title": "Extra Ordinary Man",
+        "year": "2025",
+        "action": "rejected",
+        "reason": "Web check failed: release year mismatch: planner said 2025, web says 2023 (wikipedia-en)",
+        "failures": [
+          "release year mismatch: planner said 2025, web says 2023 (wikipedia-en)"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
-  "candidates": [
-    {
-      "title": "Extra Ordinary Man",
-      "year": "2025",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    }
-  ],
+  "candidates": [],
   "proposedCount": 49,
   "historyKeys": [
     "dil",
@@ -1494,7 +1493,8 @@
     "sarrainoduultra",
     "dashingcmbharath",
     "dumdaarkhiladi2",
-    "bikhari20"
+    "bikhari20",
+    "extraordinaryman"
   ],
   "accepted": [
     {
@@ -1802,6 +1802,6 @@
   "discoveryExhausted": false,
   "upgradedIds": [],
   "pending": null,
-  "phase": "candidates",
+  "phase": "upgrades",
   "posterFallbackUsed": true
 }
