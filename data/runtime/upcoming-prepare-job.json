@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T03:30:57.379Z",
   "now": "2027-01-02T03:30:57.379Z",
-  "updatedAt": "2027-01-02T03:46:34.097Z",
-  "expiresAt": "2027-01-02T04:06:34.097Z",
+  "updatedAt": "2027-01-02T03:46:36.131Z",
+  "expiresAt": "2027-01-02T04:06:36.131Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 8,
   "wantFromModel": 16,
@@ -25,7 +25,7 @@
       "requested": 8,
       "proposed": 40,
       "accepted": 4,
-      "rejected": 26,
+      "rejected": 27,
       "published": 0,
       "failed": 0
     },
@@ -326,20 +326,20 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"Quackerz 2\" on Wikipedia"
         ]
+      },
+      {
+        "title": "The Princess and the Magic Mirror",
+        "year": "2014",
+        "action": "rejected",
+        "reason": "Web check failed: not verified on Wikipedia/OMDb: no film page matched \"The Princess and the Magic Mirror\" (2014) on Wikipedia",
+        "failures": [
+          "not verified on Wikipedia/OMDb: no film page matched \"The Princess and the Magic Mirror\" (2014) on Wikipedia"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "The Princess and the Magic Mirror",
-      "year": "2014",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "Krishna Ki Love Story",
       "year": "",
@@ -1332,7 +1332,8 @@
     "kill",
     "tokyorevengersseason1",
     "3d",
-    "quackerz2"
+    "quackerz2",
+    "theprincessandthemagicmirror"
   ],
   "accepted": [
     {
