@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:30:56.511Z",
   "now": "2027-01-02T06:30:56.511Z",
-  "updatedAt": "2027-01-02T06:33:11.062Z",
-  "expiresAt": "2027-01-02T06:53:11.062Z",
+  "updatedAt": "2027-01-02T06:33:14.170Z",
+  "expiresAt": "2027-01-02T06:53:14.170Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -25,7 +25,7 @@
       "requested": 3,
       "proposed": 49,
       "accepted": 0,
-      "rejected": 33,
+      "rejected": 34,
       "published": 0,
       "failed": 0
     },
@@ -371,20 +371,23 @@
         "failures": [
           "not verified on Wikipedia/OMDb: no film page matched \"MY EX IS MY Boss💞【\" on Wikipedia"
         ]
+      },
+      {
+        "title": "Soorma",
+        "year": "2018",
+        "action": "rejected",
+        "reason": "Trailer not verified: trailer c7MwlTFQBEQ: metadata unavailable",
+        "failures": [
+          "trailer c7MwlTFQBEQ: metadata unavailable",
+          "trailer QjHCa0wiKrU: metadata unavailable",
+          "trailer pTDjvuk5sMk: metadata unavailable",
+          "trailer WMRNB-fNaDA: metadata unavailable"
+        ]
       }
     ],
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Soorma",
-      "year": "",
-      "description": "",
-      "language": "Hindi",
-      "genre": "",
-      "quality": "HD",
-      "tags": []
-    },
     {
       "title": "The Real Dhoom",
       "year": "2016",
@@ -1479,7 +1482,8 @@
     "paathshaala",
     "crazybuddha",
     "delhi6",
-    "myexismyboss"
+    "myexismyboss",
+    "soorma"
   ],
   "accepted": [],
   "usedVideoIds": [
