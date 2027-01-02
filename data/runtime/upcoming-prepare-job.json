@@ -5,8 +5,8 @@
   "dryRun": false,
   "startedAt": "2027-01-02T06:00:56.481Z",
   "now": "2027-01-02T06:00:56.481Z",
-  "updatedAt": "2027-01-02T06:01:41.700Z",
-  "expiresAt": "2027-01-02T06:21:41.700Z",
+  "updatedAt": "2027-01-02T06:02:06.266Z",
+  "expiresAt": "2027-01-02T06:22:06.266Z",
   "targetPublishAt": "2027-01-03T02:30:00.000Z",
   "targetCount": 3,
   "wantFromModel": 11,
@@ -58,19 +58,6 @@
     "model": "openai/gpt-oss-120b"
   },
   "candidates": [
-    {
-      "title": "Chandni",
-      "year": "1989",
-      "description": "A love triangle unfolds as a woman returns to her hometown after a long separation.",
-      "language": "Hindi",
-      "genre": "Romance",
-      "quality": "1080p",
-      "tags": [
-        "Bollywood Classics"
-      ],
-      "director": "Yash Chopra",
-      "stars": "Sanjay Dutt, Sridevi, Rishi Kapoor"
-    },
     {
       "title": "Maine Dil Tujhko Diya",
       "year": "2002",
@@ -964,7 +951,8 @@
   ],
   "processedKeys": [
     "dilwaledulhanialejayenge",
-    "diltopagalhai"
+    "diltopagalhai",
+    "chandni"
   ],
   "accepted": [],
   "usedVideoIds": [
@@ -1216,6 +1204,57 @@
   "discoveryRounds": 0,
   "discoveryExhausted": false,
   "upgradedIds": [],
-  "pending": null,
+  "pending": {
+    "candidate": {
+      "title": "Chandni",
+      "year": "1989",
+      "description": "A love triangle unfolds as a woman returns to her hometown after a long separation.",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "1080p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Yash Chopra",
+      "stars": "Sanjay Dutt, Sridevi, Rishi Kapoor"
+    },
+    "stage": "movie",
+    "enriched": {
+      "title": "Chandni",
+      "year": "1989",
+      "description": "Chandni (Moonlight) is a 1989 Indian Hindi-language musical romance film directed and co-produced by Yash Chopra from a story written by Kamna Chandra with a screenplay by Umesh Kalbagh, Arun Kaul, and Sagar Sarhadi. The film stars Sridevi in the title role of Chandni Mathur, a young, effervescent woman torn between…",
+      "language": "Hindi",
+      "genre": "Romance",
+      "quality": "1080p",
+      "tags": [
+        "Bollywood Classics"
+      ],
+      "director": "Yash Chopra",
+      "stars": "Sridevi Rishi Kapoor Vinod Khanna Waheeda Rehman"
+    },
+    "facts": {
+      "source": "wikipedia-en",
+      "title": "Chandni",
+      "year": "1989",
+      "runtimeMinutes": 179,
+      "director": "Yash Chopra",
+      "stars": "Sridevi Rishi Kapoor Vinod Khanna Waheeda Rehman",
+      "overview": "Chandni (Moonlight) is a 1989 Indian Hindi-language musical romance film directed and co-produced by Yash Chopra from a story written by Kamna Chandra with a screenplay by Umesh Kalbagh, Arun Kaul, and Sagar Sarhadi. The film stars Sridevi in the title role of Chandni Mathur, a young, effervescent woman torn between…",
+      "language": "Hindi",
+      "url": "https://en.wikipedia.org/wiki/Chandni_(1989_film)",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/66/Chandni_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    "trailer": {
+      "check": {
+        "ok": true,
+        "videoId": "KmPvEh4O4tE",
+        "title": "Chandni | Official Trailer | Vinod Khanna | Rishi Kapoor | Sridevi | Waheeda Rehman",
+        "channel": "YRF",
+        "durationSeconds": 235,
+        "score": 120
+      },
+      "description": "Fate leaves Chandni shattered as her love Rohit disappears from her life. She meets Lalit and they befriend each other until Rohit knocks on her door. Watch the trailer of the film ‘Chandni’.\n► Subscribe Now: https://goo.gl/xs3mrY 🔔 Stay updated!\n► YRF New Releases: https://www.youtube.com/playlist?list=PLCB05E03DA939D484\n\nStay in the filmy loop:\n► Like us on Facebook: Facebook/yrf \n► Follow us on X: x.com/yrf\n► Follow us on Instagram: Instagram/yrf\n► Visit us on: yashrajfilms.com\n\n🎬 Movie Cre"
+    }
+  },
   "phase": "candidates"
 }
